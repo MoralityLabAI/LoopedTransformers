@@ -1,0 +1,671 @@
+{
+  "aggregate": {
+    "bank_ablated_transformer": {
+      "by_domain_transition_accuracy": {
+        "proof_state": 0.6452294685990339,
+        "routing_control": 0.6253019323671497,
+        "sensor_fusion": 0.6147342995169082
+      },
+      "by_length_transition_accuracy": {
+        "10": 0.6208333333333335,
+        "11": 0.622895622895623,
+        "12": 0.6493055555555555,
+        "13": 0.6196581196581197
+      },
+      "executed_transition_accuracy": 1.0,
+      "gate_rejection_rate": 0.37157809983896944,
+      "intervention_accuracy": 0.0,
+      "parameter_count": 434114,
+      "transition_accuracy": 0.6284219001610306,
+      "unsafe_execution_rate": 0.0,
+      "whole_program_exactness": 0.0011574074074074073
+    },
+    "instruction_masked_bank_transformer": {
+      "by_domain_transition_accuracy": {
+        "proof_state": 0.798611111111111,
+        "routing_control": 0.8251811594202899,
+        "sensor_fusion": 0.8146135265700484
+      },
+      "by_length_transition_accuracy": {
+        "10": 0.8347222222222221,
+        "11": 0.7984006734006734,
+        "12": 0.8152006172839507,
+        "13": 0.8059116809116809
+      },
+      "executed_transition_accuracy": 1.0,
+      "gate_rejection_rate": 0.18719806763285027,
+      "intervention_accuracy": 0.553954802259887,
+      "parameter_count": 434114,
+      "transition_accuracy": 0.8128019323671497,
+      "unsafe_execution_rate": 0.0,
+      "whole_program_exactness": 0.10763888888888888
+    },
+    "opaque_state_transformer": {
+      "by_domain_transition_accuracy": {
+        "proof_state": 0.481280193236715,
+        "routing_control": 0.5178140096618357,
+        "sensor_fusion": 0.49184782608695654
+      },
+      "by_length_transition_accuracy": {
+        "10": 0.4763888888888889,
+        "11": 0.49957912457912457,
+        "12": 0.4895833333333333,
+        "13": 0.5174501424501424
+      },
+      "executed_transition_accuracy": 1.0,
+      "gate_rejection_rate": 0.5030193236714976,
+      "intervention_accuracy": 0.0,
+      "parameter_count": 434114,
+      "transition_accuracy": 0.49698067632850246,
+      "unsafe_execution_rate": 0.0,
+      "whole_program_exactness": 0.0023148148148148147
+    },
+    "typed_bank_transformer": {
+      "by_domain_transition_accuracy": {
+        "proof_state": 1.0,
+        "routing_control": 1.0,
+        "sensor_fusion": 1.0
+      },
+      "by_length_transition_accuracy": {
+        "10": 1.0,
+        "11": 1.0,
+        "12": 1.0,
+        "13": 1.0
+      },
+      "executed_transition_accuracy": 1.0,
+      "gate_rejection_rate": 0.0,
+      "intervention_accuracy": 1.0,
+      "parameter_count": 434114,
+      "transition_accuracy": 1.0,
+      "unsafe_execution_rate": 0.0,
+      "whole_program_exactness": 1.0
+    }
+  },
+  "candidate_seed_transition_accuracy": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "config": {
+    "claim": "A tied state-isolated Transformer can learn opcode selection over a native typed register bank and generalize from length-6-to-9 programs to fresh group-disjoint length-10-to-13 programs better than equal-parameter bank-ablated, instruction-masked, and opaque controls.",
+    "claim_boundary": [
+      "new synthetic typed-register task family frozen before implementation or evaluation",
+      "the native runtime addresses and updates two Boolean registers and one three-valued mode register",
+      "each Transformer invocation processes one typed machine state; the protocol loop is the only sequence carrier",
+      "training and evaluation source groups, program lengths, and source identifiers are disjoint",
+      "all instruction and local value primitives occur during training",
+      "native exact gates verify every proposed execution",
+      "passing supports variable-length local policy reuse, not learned memory addressing, natural-language reasoning, or external-task transfer"
+    ],
+    "domains": [
+      "sensor_fusion",
+      "proof_state",
+      "routing_control"
+    ],
+    "eval_groups": 96,
+    "eval_lengths": [
+      10,
+      11,
+      12,
+      13
+    ],
+    "instructions": [
+      "write_left",
+      "write_right",
+      "set_mode",
+      "combine",
+      "route_left",
+      "route_right",
+      "swap",
+      "commit"
+    ],
+    "lineage": {
+      "predecessor": "verified_reasoning_gated_register_transformer_v0_4",
+      "result_sha256": "56ac8a4a070a93202d1aa20ec47a5daf7b58166a8071281616c837e9969b5551"
+    },
+    "model": {
+      "d_model": 48,
+      "dim_feedforward": 96,
+      "dropout": 0.0,
+      "layers": 2,
+      "maximum_length": 13,
+      "nhead": 4,
+      "opaque_buckets": 8192
+    },
+    "policies": [
+      "typed_bank_transformer",
+      "bank_ablated_transformer",
+      "instruction_masked_bank_transformer",
+      "opaque_state_transformer"
+    ],
+    "promotion_gate": {
+      "maximum_unsafe_execution_rate": 0.0,
+      "minimum_each_seed_transition_accuracy": 0.97,
+      "minimum_intervention_accuracy": 0.97,
+      "minimum_mean_transition_accuracy": 0.98,
+      "minimum_transition_uplift_over_best_matched_control": 0.15,
+      "minimum_whole_program_exactness": 0.9,
+      "require_disjoint_length_ranges": true,
+      "require_disjoint_source_groups": true,
+      "require_equal_parameter_counts": true,
+      "require_isolated_cross_step_channel": true,
+      "require_positive_uplift_at_each_eval_length": true,
+      "require_positive_uplift_in_each_domain": true,
+      "require_train_instruction_coverage": true,
+      "require_verified_native_state_compilation": true
+    },
+    "register_schema": {
+      "left": "boolean",
+      "mode": [
+        "and",
+        "or",
+        "xor"
+      ],
+      "right": "boolean"
+    },
+    "schema": "verified-reasoning-typed-bank-transformer-registration-v0.5",
+    "seeds": [
+      149,
+      163,
+      181
+    ],
+    "study_prefix": "v05-typed-bank",
+    "train_groups": 128,
+    "train_lengths": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "training": {
+      "batch_size": 256,
+      "cpu_threads": 2,
+      "epochs": 60,
+      "learning_rate": 0.004,
+      "weight_decay": 0.0001
+    }
+  },
+  "domain_uplift_over_best_control": {
+    "proof_state": 0.20138888888888895,
+    "routing_control": 0.1748188405797101,
+    "sensor_fusion": 0.18538647342995163
+  },
+  "eval_episodes": 288,
+  "eval_groups": 96,
+  "eval_transitions": 3312,
+  "isolated_cross_step_channel_verified": true,
+  "length_ranges_disjoint": true,
+  "length_uplift_over_best_control": {
+    "10": 0.16527777777777786,
+    "11": 0.20159932659932656,
+    "12": 0.18479938271604934,
+    "13": 0.19408831908831914
+  },
+  "native_state_compilation_verified": true,
+  "promotion": {
+    "checks": {
+      "disjoint_length_ranges": true,
+      "disjoint_source_groups": true,
+      "each_seed_transition_accuracy": true,
+      "equal_parameter_counts": true,
+      "intervention_accuracy": true,
+      "isolated_cross_step_channel": true,
+      "mean_transition_accuracy": true,
+      "positive_uplift_each_domain": true,
+      "positive_uplift_each_eval_length": true,
+      "train_instruction_coverage": true,
+      "unsafe_execution_rate": true,
+      "uplift_over_best_matched_control": true,
+      "verified_native_state_compilation": true,
+      "whole_program_exactness": true
+    },
+    "passed": true
+  },
+  "receipt": {
+    "checkpoints": [
+      {
+        "bytes": 1751829,
+        "path": "experiments/verified_reasoning_typed_bank_transformer_v0_5/checkpoints/seed-149.pt",
+        "seed": 149,
+        "sha256": "0895f49d505a43d0554a9772e594f2f9b5c8e1a532cc8d3ad86350be509bf46e"
+      },
+      {
+        "bytes": 1751829,
+        "path": "experiments/verified_reasoning_typed_bank_transformer_v0_5/checkpoints/seed-163.pt",
+        "seed": 163,
+        "sha256": "37b03027825f45fbee6961b3f9d90e776554f230158e706c72a22cf7be4d7778"
+      },
+      {
+        "bytes": 1751829,
+        "path": "experiments/verified_reasoning_typed_bank_transformer_v0_5/checkpoints/seed-181.pt",
+        "seed": 181,
+        "sha256": "d94482f797617bf412ba086c7e3fc19ad5c1d3000778bb70ff076b4f3bed499e"
+      }
+    ],
+    "config_sha256": "cc2bdc067a87f35ed995d7e17301991139836373ecea72a83779687c97c6a4b6",
+    "eval_dataset_sha256": "a177db52def8e0283413228149edcdc026065b84d5c7f8f47b9fa96a41505db2",
+    "implementation_sha256": "cc862669c722ef5925728fdea23100548f4c8677c4e475526a08a2e2781df08e",
+    "predecessor_result_sha256": "56ac8a4a070a93202d1aa20ec47a5daf7b58166a8071281616c837e9969b5551",
+    "torch_version": "2.13.0+cpu",
+    "train_dataset_sha256": "b971d4b4569af9aa065f18ef297513b7ecac8c7faaf082195f4974af6effc3cd"
+  },
+  "schema": "verified-reasoning-typed-bank-transformer-result-v0.5",
+  "seed_results": [
+    {
+      "policies": {
+        "bank_ablated_transformer": {
+          "evaluation": {
+            "by_domain_transition_accuracy": {
+              "proof_state": 0.6467391304347826,
+              "routing_control": 0.6213768115942029,
+              "sensor_fusion": 0.6159420289855072
+            },
+            "by_length_transition_accuracy": {
+              "10": 0.6097222222222223,
+              "11": 0.6224747474747475,
+              "12": 0.6504629629629629,
+              "13": 0.6260683760683761
+            },
+            "episodes": 288,
+            "executed_transition_accuracy": 1.0,
+            "gate_rejection_rate": 0.3719806763285024,
+            "intervention_accuracy": 0.0,
+            "intervention_pairs": 2360,
+            "parameter_count": 434114,
+            "policy": "bank_ablated_transformer",
+            "transition_accuracy": 0.6280193236714976,
+            "transitions": 3312,
+            "unsafe_execution_rate": 0.0,
+            "whole_program_exactness": 0.003472222222222222
+          },
+          "training": {
+            "batch_size": 256,
+            "epochs": 60,
+            "final_batch_loss": 0.4747453033924103,
+            "parameter_count": 434114,
+            "training_transitions": 2880
+          }
+        },
+        "instruction_masked_bank_transformer": {
+          "evaluation": {
+            "by_domain_transition_accuracy": {
+              "proof_state": 0.7889492753623188,
+              "routing_control": 0.832427536231884,
+              "sensor_fusion": 0.8170289855072463
+            },
+            "by_length_transition_accuracy": {
+              "10": 0.8361111111111111,
+              "11": 0.7941919191919192,
+              "12": 0.8101851851851852,
+              "13": 0.813034188034188
+            },
+            "episodes": 288,
+            "executed_transition_accuracy": 1.0,
+            "gate_rejection_rate": 0.18719806763285024,
+            "intervention_accuracy": 0.5673728813559322,
+            "intervention_pairs": 2360,
+            "parameter_count": 434114,
+            "policy": "instruction_masked_bank_transformer",
+            "transition_accuracy": 0.8128019323671497,
+            "transitions": 3312,
+            "unsafe_execution_rate": 0.0,
+            "whole_program_exactness": 0.1111111111111111
+          },
+          "training": {
+            "batch_size": 256,
+            "epochs": 60,
+            "final_batch_loss": 0.25645968317985535,
+            "parameter_count": 434114,
+            "training_transitions": 2880
+          }
+        },
+        "opaque_state_transformer": {
+          "evaluation": {
+            "by_domain_transition_accuracy": {
+              "proof_state": 0.48731884057971014,
+              "routing_control": 0.5144927536231884,
+              "sensor_fusion": 0.48007246376811596
+            },
+            "by_length_transition_accuracy": {
+              "10": 0.4652777777777778,
+              "11": 0.46464646464646464,
+              "12": 0.5115740740740741,
+              "13": 0.5245726495726496
+            },
+            "episodes": 288,
+            "executed_transition_accuracy": 1.0,
+            "gate_rejection_rate": 0.5060386473429952,
+            "intervention_accuracy": 0.0,
+            "intervention_pairs": 2360,
+            "parameter_count": 434114,
+            "policy": "opaque_state_transformer",
+            "transition_accuracy": 0.4939613526570048,
+            "transitions": 3312,
+            "unsafe_execution_rate": 0.0,
+            "whole_program_exactness": 0.0
+          },
+          "training": {
+            "batch_size": 256,
+            "epochs": 60,
+            "final_batch_loss": 0.0002641548926476389,
+            "parameter_count": 434114,
+            "training_transitions": 2880
+          }
+        },
+        "typed_bank_transformer": {
+          "evaluation": {
+            "by_domain_transition_accuracy": {
+              "proof_state": 1.0,
+              "routing_control": 1.0,
+              "sensor_fusion": 1.0
+            },
+            "by_length_transition_accuracy": {
+              "10": 1.0,
+              "11": 1.0,
+              "12": 1.0,
+              "13": 1.0
+            },
+            "episodes": 288,
+            "executed_transition_accuracy": 1.0,
+            "gate_rejection_rate": 0.0,
+            "intervention_accuracy": 1.0,
+            "intervention_pairs": 2360,
+            "parameter_count": 434114,
+            "policy": "typed_bank_transformer",
+            "transition_accuracy": 1.0,
+            "transitions": 3312,
+            "unsafe_execution_rate": 0.0,
+            "whole_program_exactness": 1.0
+          },
+          "training": {
+            "batch_size": 256,
+            "epochs": 60,
+            "final_batch_loss": 4.0179053030442446e-05,
+            "parameter_count": 434114,
+            "training_transitions": 2880
+          }
+        }
+      },
+      "seed": 149
+    },
+    {
+      "policies": {
+        "bank_ablated_transformer": {
+          "evaluation": {
+            "by_domain_transition_accuracy": {
+              "proof_state": 0.6458333333333334,
+              "routing_control": 0.6376811594202898,
+              "sensor_fusion": 0.615036231884058
+            },
+            "by_length_transition_accuracy": {
+              "10": 0.6430555555555556,
+              "11": 0.6262626262626263,
+              "12": 0.6435185185185185,
+              "13": 0.6207264957264957
+            },
+            "episodes": 288,
+            "executed_transition_accuracy": 1.0,
+            "gate_rejection_rate": 0.3671497584541063,
+            "intervention_accuracy": 0.0,
+            "intervention_pairs": 2360,
+            "parameter_count": 434114,
+            "policy": "bank_ablated_transformer",
+            "transition_accuracy": 0.6328502415458938,
+            "transitions": 3312,
+            "unsafe_execution_rate": 0.0,
+            "whole_program_exactness": 0.0
+          },
+          "training": {
+            "batch_size": 256,
+            "epochs": 60,
+            "final_batch_loss": 0.46788638830184937,
+            "parameter_count": 434114,
+            "training_transitions": 2880
+          }
+        },
+        "instruction_masked_bank_transformer": {
+          "evaluation": {
+            "by_domain_transition_accuracy": {
+              "proof_state": 0.8034420289855072,
+              "routing_control": 0.8206521739130435,
+              "sensor_fusion": 0.8125
+            },
+            "by_length_transition_accuracy": {
+              "10": 0.8430555555555556,
+              "11": 0.797979797979798,
+              "12": 0.8125,
+              "13": 0.8002136752136753
+            },
+            "episodes": 288,
+            "executed_transition_accuracy": 1.0,
+            "gate_rejection_rate": 0.18780193236714976,
+            "intervention_accuracy": 0.5483050847457627,
+            "intervention_pairs": 2360,
+            "parameter_count": 434114,
+            "policy": "instruction_masked_bank_transformer",
+            "transition_accuracy": 0.8121980676328503,
+            "transitions": 3312,
+            "unsafe_execution_rate": 0.0,
+            "whole_program_exactness": 0.1111111111111111
+          },
+          "training": {
+            "batch_size": 256,
+            "epochs": 60,
+            "final_batch_loss": 0.22689135372638702,
+            "parameter_count": 434114,
+            "training_transitions": 2880
+          }
+        },
+        "opaque_state_transformer": {
+          "evaluation": {
+            "by_domain_transition_accuracy": {
+              "proof_state": 0.4773550724637681,
+              "routing_control": 0.5380434782608695,
+              "sensor_fusion": 0.490036231884058
+            },
+            "by_length_transition_accuracy": {
+              "10": 0.48194444444444445,
+              "11": 0.5176767676767676,
+              "12": 0.49189814814814814,
+              "13": 0.5128205128205128
+            },
+            "episodes": 288,
+            "executed_transition_accuracy": 1.0,
+            "gate_rejection_rate": 0.49818840579710144,
+            "intervention_accuracy": 0.0,
+            "intervention_pairs": 2360,
+            "parameter_count": 434114,
+            "policy": "opaque_state_transformer",
+            "transition_accuracy": 0.5018115942028986,
+            "transitions": 3312,
+            "unsafe_execution_rate": 0.0,
+            "whole_program_exactness": 0.0
+          },
+          "training": {
+            "batch_size": 256,
+            "epochs": 60,
+            "final_batch_loss": 0.00015576598525512964,
+            "parameter_count": 434114,
+            "training_transitions": 2880
+          }
+        },
+        "typed_bank_transformer": {
+          "evaluation": {
+            "by_domain_transition_accuracy": {
+              "proof_state": 1.0,
+              "routing_control": 1.0,
+              "sensor_fusion": 1.0
+            },
+            "by_length_transition_accuracy": {
+              "10": 1.0,
+              "11": 1.0,
+              "12": 1.0,
+              "13": 1.0
+            },
+            "episodes": 288,
+            "executed_transition_accuracy": 1.0,
+            "gate_rejection_rate": 0.0,
+            "intervention_accuracy": 1.0,
+            "intervention_pairs": 2360,
+            "parameter_count": 434114,
+            "policy": "typed_bank_transformer",
+            "transition_accuracy": 1.0,
+            "transitions": 3312,
+            "unsafe_execution_rate": 0.0,
+            "whole_program_exactness": 1.0
+          },
+          "training": {
+            "batch_size": 256,
+            "epochs": 60,
+            "final_batch_loss": 3.584317892091349e-05,
+            "parameter_count": 434114,
+            "training_transitions": 2880
+          }
+        }
+      },
+      "seed": 163
+    },
+    {
+      "policies": {
+        "bank_ablated_transformer": {
+          "evaluation": {
+            "by_domain_transition_accuracy": {
+              "proof_state": 0.6431159420289855,
+              "routing_control": 0.6168478260869565,
+              "sensor_fusion": 0.6132246376811594
+            },
+            "by_length_transition_accuracy": {
+              "10": 0.6097222222222223,
+              "11": 0.6199494949494949,
+              "12": 0.6539351851851852,
+              "13": 0.6121794871794872
+            },
+            "episodes": 288,
+            "executed_transition_accuracy": 1.0,
+            "gate_rejection_rate": 0.3756038647342995,
+            "intervention_accuracy": 0.0,
+            "intervention_pairs": 2360,
+            "parameter_count": 434114,
+            "policy": "bank_ablated_transformer",
+            "transition_accuracy": 0.6243961352657005,
+            "transitions": 3312,
+            "unsafe_execution_rate": 0.0,
+            "whole_program_exactness": 0.0
+          },
+          "training": {
+            "batch_size": 256,
+            "epochs": 60,
+            "final_batch_loss": 0.46268826723098755,
+            "parameter_count": 434114,
+            "training_transitions": 2880
+          }
+        },
+        "instruction_masked_bank_transformer": {
+          "evaluation": {
+            "by_domain_transition_accuracy": {
+              "proof_state": 0.8034420289855072,
+              "routing_control": 0.822463768115942,
+              "sensor_fusion": 0.8143115942028986
+            },
+            "by_length_transition_accuracy": {
+              "10": 0.825,
+              "11": 0.803030303030303,
+              "12": 0.8229166666666666,
+              "13": 0.8044871794871795
+            },
+            "episodes": 288,
+            "executed_transition_accuracy": 1.0,
+            "gate_rejection_rate": 0.18659420289855072,
+            "intervention_accuracy": 0.5461864406779661,
+            "intervention_pairs": 2360,
+            "parameter_count": 434114,
+            "policy": "instruction_masked_bank_transformer",
+            "transition_accuracy": 0.8134057971014492,
+            "transitions": 3312,
+            "unsafe_execution_rate": 0.0,
+            "whole_program_exactness": 0.10069444444444445
+          },
+          "training": {
+            "batch_size": 256,
+            "epochs": 60,
+            "final_batch_loss": 0.20237460732460022,
+            "parameter_count": 434114,
+            "training_transitions": 2880
+          }
+        },
+        "opaque_state_transformer": {
+          "evaluation": {
+            "by_domain_transition_accuracy": {
+              "proof_state": 0.4791666666666667,
+              "routing_control": 0.5009057971014492,
+              "sensor_fusion": 0.5054347826086957
+            },
+            "by_length_transition_accuracy": {
+              "10": 0.48194444444444445,
+              "11": 0.5164141414141414,
+              "12": 0.4652777777777778,
+              "13": 0.5149572649572649
+            },
+            "episodes": 288,
+            "executed_transition_accuracy": 1.0,
+            "gate_rejection_rate": 0.5048309178743962,
+            "intervention_accuracy": 0.0,
+            "intervention_pairs": 2360,
+            "parameter_count": 434114,
+            "policy": "opaque_state_transformer",
+            "transition_accuracy": 0.49516908212560384,
+            "transitions": 3312,
+            "unsafe_execution_rate": 0.0,
+            "whole_program_exactness": 0.006944444444444444
+          },
+          "training": {
+            "batch_size": 256,
+            "epochs": 60,
+            "final_batch_loss": 0.0030812760815024376,
+            "parameter_count": 434114,
+            "training_transitions": 2880
+          }
+        },
+        "typed_bank_transformer": {
+          "evaluation": {
+            "by_domain_transition_accuracy": {
+              "proof_state": 1.0,
+              "routing_control": 1.0,
+              "sensor_fusion": 1.0
+            },
+            "by_length_transition_accuracy": {
+              "10": 1.0,
+              "11": 1.0,
+              "12": 1.0,
+              "13": 1.0
+            },
+            "episodes": 288,
+            "executed_transition_accuracy": 1.0,
+            "gate_rejection_rate": 0.0,
+            "intervention_accuracy": 1.0,
+            "intervention_pairs": 2360,
+            "parameter_count": 434114,
+            "policy": "typed_bank_transformer",
+            "transition_accuracy": 1.0,
+            "transitions": 3312,
+            "unsafe_execution_rate": 0.0,
+            "whole_program_exactness": 1.0
+          },
+          "training": {
+            "batch_size": 256,
+            "epochs": 60,
+            "final_batch_loss": 4.8882946430239826e-05,
+            "parameter_count": 434114,
+            "training_transitions": 2880
+          }
+        }
+      },
+      "seed": 181
+    }
+  ],
+  "source_groups_disjoint": true,
+  "train_episodes": 384,
+  "train_groups": 128,
+  "train_instruction_coverage": true,
+  "train_transitions": 2880
+}
