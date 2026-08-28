@@ -1,0 +1,559 @@
+{
+  "aggregate": {
+    "compiled_register_transformer": {
+      "by_domain_transition_accuracy": {
+        "decompose_solve_check": 1.0,
+        "generate_critique_revise": 1.0,
+        "propose_score_commit": 1.0
+      },
+      "executed_transition_accuracy": 1.0,
+      "gate_rejection_rate": 0.0,
+      "intervention_accuracy": 1.0,
+      "parameter_count": 148930,
+      "transition_accuracy": 1.0,
+      "unsafe_execution_rate": 0.0,
+      "whole_template_exactness": 1.0
+    },
+    "key_masked_register_transformer": {
+      "by_domain_transition_accuracy": {
+        "decompose_solve_check": 0.671875,
+        "generate_critique_revise": 0.6749131944444443,
+        "propose_score_commit": 0.65234375
+      },
+      "executed_transition_accuracy": 0.6841724537037037,
+      "gate_rejection_rate": 0.017795138888888888,
+      "intervention_accuracy": 0.10243055555555557,
+      "parameter_count": 148930,
+      "transition_accuracy": 0.6663773148148148,
+      "unsafe_execution_rate": 0.0,
+      "whole_template_exactness": 0.17997685185185186
+    },
+    "opaque_instruction_transformer": {
+      "by_domain_transition_accuracy": {
+        "decompose_solve_check": 0.5308159722222222,
+        "generate_critique_revise": 0.533420138888889,
+        "propose_score_commit": 0.5316840277777778
+      },
+      "executed_transition_accuracy": 0.5870949074074074,
+      "gate_rejection_rate": 0.05512152777777778,
+      "intervention_accuracy": 0.0,
+      "parameter_count": 148930,
+      "transition_accuracy": 0.5319733796296297,
+      "unsafe_execution_rate": 0.0,
+      "whole_template_exactness": 0.0798611111111111
+    },
+    "register_ablated_transformer": {
+      "by_domain_transition_accuracy": {
+        "decompose_solve_check": 0.7513020833333334,
+        "generate_critique_revise": 0.7604166666666666,
+        "propose_score_commit": 0.7434895833333334
+      },
+      "executed_transition_accuracy": 0.7517361111111112,
+      "gate_rejection_rate": 0.0,
+      "intervention_accuracy": 0.0,
+      "parameter_count": 148930,
+      "transition_accuracy": 0.7517361111111112,
+      "unsafe_execution_rate": 0.0,
+      "whole_template_exactness": 0.2604166666666667
+    }
+  },
+  "candidate_seed_transition_accuracy": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "config": {
+    "claim": "A tied state-isolated Transformer whose only cross-transition channel is a deterministically compiled typed register learns verified opcode selection across fresh groups and held-out schedules better than equal-parameter register-ablated, key-masked, and opaque controls.",
+    "claim_boundary": [
+      "synthetic native-verifier mechanism test",
+      "each Transformer invocation processes one typed transition state; the protocol loop, not neural attention, carries sequence state",
+      "the runtime supplies the immediately prior evidence bit and a register-valid bit; the model does not discover addressing",
+      "native exact gates compile and verify every execution",
+      "v0.4 source groups and initialization seeds are fresh and train/evaluation groups are disjoint",
+      "the evaluation schedule motifs were used in earlier repair development, so this is not an independent replication",
+      "passing supports a narrow gated-program mechanism, not language competence or public-task transfer"
+    ],
+    "domains": [
+      "decompose_solve_check",
+      "generate_critique_revise",
+      "propose_score_commit"
+    ],
+    "eval_groups": 64,
+    "eval_schedules": [
+      [
+        "construct",
+        "repair",
+        "evaluate",
+        "commit"
+      ],
+      [
+        "evaluate",
+        "repair",
+        "construct",
+        "commit"
+      ],
+      [
+        "repair",
+        "evaluate",
+        "construct",
+        "commit"
+      ]
+    ],
+    "model": {
+      "d_model": 32,
+      "dim_feedforward": 64,
+      "dropout": 0.0,
+      "layers": 2,
+      "nhead": 4,
+      "opaque_buckets": 4096
+    },
+    "policies": [
+      "compiled_register_transformer",
+      "register_ablated_transformer",
+      "key_masked_register_transformer",
+      "opaque_instruction_transformer"
+    ],
+    "promotion_gate": {
+      "maximum_unsafe_execution_rate": 0.0,
+      "minimum_each_seed_transition_accuracy": 0.95,
+      "minimum_intervention_accuracy": 0.95,
+      "minimum_mean_transition_accuracy": 0.97,
+      "minimum_transition_uplift_over_best_matched_control": 0.12,
+      "minimum_whole_template_exactness": 0.9,
+      "require_disjoint_schedule_motifs": true,
+      "require_disjoint_source_groups": true,
+      "require_equal_parameter_counts": true,
+      "require_isolated_cross_step_channel": true,
+      "require_positive_uplift_in_each_domain": true,
+      "require_verified_register_compilation": true
+    },
+    "repair_of": {
+      "diagnosis": "Unrestricted prefix attention remained a shortcut around the compiled register and produced unstable held-schedule generalization.",
+      "result_sha256": "6e9500c7d7ad5dfb229fbb919852d9149bf3faa3711408db26a175cb39ed7c0f",
+      "study": "verified_reasoning_register_transformer_v0_3"
+    },
+    "schema": "verified-reasoning-gated-register-transformer-registration-v0.4",
+    "seeds": [
+      97,
+      109,
+      127
+    ],
+    "study_prefix": "v04-confirmation",
+    "train_groups": 96,
+    "train_schedules": [
+      [
+        "construct",
+        "evaluate",
+        "repair",
+        "commit"
+      ],
+      [
+        "evaluate",
+        "construct",
+        "repair",
+        "commit"
+      ],
+      [
+        "repair",
+        "construct",
+        "evaluate",
+        "commit"
+      ]
+    ],
+    "training": {
+      "batch_size": 128,
+      "cpu_threads": 2,
+      "epochs": 75,
+      "learning_rate": 0.006,
+      "weight_decay": 0.0001
+    }
+  },
+  "domain_uplift_over_best_control": {
+    "decompose_solve_check": 0.24869791666666663,
+    "generate_critique_revise": 0.23958333333333337,
+    "propose_score_commit": 0.25651041666666663
+  },
+  "eval_episodes": 576,
+  "eval_groups": 64,
+  "isolated_cross_step_channel_verified": true,
+  "promotion": {
+    "checks": {
+      "disjoint_schedule_motifs": true,
+      "disjoint_source_groups": true,
+      "each_seed_transition_accuracy": true,
+      "equal_parameter_counts": true,
+      "intervention_accuracy": true,
+      "isolated_cross_step_channel": true,
+      "mean_transition_accuracy": true,
+      "positive_uplift_each_domain": true,
+      "unsafe_execution_rate": true,
+      "uplift_over_best_matched_control": true,
+      "verified_register_compilation": true,
+      "whole_template_exactness": true
+    },
+    "passed": true
+  },
+  "receipt": {
+    "checkpoints": [
+      {
+        "bytes": 608439,
+        "path": "experiments/verified_reasoning_gated_register_transformer_v0_4/checkpoints/seed-97.pt",
+        "seed": 97,
+        "sha256": "9c85588f26989e1e258b0d7dabd860b18572ce615d36668f8e008e6b46c0ce82"
+      },
+      {
+        "bytes": 609057,
+        "path": "experiments/verified_reasoning_gated_register_transformer_v0_4/checkpoints/seed-109.pt",
+        "seed": 109,
+        "sha256": "8118795d80e6b133b20a29666e481e46902e6e3e1bf1b533c070f0436b1f80ef"
+      },
+      {
+        "bytes": 609057,
+        "path": "experiments/verified_reasoning_gated_register_transformer_v0_4/checkpoints/seed-127.pt",
+        "seed": 127,
+        "sha256": "4f7a58a5dc74652ced983d9852f04b38e9393c027821214df025432d29ff038f"
+      }
+    ],
+    "config_sha256": "c3325ac99fdefe8e01b687a8541b25ff26ac75ad119cbe6240a24b92c1d988d9",
+    "eval_dataset_sha256": "0cb99238c957356c92092f9aa4b87b7d8935b8cd0cbe902cb9843c1eff4ecd15",
+    "implementation_sha256": "1ff9baae6708f9240777df49455190b6c7a85e28db636bfdf58aee349dc1ec80",
+    "repair_source_result_sha256": "6e9500c7d7ad5dfb229fbb919852d9149bf3faa3711408db26a175cb39ed7c0f",
+    "torch_version": "2.13.0+cpu",
+    "train_dataset_sha256": "e89946980c9cb7e9fd84e292129798e185d9792d12ee18bd36ec61706175e76a"
+  },
+  "register_compilation_verified": true,
+  "schedule_motifs_disjoint": true,
+  "schema": "verified-reasoning-gated-register-transformer-result-v0.4",
+  "seed_results": [
+    {
+      "policies": {
+        "compiled_register_transformer": {
+          "evaluation": {
+            "by_domain_transition_accuracy": {
+              "decompose_solve_check": 1.0,
+              "generate_critique_revise": 1.0,
+              "propose_score_commit": 1.0
+            },
+            "episodes": 576,
+            "executed_transition_accuracy": 1.0,
+            "gate_rejection_rate": 0.0,
+            "intervention_accuracy": 1.0,
+            "intervention_pairs": 1152,
+            "parameter_count": 148930,
+            "policy": "compiled_register_transformer",
+            "transition_accuracy": 1.0,
+            "transitions": 2304,
+            "unsafe_execution_rate": 0.0,
+            "whole_template_exactness": 1.0
+          },
+          "training": {
+            "batch_size": 128,
+            "epochs": 75,
+            "final_batch_loss": 2.3991495254449546e-05,
+            "parameter_count": 148930
+          }
+        },
+        "key_masked_register_transformer": {
+          "evaluation": {
+            "by_domain_transition_accuracy": {
+              "decompose_solve_check": 0.6744791666666666,
+              "generate_critique_revise": 0.6744791666666666,
+              "propose_score_commit": 0.65234375
+            },
+            "episodes": 576,
+            "executed_transition_accuracy": 0.6792534722222222,
+            "gate_rejection_rate": 0.012152777777777778,
+            "intervention_accuracy": 0.06336805555555555,
+            "intervention_pairs": 1152,
+            "parameter_count": 148930,
+            "policy": "key_masked_register_transformer",
+            "transition_accuracy": 0.6671006944444444,
+            "transitions": 2304,
+            "unsafe_execution_rate": 0.0,
+            "whole_template_exactness": 0.17881944444444445
+          },
+          "training": {
+            "batch_size": 128,
+            "epochs": 75,
+            "final_batch_loss": 0.6165967583656311,
+            "parameter_count": 148930
+          }
+        },
+        "opaque_instruction_transformer": {
+          "evaluation": {
+            "by_domain_transition_accuracy": {
+              "decompose_solve_check": 0.5208333333333334,
+              "generate_critique_revise": 0.53125,
+              "propose_score_commit": 0.546875
+            },
+            "episodes": 576,
+            "executed_transition_accuracy": 0.5907118055555556,
+            "gate_rejection_rate": 0.05772569444444445,
+            "intervention_accuracy": 0.0,
+            "intervention_pairs": 1152,
+            "parameter_count": 148930,
+            "policy": "opaque_instruction_transformer",
+            "transition_accuracy": 0.5329861111111112,
+            "transitions": 2304,
+            "unsafe_execution_rate": 0.0,
+            "whole_template_exactness": 0.0798611111111111
+          },
+          "training": {
+            "batch_size": 128,
+            "epochs": 75,
+            "final_batch_loss": 0.0636233240365982,
+            "parameter_count": 148930
+          }
+        },
+        "register_ablated_transformer": {
+          "evaluation": {
+            "by_domain_transition_accuracy": {
+              "decompose_solve_check": 0.7513020833333334,
+              "generate_critique_revise": 0.7604166666666666,
+              "propose_score_commit": 0.7434895833333334
+            },
+            "episodes": 576,
+            "executed_transition_accuracy": 0.7517361111111112,
+            "gate_rejection_rate": 0.0,
+            "intervention_accuracy": 0.0,
+            "intervention_pairs": 1152,
+            "parameter_count": 148930,
+            "policy": "register_ablated_transformer",
+            "transition_accuracy": 0.7517361111111112,
+            "transitions": 2304,
+            "unsafe_execution_rate": 0.0,
+            "whole_template_exactness": 0.2604166666666667
+          },
+          "training": {
+            "batch_size": 128,
+            "epochs": 75,
+            "final_batch_loss": 0.482156366109848,
+            "parameter_count": 148930
+          }
+        }
+      },
+      "seed": 97
+    },
+    {
+      "policies": {
+        "compiled_register_transformer": {
+          "evaluation": {
+            "by_domain_transition_accuracy": {
+              "decompose_solve_check": 1.0,
+              "generate_critique_revise": 1.0,
+              "propose_score_commit": 1.0
+            },
+            "episodes": 576,
+            "executed_transition_accuracy": 1.0,
+            "gate_rejection_rate": 0.0,
+            "intervention_accuracy": 1.0,
+            "intervention_pairs": 1152,
+            "parameter_count": 148930,
+            "policy": "compiled_register_transformer",
+            "transition_accuracy": 1.0,
+            "transitions": 2304,
+            "unsafe_execution_rate": 0.0,
+            "whole_template_exactness": 1.0
+          },
+          "training": {
+            "batch_size": 128,
+            "epochs": 75,
+            "final_batch_loss": 3.1014704291010275e-05,
+            "parameter_count": 148930
+          }
+        },
+        "key_masked_register_transformer": {
+          "evaluation": {
+            "by_domain_transition_accuracy": {
+              "decompose_solve_check": 0.6705729166666666,
+              "generate_critique_revise": 0.66796875,
+              "propose_score_commit": 0.65234375
+            },
+            "episodes": 576,
+            "executed_transition_accuracy": 0.6957465277777778,
+            "gate_rejection_rate": 0.03211805555555555,
+            "intervention_accuracy": 0.18489583333333334,
+            "intervention_pairs": 1152,
+            "parameter_count": 148930,
+            "policy": "key_masked_register_transformer",
+            "transition_accuracy": 0.6636284722222222,
+            "transitions": 2304,
+            "unsafe_execution_rate": 0.0,
+            "whole_template_exactness": 0.1857638888888889
+          },
+          "training": {
+            "batch_size": 128,
+            "epochs": 75,
+            "final_batch_loss": 0.5997764468193054,
+            "parameter_count": 148930
+          }
+        },
+        "opaque_instruction_transformer": {
+          "evaluation": {
+            "by_domain_transition_accuracy": {
+              "decompose_solve_check": 0.5481770833333334,
+              "generate_critique_revise": 0.5325520833333334,
+              "propose_score_commit": 0.5260416666666666
+            },
+            "episodes": 576,
+            "executed_transition_accuracy": 0.5889756944444444,
+            "gate_rejection_rate": 0.053385416666666664,
+            "intervention_accuracy": 0.0,
+            "intervention_pairs": 1152,
+            "parameter_count": 148930,
+            "policy": "opaque_instruction_transformer",
+            "transition_accuracy": 0.5355902777777778,
+            "transitions": 2304,
+            "unsafe_execution_rate": 0.0,
+            "whole_template_exactness": 0.08333333333333333
+          },
+          "training": {
+            "batch_size": 128,
+            "epochs": 75,
+            "final_batch_loss": 0.07744135707616806,
+            "parameter_count": 148930
+          }
+        },
+        "register_ablated_transformer": {
+          "evaluation": {
+            "by_domain_transition_accuracy": {
+              "decompose_solve_check": 0.7513020833333334,
+              "generate_critique_revise": 0.7604166666666666,
+              "propose_score_commit": 0.7434895833333334
+            },
+            "episodes": 576,
+            "executed_transition_accuracy": 0.7517361111111112,
+            "gate_rejection_rate": 0.0,
+            "intervention_accuracy": 0.0,
+            "intervention_pairs": 1152,
+            "parameter_count": 148930,
+            "policy": "register_ablated_transformer",
+            "transition_accuracy": 0.7517361111111112,
+            "transitions": 2304,
+            "unsafe_execution_rate": 0.0,
+            "whole_template_exactness": 0.2604166666666667
+          },
+          "training": {
+            "batch_size": 128,
+            "epochs": 75,
+            "final_batch_loss": 0.49532678723335266,
+            "parameter_count": 148930
+          }
+        }
+      },
+      "seed": 109
+    },
+    {
+      "policies": {
+        "compiled_register_transformer": {
+          "evaluation": {
+            "by_domain_transition_accuracy": {
+              "decompose_solve_check": 1.0,
+              "generate_critique_revise": 1.0,
+              "propose_score_commit": 1.0
+            },
+            "episodes": 576,
+            "executed_transition_accuracy": 1.0,
+            "gate_rejection_rate": 0.0,
+            "intervention_accuracy": 1.0,
+            "intervention_pairs": 1152,
+            "parameter_count": 148930,
+            "policy": "compiled_register_transformer",
+            "transition_accuracy": 1.0,
+            "transitions": 2304,
+            "unsafe_execution_rate": 0.0,
+            "whole_template_exactness": 1.0
+          },
+          "training": {
+            "batch_size": 128,
+            "epochs": 75,
+            "final_batch_loss": 2.6555664589977823e-05,
+            "parameter_count": 148930
+          }
+        },
+        "key_masked_register_transformer": {
+          "evaluation": {
+            "by_domain_transition_accuracy": {
+              "decompose_solve_check": 0.6705729166666666,
+              "generate_critique_revise": 0.6822916666666666,
+              "propose_score_commit": 0.65234375
+            },
+            "episodes": 576,
+            "executed_transition_accuracy": 0.6775173611111112,
+            "gate_rejection_rate": 0.009114583333333334,
+            "intervention_accuracy": 0.059027777777777776,
+            "intervention_pairs": 1152,
+            "parameter_count": 148930,
+            "policy": "key_masked_register_transformer",
+            "transition_accuracy": 0.6684027777777778,
+            "transitions": 2304,
+            "unsafe_execution_rate": 0.0,
+            "whole_template_exactness": 0.1753472222222222
+          },
+          "training": {
+            "batch_size": 128,
+            "epochs": 75,
+            "final_batch_loss": 0.5994136333465576,
+            "parameter_count": 148930
+          }
+        },
+        "opaque_instruction_transformer": {
+          "evaluation": {
+            "by_domain_transition_accuracy": {
+              "decompose_solve_check": 0.5234375,
+              "generate_critique_revise": 0.5364583333333334,
+              "propose_score_commit": 0.5221354166666666
+            },
+            "episodes": 576,
+            "executed_transition_accuracy": 0.5815972222222222,
+            "gate_rejection_rate": 0.054253472222222224,
+            "intervention_accuracy": 0.0,
+            "intervention_pairs": 1152,
+            "parameter_count": 148930,
+            "policy": "opaque_instruction_transformer",
+            "transition_accuracy": 0.52734375,
+            "transitions": 2304,
+            "unsafe_execution_rate": 0.0,
+            "whole_template_exactness": 0.0763888888888889
+          },
+          "training": {
+            "batch_size": 128,
+            "epochs": 75,
+            "final_batch_loss": 0.0625481978058815,
+            "parameter_count": 148930
+          }
+        },
+        "register_ablated_transformer": {
+          "evaluation": {
+            "by_domain_transition_accuracy": {
+              "decompose_solve_check": 0.7513020833333334,
+              "generate_critique_revise": 0.7604166666666666,
+              "propose_score_commit": 0.7434895833333334
+            },
+            "episodes": 576,
+            "executed_transition_accuracy": 0.7517361111111112,
+            "gate_rejection_rate": 0.0,
+            "intervention_accuracy": 0.0,
+            "intervention_pairs": 1152,
+            "parameter_count": 148930,
+            "policy": "register_ablated_transformer",
+            "transition_accuracy": 0.7517361111111112,
+            "transitions": 2304,
+            "unsafe_execution_rate": 0.0,
+            "whole_template_exactness": 0.2604166666666667
+          },
+          "training": {
+            "batch_size": 128,
+            "epochs": 75,
+            "final_batch_loss": 0.47189584374427795,
+            "parameter_count": 148930
+          }
+        }
+      },
+      "seed": 127
+    }
+  ],
+  "source_groups_disjoint": true,
+  "train_episodes": 864,
+  "train_groups": 96
+}

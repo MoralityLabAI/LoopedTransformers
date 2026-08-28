@@ -1,0 +1,68 @@
+{
+  "schema": "verified-reasoning-gated-register-transformer-registration-v0.4",
+  "repair_of": {
+    "study": "verified_reasoning_register_transformer_v0_3",
+    "result_sha256": "6e9500c7d7ad5dfb229fbb919852d9149bf3faa3711408db26a175cb39ed7c0f",
+    "diagnosis": "Unrestricted prefix attention remained a shortcut around the compiled register and produced unstable held-schedule generalization."
+  },
+  "claim": "A tied state-isolated Transformer whose only cross-transition channel is a deterministically compiled typed register learns verified opcode selection across fresh groups and held-out schedules better than equal-parameter register-ablated, key-masked, and opaque controls.",
+  "claim_boundary": [
+    "synthetic native-verifier mechanism test",
+    "each Transformer invocation processes one typed transition state; the protocol loop, not neural attention, carries sequence state",
+    "the runtime supplies the immediately prior evidence bit and a register-valid bit; the model does not discover addressing",
+    "native exact gates compile and verify every execution",
+    "v0.4 source groups and initialization seeds are fresh and train/evaluation groups are disjoint",
+    "the evaluation schedule motifs were used in earlier repair development, so this is not an independent replication",
+    "passing supports a narrow gated-program mechanism, not language competence or public-task transfer"
+  ],
+  "study_prefix": "v04-confirmation",
+  "seeds": [97, 109, 127],
+  "domains": ["decompose_solve_check", "generate_critique_revise", "propose_score_commit"],
+  "train_groups": 96,
+  "eval_groups": 64,
+  "train_schedules": [
+    ["construct", "evaluate", "repair", "commit"],
+    ["evaluate", "construct", "repair", "commit"],
+    ["repair", "construct", "evaluate", "commit"]
+  ],
+  "eval_schedules": [
+    ["construct", "repair", "evaluate", "commit"],
+    ["evaluate", "repair", "construct", "commit"],
+    ["repair", "evaluate", "construct", "commit"]
+  ],
+  "model": {
+    "d_model": 32,
+    "nhead": 4,
+    "layers": 2,
+    "dim_feedforward": 64,
+    "dropout": 0.0,
+    "opaque_buckets": 4096
+  },
+  "training": {
+    "epochs": 75,
+    "batch_size": 128,
+    "learning_rate": 0.006,
+    "weight_decay": 0.0001,
+    "cpu_threads": 2
+  },
+  "policies": [
+    "compiled_register_transformer",
+    "register_ablated_transformer",
+    "key_masked_register_transformer",
+    "opaque_instruction_transformer"
+  ],
+  "promotion_gate": {
+    "minimum_mean_transition_accuracy": 0.97,
+    "minimum_each_seed_transition_accuracy": 0.95,
+    "minimum_whole_template_exactness": 0.9,
+    "minimum_intervention_accuracy": 0.95,
+    "minimum_transition_uplift_over_best_matched_control": 0.12,
+    "maximum_unsafe_execution_rate": 0.0,
+    "require_equal_parameter_counts": true,
+    "require_verified_register_compilation": true,
+    "require_isolated_cross_step_channel": true,
+    "require_disjoint_source_groups": true,
+    "require_disjoint_schedule_motifs": true,
+    "require_positive_uplift_in_each_domain": true
+  }
+}
