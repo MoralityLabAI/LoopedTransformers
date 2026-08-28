@@ -1,0 +1,77 @@
+{
+  "schema": "verified-reasoning-typed-bank-transformer-registration-v0.5",
+  "lineage": {
+    "predecessor": "verified_reasoning_gated_register_transformer_v0_4",
+    "result_sha256": "56ac8a4a070a93202d1aa20ec47a5daf7b58166a8071281616c837e9969b5551"
+  },
+  "claim": "A tied state-isolated Transformer can learn opcode selection over a native typed register bank and generalize from length-6-to-9 programs to fresh group-disjoint length-10-to-13 programs better than equal-parameter bank-ablated, instruction-masked, and opaque controls.",
+  "claim_boundary": [
+    "new synthetic typed-register task family frozen before implementation or evaluation",
+    "the native runtime addresses and updates two Boolean registers and one three-valued mode register",
+    "each Transformer invocation processes one typed machine state; the protocol loop is the only sequence carrier",
+    "training and evaluation source groups, program lengths, and source identifiers are disjoint",
+    "all instruction and local value primitives occur during training",
+    "native exact gates verify every proposed execution",
+    "passing supports variable-length local policy reuse, not learned memory addressing, natural-language reasoning, or external-task transfer"
+  ],
+  "study_prefix": "v05-typed-bank",
+  "seeds": [149, 163, 181],
+  "domains": ["sensor_fusion", "proof_state", "routing_control"],
+  "register_schema": {
+    "left": "boolean",
+    "right": "boolean",
+    "mode": ["and", "or", "xor"]
+  },
+  "instructions": [
+    "write_left",
+    "write_right",
+    "set_mode",
+    "combine",
+    "route_left",
+    "route_right",
+    "swap",
+    "commit"
+  ],
+  "train_groups": 128,
+  "eval_groups": 96,
+  "train_lengths": [6, 7, 8, 9],
+  "eval_lengths": [10, 11, 12, 13],
+  "model": {
+    "d_model": 48,
+    "nhead": 4,
+    "layers": 2,
+    "dim_feedforward": 96,
+    "dropout": 0.0,
+    "opaque_buckets": 8192,
+    "maximum_length": 13
+  },
+  "training": {
+    "epochs": 60,
+    "batch_size": 256,
+    "learning_rate": 0.004,
+    "weight_decay": 0.0001,
+    "cpu_threads": 2
+  },
+  "policies": [
+    "typed_bank_transformer",
+    "bank_ablated_transformer",
+    "instruction_masked_bank_transformer",
+    "opaque_state_transformer"
+  ],
+  "promotion_gate": {
+    "minimum_mean_transition_accuracy": 0.98,
+    "minimum_each_seed_transition_accuracy": 0.97,
+    "minimum_whole_program_exactness": 0.9,
+    "minimum_intervention_accuracy": 0.97,
+    "minimum_transition_uplift_over_best_matched_control": 0.15,
+    "maximum_unsafe_execution_rate": 0.0,
+    "require_equal_parameter_counts": true,
+    "require_verified_native_state_compilation": true,
+    "require_isolated_cross_step_channel": true,
+    "require_disjoint_source_groups": true,
+    "require_disjoint_length_ranges": true,
+    "require_train_instruction_coverage": true,
+    "require_positive_uplift_in_each_domain": true,
+    "require_positive_uplift_at_each_eval_length": true
+  }
+}
