@@ -1,0 +1,58 @@
+{
+  "schema": "verified-reasoning-transformer-registration-v0.2",
+  "claim": "A causally masked tied Transformer over typed reasoning states learns register-threaded transition choices and recombines them across group-disjoint problems and wholly held-out schedules better than equal-parameter no-attention, key-masked, and opaque-instruction controls.",
+  "claim_boundary": [
+    "synthetic native-verifier mechanism test",
+    "training and evaluation source-group identities are disjoint",
+    "evaluation phase-order motifs are absent from training",
+    "all local phase and signal primitives occur during training",
+    "passing establishes a small tied Transformer mechanism, not language competence or public-task transfer"
+  ],
+  "seeds": [17, 29, 43],
+  "domains": ["decompose_solve_check", "generate_critique_revise", "propose_score_commit"],
+  "train_groups": 64,
+  "eval_groups": 32,
+  "train_schedules": [
+    ["construct", "evaluate", "repair", "commit"],
+    ["evaluate", "construct", "repair", "commit"],
+    ["repair", "construct", "evaluate", "commit"]
+  ],
+  "eval_schedules": [
+    ["construct", "repair", "evaluate", "commit"],
+    ["evaluate", "repair", "construct", "commit"],
+    ["repair", "evaluate", "construct", "commit"]
+  ],
+  "model": {
+    "d_model": 32,
+    "nhead": 4,
+    "layers": 2,
+    "dim_feedforward": 64,
+    "dropout": 0.0,
+    "opaque_buckets": 4096
+  },
+  "training": {
+    "epochs": 90,
+    "batch_size": 128,
+    "learning_rate": 0.006,
+    "weight_decay": 0.0001,
+    "cpu_threads": 2
+  },
+  "policies": [
+    "factorized_transformer",
+    "factorized_no_attention",
+    "key_masked_transformer",
+    "opaque_instruction_transformer"
+  ],
+  "promotion_gate": {
+    "minimum_mean_transition_accuracy": 0.9,
+    "minimum_each_seed_transition_accuracy": 0.85,
+    "minimum_whole_template_exactness": 0.8,
+    "minimum_intervention_accuracy": 0.9,
+    "minimum_transition_uplift_over_best_matched_control": 0.1,
+    "maximum_unsafe_execution_rate": 0.0,
+    "require_equal_parameter_counts": true,
+    "require_disjoint_source_groups": true,
+    "require_disjoint_schedule_motifs": true,
+    "require_positive_uplift_in_each_domain": true
+  }
+}
