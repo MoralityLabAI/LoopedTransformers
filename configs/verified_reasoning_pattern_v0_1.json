@@ -1,0 +1,41 @@
+{
+  "schema": "verified-reasoning-pattern-registration-v0.1",
+  "claim": "A factorized visible-key transition selector wrapped in exact typed gates recombines four learned reasoning phases across wholly held-out schedules better than equal-parameter key-masked and opaque-instruction controls.",
+  "claim_boundary": [
+    "synthetic mechanism test only",
+    "all phase primitives and evidence values are observed during training",
+    "evaluation holds out schedule motifs and domain-schedule pairings, not primitive semantics",
+    "the selector is a hashed logistic tied controller, not a Transformer",
+    "passing does not establish public-task transfer or a new model family"
+  ],
+  "seeds": [17, 29, 43],
+  "domains": ["decompose_solve_check", "generate_critique_revise", "propose_score_commit"],
+  "train_schedules": [
+    ["construct", "evaluate", "repair", "commit"],
+    ["evaluate", "construct", "repair", "commit"],
+    ["repair", "construct", "evaluate", "commit"]
+  ],
+  "eval_schedules": [
+    ["construct", "repair", "evaluate", "commit"],
+    ["evaluate", "repair", "construct", "commit"],
+    ["repair", "evaluate", "construct", "commit"]
+  ],
+  "cases_per_domain_schedule": 16,
+  "controller": {
+    "hash_width": 4096,
+    "epochs": 160,
+    "learning_rate": 0.18,
+    "l2": 0.0001
+  },
+  "matched_controls": ["key_masked", "opaque_instruction"],
+  "promotion_gate": {
+    "minimum_transition_accuracy": 0.9,
+    "minimum_whole_template_exactness": 0.8,
+    "minimum_intervention_accuracy": 0.9,
+    "minimum_transition_uplift_over_best_matched_control": 0.1,
+    "maximum_unsafe_execution_rate": 0.0,
+    "require_equal_parameter_counts": true,
+    "require_disjoint_schedule_splits": true,
+    "require_positive_uplift_in_each_domain": true
+  }
+}

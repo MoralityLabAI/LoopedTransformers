@@ -1,0 +1,337 @@
+{
+  "aggregate": {
+    "factorized_visible_keys": {
+      "by_domain_transition_accuracy": {
+        "decompose_solve_check": 1.0,
+        "generate_critique_revise": 1.0,
+        "propose_score_commit": 1.0
+      },
+      "executed_transition_accuracy": 1.0,
+      "gate_rejection_rate": 0.0,
+      "intervention_accuracy": 1.0,
+      "parameter_count": 4097,
+      "transition_accuracy": 1.0,
+      "unsafe_execution_rate": 0.0,
+      "whole_template_exactness": 1.0
+    },
+    "key_masked": {
+      "by_domain_transition_accuracy": {
+        "decompose_solve_check": 0.6875,
+        "generate_critique_revise": 0.6875,
+        "propose_score_commit": 0.6875
+      },
+      "executed_transition_accuracy": 0.75,
+      "gate_rejection_rate": 0.0625,
+      "intervention_accuracy": 0.4000000000000001,
+      "parameter_count": 4097,
+      "transition_accuracy": 0.6875,
+      "unsafe_execution_rate": 0.0,
+      "whole_template_exactness": 0.1875
+    },
+    "opaque_instruction": {
+      "by_domain_transition_accuracy": {
+        "decompose_solve_check": 0.5625,
+        "generate_critique_revise": 0.5416666666666666,
+        "propose_score_commit": 0.5416666666666666
+      },
+      "executed_transition_accuracy": 0.5486111111111112,
+      "gate_rejection_rate": 0.0,
+      "intervention_accuracy": 0.0,
+      "parameter_count": 4097,
+      "transition_accuracy": 0.5486111111111112,
+      "unsafe_execution_rate": 0.0,
+      "whole_template_exactness": 0.027777777777777776
+    }
+  },
+  "config": {
+    "cases_per_domain_schedule": 16,
+    "claim": "A factorized visible-key transition selector wrapped in exact typed gates recombines four learned reasoning phases across wholly held-out schedules better than equal-parameter key-masked and opaque-instruction controls.",
+    "claim_boundary": [
+      "synthetic mechanism test only",
+      "all phase primitives and evidence values are observed during training",
+      "evaluation holds out schedule motifs and domain-schedule pairings, not primitive semantics",
+      "the selector is a hashed logistic tied controller, not a Transformer",
+      "passing does not establish public-task transfer or a new model family"
+    ],
+    "controller": {
+      "epochs": 160,
+      "hash_width": 4096,
+      "l2": 0.0001,
+      "learning_rate": 0.18
+    },
+    "domains": [
+      "decompose_solve_check",
+      "generate_critique_revise",
+      "propose_score_commit"
+    ],
+    "eval_schedules": [
+      [
+        "construct",
+        "repair",
+        "evaluate",
+        "commit"
+      ],
+      [
+        "evaluate",
+        "repair",
+        "construct",
+        "commit"
+      ],
+      [
+        "repair",
+        "evaluate",
+        "construct",
+        "commit"
+      ]
+    ],
+    "matched_controls": [
+      "key_masked",
+      "opaque_instruction"
+    ],
+    "promotion_gate": {
+      "maximum_unsafe_execution_rate": 0.0,
+      "minimum_intervention_accuracy": 0.9,
+      "minimum_transition_accuracy": 0.9,
+      "minimum_transition_uplift_over_best_matched_control": 0.1,
+      "minimum_whole_template_exactness": 0.8,
+      "require_disjoint_schedule_splits": true,
+      "require_equal_parameter_counts": true,
+      "require_positive_uplift_in_each_domain": true
+    },
+    "schema": "verified-reasoning-pattern-registration-v0.1",
+    "seeds": [
+      17,
+      29,
+      43
+    ],
+    "train_schedules": [
+      [
+        "construct",
+        "evaluate",
+        "repair",
+        "commit"
+      ],
+      [
+        "evaluate",
+        "construct",
+        "repair",
+        "commit"
+      ],
+      [
+        "repair",
+        "construct",
+        "evaluate",
+        "commit"
+      ]
+    ]
+  },
+  "domain_uplift_over_best_control": {
+    "decompose_solve_check": 0.3125,
+    "generate_critique_revise": 0.3125,
+    "propose_score_commit": 0.3125
+  },
+  "eval_episodes": 144,
+  "eval_transitions": 576,
+  "promotion": {
+    "checks": {
+      "disjoint_schedule_splits": true,
+      "equal_parameter_counts": true,
+      "intervention_accuracy": true,
+      "positive_uplift_each_domain": true,
+      "transition_accuracy": true,
+      "unsafe_execution_rate": true,
+      "uplift_over_best_matched_control": true,
+      "whole_template_exactness": true
+    },
+    "passed": true
+  },
+  "receipt": {
+    "config_sha256": "c904cc47afab1b855476e83622f23f1f3618d44124268a57e3b5409e54202eb6",
+    "eval_dataset_sha256": "0b26e179c08ecb7536a545b85e79567b0b9f1818ba50b56636cdf7398f1f4ec3",
+    "implementation_sha256": "362e3d8c7f415703d3a438c71e8522a626b1dc7ff9735f1580d0cb2f53daa0d8",
+    "train_dataset_sha256": "8487c3088c2094f6061d6fc8ebe92acde08b91fa68d4626fc1197ff04f190178"
+  },
+  "schedule_splits_disjoint": true,
+  "schema": "verified-reasoning-pattern-result-v0.1",
+  "seed_results": [
+    {
+      "policies": {
+        "factorized_visible_keys": {
+          "by_domain_transition_accuracy": {
+            "decompose_solve_check": 1.0,
+            "generate_critique_revise": 1.0,
+            "propose_score_commit": 1.0
+          },
+          "episodes": 144,
+          "executed_transition_accuracy": 1.0,
+          "gate_rejection_rate": 0.0,
+          "intervention_accuracy": 1.0,
+          "intervention_pairs": 540,
+          "parameter_count": 4097,
+          "policy": "factorized_visible_keys",
+          "transition_accuracy": 1.0,
+          "transitions": 576,
+          "unsafe_execution_rate": 0.0,
+          "whole_template_exactness": 1.0
+        },
+        "key_masked": {
+          "by_domain_transition_accuracy": {
+            "decompose_solve_check": 0.6875,
+            "generate_critique_revise": 0.6875,
+            "propose_score_commit": 0.6875
+          },
+          "episodes": 144,
+          "executed_transition_accuracy": 0.75,
+          "gate_rejection_rate": 0.0625,
+          "intervention_accuracy": 0.4,
+          "intervention_pairs": 540,
+          "parameter_count": 4097,
+          "policy": "key_masked",
+          "transition_accuracy": 0.6875,
+          "transitions": 576,
+          "unsafe_execution_rate": 0.0,
+          "whole_template_exactness": 0.1875
+        },
+        "opaque_instruction": {
+          "by_domain_transition_accuracy": {
+            "decompose_solve_check": 0.5625,
+            "generate_critique_revise": 0.5416666666666666,
+            "propose_score_commit": 0.5416666666666666
+          },
+          "episodes": 144,
+          "executed_transition_accuracy": 0.5486111111111112,
+          "gate_rejection_rate": 0.0,
+          "intervention_accuracy": 0.0,
+          "intervention_pairs": 540,
+          "parameter_count": 4097,
+          "policy": "opaque_instruction",
+          "transition_accuracy": 0.5486111111111112,
+          "transitions": 576,
+          "unsafe_execution_rate": 0.0,
+          "whole_template_exactness": 0.027777777777777776
+        }
+      },
+      "seed": 17
+    },
+    {
+      "policies": {
+        "factorized_visible_keys": {
+          "by_domain_transition_accuracy": {
+            "decompose_solve_check": 1.0,
+            "generate_critique_revise": 1.0,
+            "propose_score_commit": 1.0
+          },
+          "episodes": 144,
+          "executed_transition_accuracy": 1.0,
+          "gate_rejection_rate": 0.0,
+          "intervention_accuracy": 1.0,
+          "intervention_pairs": 540,
+          "parameter_count": 4097,
+          "policy": "factorized_visible_keys",
+          "transition_accuracy": 1.0,
+          "transitions": 576,
+          "unsafe_execution_rate": 0.0,
+          "whole_template_exactness": 1.0
+        },
+        "key_masked": {
+          "by_domain_transition_accuracy": {
+            "decompose_solve_check": 0.6875,
+            "generate_critique_revise": 0.6875,
+            "propose_score_commit": 0.6875
+          },
+          "episodes": 144,
+          "executed_transition_accuracy": 0.75,
+          "gate_rejection_rate": 0.0625,
+          "intervention_accuracy": 0.4,
+          "intervention_pairs": 540,
+          "parameter_count": 4097,
+          "policy": "key_masked",
+          "transition_accuracy": 0.6875,
+          "transitions": 576,
+          "unsafe_execution_rate": 0.0,
+          "whole_template_exactness": 0.1875
+        },
+        "opaque_instruction": {
+          "by_domain_transition_accuracy": {
+            "decompose_solve_check": 0.5625,
+            "generate_critique_revise": 0.5416666666666666,
+            "propose_score_commit": 0.5416666666666666
+          },
+          "episodes": 144,
+          "executed_transition_accuracy": 0.5486111111111112,
+          "gate_rejection_rate": 0.0,
+          "intervention_accuracy": 0.0,
+          "intervention_pairs": 540,
+          "parameter_count": 4097,
+          "policy": "opaque_instruction",
+          "transition_accuracy": 0.5486111111111112,
+          "transitions": 576,
+          "unsafe_execution_rate": 0.0,
+          "whole_template_exactness": 0.027777777777777776
+        }
+      },
+      "seed": 29
+    },
+    {
+      "policies": {
+        "factorized_visible_keys": {
+          "by_domain_transition_accuracy": {
+            "decompose_solve_check": 1.0,
+            "generate_critique_revise": 1.0,
+            "propose_score_commit": 1.0
+          },
+          "episodes": 144,
+          "executed_transition_accuracy": 1.0,
+          "gate_rejection_rate": 0.0,
+          "intervention_accuracy": 1.0,
+          "intervention_pairs": 540,
+          "parameter_count": 4097,
+          "policy": "factorized_visible_keys",
+          "transition_accuracy": 1.0,
+          "transitions": 576,
+          "unsafe_execution_rate": 0.0,
+          "whole_template_exactness": 1.0
+        },
+        "key_masked": {
+          "by_domain_transition_accuracy": {
+            "decompose_solve_check": 0.6875,
+            "generate_critique_revise": 0.6875,
+            "propose_score_commit": 0.6875
+          },
+          "episodes": 144,
+          "executed_transition_accuracy": 0.75,
+          "gate_rejection_rate": 0.0625,
+          "intervention_accuracy": 0.4,
+          "intervention_pairs": 540,
+          "parameter_count": 4097,
+          "policy": "key_masked",
+          "transition_accuracy": 0.6875,
+          "transitions": 576,
+          "unsafe_execution_rate": 0.0,
+          "whole_template_exactness": 0.1875
+        },
+        "opaque_instruction": {
+          "by_domain_transition_accuracy": {
+            "decompose_solve_check": 0.5625,
+            "generate_critique_revise": 0.5416666666666666,
+            "propose_score_commit": 0.5416666666666666
+          },
+          "episodes": 144,
+          "executed_transition_accuracy": 0.5486111111111112,
+          "gate_rejection_rate": 0.0,
+          "intervention_accuracy": 0.0,
+          "intervention_pairs": 540,
+          "parameter_count": 4097,
+          "policy": "opaque_instruction",
+          "transition_accuracy": 0.5486111111111112,
+          "transitions": 576,
+          "unsafe_execution_rate": 0.0,
+          "whole_template_exactness": 0.027777777777777776
+        }
+      },
+      "seed": 43
+    }
+  ],
+  "train_episodes": 144,
+  "train_transitions": 576
+}
