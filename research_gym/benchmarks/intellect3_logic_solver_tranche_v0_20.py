@@ -1244,6 +1244,15 @@ def _solve_conditional_operations(question: str, payload: str) -> str:
     return result
 
 
+def _solve_named_conditional_reverse(question: str, payload: str) -> str:
+    condition = _text_value(question, "Condition Type", "condition_type").lower()
+    met = _text_value(question, "Operation if Condition Met", "operation_if_condition_met").lower()
+    unmet = _text_value(question, "Operation if Condition Not Met", "operation_if_condition_not_met").lower()
+    applies = condition == "even_length" and len(payload) % 2 == 0 or condition == "odd_length" and len(payload) % 2 == 1
+    operation = met if applies else unmet
+    return payload[::-1] if operation == "reverse" else payload
+
+
 def _solve_operation_pipeline(question: str, direction: str, payload: str) -> str:
     operations = list(_literal_after(question, ("Operations", "operations")))
     if direction == "decrypt":
@@ -1699,11 +1708,19 @@ def _solve_substitution_alphabet(question: str, direction: str, payload: str) ->
 
 
 def _solve_morse(question: str, direction: str, payload: str) -> str:
-    table = _literal_after(question, ("Morse Code Table", "morse_code_table", "morse_code_dict", "Morse Table", "morse_table"))
-    mapping = {str(k): str(v) for k, v in dict(table).items()}
+    try:
+        table = _literal_after(question, ("Morse Code Table", "morse_code_table", "morse_code_dict", "Morse Table", "morse_table"))
+        mapping = {str(k): str(v) for k, v in dict(table).items()}
+    except SolverError:
+        symbols = (
+            ".- -... -.-. -.. . ..-. --. .... .. .--- -.- .-.. -- -. "
+            "--- .--. --.- .-. ... - ..- ...- .-- -..- -.-- --.. "
+            "----- .---- ..--- ...-- ....- ..... -.... --... ---.. ----."
+        ).split()
+        mapping = dict(zip(string.ascii_uppercase + string.digits, symbols))
     if direction == "encrypt":
         separator = "/" if "separate each morse code with '/'" in question.lower() else " "
-        return separator.join(mapping[char] for char in payload)
+        return separator.join(mapping[char] for char in payload.upper())
     inverse = {value: key for key, value in mapping.items()}
     separator = "/" if "/" in payload else " "
     return "".join(inverse[token] for token in payload.split(separator))
@@ -1777,7 +1794,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         or "shift both the row and column indices by" in lower
     ):
         return _solve_matrix_diagonal_shift(question, direction, payload)
-    if "operations:" in lower and "'type': 'insertion'" in lower and "'type': 'reverse'" in lower:
+    if "operations:" in lower and "'type': 'insertion'" in lower:
         return _solve_serialized_operations(question, direction, payload)
     if "swap_enabled" in lower and "caesar_key" in lower and "multiply_factor" in lower:
         return _solve_swap_caesar_scaled_ascii(question, direction, payload)
@@ -1789,6 +1806,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_alphabet_permutation(question, direction, payload)
     if "**operations**" in lower and "then_operation" in lower:
         return _solve_conditional_operations(question, payload)
+    if "condition type:" in lower and "operation if condition met:" in lower and "operation if condition not met:" in lower:
+        return _solve_named_conditional_reverse(question, payload)
     if "base_grid" in lower and "last row becomes the first row" in lower:
         return _solve_rotated_base_grid(question, direction, payload)
     if "8 girds" in lower and "grid 1" in lower:
@@ -1960,7 +1979,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_alternating_columnar(question, direction, payload)
     if "reel" in lower and ("cycl" in lower or "sequential" in lower or "reels:" in lower or re.search(r"(?im)^\s*Reel1\s*:", question)):
         return _solve_reels(question, direction, payload)
-    if "morse" in lower and ("table" in lower or "morse_code_dict" in lower):
+    if "morse" in lower and ("table" in lower or "morse_code_dict" in lower or "morse code dictionary" in lower):
         return _solve_morse(question, direction, payload)
     if "ascii" in lower and any(key in lower for key in ("matrix_key", "k_q_x")) and ("multiply" in lower or "x * k_q_x" in lower):
         return _solve_ascii_multiply(question, direction, payload)

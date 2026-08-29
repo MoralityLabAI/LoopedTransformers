@@ -1005,3 +1005,31 @@ def test_cipher_accepts_unquoted_substitution_matrix_string() -> None:
     decrypt_question = rule + '\n### Question:\nCiphertext: "BCD"'
     assert solve_cipher(encrypt_question) == "```python\n[['BCD']]\n```"
     assert solve_cipher(decrypt_question) == "```python\n[['ABC']]\n```"
+
+
+def test_cipher_uses_standard_morse_dictionary_when_not_serialized() -> None:
+    rule = "Morse code dictionary: Mapping each letter and number to Morse code."
+    encrypt_question = rule + '\n### Question:\nPlaintext: "AZ0"'
+    decrypt_question = rule + '\n### Question:\nCiphertext: ".- --.. -----"'
+    assert solve_cipher(encrypt_question) == "```python\n[['.- --.. -----']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['AZ0']]\n```"
+
+
+def test_cipher_applies_named_conditional_reverse() -> None:
+    rule = """
+Condition Type: even_length
+Operation if Condition Met: none
+Operation if Condition Not Met: reverse
+"""
+    odd_question = rule + '\n### Question:\nPlaintext: "ABC"'
+    even_question = rule + '\n### Question:\nPlaintext: "ABCD"'
+    assert solve_cipher(odd_question) == "```python\n[['CBA']]\n```"
+    assert solve_cipher(even_question) == "```python\n[['ABCD']]\n```"
+
+
+def test_cipher_executes_insertion_only_serialized_operations() -> None:
+    rule = "operations: [{'type': 'insertion', 'char': 'X', 'index': 0}, {'type': 'insertion', 'char': 'Z', 'index': 2}]"
+    encrypt_question = rule + '\n### Question:\nPlaintext: "AB"'
+    decrypt_question = rule + '\n### Question:\nCiphertext: "XAZB"'
+    assert solve_cipher(encrypt_question) == "```python\n[['XAZB']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['AB']]\n```"
