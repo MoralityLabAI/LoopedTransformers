@@ -383,6 +383,13 @@ def _solve_reels(question: str, direction: str, payload: str) -> str:
     return "".join(out)
 
 
+def _solve_reel_shift(question: str, direction: str, payload: str) -> str:
+    shift = _number(question, "shift_key", "Shift Key")
+    if direction == "encrypt":
+        return _caesar(_solve_reels(question, "encrypt", payload), shift)
+    return _solve_reels(question, "decrypt", _caesar(payload, -shift))
+
+
 def _solve_grids(question: str, direction: str, payload: str) -> str:
     values = _literal_after(question, ("grids", "Grids"))
     if values and isinstance(values, list) and isinstance(values[0], list) and values[0] and isinstance(values[0][0], str):
@@ -793,7 +800,10 @@ def _solve_header_coordinates(question: str, direction: str, payload: str) -> st
 
 
 def _solve_polybius_mapping(question: str, direction: str, payload: str) -> str:
-    mapping = {str(key): str(value) for key, value in dict(_literal_after(question, ("Polybius Square",))).items()}
+    mapping = {
+        str(key): str(value)
+        for key, value in dict(_literal_after(question, ("Polybius Square", "polybius_square"))).items()
+    }
     mapping["O"] = "66"
     if direction == "encrypt":
         return "".join(mapping[char] for char in payload)
@@ -1339,7 +1349,15 @@ def _solve_substitution_alphabet(question: str, direction: str, payload: str) ->
         standard = _text_value(question, "Standard Alphabet", "standard_alphabet")
     except SolverError:
         pass
-    cipher = _text_value(question, "Substitution Alphabet", "substitution_alphabet", "Substitution Key", "substitution_key", "Reversed Alphabet", "reversed_alphabet", "Cipher Alphabet", "cipher_alphabet")
+    concrete_tables = re.findall(
+        r"(?im)^\s*-?\s*substitution[_ ]table\s*:\s*['\"]?([A-Za-z]{26})['\"]?(?:\s|$)",
+        question,
+    )
+    cipher = concrete_tables[-1] if concrete_tables else _text_value(
+        question, "Substitution Alphabet", "substitution_alphabet", "Substitution Key", "substitution_key",
+        "Reversed Alphabet", "reversed_alphabet", "Cipher Alphabet", "cipher_alphabet",
+        "Substitution Table", "substitution_table",
+    )
     mapping = dict(zip(standard, cipher))
     return _substitute(payload, mapping, direction == "decrypt")
 
@@ -1358,6 +1376,14 @@ def _solve_morse(question: str, direction: str, payload: str) -> str:
 def _generic_string_rule(question: str, direction: str, payload: str) -> str:
     lower = question.lower()
     encrypt = direction == "encrypt"
+    if "reel_shift" in lower and "shift_key" in lower:
+        return _solve_reel_shift(question, direction, payload)
+    if ("polybius_square" in lower or "polybius square" in lower) and re.search(
+        r"(?is)polybius[_ ]square\s*:\s*\{", question
+    ):
+        return _solve_polybius_mapping(question, direction, payload)
+    if re.search(r"(?im)^\s*-?\s*substitution[_ ]table\s*:\s*['\"]?[A-Za-z]{26}", question):
+        return _solve_substitution_alphabet(question, direction, payload)
     if "standard_alphabet" in lower and "reversed_alphabet" in lower and "substitution_alphabet" in lower and "shift forward" in lower:
         return _solve_reverse_shift_alphabet(question, direction, payload)
     if "method: elements_counting" in lower and "hexadecimal count" in lower:

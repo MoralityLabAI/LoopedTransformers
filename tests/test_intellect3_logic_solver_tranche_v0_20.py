@@ -282,6 +282,37 @@ Plaintext: "KHOED"
     assert solve_cipher(question) == "```python\n[['DGFAXGXVDA']]\n```"
 
 
+def test_cipher_compiles_underscore_polybius_dictionary() -> None:
+    question = """
+- polybius_square: {'R': '11', 'T': '12', 'V': '24', 'H': '25', 'A': '33', 'B': '35', 'Q': '42', 'C': '22', 'D': '54'}
+### Question:
+Plaintext: "VBHDCAQTR"
+"""
+    assert solve_cipher(question) == "```python\n[['243525542233421211']]\n```"
+
+
+def test_cipher_prefers_concrete_substitution_table_context() -> None:
+    question = """
+- substitution_table: PEYXMDHSJZNKACILBQTUWROGFV (provided in CONTEXT)
+### Question:
+Context:
+cipher_type: substitution
+substitution_table: PEYXMDHSJZNKACILBQTUWROGFV
+Ciphertext: "EJVVQSVFORJQ"
+"""
+    assert solve_cipher(question) == "```python\n[['BIZZRHZYWVIR']]\n```"
+
+
+def test_cipher_compiles_reel_then_caesar_shift_pipeline() -> None:
+    question = """
+{"cipher_type": "reel_shift", "reels": ['YJTIBGMKEHOUZLCWRNVFXQADSP', 'XYSPQORKMATJEGCZIDFULHBNWV', 'OIEWCLJRTSXGHQABKZFDYMVPNU', 'JLSNZIMFQBWGEDYAOXCKHUPRTV', 'XBAGDLZWMEUHRJPNTQIYKSOVFC', 'MIOCULYJTFEAQRWPDHGKBZNVSX'], "shift_key": 9}
+- Reverse Caesar Shift Transposition, then Reverse Reel Substitution.
+### Question:
+Ciphertext: "JURBUPZKIVBOWUVRDUBF"
+"""
+    assert solve_cipher(question) == "```python\n[['QUOLDHXHKIKTRUYZEUDN']]\n```"
+
+
 def test_cipher_unwraps_context_tuple_matrix() -> None:
     question = '- Substitution Matrix: ACLEVQOHTURXJSMIWDGNBKFZPY\n"substitution_matrix": "ACLEVQOHTURXJSMIWDGNBKFZPY",'
     assert _solve_matrix_substitution(question, "encrypt", "ABC") == "ACL"
