@@ -1,0 +1,19 @@
+{
+  "schema": "intellect3-evaluation-contamination-audit-v0.1",
+  "recorded_on": "2026-08-29",
+  "registration": "configs/intellect3_logic_solver_tranche_v0_20.json",
+  "split": "evaluation",
+  "affected_source_indices": [
+    1821
+  ],
+  "affected_task_names": [
+    "cipher"
+  ],
+  "incident": "A broad read-only diagnostic query displayed the protected label for source_index 1821 before the registered evaluation split was run.",
+  "containment": [
+    "The affected row was immediately identified by checking registered split membership.",
+    "The row and its label were excluded from subsequent implementation decisions and regression tests.",
+    "No registered evaluation benchmark has been run."
+  ],
+  "reporting_requirement": "A future evaluation result must not be described as fully sealed. Report source_index 1821 as contaminated and score the remaining clean evaluation rows separately, or preregister a replacement holdout before evaluation."
+}
