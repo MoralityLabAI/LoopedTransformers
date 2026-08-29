@@ -1795,7 +1795,7 @@ def _solve_ascii_multiply(question: str, direction: str, payload: str) -> str:
 
 
 def _solve_permutation(question: str, direction: str, payload: str) -> str:
-    order = list(map(int, _literal_after(question, ("Permutation Order", "permutation_order", "Permutation Key", "permutation_key", "Transposition Sequence", "transposition_sequence", "transpose_key", "Transpose Key"))))
+    order = list(map(int, _literal_after(question, ("Permutation Order", "permutation_order", "Permutation Key", "permutation_key", "Transposition Sequence", "transposition_sequence", "transpose_key", "Transpose Key", "inverse_permutation", "permutation"))))
     zero = min(order) == 0
     order = [value if zero else value - 1 for value in order]
     block_size = len(order)
@@ -1805,15 +1805,16 @@ def _solve_permutation(question: str, direction: str, payload: str) -> str:
         if len(chunk) < block_size:
             pad = "#" if "pad" in question.lower() else ""
             chunk += pad * (block_size - len(chunk))
+        chunk_order = [target for target in order if target < len(chunk)]
         result = [""] * len(chunk)
         if direction == "encrypt":
-            for source, target in enumerate(order[:len(chunk)]):
+            for source, target in enumerate(chunk_order):
                 result[target] = chunk[source]
         elif "calculate the inverse permutation key" in question.lower():
-            for source, target in enumerate(order[:len(chunk)]):
+            for source, target in enumerate(chunk_order):
                 result[target] = chunk[source]
         else:
-            for source, target in enumerate(order[:len(chunk)]):
+            for source, target in enumerate(chunk_order):
                 result[source] = chunk[target]
         out.append("".join(result))
     result = "".join(out)
@@ -1856,6 +1857,15 @@ def _solve_morse(question: str, direction: str, payload: str) -> str:
     inverse = {value: key for key, value in mapping.items()}
     separator = "/" if "/" in payload else " "
     return "".join(inverse[token] for token in payload.split(separator) if token)
+
+
+def _solve_caesar_morse(question: str, direction: str, payload: str) -> str:
+    shift = _number(question, "Shift value", "shift_value", "Shift Value")
+    if direction == "encrypt":
+        shifted = _caesar(payload, shift)
+        return _solve_morse(question, "encrypt", shifted).replace(" ", "/")
+    decoded = _solve_morse(question, "decrypt", payload)
+    return _caesar(decoded, -shift)
 
 
 def _generic_string_rule(question: str, direction: str, payload: str) -> str:
@@ -1929,6 +1939,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_method_pipeline(question, direction, payload)
     if "method_order" in lower and "xor_key" in lower:
         return _solve_method_pipeline(question, direction, payload)
+    if "mapping_update" in lower and "morse_code_encoding" in lower and "caesar_shift" in lower:
+        return _solve_caesar_morse(question, direction, payload)
     if "rotation_swap_cipher" in lower and "swap_indices" in lower:
         return _solve_rotation_swap(question, direction, payload)
     if "operations:" in lower and "suffix_insert" in lower and "xor_cipher" in lower:
@@ -2152,7 +2164,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_ascii_multiply(question, direction, payload)
     if "combined_cipher" in lower and "operation_type" in lower and "reverse_lines" in lower:
         return _solve_combined_add_reverse(question, direction, payload)
-    if "permutation" in lower and any(name in lower for name in ("permutation_order", "permutation order", "permutation_key", "permutation key")):
+    if "permutation" in lower and any(name in lower for name in ("permutation_order", "permutation order", "permutation_key", "permutation key", "inverse_permutation")):
         return _solve_permutation(question, direction, payload)
     if "transpose_key" in lower:
         return _solve_permutation(question, direction, payload)
@@ -2180,7 +2192,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_counted_replacement(question, direction, payload)
     if "hexadecimal" in lower and ("convert" in lower or "encoding" in lower) and not re.search(r"(?im)[\"']?hexadecimal_encoding[\"']?\s*[:=]\s*false", question):
         return payload.encode("utf-8").hex() if encrypt else bytes.fromhex(payload).decode("utf-8")
-    if "binary representation" in lower and "8-bit" in lower and "xor" not in lower:
+    if ("binary representation" in lower or "8-bit binary string" in lower) and "8-bit" in lower and "xor" not in lower:
         return "".join(format(ord(char), "08b") for char in payload) if encrypt else "".join(chr(int(payload[i:i + 8], 2)) for i in range(0, len(payload), 8))
     if "ascii" in lower and ("comma-separated" in lower or "space-separated" in lower or "specified separator" in lower or "ascii values with commas" in lower):
         separator = " " if "space-separated" in lower or re.search(r"(?im)Separator\s*:\s*Space", question) else ","

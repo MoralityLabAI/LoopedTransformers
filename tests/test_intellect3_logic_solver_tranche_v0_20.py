@@ -1439,3 +1439,33 @@ def test_cipher_dispatches_named_index_coordinate_transpose() -> None:
 Plaintext: "COEOAYXWIOQ"
 """
     assert solve_cipher(rule) == "```python\n[['AXEXCZOSFXK']]\n```"
+
+
+def test_cipher_dispatches_ascii_8bit_binary_string_wording() -> None:
+    rule = "Convert each character to an 8-bit binary string using ASCII."
+    decrypt_question = rule + '\n### Question:\nEncrypted data: "010010000100001101001000010011010101001001001110"'
+    encrypt_question = rule + '\n### Question:\nNon-encrypted data: "HCHMRN"'
+    assert solve_cipher(decrypt_question) == "```python\n[['HCHMRN']]\n```"
+    assert solve_cipher(encrypt_question) == "```python\n[['010010000100001101001000010011010101001001001110']]\n```"
+
+
+def test_cipher_applies_permutation_to_partial_final_block() -> None:
+    rule = "permutation: ['0', '2', '1', '3']\ninverse_permutation: ['0', '2', '1', '3']"
+    encrypt_question = rule + '\n### Question:\nPlaintext: "QRFNSL"'
+    decrypt_question = rule + '\n### Question:\nCiphertext: "QFRNSL"'
+    assert solve_cipher(encrypt_question) == "```python\n[['QFRNSL']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['QRFNSL']]\n```"
+
+
+def test_cipher_composes_caesar_shift_with_morse_encoding() -> None:
+    rule = """
+- Encryption methods: ['mapping_update', 'morse_code_encoding']
+- Mapping update type: caesar_shift
+- Shift value: 18
+- Morse code table: {'A': '.-', 'B': '-...', 'C': '-.-.', 'D': '-..', 'E': '.', 'F': '..-.', 'G': '--.', 'H': '....', 'I': '..', 'J': '.---', 'K': '-.-', 'L': '.-..', 'M': '--', 'N': '-.', 'O': '---', 'P': '.--.', 'Q': '--.-', 'R': '.-.', 'S': '...', 'T': '-', 'U': '..-', 'V': '...-', 'W': '.--', 'X': '-..-', 'Y': '-.--', 'Z': '--..'}
+- Use '/' to separate morse code for each character.
+"""
+    encrypt_question = rule + '\n### Question:\nPlaintext: "WMEQFKOGIQ"'
+    decrypt_question = rule + '\n### Question:\nCiphertext: "---/./.--/../-..-/-.-./--./-.--/.-/.."'
+    assert solve_cipher(encrypt_question) == "```python\n[['---/./.--/../-..-/-.-./--./-.--/.-/..']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['WMEQFKOGIQ']]\n```"
