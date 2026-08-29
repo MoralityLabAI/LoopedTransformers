@@ -694,7 +694,7 @@ def _solve_keyword_shift(question: str, direction: str, payload: str) -> str:
 def _solve_modular_exponent(question: str, payload: str) -> str:
     exponent = _number(question, "Encryption exponent (e)", "e")
     modulus = _number(question, "Modulus (n)", "n")
-    if "," in payload and all(part.strip().isdigit() for part in payload.split(",")):
+    if all(part.strip().isdigit() for part in payload.split(",")):
         return "".join(chr(pow(int(value), exponent, modulus)) for value in payload.split(","))
     return ",".join(str(pow(ord(char), exponent, modulus)) for char in payload)
 
@@ -935,9 +935,65 @@ def _solve_dictionary_substitution(question: str, direction: str, payload: str) 
     return _substitute(payload, mapping, direction == "decrypt")
 
 
+def _solve_conditional_operations(question: str, payload: str) -> str:
+    operations = _literal_after(question, ("Operations", "operations"))
+    result = payload
+    for operation in operations:
+        if operation.get("type") != "conditional":
+            continue
+        condition = str(operation.get("condition", ""))
+        applies = condition == "odd_length" and len(result) % 2 == 1 or condition == "even_length" and len(result) % 2 == 0
+        nested = operation.get("then_operation", {})
+        if applies and nested.get("type") == "swap":
+            left, right = (int(value) for value in nested["indices"])
+            chars = list(result)
+            chars[left], chars[right] = chars[right], chars[left]
+            result = "".join(chars)
+    return result
+
+
+def _solve_rotated_base_grid(question: str, direction: str, payload: str) -> str:
+    base = [[str(cell) for cell in row] for row in _literal_after(question, ("base_grid", "Base Grid"))]
+    grids = []
+    current = base
+    for _ in range(8):
+        grids.append(current)
+        current = [current[-1]] + current[:-1]
+    delta = 1 if direction == "encrypt" else -1
+    out = []
+    for index, char in enumerate(payload):
+        grid = grids[(index // 5) % len(grids)]
+        row, col = next((r, c) for r, values in enumerate(grid) for c, value in enumerate(values) if value == char)
+        out.append(grid[(row + delta) % 5][(col + delta) % 5])
+    return "".join(out)
+
+
+def _solve_inline_grid_sequence(question: str, direction: str, payload: str) -> str:
+    start = question.lower().find("- grids:")
+    end = question.lower().find("- alphabet:", start)
+    section = question[start:end if end >= 0 else len(question)]
+    body = section.split(":", 1)[1].strip() if ":" in section else ""
+    try:
+        grids = list(ast.literal_eval("[" + body + "]"))
+    except Exception:
+        grids = []
+    if not grids:
+        raise SolverError("Cipher inline grid sequence not found")
+    delta = 1 if direction == "encrypt" else -1
+    out = []
+    for index, char in enumerate(payload):
+        if char == "J":
+            out.append(char)
+            continue
+        grid = grids[(index // 5) % len(grids)]
+        row, col = next((r, c) for r, values in enumerate(grid) for c, value in enumerate(values) if value == char)
+        out.append(grid[(row + delta) % len(grid)][(col + delta) % len(grid[row])])
+    return "".join(out)
+
+
 def _solve_binary_affixes(question: str, direction: str, payload: str) -> str:
-    prefix = _text_value(question, "Prefix for even index characters", "prefix_even")
-    suffix = _text_value(question, "Suffix for odd index characters", "suffix_odd")
+    prefix = _text_value(question, "Prefix for even index characters", "Prefix for even index", "prefix_even")
+    suffix = _text_value(question, "Suffix for odd index characters", "Suffix for odd index", "suffix_odd")
     if direction == "encrypt":
         chunks = []
         for index, char in enumerate(payload):
@@ -1037,6 +1093,18 @@ def _solve_morse(question: str, direction: str, payload: str) -> str:
 def _generic_string_rule(question: str, direction: str, payload: str) -> str:
     lower = question.lower()
     encrypt = direction == "encrypt"
+    if "**operations**" in lower and "then_operation" in lower:
+        return _solve_conditional_operations(question, payload)
+    if "base_grid" in lower and "last row becomes the first row" in lower:
+        return _solve_rotated_base_grid(question, direction, payload)
+    if "8 girds" in lower and "grid 1" in lower:
+        return _solve_text_grids(question, direction, payload)
+    if "grid cipher with a sequence of 8 grids" in lower:
+        return _solve_inline_grid_sequence(question, direction, payload)
+    if "grids:" in lower and "shifted one step down and one step right" in lower:
+        return _solve_grids(question, direction, payload)
+    if "grid 1:" in lower and "shifted by one row and one column" in lower:
+        return _solve_grid_pattern(question, direction, payload)
     if "methods: ['mapping', 'elements_decompose', 'elements_swap']" in lower:
         return _solve_mapping_reverse_swap(question, direction, payload)
     if "shift value as the length of the key" in lower:
@@ -1075,7 +1143,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_rotation_modification(question, direction, payload)
     if "permutation table" in lower and "8-bit binary" in lower and "xor" in lower:
         return _solve_binary_xor_permutation(question, direction, payload)
-    if "prefix for even index characters" in lower and "suffix for odd index characters" in lower:
+    if ("prefix for even index characters" in lower or "prefix for even index" in lower) and ("suffix for odd index characters" in lower or "suffix for odd index" in lower):
         return _solve_binary_affixes(question, direction, payload)
     if "binary" in lower and "substitution_key" in lower and "'0': 'x'" in lower:
         return _solve_binary_symbol_substitution(question, direction, payload)
@@ -1105,7 +1173,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_row_transposition(question, direction, payload)
     if "keyword permutation" in lower and "shift cipher" in lower:
         return _solve_keyword_shift(question, direction, payload)
-    if "cipher_type: rsa" in lower or "encryption exponent (e)" in lower and "modulus (n)" in lower or "c = p^e mod n" in lower or "pow(x, e, n)" in lower:
+    if "cipher_type: rsa" in lower or "encryption exponent (e)" in lower and "modulus (n)" in lower or "c = p^e mod n" in lower or "pow(x, e, n)" in lower or "y = (x^e) mod n" in lower:
         return _solve_modular_exponent(question, payload)
     if "elements_reverse" in lower and "elements_insertion" in lower:
         return _solve_reverse_insert(question, direction, payload)
@@ -1125,6 +1193,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         or "caesar cipher with a shift of" in lower
         or "method: modification" in lower and "modulo 26" in lower
         or "shift each letter of the plaintext forward by the shift value" in lower
+        or "operation: add" in lower and "add the shift value" in lower
     )
     if simple_caesar:
         try:
