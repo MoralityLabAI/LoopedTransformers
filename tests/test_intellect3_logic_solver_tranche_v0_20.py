@@ -1,8 +1,11 @@
 from research_gym.benchmarks.intellect3_logic_solver_tranche_v0_20 import (
     _solve_alternating_columnar,
     _solve_elements_deletion,
+    _solve_header_coordinates,
     _solve_matrix_substitution,
     _solve_permutation_xor_hex,
+    _solve_positional_ascii,
+    _solve_random_ascii,
     solve_cipher,
 )
 
@@ -72,3 +75,51 @@ def test_cipher_prefers_coordinate_transpose_over_coordinate_encoding() -> None:
 Ciphertext: "DZA"
 """
     assert solve_cipher(question) == "```python\n[['OEI']]\n```"
+
+
+def test_cipher_parses_bold_markdown_parameter() -> None:
+    question = '**Shift Value:** 8\nCaesar Cipher\n### Question:\nCiphertext: "B"'
+    assert solve_cipher(question) == "```python\n[['T']]\n```"
+
+
+def test_cipher_accepts_caesar_rotation_amount() -> None:
+    question = '**Cipher Type:** Caesar Cipher\n- Rotation Amount: 7\n### Question:\nCiphertext: "C"'
+    assert solve_cipher(question) == "```python\n[['V']]\n```"
+
+
+def test_cipher_applies_positional_ascii_changes() -> None:
+    question = "- even_position_value: 10\n- odd_position_value: 5"
+    encrypted = _solve_positional_ascii(question, "encrypt", "UAIUA")
+    assert encrypted == "_<SPK"
+    assert _solve_positional_ascii(question, "decrypt", encrypted) == "UAIUA"
+
+
+def test_cipher_random_ascii_respects_inactive_threshold() -> None:
+    question = """
+- use_permutation: True
+- permutation_key: ['3', '6', '4', '8', '9', '1', '0', '2', '7', '5']
+- permutation_threshold: 12
+- shift_value: 0
+- use_ascii_adjustment: False
+"""
+    assert _solve_random_ascii(question, "encrypt", "BSCWFBTAOJ") == "BSCWFBTAOJ"
+
+
+def test_cipher_decodes_header_coordinate_pairs() -> None:
+    question = """
+grid: ["['M', 'Z', 'S', 'D', 'P']", "['K', 'N', 'F', 'L', 'Q']", "['G', 'A', 'O', 'X', 'U']", "['W', 'R', 'Y', 'V', 'C']", "['B', 'T', 'E', 'H', 'I']"]
+row_headers: ['M', 'K', 'G', 'W', 'B']
+col_bottoms: ['P', 'Q', 'U', 'C', 'I']
+"""
+    assert _solve_header_coordinates(question, "decrypt", "BIMPGIKUGIMPKI") == "IMUFUMQ"
+
+
+def test_cipher_applies_named_rotation_before_reverse() -> None:
+    question = """
+- Steps: ['elements_rotation', 'elements_reverse']
+- Rotation Direction: right
+- Rotation Amount: 4
+### Question:
+Non Encrypted Data: "sRflRPmu"
+"""
+    assert solve_cipher(question) == "```python\n[['lfRsumPR']]\n```"

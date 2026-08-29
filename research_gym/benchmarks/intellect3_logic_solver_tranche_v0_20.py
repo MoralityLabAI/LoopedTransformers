@@ -36,7 +36,7 @@ def _question_payload(question: str) -> tuple[str, str]:
 
 def _number(question: str, *names: str, default: int | None = None) -> int:
     for name in names:
-        match = re.search(rf"(?im)(?:^|[-* ]+)['\"]?{re.escape(name)}['\"]?\s*[:=]\s*(-?\d+)", question)
+        match = re.search(rf"(?im)(?:^|[-* ]+)['\"]?{re.escape(name)}['\"]?(?:[*_]+)?\s*[:=]\s*(?:[*_]+)?\s*(-?\d+)", question)
         if match:
             return int(match.group(1))
     if default is not None:
@@ -46,10 +46,10 @@ def _number(question: str, *names: str, default: int | None = None) -> int:
 
 def _text_value(question: str, *names: str) -> str:
     for name in names:
-        match = re.search(rf"(?im)(?:^|[-* ]+)['\"]?{re.escape(name)}['\"]?\s*[:=]\s*['\"]([^'\"\r\n]+)['\"]", question)
+        match = re.search(rf"(?im)(?:^|[-* ]+)['\"]?{re.escape(name)}['\"]?(?:[*_]+)?\s*[:=]\s*(?:[*_]+)?\s*['\"]([^'\"\r\n]+)['\"]", question)
         if match:
             return match.group(1)
-        match = re.search(rf"(?im)(?:^|[-* ]+){re.escape(name)}\s*:\s*([^\r\n]+)", question)
+        match = re.search(rf"(?im)(?:^|[-* ]+){re.escape(name)}(?:[*_]+)?\s*:\s*(?:[*_]+)?\s*([^\r\n]+)", question)
         if match:
             return match.group(1).strip().strip("'\"")
     raise SolverError(f"Cipher text parameter not found: {names}")
@@ -57,7 +57,7 @@ def _text_value(question: str, *names: str) -> str:
 
 def _literal_after(question: str, names: tuple[str, ...]) -> object:
     for name in names:
-        for match in re.finditer(rf"(?im)[\"']?{re.escape(name)}[\"']?\s*[:=]\s*", question):
+        for match in re.finditer(rf"(?im)[\"']?{re.escape(name)}[\"']?(?:[*_]+)?\s*[:=]\s*(?:[*_]+)?\s*", question):
             start = match.end()
             suffix = question[start:].lstrip()
             if suffix.startswith("- "):
@@ -585,6 +585,53 @@ def _solve_elements_deletion(question: str, direction: str, payload: str) -> str
     return "".join(result)
 
 
+def _solve_positional_ascii(question: str, direction: str, payload: str) -> str:
+    even_value = _number(question, "even_position_value", "Even Position Value")
+    odd_value = _number(question, "odd_position_value", "Odd Position Value")
+    sign = 1 if direction == "encrypt" else -1
+    return "".join(
+        chr(ord(char) + sign * (even_value if index % 2 == 0 else -odd_value))
+        for index, char in enumerate(payload)
+    )
+
+
+def _solve_random_ascii(question: str, direction: str, payload: str) -> str:
+    use_permutation = bool(re.search(r"(?im)use_permutation\s*:\s*True", question))
+    threshold = _number(question, "permutation_threshold", default=len(payload))
+    shift = _number(question, "shift_value", default=0)
+    use_adjustment = bool(re.search(r"(?im)use_ascii_adjustment\s*:\s*True", question))
+    adjustment = _number(question, "ascii_adjustment_value", default=0) if use_adjustment else 0
+    values = [ord(char) for char in payload]
+    order = [int(value) for value in _literal_after(question, ("permutation_key", "Permutation Key"))]
+    if direction == "encrypt":
+        if use_permutation and len(values) > threshold and len(order) == len(values):
+            values = [values[index] for index in order]
+        values = [value + shift + adjustment for value in values]
+    else:
+        values = [value - adjustment - shift for value in values]
+        if use_permutation and len(values) > threshold and len(order) == len(values):
+            restored = [0] * len(values)
+            for target, source in enumerate(order):
+                restored[source] = values[target]
+            values = restored
+    return "".join(chr(value) for value in values)
+
+
+def _solve_header_coordinates(question: str, direction: str, payload: str) -> str:
+    matrix = _matrix(question)
+    row_headers = [str(value) for value in _literal_after(question, ("row_headers", "Row Headers"))]
+    col_bottoms = [str(value) for value in _literal_after(question, ("col_bottoms", "Column Bottoms"))]
+    if direction == "encrypt":
+        encoded = []
+        for char in payload:
+            row, col = next((r, c) for r, values in enumerate(matrix) for c, value in enumerate(values) if value == char)
+            encoded.extend((row_headers[row], col_bottoms[col]))
+        return "".join(encoded)
+    if len(payload) % 2:
+        raise SolverError("Cipher header-coordinate payload has odd length")
+    return "".join(matrix[row_headers.index(payload[index])][col_bottoms.index(payload[index + 1])] for index in range(0, len(payload), 2))
+
+
 def _solve_binary_affixes(question: str, direction: str, payload: str) -> str:
     prefix = _text_value(question, "Prefix for even index characters", "prefix_even")
     suffix = _text_value(question, "Suffix for odd index characters", "suffix_odd")
@@ -705,7 +752,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_reverse_shift_substitution(question, direction, payload)
     if "substitution_shift" in lower:
         return _solve_substitution_shift(question, direction, payload)
-    if "keyword" in lower and "unique keyword characters" in lower:
+    if "keyword" in lower and ("unique keyword characters" in lower or "generate a substitution key" in lower and "remaining letters" in lower):
         return _solve_keyword_alphabet(question, direction, payload)
     if "row_shift" in lower and "col_shift" in lower and "substitution_matrix" in lower:
         return _solve_matrix_shift(question, direction, payload)
@@ -713,6 +760,26 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_matrix_substitution(question, direction, payload)
     if "elements_deletion" in lower or "deletion indices" in lower and "deleted elements" in lower:
         return _solve_elements_deletion(question, direction, payload)
+    if "positional_conditional_cipher" in lower:
+        return _solve_positional_ascii(question, direction, payload)
+    if "cipher_name: randomcipher" in lower:
+        return _solve_random_ascii(question, direction, payload)
+    if "row_headers" in lower and "col_bottoms" in lower:
+        return _solve_header_coordinates(question, direction, payload)
+    simple_caesar = (
+        "cipher type:" in lower and "caesar cipher" in lower
+        or "caesar cipher with a shift of" in lower
+        or "method: modification" in lower and "modulo 26" in lower
+    )
+    if simple_caesar:
+        try:
+            shift = _number(question, "Shift Value", "shift_value", "Rotation Amount", "rotation_amount", "Shift", "shift")
+        except SolverError:
+            match = re.search(r"(?i)shift of\s+(\d+)", question)
+            if not match:
+                raise
+            shift = int(match.group(1))
+        return _caesar(payload, shift if encrypt else -shift)
     if "multitap" in lower:
         return _solve_multitap(direction, payload)
     if "cipher_methods" in lower and "duplicate" in lower and "hexadecimal_encoding" in lower and "elements_rearrangement" in lower:
@@ -752,6 +819,9 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_permutation(question, direction, payload)
     if "transpose_key" in lower:
         return _solve_permutation(question, direction, payload)
+    if "substitution_key" in lower and re.search(r"(?im)substitution_key\s*:\s*-?\d+", question):
+        shift = _number(question, "substitution_key")
+        return _caesar(payload, shift if encrypt else -shift)
     if any(name in lower for name in ("substitution alphabet", "substitution_alphabet", "substitution key", "substitution_key", "reversed alphabet", "reversed_alphabet")):
         return _solve_substitution_alphabet(question, direction, payload)
     if "keyword" in lower and ("corresponding" in lower or "repeated" in lower) and "shift" in lower:
@@ -805,7 +875,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         for index in range(0, len(chars) - 1, 2):
             chars[index], chars[index + 1] = chars[index + 1], chars[index]
         result = "".join(chars)
-    if "rotate" in lower and ("plaintext" in lower or "input string" in lower or "elements" in lower):
+    if ("rotate" in lower or "rotation" in lower) and ("plaintext" in lower or "input string" in lower or "elements" in lower):
         try:
             amount = _number(question, "rotation_shift", "rotation_amount", "Rotation Amount", "rotation amount", "amount", "shift_value")
             directions = re.findall(r'(?im)rotation_direction[\"\']?\s*[:=]\s*[\"\']?(left|right)', question)
@@ -813,7 +883,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
             result = _rotate(result, amount, left=(visible_left == encrypt))
         except SolverError:
             pass
-    if "reverse" in lower and any(phrase in lower for phrase in ("reverse the plaintext", "reverse the order of characters", "reverse the order of letters", "reverse the non encrypted data", "rearrangement_method: reverse", "rearrangement_type")):
+    if "reverse" in lower and any(phrase in lower for phrase in ("reverse the plaintext", "reverse the order of characters", "reverse the order of letters", "reverse the non encrypted data", "rearrangement_method: reverse", "rearrangement_type", "elements_reverse")):
         result = result[::-1]
     if "sort the letters" in lower or "alphabetical order" in lower and "sort" in lower:
         if not encrypt:
