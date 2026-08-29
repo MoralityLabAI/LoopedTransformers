@@ -1362,7 +1362,7 @@ def _solve_operation_pipeline(question: str, direction: str, payload: str) -> st
 
 
 def _solve_method_pipeline(question: str, direction: str, payload: str) -> str:
-    methods = [str(value) for value in _literal_after(question, ("methods", "Methods"))]
+    methods = [str(value) for value in _literal_after(question, ("methods", "Methods", "method_order", "Method Order"))]
     if direction == "decrypt":
         methods.reverse()
     result = payload
@@ -1381,6 +1381,22 @@ def _solve_method_pipeline(question: str, direction: str, payload: str) -> str:
             key = _number(question, "xor_key", "XOR Key")
             result = "".join(chr(ord(char) ^ key) for char in result)
     return result
+
+
+def _solve_rotation_swap(question: str, direction: str, payload: str) -> str:
+    amount = _number(question, "rotation_amount", "Rotation Amount")
+    raw_pairs = _literal_after(question, ("swap_indices", "Swap Indices"))
+    pairs = [ast.literal_eval(value) if isinstance(value, str) else value for value in raw_pairs]
+
+    def swap(text: str, values: list[object]) -> str:
+        chars = list(text)
+        for left, right in values:
+            chars[int(left)], chars[int(right)] = chars[int(right)], chars[int(left)]
+        return "".join(chars)
+
+    if direction == "encrypt":
+        return swap(_rotate(payload, -amount, left=True), pairs)
+    return _rotate(swap(payload, list(reversed(pairs))), amount, left=True)
 
 
 def _solve_swap_xor_text(question: str, direction: str, payload: str) -> str:
@@ -1860,7 +1876,10 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_ascii_shift_rearrangement(question, direction, payload)
     if "context: matrix_key" in lower and re.fullmatch(r"\d+(?:,\d+)+", payload):
         return _solve_ascii_multiply(question, direction, payload)
-    if "collect all row indices and column indices separately" in lower and "concatenate row indices and column indices" in lower:
+    if (
+        "collect all row indices and column indices separately" in lower
+        or "collect all row indices and then all column indices" in lower
+    ) and "concatenate row indices and column indices" in lower:
         return _solve_coordinate_fractionation(question, direction, payload)
     if "hexadecimal_encoding" in lower and "rearrangement_type" in lower and "rotation_amount" in lower:
         return _solve_hex_rotate_reverse(question, direction, payload)
@@ -1882,6 +1901,10 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_adfgvx_table(question, direction, payload)
     if "methods: ['swap', 'caesar_shift', 'xor']" in lower:
         return _solve_method_pipeline(question, direction, payload)
+    if "method_order" in lower and "xor_key" in lower:
+        return _solve_method_pipeline(question, direction, payload)
+    if "rotation_swap_cipher" in lower and "swap_indices" in lower:
+        return _solve_rotation_swap(question, direction, payload)
     if "operations:" in lower and "suffix_insert" in lower and "xor_cipher" in lower:
         return _solve_operation_pipeline(question, direction, payload)
     if "cipher_type: combinedcipher" in lower and "index_operation" in lower:

@@ -1301,3 +1301,30 @@ def test_cipher_accepts_underscore_named_conditional_reverse() -> None:
     even_question = rule + '\n### Question:\nCiphertext: "ABCD"'
     assert solve_cipher(odd_question) == "```python\n[['YAKAFIFQCYAAWFO']]\n```"
     assert solve_cipher(even_question) == "```python\n[['DCBA']]\n```"
+
+
+def test_cipher_composes_signed_rotation_then_index_swaps() -> None:
+    rule = "method: rotation_swap_cipher\nrotation_amount: -5\nswap_indices: ['(5, 8)']"
+    encrypt_question = rule + '\n### Question:\nPlaintext: "ZGFKTGYLFWI"'
+    decrypt_question = rule + '\n### Question:\nCiphertext: "GYLFWFZGIKT"'
+    assert solve_cipher(encrypt_question) == "```python\n[['GYLFWFZGIKT']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['ZGFKTGYLFWI']]\n```"
+
+
+def test_cipher_executes_raw_xor_method_order() -> None:
+    plaintext = "UWRLPSPBHELFH"
+    rule = "method_order: ['xor']\nxor_key: 14"
+    question = rule + f'\n### Question:\nPlaintext: "{plaintext}"'
+    expected = "".join(chr(ord(char) ^ 14) for char in plaintext)
+    assert solve_cipher(question) == f"```python\n[['{expected.replace(chr(92), chr(92) * 2)}']]\n```"
+
+
+def test_cipher_dispatches_collect_rows_then_columns_fractionation() -> None:
+    rule = """
+- Cipher Grid: [['U', 'B', 'I', 'L', 'A'], ['N', 'T', 'C', 'D', 'E'], ['F', 'G', 'H', 'K', 'M'], ['O', 'P', 'Q', 'R', 'S'], ['V', 'W', 'X', 'Y', 'Z']]
+- Collect all row indices and then all column indices.
+- Concatenate row indices and column indices.
+### Question:
+Plaintext: "XGOFPZH"
+"""
+    assert solve_cipher(rule) == "```python\n[['XQSHNBX']]\n```"
