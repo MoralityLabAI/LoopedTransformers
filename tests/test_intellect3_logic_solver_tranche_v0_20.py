@@ -1206,3 +1206,45 @@ def test_cipher_reads_substitution_dictionary_from_context_key() -> None:
     decrypt_question = rule + '\n### Question:\nCiphertext: "CAB"'
     assert solve_cipher(encrypt_question) == "```python\n[['CAB']]\n```"
     assert solve_cipher(decrypt_question) == "```python\n[['ABC']]\n```"
+
+
+def test_cipher_dispatches_descriptive_three_grid_representation() -> None:
+    rule = """
+- grid1: [['Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O'], ['P', 'A', 'S', 'D', 'F', 'G', 'H', 'J', 'K'], ['L', 'Z', 'X', 'C', 'V', 'B', 'N', 'M', '#']]
+- grid2: [['Q', 'W', 'E'], ['R', 'T', 'Y'], ['U', 'I', 'O'], ['P', 'A', 'S'], ['D', 'F', 'G'], ['H', 'J', 'K'], ['L', 'Z', 'X'], ['C', 'V', 'B'], ['N', 'M', '#']]
+- grid3: [['1', '2', '3'], ['4', '5', '6'], ['7', '8', '9']]
+- The encrypted representation of the pair concatenates the three coordinates.
+### Question:
+Plaintext: "UAEYOXTPV"
+"""
+    assert solve_cipher(rule) == "```python\n[['623231836413498898']]\n```"
+
+
+def test_cipher_composes_caesar_transposition_and_substitution() -> None:
+    rule = """
+- shift_value: -16
+- transposition_sequence: ['8', '5', '9', '1', '7', '0', '6', '3', '4', '2']
+- substitution_alphabet: FZWDQBHGJYAUKNLEOIPSTMXVRC
+- column_width: 10
+- Step 1: Caesar Shift
+- Step 2: Transposition
+- Step 3: Substitution
+"""
+    encrypt_question = rule + '\n### Question:\nPlaintext: "ZHSMIYUQYXQZBFHOPJEIVNRCNRNGEF"'
+    decrypt_question = rule + '\n### Question:\nCiphertext: "JJGIFYQXPWLRPYSFCEIULZEVOBVKVZ"'
+    assert solve_cipher(encrypt_question) == "```python\n[['JJGIFYQXPWLRPYSFCEIULZEVOBVKVZ']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['ZHSMIYUQYXQZBFHOPJEIVNRCNRNGEF']]\n```"
+
+
+def test_cipher_random_ascii_accepts_spaced_parameter_names() -> None:
+    rule = """
+- Cipher Name: RandomCipher
+- Use Permutation: True
+- Permutation Key: ['0', '9', '3', '5', '7', '1', '8', '2', '4', '6', '10']
+- Permutation Threshold: 13
+- Shift Value: -2
+- Use ASCII Adjustment: True
+- ASCII Adjustment Value: 2
+"""
+    question = rule + '\n### Question:\nCiphertext: "GENHNHVJAME"'
+    assert solve_cipher(question) == "```python\n[['GENHNHVJAME']]\n```"

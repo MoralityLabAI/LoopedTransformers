@@ -787,11 +787,11 @@ def _solve_positional_ascii(question: str, direction: str, payload: str) -> str:
 
 
 def _solve_random_ascii(question: str, direction: str, payload: str) -> str:
-    use_permutation = bool(re.search(r"(?im)use_permutation\s*:\s*True", question))
-    threshold = _number(question, "permutation_threshold", default=len(payload))
-    shift = _number(question, "shift_value", default=0)
-    use_adjustment = bool(re.search(r"(?im)use_ascii_adjustment\s*:\s*True", question))
-    adjustment = _number(question, "ascii_adjustment_value", default=0) if use_adjustment else 0
+    use_permutation = bool(re.search(r"(?im)use[_ ]permutation\s*:\s*True", question))
+    threshold = _number(question, "permutation_threshold", "Permutation Threshold", default=len(payload))
+    shift = _number(question, "shift_value", "Shift Value", default=0)
+    use_adjustment = bool(re.search(r"(?im)use[_ ]ascii[_ ]adjustment\s*:\s*True", question))
+    adjustment = _number(question, "ascii_adjustment_value", "ASCII Adjustment Value", default=0) if use_adjustment else 0
     values = [ord(char) for char in payload]
     order = []
     if use_permutation:
@@ -877,6 +877,38 @@ def _solve_row_transposition(question: str, direction: str, payload: str) -> str
             out.append("".join(restored))
     result = "".join(out)
     return result.rstrip("$") if direction == "decrypt" else result
+
+
+def _solve_caesar_transposition_substitution(question: str, direction: str, payload: str) -> str:
+    shift = _number(question, "shift_value", "Shift Value")
+    order = [
+        int(value)
+        for value in _literal_after(question, ("transposition_sequence", "Transposition Sequence"))
+    ]
+    width = _number(question, "column_width", "Column Width", default=len(order))
+    substitution = _text_value(question, "substitution_alphabet", "Substitution Alphabet")
+    standard = string.ascii_uppercase
+
+    def transpose(text: str, inverse: bool) -> str:
+        rows = [text[index:index + width] for index in range(0, len(text), width)]
+        out = []
+        for row in rows:
+            if inverse:
+                restored = [""] * len(row)
+                for target, source in enumerate(order[:len(row)]):
+                    restored[source] = row[target]
+                out.append("".join(restored))
+            else:
+                out.append("".join(row[source] for source in order if source < len(row)))
+        return "".join(out)
+
+    if direction == "encrypt":
+        shifted = _caesar(payload, shift)
+        transposed = transpose(shifted, False)
+        return _substitute(transposed, dict(zip(standard, substitution)), False)
+    unsubstituted = _substitute(payload, dict(zip(standard, substitution)), True)
+    restored = transpose(unsubstituted, True)
+    return _caesar(restored, -shift)
 
 
 def _solve_keyword_shift(question: str, direction: str, payload: str) -> str:
@@ -1963,8 +1995,10 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_elements_deletion(question, direction, payload)
     if "positional_conditional_cipher" in lower:
         return _solve_positional_ascii(question, direction, payload)
-    if "cipher_name: randomcipher" in lower:
+    if "cipher_name: randomcipher" in lower or "cipher name: randomcipher" in lower:
         return _solve_random_ascii(question, direction, payload)
+    if "transposition_sequence" in lower and "substitution_alphabet" in lower and "column_width" in lower and "caesar shift" in lower:
+        return _solve_caesar_transposition_substitution(question, direction, payload)
     if ("row_headers" in lower or "row headers" in lower) and (
         "col_bottoms" in lower or "col_footers" in lower or "column bottoms" in lower or "column footers" in lower
     ):
@@ -1988,6 +2022,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
     if (("grid1" in lower and "grid2" in lower and "grid3" in lower) or ("grid 1" in lower and "grid 2" in lower and "grid 3" in lower)) and (
         "ciphertext triples" in lower or "numerical triple" in lower or "construct a triple" in lower
         or "ciphertext for pair" in lower or "ciphertext for the pair" in lower
+        or "encrypted representation of the pair" in lower
     ):
         return _solve_three_grid(question, direction, payload)
     if "conditional_reverse" in lower:
