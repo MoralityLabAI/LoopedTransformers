@@ -361,6 +361,8 @@ def _solve_pattern_substitution(question: str, direction: str, payload: str) -> 
 
 def _solve_matrix_substitution(question: str, direction: str, payload: str) -> str:
     matrix = _literal_after(question, ("substitution_matrix", "Substitution Matrix"))
+    if isinstance(matrix, tuple) and len(matrix) == 1 and isinstance(matrix[0], str):
+        matrix = matrix[0]
     if isinstance(matrix, str):
         flat = list(matrix)
         alphabet = string.ascii_uppercase
@@ -498,9 +500,7 @@ def _solve_permutation_xor_hex(question: str, direction: str, payload: str) -> s
         condition == "odd_length" and len(payload if direction == "encrypt" else bytes.fromhex(payload)) % 2 == 1
     )
     if direction == "encrypt":
-        permuted = [""] * len(payload)
-        for source, target in enumerate(order):
-            permuted[target] = payload[source]
+        permuted = [payload[source] for source in order]
         values = [ord(char) ^ xor_key for char in permuted]
         if should_shift:
             values = [(value + shift) % 256 for value in values]
@@ -510,7 +510,7 @@ def _solve_permutation_xor_hex(question: str, direction: str, payload: str) -> s
         values = [(value - shift) % 256 for value in values]
     permuted = "".join(chr(value ^ xor_key) for value in values)
     result = [""] * len(permuted)
-    for source, target in enumerate(order):
+    for target, source in enumerate(order):
         result[source] = permuted[target]
     return "".join(result)
 
@@ -555,7 +555,8 @@ def _solve_alternating_columnar(question: str, direction: str, payload: str) -> 
                 row.reverse()
             row.extend("#" for _ in range(width - len(row)))
         return "#".join("".join(row[col] for row in rows) for col in range(width))
-    row_count = (len(payload) - (width - 1)) // width
+    serialized_cells = max(0, len(payload) - (width - 1))
+    row_count = (serialized_cells + width - 1) // width
     columns = []
     cursor = 0
     for col in range(width):
@@ -568,6 +569,20 @@ def _solve_alternating_columnar(question: str, direction: str, payload: str) -> 
         if index % 2 == 1:
             row.reverse()
     return "".join("".join(row).replace("#", "") for row in rows)
+
+
+def _solve_elements_deletion(question: str, direction: str, payload: str) -> str:
+    indices = [int(value) for value in _literal_after(question, ("deletion_indices", "Deletion Indices"))]
+    elements = [str(value) for value in _literal_after(question, ("deleted_elements", "Deleted Elements"))]
+    if len(indices) != len(elements):
+        raise SolverError("Cipher deletion indices and elements differ in length")
+    if direction == "encrypt":
+        deleted = set(indices)
+        return "".join(char for index, char in enumerate(payload) if index not in deleted)
+    result = list(payload)
+    for index, element in sorted(zip(indices, elements)):
+        result.insert(index, element)
+    return "".join(result)
 
 
 def _solve_binary_affixes(question: str, direction: str, payload: str) -> str:
@@ -696,10 +711,14 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_matrix_shift(question, direction, payload)
     if "matrix_substitution" in lower or "substitution_matrix" in lower and "alphabet" in lower:
         return _solve_matrix_substitution(question, direction, payload)
+    if "elements_deletion" in lower or "deletion indices" in lower and "deleted elements" in lower:
+        return _solve_elements_deletion(question, direction, payload)
     if "multitap" in lower:
         return _solve_multitap(direction, payload)
     if "cipher_methods" in lower and "duplicate" in lower and "hexadecimal_encoding" in lower and "elements_rearrangement" in lower:
         return _solve_compound_copy_hex_reverse(question, direction, payload)
+    if "swap the row and column indices" in lower or "position (column_index, row_index)" in lower:
+        return _solve_coordinate_transpose(question, payload)
     if ("polybius" in lower or "encrypted charset" in lower or "encrypted_charset" in lower or "coordinate" in lower) and ("matrix" in lower or "square" in lower or "grid" in lower):
         return _solve_coordinate(question, direction, payload)
     if ("affine" in lower or "y = (a * x + b)" in lower) and re.search(r"(?im)^\s*-?\s*a\s*:", question):
@@ -710,8 +729,6 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_grid_pattern(question, direction, payload)
     if "matrix_move" in lower or "adding move_steps" in lower:
         return _solve_matrix_move(question, direction, payload)
-    if "swap the row and column indices" in lower:
-        return _solve_coordinate_transpose(question, payload)
     if "operation_type: transpose" in lower or "operation type: matrix_operation" in lower and "column-wise" in lower:
         return _solve_matrix_transpose(question, direction, payload)
     if "cipher_alphabets" in lower:
@@ -720,7 +737,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_pattern_substitution(question, direction, payload)
     if ("reverse even-numbered lines" in lower or "reverse every even-numbered line" in lower) and "column" in lower:
         return _solve_alternating_columnar(question, direction, payload)
-    if "reel" in lower and ("cycl" in lower or "sequential" in lower):
+    if "reel" in lower and ("cycl" in lower or "sequential" in lower or re.search(r"(?im)^\s*Reel1\s*:", question)):
         return _solve_reels(question, direction, payload)
     if "morse" in lower and ("table" in lower or "morse_code_dict" in lower):
         return _solve_morse(question, direction, payload)
