@@ -945,3 +945,39 @@ keyword: B
     decrypt_question = rule + '\n### Question:\nCiphertext: "CDE"'
     assert solve_cipher(encrypt_question) == "```python\n[['CDE']]\n```"
     assert solve_cipher(decrypt_question) == "```python\n[['ABC']]\n```"
+
+
+def test_cipher_shifts_ascii_with_optional_rearrangement() -> None:
+    rule = "shift_value: -1\nrearrangement: reverse\nShift its ASCII value."
+    encrypt_question = rule + '\n### Question:\nPlaintext: "ABC"'
+    decrypt_question = rule + '\n### Question:\nCiphertext: "BA@"'
+    assert solve_cipher(encrypt_question) == "```python\n[['BA@']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['ABC']]\n```"
+
+
+def test_cipher_fractionates_grid_coordinates() -> None:
+    rule = """
+grid = [['A', 'B'], ['C', 'D']]
+Collect all row indices and column indices separately.
+Concatenate row indices and column indices.
+"""
+    encrypt_question = rule + '\n### Question:\nPlaintext: "AC"'
+    decrypt_question = rule + '\n### Question:\nCiphertext: "BA"'
+    assert solve_cipher(encrypt_question) == "```python\n[['BA']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['AC']]\n```"
+
+
+def test_cipher_multiplies_ascii_from_nested_context_key() -> None:
+    rule = "Context: {'cipher_type': 'ascii_multiply', 'cipher_params': {'k_q_x': '2'}}\nMultiply ASCII values."
+    encrypt_question = rule + '\n### Question:\nPlaintext: "AB"'
+    decrypt_question = rule + '\n### Question:\nCiphertext: "130,132"'
+    assert solve_cipher(encrypt_question) == "```python\n[['130,132']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['AB']]\n```"
+
+
+def test_cipher_preserves_flat_ascii_multiply_key_form() -> None:
+    rule = "matrix_key: 2\nMultiply ASCII values."
+    encrypt_question = rule + '\n### Question:\nPlaintext: "AB"'
+    decrypt_question = rule + '\n### Question:\nCiphertext: "130,132"'
+    assert solve_cipher(encrypt_question) == "```python\n[['130,132']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['AB']]\n```"

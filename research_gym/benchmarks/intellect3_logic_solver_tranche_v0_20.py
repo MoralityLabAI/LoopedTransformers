@@ -1608,6 +1608,51 @@ def _solve_custom_alphabet_vigenere(question: str, direction: str, payload: str)
     return "".join(out)
 
 
+def _solve_ascii_shift_rearrangement(question: str, direction: str, payload: str) -> str:
+    shift = _number(question, "shift_value", "Shift Value")
+    rearrangement = _text_value(question, "rearrangement", "Rearrangement").lower()
+    if direction == "encrypt":
+        shifted = "".join(chr(ord(char) + shift) for char in payload)
+        return shifted[::-1] if rearrangement == "reverse" else shifted
+    shifted = payload[::-1] if rearrangement == "reverse" else payload
+    return "".join(chr(ord(char) - shift) for char in shifted)
+
+
+def _solve_coordinate_fractionation(question: str, direction: str, payload: str) -> str:
+    grid = _matrix(question)
+    coordinates = {
+        cell: (row, col)
+        for row, values in enumerate(grid)
+        for col, cell in enumerate(values)
+    }
+    if direction == "encrypt":
+        pairs = [coordinates[char] for char in payload]
+        stream = [row for row, _ in pairs] + [col for _, col in pairs]
+    else:
+        stream = [value for char in payload for value in coordinates[char]]
+        half = len(stream) // 2
+        stream = [value for pair in zip(stream[:half], stream[half:]) for value in pair]
+    return "".join(grid[stream[index]][stream[index + 1]] for index in range(0, len(stream), 2))
+
+
+def _solve_ascii_multiply(question: str, direction: str, payload: str) -> str:
+    try:
+        context = dict(_literal_after(question, ("Context", "context")))
+        parameters = dict(context.get("cipher_params", context))
+        key = int(parameters.get("k_q_x", parameters.get("matrix_key")))
+    except (SolverError, TypeError, ValueError):
+        try:
+            key = _number(question, "matrix_key", "k_q_x")
+        except SolverError:
+            match = re.search(r"(?i)fixed key value of\s+(\d+)", question)
+            if not match:
+                raise SolverError("Cipher ASCII multiplication key not found")
+            key = int(match.group(1))
+    if direction == "encrypt":
+        return ",".join(str(ord(char) * key) for char in payload)
+    return "".join(chr(int(value) // key) for value in payload.split(","))
+
+
 def _solve_permutation(question: str, direction: str, payload: str) -> str:
     order = list(map(int, _literal_after(question, ("Permutation Order", "permutation_order", "Permutation Key", "permutation_key", "Transposition Sequence", "transposition_sequence", "transpose_key", "Transpose Key"))))
     zero = min(order) == 0
@@ -1691,6 +1736,10 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_rotate_mapping_binary(question, direction, payload)
     if "custom_alphabet" in lower and "standard_alphabet" in lower and "keyword" in lower:
         return _solve_custom_alphabet_vigenere(question, direction, payload)
+    if "shift its ascii value" in lower and "rearrangement" in lower:
+        return _solve_ascii_shift_rearrangement(question, direction, payload)
+    if "collect all row indices and column indices separately" in lower and "concatenate row indices and column indices" in lower:
+        return _solve_coordinate_fractionation(question, direction, payload)
     if "hexadecimal_encoding" in lower and "rearrangement_type" in lower and "rotation_amount" in lower:
         return _solve_hex_rotate_reverse(question, direction, payload)
     if "method: combined_cipher" in lower and "matrix_key" in lower and "decomposition_factor" in lower:
@@ -1909,10 +1958,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
     if "morse" in lower and ("table" in lower or "morse_code_dict" in lower):
         return _solve_morse(question, direction, payload)
     if "ascii" in lower and any(key in lower for key in ("matrix_key", "k_q_x")) and ("multiply" in lower or "x * k_q_x" in lower):
-        key = _number(question, "matrix_key", "k_q_x")
-        if encrypt:
-            return ",".join(str(ord(char) * key) for char in payload)
-        return "".join(chr(int(value) // key) for value in payload.split(","))
+        return _solve_ascii_multiply(question, direction, payload)
     if "combined_cipher" in lower and "operation_type" in lower and "reverse_lines" in lower:
         return _solve_combined_add_reverse(question, direction, payload)
     if "permutation" in lower and any(name in lower for name in ("permutation_order", "permutation order", "permutation_key", "permutation key")):
