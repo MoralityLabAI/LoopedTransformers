@@ -812,3 +812,39 @@ def test_cipher_composes_repetition_with_alphabetical_key() -> None:
     decrypt_question = rule + '\n### Question:\nCiphertext: "BCAB"'
     assert solve_cipher(encrypt_question) == "```python\n[['BCAB']]\n```"
     assert solve_cipher(decrypt_question) == "```python\n[['AZ']]\n```"
+
+
+def test_cipher_extracts_heading_style_non_encrypted_payload() -> None:
+    question = """
+- Caesar Shift with shift: 1
+- Reverse the characters.
+- Convert to ASCII values using the delimiter.
+delimiter: ,
+### NON ENCRYPTED DATA:
+ABC
+"""
+    assert solve_cipher(question) == "```python\n[['68,67,66']]\n```"
+
+
+def test_cipher_parses_affine_parameters_from_prose() -> None:
+    rule = "Use the affine cipher with the alphabet 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', A=5, and B=8. A_inv=21."
+    encrypt_question = rule + '\n### Question:\nPlaintext: "ABC"'
+    decrypt_question = rule + '\n### Question:\nCiphertext: "INS"'
+    assert solve_cipher(encrypt_question) == "```python\n[['INS']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['ABC']]\n```"
+
+
+def test_cipher_decodes_zero_based_misspelled_grid_coordinates() -> None:
+    rule = """
+- 5x5 Gird:
+  - A B C D E
+  - F G H I K
+  - L M N O P
+  - Q R S T U
+  - V W X Y Z
+- row index and column index (starting from 0)
+"""
+    encrypt_question = rule + '\n### Question:\nPlaintext: "HI"'
+    decrypt_question = rule + '\n### Question:\nCiphertext: "1213"'
+    assert solve_cipher(encrypt_question) == "```python\n[['1213']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['HI']]\n```"

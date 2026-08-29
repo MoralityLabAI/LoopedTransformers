@@ -23,6 +23,11 @@ def _question_payload(question: str) -> tuple[str, str]:
         match = re.search(r"(?m)^(Plaintext|Ciphertext|Non[- ]Encrypted Data|Encrypted Data):\s*'((?:[^'\\]|\\.)*)'", tail, re.I)
     if not match:
         match = re.search(r"(?m)^(Plaintext|Ciphertext|Non[- ]Encrypted Data|Encrypted Data):\s*([^\r\n]+)", tail, re.I)
+    if not match:
+        match = re.search(
+            r"(?im)^#{1,3}\s*(NON ENCRYPTED DATA|ENCRYPTED DATA)\s*:\s*\r?\n\s*['\"]?([^'\"\r\n]+)['\"]?\s*$",
+            tail,
+        )
         if not match:
             raise SolverError("Cipher payload not found")
     try:
@@ -318,7 +323,10 @@ def _solve_coordinate(question: str, direction: str, payload: str) -> str:
     try:
         charset = _text_value(question, "Encrypted Charset", "Coordinate Characters", "charset")
     except SolverError:
-        charset = "12345" if len(matrix) == 5 else "ADFGVX" if len(matrix) == 6 else "".join(str(i + 1) for i in range(len(matrix)))
+        if len(matrix) == 5:
+            charset = "01234" if "starting from 0" in question.lower() else "12345"
+        else:
+            charset = "ADFGVX" if len(matrix) == 6 else "".join(str(i + 1) for i in range(len(matrix)))
     special = {"O": "66"} if "letter 'O', use the code '66'" in question else {}
     if direction == "encrypt":
         coords = []
@@ -350,7 +358,13 @@ def _solve_coordinate(question: str, direction: str, payload: str) -> str:
 
 
 def _solve_affine(question: str, direction: str, payload: str) -> str:
-    alphabet = _text_value(question, "affine_alphabet", "Affine Alphabet", "Alphabet", "alphabet")
+    try:
+        alphabet = _text_value(question, "affine_alphabet", "Affine Alphabet", "Alphabet", "alphabet")
+    except SolverError:
+        match = re.search(r"(?i)alphabet\s+['\"]([A-Z]+)['\"]", question)
+        if not match:
+            raise
+        alphabet = match.group(1)
     a = _number(question, "A", "a")
     b = _number(question, "B", "b")
     if direction == "decrypt":
@@ -1810,8 +1824,10 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_coordinate_transpose(question, payload)
     if ("polybius" in lower or "encrypted charset" in lower or "encrypted_charset" in lower or "coordinate" in lower) and ("matrix" in lower or "square" in lower or "grid" in lower):
         return _solve_coordinate(question, direction, payload)
-    if ("affine" in lower or "y = (a * x + b)" in lower) and re.search(r"(?im)^\s*-?\s*a\s*[:=]", question):
+    if ("affine" in lower or "y = (a * x + b)" in lower) and re.search(r"(?i)(?:^|[ ,])a\s*[:=]\s*\d+", question):
         return _solve_affine(question, direction, payload)
+    if "5x5 gird" in lower and "row index" in lower and "column index" in lower:
+        return _solve_coordinate(question, direction, payload)
     if "grids:" in lower and "row+1" in lower and "col+1" in lower:
         return _solve_grids(question, direction, payload)
     if "5x5 grids" in lower and "shift the row and column indices by +1" in lower:
