@@ -53,9 +53,51 @@ def test_cipher_permutation_xor_uses_output_order() -> None:
 
 def test_cipher_reconstructs_truncated_column_padding() -> None:
     question = "- max_chars_per_line: 5"
-    ciphertext = _solve_alternating_columnar(question, "encrypt", "TVLYPFDMYMAUX").rstrip("#")
-    assert ciphertext == "TMA#VYU#LMX#YD##PF"
+    ciphertext = _solve_alternating_columnar(question, "encrypt", "TVLYPFDMYMAUX")
+    assert ciphertext == "TMA#VYU#LMX#YD#PF"
     assert _solve_alternating_columnar(question, "decrypt", ciphertext) == "TVLYPFDMYMAUX"
+    assert _solve_alternating_columnar(question, "decrypt", "TMA#VYU#LMX#YD##PF") == "TVLYPFDMYMAUX"
+
+
+def test_cipher_compiles_repetition_and_index_swap_rules() -> None:
+    repetition = """
+- Repetition Factor: 3
+- For each character in the plaintext, repeat it by the repetition factor.
+### Question:
+Plaintext: "ABC"
+"""
+    swap = """
+- Given the ciphertext and indices.
+- Swap the characters at the specified indices (index '7' and index '10', using 0-based indexing).
+### Context:
+method: swap
+indices: ['7', '10']
+### Question:
+Ciphertext: "TFXTJFRJXAQ"
+"""
+    assert solve_cipher(repetition) == "```python\n[['AAABBBCCC']]\n```"
+    assert solve_cipher(swap) == "```python\n[['TFXTJFRQXAJ']]\n```"
+
+
+def test_cipher_compiles_ragged_alternating_columns_and_underscore_affine() -> None:
+    columnar = """
+- max_characters_per_line: 5
+- For even-numbered lines (2nd, 4th, etc.), reverse the order of characters in that line.
+- Read the characters column by column, separating each column with a '#'.
+### Question:
+Ciphertext: "BLFA#VVQ#MOJ#XRO#EEB"
+"""
+    affine = """
+- affine_alphabet: "XMJQUDONPRGTVBWFAKSHZCYEIL"
+- A: 3
+- B: 5
+- A_inv: 9
+- Apply the affine transformation.
+### Question:
+Ciphertext: "NJVWXUHHMIT"
+"""
+    assert solve_cipher(columnar) == "```python\n[['BVMXEEROVLFQJOBA']]\n```"
+    assert solve_cipher(affine) == "```python\n[['SLTQNKYYAFJ']]\n```"
 
 
 def test_cipher_unwraps_context_tuple_matrix() -> None:

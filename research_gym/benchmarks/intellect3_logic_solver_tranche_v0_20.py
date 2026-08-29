@@ -252,7 +252,7 @@ def _solve_coordinate(question: str, direction: str, payload: str) -> str:
 
 
 def _solve_affine(question: str, direction: str, payload: str) -> str:
-    alphabet = _text_value(question, "Affine Alphabet", "Alphabet", "alphabet")
+    alphabet = _text_value(question, "affine_alphabet", "Affine Alphabet", "Alphabet", "alphabet")
     a = _number(question, "A", "a")
     b = _number(question, "B", "b")
     if direction == "decrypt":
@@ -561,29 +561,53 @@ def _solve_sbox_block(question: str, direction: str, payload: str) -> str:
 
 
 def _solve_alternating_columnar(question: str, direction: str, payload: str) -> str:
-    width = _number(question, "max_chars_per_line", "max_line_length")
+    width = _number(
+        question, "max_chars_per_line", "max_line_length", "max_characters_per_line",
+        "Max chars per line", "Max line length", "Max characters per line", "columns",
+    )
     if direction == "encrypt":
         rows = [list(payload[index:index + width]) for index in range(0, len(payload), width)]
         for index, row in enumerate(rows):
             if index % 2 == 1:
                 row.reverse()
-            row.extend("#" for _ in range(width - len(row)))
-        result = "#".join("".join(row[col] for row in rows) for col in range(width))
-        return result + "#" if "add a '#' after each column" in question.lower() else result
-    serialized_cells = max(0, len(payload) - (width - 1))
-    row_count = (serialized_cells + width - 1) // width
-    columns = []
-    cursor = 0
-    for col in range(width):
-        columns.append(payload[cursor:cursor + row_count].ljust(row_count, "#"))
-        cursor += row_count
-        if col < width - 1:
-            cursor += 1
-    rows = [[columns[col][row] for col in range(width)] for row in range(row_count)]
+        columns = ["".join(row[col] for row in rows if col < len(row)) for col in range(width)]
+        result = "#".join(columns)
+        return result + "#" if "after each column" in question.lower() else result
+    serialized = payload[:-1] if payload.endswith("#") and payload.count("#") == width else payload
+    if serialized.count("#") == width - 1:
+        columns = serialized.split("#")
+    else:
+        # Some generated examples use '#' both as padding and as a delimiter.
+        serialized_cells = max(0, len(payload) - (width - 1))
+        row_count = (serialized_cells + width - 1) // width
+        columns = []
+        cursor = 0
+        for col in range(width):
+            columns.append(payload[cursor:cursor + row_count].rstrip("#"))
+            cursor += row_count
+            if col < width - 1:
+                cursor += 1
+    row_count = max(map(len, columns), default=0)
+    rows = [[columns[col][row] for col in range(width) if row < len(columns[col])] for row in range(row_count)]
     for index, row in enumerate(rows):
         if index % 2 == 1:
             row.reverse()
-    return "".join("".join(row).replace("#", "") for row in rows)
+    return "".join("".join(row) for row in rows)
+
+
+def _solve_index_swap(question: str, payload: str) -> str:
+    try:
+        indices = [int(value) for value in _literal_after(question, ("indices", "Indices"))]
+    except SolverError:
+        match = re.search(r"index\s*['\"]?(\d+)['\"]?\s+and\s+index\s*['\"]?(\d+)", question, re.I)
+        if not match:
+            raise
+        indices = [int(match.group(1)), int(match.group(2))]
+    if len(indices) != 2:
+        raise SolverError("Cipher swap requires exactly two indices")
+    chars = list(payload)
+    chars[indices[0]], chars[indices[1]] = chars[indices[1]], chars[indices[0]]
+    return "".join(chars)
 
 
 def _solve_elements_deletion(question: str, direction: str, payload: str) -> str:
@@ -1336,7 +1360,14 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_alphabet_cipher(question, direction, payload)
     if "alphabet order" in lower and "shift pattern" in lower:
         return _solve_pattern_substitution(question, direction, payload)
-    if "cipher_type: columnar_transposition_reverse_rows" in lower or ("reverse even-numbered lines" in lower or "reverse every even-numbered line" in lower) and "column" in lower:
+    if "cipher_type: columnar_transposition_reverse_rows" in lower or "cipher_type: columnar_transposition_alt_row" in lower or (
+        "even-numbered lines" in lower and "reverse" in lower and "column" in lower
+    ) or any(
+        phrase in lower for phrase in (
+            "reverse even-numbered lines", "reverse every even-numbered line",
+            "reverse the characters in every even line", "reverse the characters in even-numbered lines",
+        )
+    ) and "column" in lower:
         return _solve_alternating_columnar(question, direction, payload)
     if "reel" in lower and ("cycl" in lower or "sequential" in lower or "reels:" in lower or re.search(r"(?im)^\s*Reel1\s*:", question)):
         return _solve_reels(question, direction, payload)
@@ -1401,7 +1432,9 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
             result = result[:position] + inserted + result[position:] if encrypt else result[:position] + result[position + len(inserted):]
         except SolverError:
             pass
-    if "repeat each character" in lower or "repeat the character" in lower:
+    if "method: swap" in lower and "indices" in lower and "specified indices" in lower:
+        result = _solve_index_swap(question, result)
+    if "repeat each character" in lower or "repeat the character" in lower or "repeat it by the repetition factor" in lower:
         factor = _number(question, "Repetition Factor", "repetition_factor", "Repeat Count", "repeat_count", default=2)
         result = "".join(char * factor for char in result) if encrypt else result[::factor]
     if "swap adjacent" in lower or "swap every adjacent pair" in lower or "for every two adjacent" in lower:
