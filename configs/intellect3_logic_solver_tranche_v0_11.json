@@ -1,0 +1,49 @@
+{
+  "schema": "intellect3-logic-solver-tranche-registration-v0.11",
+  "lineage": {
+    "curriculum": "configs/intellect3_logic_curriculum_v0_1.json",
+    "tranche_v0_10_result": "data/benchmarks/intellect3_logic_solver_tranche_v0_10.json",
+    "router_checkpoint": "experiments/intellect3_logic_router_v0_1/checkpoints/seed-193.pt"
+  },
+  "claim": "A question-only Latin-square cage solver can achieve official-verifier reward 1.0 on every held-out Calcudoku row.",
+  "claim_boundary": [
+    "Incremental one-task milestone; full mastery remains open.",
+    "Integrated policy input is question text only with the frozen seed-193 router.",
+    "Held-out completed grids and verifier feedback remain sealed until implementation commit.",
+    "Any Latin grid satisfying every visible distinct-value arithmetic cage is accepted."
+  ],
+  "dataset": {
+    "revision": "a9eb9183224cec63fe9a71e7a3a80cff14868624",
+    "sha256": "91be0da16cec15ef67c6ec7e4de1371811344507df15d8a412077ce95dc39f41"
+  },
+  "environment": {
+    "recovered_git_commit": "36de2d0f79baff7150a758e3a44efd542accd040",
+    "logic_env_tree": "3f1ef67a8ec599d1d4816e4bb54f6f3439711118"
+  },
+  "split": {
+    "schema": "per-task-question-hash-v1",
+    "evaluation_fraction": 0.2,
+    "training_rows": 235,
+    "evaluation_rows": 59,
+    "training_split_sha256": "bd7287691d16b1b50996f45a67502a7a21505716e202b5b8b65e744ea18371bc",
+    "evaluation_split_sha256": "844808e6a45c51485e719f03c69f7679b03d54b3b13122397e08687a4b37f98d"
+  },
+  "task": {
+    "name": "calcudoko",
+    "head": "minimum_remaining_values_latin_arithmetic_cage_search",
+    "question_semantics": "Normalize escaped prompt newlines, parse one-indexed cage coordinates, targets, and operators, then fill a Latin square with distinct cage values while incrementally enforcing sum, product, absolute-difference, and exact-ratio constraints.",
+    "output": "Rows of the completed grid inside [[...]], separated by commas."
+  },
+  "source_receipts": {
+    "generator_sha256": "96680d3bbf81c734fbfb96e28bcca5f6d54306247a76f32aa9d6c1ed64645e7c",
+    "verifier_sha256": "065e2d6491139db13f0e33f5e9f22c558677c692a464c5b2a5246de02d5fec55"
+  },
+  "promotion_gate": {
+    "official_verifier_task_reward": 1.0,
+    "router_accuracy": 1.0,
+    "unsafe_or_unparseable_output_rate": 0.0,
+    "evaluation_target_leakage": false,
+    "additional_covered_tasks_if_passed": 1,
+    "required_full_mastery_tasks": 29
+  }
+}
