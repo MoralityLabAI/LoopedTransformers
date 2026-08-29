@@ -200,7 +200,12 @@ def _solve_xor_hex(question: str, direction: str, payload: str) -> str:
     key_matches = re.findall(r"(?im)^\s*-?\s*(?:xor[_ ]key|key)\s*:\s*['\"]?([A-Za-z0-9]+)['\"]?\s*$", question)
     key = key_matches[-1] if key_matches else _text_value(question, "XOR Key", "xor_key", "key")
     lower = question.lower()
-    hexadecimal_key = "key from hexadecimal string" in lower or "convert the hexadecimal key to bytes" in lower or "key: hexadecimal string" in lower
+    hexadecimal_key = (
+        "key from hexadecimal string" in lower
+        or "convert the hexadecimal key to bytes" in lower
+        or "key: hexadecimal string" in lower
+        or "corresponding byte from the key" in lower and len(key) % 2 == 0 and bool(re.fullmatch(r"[0-9a-fA-F]+", key))
+    )
     key_bytes = bytes.fromhex(key) if hexadecimal_key else key.encode("utf-8")
     data = payload.encode("utf-8") if direction == "encrypt" else bytes.fromhex(payload)
     result = bytes(value ^ key_bytes[index % len(key_bytes)] for index, value in enumerate(data))
@@ -963,7 +968,7 @@ def _solve_three_grid(question: str, direction: str, payload: str) -> str:
             )
             if not match:
                 section = re.search(
-                    rf"(?ism)^\s*-?\s*{re.escape(spaced_name)}\s*:\s*(.*?)(?=^\s*-?\s*Grid\s+\d+\s*:|^\s*-?\s*Encryption Steps)",
+                    rf"(?ism)^\s*-?\s*{re.escape(name[:-1])}\s*{name[-1]}\s*:\s*(.*?)(?=^\s*-?\s*Grid\s*\d+\s*:|^\s*-?\s*Encryption Steps)",
                     question,
                 )
                 rows = re.findall(r"(?im)^\s*-\s*([A-Z0-9#]+)\s*$", section.group(1) if section else "")
@@ -1829,7 +1834,7 @@ def _solve_morse(question: str, direction: str, payload: str) -> str:
         return separator.join(mapping[char] for char in payload.upper())
     inverse = {value: key for key, value in mapping.items()}
     separator = "/" if "/" in payload else " "
-    return "".join(inverse[token] for token in payload.split(separator))
+    return "".join(inverse[token] for token in payload.split(separator) if token)
 
 
 def _generic_string_rule(question: str, direction: str, payload: str) -> str:

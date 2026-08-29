@@ -1328,3 +1328,48 @@ def test_cipher_dispatches_collect_rows_then_columns_fractionation() -> None:
 Plaintext: "XGOFPZH"
 """
     assert solve_cipher(rule) == "```python\n[['XQSHNBX']]\n```"
+
+
+def test_cipher_ignores_trailing_morse_separator() -> None:
+    rule = "Morse code dictionary mapping uppercase letters to Morse code.\nSplit the ciphertext by '/'."
+    question = rule + '\n### Question:\nCiphertext: "--./--./--../...-/--/.--/...-/-.-./"'
+    assert solve_cipher(question) == "```python\n[['GGZVMWVC']]\n```"
+
+
+def test_cipher_parses_unspaced_bulleted_three_grid_headers() -> None:
+    rule = """
+- Grid1:
+    - QWERTYUIO
+    - PASDFGHJK
+    - LZXCVBNM#
+- Grid2:
+    - QWE
+    - RTY
+    - UIO
+    - PAS
+    - DFG
+    - HJK
+    - LZX
+    - CVB
+    - NM#
+- Grid3:
+    - 123
+    - 456
+    - 789
+- Encryption Steps:
+- The ciphertext for the pair concatenates the three grid coordinates.
+### Question:
+Ciphertext: "382045211"
+"""
+    assert solve_cipher(rule) == "```python\n[['CIPHER']]\n```"
+
+
+def test_cipher_infers_hex_key_from_corresponding_byte_wording() -> None:
+    rule = """
+- cipher_method: xor
+- key: 21773777cc6eba32ce700c19be1204d0
+- Convert the ciphertext from hexadecimal to bytes.
+- XOR each byte with the corresponding byte from the key.
+"""
+    question = rule + '\n### Question:\nCiphertext: "69327b3b834eed7d9c3c48"'
+    assert solve_cipher(question) == "```python\n[['HELLO WORLD']]\n```"
