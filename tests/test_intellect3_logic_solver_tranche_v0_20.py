@@ -313,6 +313,40 @@ Ciphertext: "JURBUPZKIVBOWUVRDUBF"
     assert solve_cipher(question) == "```python\n[['QUOLDHXHKIKTRUYZEUDN']]\n```"
 
 
+def test_cipher_parses_bulleted_grid_sequence() -> None:
+    question = """
+- grids:
+  - [['A', 'B'], ['C', 'D']]
+  - [['C', 'D'], ['A', 'B']]
+- Encryption Steps:
+- For each block of 2 characters, select the next grid.
+- Replace with the character one row below and one column to the right.
+### Question:
+Plaintext: "ABCD"
+"""
+    assert solve_cipher(question) == "```python\n[['DCBA']]\n```"
+
+
+def test_cipher_compiles_swap_then_raw_xor_pipeline() -> None:
+    question = """
+- Apply Swap Cipher at index pairs: (14, 17), (2, 10).
+- Apply XOR Cipher with a bitwise XOR operation with the key 177.
+### Question:
+Plaintext: "GUJODCFZKRDDXPPQXV"
+"""
+    expected = "".join(chr(value) for value in (246, 228, 245, 254, 245, 242, 247, 235, 250, 227, 251, 245, 233, 225, 231, 224, 233, 225))
+    assert solve_cipher(question).splitlines()[1] == repr([[expected]])
+
+
+def test_cipher_compiles_letter_key_caesar_context() -> None:
+    question = """
+Context: {"cipher_type": "caesar_shift", "shift_key": "B"}
+### Question:
+Plaintext: "IXRBI"
+"""
+    assert solve_cipher(question) == "```python\n[['JYSCJ']]\n```"
+
+
 def test_cipher_unwraps_context_tuple_matrix() -> None:
     question = '- Substitution Matrix: ACLEVQOHTURXJSMIWDGNBKFZPY\n"substitution_matrix": "ACLEVQOHTURXJSMIWDGNBKFZPY",'
     assert _solve_matrix_substitution(question, "encrypt", "ABC") == "ACL"

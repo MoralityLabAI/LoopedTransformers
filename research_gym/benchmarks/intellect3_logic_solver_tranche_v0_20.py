@@ -395,10 +395,24 @@ def _solve_grids(question: str, direction: str, payload: str) -> str:
     if values and isinstance(values, list) and isinstance(values[0], list) and values[0] and isinstance(values[0][0], str):
         match = re.search(r"(?is)(?:^|\n)\s*-?\s*grids\s*:\s*(.*?)\n\s*-\s*Encryption Steps", question)
         if match:
-            try:
-                values = ast.literal_eval("[" + match.group(1).strip().rstrip(",") + "]")
-            except (SyntaxError, ValueError):
-                pass
+            bulleted = []
+            for line in match.group(1).splitlines():
+                body = line.strip()
+                if not body.startswith("- ["):
+                    continue
+                try:
+                    candidate = ast.literal_eval(body[2:].strip())
+                except (SyntaxError, ValueError):
+                    continue
+                if isinstance(candidate, list) and candidate and isinstance(candidate[0], list):
+                    bulleted.append(candidate)
+            if bulleted:
+                values = bulleted
+            else:
+                try:
+                    values = ast.literal_eval("[" + match.group(1).strip().rstrip(",") + "]")
+                except (SyntaxError, ValueError):
+                    pass
     grids = []
     for value in values:
         if isinstance(value, str):
@@ -1140,6 +1154,35 @@ def _solve_method_pipeline(question: str, direction: str, payload: str) -> str:
     return result
 
 
+def _solve_swap_xor_text(question: str, direction: str, payload: str) -> str:
+    pairs = list(dict.fromkeys(
+        (int(left), int(right))
+        for left, right in re.findall(r"\((\d+)\s*,\s*(\d+)\)", question)
+    ))
+    key_match = re.search(r"(?i)bitwise XOR operation with the key\s+(\d+)", question)
+    if not key_match:
+        raise SolverError("Cipher swap/XOR key not found")
+    key = int(key_match.group(1))
+    if direction == "encrypt":
+        chars = list(payload)
+        for left, right in pairs:
+            chars[left], chars[right] = chars[right], chars[left]
+        raw = bytes(ord(char) ^ key for char in chars)
+        return raw.decode("latin-1")
+    chars = [chr(ord(char) ^ key) for char in payload]
+    for left, right in reversed(pairs):
+        chars[left], chars[right] = chars[right], chars[left]
+    return "".join(chars)
+
+
+def _solve_letter_key_caesar(question: str, direction: str, payload: str) -> str:
+    keys = re.findall(r"(?im)['\"]?shift[_ ]key['\"]?\s*:\s*['\"]([A-Z])['\"]", question)
+    if not keys:
+        raise SolverError("Cipher letter shift key not found")
+    shift = ord(keys[-1]) - ord("A")
+    return _caesar(payload, shift if direction == "encrypt" else -shift)
+
+
 def _solve_rotated_base_grid(question: str, direction: str, payload: str) -> str:
     base = [[str(cell) for cell in row] for row in _literal_after(question, ("base_grid", "Base Grid"))]
     grids = []
@@ -1376,6 +1419,12 @@ def _solve_morse(question: str, direction: str, payload: str) -> str:
 def _generic_string_rule(question: str, direction: str, payload: str) -> str:
     lower = question.lower()
     encrypt = direction == "encrypt"
+    if "apply swap cipher" in lower and "apply xor cipher" in lower and "index pairs" in lower:
+        return _solve_swap_xor_text(question, direction, payload)
+    if "cipher_type\": \"caesar_shift" in lower and re.search(
+        r"(?im)['\"]shift_key['\"]\s*:\s*['\"][A-Z]['\"]", question
+    ):
+        return _solve_letter_key_caesar(question, direction, payload)
     if "reel_shift" in lower and "shift_key" in lower:
         return _solve_reel_shift(question, direction, payload)
     if ("polybius_square" in lower or "polybius square" in lower) and re.search(
@@ -1421,6 +1470,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
     if "grids:" in lower and (
         "shifted one step down and one step right" in lower
         or "shifted one step down and one step to the right" in lower
+        or "one row below and one column to the right" in lower
     ):
         return _solve_grids(question, direction, payload)
     if "grid 1:" in lower and "shifted by one row and one column" in lower:
