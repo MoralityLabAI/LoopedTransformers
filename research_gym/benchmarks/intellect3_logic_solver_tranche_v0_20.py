@@ -1064,6 +1064,11 @@ def _solve_payload_length_shift_mapping(question: str, direction: str, payload: 
     return _caesar(_substitute(payload, mapping, True), -shift)
 
 
+def _solve_counted_replacement(question: str, direction: str, payload: str) -> str:
+    element = _text_value(question, "element_to_count", "Element to count")
+    return payload.replace(element, "COUNTED") if direction == "encrypt" else payload.replace("COUNTED", element)
+
+
 def _rotate_grid_ccw(grid: list[list[bool]]) -> list[list[bool]]:
     # The benchmark's grille coordinates rotate with the physical template,
     # which is represented as a clockwise matrix transform.
@@ -1850,7 +1855,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         phrase in lower for phrase in (
             "reverse even-numbered lines", "reverse every even-numbered line",
             "reverse the characters in every even line", "reverse the characters in even-numbered lines",
-            "reverse even lines",
+            "reverse even lines", "reverse every second row",
         )
     ) and "column" in lower:
         return _solve_alternating_columnar(question, direction, payload)
@@ -1876,13 +1881,17 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_substitution_alphabet(question, direction, payload)
     if "keyword" in lower and ("corresponding" in lower or "repeated" in lower) and "shift" in lower:
         return _solve_vigenere(question, direction, payload)
-    if "mapping table" in lower and "length of the plaintext modulo 26" in lower:
+    if ("mapping table" in lower or "mapping_table" in lower) and (
+        "length of the plaintext modulo 26" in lower or "length of plaintext modulo 26" in lower
+    ):
         return _solve_payload_length_shift_mapping(question, direction, payload)
     if any(name in lower for name in ("mapping_table", "mapping table", "encryption table", "encryption_table", "encryption_map", "replacement_map", "substitution map", "substitution table")):
         return _substitute(payload, _mapping(question), direction == "decrypt")
 
     if "mapping type: reverse" in lower and "hex encoding: true" in lower:
         return _solve_reverse_hex(direction, payload)
+    if "method: elements_counting" in lower and "element_to_count" in lower and "counted" in lower:
+        return _solve_counted_replacement(question, direction, payload)
     if "hexadecimal" in lower and ("convert" in lower or "encoding" in lower) and not re.search(r"(?im)[\"']?hexadecimal_encoding[\"']?\s*[:=]\s*false", question):
         return payload.encode("utf-8").hex() if encrypt else bytes.fromhex(payload).decode("utf-8")
     if "binary representation" in lower and "8-bit" in lower and "xor" not in lower:

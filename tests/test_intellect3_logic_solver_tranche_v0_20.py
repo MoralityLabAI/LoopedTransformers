@@ -848,3 +848,33 @@ def test_cipher_decodes_zero_based_misspelled_grid_coordinates() -> None:
     decrypt_question = rule + '\n### Question:\nCiphertext: "1213"'
     assert solve_cipher(encrypt_question) == "```python\n[['1213']]\n```"
     assert solve_cipher(decrypt_question) == "```python\n[['HI']]\n```"
+
+
+def test_cipher_accepts_length_mapping_wording_without_article() -> None:
+    rule = """
+mapping_table: {'A': 'Z', 'B': 'Y', 'C': 'X', 'D': 'W'}
+Calculate shift_key: length of plaintext modulo 26.
+"""
+    encrypt_question = rule + '\n### Question:\nPlaintext: "A"'
+    decrypt_question = rule + '\n### Question:\nCiphertext: "Y"'
+    assert solve_cipher(encrypt_question) == "```python\n[['Y']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['A']]\n```"
+
+
+def test_cipher_dispatches_reverse_every_second_row() -> None:
+    rule = """
+max_line_length: 3
+Reverse every second row, then read column by column separated by '#'.
+"""
+    encrypt_question = rule + '\n### Question:\nPlaintext: "ABCDE"'
+    decrypt_question = rule + '\n### Question:\nCiphertext: "AE#BD#C"'
+    assert solve_cipher(encrypt_question) == "```python\n[['AE#BD#C']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['ABCDE']]\n```"
+
+
+def test_cipher_replaces_counted_element_token_reversibly() -> None:
+    rule = "method: elements_counting\nelement_to_count: C\nReplace with COUNTED."
+    encrypt_question = rule + '\n### Question:\nPlaintext: "ABCC"'
+    decrypt_question = rule + '\n### Question:\nCiphertext: "ABCOUNTEDCOUNTED"'
+    assert solve_cipher(encrypt_question) == "```python\n[['ABCOUNTEDCOUNTED']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['ABCC']]\n```"
