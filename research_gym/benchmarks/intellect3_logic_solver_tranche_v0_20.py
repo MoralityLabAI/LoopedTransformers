@@ -818,6 +818,123 @@ def _solve_conditional_substitution(question: str, direction: str, payload: str)
     return _substitute(payload, mapping, direction == "decrypt")
 
 
+def _solve_mapping_reverse_swap(question: str, direction: str, payload: str) -> str:
+    parameters = dict(_literal_after(question, ("Mapping Parameters",)))
+    mapping = {str(key): str(value) for key, value in parameters["mapping_table"].items()}
+    indices = [int(value) for value in dict(_literal_after(question, ("Elements Swap Parameters",)))["indices"]]
+    chars = list(payload)
+    if direction == "encrypt":
+        chars = list(_substitute("".join(chars), mapping, False)[::-1])
+        chars[indices[0]], chars[indices[1]] = chars[indices[1]], chars[indices[0]]
+        return "".join(chars)
+    chars[indices[0]], chars[indices[1]] = chars[indices[1]], chars[indices[0]]
+    return _substitute("".join(chars)[::-1], mapping, True)
+
+
+def _solve_key_length_shift(question: str, direction: str, payload: str) -> str:
+    tail = question.rsplit("### Question:", 1)[-1]
+    key_match = re.search(r"(?im)^Key\s*:\s*([A-Za-z0-9]+)\s*$", tail)
+    if not key_match:
+        raise SolverError("Cipher question key not found")
+    shift = len(key_match.group(1)) % 26
+    return _caesar(payload, shift if direction == "encrypt" else -shift)
+
+
+def _rotate_grid_ccw(grid: list[list[bool]]) -> list[list[bool]]:
+    # The benchmark's grille coordinates rotate with the physical template,
+    # which is represented as a clockwise matrix transform.
+    return [list(row) for row in zip(*grid[::-1])]
+
+
+def _solve_grille(question: str, direction: str, payload: str) -> str:
+    try:
+        raw = _literal_after(question, ("Template", "template"))
+    except SolverError:
+        line_match = re.search(r"(?im)^\s*-\s*Template\s*:\s*(.+)$", question)
+        values = re.findall(r"True|False", line_match.group(1) if line_match else "")
+        if len(values) < 16:
+            raise
+        raw = [[value == "True" for value in values[index:index + 4]] for index in range(0, 16, 4)]
+    template = [list(ast.literal_eval(row)) if isinstance(row, str) else list(row) for row in raw]
+    size = len(template)
+    block_size = size * size
+    out = []
+    for offset in range(0, len(payload), block_size):
+        block = payload[offset:offset + block_size]
+        if direction == "encrypt":
+            block = block.ljust(block_size, "#")
+            grid = [["#"] * size for _ in range(size)]
+            cursor = 0
+            mask = template
+            for _ in range(4):
+                for row in range(size):
+                    for col in range(size):
+                        if mask[row][col]:
+                            grid[row][col] = block[cursor]
+                            cursor += 1
+                mask = _rotate_grid_ccw(mask)
+            out.append("".join("".join(row) for row in grid))
+        else:
+            grid = [list(block[index:index + size]) for index in range(0, block_size, size)]
+            mask = template
+            chars = []
+            for _ in range(4):
+                chars.extend(grid[row][col] for row in range(size) for col in range(size) if mask[row][col])
+                mask = _rotate_grid_ccw(mask)
+            out.append("".join(chars))
+    result = "".join(out)
+    return result if direction == "encrypt" else result.rstrip("#")
+
+
+def _solve_morse_pairs(question: str, direction: str, payload: str) -> str:
+    morse = {str(key): str(value) for key, value in _literal_after(question, ("morse_code_table",)).items()}
+    pairs = {str(key): str(value) for key, value in _literal_after(question, ("numerical_index_mapping",)).items()}
+    if direction == "encrypt":
+        stream = "/".join(morse[char] for char in payload)
+        return "".join(pairs.get(stream[index:index + 2], stream[index:index + 2]) for index in range(0, len(stream), 2))
+    inverse_pairs = {value: key for key, value in pairs.items()}
+    stream = "".join(inverse_pairs.get(char, char) for char in payload)
+    inverse_morse = {value: key for key, value in morse.items()}
+    return "".join(inverse_morse[token] for token in stream.split("/"))
+
+
+def _solve_text_grids(question: str, direction: str, payload: str) -> str:
+    grids = []
+    matches = list(re.finditer(r"(?im)^\s*-\s*Grid\s+\d+\s*:\s*$", question))
+    for index, match in enumerate(matches):
+        end = matches[index + 1].start() if index + 1 < len(matches) else question.find("- Encryption Steps", match.end())
+        section = question[match.end():end if end >= 0 else len(question)]
+        rows = []
+        for line in section.splitlines():
+            cells = re.findall(r"\b[A-Z]\b", line)
+            if len(cells) >= 5:
+                rows.append(cells[:5])
+        if rows:
+            grids.append(rows)
+    if not grids:
+        raise SolverError("Cipher text grids not found")
+    delta = 1 if direction == "encrypt" else -1
+    out = []
+    for index, char in enumerate(payload):
+        grid = grids[(index // 5) % len(grids)]
+        if char == "J":
+            out.append(char)
+            continue
+        row, col = next((r, c) for r, values in enumerate(grid) for c, value in enumerate(values) if value == char)
+        out.append(grid[(row + delta) % len(grid)][(col + delta) % len(grid[row])])
+    return "".join(out)
+
+
+def _solve_reverse_chunks(question: str, payload: str) -> str:
+    size = _number(question, "Chunk Size")
+    return "".join(payload[index:index + size][::-1] for index in range(0, len(payload), size))
+
+
+def _solve_dictionary_substitution(question: str, direction: str, payload: str) -> str:
+    mapping = {str(key): str(value) for key, value in _literal_after(question, ("substitution_key",)).items()}
+    return _substitute(payload, mapping, direction == "decrypt")
+
+
 def _solve_binary_affixes(question: str, direction: str, payload: str) -> str:
     prefix = _text_value(question, "Prefix for even index characters", "prefix_even")
     suffix = _text_value(question, "Suffix for odd index characters", "suffix_odd")
@@ -920,6 +1037,20 @@ def _solve_morse(question: str, direction: str, payload: str) -> str:
 def _generic_string_rule(question: str, direction: str, payload: str) -> str:
     lower = question.lower()
     encrypt = direction == "encrypt"
+    if "methods: ['mapping', 'elements_decompose', 'elements_swap']" in lower:
+        return _solve_mapping_reverse_swap(question, direction, payload)
+    if "shift value as the length of the key" in lower:
+        return _solve_key_length_shift(question, direction, payload)
+    if "grille cipher template" in lower and "rotated 90 degrees" in lower:
+        return _solve_grille(question, direction, payload)
+    if "numerical_index_mapping" in lower and "morse_code_table" in lower:
+        return _solve_morse_pairs(question, direction, payload)
+    if "8 girds" in lower and "grid 1" in lower:
+        return _solve_text_grids(question, direction, payload)
+    if "method: split_cipher" in lower and "split pattern: reverse_chunks" in lower:
+        return _solve_reverse_chunks(question, payload)
+    if "substitution_key" in lower and re.search(r"(?is)substitution_key\s*:\s*\{", question):
+        return _solve_dictionary_substitution(question, direction, payload)
     if "apply element swap" in lower and "hexadecimal" in lower:
         return _solve_swaps_hex(question, direction, payload)
     if "cipher_type: swapcalccipher" in lower:
@@ -974,7 +1105,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_row_transposition(question, direction, payload)
     if "keyword permutation" in lower and "shift cipher" in lower:
         return _solve_keyword_shift(question, direction, payload)
-    if "cipher_type: rsa" in lower or "encryption exponent (e)" in lower and "modulus (n)" in lower or "c = p^e mod n" in lower:
+    if "cipher_type: rsa" in lower or "encryption exponent (e)" in lower and "modulus (n)" in lower or "c = p^e mod n" in lower or "pow(x, e, n)" in lower:
         return _solve_modular_exponent(question, payload)
     if "elements_reverse" in lower and "elements_insertion" in lower:
         return _solve_reverse_insert(question, direction, payload)
