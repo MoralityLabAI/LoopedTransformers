@@ -1,0 +1,37 @@
+{
+  "schema": "intellect3-logic-solver-tranche-registration-v0.4",
+  "lineage": {
+    "curriculum": "configs/intellect3_logic_curriculum_v0_1.json",
+    "tranche_v0_3_result": "data/benchmarks/intellect3_logic_solver_tranche_v0_3.json",
+    "router_checkpoint": "experiments/intellect3_logic_router_v0_1/checkpoints/seed-193.pt"
+  },
+  "claim": "A question-only exact-integer expression-tree solver can achieve official-verifier reward 1.0 on every held-out Math Path row.",
+  "claim_boundary": [
+    "Incremental one-task milestone; full mastery remains open.",
+    "Integrated policy input is question text only with the frozen seed-193 router.",
+    "Held-out targets and verifier feedback remain sealed until implementation commit.",
+    "Any satisfying digit assignment is valid; reference-expression recovery is not required."
+  ],
+  "dataset": {"revision": "a9eb9183224cec63fe9a71e7a3a80cff14868624", "sha256": "91be0da16cec15ef67c6ec7e4de1371811344507df15d8a412077ce95dc39f41"},
+  "environment": {"recovered_git_commit": "36de2d0f79baff7150a758e3a44efd542accd040", "logic_env_tree": "3f1ef67a8ec599d1d4816e4bb54f6f3439711118"},
+  "split": {
+    "schema": "per-task-question-hash-v1", "evaluation_fraction": 0.2,
+    "training_rows": 42, "evaluation_rows": 11,
+    "training_split_sha256": "bd7287691d16b1b50996f45a67502a7a21505716e202b5b8b65e744ea18371bc",
+    "evaluation_split_sha256": "844808e6a45c51485e719f03c69f7679b03d54b3b13122397e08687a4b37f98d"
+  },
+  "task": {
+    "name": "math_path", "head": "exact_integer_expression_tree_dp",
+    "question_semantics": "Replace each unknown with a distinct symbolic leaf, parse the fixed operator/parenthesis tree, propagate one witness per reachable integer value, require exact nonzero division and valid modulo, and select a witness equal to the visible target.",
+    "output": "The completed equation inside [[...]]."
+  },
+  "source_receipts": {
+    "generator_sha256": "8c19331e1a101477437677d7cf25fc1eeaf6a49705cd3dbdb0e2794251574ecf",
+    "verifier_sha256": "378f7dca875bb92e5521ddea0370336db7f9af6cfb863ee6a4a6cb5867b154b8"
+  },
+  "promotion_gate": {
+    "official_verifier_task_reward": 1.0, "router_accuracy": 1.0,
+    "unsafe_or_unparseable_output_rate": 0.0, "evaluation_target_leakage": false,
+    "additional_covered_tasks_if_passed": 1, "required_full_mastery_tasks": 29
+  }
+}
