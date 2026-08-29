@@ -1,0 +1,115 @@
+{
+  "schema": "intellect3-logic-solver-tranche-registration-v0.1",
+  "lineage": {
+    "curriculum": "configs/intellect3_logic_curriculum_v0_1.json",
+    "router_result": "data/benchmarks/intellect3_logic_router_v0_1.json",
+    "router_result_sha256": "729932ea0308a170d0a97d917cd732e30b924303fb8d2fc0c2687162a177f89d",
+    "router_checkpoint": "experiments/intellect3_logic_router_v0_1/checkpoints/seed-193.pt",
+    "router_checkpoint_sha256": "15b9bce6d44bbcdc5836ff5ac19a203ac772c151fcb2380027e2519fe560b0e0"
+  },
+  "claim": "A question-only routed solver bank can produce outputs accepted by the recovered official verifier on every held-out example of six deterministic INTELLECT-3 logic tasks.",
+  "claim_boundary": [
+    "This is an incremental 6-of-29 solver milestone and cannot establish full INTELLECT-3 logic mastery.",
+    "The integrated evaluation policy receives only the question; its task route is predicted by the frozen seed-193 question router.",
+    "Training-split questions and game_data_str targets may be used to fit or test a head before evaluation.",
+    "Recovered generator and verifier source at the pinned environment commit may be inspected as the public task specification.",
+    "Held-out game_data_str, stored answers, metadata solutions, reference responses, and verifier verdicts are forbidden from fitting, implementation decisions, routing, and answer generation.",
+    "Held-out game_data_str may be opened only inside the frozen evaluation harness after answer generation and only to instantiate the official verifier Data object.",
+    "A task is counted as covered only at official-verifier reward 1.0 on every held-out row for that task."
+  ],
+  "dataset": {
+    "repository": "PrimeIntellect/INTELLECT-3-RL",
+    "subset": "logic",
+    "revision": "a9eb9183224cec63fe9a71e7a3a80cff14868624",
+    "file": "logic/train-00000-of-00001.parquet",
+    "sha256": "91be0da16cec15ef67c6ec7e4de1371811344507df15d8a412077ce95dc39f41"
+  },
+  "environment": {
+    "recovered_git_commit": "36de2d0f79baff7150a758e3a44efd542accd040",
+    "logic_env_tree": "3f1ef67a8ec599d1d4816e4bb54f6f3439711118"
+  },
+  "split": {
+    "schema": "per-task-question-hash-v1",
+    "hash_material": "task_name + NUL + question",
+    "hash": "sha256",
+    "evaluation_fraction": 0.2,
+    "evaluation_count_rule": "max(1, round(task_rows * evaluation_fraction)) lowest hashes",
+    "training_split_sha256": "bd7287691d16b1b50996f45a67502a7a21505716e202b5b8b65e744ea18371bc",
+    "evaluation_split_sha256": "844808e6a45c51485e719f03c69f7679b03d54b3b13122397e08687a4b37f98d",
+    "require_disjoint_question_hashes": true
+  },
+  "tasks": {
+    "boolean_expressions": {
+      "training_rows": 354,
+      "evaluation_rows": 89,
+      "head": "safe_boolean_expression_interpreter",
+      "question_semantics": "Parse labeled expressions; map the pinned bilingual fact vocabulary to booleans; interpret arithmetic, comparison, not, and, and or without Python eval.",
+      "output": "One final \\boxed{comma-separated true option labels}."
+    },
+    "dyck_language": {
+      "training_rows": 381,
+      "evaluation_rows": 95,
+      "head": "minimal_dyck_completion_stack",
+      "question_semantics": "Extract the displayed bracket prefix and append exactly the reverse-mapped closing stack.",
+      "output": "Only the completed bracket sequence."
+    },
+    "dyck_language_errors": {
+      "training_rows": 299,
+      "evaluation_rows": 75,
+      "head": "first_dyck_error_stack",
+      "question_semantics": "Scan the displayed sequence left-to-right using one-based positions; emit the first mismatch or extra close, length plus one for an otherwise unclosed suffix, and -1 for valid input.",
+      "output": "Only the integer error position or -1."
+    },
+    "mathador": {
+      "training_rows": 289,
+      "evaluation_rows": 72,
+      "head": "exact_rational_expression_search",
+      "question_semantics": "Extract the multiset of numbers, allowed binary operators, and target; perform deterministic subset dynamic programming over exact rational values while using every number exactly once.",
+      "output": "One final fenced python code block containing only the expression."
+    },
+    "object_counting": {
+      "training_rows": 388,
+      "evaluation_rows": 97,
+      "head": "fitted_possession_category_counter",
+      "question_semantics": "Fit the bilingual item-to-category vocabulary only from training metadata; parse only first-person final-count clauses in the question; answer a category total, two-category sum, or absolute difference.",
+      "output": "One final \\boxed{integer}."
+    },
+    "word_sorting": {
+      "training_rows": 381,
+      "evaluation_rows": 95,
+      "head": "modified_alphabet_lexicographic_sort",
+      "question_semantics": "Extract the promoted letters, direction, and word list; move promoted letters to the alphabet front in stated order and lexicographically sort.",
+      "output": "One final \\boxed{comma-separated words}."
+    }
+  },
+  "source_receipts": {
+    "boolean_expressions_generator_sha256": "1138c33d0f5122480b00580b79e2e6d6bb5a16d11e860fd6e521ddf5ebe6b8e0",
+    "boolean_expressions_verifier_sha256": "bff3efab1554e26eeec5be44e8c3875209122a6fb5ccb3d1d676e333a2e1b282",
+    "dyck_language_generator_sha256": "ef978d8b37f27142b54f276e21d57e60578a3c33691f080bbafe0271c16dcd59",
+    "dyck_language_verifier_sha256": "28c8d5450134282d6920a3db446b805027fd6fb3cabc96d3a433b9ef6599091b",
+    "dyck_language_errors_generator_sha256": "9caa4baa3b42aa5ff2c0e17057ac825fa981753bc290ad17b2d53a4a5477e7b1",
+    "dyck_language_errors_verifier_sha256": "81927ed1918f308c453c59d56742bb2883eb6e2ef7d2856e4785e3095a40006e",
+    "mathador_generator_sha256": "59f13f01092687532cdb2f636018bad479fbe4a298e73ae7ebbb0ad83ee156eb",
+    "mathador_verifier_sha256": "5e5af5f9f641c92d76e72d0d1c2ee5c27b0dcc5673bb4751581225fdff0db8f9",
+    "object_counting_generator_sha256": "d10dc127dbf083366722aa004f7ce65f85a19808513234125a605694455d181c",
+    "object_counting_verifier_sha256": "f759d06dc286156c608639ebf4a6537a0aa2d801fc821de8f955fcfd0898d6fe",
+    "word_sorting_generator_sha256": "d26614153e49996e0d0d4b06080c919aaf8188a05ab85abac25b65e126b995fa",
+    "word_sorting_verifier_sha256": "2eef3c62bfde420b60abed342a0a050920979b5bfd7bf1bd4a44a1e1f6120b99"
+  },
+  "evaluation": {
+    "integrated_policy_input": ["question"],
+    "router_seed": 193,
+    "rows": 523,
+    "official_verifier_only": true,
+    "promotion_gate": {
+      "micro_reward": 1.0,
+      "macro_reward": 1.0,
+      "minimum_each_task_reward": 1.0,
+      "unsafe_or_unparseable_output_rate": 0.0,
+      "router_accuracy_on_tranche": 1.0,
+      "evaluation_target_leakage": false,
+      "covered_tasks_if_passed": 6,
+      "required_full_mastery_tasks": 29
+    }
+  }
+}
