@@ -1,0 +1,49 @@
+{
+  "schema": "intellect3-logic-solver-tranche-registration-v0.10",
+  "lineage": {
+    "curriculum": "configs/intellect3_logic_curriculum_v0_1.json",
+    "tranche_v0_9_result": "data/benchmarks/intellect3_logic_solver_tranche_v0_9.json",
+    "router_checkpoint": "experiments/intellect3_logic_router_v0_1/checkpoints/seed-193.pt"
+  },
+  "claim": "A question-only multiset residual-sum solver can achieve official-verifier reward 1.0 on every held-out Survo row.",
+  "claim_boundary": [
+    "Incremental one-task milestone; full mastery remains open.",
+    "Integrated policy input is question text only with the frozen seed-193 router.",
+    "Held-out completed matrices and verifier feedback remain sealed until implementation commit.",
+    "Any matrix preserving givens, consuming the visible candidate multiset, and satisfying visible sums is accepted."
+  ],
+  "dataset": {
+    "revision": "a9eb9183224cec63fe9a71e7a3a80cff14868624",
+    "sha256": "91be0da16cec15ef67c6ec7e4de1371811344507df15d8a412077ce95dc39f41"
+  },
+  "environment": {
+    "recovered_git_commit": "36de2d0f79baff7150a758e3a44efd542accd040",
+    "logic_env_tree": "3f1ef67a8ec599d1d4816e4bb54f6f3439711118"
+  },
+  "split": {
+    "schema": "per-task-question-hash-v1",
+    "evaluation_fraction": 0.2,
+    "training_rows": 206,
+    "evaluation_rows": 51,
+    "training_split_sha256": "bd7287691d16b1b50996f45a67502a7a21505716e202b5b8b65e744ea18371bc",
+    "evaluation_split_sha256": "844808e6a45c51485e719f03c69f7679b03d54b3b13122397e08687a4b37f98d"
+  },
+  "task": {
+    "name": "survo",
+    "head": "candidate_multiset_row_column_residual_search",
+    "question_semantics": "Parse the visible square matrix and candidate-number multiset, preserve givens and terminal sum cells, then assign candidates to X cells while maintaining exact row/column residual sums and multiset feasibility bounds.",
+    "output": "The completed matrix inside a Python markdown code block."
+  },
+  "source_receipts": {
+    "generator_sha256": "95d00f9a298e3e165a4e69732571a5ec42d1443c7e0b1614945e6e170fb5f65a",
+    "verifier_sha256": "1542e977d4c3e1b889699950fcc4967f2153c8c263616d20ecee41e8c6da3903"
+  },
+  "promotion_gate": {
+    "official_verifier_task_reward": 1.0,
+    "router_accuracy": 1.0,
+    "unsafe_or_unparseable_output_rate": 0.0,
+    "evaluation_target_leakage": false,
+    "additional_covered_tasks_if_passed": 1,
+    "required_full_mastery_tasks": 29
+  }
+}
