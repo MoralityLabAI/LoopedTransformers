@@ -1275,3 +1275,29 @@ def test_cipher_dispatches_parenthesized_coordinate_transpose() -> None:
 Ciphertext: "TVGIYCFKWZ"
 """
     assert solve_cipher(rule) == "```python\n[['XHIGDJWKFQ']]\n```"
+
+
+def test_cipher_executes_reverse_only_serialized_operations() -> None:
+    rule = "Operations: [{'type': 'reverse', 'start_index': 1, 'end_index': 3}]"
+    encrypt_question = rule + '\n### Question:\nPlaintext: "ABCDE"'
+    decrypt_question = rule + '\n### Question:\nCiphertext: "ADCBE"'
+    assert solve_cipher(encrypt_question) == "```python\n[['ADCBE']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['ABCDE']]\n```"
+
+
+def test_cipher_dispatches_rsa_like_modular_exponent() -> None:
+    rule = 'Context: {"cipher_type": "rsa_like", "e": 263, "n": 299}\ny = (x ^ e) mod n.'
+    question = rule + '\n### Question:\nPlaintext: "IUTRIUTS"'
+    assert solve_cipher(question) == "```python\n[['213,197,89,62,213,197,89,281']]\n```"
+
+
+def test_cipher_accepts_underscore_named_conditional_reverse() -> None:
+    rule = """
+- condition_type: odd_length
+- operation_if_condition_met: none
+- operation_if_condition_not_met: reverse
+"""
+    odd_question = rule + '\n### Question:\nCiphertext: "YAKAFIFQCYAAWFO"'
+    even_question = rule + '\n### Question:\nCiphertext: "ABCD"'
+    assert solve_cipher(odd_question) == "```python\n[['YAKAFIFQCYAAWFO']]\n```"
+    assert solve_cipher(even_question) == "```python\n[['DCBA']]\n```"

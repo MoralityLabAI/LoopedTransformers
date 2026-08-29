@@ -1897,7 +1897,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         or "shift both the row and column indices by" in lower
     ):
         return _solve_matrix_diagonal_shift(question, direction, payload)
-    if "operations:" in lower and "'type': 'insertion'" in lower:
+    if "operations:" in lower and ("'type': 'insertion'" in lower or "'type': 'reverse'" in lower and "start_index" in lower and "end_index" in lower):
         return _solve_serialized_operations(question, direction, payload)
     if re.search(r"(?im)^\s*-?\s*steps\s*:", question) and "reverse_string" in lower:
         return _solve_reverse_string_steps(question, payload)
@@ -1911,7 +1911,10 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_alphabet_permutation(question, direction, payload)
     if "**operations**" in lower and "then_operation" in lower:
         return _solve_conditional_operations(question, payload)
-    if "condition type:" in lower and "operation if condition met:" in lower and "operation if condition not met:" in lower:
+    if (
+        "condition type:" in lower and "operation if condition met:" in lower and "operation if condition not met:" in lower
+        or "condition_type:" in lower and "operation_if_condition_met:" in lower and "operation_if_condition_not_met:" in lower
+    ):
         return _solve_named_conditional_reverse(question, payload)
     if "base_grid" in lower and "last row becomes the first row" in lower:
         return _solve_rotated_base_grid(question, direction, payload)
@@ -2013,7 +2016,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_row_transposition(question, direction, payload)
     if "keyword permutation" in lower and "shift cipher" in lower:
         return _solve_keyword_shift(question, direction, payload)
-    if "cipher_type: rsa" in lower or "encryption exponent (e)" in lower and "modulus (n)" in lower or "c = p^e mod n" in lower or "pow(x, e, n)" in lower or "y = (x^e) mod n" in lower:
+    if "cipher_type: rsa" in lower or "rsa_like" in lower and "mod n" in lower or "encryption exponent (e)" in lower and "modulus (n)" in lower or "c = p^e mod n" in lower or "pow(x, e, n)" in lower or "y = (x^e) mod n" in lower:
         return _solve_modular_exponent(question, payload)
     if "elements_reverse" in lower and "elements_insertion" in lower:
         return _solve_reverse_insert(question, direction, payload)
