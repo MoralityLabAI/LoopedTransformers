@@ -152,6 +152,15 @@ def _matrix(question: str) -> list[list[str]]:
                 value = [ast.literal_eval(str(row)) for row in value]
             if isinstance(value[0], (list, tuple)):
                 return [[str(cell) for cell in row] for row in value]
+    for match in re.finditer(r"(?s)(\[\s*\[.*?\]\s*\])", question):
+        try:
+            value = ast.literal_eval(match.group(1))
+        except Exception:
+            continue
+        if isinstance(value, list) and len(value) >= 2 and all(isinstance(row, list) for row in value):
+            widths = {len(row) for row in value}
+            if len(widths) == 1 and next(iter(widths), 0) >= 2:
+                return [[str(cell) for cell in row] for row in value]
     rows = _all_literal_rows(question)
     if rows:
         size = max(len(row) for row in rows)
@@ -991,6 +1000,93 @@ def _solve_inline_grid_sequence(question: str, direction: str, payload: str) -> 
     return "".join(out)
 
 
+def _solve_prefix_suffix(question: str, direction: str, payload: str) -> str:
+    prefix = _text_value(question, "Prefix", "prefix")
+    suffix = _text_value(question, "Suffix", "suffix")
+    if direction == "encrypt":
+        return prefix + payload + suffix
+    return payload[len(prefix):len(payload) - len(suffix)] if payload.startswith(prefix) and payload.endswith(suffix) else payload
+
+
+def _solve_matrix_diagonal_shift(question: str, direction: str, payload: str) -> str:
+    matrix = _matrix(question)
+    try:
+        shift = _number(question, "Shift", "shift")
+    except SolverError:
+        match = re.search(r"(?i)shift value is\s+(\d+)", question)
+        if not match:
+            raise
+        shift = int(match.group(1))
+    if direction == "decrypt":
+        shift = -shift
+    out = []
+    for char in payload:
+        row, col = next((r, c) for r, values in enumerate(matrix) for c, value in enumerate(values) if value == char)
+        out.append(matrix[(row + shift) % len(matrix)][(col + shift) % len(matrix[row])])
+    return "".join(out)
+
+
+def _solve_serialized_operations(question: str, direction: str, payload: str) -> str:
+    raw = _literal_after(question, ("operations", "Operations"))
+    operations = [ast.literal_eval(value) if isinstance(value, str) else value for value in raw]
+    if direction == "decrypt":
+        operations = list(reversed(operations))
+    result = payload
+    for operation in operations:
+        kind = operation.get("type")
+        if kind == "insertion":
+            index = int(operation["index"])
+            char = str(operation["char"])
+            result = result[:index] + char + result[index:] if direction == "encrypt" else result[:index] + result[index + len(char):]
+        elif kind == "reverse":
+            start, end = int(operation["start_index"]), int(operation["end_index"])
+            result = result[:start] + result[start:end + 1][::-1] + result[end + 1:]
+    return result
+
+
+def _solve_reels_hex(question: str, direction: str, payload: str) -> str:
+    text = payload if direction == "encrypt" else bytes.fromhex(payload).decode("ascii")
+    result = _solve_reels(question, direction, text)
+    return result.encode("ascii").hex().upper() if direction == "encrypt" else result
+
+
+def _solve_insert_swap_binary(question: str, direction: str, payload: str) -> str:
+    insertion = dict(_literal_after(question, ("Insertion Parameters",)))
+    swap = dict(_literal_after(question, ("Swap Parameters",)))
+    text = payload if direction == "encrypt" else "".join(chr(int(payload[index:index + 8], 2)) for index in range(0, len(payload), 8))
+    left, right = int(swap["index1"]), int(swap["index2"])
+    position, inserted = int(insertion["position"]), str(insertion["insertion_string"])
+    if direction == "encrypt":
+        text = text[:position] + inserted + text[position:]
+        chars = list(text)
+        chars[left], chars[right] = chars[right], chars[left]
+        return "".join(format(ord(char), "08b") for char in chars)
+    chars = list(text)
+    chars[left], chars[right] = chars[right], chars[left]
+    text = "".join(chars)
+    return text[:position] + text[position + len(inserted):]
+
+
+def _solve_alphabet_permutation(question: str, direction: str, payload: str) -> str:
+    alphabet = _text_value(question, "alphabet_permutation")
+    standard = string.ascii_uppercase
+    key_name = "permutation_key" if direction == "encrypt" else "inverse_permutation_key"
+    order = [int(value) for value in _literal_after(question, (key_name,))]
+    if direction == "encrypt":
+        text = _substitute(payload, dict(zip(standard, alphabet)), False)
+    else:
+        text = payload
+    out = []
+    for offset in range(0, len(text), len(order)):
+        block = text[offset:offset + len(order)]
+        result = [""] * len(block)
+        for source, target in enumerate(order[:len(block)]):
+            result[target] = block[source]
+        out.append("".join(result))
+    text = "".join(out)
+    return text if direction == "encrypt" else _substitute(text, dict(zip(standard, alphabet)), True)
+
+
 def _solve_binary_affixes(question: str, direction: str, payload: str) -> str:
     prefix = _text_value(question, "Prefix for even index characters", "Prefix for even index", "prefix_even")
     suffix = _text_value(question, "Suffix for odd index characters", "Suffix for odd index", "suffix_odd")
@@ -1093,6 +1189,18 @@ def _solve_morse(question: str, direction: str, payload: str) -> str:
 def _generic_string_rule(question: str, direction: str, payload: str) -> str:
     lower = question.lower()
     encrypt = direction == "encrypt"
+    if "concatenate the prefix" in lower and "concatenate the suffix" in lower:
+        return _solve_prefix_suffix(question, direction, payload)
+    if "shift the row index and column index by the shift value" in lower or "add the 'shift' value to both the row and column" in lower:
+        return _solve_matrix_diagonal_shift(question, direction, payload)
+    if "operations:" in lower and "'type': 'insertion'" in lower and "'type': 'reverse'" in lower:
+        return _solve_serialized_operations(question, direction, payload)
+    if "reels:" in lower and "hexadecimal representation" in lower:
+        return _solve_reels_hex(question, direction, payload)
+    if "methods: ['swap', 'binary_encode', 'insertion']" in lower:
+        return _solve_insert_swap_binary(question, direction, payload)
+    if "alphabet_permutation" in lower and "inverse_permutation_key" in lower:
+        return _solve_alphabet_permutation(question, direction, payload)
     if "**operations**" in lower and "then_operation" in lower:
         return _solve_conditional_operations(question, payload)
     if "base_grid" in lower and "last row becomes the first row" in lower:
@@ -1135,7 +1243,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_chunk_xor(question, direction, payload)
     if "permutation_order" in lower and "xor_key" in lower and "shift_condition" in lower:
         return _solve_permutation_xor_hex(question, direction, payload)
-    if (("s_box" in lower and "inv_s_box" in lower) or ("s-box" in lower and "inverse s-box" in lower)) and "rotate" in lower:
+    if (("s_box" in lower and "inv_s_box" in lower) or ("s-box" in lower and "inverse s-box" in lower)) and ("rotate" in lower or "circular shift" in lower):
         return _solve_sbox_block(question, direction, payload)
     if "xor" in lower and "hex" in lower:
         return _solve_xor_hex(question, direction, payload)
