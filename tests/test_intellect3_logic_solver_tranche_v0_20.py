@@ -1073,3 +1073,35 @@ def test_cipher_accepts_code_to_letter_polybius_dictionary() -> None:
     decrypt_question = rule + '\n### Question:\nCiphertext: "111213"'
     assert solve_cipher(encrypt_question) == "```python\n[['111213']]\n```"
     assert solve_cipher(decrypt_question) == "```python\n[['ABC']]\n```"
+
+
+def test_cipher_treats_zero_cells_as_grille_holes_when_stated() -> None:
+    rule = """
+Grid Template:
+template: ['[0, 1]', '[1, 1]']
+Rotate the template four times and fill where the template has '0'.
+"""
+    encrypt_question = rule + '\n### Question:\nPlaintext: "ABCD"'
+    decrypt_question = rule + '\n### Question:\nCiphertext: "ABDC"'
+    assert solve_cipher(encrypt_question) == "```python\n[['ABDC']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['ABCD']]\n```"
+
+
+def test_cipher_treats_none_index_operation_as_unrestricted() -> None:
+    rule = "Key: A\nuse_ascii: False\nreverse_output: False\nindex_operation: none"
+    encrypt_question = rule + '\n### Question:\nPlaintext: "AB"'
+    decrypt_question = rule + '\n### Question:\nCiphertext: "NO"'
+    assert solve_cipher(encrypt_question) == "```python\n[['NO']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['AB']]\n```"
+
+
+def test_cipher_accepts_encrypted_chars_coordinate_alias() -> None:
+    rule = """
+matrix: [['A', 'B'], ['C', 'D']]
+encrypted_chars: XY
+Concatenate all row characters and then all column characters.
+"""
+    encrypt_question = rule + '\n### Question:\nPlaintext: "AD"'
+    decrypt_question = rule + '\n### Question:\nCiphertext: "XYXY"'
+    assert solve_cipher(encrypt_question) == "```python\n[['XYXY']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['AD']]\n```"

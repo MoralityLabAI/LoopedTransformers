@@ -233,7 +233,7 @@ def _solve_combined_index_shift(question: str, direction: str, payload: str) -> 
     shift = sum(map(ord, key)) * (1 if direction == "encrypt" else -1)
     chars = list(result)
     for index, char in enumerate(chars):
-        applies = operation == "all" or operation == "even" and index % 2 == 0 or operation == "odd" and index % 2 == 1
+        applies = operation in ("all", "none") or operation == "even" and index % 2 == 0 or operation == "odd" and index % 2 == 1
         if not applies:
             continue
         chars[index] = chr((ord(char) + shift) % 256) if use_ascii else _caesar(char, shift)
@@ -319,7 +319,7 @@ def _solve_binary_xor_permutation(question: str, direction: str, payload: str) -
 def _solve_coordinate(question: str, direction: str, payload: str) -> str:
     matrix = _matrix(question)
     try:
-        charset = _text_value(question, "Encrypted Charset", "Coordinate Characters", "charset")
+        charset = _text_value(question, "Encrypted Charset", "encrypted_chars", "Coordinate Characters", "charset")
     except SolverError:
         if len(matrix) == 5:
             charset = "01234" if "starting from 0" in question.lower() else "12345"
@@ -342,7 +342,7 @@ def _solve_coordinate(question: str, direction: str, payload: str) -> str:
         ):
             return "".join(pair[0] for pair in coords) + "".join(pair[1] for pair in coords)
         return "".join(coords)
-    if "Split the ciphertext into two halves" in question:
+    if "split the ciphertext into two halves" in question.lower() or "concatenate all row characters and then all column characters" in question.lower():
         half = len(payload) // 2
         pairs = zip(payload[:half], payload[half:])
     else:
@@ -1096,6 +1096,10 @@ def _solve_grille(question: str, direction: str, payload: str) -> str:
             raise
         raw = [[value == "True" for value in values[index:index + 4]] for index in range(0, 16, 4)]
     template = [list(ast.literal_eval(row)) if isinstance(row, str) else list(row) for row in raw]
+    if "where the template has '0'" in question.lower():
+        template = [[not bool(cell) for cell in row] for row in template]
+    else:
+        template = [[bool(cell) for cell in row] for row in template]
     size = len(template)
     block_size = size * size
     out = []
@@ -1838,9 +1842,13 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_mapping_reverse_swap(question, direction, payload)
     if "shift value as the length of the key" in lower:
         return _solve_key_length_shift(question, direction, payload)
+    if "index_operation" in lower and "use_ascii" in lower and "reverse_output" in lower:
+        return _solve_combined_index_shift(question, direction, payload)
     if "shift value is determined by the length of the key" in lower and "alphabet" in lower:
         return _solve_context_key_length_shift(question, direction, payload)
     if "grille cipher template" in lower and "rotated 90 degrees" in lower:
+        return _solve_grille(question, direction, payload)
+    if "grid template" in lower and "rotate the template four times" in lower:
         return _solve_grille(question, direction, payload)
     if "numerical_index_mapping" in lower and "morse_code_table" in lower:
         return _solve_morse_pairs(question, direction, payload)
@@ -1953,7 +1961,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_compound_copy_hex_reverse(question, direction, payload)
     if "swap the row and column indices" in lower or "position (column_index, row_index)" in lower or "transposed position (column index, row index)" in lower or "transposed row and column index" in lower:
         return _solve_coordinate_transpose(question, payload)
-    if ("polybius" in lower or "encrypted charset" in lower or "encrypted_charset" in lower or "coordinate" in lower) and ("matrix" in lower or "square" in lower or "grid" in lower):
+    if ("polybius" in lower or "encrypted charset" in lower or "encrypted_charset" in lower or "encrypted_chars" in lower or "coordinate" in lower) and ("matrix" in lower or "square" in lower or "grid" in lower):
         return _solve_coordinate(question, direction, payload)
     if ("affine" in lower or "y = (a * x + b)" in lower) and re.search(r"(?i)(?:^|[ ,])a\s*[:=]\s*\d+", question):
         return _solve_affine(question, direction, payload)
