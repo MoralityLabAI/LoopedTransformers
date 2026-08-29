@@ -1035,6 +1035,13 @@ def _solve_key_length_shift(question: str, direction: str, payload: str) -> str:
     return _caesar(payload, shift if direction == "encrypt" else -shift)
 
 
+def _solve_context_key_length_shift(question: str, direction: str, payload: str) -> str:
+    key = _text_value(question, "key", "Key")
+    alphabet = _text_value(question, "alphabet", "Alphabet")
+    shift = len(key) % len(alphabet)
+    return _caesar(payload, shift if direction == "encrypt" else -shift)
+
+
 def _solve_payload_length_shift_mapping(question: str, direction: str, payload: str) -> str:
     mapping = _mapping(question)
     shift = len(payload) % 26
@@ -1666,6 +1673,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_mapping_reverse_swap(question, direction, payload)
     if "shift value as the length of the key" in lower:
         return _solve_key_length_shift(question, direction, payload)
+    if "shift value is determined by the length of the key" in lower and "alphabet" in lower:
+        return _solve_context_key_length_shift(question, direction, payload)
     if "grille cipher template" in lower and "rotated 90 degrees" in lower:
         return _solve_grille(question, direction, payload)
     if "numerical_index_mapping" in lower and "morse_code_table" in lower:
@@ -1722,7 +1731,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_positional_ascii(question, direction, payload)
     if "cipher_name: randomcipher" in lower:
         return _solve_random_ascii(question, direction, payload)
-    if "row_headers" in lower and ("col_bottoms" in lower or "col_footers" in lower):
+    if ("row_headers" in lower or "row headers" in lower) and ("col_bottoms" in lower or "col_footers" in lower or "column bottoms" in lower):
         return _solve_header_coordinates(question, direction, payload)
     if "row_headers" in lower and "column_footers" in lower:
         return _solve_header_coordinates(question, direction, payload)
@@ -1752,6 +1761,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return payload
     simple_caesar = (
         "cipher type:" in lower and "caesar cipher" in lower
+        or "cipher type: caesar" in lower
         or "caesar cipher with a shift of" in lower
         or "method: modification" in lower and "modulo 26" in lower
         or "shift each letter of the plaintext forward by the shift value" in lower

@@ -752,3 +752,35 @@ key: 0f
     decrypt_question = rule + '\n### Question:\nCiphertext: "4e"'
     assert solve_cipher(encrypt_question) == "```python\n[['4e']]\n```"
     assert solve_cipher(decrypt_question) == "```python\n[['A']]\n```"
+
+
+def test_cipher_uses_context_key_length_as_caesar_shift() -> None:
+    rule = """
+- Shift value is determined by the length of the key modulo the length of the alphabet.
+key: TEST
+alphabet: ABCDEFGHIJKLMNOPQRSTUVWXYZ
+"""
+    encrypt_question = rule + '\n### Question:\nPlaintext: "ABC"'
+    decrypt_question = rule + '\n### Question:\nCiphertext: "EFG"'
+    assert solve_cipher(encrypt_question) == "```python\n[['EFG']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['ABC']]\n```"
+
+
+def test_cipher_dispatches_literal_caesar_cipher_type() -> None:
+    rule = "- Rotation Amount: 7\n- Cipher Type: caesar"
+    encrypt_question = rule + '\n### Question:\nPlaintext: "ABC"'
+    decrypt_question = rule + '\n### Question:\nCiphertext: "HIJ"'
+    assert solve_cipher(encrypt_question) == "```python\n[['HIJ']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['ABC']]\n```"
+
+
+def test_cipher_dispatches_spaced_header_coordinate_labels() -> None:
+    rule = """
+Grid: [['A', 'B'], ['C', 'D']]
+Row Headers: ['X', 'Y']
+Column Bottoms: ['M', 'N']
+"""
+    encrypt_question = rule + '\n### Question:\nPlaintext: "AD"'
+    decrypt_question = rule + '\n### Question:\nCiphertext: "XMYN"'
+    assert solve_cipher(encrypt_question) == "```python\n[['XMYN']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['AD']]\n```"
