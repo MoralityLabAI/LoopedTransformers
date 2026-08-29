@@ -1469,3 +1469,29 @@ def test_cipher_composes_caesar_shift_with_morse_encoding() -> None:
     decrypt_question = rule + '\n### Question:\nCiphertext: "---/./.--/../-..-/-.-./--./-.--/.-/.."'
     assert solve_cipher(encrypt_question) == "```python\n[['---/./.--/../-..-/-.-./--./-.--/.-/..']]\n```"
     assert solve_cipher(decrypt_question) == "```python\n[['WMEQFKOGIQ']]\n```"
+
+
+def test_cipher_dispatches_ascii_value_modular_exponent_formula() -> None:
+    rule = "ciphertext = (ASCII value)^e mod n.\ne: 263\nn: 299"
+    question = rule + '\n### Question:\nPlaintext: "XQTYYS"'
+    assert solve_cipher(question) == "```python\n[['17,48,89,84,84,281']]\n```"
+
+
+def test_cipher_composes_key_insertion_and_keyed_modification() -> None:
+    rule = "key: ZNEU\nmethod_sequence: ['insertion', 'modification']"
+    encrypt_question = rule + '\n### Question:\nPlaintext: "PJYHHGP"'
+    decrypt_question = rule + '\n### Question:\nCiphertext: "OWCTGUKHO"'
+    assert solve_cipher(encrypt_question) == "```python\n[['OWCTGUKHO']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['PJYHHGP']]\n```"
+
+
+def test_cipher_dispatches_implicit_rotated_base_grid_sequence() -> None:
+    rule = """
+- grids: A list of 8 5x5 grids, initialized from a base grid and rotated.
+- base_grid: [['P', 'H', 'I', 'L', 'S'], ['A', 'B', 'C', 'D', 'E'], ['F', 'G', 'K', 'M', 'N'], ['O', 'Q', 'R', 'T', 'U'], ['V', 'W', 'X', 'Y', 'Z']]
+- For each block i, select grid grids[i % 8].
+- Replace each character at (r, c) with the character at ((r+1)%5, (c+1)%5).
+### Question:
+Plaintext: "HAKWMKKIAGDW"
+"""
+    assert solve_cipher(rule) == "```python\n[['CGTIUTTDGRNI']]\n```"

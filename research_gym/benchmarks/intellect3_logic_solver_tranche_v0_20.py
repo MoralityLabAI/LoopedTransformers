@@ -1409,6 +1409,26 @@ def _solve_method_pipeline(question: str, direction: str, payload: str) -> str:
     return result
 
 
+def _solve_insertion_modification(question: str, direction: str, payload: str) -> str:
+    key = _text_value(question, "key", "Key").upper()
+
+    def shift(text: str, inverse: bool) -> str:
+        return "".join(
+            _caesar(char, (-1 if inverse else 1) * (ord(key[index % len(key)]) - ord("A")))
+            for index, char in enumerate(text)
+        )
+
+    if direction == "encrypt":
+        chunks = [payload[index:index + 3] for index in range(0, len(payload), 3)]
+        inserted = "".join(
+            chunk + (key[index % len(key)] if len(chunk) == 3 else "")
+            for index, chunk in enumerate(chunks)
+        )
+        return shift(inserted, False)
+    restored = shift(payload, True)
+    return "".join(char for index, char in enumerate(restored) if (index + 1) % 4)
+
+
 def _solve_rotation_swap(question: str, direction: str, payload: str) -> str:
     amount = _number(question, "rotation_amount", "Rotation Amount")
     raw_pairs = _literal_after(question, ("swap_indices", "Swap Indices"))
@@ -1939,6 +1959,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_method_pipeline(question, direction, payload)
     if "method_order" in lower and "xor_key" in lower:
         return _solve_method_pipeline(question, direction, payload)
+    if "method_sequence" in lower and "'insertion'" in lower and "'modification'" in lower:
+        return _solve_insertion_modification(question, direction, payload)
     if "mapping_update" in lower and "morse_code_encoding" in lower and "caesar_shift" in lower:
         return _solve_caesar_morse(question, direction, payload)
     if "rotation_swap_cipher" in lower and "swap_indices" in lower:
@@ -1977,7 +1999,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         or "condition_type:" in lower and "operation_if_condition_met:" in lower and "operation_if_condition_not_met:" in lower
     ):
         return _solve_named_conditional_reverse(question, payload)
-    if "base_grid" in lower and "last row becomes the first row" in lower:
+    if "base_grid" in lower and ("last row becomes the first row" in lower or "grids[i % 8]" in lower):
         return _solve_rotated_base_grid(question, direction, payload)
     if "8 girds" in lower and "grid 1" in lower:
         return _solve_text_grids(question, direction, payload)
@@ -2077,7 +2099,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_row_transposition(question, direction, payload)
     if "keyword permutation" in lower and "shift cipher" in lower:
         return _solve_keyword_shift(question, direction, payload)
-    if "cipher_type: rsa" in lower or "rsa_like" in lower and "mod n" in lower or "encryption exponent (e)" in lower and "modulus (n)" in lower or "c = p^e mod n" in lower or "pow(x, e, n)" in lower or re.search(r"y\s*=\s*\(x\s*\^\s*e\)\s*mod\s*n", lower):
+    if "cipher_type: rsa" in lower or "rsa_like" in lower and "mod n" in lower or "encryption exponent (e)" in lower and "modulus (n)" in lower or "c = p^e mod n" in lower or "pow(x, e, n)" in lower or re.search(r"(?:y\s*=\s*\(x\s*\^\s*e\)|\([^)]*\)\s*\^\s*e)\s*mod\s*n", lower):
         return _solve_modular_exponent(question, payload)
     if "encoding_method: hexadecimal" in lower and "split_size" in lower and "split_delimiter" in lower and "concatenation_order: reversed" in lower:
         return _solve_reversed_hex_chunks(question, direction, payload)
