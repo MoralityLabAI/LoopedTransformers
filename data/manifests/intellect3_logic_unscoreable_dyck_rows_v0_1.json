@@ -1,0 +1,39 @@
+{
+  "schema": "intellect3-logic-unscoreable-row-manifest-v0.1",
+  "dataset_sha256": "91be0da16cec15ef67c6ec7e4de1371811344507df15d8a412077ce95dc39f41",
+  "environment_commit": "36de2d0f79baff7150a758e3a44efd542accd040",
+  "verifier_sha256": "81927ed1918f308c453c59d56742bb2883eb6e2ef7d2856e4785e3095a40006e",
+  "defect": "Each sequence is valid, but metadata sets is_valid=false and first_error_pos=null. The official verifier therefore compares int(test_answer) with int('None'), catches the conversion error, and returns false for every possible string response.",
+  "rows": [
+    {
+      "source_index": 6208,
+      "split": "training",
+      "question_hash": "eadca7520bda2ad333cfba7bc85fcff456ef73fb308d3a7cf19c07f5cd5d2f21",
+      "bracket_string": "{}<>[<>][]",
+      "answer": "None",
+      "is_valid": false,
+      "first_error_pos": null,
+      "logical_answer": "-1"
+    },
+    {
+      "source_index": 6403,
+      "split": "evaluation",
+      "question_hash": "11c4c4774f009bc24c35b33c8a691e55aafced1f9f703999d89f3123ea07bfc6",
+      "bracket_string": "(()())<><>",
+      "answer": "None",
+      "is_valid": false,
+      "first_error_pos": null,
+      "logical_answer": "-1"
+    },
+    {
+      "source_index": 6480,
+      "split": "training",
+      "question_hash": "c90ec2f4e02599e36591401489c40cb0010718249a5b8d12d22e814a7ec0b905",
+      "bracket_string": "<>(([])){[]<<>{}>}<>",
+      "answer": "None",
+      "is_valid": false,
+      "first_error_pos": null,
+      "logical_answer": "-1"
+    }
+  ]
+}
