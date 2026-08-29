@@ -138,7 +138,7 @@ def _mapping(question: str) -> dict[str, str]:
 
 
 def _matrix(question: str) -> list[list[str]]:
-    for names in (("Matrix", "matrix", "6x6 Matrix", "Matrix_6x6", "Grid", "grid", "Polybius Square"),):
+    for names in (("Context Matrix", "Matrix", "matrix", "6x6 Matrix", "Matrix_6x6", "Grid", "grid", "Polybius Square"),):
         try:
             value = _literal_after(question, names)
         except SolverError:
@@ -154,6 +154,13 @@ def _matrix(question: str) -> list[list[str]]:
         same = [row for row in rows if len(row) == size]
         if same:
             return same[:size]
+    table_rows = []
+    for line in question.splitlines():
+        match = re.match(r"^\s*\d+\s+([A-Z](?:\s+[A-Z])+)\s*$", line)
+        if match:
+            table_rows.append(match.group(1).split())
+    if table_rows:
+        return table_rows
     raise SolverError("Cipher matrix not found")
 
 
@@ -301,7 +308,8 @@ def _solve_alphabet_cipher(question: str, direction: str, payload: str) -> str:
     else:
         alphabets = _literal_after(question, ("cipher_alphabets", "Cipher Alphabets"))
         standard = string.ascii_uppercase
-    key = _text_value(question, "Key", "key")
+    key_matches = re.findall(r"(?im)^\s*-?\s*key\s*:\s*['\"]?([A-Z]+)['\"]?\s*$", question)
+    key = key_matches[-1] if key_matches else _text_value(question, "Key", "key")
     out = []
     for index, char in enumerate(payload):
         key_char = key[index % len(key)]
@@ -327,6 +335,53 @@ def _solve_pattern_substitution(question: str, direction: str, payload: str) -> 
             out.append(standard[order.index(shifted)])
     result = "".join(out)
     return result.encode("utf-8").hex() if direction == "encrypt" and use_hex else result
+
+
+def _solve_matrix_substitution(question: str, direction: str, payload: str) -> str:
+    matrix = _literal_after(question, ("substitution_matrix", "Substitution Matrix"))
+    flat = [str(cell) for row in matrix for cell in row]
+    alphabet = _text_value(question, "alphabet", "Alphabet")
+    return _substitute(payload, dict(zip(alphabet, flat)), direction == "decrypt")
+
+
+def _solve_grid_pattern(question: str, direction: str, payload: str) -> str:
+    grids = []
+    for match in re.finditer(r"(?im)^\s*-?\s*Grid\s+\d+\s*:\s*(\[\[.+\]\])\s*$", question):
+        grids.append([[str(cell) for cell in row] for row in ast.literal_eval(match.group(1))])
+    shifts = _literal_after(question, ("Shift Pattern", "shift_pattern"))
+    block_size = _number(question, "Block Size", "block_size")
+    if not grids:
+        raise SolverError("Cipher indexed grids not found")
+    out = []
+    for index, char in enumerate(payload):
+        block = index // block_size
+        grid = grids[block % len(grids)]
+        dr, dc = shifts[block % len(shifts)]
+        if direction == "decrypt":
+            dr, dc = -int(dr), -int(dc)
+        row, col = next((r, c) for r, values in enumerate(grid) for c, value in enumerate(values) if value == char)
+        out.append(grid[(row + int(dr)) % len(grid)][(col + int(dc)) % len(grid[row])])
+    return "".join(out)
+
+
+def _solve_coordinate_transpose(question: str, payload: str) -> str:
+    matrix = _matrix(question)
+    out = []
+    for char in payload:
+        row, col = next((r, c) for r, values in enumerate(matrix) for c, value in enumerate(values) if value == char)
+        out.append(matrix[col][row])
+    return "".join(out)
+
+
+def _solve_multitap(direction: str, payload: str) -> str:
+    mapping = {}
+    for digit, letters in enumerate(("ABC", "DEF", "GHI", "JKL", "MNO", "PQRS", "TUV", "WXYZ"), 2):
+        for count, letter in enumerate(letters, 1):
+            mapping[letter] = f"{digit}^{count}"
+    if direction == "encrypt":
+        return "".join(mapping[char] for char in payload)
+    inverse = {value: key for key, value in mapping.items()}
+    return "".join(inverse[token] for token in re.findall(r"\d\^\d", payload))
 
 
 def _solve_binary_affixes(question: str, direction: str, payload: str) -> str:
@@ -384,7 +439,7 @@ def _solve_vigenere(question: str, direction: str, payload: str) -> str:
 
 
 def _solve_permutation(question: str, direction: str, payload: str) -> str:
-    order = list(map(int, _literal_after(question, ("Permutation Order", "permutation_order", "Permutation Key", "permutation_key", "Transposition Sequence", "transposition_sequence"))))
+    order = list(map(int, _literal_after(question, ("Permutation Order", "permutation_order", "Permutation Key", "permutation_key", "Transposition Sequence", "transposition_sequence", "transpose_key", "Transpose Key"))))
     zero = min(order) == 0
     order = [value if zero else value - 1 for value in order]
     block_size = len(order)
@@ -402,7 +457,8 @@ def _solve_permutation(question: str, direction: str, payload: str) -> str:
             for source, target in enumerate(order[:len(chunk)]):
                 result[source] = chunk[target]
         out.append("".join(result))
-    return "".join(out)
+    result = "".join(out)
+    return result.rstrip("$") if direction == "decrypt" else result
 
 
 def _solve_substitution_alphabet(question: str, direction: str, payload: str) -> str:
@@ -438,6 +494,10 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_binary_xor_permutation(question, direction, payload)
     if "prefix for even index characters" in lower and "suffix for odd index characters" in lower:
         return _solve_binary_affixes(question, direction, payload)
+    if "matrix_substitution" in lower or "substitution_matrix" in lower and "alphabet_index" in lower:
+        return _solve_matrix_substitution(question, direction, payload)
+    if "multitap" in lower:
+        return _solve_multitap(direction, payload)
     if "cipher_methods" in lower and "duplicate" in lower and "hexadecimal_encoding" in lower and "elements_rearrangement" in lower:
         return _solve_compound_copy_hex_reverse(question, direction, payload)
     if ("polybius" in lower or "encrypted charset" in lower or "coordinate" in lower) and ("matrix" in lower or "square" in lower or "grid" in lower):
@@ -446,8 +506,12 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_affine(question, direction, payload)
     if "grids:" in lower and "row+1" in lower and "col+1" in lower:
         return _solve_grids(question, direction, payload)
+    if "shift pattern" in lower and re.search(r"(?im)^\s*-?\s*Grid\s+\d+\s*:", question):
+        return _solve_grid_pattern(question, direction, payload)
     if "matrix_move" in lower or "adding move_steps" in lower:
         return _solve_matrix_move(question, direction, payload)
+    if "swap the row and column indices" in lower:
+        return _solve_coordinate_transpose(question, payload)
     if "operation_type: transpose" in lower or "operation type: matrix_operation" in lower and "column-wise" in lower:
         return _solve_matrix_transpose(question, direction, payload)
     if "cipher_alphabets" in lower and "corresponding key character" in lower:
@@ -464,6 +528,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
             return ",".join(str(ord(char) * key) for char in payload)
         return "".join(chr(int(value) // key) for value in payload.split(","))
     if "permutation" in lower and any(name in lower for name in ("permutation_order", "permutation order", "permutation_key", "permutation key")):
+        return _solve_permutation(question, direction, payload)
+    if "transpose_key" in lower:
         return _solve_permutation(question, direction, payload)
     if any(name in lower for name in ("substitution alphabet", "substitution_alphabet", "substitution key", "substitution_key", "reversed alphabet", "reversed_alphabet")):
         return _solve_substitution_alphabet(question, direction, payload)
@@ -525,7 +591,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
             result = _rotate(result, amount, left=(visible_left == encrypt))
         except SolverError:
             pass
-    if "reverse" in lower and any(phrase in lower for phrase in ("reverse the plaintext", "reverse the order of characters", "reverse the order of letters", "reverse the non encrypted data", "rearrangement_method: reverse")):
+    if "reverse" in lower and any(phrase in lower for phrase in ("reverse the plaintext", "reverse the order of characters", "reverse the order of letters", "reverse the non encrypted data", "rearrangement_method: reverse", "rearrangement_type")):
         result = result[::-1]
     if "sort the letters" in lower or "alphabetical order" in lower and "sort" in lower:
         if not encrypt:
