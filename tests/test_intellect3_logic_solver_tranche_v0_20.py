@@ -784,3 +784,31 @@ Column Bottoms: ['M', 'N']
     decrypt_question = rule + '\n### Question:\nCiphertext: "XMYN"'
     assert solve_cipher(encrypt_question) == "```python\n[['XMYN']]\n```"
     assert solve_cipher(decrypt_question) == "```python\n[['AD']]\n```"
+
+
+def test_cipher_uses_last_concrete_keyword_value() -> None:
+    rule = """
+- keyword: Provided in context
+- Shift by the corresponding letter in the repeated keyword.
+keyword: B
+"""
+    encrypt_question = rule + '\n### Question:\nPlaintext: "ABC"'
+    decrypt_question = rule + '\n### Question:\nCiphertext: "BCD"'
+    assert solve_cipher(encrypt_question) == "```python\n[['BCD']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['ABC']]\n```"
+
+
+def test_cipher_reverses_partition_sized_blocks() -> None:
+    rule = "partition_size: 3\nmodification_type: reverse"
+    encrypt_question = rule + '\n### Question:\nPlaintext: "ABCDEFGH"'
+    decrypt_question = rule + '\n### Question:\nCiphertext: "CBAFEDHG"'
+    assert solve_cipher(encrypt_question) == "```python\n[['CBAFEDHG']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['ABCDEFGH']]\n```"
+
+
+def test_cipher_composes_repetition_with_alphabetical_key() -> None:
+    rule = "method: repetition_alphabetical\nrepetition_factor: 2\nalphabetical_key: BC"
+    encrypt_question = rule + '\n### Question:\nPlaintext: "AZ"'
+    decrypt_question = rule + '\n### Question:\nCiphertext: "BCAB"'
+    assert solve_cipher(encrypt_question) == "```python\n[['BCAB']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['AZ']]\n```"

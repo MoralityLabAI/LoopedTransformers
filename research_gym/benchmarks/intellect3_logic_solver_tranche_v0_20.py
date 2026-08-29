@@ -1136,7 +1136,7 @@ def _solve_text_grids(question: str, direction: str, payload: str) -> str:
 
 
 def _solve_reverse_chunks(question: str, payload: str) -> str:
-    size = _number(question, "Chunk Size")
+    size = _number(question, "Chunk Size", "partition_size", "Partition Size")
     return "".join(payload[index:index + size][::-1] for index in range(0, len(payload), size))
 
 
@@ -1515,7 +1515,8 @@ def _solve_rotation_modification(question: str, direction: str, payload: str) ->
 
 
 def _solve_vigenere(question: str, direction: str, payload: str) -> str:
-    key = _text_value(question, "Keyword", "keyword", "Key", "key")
+    matches = re.findall(r"(?im)^\s*-?\s*(?:alphabetical_key|keyword|key)\s*:\s*['\"]?([A-Za-z]+)['\"]?\s*$", question)
+    key = matches[-1] if matches else _text_value(question, "Keyword", "keyword", "Key", "key")
     alphabet = string.ascii_uppercase if payload.upper() == payload else string.ascii_lowercase
     out = []
     for index, char in enumerate(payload):
@@ -1530,6 +1531,27 @@ def _solve_vigenere(question: str, direction: str, payload: str) -> str:
             shift = -shift
         out.append(chr((ord(char) - base + shift) % 26 + base))
     return "".join(out)
+
+
+def _solve_repetition_alphabetical(question: str, direction: str, payload: str) -> str:
+    factor = _number(question, "repetition_factor", "Repetition Factor")
+    matches = re.findall(r"(?im)^\s*-?\s*alphabetical_key\s*:\s*['\"]?([A-Za-z]+)['\"]?\s*$", question)
+    if not matches:
+        raise SolverError("Cipher alphabetical key not found")
+    key = matches[-1].upper()
+
+    def keyed_caesar(text: str, decrypt: bool) -> str:
+        out = []
+        for index, char in enumerate(text):
+            shift = ord(key[index % len(key)]) - ord("A")
+            out.append(_caesar(char, -shift if decrypt else shift))
+        return "".join(out)
+
+    if direction == "encrypt":
+        repeated = "".join(char * factor for char in payload)
+        return keyed_caesar(repeated, False)
+    restored = keyed_caesar(payload, True)
+    return restored[::factor]
 
 
 def _solve_permutation(question: str, direction: str, payload: str) -> str:
@@ -1683,6 +1705,10 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_text_grids(question, direction, payload)
     if "split pattern: reverse_chunks" in lower and "chunk size" in lower:
         return _solve_reverse_chunks(question, payload)
+    if "partition_size" in lower and "modification_type: reverse" in lower:
+        return _solve_reverse_chunks(question, payload)
+    if "method: repetition_alphabetical" in lower and "alphabetical_key" in lower:
+        return _solve_repetition_alphabetical(question, direction, payload)
     if "circular shift (pushpop)" in lower and "substitution_key" in lower:
         return _solve_circular_shift_substitution(question, direction, payload)
     if "substitution_key" in lower and re.search(r"(?is)substitution_key\s*:\s*\{", question):
