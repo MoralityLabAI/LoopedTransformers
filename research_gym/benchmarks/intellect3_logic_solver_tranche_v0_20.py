@@ -129,7 +129,7 @@ def _rotate(text: str, amount: int, left: bool = True) -> str:
 
 def _mapping(question: str) -> dict[str, str]:
     names = (
-        "Encryption Table", "encryption_table", "Encryption Map", "encryption_map", "Mapping Table", "mapping_table",
+        "Encryption Table", "encryption_table", "Encryption Map", "encryption_map", "Mapping Table", "mapping_table", "Mapping", "mapping",
         "Substitution Table", "substitution_table", "Replacement Map", "replacement_map",
         "Substitution Map", "substitution_map", "Lookup Table", "lookup_table",
     )
@@ -307,6 +307,13 @@ def _solve_reels(question: str, direction: str, payload: str) -> str:
 
 def _solve_grids(question: str, direction: str, payload: str) -> str:
     values = _literal_after(question, ("grids", "Grids"))
+    if values and isinstance(values, list) and isinstance(values[0], list) and values[0] and isinstance(values[0][0], str):
+        match = re.search(r"(?is)(?:^|\n)\s*-?\s*grids\s*:\s*(.*?)\n\s*-\s*Encryption Steps", question)
+        if match:
+            try:
+                values = ast.literal_eval("[" + match.group(1).strip().rstrip(",") + "]")
+            except (SyntaxError, ValueError):
+                pass
     grids = []
     for value in values:
         if isinstance(value, str):
@@ -1252,7 +1259,10 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_text_grids(question, direction, payload)
     if "grid cipher with a sequence of 8 grids" in lower:
         return _solve_inline_grid_sequence(question, direction, payload)
-    if "grids:" in lower and "shifted one step down and one step right" in lower:
+    if "grids:" in lower and (
+        "shifted one step down and one step right" in lower
+        or "shifted one step down and one step to the right" in lower
+    ):
         return _solve_grids(question, direction, payload)
     if "grid 1:" in lower and "shifted by one row and one column" in lower:
         return _solve_grid_pattern(question, direction, payload)
@@ -1332,7 +1342,9 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_key_rotation(question, direction, payload)
     if "insertion character start" in lower and "insertion character end" in lower and "operation value" in lower:
         return _solve_ascii_frame(question, direction, payload)
-    if "grid1" in lower and "grid2" in lower and "grid3" in lower and ("ciphertext triples" in lower or "numerical triple" in lower):
+    if "grid1" in lower and "grid2" in lower and "grid3" in lower and (
+        "ciphertext triples" in lower or "numerical triple" in lower or "construct a triple" in lower
+    ):
         return _solve_three_grid(question, direction, payload)
     if "conditional_reverse" in lower:
         count = lower.count("operation 1: conditional_reverse") + lower.count("operation 2: conditional_reverse")

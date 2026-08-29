@@ -140,6 +140,38 @@ Plaintext: "CIPHER"
     assert solve_cipher(three_grid) == "```python\n[['382045211']]\n```"
 
 
+def test_cipher_accepts_construct_triple_and_plain_mapping_alias() -> None:
+    three_grid = """
+- grid1: [['Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O'], ['P', 'A', 'S', 'D', 'F', 'G', 'H', 'J', 'K'], ['L', 'Z', 'X', 'C', 'V', 'B', 'N', 'M', '#']]
+- grid2: [['Q', 'W', 'E'], ['R', 'T', 'Y'], ['U', 'I', 'O'], ['P', 'A', 'S'], ['D', 'F', 'G'], ['H', 'J', 'K'], ['L', 'Z', 'X'], ['C', 'V', 'B'], ['N', 'M', '#']]
+- grid3: [['1', '2', '3'], ['4', '5', '6'], ['7', '8', '9']]
+- Construct a triple from the three grid coordinates.
+### Question:
+Plaintext: "CIPHER"
+"""
+    mapping = """
+- Mapping: {'A': 'D', 'E': 'Z', 'I': 'S', 'L': 'I', 'U': 'N', 'X': 'T', 'Y': 'Y', 'Z': 'C'}
+- Replace each letter using the mapping table.
+### Question:
+Plaintext: "UEEZXYIL"
+"""
+    assert solve_cipher(three_grid) == "```python\n[['382045211']]\n```"
+    assert solve_cipher(mapping) == "```python\n[['NZZCTYSI']]\n```"
+
+
+def test_cipher_parses_comma_separated_grid_sequence() -> None:
+    question = """
+- grids:
+[['A', 'B'], ['C', 'D']], [['C', 'D'], ['A', 'B']]
+- Encryption Steps:
+- For each 2-letter block, use grids in cyclical order.
+- Replace each letter with the position shifted one step down and one step to the right.
+### Question:
+Plaintext: "ABCD"
+"""
+    assert solve_cipher(question) == "```python\n[['DCBA']]\n```"
+
+
 def test_cipher_unwraps_context_tuple_matrix() -> None:
     question = '- Substitution Matrix: ACLEVQOHTURXJSMIWDGNBKFZPY\n"substitution_matrix": "ACLEVQOHTURXJSMIWDGNBKFZPY",'
     assert _solve_matrix_substitution(question, "encrypt", "ABC") == "ACL"
