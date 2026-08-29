@@ -1573,6 +1573,41 @@ def _solve_repetition_alphabetical(question: str, direction: str, payload: str) 
     return restored[::factor]
 
 
+def _solve_modification_parameter_shift(question: str, direction: str, payload: str) -> str:
+    parameters = dict(_literal_after(question, ("Modification Parameters", "modification_parameters")))
+    shift = int(parameters["shift_value"])
+    return _caesar(payload, shift if direction == "encrypt" else -shift)
+
+
+def _solve_rotate_mapping_binary(question: str, direction: str, payload: str) -> str:
+    amount = _number(question, "Rotation Amount", "rotation_amount")
+    mapping = {str(key): str(value) for key, value in _literal_after(question, ("Mapping Rule", "mapping_rule")).items()}
+    if direction == "encrypt":
+        rotated = _rotate(payload, amount, left=True)
+        mapped = _substitute(rotated, mapping, False)
+        return "".join(format(ord(char), "08b") for char in mapped)
+    mapped = "".join(chr(int(payload[index:index + 8], 2)) for index in range(0, len(payload), 8))
+    restored = _substitute(mapped, mapping, True)
+    return _rotate(restored, amount, left=False)
+
+
+def _solve_custom_alphabet_vigenere(question: str, direction: str, payload: str) -> str:
+    standard = _text_value(question, "standard_alphabet", "Standard Alphabet")
+    custom_matches = re.findall(r"(?im)^\s*(?:custom_alphabet|alphabet)\s*:\s*['\"]?([A-Z]{26})['\"]?\s*$", question)
+    keyword_matches = re.findall(r"(?im)^\s*keyword\s*:\s*['\"]?([A-Z]+)['\"]?\s*$", question)
+    if not custom_matches or not keyword_matches:
+        raise SolverError("Cipher custom alphabet or keyword not found")
+    custom = custom_matches[-1]
+    keyword = keyword_matches[-1]
+    out = []
+    for index, char in enumerate(payload):
+        shift = standard.index(keyword[index % len(keyword)])
+        source = standard.index(char) if direction == "encrypt" else custom.index(char)
+        target = (source + shift) % len(standard) if direction == "encrypt" else (source - shift) % len(standard)
+        out.append(custom[target] if direction == "encrypt" else standard[target])
+    return "".join(out)
+
+
 def _solve_permutation(question: str, direction: str, payload: str) -> str:
     order = list(map(int, _literal_after(question, ("Permutation Order", "permutation_order", "Permutation Key", "permutation_key", "Transposition Sequence", "transposition_sequence", "transpose_key", "Transpose Key"))))
     zero = min(order) == 0
@@ -1650,6 +1685,12 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_letter_key_caesar(question, direction, payload)
     if "reel_shift" in lower and "shift_key" in lower:
         return _solve_reel_shift(question, direction, payload)
+    if "modification parameters" in lower and "shift_value" in lower and "modification type: shift" in lower:
+        return _solve_modification_parameter_shift(question, direction, payload)
+    if "mapping rule" in lower and "binary encoding scheme" in lower and "rotation amount" in lower:
+        return _solve_rotate_mapping_binary(question, direction, payload)
+    if "custom_alphabet" in lower and "standard_alphabet" in lower and "keyword" in lower:
+        return _solve_custom_alphabet_vigenere(question, direction, payload)
     if "hexadecimal_encoding" in lower and "rearrangement_type" in lower and "rotation_amount" in lower:
         return _solve_hex_rotate_reverse(question, direction, payload)
     if "method: combined_cipher" in lower and "matrix_key" in lower and "decomposition_factor" in lower:

@@ -913,3 +913,35 @@ Write even-numbered lines from right to left, then read column by column with '#
     decrypt_question = rule + '\n### Question:\nCiphertext: "AE#BD#C"'
     assert solve_cipher(encrypt_question) == "```python\n[['AE#BD#C']]\n```"
     assert solve_cipher(decrypt_question) == "```python\n[['ABCDE']]\n```"
+
+
+def test_cipher_reads_shift_from_modification_parameters() -> None:
+    rule = "Modification Type: shift\nModification Parameters: {'shift_value': '5'}"
+    encrypt_question = rule + '\n### Question:\nPlaintext: "ABC"'
+    decrypt_question = rule + '\n### Question:\nCiphertext: "FGH"'
+    assert solve_cipher(encrypt_question) == "```python\n[['FGH']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['ABC']]\n```"
+
+
+def test_cipher_composes_rotation_mapping_and_binary_encoding() -> None:
+    rule = """
+Rotation Amount: 1
+Mapping Rule: {'A': 'C', 'B': 'D', 'C': 'A', 'D': 'B'}
+Binary Encoding Scheme: ASCII
+"""
+    encrypt_question = rule + '\n### Question:\nPlaintext: "AB"'
+    decrypt_question = rule + '\n### Question:\nCiphertext: "0100010001000011"'
+    assert solve_cipher(encrypt_question) == "```python\n[['0100010001000011']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['AB']]\n```"
+
+
+def test_cipher_indexes_vigenere_result_in_custom_alphabet() -> None:
+    rule = """
+standard_alphabet: "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+custom_alphabet: "BCDEFGHIJKLMNOPQRSTUVWXYZA"
+keyword: B
+"""
+    encrypt_question = rule + '\n### Question:\nPlaintext: "ABC"'
+    decrypt_question = rule + '\n### Question:\nCiphertext: "CDE"'
+    assert solve_cipher(encrypt_question) == "```python\n[['CDE']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['ABC']]\n```"
