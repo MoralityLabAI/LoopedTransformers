@@ -376,8 +376,11 @@ def _solve_grid_pattern(question: str, direction: str, payload: str) -> str:
     grids = []
     for match in re.finditer(r"(?im)^\s*-?\s*Grid\s+\d+\s*:\s*(\[\[.+\]\])\s*$", question):
         grids.append([[str(cell) for cell in row] for row in ast.literal_eval(match.group(1))])
-    shifts = _literal_after(question, ("Shift Pattern", "shift_pattern"))
-    block_size = _number(question, "Block Size", "block_size")
+    try:
+        shifts = _literal_after(question, ("Shift Pattern", "shift_pattern"))
+    except SolverError:
+        shifts = [(1, 1)]
+    block_size = _number(question, "Block Size", "block_size", default=5)
     if not grids:
         raise SolverError("Cipher indexed grids not found")
     out = []
@@ -519,9 +522,9 @@ def _solve_sbox_block(question: str, direction: str, payload: str) -> str:
     key_match = re.search(r"(?im)^\s*-?\s*KEY\s*:\s*b['\"]([^'\"]+)['\"]", question)
     if not key_match:
         raise SolverError("Cipher S-BOX byte key not found")
-    key = key_match.group(1).encode("ascii")
-    s_box = {int(k): int(v) for k, v in _literal_after(question, ("S_BOX",)).items()}
-    inv_box = {int(k): int(v) for k, v in _literal_after(question, ("INV_S_BOX",)).items()}
+    key = ast.literal_eval("b'" + key_match.group(1) + "'")
+    s_box = {int(k): int(v) for k, v in _literal_after(question, ("S_BOX", "S-box", "S-Box")).items()}
+    inv_box = {int(k): int(v) for k, v in _literal_after(question, ("INV_S_BOX", "Inverse S-box", "Inverse S-Box")).items()}
 
     def substitute(data: bytes, box: dict[int, int]) -> bytes:
         return bytes((box[(value >> 4) & 15] << 4) | box[value & 15] for value in data)
@@ -635,9 +638,9 @@ def _solve_header_coordinates(question: str, direction: str, payload: str) -> st
     except SolverError:
         row_value = _text_value(question, "row_headers", "Row Headers")
     try:
-        col_value = _literal_after(question, ("col_bottoms", "Column Bottoms", "col_footers", "Column Footers"))
+        col_value = _literal_after(question, ("col_bottoms", "Column Bottoms", "col_footers", "Column Footers", "column_footers"))
     except SolverError:
-        col_value = _text_value(question, "col_bottoms", "Column Bottoms", "col_footers", "Column Footers")
+        col_value = _text_value(question, "col_bottoms", "Column Bottoms", "col_footers", "Column Footers", "column_footers")
     row_headers = [str(value) for value in row_value]
     col_bottoms = [str(value) for value in col_value]
     if direction == "encrypt":
@@ -691,6 +694,15 @@ def _solve_modular_exponent(question: str, payload: str) -> str:
     if "," in payload and all(part.strip().isdigit() for part in payload.split(",")):
         return "".join(chr(pow(int(value), exponent, modulus)) for value in payload.split(","))
     return ",".join(str(pow(ord(char), exponent, modulus)) for char in payload)
+
+
+def _solve_reverse_insert(question: str, direction: str, payload: str) -> str:
+    inserted = _text_value(question, "Insertion character", "Insertion Character", "insertion_char")
+    position = _number(question, "Insertion position", "Insertion Position", "insertion_position")
+    if direction == "encrypt":
+        reversed_text = payload[::-1]
+        return reversed_text[:position] + inserted + reversed_text[position:]
+    return (payload[:position] + payload[position + len(inserted):])[::-1]
 
 
 def _solve_binary_affixes(question: str, direction: str, payload: str) -> str:
@@ -797,7 +809,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
     encrypt = direction == "encrypt"
     if "permutation_order" in lower and "xor_key" in lower and "shift_condition" in lower:
         return _solve_permutation_xor_hex(question, direction, payload)
-    if "s_box" in lower and "inv_s_box" in lower and "rotate" in lower:
+    if (("s_box" in lower and "inv_s_box" in lower) or ("s-box" in lower and "inverse s-box" in lower)) and "rotate" in lower:
         return _solve_sbox_block(question, direction, payload)
     if "xor" in lower and "hex" in lower:
         return _solve_xor_hex(question, direction, payload)
@@ -827,18 +839,23 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_random_ascii(question, direction, payload)
     if "row_headers" in lower and ("col_bottoms" in lower or "col_footers" in lower):
         return _solve_header_coordinates(question, direction, payload)
+    if "row_headers" in lower and "column_footers" in lower:
+        return _solve_header_coordinates(question, direction, payload)
     if "polybius square" in lower and re.search(r"(?is)Polybius Square\s*:\s*\n?\s*-?\s*\{", question):
         return _solve_polybius_mapping(question, direction, payload)
     if "transposed_sequence_list" in lower:
         return _solve_row_transposition(question, direction, payload)
     if "keyword permutation" in lower and "shift cipher" in lower:
         return _solve_keyword_shift(question, direction, payload)
-    if "cipher_type: rsa" in lower or "encryption exponent (e)" in lower and "modulus (n)" in lower:
+    if "cipher_type: rsa" in lower or "encryption exponent (e)" in lower and "modulus (n)" in lower or "c = p^e mod n" in lower:
         return _solve_modular_exponent(question, payload)
+    if "elements_reverse" in lower and "elements_insertion" in lower:
+        return _solve_reverse_insert(question, direction, payload)
     simple_caesar = (
         "cipher type:" in lower and "caesar cipher" in lower
         or "caesar cipher with a shift of" in lower
         or "method: modification" in lower and "modulo 26" in lower
+        or "shift each letter of the plaintext forward by the shift value" in lower
     )
     if simple_caesar:
         try:
@@ -853,7 +870,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_multitap(direction, payload)
     if "cipher_methods" in lower and "duplicate" in lower and "hexadecimal_encoding" in lower and "elements_rearrangement" in lower:
         return _solve_compound_copy_hex_reverse(question, direction, payload)
-    if "swap the row and column indices" in lower or "position (column_index, row_index)" in lower:
+    if "swap the row and column indices" in lower or "position (column_index, row_index)" in lower or "transposed position (column index, row index)" in lower:
         return _solve_coordinate_transpose(question, payload)
     if ("polybius" in lower or "encrypted charset" in lower or "encrypted_charset" in lower or "coordinate" in lower) and ("matrix" in lower or "square" in lower or "grid" in lower):
         return _solve_coordinate(question, direction, payload)
@@ -861,6 +878,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_affine(question, direction, payload)
     if "grids:" in lower and "row+1" in lower and "col+1" in lower:
         return _solve_grids(question, direction, payload)
+    if "5x5 grids" in lower and "shift the row and column indices by +1" in lower:
+        return _solve_grid_pattern(question, direction, payload)
     if "shift pattern" in lower and re.search(r"(?im)^\s*-?\s*Grid\s+\d+\s*:", question):
         return _solve_grid_pattern(question, direction, payload)
     if "matrix_move" in lower or "adding move_steps" in lower:
@@ -902,8 +921,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return payload.encode("utf-8").hex() if encrypt else bytes.fromhex(payload).decode("utf-8")
     if "binary representation" in lower and "8-bit" in lower and "xor" not in lower:
         return "".join(format(ord(char), "08b") for char in payload) if encrypt else "".join(chr(int(payload[i:i + 8], 2)) for i in range(0, len(payload), 8))
-    if "ascii" in lower and ("comma-separated" in lower or "specified separator" in lower or "ascii values with commas" in lower):
-        separator = " " if re.search(r"(?im)Separator\s*:\s*Space", question) else ","
+    if "ascii" in lower and ("comma-separated" in lower or "space-separated" in lower or "specified separator" in lower or "ascii values with commas" in lower):
+        separator = " " if "space-separated" in lower or re.search(r"(?im)Separator\s*:\s*Space", question) else ","
         try:
             prefix = _text_value(question, "Prefix", "prefix")
         except SolverError:

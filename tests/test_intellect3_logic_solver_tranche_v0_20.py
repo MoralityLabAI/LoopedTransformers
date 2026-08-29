@@ -8,6 +8,7 @@ from research_gym.benchmarks.intellect3_logic_solver_tranche_v0_20 import (
     _solve_polybius_mapping,
     _solve_positional_ascii,
     _solve_random_ascii,
+    _solve_reverse_insert,
     _solve_row_transposition,
     solve_cipher,
 )
@@ -156,3 +157,22 @@ def test_cipher_transposes_rows_by_output_column_order() -> None:
 def test_cipher_applies_modular_exponent_per_character() -> None:
     question = "Encryption exponent (e): 263\nModulus (n): 299"
     assert _solve_modular_exponent(question, "MIM") == "233,213,233"
+
+
+def test_cipher_orders_reverse_before_insertion() -> None:
+    question = "Insertion character: O\nInsertion position: 6"
+    encrypted = _solve_reverse_insert(question, "encrypt", "BLZGHYIZPB")
+    assert encrypted == "BPZIYHOGZLB"
+    assert _solve_reverse_insert(question, "decrypt", encrypted) == "BLZGHYIZPB"
+
+
+def test_cipher_decodes_byte_literal_sbox_key() -> None:
+    from research_gym.benchmarks.intellect3_logic_solver_tranche_v0_20 import _solve_sbox_block
+
+    question = """
+- Key: b'\\x124Vx\\x90\\xab\\xcd\\xef'
+- S_BOX: {'0': '15', '1': '10', '2': '7', '3': '5', '4': '9', '5': '3', '6': '13', '7': '0', '8': '14', '9': '8', '10': '4', '11': '6', '12': '1', '13': '2', '14': '11', '15': '12'}
+- INV_S_BOX: {'15': '0', '10': '1', '7': '2', '5': '3', '9': '4', '3': '5', '13': '6', '0': '7', '14': '8', '8': '9', '4': '10', '6': '11', '1': '12', '2': '13', '11': '14', '12': '15'}
+"""
+    encrypted = _solve_sbox_block(question, "encrypt", "ABCDEFGH")
+    assert _solve_sbox_block(question, "decrypt", encrypted) == "ABCDEFGH"
