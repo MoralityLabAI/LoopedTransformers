@@ -413,6 +413,41 @@ Ciphertext: "BBCEIJJMNPUZZ"
     assert solve_cipher(question) == "```python\n[['UJPZCZBBEIMJN']]\n```"
 
 
+def test_cipher_dispatches_rotating_sbox_wording() -> None:
+    question = """
+- S-box: {'0': '15', '1': '10', '2': '7', '3': '5', '4': '9', '5': '3', '6': '13', '7': '0', '8': '14', '9': '8', '10': '4', '11': '6', '12': '1', '13': '2', '14': '11', '15': '12'}
+- Inverse S-box: {'15': '0', '10': '1', '7': '2', '5': '3', '9': '4', '3': '5', '13': '6', '0': '7', '14': '8', '8': '9', '4': '10', '6': '11', '1': '12', '2': '13', '11': '14', '12': '15'}
+- Key: b'1234567890ABCDEF'
+- Permute by rotating left by 1 bit.
+### Question:
+Plaintext: NARTELYWWCWXDXEUZZQTEGOCBB
+"""
+    assert solve_cipher(question) == "```python\n[['2938868B2B3E80818A2680972181399D9C8F9C8B2B222B343B2C9986938C9784']]\n```"
+
+
+def test_cipher_parses_parenthesized_reversed_shift_alphabets() -> None:
+    question = """
+- Reverse mapping using reversed alphabet (ZYXWVUTSRQPONMLKJIHGFEDCBA).
+- Shift forward 4 places in standard alphabet (ABCDEFGHIJKLMNOPQRSTUVWXYZ).
+- Substitution mapping using substitution alphabet (RFDJUHABCEGIKLMNOPQSTVWXYZ).
+### Question:
+Plaintext: "NEJBDNCHTVKNRQS"
+"""
+    assert solve_cipher(question) == "```python\n[['OZTDROFWGCSOKLI']]\n```"
+
+
+def test_cipher_reverses_salt_and_dual_mapping_pipeline() -> None:
+    question = """
+- Vowel Map: {'A': 'M', 'E': 'N', 'I': 'B', 'O': 'V', 'U': 'C'}
+- Consonant Map: {'B': 'D', 'C': 'F', 'D': 'G', 'F': 'H', 'G': 'J', 'H': 'K', 'J': 'L', 'K': 'P', 'L': 'Q', 'M': 'R', 'N': 'S', 'P': 'T', 'Q': 'W', 'R': 'X', 'S': 'Y', 'T': 'Z', 'V': 'A', 'W': 'E', 'X': 'I', 'Y': 'O', 'Z': 'U'}
+- Salt: KKN
+- Reverse Flag: True
+### Question:
+Ciphertext: "KIYGNLHIRIRKLTSDLSPP"
+"""
+    assert solve_cipher(question) == "```python\n[['JBNPJHMXMXFJEDSXH']]\n```"
+
+
 def test_cipher_unwraps_context_tuple_matrix() -> None:
     question = '- Substitution Matrix: ACLEVQOHTURXJSMIWDGNBKFZPY\n"substitution_matrix": "ACLEVQOHTURXJSMIWDGNBKFZPY",'
     assert _solve_matrix_substitution(question, "encrypt", "ABC") == "ACL"

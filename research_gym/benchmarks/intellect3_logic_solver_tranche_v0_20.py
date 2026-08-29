@@ -573,9 +573,20 @@ def _solve_substitution_shift(question: str, direction: str, payload: str) -> st
 
 
 def _solve_reverse_shift_substitution(question: str, direction: str, payload: str) -> str:
-    standard = _text_value(question, "Standard Alphabet", "standard_alphabet")
-    reversed_alphabet = _text_value(question, "Reversed Alphabet", "reversed_alphabet")
-    substitution = _text_value(question, "Substitution Alphabet", "substitution_alphabet")
+    def alphabet_value(*names: str) -> str:
+        try:
+            return _text_value(question, *names)
+        except SolverError:
+            for name in names:
+                display = name.replace("_", " ")
+                match = re.search(rf"(?i){re.escape(display)}\s*\(([A-Z]{{26}})\)", question)
+                if match:
+                    return match.group(1)
+            raise
+
+    standard = alphabet_value("Standard Alphabet", "standard_alphabet")
+    reversed_alphabet = alphabet_value("Reversed Alphabet", "reversed_alphabet")
+    substitution = alphabet_value("Substitution Alphabet", "substitution_alphabet")
     shift_match = re.search(r"(?i)(?:forward|backward)\s+by\s+(\d+)\s+positions", question)
     shift = int(shift_match.group(1)) if shift_match else 4
     if direction == "encrypt":
@@ -1219,6 +1230,23 @@ def _solve_sort_indices(question: str, direction: str, payload: str) -> str:
     return "".join(result)
 
 
+def _solve_salted_maps(question: str, direction: str, payload: str) -> str:
+    vowel_map = {str(key): str(value) for key, value in _literal_after(question, ("Vowel Map", "vowel_map")).items()}
+    consonant_map = {
+        str(key): str(value)
+        for key, value in _literal_after(question, ("Consonant Map", "consonant_map")).items()
+    }
+    mapping = vowel_map | consonant_map
+    salt = _text_value(question, "Salt", "salt")
+    reverse_flag = bool(re.search(r"(?im)^\s*-?\s*Reverse Flag\s*:\s*True\s*$", question))
+    if direction == "encrypt":
+        result = _substitute(salt + payload, mapping, False)
+        return result[::-1] if reverse_flag else result
+    result = payload[::-1] if reverse_flag else payload
+    result = _substitute(result, mapping, True)
+    return result[len(salt):] if result.startswith(salt) else result
+
+
 def _solve_rotated_base_grid(question: str, direction: str, payload: str) -> str:
     base = [[str(cell) for cell in row] for row in _literal_after(question, ("base_grid", "Base Grid"))]
     grids = []
@@ -1455,6 +1483,8 @@ def _solve_morse(question: str, direction: str, payload: str) -> str:
 def _generic_string_rule(question: str, direction: str, payload: str) -> str:
     lower = question.lower()
     encrypt = direction == "encrypt"
+    if "vowel map" in lower and "consonant map" in lower and "reverse flag" in lower and "salt" in lower:
+        return _solve_salted_maps(question, direction, payload)
     if "original_indices" in lower and "sort the letters" in lower:
         return _solve_sort_indices(question, direction, payload)
     if "shift_amount" in lower and "wrapping around" in lower:
@@ -1552,7 +1582,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_chunk_xor(question, direction, payload)
     if "permutation_order" in lower and "xor_key" in lower and "shift_condition" in lower:
         return _solve_permutation_xor_hex(question, direction, payload)
-    if (("s_box" in lower and "inv_s_box" in lower) or ("s-box" in lower and "inverse s-box" in lower)) and ("rotate" in lower or "circular shift" in lower):
+    if (("s_box" in lower and "inv_s_box" in lower) or ("s-box" in lower and "inverse s-box" in lower)) and ("rotat" in lower or "circular shift" in lower):
         return _solve_sbox_block(question, direction, payload)
     if "xor" in lower and "hex" in lower:
         return _solve_xor_hex(question, direction, payload)
