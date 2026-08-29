@@ -981,3 +981,27 @@ def test_cipher_preserves_flat_ascii_multiply_key_form() -> None:
     decrypt_question = rule + '\n### Question:\nCiphertext: "130,132"'
     assert solve_cipher(encrypt_question) == "```python\n[['130,132']]\n```"
     assert solve_cipher(decrypt_question) == "```python\n[['AB']]\n```"
+
+
+def test_cipher_treats_lookup_table_string_as_substitution_alphabet() -> None:
+    rule = "Lookup Table: BCDEFGHIJKLMNOPQRSTUVWXYZA"
+    encrypt_question = rule + '\n### Question:\nPlaintext: "ABC"'
+    decrypt_question = rule + '\n### Question:\nCiphertext: "BCD"'
+    assert solve_cipher(encrypt_question) == "```python\n[['BCD']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['ABC']]\n```"
+
+
+def test_cipher_dispatches_vigenere_simple_type() -> None:
+    rule = "Cipher Type: vigenere_simple\nKey: B"
+    encrypt_question = rule + '\n### Question:\nPlaintext: "ABC"'
+    decrypt_question = rule + '\n### Question:\nCiphertext: "BCD"'
+    assert solve_cipher(encrypt_question) == "```python\n[['BCD']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['ABC']]\n```"
+
+
+def test_cipher_accepts_unquoted_substitution_matrix_string() -> None:
+    rule = "Substitution Matrix: BCDEFGHIJKLMNOPQRSTUVWXYZA\nStandard Alphabet: ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    encrypt_question = rule + '\n### Question:\nPlaintext: "ABC"'
+    decrypt_question = rule + '\n### Question:\nCiphertext: "BCD"'
+    assert solve_cipher(encrypt_question) == "```python\n[['BCD']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['ABC']]\n```"

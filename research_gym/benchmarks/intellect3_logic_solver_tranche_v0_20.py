@@ -511,7 +511,10 @@ def _solve_pattern_substitution(question: str, direction: str, payload: str) -> 
 
 
 def _solve_matrix_substitution(question: str, direction: str, payload: str) -> str:
-    matrix = _literal_after(question, ("substitution_matrix", "Substitution Matrix"))
+    try:
+        matrix = _literal_after(question, ("substitution_matrix", "Substitution Matrix"))
+    except SolverError:
+        matrix = _text_value(question, "substitution_matrix", "Substitution Matrix")
     if isinstance(matrix, tuple) and len(matrix) == 1 and isinstance(matrix[0], str):
         matrix = matrix[0]
     if isinstance(matrix, str):
@@ -1689,7 +1692,7 @@ def _solve_substitution_alphabet(question: str, direction: str, payload: str) ->
     cipher = concrete_tables[-1] if concrete_tables else _text_value(
         question, "Substitution Alphabet", "substitution_alphabet", "Substitution Key", "substitution_key",
         "Reversed Alphabet", "reversed_alphabet", "Cipher Alphabet", "cipher_alphabet",
-        "Substitution Table", "substitution_table",
+        "Substitution Table", "substitution_table", "Lookup Table", "lookup_table",
     )
     mapping = dict(zip(standard, cipher))
     return _substitute(payload, mapping, direction == "decrypt")
@@ -1749,6 +1752,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
     ):
         return _solve_polybius_mapping(question, direction, payload)
     if re.search(r"(?im)^\s*-?\s*substitution[_ ]table\s*:\s*['\"]?[A-Za-z]{26}", question):
+        return _solve_substitution_alphabet(question, direction, payload)
+    if re.search(r"(?im)^\s*-?\s*lookup[_ ]table\s*:\s*['\"]?[A-Za-z]{26}", question):
         return _solve_substitution_alphabet(question, direction, payload)
     if "standard_alphabet" in lower and "reversed_alphabet" in lower and "substitution_alphabet" in lower and "shift forward" in lower:
         return _solve_reverse_shift_alphabet(question, direction, payload)
@@ -1858,7 +1863,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_keyword_alphabet(question, direction, payload)
     if "row_shift" in lower and "col_shift" in lower and "substitution_matrix" in lower:
         return _solve_matrix_shift(question, direction, payload)
-    if "matrix_substitution" in lower or "substitution_matrix" in lower and "alphabet" in lower:
+    if "matrix_substitution" in lower or ("substitution_matrix" in lower or "substitution matrix" in lower) and "alphabet" in lower:
         return _solve_matrix_substitution(question, direction, payload)
     if "elements_deletion" in lower or "deletion indices" in lower and "deleted elements" in lower:
         return _solve_elements_deletion(question, direction, payload)
@@ -1971,6 +1976,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
     if any(name in lower for name in ("substitution alphabet", "substitution_alphabet", "substitution key", "substitution_key", "reversed alphabet", "reversed_alphabet")):
         return _solve_substitution_alphabet(question, direction, payload)
     if "keyword" in lower and ("corresponding" in lower or "repeated" in lower) and "shift" in lower:
+        return _solve_vigenere(question, direction, payload)
+    if "cipher type: vigenere_simple" in lower:
         return _solve_vigenere(question, direction, payload)
     if "cycling through the key" in lower and "alphabetical position" in lower and "shift" in lower:
         return _solve_vigenere(question, direction, payload)
