@@ -1,0 +1,90 @@
+{
+  "schema": "intellect3-logic-official-manifest-v0.1",
+  "dataset": {
+    "repository": "PrimeIntellect/INTELLECT-3-RL",
+    "subset": "logic",
+    "split": "train",
+    "revision": "a9eb9183224cec63fe9a71e7a3a80cff14868624",
+    "file": "logic/train-00000-of-00001.parquet",
+    "bytes": 16506139,
+    "sha256": "91be0da16cec15ef67c6ec7e4de1371811344507df15d8a412077ce95dc39f41",
+    "rows": 11647,
+    "columns": [
+      "question",
+      "info",
+      "avg@16_qwen3_4b_instruct_2507"
+    ],
+    "task_key": "task_name",
+    "answer_column_present": false
+  },
+  "environment": {
+    "upstream": "PrimeIntellect-ai/research-environments",
+    "recovered_git_commit": "36de2d0f79baff7150a758e3a44efd542accd040",
+    "logic_env_tree": "3f1ef67a8ec599d1d4816e4bb54f6f3439711118",
+    "entrypoint": "logic_env.logic_env:load_environment",
+    "verifier_reward": "float(verifier.verify(Data.from_json_str(game_data), parsed_answer))"
+  },
+  "tasks": {
+    "arc_agi": 391,
+    "arrow_maze": 452,
+    "boolean_expressions": 443,
+    "buggy_tables": 196,
+    "calcudoko": 294,
+    "campsite": 109,
+    "cipher": 836,
+    "dyck_language": 476,
+    "dyck_language_errors": 374,
+    "futoshiki": 714,
+    "goods_exchange": 485,
+    "kukurasu": 240,
+    "math_path": 53,
+    "mathador": 361,
+    "minesweeper": 303,
+    "norinori": 484,
+    "number_wall": 349,
+    "numbrix": 315,
+    "object_counting": 485,
+    "object_properties": 34,
+    "space_reasoning_tree": 220,
+    "sudoku": 287,
+    "survo": 257,
+    "time_sequence": 464,
+    "web_of_lies": 457,
+    "word_sorting": 476,
+    "word_sorting_mistake": 422,
+    "wordscapes": 733,
+    "zebra_puzzle": 937
+  },
+  "mastery_contract": {
+    "split_policy": "deterministic per-task question-hash split, frozen before training",
+    "evaluation_model_inputs": [
+      "question"
+    ],
+    "evaluation_verifier_inputs": [
+      "task_name",
+      "game_data_str"
+    ],
+    "forbidden_model_inputs": [
+      "game_data_str",
+      "metadata.solution",
+      "game_data.answer",
+      "gpt_response",
+      "held-out verifier verdicts"
+    ],
+    "requirements": {
+      "official_verifier_micro_reward": 1.0,
+      "official_verifier_macro_reward": 1.0,
+      "minimum_each_task_reward": 1.0,
+      "task_coverage": "29/29",
+      "unsafe_or_unparseable_output_rate": 0.0,
+      "evaluation_target_leakage": false
+    }
+  },
+  "prior_evidence": {
+    "campsite_rows": 109,
+    "public_constraint_valid": 109,
+    "public_constraint_unique": 92,
+    "best_prior_canonical_exact": 98,
+    "scope_warning": "The prior Campsite-only replay is not evidence of full INTELLECT-3 logic mastery."
+  }
+}
