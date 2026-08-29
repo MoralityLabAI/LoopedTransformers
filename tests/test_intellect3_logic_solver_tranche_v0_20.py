@@ -878,3 +878,38 @@ def test_cipher_replaces_counted_element_token_reversibly() -> None:
     decrypt_question = rule + '\n### Question:\nCiphertext: "ABCOUNTEDCOUNTED"'
     assert solve_cipher(encrypt_question) == "```python\n[['ABCOUNTEDCOUNTED']]\n```"
     assert solve_cipher(decrypt_question) == "```python\n[['ABCC']]\n```"
+
+
+def test_cipher_dispatches_cycling_key_caesar_wording() -> None:
+    rule = """
+- Key: B
+- Determine the corresponding key character by cycling through the key.
+- Shift by its alphabetical position (A=0).
+"""
+    encrypt_question = rule + '\n### Question:\nPlaintext: "ABC"'
+    decrypt_question = rule + '\n### Question:\nCiphertext: "BCD"'
+    assert solve_cipher(encrypt_question) == "```python\n[['BCD']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['ABC']]\n```"
+
+
+def test_cipher_dispatches_spaced_column_footers() -> None:
+    rule = """
+Grid: [['A', 'B'], ['C', 'D']]
+Row Headers: "XY"
+Column Footers: "MN"
+"""
+    encrypt_question = rule + '\n### Question:\nPlaintext: "AD"'
+    decrypt_question = rule + '\n### Question:\nCiphertext: "XMYN"'
+    assert solve_cipher(encrypt_question) == "```python\n[['XMYN']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['AD']]\n```"
+
+
+def test_cipher_dispatches_even_numbered_lines_right_to_left() -> None:
+    rule = """
+max_chars_per_line: 3
+Write even-numbered lines from right to left, then read column by column with '#'.
+"""
+    encrypt_question = rule + '\n### Question:\nPlaintext: "ABCDE"'
+    decrypt_question = rule + '\n### Question:\nCiphertext: "AE#BD#C"'
+    assert solve_cipher(encrypt_question) == "```python\n[['AE#BD#C']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['ABCDE']]\n```"

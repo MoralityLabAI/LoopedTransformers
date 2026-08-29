@@ -1776,7 +1776,9 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_positional_ascii(question, direction, payload)
     if "cipher_name: randomcipher" in lower:
         return _solve_random_ascii(question, direction, payload)
-    if ("row_headers" in lower or "row headers" in lower) and ("col_bottoms" in lower or "col_footers" in lower or "column bottoms" in lower):
+    if ("row_headers" in lower or "row headers" in lower) and (
+        "col_bottoms" in lower or "col_footers" in lower or "column bottoms" in lower or "column footers" in lower
+    ):
         return _solve_header_coordinates(question, direction, payload)
     if "row_headers" in lower and "column_footers" in lower:
         return _solve_header_coordinates(question, direction, payload)
@@ -1851,6 +1853,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         "even-numbered lines" in lower and "reverse" in lower and "column" in lower
     ) or (
         "even lines right to left" in lower and "column" in lower
+    ) or (
+        "even-numbered lines" in lower and "right to left" in lower and "column" in lower
     ) or any(
         phrase in lower for phrase in (
             "reverse even-numbered lines", "reverse every even-numbered line",
@@ -1880,6 +1884,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
     if any(name in lower for name in ("substitution alphabet", "substitution_alphabet", "substitution key", "substitution_key", "reversed alphabet", "reversed_alphabet")):
         return _solve_substitution_alphabet(question, direction, payload)
     if "keyword" in lower and ("corresponding" in lower or "repeated" in lower) and "shift" in lower:
+        return _solve_vigenere(question, direction, payload)
+    if "cycling through the key" in lower and "alphabetical position" in lower and "shift" in lower:
         return _solve_vigenere(question, direction, payload)
     if ("mapping table" in lower or "mapping_table" in lower) and (
         "length of the plaintext modulo 26" in lower or "length of plaintext modulo 26" in lower
