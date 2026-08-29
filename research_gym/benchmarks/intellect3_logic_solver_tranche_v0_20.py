@@ -2010,6 +2010,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_caesar_morse(question, direction, payload)
     if "rotation_swap_cipher" in lower and "swap_indices" in lower:
         return _solve_rotation_swap(question, direction, payload)
+    if "for every even line" in lower and "read the grid column by column" in lower and "after each column" in lower:
+        return _solve_alternating_columnar(question, direction, payload)
     if "method: elements_swap" in lower and "swap_indices" in lower:
         return _solve_elements_swap(question, direction, payload)
     if "cipher_type: grid_cipher" in lower and "grids:" in lower and "grid4" in lower:
@@ -2259,7 +2261,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         "length of the plaintext modulo 26" in lower or "length of plaintext modulo 26" in lower
     ):
         return _solve_payload_length_shift_mapping(question, direction, payload)
-    if any(name in lower for name in ("mapping_table", "mapping table", "encryption table", "encryption_table", "encryption_map", "replacement_map", "substitution map", "substitution_map", "substitution table")):
+    if any(name in lower for name in ("mapping_table", "mapping table", "encryption table", "encryption_table", "encryption_map", "replacement_map", "substitution map", "substitution_map", "substitution table", "lookup table", "lookup_table")):
         return _substitute(payload, _mapping(question), direction == "decrypt")
 
     if "mapping type: reverse" in lower and "hex encoding: true" in lower:
@@ -2295,7 +2297,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
             prefix = match.group(1) if match else ""
         result = prefix + result if encrypt else result[len(prefix):]
     if "append the key to the end" in lower:
-        suffix = _text_value(question, "Key", "key")
+        suffix = _text_value(question, "Key", "key").removeprefix("- ").strip()
         result = result + suffix if encrypt else result[:-len(suffix)]
     if "insert" in lower and ("insertion character" in lower or "insertion string" in lower):
         try:

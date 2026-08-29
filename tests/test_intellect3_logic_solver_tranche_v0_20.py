@@ -1575,3 +1575,28 @@ def test_cipher_parses_question_prefixed_payload_and_four_grids() -> None:
 Question: Ciphertext: "PF"
 """
     assert solve_cipher(rule) == "```python\n[['AV']]\n```"
+
+
+def test_cipher_reverses_lookup_dictionary_for_decryption() -> None:
+    rule = "lookup_table: {'A': 'Y', 'B': 'T', 'C': 'Q', 'D': 'O', 'E': 'I', 'F': 'X', 'G': 'K', 'H': 'E', 'I': 'W', 'J': 'F', 'K': 'D', 'L': 'M', 'M': 'G', 'N': 'B', 'O': 'A', 'P': 'N', 'Q': 'J', 'R': 'C', 'S': 'P', 'T': 'L', 'U': 'R', 'V': 'U', 'W': 'Z', 'X': 'S', 'Y': 'H', 'Z': 'V'}"
+    question = rule + '\n### Question:\nCiphertext: "MQEHFSKPFORV"'
+    assert solve_cipher(question) == "```python\n[['LCHYJXGSJDUZ']]\n```"
+
+
+def test_cipher_preserves_column_delimiters_for_every_even_line_wording() -> None:
+    rule = """
+- max_line_length: 5
+- For every even line, reverse its characters.
+- Read the grid column by column.
+- Add a '#' after each column.
+"""
+    encrypt_question = rule + '\n### Question:\nPlaintext: "BDRLMBWPQ"'
+    decrypt_question = rule + '\n### Question:\nCiphertext: "BQ#DP#RW#LB#M#"'
+    assert solve_cipher(encrypt_question) == "```python\n[['BQ#DP#RW#LB#M#']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['BDRLMBWPQ']]\n```"
+
+
+def test_cipher_reads_key_from_bulleted_heading() -> None:
+    rule = "Method: Concatenation\nKey:\n- FAODBWPQ\nAppend the Key to the end of the Plaintext."
+    question = rule + '\n### Question:\nPlaintext: "YZJNKSXXYXOP"'
+    assert solve_cipher(question) == "```python\n[['YZJNKSXXYXOPFAODBWPQ']]\n```"
