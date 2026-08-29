@@ -1020,6 +1020,20 @@ def _solve_index_shift(question: str, direction: str, payload: str) -> str:
     return "".join(_caesar(char, sign * shift) if index % 2 == parity else char for index, char in enumerate(payload))
 
 
+def _solve_alternating_rotation(question: str, direction: str, payload: str) -> str:
+    key = _number(question, "key", "Key")
+    sign = 1 if direction == "encrypt" else -1
+    return "".join(_caesar(char, sign * key if index % 2 == 0 else -sign * key) for index, char in enumerate(payload))
+
+
+def _solve_prose_rotation(question: str, direction: str, payload: str) -> str:
+    match = re.search(r"(?i)shift amount for this (?:encryption|decryption) is\s+(\d+)", question)
+    if not match:
+        raise SolverError("Cipher prose rotation amount not found")
+    amount = int(match.group(1))
+    return _rotate(payload, amount, left=direction == "decrypt")
+
+
 def _solve_block_shifts(question: str, direction: str, payload: str) -> str:
     size = _number(question, "block_size")
     shifts = (_number(question, "shift_even"), _number(question, "shift_odd"))
@@ -1776,6 +1790,10 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_letter_key_caesar(question, direction, payload)
     if "reel_shift" in lower and "shift_key" in lower:
         return _solve_reel_shift(question, direction, payload)
+    if "conditional_rotation_cipher" in lower and "index is even" in lower and "index is odd" in lower:
+        return _solve_alternating_rotation(question, direction, payload)
+    if "right shift rearrangement" in lower and "shift amount for this encryption is" in lower:
+        return _solve_prose_rotation(question, direction, payload)
     if "character mapping" in lower and "reverse character mapping" in lower:
         return _solve_character_symbol_mapping(question, direction, payload)
     if "modification parameters" in lower and "shift_value" in lower and "modification type: shift" in lower:
@@ -2039,7 +2057,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         "length of the plaintext modulo 26" in lower or "length of plaintext modulo 26" in lower
     ):
         return _solve_payload_length_shift_mapping(question, direction, payload)
-    if any(name in lower for name in ("mapping_table", "mapping table", "encryption table", "encryption_table", "encryption_map", "replacement_map", "substitution map", "substitution table")):
+    if any(name in lower for name in ("mapping_table", "mapping table", "encryption table", "encryption_table", "encryption_map", "replacement_map", "substitution map", "substitution_map", "substitution table")):
         return _substitute(payload, _mapping(question), direction == "decrypt")
 
     if "mapping type: reverse" in lower and "hex encoding: true" in lower:

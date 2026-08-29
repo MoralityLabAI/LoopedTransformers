@@ -1156,3 +1156,31 @@ Shift the row index and column index of the character by the shift value.
     decrypt_question = rule + '\n### Question:\nCiphertext: "D"'
     assert solve_cipher(encrypt_question) == "```python\n[['D']]\n```"
     assert solve_cipher(decrypt_question) == "```python\n[['A']]\n```"
+
+
+def test_cipher_rotates_even_and_odd_indices_in_opposite_directions() -> None:
+    rule = """
+cipher_method: conditional_rotation_cipher
+key: 1
+If the index is even, rotate right; if the index is odd, rotate left.
+"""
+    encrypt_question = rule + '\n### Question:\nPlaintext: "ABCDE"'
+    decrypt_question = rule + '\n### Question:\nCiphertext: "BADCF"'
+    assert solve_cipher(encrypt_question) == "```python\n[['BADCF']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['ABCDE']]\n```"
+
+
+def test_cipher_dispatches_underscore_substitution_map() -> None:
+    rule = "substitution_map = {'A': '!', 'B': '@', 'C': '#'}"
+    encrypt_question = rule + '\n### Question:\nPlaintext: "ABC"'
+    decrypt_question = rule + '\n### Question:\nCiphertext: "!@#"'
+    assert solve_cipher(encrypt_question) == "```python\n[['!@#']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['ABC']]\n```"
+
+
+def test_cipher_parses_prose_only_right_rotation_amount() -> None:
+    rule = "Apply a right shift rearrangement. The shift amount for this encryption is 2."
+    encrypt_question = rule + '\n### Question:\nPlaintext: "ABCDE"'
+    decrypt_question = rule + '\n### Question:\nCiphertext: "DEABC"'
+    assert solve_cipher(encrypt_question) == "```python\n[['DEABC']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['ABCDE']]\n```"
