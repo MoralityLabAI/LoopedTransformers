@@ -233,6 +233,67 @@ def _solve_combined_index_shift(question: str, direction: str, payload: str) -> 
     return result[::-1] if direction == "encrypt" and reverse_output else result
 
 
+def _solve_reverse_shift_alphabet(question: str, direction: str, payload: str) -> str:
+    standard = _text_value(question, "standard_alphabet", "Standard Alphabet")
+    reversed_alphabet = _text_value(question, "reversed_alphabet", "Reversed Alphabet")
+    substitution = _text_value(question, "substitution_alphabet", "Substitution Alphabet")
+    match = re.search(r"(?i)shift[^\r\n]*?\b(?:forward|backward)(?:\s+by)?\s+(\d+)\s+(?:places|positions)", question)
+    if not match:
+        raise SolverError("Cipher composed alphabet shift not found")
+    shift = int(match.group(1))
+    out = []
+    for char in payload:
+        if direction == "encrypt":
+            reversed_char = reversed_alphabet[standard.index(char)]
+            shifted_index = (standard.index(reversed_char) + shift) % len(standard)
+            out.append(substitution[shifted_index])
+        else:
+            shifted_char = standard[substitution.index(char)]
+            reversed_char = standard[(standard.index(shifted_char) - shift) % len(standard)]
+            out.append(reversed_alphabet[standard.index(reversed_char)])
+    return "".join(out)
+
+
+def _solve_count_prefix(question: str, direction: str, payload: str) -> str:
+    if direction == "decrypt":
+        prefix, separator, plaintext = payload.partition("-")
+        if not separator or not prefix or any(char not in string.hexdigits for char in prefix):
+            raise SolverError("Cipher hexadecimal count prefix is invalid")
+        return plaintext
+    keys = re.findall(r"(?i)\bkey\s*:\s*([A-Za-z])(?:\s|$)", question)
+    if not keys:
+        raise SolverError("Cipher counting key not found")
+    count = payload.lower().count(keys[-1].lower())
+    return format(count, "x") + "-" + payload
+
+
+def _solve_adfgvx_table(question: str, direction: str, payload: str) -> str:
+    section_match = re.search(r"(?is)-\s*Matrix\s*:\s*(.*?)\n\s*-\s*Encrypted chars", question)
+    if not section_match:
+        raise SolverError("Cipher ADFGVX table not found")
+    headers = ""
+    rows: list[list[str]] = []
+    for line in section_match.group(1).splitlines():
+        if not line.lstrip().startswith("|"):
+            continue
+        cells = [cell.strip() for cell in line.split("|")[1:-1]]
+        if len(cells) != 7:
+            continue
+        if not cells[0] and all(len(cell) == 1 for cell in cells[1:]):
+            headers = "".join(cells[1:])
+        elif len(cells[0]) == 1 and all(len(cell) == 1 for cell in cells[1:]):
+            rows.append(cells[1:])
+    if len(headers) != 6 or len(rows) != 6:
+        raise SolverError("Cipher ADFGVX table is incomplete")
+    if direction == "encrypt":
+        out = []
+        for char in payload:
+            row, col = next((r, c) for r, values in enumerate(rows) for c, value in enumerate(values) if value == char)
+            out.append(headers[row] + headers[col])
+        return "".join(out)
+    return "".join(rows[headers.index(payload[index])][headers.index(payload[index + 1])] for index in range(0, len(payload), 2))
+
+
 def _solve_binary_xor_permutation(question: str, direction: str, payload: str) -> str:
     key = _text_value(question, "Fixed Key", "XOR Key", "Key", "key")
     permutation = tuple(int(x) for x in _literal_after(question, ("Permutation Table", "permutation_table")))
@@ -1297,6 +1358,12 @@ def _solve_morse(question: str, direction: str, payload: str) -> str:
 def _generic_string_rule(question: str, direction: str, payload: str) -> str:
     lower = question.lower()
     encrypt = direction == "encrypt"
+    if "standard_alphabet" in lower and "reversed_alphabet" in lower and "substitution_alphabet" in lower and "shift forward" in lower:
+        return _solve_reverse_shift_alphabet(question, direction, payload)
+    if "method: elements_counting" in lower and "hexadecimal count" in lower:
+        return _solve_count_prefix(question, direction, payload)
+    if "encrypted chars" in lower and "|    | a" in lower and "adfgvx" in lower:
+        return _solve_adfgvx_table(question, direction, payload)
     if "methods: ['swap', 'caesar_shift', 'xor']" in lower:
         return _solve_method_pipeline(question, direction, payload)
     if "operations:" in lower and "suffix_insert" in lower and "xor_cipher" in lower:

@@ -242,6 +242,46 @@ Ciphertext: "SALSVWGJVNOCCXHGLMLR"
     assert solve_cipher(question) == "```python\n[['HRXHEKRNJCKONGTRPYWA']]\n```"
 
 
+def test_cipher_compiles_reverse_shift_substitution_composition() -> None:
+    question = """
+- standard_alphabet: ABCDEFGHIJKLMNOPQRSTUVWXYZ
+- reversed_alphabet: ZYXWVUTSRQPONMLKJIHGFEDCBA
+- substitution_alphabet: RFDJUHABCEGIKLMNOPQSTVWXYZ
+- Map through reversed_alphabet, shift forward 4 places, then map through substitution_alphabet.
+### Question:
+Ciphertext: "QBKLQXAHNFLPAIYMN"
+"""
+    assert solve_cipher(question) == "```python\n[['LWRQLGXYOCQMXSFPO']]\n```"
+    assert solve_cipher(question.replace("shift forward 4 places", "shift forward by 4 positions").replace('Ciphertext: "QBKLQXAHNFLPAIYMN"', 'Plaintext: "CLDLCW"')) == "```python\n[['FQRQFB']]\n```"
+
+
+def test_cipher_compiles_hex_count_prefix() -> None:
+    question = """
+- Count the key, convert to a hexadecimal count, then prepend it with a hyphen.
+### Question:
+Context: method: elements_counting, key: u
+Plaintext: "FMDMce"
+"""
+    assert solve_cipher(question) == "```python\n[['0-FMDMce']]\n```"
+
+
+def test_cipher_compiles_pipe_table_adfgvx_coordinates() -> None:
+    question = """
+- Matrix:
+|    | A | D | F | G | V | X |
+| A | R | U | A | 0 | Q | B |
+| D | D | 2 | W | K | S | 1 |
+| F | H | 4 | 5 | F | T | Z |
+| G | Y | C | G | X | 7 | L |
+| V | 9 | 8 | I | 3 | P | N |
+| X | 6 | J | V | O | E | M |
+- Encrypted chars: ADFGVX
+### Question:
+Plaintext: "KHOED"
+"""
+    assert solve_cipher(question) == "```python\n[['DGFAXGXVDA']]\n```"
+
+
 def test_cipher_unwraps_context_tuple_matrix() -> None:
     question = '- Substitution Matrix: ACLEVQOHTURXJSMIWDGNBKFZPY\n"substitution_matrix": "ACLEVQOHTURXJSMIWDGNBKFZPY",'
     assert _solve_matrix_substitution(question, "encrypt", "ABC") == "ACL"
