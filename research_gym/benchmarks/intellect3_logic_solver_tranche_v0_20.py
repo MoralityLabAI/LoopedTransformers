@@ -920,8 +920,9 @@ def _solve_ascii_frame(question: str, direction: str, payload: str) -> str:
 
 def _solve_three_grid(question: str, direction: str, payload: str) -> str:
     def parse_grid(name: str) -> list[list[str]]:
+        spaced_name = re.sub(r"(\D)(\d+)$", r"\1 \2", name)
         try:
-            value = _literal_after(question, (name,))
+            value = _literal_after(question, (name, spaced_name))
             return [[str(cell) for cell in row] for row in value]
         except (SolverError, TypeError):
             match = re.search(
@@ -929,6 +930,13 @@ def _solve_three_grid(question: str, direction: str, payload: str) -> str:
                 question,
             )
             if not match:
+                section = re.search(
+                    rf"(?ism)^\s*-?\s*{re.escape(spaced_name)}\s*:\s*(.*?)(?=^\s*-?\s*Grid\s+\d+\s*:|^\s*-?\s*Encryption Steps)",
+                    question,
+                )
+                rows = re.findall(r"(?im)^\s*-\s*([A-Z0-9#]+)\s*$", section.group(1) if section else "")
+                if rows:
+                    return [list(row) for row in rows]
                 raise SolverError(f"Cipher compact {name} not found")
             chars, rows, cols = match.group(1), int(match.group(2)), int(match.group(3))
             if len(chars) != rows * cols:
@@ -937,7 +945,7 @@ def _solve_three_grid(question: str, direction: str, payload: str) -> str:
 
     grid1 = parse_grid("grid1")
     grid2 = parse_grid("grid2")
-    grid3 = [[str(cell) for cell in row] for row in _literal_after(question, ("grid3",))]
+    grid3 = parse_grid("grid3")
     if direction == "encrypt":
         text = "".join(char for char in payload.upper() if char.isalpha())
         text += "#" * ((-len(text)) % 6)
@@ -1263,6 +1271,12 @@ def _solve_named_conditional_reverse(question: str, payload: str) -> str:
     applies = condition == "even_length" and len(payload) % 2 == 0 or condition == "odd_length" and len(payload) % 2 == 1
     operation = met if applies else unmet
     return payload[::-1] if operation == "reverse" else payload
+
+
+def _solve_reverse_string_steps(question: str, payload: str) -> str:
+    steps = list(_literal_after(question, ("steps", "Steps")))
+    count = sum(str(step.get("method", "")) == "reverse_string" for step in steps if isinstance(step, dict))
+    return payload[::-1] if count % 2 else payload
 
 
 def _solve_operation_pipeline(question: str, direction: str, payload: str) -> str:
@@ -1804,12 +1818,15 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_prefix_suffix(question, direction, payload)
     if (
         "shift the row index and column index by the shift value" in lower
+        or "shift the row index and column index" in lower and "shift value" in lower
         or "add the 'shift' value to both the row and column" in lower
         or "shift both the row and column indices by" in lower
     ):
         return _solve_matrix_diagonal_shift(question, direction, payload)
     if "operations:" in lower and "'type': 'insertion'" in lower:
         return _solve_serialized_operations(question, direction, payload)
+    if re.search(r"(?im)^\s*-?\s*steps\s*:", question) and "reverse_string" in lower:
+        return _solve_reverse_string_steps(question, payload)
     if "swap_enabled" in lower and "caesar_key" in lower and "multiply_factor" in lower:
         return _solve_swap_caesar_scaled_ascii(question, direction, payload)
     if "reels:" in lower and "hexadecimal representation" in lower:
@@ -1928,9 +1945,9 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_key_rotation(question, direction, payload)
     if "insertion character start" in lower and "insertion character end" in lower and "operation value" in lower:
         return _solve_ascii_frame(question, direction, payload)
-    if "grid1" in lower and "grid2" in lower and "grid3" in lower and (
+    if (("grid1" in lower and "grid2" in lower and "grid3" in lower) or ("grid 1" in lower and "grid 2" in lower and "grid 3" in lower)) and (
         "ciphertext triples" in lower or "numerical triple" in lower or "construct a triple" in lower
-        or "ciphertext for pair" in lower
+        or "ciphertext for pair" in lower or "ciphertext for the pair" in lower
     ):
         return _solve_three_grid(question, direction, payload)
     if "conditional_reverse" in lower:

@@ -1105,3 +1105,54 @@ Concatenate all row characters and then all column characters.
     decrypt_question = rule + '\n### Question:\nCiphertext: "XYXY"'
     assert solve_cipher(encrypt_question) == "```python\n[['XYXY']]\n```"
     assert solve_cipher(decrypt_question) == "```python\n[['AD']]\n```"
+
+
+def test_cipher_parses_numbered_text_three_grids() -> None:
+    rule = """
+- Grid 1:
+  - ABC
+  - DEF
+- Grid 2:
+  - AB
+  - CD
+  - EF
+- Grid 3:
+  - 12
+  - 34
+- The ciphertext for the pair uses column from Grid 1, digit from Grid 3, and row from Grid 2.
+- Encryption Steps:
+"""
+    encrypt_question = rule + '\n### Question:\nPlaintext: "ACACAC"'
+    decrypt_question = rule + '\n### Question:\nCiphertext: "011011011"'
+    assert solve_cipher(encrypt_question) == "```python\n[['011011011']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['ACACAC']]\n```"
+
+
+def test_cipher_reduces_reverse_string_steps_by_parity() -> None:
+    even_rule = "steps: [{'method': 'reverse_string'}, {'method': 'reverse_string'}]"
+    odd_rule = "steps: [{'method': 'reverse_string'}]"
+    assert solve_cipher(even_rule + '\n### Question:\nPlaintext: "ABC"') == "```python\n[['ABC']]\n```"
+    assert solve_cipher(odd_rule + '\n### Question:\nPlaintext: "ABC"') == "```python\n[['CBA']]\n```"
+
+
+def test_cipher_does_not_treat_encryption_steps_heading_as_serialized_steps() -> None:
+    question = """
+- Encryption Steps:
+  - Reverse the plaintext string.
+Context: reverse_string
+### Question:
+Plaintext: "ABC"
+"""
+    assert solve_cipher(question) == "```python\n[['CBA']]\n```"
+
+
+def test_cipher_dispatches_verbose_matrix_diagonal_shift() -> None:
+    rule = """
+Matrix: [['A', 'B'], ['C', 'D']]
+Shift: 1
+Shift the row index and column index of the character by the shift value.
+"""
+    encrypt_question = rule + '\n### Question:\nPlaintext: "A"'
+    decrypt_question = rule + '\n### Question:\nCiphertext: "D"'
+    assert solve_cipher(encrypt_question) == "```python\n[['D']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['A']]\n```"
