@@ -1184,3 +1184,25 @@ def test_cipher_parses_prose_only_right_rotation_amount() -> None:
     decrypt_question = rule + '\n### Question:\nCiphertext: "DEABC"'
     assert solve_cipher(encrypt_question) == "```python\n[['DEABC']]\n```"
     assert solve_cipher(decrypt_question) == "```python\n[['ABCDE']]\n```"
+
+
+def test_cipher_uses_preinverted_permutation_key_when_stated() -> None:
+    rule = "Permutation Key: [2, 0, 1]\nCalculate the inverse permutation key."
+    decrypt_question = rule + '\n### Question:\nCiphertext: "ABC"'
+    assert solve_cipher(decrypt_question) == "```python\n[['BCA']]\n```"
+
+
+def test_cipher_reverses_after_inverse_alphabet_mapping() -> None:
+    rule = "Alphabet Mapping: {'A': 'B', 'B': 'C', 'C': 'A'}\nReverse the plaintext string."
+    encrypt_question = rule + '\n### Question:\nPlaintext: "ABC"'
+    decrypt_question = rule + '\n### Question:\nCiphertext: "ACB"'
+    assert solve_cipher(encrypt_question) == "```python\n[['ACB']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['ABC']]\n```"
+
+
+def test_cipher_reads_substitution_dictionary_from_context_key() -> None:
+    rule = "cipher_type: substitution\nkey: {'A': 'C', 'B': 'A', 'C': 'B'}"
+    encrypt_question = rule + '\n### Question:\nPlaintext: "ABC"'
+    decrypt_question = rule + '\n### Question:\nCiphertext: "CAB"'
+    assert solve_cipher(encrypt_question) == "```python\n[['CAB']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['ABC']]\n```"

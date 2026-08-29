@@ -1102,6 +1102,21 @@ def _solve_character_symbol_mapping(question: str, direction: str, payload: str)
     return _substitute(payload, mapping, direction == "decrypt")
 
 
+def _solve_reverse_alphabet_mapping(question: str, direction: str, payload: str) -> str:
+    mapping = {str(key): str(value) for key, value in _literal_after(question, ("Alphabet Mapping", "alphabet_mapping")).items()}
+    if direction == "encrypt":
+        return _substitute(payload[::-1], mapping, False)
+    return _substitute(payload, mapping, True)[::-1]
+
+
+def _solve_context_key_mapping(question: str, direction: str, payload: str) -> str:
+    matches = re.findall(r"(?is)(?:^|\n)\s*key\s*:\s*(\{.*?\})", question)
+    if not matches:
+        raise SolverError("Cipher context key mapping not found")
+    mapping = {str(key): str(value) for key, value in ast.literal_eval(matches[-1]).items()}
+    return _substitute(payload, mapping, direction == "decrypt")
+
+
 def _rotate_grid_ccw(grid: list[list[bool]]) -> list[list[bool]]:
     # The benchmark's grille coordinates rotate with the physical template,
     # which is represented as a clockwise matrix transform.
@@ -1720,6 +1735,9 @@ def _solve_permutation(question: str, direction: str, payload: str) -> str:
         if direction == "encrypt":
             for source, target in enumerate(order[:len(chunk)]):
                 result[target] = chunk[source]
+        elif "calculate the inverse permutation key" in question.lower():
+            for source, target in enumerate(order[:len(chunk)]):
+                result[target] = chunk[source]
         else:
             for source, target in enumerate(order[:len(chunk)]):
                 result[source] = chunk[target]
@@ -1796,6 +1814,10 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_prose_rotation(question, direction, payload)
     if "character mapping" in lower and "reverse character mapping" in lower:
         return _solve_character_symbol_mapping(question, direction, payload)
+    if "alphabet mapping" in lower and "reverse the plaintext string" in lower:
+        return _solve_reverse_alphabet_mapping(question, direction, payload)
+    if "cipher_type: substitution" in lower and re.search(r"(?is)(?:^|\n)\s*key\s*:\s*\{", question):
+        return _solve_context_key_mapping(question, direction, payload)
     if "modification parameters" in lower and "shift_value" in lower and "modification type: shift" in lower:
         return _solve_modification_parameter_shift(question, direction, payload)
     if "mapping rule" in lower and "binary encoding scheme" in lower and "rotation amount" in lower:
