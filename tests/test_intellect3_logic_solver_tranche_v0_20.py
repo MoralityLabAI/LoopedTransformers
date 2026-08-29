@@ -1394,3 +1394,48 @@ def test_cipher_reverses_ragged_hex_chunks() -> None:
     decrypt_question = rule + '\n### Question:\nCiphertext: "73_7371_7647"'
     assert solve_cipher(encrypt_question) == "```python\n[['73_7371_7647']]\n```"
     assert solve_cipher(decrypt_question) == "```python\n[['vGsqs']]\n```"
+
+
+def test_cipher_infers_hex_key_from_corresponding_byte_of_key() -> None:
+    rule = """
+- cipher_method: xor
+- key: 852c6bda6210b5b3153e32e2298b4436
+- XOR each byte with the corresponding byte of the key.
+- Convert the result to a hexadecimal string.
+"""
+    question = rule + '\n### Question:\nPlaintext: "HELLO WORLD"'
+    assert solve_cipher(question) == "```python\n[['cd6927962d30e2fc477276']]\n```"
+
+
+def test_cipher_recovers_consecutive_malformed_grid_list() -> None:
+    rule = """
+- grids: [[
+    ['P', 'H', 'I', 'L', 'S'],
+    ['A', 'B', 'C', 'D', 'E'],
+    ['F', 'G', 'K', 'M', 'N'],
+    ['O', 'Q', 'R', 'T', 'U'],
+    ['V', 'W', 'X', 'Y', 'Z']
+], [[
+    ['V', 'W', 'X', 'Y', 'Z'],
+    ['P', 'H', 'I', 'L', 'S'],
+    ['A', 'B', 'C', 'D', 'E'],
+    ['F', 'G', 'K', 'M', 'N'],
+    ['O', 'Q', 'R', 'T', 'U']
+]]
+- alphabet: ABCDEFGHIKLMNOPQRSTUVWXYZ
+- Replace it with the character at the position shifted one step down and one step right.
+- Divide the ciphertext into blocks of 5 characters and shift one step up and one step left.
+### Question:
+Ciphertext: "CFEEW"
+"""
+    assert solve_cipher(rule) == "```python\n[['HELLO']]\n```"
+
+
+def test_cipher_dispatches_named_index_coordinate_transpose() -> None:
+    rule = """
+- matrix: [['P', 'H', 'O', 'J', 'C'], ['R', 'E', 'D', 'Q', 'Z'], ['X', 'G', 'V', 'F', 'N'], ['L', 'K', 'I', 'B', 'S'], ['A', 'Y', 'M', 'W', 'U']]
+- Replace each letter with the letter at row index c_idx and column index r_idx.
+### Question:
+Plaintext: "COEOAYXWIOQ"
+"""
+    assert solve_cipher(rule) == "```python\n[['AXEXCZOSFXK']]\n```"

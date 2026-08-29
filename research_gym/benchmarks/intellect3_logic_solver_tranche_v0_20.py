@@ -204,7 +204,8 @@ def _solve_xor_hex(question: str, direction: str, payload: str) -> str:
         "key from hexadecimal string" in lower
         or "convert the hexadecimal key to bytes" in lower
         or "key: hexadecimal string" in lower
-        or "corresponding byte from the key" in lower and len(key) % 2 == 0 and bool(re.fullmatch(r"[0-9a-fA-F]+", key))
+        or any(phrase in lower for phrase in ("corresponding byte from the key", "corresponding byte of the key"))
+        and len(key) % 2 == 0 and bool(re.fullmatch(r"[0-9a-fA-F]+", key))
     )
     key_bytes = bytes.fromhex(key) if hexadecimal_key else key.encode("utf-8")
     data = payload.encode("utf-8") if direction == "encrypt" else bytes.fromhex(payload)
@@ -411,7 +412,13 @@ def _solve_reel_shift(question: str, direction: str, payload: str) -> str:
 
 
 def _solve_grids(question: str, direction: str, payload: str) -> str:
-    values = _literal_after(question, ("grids", "Grids"))
+    try:
+        values = _literal_after(question, ("grids", "Grids"))
+    except SolverError:
+        rows = _all_literal_rows(question, width=5)
+        values = [rows[index:index + 5] for index in range(0, len(rows), 5) if len(rows[index:index + 5]) == 5]
+        if not values:
+            raise
     if values and isinstance(values, list) and isinstance(values[0], list) and values[0] and isinstance(values[0][0], str):
         match = re.search(r"(?is)(?:^|\n)\s*-?\s*grids\s*:\s*(.*?)\n\s*-\s*Encryption Steps", question)
         if match:
@@ -2101,7 +2108,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_multitap(direction, payload)
     if "cipher_methods" in lower and "duplicate" in lower and "hexadecimal_encoding" in lower and "elements_rearrangement" in lower:
         return _solve_compound_copy_hex_reverse(question, direction, payload)
-    if "swap the row and column indices" in lower or "position (column_index, row_index)" in lower or "transposed position (column index, row index)" in lower or "transposed position (column, row)" in lower or "transposed row and column index" in lower:
+    if "swap the row and column indices" in lower or "position (column_index, row_index)" in lower or "transposed position (column index, row index)" in lower or "transposed position (column, row)" in lower or "transposed row and column index" in lower or "row index c_idx and column index r_idx" in lower:
         return _solve_coordinate_transpose(question, payload)
     if ("polybius" in lower or "encrypted charset" in lower or "encrypted_charset" in lower or "encrypted_chars" in lower or "coordinate" in lower) and ("matrix" in lower or "square" in lower or "grid" in lower):
         return _solve_coordinate(question, direction, payload)
