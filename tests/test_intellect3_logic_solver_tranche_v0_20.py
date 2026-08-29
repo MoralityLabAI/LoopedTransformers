@@ -448,6 +448,38 @@ Ciphertext: "KIYGNLHIRIRKLTSDLSPP"
     assert solve_cipher(question) == "```python\n[['JBNPJHMXMXFJEDSXH']]\n```"
 
 
+def test_cipher_accepts_transposed_sequence_alias() -> None:
+    question = """
+- Transposed_sequence: ['1', '4', '0', '6', '5', '2', '3']
+- Block_size: 7
+- Padding_char: $
+### Question:
+Ciphertext: "UYQJYVHXCQMOBOANC$$OH"
+"""
+    assert solve_cipher(question) == "```python\n[['QUVHYYJQXBOCOMCAOHN']]\n```"
+
+
+def test_cipher_compiles_plain_mapping_dictionary() -> None:
+    question = """
+- Mapping: {'A': 'B', 'B': 'C', 'C': 'D', 'D': 'E', 'E': 'F', 'F': 'G', 'G': 'H', 'H': 'I', 'I': 'J', 'J': 'K', 'K': 'L', 'L': 'M', 'M': 'N', 'N': 'O', 'O': 'P', 'P': 'Q', 'Q': 'R', 'R': 'S', 'S': 'T', 'T': 'U', 'U': 'V', 'V': 'W', 'W': 'X', 'X': 'Y', 'Y': 'Z', 'Z': 'A'}
+- Replace each letter using the mapping.
+### Question:
+Ciphertext: "OFDKCLCFNDRCNZUXNARJ"
+"""
+    assert solve_cipher(question) == "```python\n[['NECJBKBEMCQBMYTWMZQI']]\n```"
+
+
+def test_cipher_compiles_mapping_then_index_swap() -> None:
+    question = """
+mapping: {'A': 'E', 'B': 'H', 'C': 'N', 'D': 'M', 'E': 'Z', 'F': 'F', 'G': 'L', 'H': 'B', 'I': 'A', 'J': 'X', 'K': 'P', 'L': 'J', 'M': 'W', 'N': 'S', 'O': 'T', 'P': 'K', 'Q': 'I', 'R': 'O', 'S': 'R', 'T': 'G', 'U': 'Q', 'V': 'U', 'W': 'C', 'X': 'D', 'Y': 'Y', 'Z': 'V'}
+inverse_mapping: {'E': 'A', 'H': 'B', 'N': 'C', 'M': 'D', 'Z': 'E', 'F': 'F', 'L': 'G', 'B': 'H', 'A': 'I', 'X': 'J', 'P': 'K', 'J': 'L', 'W': 'M', 'S': 'N', 'T': 'O', 'K': 'P', 'I': 'Q', 'O': 'R', 'R': 'S', 'G': 'T', 'Q': 'U', 'U': 'V', 'C': 'W', 'D': 'X', 'Y': 'Y', 'V': 'Z'}
+swap_indices: (5, 14)
+### Question:
+Plaintext: "LRPBSFLBSBKBFRSPC"
+"""
+    assert solve_cipher(question) == "```python\n[['JOKHRRJHRHPHFOFKN']]\n```"
+
+
 def test_cipher_unwraps_context_tuple_matrix() -> None:
     question = '- Substitution Matrix: ACLEVQOHTURXJSMIWDGNBKFZPY\n"substitution_matrix": "ACLEVQOHTURXJSMIWDGNBKFZPY",'
     assert _solve_matrix_substitution(question, "encrypt", "ABC") == "ACL"

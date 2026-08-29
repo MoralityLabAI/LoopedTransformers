@@ -838,7 +838,13 @@ def _solve_polybius_mapping(question: str, direction: str, payload: str) -> str:
 
 
 def _solve_row_transposition(question: str, direction: str, payload: str) -> str:
-    order = [int(value) for value in _literal_after(question, ("transposed_sequence_list", "Transposed Sequence List"))]
+    order = [
+        int(value)
+        for value in _literal_after(
+            question,
+            ("transposed_sequence_list", "Transposed Sequence List", "Transposed_sequence", "transposed_sequence"),
+        )
+    ]
     width = len(order)
     rows = [payload[index:index + width] for index in range(0, len(payload), width)]
     out = []
@@ -1247,6 +1253,28 @@ def _solve_salted_maps(question: str, direction: str, payload: str) -> str:
     return result[len(salt):] if result.startswith(salt) else result
 
 
+def _solve_mapping_swap(question: str, direction: str, payload: str) -> str:
+    mapping = {
+        str(key): str(value)
+        for key, value in _literal_after(question, ("mapping", "Mapping")).items()
+    }
+    try:
+        inverse = {
+            str(key): str(value)
+            for key, value in _literal_after(question, ("inverse_mapping", "Inverse Mapping")).items()
+        }
+    except SolverError:
+        inverse = {value: key for key, value in mapping.items()}
+    left, right = (int(value) for value in _literal_after(question, ("swap_indices", "Swap Indices")))
+    if direction == "encrypt":
+        chars = list(_substitute(payload, mapping, False))
+        chars[left], chars[right] = chars[right], chars[left]
+        return "".join(chars)
+    chars = list(payload)
+    chars[left], chars[right] = chars[right], chars[left]
+    return _substitute("".join(chars), inverse, False)
+
+
 def _solve_rotated_base_grid(question: str, direction: str, payload: str) -> str:
     base = [[str(cell) for cell in row] for row in _literal_after(question, ("base_grid", "Base Grid"))]
     grids = []
@@ -1483,6 +1511,10 @@ def _solve_morse(question: str, direction: str, payload: str) -> str:
 def _generic_string_rule(question: str, direction: str, payload: str) -> str:
     lower = question.lower()
     encrypt = direction == "encrypt"
+    if "swap_indices" in lower and "inverse_mapping" in lower and re.search(r"(?is)\bmapping\s*:\s*\{", question):
+        return _solve_mapping_swap(question, direction, payload)
+    if re.search(r"(?is)(?:^|\n)\s*-?\s*Mapping\s*:\s*\{", question) and "replace each letter" in lower:
+        return _substitute(payload, _mapping(question), direction == "decrypt")
     if "vowel map" in lower and "consonant map" in lower and "reverse flag" in lower and "salt" in lower:
         return _solve_salted_maps(question, direction, payload)
     if "original_indices" in lower and "sort the letters" in lower:
@@ -1616,7 +1648,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_header_coordinates(question, direction, payload)
     if "polybius square" in lower and re.search(r"(?is)Polybius Square\s*:\s*\n?\s*-?\s*\{", question):
         return _solve_polybius_mapping(question, direction, payload)
-    if "transposed_sequence_list" in lower:
+    if "transposed_sequence_list" in lower or "transposed_sequence:" in lower:
         return _solve_row_transposition(question, direction, payload)
     if "keyword permutation" in lower and "shift cipher" in lower:
         return _solve_keyword_shift(question, direction, payload)
