@@ -18,11 +18,11 @@ from research_gym.benchmarks.intellect3_logic_solver_tranche_v0_1 import (
 
 def _question_payload(question: str) -> tuple[str, str]:
     tail = question.rsplit("### Question:", 1)[-1]
-    match = re.search(r'(?m)^(Plaintext|Ciphertext|Non[- ]Encrypted Data):\s*"((?:[^"\\]|\\.)*)"', tail, re.I)
+    match = re.search(r'(?m)^(Plaintext|Ciphertext|Non[- ]Encrypted Data|Encrypted Data):\s*"((?:[^"\\]|\\.)*)"', tail, re.I)
     if not match:
-        match = re.search(r"(?m)^(Plaintext|Ciphertext|Non[- ]Encrypted Data):\s*'((?:[^'\\]|\\.)*)'", tail, re.I)
+        match = re.search(r"(?m)^(Plaintext|Ciphertext|Non[- ]Encrypted Data|Encrypted Data):\s*'((?:[^'\\]|\\.)*)'", tail, re.I)
     if not match:
-        match = re.search(r"(?m)^(Plaintext|Ciphertext|Non[- ]Encrypted Data):\s*([^\r\n]+)", tail, re.I)
+        match = re.search(r"(?m)^(Plaintext|Ciphertext|Non[- ]Encrypted Data|Encrypted Data):\s*([^\r\n]+)", tail, re.I)
         if not match:
             raise SolverError("Cipher payload not found")
     try:
@@ -31,7 +31,8 @@ def _question_payload(question: str) -> tuple[str, str]:
             value = match.group(2)
     except Exception:
         value = match.group(2)
-    return ("decrypt" if match.group(1).lower().startswith("cipher") else "encrypt", str(value))
+    label = match.group(1).lower()
+    return ("decrypt" if label.startswith("cipher") or label == "encrypted data" else "encrypt", str(value))
 
 
 def _number(question: str, *names: str, default: int | None = None) -> int:
@@ -49,7 +50,7 @@ def _text_value(question: str, *names: str) -> str:
         match = re.search(rf"(?im)(?:^|[-* ]+)['\"]?{re.escape(name)}['\"]?(?:[*_]+)?\s*[:=]\s*(?:[*_]+)?\s*['\"]([^'\"\r\n]+)['\"]", question)
         if match:
             return match.group(1)
-        match = re.search(rf"(?im)(?:^|[-* ]+){re.escape(name)}(?:[*_]+)?\s*:\s*(?:[*_]+)?\s*([^\r\n]+)", question)
+        match = re.search(rf"(?im)(?:^|[-* ]+){re.escape(name)}(?:[*_]+)?\s*[:=]\s*(?:[*_]+)?\s*([^\r\n]+)", question)
         if match:
             return match.group(1).strip().strip("'\"")
     raise SolverError(f"Cipher text parameter not found: {names}")
@@ -1183,6 +1184,13 @@ def _solve_letter_key_caesar(question: str, direction: str, payload: str) -> str
     return _caesar(payload, shift if direction == "encrypt" else -shift)
 
 
+def _solve_elements_moving(question: str, direction: str, payload: str) -> str:
+    shift = _number(question, "Shift", "shift")
+    directions = re.findall(r"(?im)^\s*-?\s*Direction\s*:\s*(left|right)\s*$", question)
+    left_on_encrypt = not directions or directions[-1].lower() == "left"
+    return _rotate(payload, shift, left=left_on_encrypt == (direction == "encrypt"))
+
+
 def _solve_rotated_base_grid(question: str, direction: str, payload: str) -> str:
     base = [[str(cell) for cell in row] for row in _literal_after(question, ("base_grid", "Base Grid"))]
     grids = []
@@ -1419,6 +1427,8 @@ def _solve_morse(question: str, direction: str, payload: str) -> str:
 def _generic_string_rule(question: str, direction: str, payload: str) -> str:
     lower = question.lower()
     encrypt = direction == "encrypt"
+    if "method: elements moving" in lower and "shift the elements" in lower:
+        return _solve_elements_moving(question, direction, payload)
     if "apply swap cipher" in lower and "apply xor cipher" in lower and "index pairs" in lower:
         return _solve_swap_xor_text(question, direction, payload)
     if "cipher_type\": \"caesar_shift" in lower and re.search(
@@ -1449,7 +1459,11 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_caesar_reverse_ascii(question, direction, payload)
     if "concatenate the prefix" in lower and "concatenate the suffix" in lower:
         return _solve_prefix_suffix(question, direction, payload)
-    if "shift the row index and column index by the shift value" in lower or "add the 'shift' value to both the row and column" in lower:
+    if (
+        "shift the row index and column index by the shift value" in lower
+        or "add the 'shift' value to both the row and column" in lower
+        or "shift both the row and column indices by" in lower
+    ):
         return _solve_matrix_diagonal_shift(question, direction, payload)
     if "operations:" in lower and "'type': 'insertion'" in lower and "'type': 'reverse'" in lower:
         return _solve_serialized_operations(question, direction, payload)

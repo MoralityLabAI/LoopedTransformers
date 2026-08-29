@@ -347,6 +347,40 @@ Plaintext: "IXRBI"
     assert solve_cipher(question) == "```python\n[['JYSCJ']]\n```"
 
 
+def test_cipher_parses_equals_form_coordinate_headers() -> None:
+    question = """
+- GRID = [['M', 'Z', 'S', 'D', 'P'], ['K', 'N', 'F', 'L', 'Q'], ['G', 'A', 'O', 'X', 'U'], ['W', 'R', 'Y', 'V', 'C'], ['B', 'T', 'E', 'H', 'I']]
+- ROW_HEADERS = MKGWB
+- COLUMN_FOOTERS = BTEHI
+### Question:
+Plaintext: "IMXUNXNNZKD"
+"""
+    assert solve_cipher(question) == "```python\n[['BIMBGHGIKTGHKTKTMTKBMH']]\n```"
+
+
+def test_cipher_dispatches_both_matrix_indices_shift() -> None:
+    question = """
+- matrix: [['Y', 'H', 'C', 'Z', 'E'], ['T', 'D', 'A', 'I', 'O'], ['Q', 'U', 'R', 'M', 'V'], ['G', 'N', 'X', 'P', 'B'], ['L', 'W', 'K', 'F', 'S']]
+- shift: 2
+- Shift both the row and column indices by the shift value.
+### Question:
+Plaintext: "ODLIOECS"
+"""
+    assert solve_cipher(question) == "```python\n[['NPAGNUVD']]\n```"
+
+
+def test_cipher_parses_encrypted_data_and_reverses_element_moving() -> None:
+    question = """
+- Method: elements moving
+- Direction: left
+- Shift: 3
+- Shift the elements to the left during encryption and right during decryption.
+### Question:
+Encrypted Data: "GICBEFE"
+"""
+    assert solve_cipher(question) == "```python\n[['EFEGICB']]\n```"
+
+
 def test_cipher_unwraps_context_tuple_matrix() -> None:
     question = '- Substitution Matrix: ACLEVQOHTURXJSMIWDGNBKFZPY\n"substitution_matrix": "ACLEVQOHTURXJSMIWDGNBKFZPY",'
     assert _solve_matrix_substitution(question, "encrypt", "ABC") == "ACL"
