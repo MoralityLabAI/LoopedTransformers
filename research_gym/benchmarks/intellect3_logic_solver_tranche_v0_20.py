@@ -331,7 +331,7 @@ def _solve_alphabet_cipher(question: str, direction: str, payload: str) -> str:
         alphabets = _literal_after(question, ("cipher_alphabets", "Cipher Alphabets"))
         standard = string.ascii_uppercase
     key_matches = re.findall(r"(?im)^\s*-?\s*key\s*:\s*['\"]?([A-Z]+)['\"]?\s*$", question)
-    key = key_matches[-1] if key_matches else _text_value(question, "Key", "key")
+    key = key_matches[-1] if key_matches else _text_value(question, "Key String", "key_string", "Key", "key")
     out = []
     for index, char in enumerate(payload):
         key_char = key[index % len(key)]
@@ -705,6 +705,58 @@ def _solve_reverse_insert(question: str, direction: str, payload: str) -> str:
     return (payload[:position] + payload[position + len(inserted):])[::-1]
 
 
+def _solve_key_rotation(question: str, direction: str, payload: str) -> str:
+    key = _number(question, "key")
+    return _rotate(payload, key, left=direction == "encrypt")
+
+
+def _solve_ascii_frame(question: str, direction: str, payload: str) -> str:
+    start = _text_value(question, "Insertion Character Start")
+    end = _text_value(question, "Insertion Character End")
+    amount = _number(question, "Operation Value")
+    if direction == "encrypt":
+        return "".join(chr(ord(char) + amount) for char in start + payload + end)
+    decoded = "".join(chr(ord(char) - amount) for char in payload)
+    return decoded[len(start):len(decoded) - len(end)]
+
+
+def _solve_three_grid(question: str, direction: str, payload: str) -> str:
+    grid1 = [[str(cell) for cell in row] for row in _literal_after(question, ("grid1",))]
+    grid2 = [[str(cell) for cell in row] for row in _literal_after(question, ("grid2",))]
+    grid3 = [[str(cell) for cell in row] for row in _literal_after(question, ("grid3",))]
+    if direction == "encrypt":
+        text = "".join(char for char in payload.upper() if char.isalpha())
+        text += "#" * ((-len(text)) % 6)
+        out = []
+        for left, right in zip(text[::2], text[1::2]):
+            r1, c1 = next((r, c) for r, row in enumerate(grid1) for c, value in enumerate(row) if value == left)
+            r2, c2 = next((r, c) for r, row in enumerate(grid2) for c, value in enumerate(row) if value == right)
+            out.append(str(c1) + grid3[r1][c2] + str(r2))
+        return "".join(out)
+    out = []
+    for index in range(0, len(payload), 3):
+        col1, marker, row2 = payload[index:index + 3]
+        row1, col2 = next((r, c) for r, row in enumerate(grid3) for c, value in enumerate(row) if value == marker)
+        out.extend((grid1[row1][int(col1)], grid2[int(row2)][col2]))
+    return "".join(out).rstrip("#")
+
+
+def _solve_chunk_xor(question: str, direction: str, payload: str) -> str:
+    size = _number(question, "Chunk Size", "chunk_size")
+    keys = [str(value).encode("utf-8") for value in _literal_after(question, ("Keys", "keys"))]
+    if direction == "encrypt":
+        text = payload + "#" * ((-len(payload)) % size)
+        chunks = [text[index:index + size].encode("utf-8") for index in range(0, len(text), size)]
+    else:
+        chunks = [bytes.fromhex(payload[index:index + size * 2]) for index in range(0, len(payload), size * 2)]
+    out = []
+    for index, chunk in enumerate(chunks):
+        key_index = index % len(keys) if index % 2 == 0 else (index + 1) % len(keys)
+        out.append(bytes(value ^ keys[key_index][offset] for offset, value in enumerate(chunk)))
+    data = b"".join(out)
+    return data.hex() if direction == "encrypt" else data.decode("utf-8").rstrip("#")
+
+
 def _solve_binary_affixes(question: str, direction: str, payload: str) -> str:
     prefix = _text_value(question, "Prefix for even index characters", "prefix_even")
     suffix = _text_value(question, "Suffix for odd index characters", "suffix_odd")
@@ -807,6 +859,8 @@ def _solve_morse(question: str, direction: str, payload: str) -> str:
 def _generic_string_rule(question: str, direction: str, payload: str) -> str:
     lower = question.lower()
     encrypt = direction == "encrypt"
+    if "chunk size" in lower and "keys:" in lower and "xor" in lower and "hex" in lower:
+        return _solve_chunk_xor(question, direction, payload)
     if "permutation_order" in lower and "xor_key" in lower and "shift_condition" in lower:
         return _solve_permutation_xor_hex(question, direction, payload)
     if (("s_box" in lower and "inv_s_box" in lower) or ("s-box" in lower and "inverse s-box" in lower)) and "rotate" in lower:
@@ -851,6 +905,17 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_modular_exponent(question, payload)
     if "elements_reverse" in lower and "elements_insertion" in lower:
         return _solve_reverse_insert(question, direction, payload)
+    if "method: deletion" in lower and "move them to the end" in lower:
+        return _solve_key_rotation(question, direction, payload)
+    if "insertion character start" in lower and "insertion character end" in lower and "operation value" in lower:
+        return _solve_ascii_frame(question, direction, payload)
+    if "grid1" in lower and "grid2" in lower and "grid3" in lower and "ciphertext triples" in lower:
+        return _solve_three_grid(question, direction, payload)
+    if "conditional_reverse" in lower:
+        count = lower.count("operation 1: conditional_reverse") + lower.count("operation 2: conditional_reverse")
+        return payload[::-1] if len(payload) % 2 == 1 and count % 2 == 1 else payload
+    if "queue data structure" in lower and "pop each letter" in lower:
+        return payload
     simple_caesar = (
         "cipher type:" in lower and "caesar cipher" in lower
         or "caesar cipher with a shift of" in lower
@@ -886,7 +951,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_matrix_move(question, direction, payload)
     if "operation_type: transpose" in lower or "operation type: matrix_operation" in lower and "column-wise" in lower:
         return _solve_matrix_transpose(question, direction, payload)
-    if "cipher_alphabets" in lower:
+    if "cipher_alphabets" in lower or "cipher alphabets" in lower:
         return _solve_alphabet_cipher(question, direction, payload)
     if "alphabet order" in lower and "shift pattern" in lower:
         return _solve_pattern_substitution(question, direction, payload)
@@ -971,7 +1036,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
             result = _rotate(result, amount, left=(visible_left == encrypt))
         except SolverError:
             pass
-    if "reverse" in lower and any(phrase in lower for phrase in ("reverse the plaintext", "reverse the order of characters", "reverse the order of letters", "reverse the non encrypted data", "rearrangement_method: reverse", "rearrangement_type", "elements_reverse")):
+    if "reverse" in lower and any(phrase in lower for phrase in ("reverse the plaintext", "reverse the order of characters", "reverse the order of letters", "reverse the order of the letters", "reverse the non encrypted data", "rearrangement_method: reverse", "rearrangement_type", "elements_reverse")):
         result = result[::-1]
     if "sort the letters" in lower or "alphabetical order" in lower and "sort" in lower:
         if not encrypt:
