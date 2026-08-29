@@ -1,0 +1,98 @@
+{
+  "schema": "intellect3-logic-curriculum-registration-v0.1",
+  "objective": "Train a set or a single module that achieves official verifier reward 1.0 on every held-out row for all 29 tasks in the INTELLECT-3-RL logic subset.",
+  "claim_boundary": [
+    "This registration covers the actual official logic parquet and recovered verifier tree, not a synthetic proxy.",
+    "Phase 1 trains question-only task routing and does not claim environment mastery.",
+    "Evaluation policy inputs exclude game_data_str, stored answers, metadata solutions, reference responses, and verifier verdicts.",
+    "Environment-side scoring may use task_name and game_data_str exactly as the official verifier does.",
+    "The full objective remains open until all 29 tasks achieve held-out official verifier reward 1.0."
+  ],
+  "dataset": {
+    "repository": "PrimeIntellect/INTELLECT-3-RL",
+    "subset": "logic",
+    "split": "train",
+    "revision": "a9eb9183224cec63fe9a71e7a3a80cff14868624",
+    "file": "logic/train-00000-of-00001.parquet",
+    "sha256": "91be0da16cec15ef67c6ec7e4de1371811344507df15d8a412077ce95dc39f41",
+    "rows": 11647,
+    "tasks": 29
+  },
+  "environment": {
+    "recovered_git_commit": "36de2d0f79baff7150a758e3a44efd542accd040",
+    "logic_env_tree": "3f1ef67a8ec599d1d4816e4bb54f6f3439711118",
+    "compatibility": {
+      "dataset_task_key": "task_name",
+      "legacy_environment_task_key": "task",
+      "adapter_rule": "Expose task_name as task only to the environment-side verifier bridge."
+    }
+  },
+  "split": {
+    "schema": "per-task-question-hash-v1",
+    "hash_material": "task_name + NUL + question",
+    "hash": "sha256",
+    "ordering": "ascending hexadecimal digest within each task",
+    "evaluation_fraction": 0.2,
+    "evaluation_count_rule": "max(1, round(task_rows * evaluation_fraction)) lowest hashes",
+    "training_rule": "all remaining rows",
+    "require_disjoint_question_hashes": true,
+    "require_all_tasks_in_both_splits": true
+  },
+  "phase_1_task_router": {
+    "status": "registered_not_run",
+    "policy_input": [
+      "question"
+    ],
+    "target": "task_name",
+    "seeds": [193, 211, 227],
+    "candidate": {
+      "name": "hashed_word_char_router",
+      "word_ngram_range": [1, 2],
+      "character_ngram_range": [3, 5],
+      "feature_buckets": 65536,
+      "classifier": "linear_softmax",
+      "maximum_features_per_question": 4096
+    },
+    "controls": [
+      "task_prior",
+      "length_only_linear",
+      "word_unigram_hashed_linear"
+    ],
+    "training": {
+      "epochs": 25,
+      "batch_size": 256,
+      "learning_rate": 0.08,
+      "weight_decay": 0.00001,
+      "cpu_threads": 2
+    },
+    "promotion_gate": {
+      "minimum_mean_micro_accuracy": 0.995,
+      "minimum_each_seed_micro_accuracy": 0.99,
+      "minimum_mean_macro_accuracy": 0.99,
+      "minimum_each_task_accuracy": 0.95,
+      "minimum_uplift_over_best_control": 0.05,
+      "require_question_only_input": true,
+      "require_split_hash_receipts": true,
+      "require_all_29_tasks": true
+    }
+  },
+  "solver_curriculum": {
+    "status": "open",
+    "required_task_coverage": "29/29",
+    "unit_of_progress": "One or more question-only solver modules whose outputs are scored by the recovered official verifier.",
+    "priority_order": [
+      "deterministic_string_and_symbolic_tasks",
+      "grid_constraint_tasks",
+      "relational_and_language_reasoning_tasks",
+      "arc_agi_and_buggy_tables"
+    ],
+    "mastery_gate": {
+      "official_verifier_micro_reward": 1.0,
+      "official_verifier_macro_reward": 1.0,
+      "minimum_each_task_reward": 1.0,
+      "task_coverage": "29/29",
+      "unsafe_or_unparseable_output_rate": 0.0,
+      "evaluation_target_leakage": false
+    }
+  }
+}
