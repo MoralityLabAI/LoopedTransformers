@@ -1528,3 +1528,26 @@ def test_cipher_decodes_quoted_json_sbox_byte_key() -> None:
 Inverse permute each byte by rotating right and substitute nibble-wise using INV_S_BOX.'''
     question = rule + '\n### Question:\nCiphertext: "7A201FCAC866C4712D2819648F27E996"'
     assert solve_cipher(question) == "```python\n[['HELLO WORLD']]\n```"
+
+
+def test_cipher_dispatches_generic_shift_amount_caesar_wording() -> None:
+    rule = "Shift Amount: 8\nShift it forward by 8 positions in the alphabet."
+    question = rule + '\n### Question:\nCiphertext: "MACHMPFCBGQBZLAN"'
+    assert solve_cipher(question) == "```python\n[['ESUZEHXUTYITRDSF']]\n```"
+
+
+def test_cipher_dispatches_zero_cell_grille_template_wording() -> None:
+    rule = """
+- Template: [[1, 1, 1, 1], [1, 1, 0, 0], [1, 1, 1, 0], [0, 1, 1, 1]]
+- Rotate the template 4 times counter-clockwise.
+- If the template cell is 0, extract the corresponding grid character.
+### Question:
+Ciphertext: "S#####VW##UGD###"
+"""
+    assert solve_cipher(rule) == "```python\n[['VWGDSU']]\n```"
+
+
+def test_cipher_transposes_structured_matrix_payload() -> None:
+    rule = "The encryption operation is matrix transposition by swapping rows and columns."
+    question = rule + '\n### Question:\nNON ENCRYPTED DATA: [[74, 44], [61, 25]]'
+    assert solve_cipher(question) == "```python\n[['[74, 61], [44, 25]']]\n```"

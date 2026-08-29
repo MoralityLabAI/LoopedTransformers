@@ -480,6 +480,17 @@ def _solve_matrix_transpose(question: str, direction: str, payload: str) -> str:
     return "".join(payload[c * rows + r] for r in range(rows) for c in range(cols))
 
 
+def _solve_structured_matrix_transpose(payload: str) -> str:
+    matrix = ast.literal_eval(payload)
+    if not isinstance(matrix, list) or not matrix or not all(isinstance(row, list) for row in matrix):
+        raise SolverError("Cipher structured matrix payload is invalid")
+    widths = {len(row) for row in matrix}
+    if len(widths) != 1:
+        raise SolverError("Cipher structured matrix must be rectangular")
+    transposed = [list(column) for column in zip(*matrix)]
+    return repr(transposed)[1:-1]
+
+
 def _solve_alphabet_cipher(question: str, direction: str, payload: str) -> str:
     try:
         context = _literal_after(question, ("Cipher alphabets and standard alphabet are pre-defined as follows",))
@@ -1179,7 +1190,7 @@ def _solve_grille(question: str, direction: str, payload: str) -> str:
             raise
         raw = [[value == "True" for value in values[index:index + 4]] for index in range(0, 16, 4)]
     template = [list(ast.literal_eval(row)) if isinstance(row, str) else list(row) for row in raw]
-    if "where the template has '0'" in question.lower():
+    if "where the template has '0'" in question.lower() or "template cell is 0" in question.lower():
         template = [[not bool(cell) for cell in row] for row in template]
     else:
         template = [[bool(cell) for cell in row] for row in template]
@@ -1918,6 +1929,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_alternating_rotation(question, direction, payload)
     if "right shift rearrangement" in lower and "shift amount for this encryption is" in lower:
         return _solve_prose_rotation(question, direction, payload)
+    if "matrix transposition" in lower and "non encrypted data" in lower and payload.lstrip().startswith("[["):
+        return _solve_structured_matrix_transpose(payload)
     if "character mapping" in lower and "reverse character mapping" in lower:
         return _solve_character_symbol_mapping(question, direction, payload)
     if "alphabet mapping" in lower and "reverse the plaintext string" in lower:
@@ -2029,6 +2042,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_grille(question, direction, payload)
     if "grid template" in lower and "rotate the template four times" in lower:
         return _solve_grille(question, direction, payload)
+    if "rotate the template 4 times" in lower and "template cell is 0" in lower:
+        return _solve_grille(question, direction, payload)
     if "numerical_index_mapping" in lower and "morse_code_table" in lower:
         return _solve_morse_pairs(question, direction, payload)
     if "8 girds" in lower and "grid 1" in lower:
@@ -2130,10 +2145,11 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         or "method: modification" in lower and "modulo 26" in lower
         or "shift each letter of the plaintext forward by the shift value" in lower
         or "operation: add" in lower and "add the shift value" in lower
+        or "shift amount:" in lower and "shift it forward by" in lower
     )
     if simple_caesar:
         try:
-            shift = _number(question, "Shift Value", "shift_value", "Rotation Amount", "rotation_amount", "Shift", "shift")
+            shift = _number(question, "Shift Value", "shift_value", "Rotation Amount", "rotation_amount", "Shift Amount", "shift_amount", "Shift", "shift")
         except SolverError:
             match = re.search(r"(?i)shift of\s+(\d+)", question)
             if not match:
