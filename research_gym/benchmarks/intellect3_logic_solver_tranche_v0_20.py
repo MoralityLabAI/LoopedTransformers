@@ -1269,6 +1269,20 @@ def _solve_reverse_hex(direction: str, payload: str) -> str:
     return bytes.fromhex(payload).decode("ascii")[::-1]
 
 
+def _solve_reversed_hex_chunks(question: str, direction: str, payload: str) -> str:
+    size = _number(question, "split_size", "Split Size")
+    delimiter_match = re.search(r"(?im)^\s*-?\s*split[_ ]delimiter\s*:\s*['\"]?(\S+?)['\"]?\s*$", question)
+    if not delimiter_match:
+        raise SolverError("Cipher split delimiter not found")
+    delimiter = delimiter_match.group(1)
+    if direction == "encrypt":
+        encoded = payload.encode("utf-8").hex()
+        chunks = [encoded[index:index + size] for index in range(0, len(encoded), size)]
+        return delimiter.join(reversed(chunks))
+    encoded = "".join(reversed(payload.split(delimiter)))
+    return bytes.fromhex(encoded).decode("utf-8")
+
+
 def _solve_hex_rotate_reverse(question: str, direction: str, payload: str) -> str:
     amount = _number(question, "rotation_amount", "Rotation Amount")
     rotation_direction = _text_value(question, "rotation_direction", "Rotation Direction").lower()
@@ -2044,8 +2058,10 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_row_transposition(question, direction, payload)
     if "keyword permutation" in lower and "shift cipher" in lower:
         return _solve_keyword_shift(question, direction, payload)
-    if "cipher_type: rsa" in lower or "rsa_like" in lower and "mod n" in lower or "encryption exponent (e)" in lower and "modulus (n)" in lower or "c = p^e mod n" in lower or "pow(x, e, n)" in lower or "y = (x^e) mod n" in lower:
+    if "cipher_type: rsa" in lower or "rsa_like" in lower and "mod n" in lower or "encryption exponent (e)" in lower and "modulus (n)" in lower or "c = p^e mod n" in lower or "pow(x, e, n)" in lower or re.search(r"y\s*=\s*\(x\s*\^\s*e\)\s*mod\s*n", lower):
         return _solve_modular_exponent(question, payload)
+    if "encoding_method: hexadecimal" in lower and "split_size" in lower and "split_delimiter" in lower and "concatenation_order: reversed" in lower:
+        return _solve_reversed_hex_chunks(question, direction, payload)
     if "elements_reverse" in lower and "elements_insertion" in lower:
         return _solve_reverse_insert(question, direction, payload)
     if "method: deletion" in lower and "move them to the end" in lower:

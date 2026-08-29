@@ -1373,3 +1373,24 @@ def test_cipher_infers_hex_key_from_corresponding_byte_wording() -> None:
 """
     question = rule + '\n### Question:\nCiphertext: "69327b3b834eed7d9c3c48"'
     assert solve_cipher(question) == "```python\n[['HELLO WORLD']]\n```"
+
+
+def test_cipher_dispatches_spaced_modular_exponent_formula() -> None:
+    rule = "Calculate y = (x ^ e) mod n.\nContext: e=263, n=299"
+    encrypt_question = rule + '\n### Question:\nPlaintext: "PLKCXTWV"'
+    decrypt_question = rule + '\n### Question:\nCiphertext: "103,233,103,156,55,103,89,4,228,23,247,89,197,62,222"'
+    assert solve_cipher(encrypt_question) == "```python\n[['228,240,4,241,17,89,55,226']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['ZMZNWZTKPEATURB']]\n```"
+
+
+def test_cipher_reverses_ragged_hex_chunks() -> None:
+    rule = """
+- encoding_method: hexadecimal
+- split_size: 4
+- split_delimiter: _
+- concatenation_order: reversed
+"""
+    encrypt_question = rule + '\n### Question:\nPlaintext: "vGsqs"'
+    decrypt_question = rule + '\n### Question:\nCiphertext: "73_7371_7647"'
+    assert solve_cipher(encrypt_question) == "```python\n[['73_7371_7647']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['vGsqs']]\n```"
