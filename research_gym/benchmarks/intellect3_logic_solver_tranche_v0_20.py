@@ -602,7 +602,11 @@ def _solve_random_ascii(question: str, direction: str, payload: str) -> str:
     use_adjustment = bool(re.search(r"(?im)use_ascii_adjustment\s*:\s*True", question))
     adjustment = _number(question, "ascii_adjustment_value", default=0) if use_adjustment else 0
     values = [ord(char) for char in payload]
-    order = [int(value) for value in _literal_after(question, ("permutation_key", "Permutation Key"))]
+    order = []
+    if use_permutation:
+        value = _literal_after(question, ("permutation_key", "Permutation Key"))
+        if value is not None:
+            order = [int(item) for item in value]
     if direction == "encrypt":
         if use_permutation and len(values) > threshold and len(order) == len(values):
             values = [values[index] for index in order]
@@ -618,9 +622,24 @@ def _solve_random_ascii(question: str, direction: str, payload: str) -> str:
 
 
 def _solve_header_coordinates(question: str, direction: str, payload: str) -> str:
-    matrix = _matrix(question)
-    row_headers = [str(value) for value in _literal_after(question, ("row_headers", "Row Headers"))]
-    col_bottoms = [str(value) for value in _literal_after(question, ("col_bottoms", "Column Bottoms"))]
+    grid_value = _literal_after(question, ("grid", "Grid"))
+    if isinstance(grid_value, (list, tuple)) and grid_value and isinstance(grid_value[0], str):
+        matrix = [
+            [str(cell) for cell in ast.literal_eval(str(row))] if str(row).lstrip().startswith("[") else list(str(row))
+            for row in grid_value
+        ]
+    else:
+        matrix = [[str(cell) for cell in row] for row in grid_value]
+    try:
+        row_value = _literal_after(question, ("row_headers", "Row Headers"))
+    except SolverError:
+        row_value = _text_value(question, "row_headers", "Row Headers")
+    try:
+        col_value = _literal_after(question, ("col_bottoms", "Column Bottoms", "col_footers", "Column Footers"))
+    except SolverError:
+        col_value = _text_value(question, "col_bottoms", "Column Bottoms", "col_footers", "Column Footers")
+    row_headers = [str(value) for value in row_value]
+    col_bottoms = [str(value) for value in col_value]
     if direction == "encrypt":
         encoded = []
         for char in payload:
@@ -630,6 +649,48 @@ def _solve_header_coordinates(question: str, direction: str, payload: str) -> st
     if len(payload) % 2:
         raise SolverError("Cipher header-coordinate payload has odd length")
     return "".join(matrix[row_headers.index(payload[index])][col_bottoms.index(payload[index + 1])] for index in range(0, len(payload), 2))
+
+
+def _solve_polybius_mapping(question: str, direction: str, payload: str) -> str:
+    mapping = {str(key): str(value) for key, value in dict(_literal_after(question, ("Polybius Square",))).items()}
+    mapping["O"] = "66"
+    if direction == "encrypt":
+        return "".join(mapping[char] for char in payload)
+    inverse = {value: key for key, value in mapping.items()}
+    return "".join(inverse[payload[index:index + 2]] for index in range(0, len(payload), 2))
+
+
+def _solve_row_transposition(question: str, direction: str, payload: str) -> str:
+    order = [int(value) for value in _literal_after(question, ("transposed_sequence_list", "Transposed Sequence List"))]
+    width = len(order)
+    rows = [payload[index:index + width] for index in range(0, len(payload), width)]
+    out = []
+    for row in rows:
+        row = row.ljust(width, "$")
+        if direction == "encrypt":
+            out.append("".join(row[source] for source in order))
+        else:
+            restored = [""] * width
+            for target, source in enumerate(order):
+                restored[source] = row[target]
+            out.append("".join(restored))
+    result = "".join(out)
+    return result.rstrip("$") if direction == "decrypt" else result
+
+
+def _solve_keyword_shift(question: str, direction: str, payload: str) -> str:
+    shift = _number(question, "Shift", "shift")
+    if direction == "encrypt":
+        return _caesar(_solve_keyword_alphabet(question, direction, payload), shift)
+    return _solve_keyword_alphabet(question, direction, _caesar(payload, -shift))
+
+
+def _solve_modular_exponent(question: str, payload: str) -> str:
+    exponent = _number(question, "Encryption exponent (e)", "e")
+    modulus = _number(question, "Modulus (n)", "n")
+    if "," in payload and all(part.strip().isdigit() for part in payload.split(",")):
+        return "".join(chr(pow(int(value), exponent, modulus)) for value in payload.split(","))
+    return ",".join(str(pow(ord(char), exponent, modulus)) for char in payload)
 
 
 def _solve_binary_affixes(question: str, direction: str, payload: str) -> str:
@@ -764,8 +825,16 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_positional_ascii(question, direction, payload)
     if "cipher_name: randomcipher" in lower:
         return _solve_random_ascii(question, direction, payload)
-    if "row_headers" in lower and "col_bottoms" in lower:
+    if "row_headers" in lower and ("col_bottoms" in lower or "col_footers" in lower):
         return _solve_header_coordinates(question, direction, payload)
+    if "polybius square" in lower and re.search(r"(?is)Polybius Square\s*:\s*\n?\s*-?\s*\{", question):
+        return _solve_polybius_mapping(question, direction, payload)
+    if "transposed_sequence_list" in lower:
+        return _solve_row_transposition(question, direction, payload)
+    if "keyword permutation" in lower and "shift cipher" in lower:
+        return _solve_keyword_shift(question, direction, payload)
+    if "cipher_type: rsa" in lower or "encryption exponent (e)" in lower and "modulus (n)" in lower:
+        return _solve_modular_exponent(question, payload)
     simple_caesar = (
         "cipher type:" in lower and "caesar cipher" in lower
         or "caesar cipher with a shift of" in lower
@@ -804,7 +873,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_pattern_substitution(question, direction, payload)
     if ("reverse even-numbered lines" in lower or "reverse every even-numbered line" in lower) and "column" in lower:
         return _solve_alternating_columnar(question, direction, payload)
-    if "reel" in lower and ("cycl" in lower or "sequential" in lower or re.search(r"(?im)^\s*Reel1\s*:", question)):
+    if "reel" in lower and ("cycl" in lower or "sequential" in lower or "reels:" in lower or re.search(r"(?im)^\s*Reel1\s*:", question)):
         return _solve_reels(question, direction, payload)
     if "morse" in lower and ("table" in lower or "morse_code_dict" in lower):
         return _solve_morse(question, direction, payload)
@@ -826,7 +895,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_substitution_alphabet(question, direction, payload)
     if "keyword" in lower and ("corresponding" in lower or "repeated" in lower) and "shift" in lower:
         return _solve_vigenere(question, direction, payload)
-    if any(name in lower for name in ("mapping_table", "mapping table", "encryption table", "encryption_map", "replacement_map", "substitution map", "substitution table")):
+    if any(name in lower for name in ("mapping_table", "mapping table", "encryption table", "encryption_table", "encryption_map", "replacement_map", "substitution map", "substitution table")):
         return _substitute(payload, _mapping(question), direction == "decrypt")
 
     if "hexadecimal" in lower and ("convert" in lower or "encoding" in lower) and not re.search(r"(?im)[\"']?hexadecimal_encoding[\"']?\s*[:=]\s*false", question):

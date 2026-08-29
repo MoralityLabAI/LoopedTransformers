@@ -3,9 +3,12 @@ from research_gym.benchmarks.intellect3_logic_solver_tranche_v0_20 import (
     _solve_elements_deletion,
     _solve_header_coordinates,
     _solve_matrix_substitution,
+    _solve_modular_exponent,
     _solve_permutation_xor_hex,
+    _solve_polybius_mapping,
     _solve_positional_ascii,
     _solve_random_ascii,
+    _solve_row_transposition,
     solve_cipher,
 )
 
@@ -123,3 +126,33 @@ def test_cipher_applies_named_rotation_before_reverse() -> None:
 Non Encrypted Data: "sRflRPmu"
 """
     assert solve_cipher(question) == "```python\n[['lfRsumPR']]\n```"
+
+
+def test_cipher_random_ascii_allows_none_inactive_permutation() -> None:
+    question = """
+- use_permutation: False
+- permutation_key: None
+- permutation_threshold: 6
+- shift_value: -1
+- use_ascii_adjustment: True
+- ascii_adjustment_value: -9
+"""
+    assert _solve_random_ascii(question, "decrypt", "OOC") == "YYM"
+
+
+def test_cipher_compiles_dictionary_polybius_square() -> None:
+    question = "- Polybius Square:\n  - {'F': '14', 'K': '45', 'O': '66'}"
+    assert _solve_polybius_mapping(question, "encrypt", "FKO") == "144566"
+    assert _solve_polybius_mapping(question, "decrypt", "144566") == "FKO"
+
+
+def test_cipher_transposes_rows_by_output_column_order() -> None:
+    question = 'transposed_sequence_list: [1, 4, 0, 6, 5, 2, 3]'
+    ciphertext = _solve_row_transposition(question, "encrypt", "FZOVWDNWEKXLITQTZNR")
+    assert ciphertext == "ZWFNDOVELWTIKXTRQ$$ZN"
+    assert _solve_row_transposition(question, "decrypt", ciphertext) == "FZOVWDNWEKXLITQTZNR"
+
+
+def test_cipher_applies_modular_exponent_per_character() -> None:
+    question = "Encryption exponent (e): 263\nModulus (n): 299"
+    assert _solve_modular_exponent(question, "MIM") == "233,213,233"
