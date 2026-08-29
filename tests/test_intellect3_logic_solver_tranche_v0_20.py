@@ -598,3 +598,38 @@ def test_cipher_decodes_byte_literal_sbox_key() -> None:
 """
     encrypted = _solve_sbox_block(question, "encrypt", "ABCDEFGH")
     assert _solve_sbox_block(question, "decrypt", encrypted) == "ABCDEFGH"
+
+
+def test_cipher_composes_signed_circular_shift_before_dictionary_substitution() -> None:
+    rule = """
+- Circular Shift (Pushpop): apply shift_value, positive right and negative left.
+- Substitution: apply substitution_key after the shift.
+shift_value: -2
+substitution_key: {'A': 'D', 'B': 'E', 'C': 'F', 'D': 'A', 'E': 'B', 'F': 'C'}
+"""
+    encrypt_question = rule + '\n### Question:\nPlaintext: "ABCDEF"'
+    decrypt_question = rule + '\n### Question:\nCiphertext: "FABCDE"'
+    assert solve_cipher(encrypt_question) == "```python\n[['FABCDE']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['ABCDEF']]\n```"
+
+
+def test_cipher_reverses_before_uppercase_hex_encoding() -> None:
+    rule = """
+- Mapping Type: reverse
+- Hex Encoding: True
+- Reverse the plaintext, then convert it to uppercase hexadecimal.
+"""
+    encrypt_question = rule + '\n### Question:\nPlaintext: "JBVGSE"'
+    decrypt_question = rule + '\n### Question:\nCiphertext: "45534756424A"'
+    assert solve_cipher(encrypt_question) == "```python\n[['45534756424A']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['JBVGSE']]\n```"
+
+
+def test_cipher_recognizes_nested_polybius_mapping_assignment() -> None:
+    question = """
+- polybius_square:
+    - polybius_square = {'X': '13', 'I': '55', 'B': '35', 'Z': '31', 'M': '23'}
+### Question:
+Plaintext: "XIIBZMX"
+"""
+    assert solve_cipher(question) == "```python\n[['13555535312313']]\n```"

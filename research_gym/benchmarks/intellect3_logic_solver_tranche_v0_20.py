@@ -1128,6 +1128,22 @@ def _solve_dictionary_substitution(question: str, direction: str, payload: str) 
     return _substitute(payload, mapping, direction == "decrypt")
 
 
+def _solve_circular_shift_substitution(question: str, direction: str, payload: str) -> str:
+    shift = _number(question, "shift_value", "Shift Value")
+    mapping = {str(key): str(value) for key, value in _literal_after(question, ("substitution_key",)).items()}
+    if direction == "encrypt":
+        shifted = _rotate(payload, abs(shift), left=shift < 0)
+        return _substitute(shifted, mapping, False)
+    substituted = _substitute(payload, mapping, True)
+    return _rotate(substituted, abs(shift), left=shift > 0)
+
+
+def _solve_reverse_hex(direction: str, payload: str) -> str:
+    if direction == "encrypt":
+        return payload[::-1].encode("ascii").hex().upper()
+    return bytes.fromhex(payload).decode("ascii")[::-1]
+
+
 def _solve_conditional_operations(question: str, payload: str) -> str:
     operations = _literal_after(question, ("Operations", "operations"))
     result = payload
@@ -1533,7 +1549,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
     if "reel_shift" in lower and "shift_key" in lower:
         return _solve_reel_shift(question, direction, payload)
     if ("polybius_square" in lower or "polybius square" in lower) and re.search(
-        r"(?is)polybius[_ ]square\s*:\s*\{", question
+        r"(?is)polybius[_ ]square\s*(?::\s*-?\s*polybius[_ ]square\s*)?[:=]\s*\{", question
     ):
         return _solve_polybius_mapping(question, direction, payload)
     if re.search(r"(?im)^\s*-?\s*substitution[_ ]table\s*:\s*['\"]?[A-Za-z]{26}", question):
@@ -1596,6 +1612,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_text_grids(question, direction, payload)
     if "method: split_cipher" in lower and "split pattern: reverse_chunks" in lower:
         return _solve_reverse_chunks(question, payload)
+    if "circular shift (pushpop)" in lower and "substitution_key" in lower:
+        return _solve_circular_shift_substitution(question, direction, payload)
     if "substitution_key" in lower and re.search(r"(?is)substitution_key\s*:\s*\{", question):
         return _solve_dictionary_substitution(question, direction, payload)
     if "apply element swap" in lower and "hexadecimal" in lower:
@@ -1746,6 +1764,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
     if any(name in lower for name in ("mapping_table", "mapping table", "encryption table", "encryption_table", "encryption_map", "replacement_map", "substitution map", "substitution table")):
         return _substitute(payload, _mapping(question), direction == "decrypt")
 
+    if "mapping type: reverse" in lower and "hex encoding: true" in lower:
+        return _solve_reverse_hex(direction, payload)
     if "hexadecimal" in lower and ("convert" in lower or "encoding" in lower) and not re.search(r"(?im)[\"']?hexadecimal_encoding[\"']?\s*[:=]\s*false", question):
         return payload.encode("utf-8").hex() if encrypt else bytes.fromhex(payload).decode("utf-8")
     if "binary representation" in lower and "8-bit" in lower and "xor" not in lower:
