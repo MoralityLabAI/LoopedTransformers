@@ -166,6 +166,8 @@ def _matrix(question: str) -> list[list[str]]:
     table_rows = []
     for line in question.splitlines():
         match = re.match(r"^\s*\d+\s+([A-Z](?:\s+[A-Z])+)\s*$", line)
+        if not match:
+            match = re.match(r"^\s*-\s+([A-Z](?:\s+[A-Z]){4,})\s*$", line)
         if match:
             table_rows.append(match.group(1).split())
     if table_rows:
@@ -557,7 +559,8 @@ def _solve_alternating_columnar(question: str, direction: str, payload: str) -> 
             if index % 2 == 1:
                 row.reverse()
             row.extend("#" for _ in range(width - len(row)))
-        return "#".join("".join(row[col] for row in rows) for col in range(width))
+        result = "#".join("".join(row[col] for row in rows) for col in range(width))
+        return result + "#" if "add a '#' after each column" in question.lower() else result
     serialized_cells = max(0, len(payload) - (width - 1))
     row_count = (serialized_cells + width - 1) // width
     columns = []
@@ -757,6 +760,64 @@ def _solve_chunk_xor(question: str, direction: str, payload: str) -> str:
     return data.hex() if direction == "encrypt" else data.decode("utf-8").rstrip("#")
 
 
+def _solve_swaps_hex(question: str, direction: str, payload: str) -> str:
+    text = payload if direction == "encrypt" else bytes.fromhex(payload).decode("ascii")
+    chars = list(text)
+    swaps = list(dict.fromkeys((int(left), int(right)) for left, right in re.findall(r"indices\s*\((\d+)\s*,\s*(\d+)\)", question, re.I)))
+    for left, right in swaps:
+        chars[left], chars[right] = chars[right], chars[left]
+    result = "".join(chars)
+    return result.encode("ascii").hex() if direction == "encrypt" else result
+
+
+def _solve_swap_calc(question: str, direction: str, payload: str) -> str:
+    key = _number(question, "key")
+    size = key % 5 + 2
+    shift = key % 26
+    out = []
+    for offset in range(0, len(payload), size):
+        block = payload[offset:offset + size]
+        if direction == "encrypt":
+            block = block[-1:] + block[1:-1] + block[:1] if len(block) >= 2 else block
+            block = _caesar(block, shift)
+        else:
+            block = _caesar(block, -shift)
+            block = block[-1:] + block[1:-1] + block[:1] if len(block) >= 2 else block
+        out.append(block)
+    return "".join(out)
+
+
+def _solve_ascii_shift(question: str, direction: str, payload: str) -> str:
+    amount = _number(question, "Shift Amount", "shift_amount")
+    sign = 1 if direction == "encrypt" else -1
+    return "".join(chr(ord(char) + sign * amount) for char in payload)
+
+
+def _solve_index_shift(question: str, direction: str, payload: str) -> str:
+    shift = _number(question, "Shift", "shift")
+    condition = _text_value(question, "Condition", "condition")
+    parity = 0 if condition == "even_index" else 1
+    sign = 1 if direction == "encrypt" else -1
+    return "".join(_caesar(char, sign * shift) if index % 2 == parity else char for index, char in enumerate(payload))
+
+
+def _solve_block_shifts(question: str, direction: str, payload: str) -> str:
+    size = _number(question, "block_size")
+    shifts = (_number(question, "shift_even"), _number(question, "shift_odd"))
+    sign = 1 if direction == "encrypt" else -1
+    return "".join(
+        _caesar(payload[offset:offset + size], sign * shifts[(offset // size) % 2])
+        for offset in range(0, len(payload), size)
+    )
+
+
+def _solve_conditional_substitution(question: str, direction: str, payload: str) -> str:
+    vowels = {str(key): str(value) for key, value in _literal_after(question, ("substitution_table_vowels",)).items()}
+    consonants = {str(key): str(value) for key, value in _literal_after(question, ("substitution_table_consonants",)).items()}
+    mapping = vowels | consonants
+    return _substitute(payload, mapping, direction == "decrypt")
+
+
 def _solve_binary_affixes(question: str, direction: str, payload: str) -> str:
     prefix = _text_value(question, "Prefix for even index characters", "prefix_even")
     suffix = _text_value(question, "Suffix for odd index characters", "suffix_odd")
@@ -859,6 +920,18 @@ def _solve_morse(question: str, direction: str, payload: str) -> str:
 def _generic_string_rule(question: str, direction: str, payload: str) -> str:
     lower = question.lower()
     encrypt = direction == "encrypt"
+    if "apply element swap" in lower and "hexadecimal" in lower:
+        return _solve_swaps_hex(question, direction, payload)
+    if "cipher_type: swapcalccipher" in lower:
+        return _solve_swap_calc(question, direction, payload)
+    if "shift amount" in lower and "ascii table" in lower:
+        return _solve_ascii_shift(question, direction, payload)
+    if "condition: even_index" in lower or "condition: odd_index" in lower:
+        return _solve_index_shift(question, direction, payload)
+    if "block_size" in lower and "shift_even" in lower and "shift_odd" in lower:
+        return _solve_block_shifts(question, direction, payload)
+    if "conditional_substitution" in lower and "substitution_table_vowels" in lower:
+        return _solve_conditional_substitution(question, direction, payload)
     if "chunk size" in lower and "keys:" in lower and "xor" in lower and "hex" in lower:
         return _solve_chunk_xor(question, direction, payload)
     if "permutation_order" in lower and "xor_key" in lower and "shift_condition" in lower:
@@ -935,7 +1008,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_multitap(direction, payload)
     if "cipher_methods" in lower and "duplicate" in lower and "hexadecimal_encoding" in lower and "elements_rearrangement" in lower:
         return _solve_compound_copy_hex_reverse(question, direction, payload)
-    if "swap the row and column indices" in lower or "position (column_index, row_index)" in lower or "transposed position (column index, row index)" in lower:
+    if "swap the row and column indices" in lower or "position (column_index, row_index)" in lower or "transposed position (column index, row index)" in lower or "transposed row and column index" in lower:
         return _solve_coordinate_transpose(question, payload)
     if ("polybius" in lower or "encrypted charset" in lower or "encrypted_charset" in lower or "coordinate" in lower) and ("matrix" in lower or "square" in lower or "grid" in lower):
         return _solve_coordinate(question, direction, payload)
@@ -955,7 +1028,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_alphabet_cipher(question, direction, payload)
     if "alphabet order" in lower and "shift pattern" in lower:
         return _solve_pattern_substitution(question, direction, payload)
-    if ("reverse even-numbered lines" in lower or "reverse every even-numbered line" in lower) and "column" in lower:
+    if "cipher_type: columnar_transposition_reverse_rows" in lower or ("reverse even-numbered lines" in lower or "reverse every even-numbered line" in lower) and "column" in lower:
         return _solve_alternating_columnar(question, direction, payload)
     if "reel" in lower and ("cycl" in lower or "sequential" in lower or "reels:" in lower or re.search(r"(?im)^\s*Reel1\s*:", question)):
         return _solve_reels(question, direction, payload)
