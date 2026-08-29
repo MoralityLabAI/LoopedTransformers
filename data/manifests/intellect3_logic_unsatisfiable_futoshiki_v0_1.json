@@ -1,0 +1,27 @@
+{
+  "schema": "intellect3-logic-unsatisfiable-family-manifest-v0.1",
+  "dataset_sha256": "91be0da16cec15ef67c6ec7e4de1371811344507df15d8a412077ce95dc39f41",
+  "environment_commit": "36de2d0f79baff7150a758e3a44efd542accd040",
+  "generator_sha256": "d1ad0802fa6f3a0dfeaed7c0c0efce0bf53e76c8f222f6e2d834f772f5bbca67",
+  "verifier_sha256": "bce9bbc67cbdbc085c6d05eb6c7d555d334d618a5ec3ce590d77fdf20a9b2f77",
+  "defect": "The generator samples each displayed inequality sign uniformly and independently after constructing the Latin grid. It neither derives signs from the grid nor checks that the givens and inequalities admit any completion. The official verifier nevertheless requires every displayed inequality, making unsatisfiable rows impossible to score for any response.",
+  "detector": "Parse the visible givens and inequalities, then exhaustively search all row/column Latin-square assignments with incident inequality propagation. A row is classified unsatisfiable only when the complete finite search has no witness.",
+  "training": {
+    "total_rows": 571,
+    "satisfiable_rows": 86,
+    "unsatisfiable_rows": 485,
+    "newline_separated_unsatisfiable_source_indices_sha256": "4df511af3796e1235cd3be44b255bbbb3c5c1cea08144483fe0a8497c604195c",
+    "example_source_indices": [6529, 6530, 6534, 6535, 6536, 6538, 6539, 6540, 6543, 6546, 6547, 6548, 6549, 6550, 6553, 6554, 6559, 6561, 6563, 6564]
+  },
+  "evaluation": {
+    "total_rows": 143,
+    "satisfiable_rows": 30,
+    "unsatisfiable_rows": 113,
+    "newline_separated_unsatisfiable_source_indices_sha256": "4c464610817d1ff76b7b04e8ab5b8a917bff8a660e070b157add1b17b8ae1b35",
+    "example_source_indices": [6531, 6532, 6541, 6542, 6545, 6555, 6557, 6558, 6560, 6562, 6569, 6572, 6573, 6574, 6578, 6584, 6592, 6601, 6616, 6629]
+  },
+  "scoreable_subset_result": {
+    "training": "86/86",
+    "evaluation": "30/30"
+  }
+}
