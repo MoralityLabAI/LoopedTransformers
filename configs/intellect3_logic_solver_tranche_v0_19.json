@@ -1,0 +1,49 @@
+{
+  "schema": "intellect3-logic-solver-tranche-registration-v0.19",
+  "lineage": {
+    "curriculum": "configs/intellect3_logic_curriculum_v0_1.json",
+    "tranche_v0_18_result": "data/benchmarks/intellect3_logic_solver_tranche_v0_18.json",
+    "router_checkpoint": "experiments/intellect3_logic_router_v0_1/checkpoints/seed-193.pt"
+  },
+  "claim": "A question-only semantic-clue position CSP can achieve official-verifier reward 1.0 on every held-out Zebra Puzzle row.",
+  "claim_boundary": [
+    "Incremental one-task milestone; full mastery remains open.",
+    "Integrated policy input is question text only with the frozen seed-193 router.",
+    "Held-out clue sets and verifier feedback remain sealed until implementation commit.",
+    "The policy parses each question's explicitly declared category vocabulary and uses a frozen finite descriptor lexicon for paraphrased clue references; it does not access stored solution rows."
+  ],
+  "dataset": {
+    "revision": "a9eb9183224cec63fe9a71e7a3a80cff14868624",
+    "sha256": "91be0da16cec15ef67c6ec7e4de1371811344507df15d8a412077ce95dc39f41"
+  },
+  "environment": {
+    "recovered_git_commit": "36de2d0f79baff7150a758e3a44efd542accd040",
+    "logic_env_tree": "3f1ef67a8ec599d1d4816e4bb54f6f3439711118"
+  },
+  "split": {
+    "schema": "per-task-question-hash-v1",
+    "evaluation_fraction": 0.2,
+    "training_rows": 750,
+    "evaluation_rows": 187,
+    "training_split_sha256": "bd7287691d16b1b50996f45a67502a7a21505716e202b5b8b65e744ea18371bc",
+    "evaluation_split_sha256": "844808e6a45c51485e719f03c69f7679b03d54b3b13122397e08687a4b37f98d"
+  },
+  "task": {
+    "name": "zebra_puzzle",
+    "head": "semantic_descriptor_all_different_position_csp",
+    "question_semantics": "Parse declared categories and values, resolve finite clue paraphrases to value references, compile same-house, ordering, adjacency, separation, and fixed-position statements into constraints, and solve one all-different position permutation per category.",
+    "output": "A JSON object with the exact requested header and one typed string row per house in left-to-right order."
+  },
+  "source_receipts": {
+    "verifier_sha256": "7c2321d3454f6f5e725c09018950eebecac0b33ac9a3bb853e13bd1010dde5ca",
+    "generator_source_status": "not present in recovered environment; dataset and verifier receipts are pinned"
+  },
+  "promotion_gate": {
+    "official_verifier_task_reward": 1.0,
+    "router_accuracy": 1.0,
+    "unsafe_or_unparseable_output_rate": 0.0,
+    "evaluation_target_leakage": false,
+    "additional_covered_tasks_if_passed": 1,
+    "required_full_mastery_tasks": 29
+  }
+}
