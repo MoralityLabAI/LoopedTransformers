@@ -1,0 +1,50 @@
+{
+  "schema": "intellect3-logic-solver-tranche-registration-v0.16",
+  "lineage": {
+    "curriculum": "configs/intellect3_logic_curriculum_v0_1.json",
+    "tranche_v0_15_result": "data/benchmarks/intellect3_logic_solver_tranche_v0_15.json",
+    "router_checkpoint": "experiments/intellect3_logic_router_v0_1/checkpoints/seed-193.pt"
+  },
+  "claim": "A question-only sequential ownership-state simulator can achieve official-verifier reward 1.0 on every held-out Goods Exchange row.",
+  "claim_boundary": [
+    "Incremental one-task milestone; full mastery remains open.",
+    "Integrated policy input is question text only with the frozen seed-193 router.",
+    "Held-out exchange traces and verifier feedback remain sealed until implementation commit.",
+    "The policy parses visible initial ownership and executes the seven effective swap templates in order while treating refusal, preference, and failed-search statements as no-ops."
+  ],
+  "dataset": {
+    "revision": "a9eb9183224cec63fe9a71e7a3a80cff14868624",
+    "sha256": "91be0da16cec15ef67c6ec7e4de1371811344507df15d8a412077ce95dc39f41"
+  },
+  "environment": {
+    "recovered_git_commit": "36de2d0f79baff7150a758e3a44efd542accd040",
+    "logic_env_tree": "3f1ef67a8ec599d1d4816e4bb54f6f3439711118"
+  },
+  "split": {
+    "schema": "per-task-question-hash-v1",
+    "evaluation_fraction": 0.2,
+    "training_rows": 388,
+    "evaluation_rows": 97,
+    "training_split_sha256": "bd7287691d16b1b50996f45a67502a7a21505716e202b5b8b65e744ea18371bc",
+    "evaluation_split_sha256": "844808e6a45c51485e719f03c69f7679b03d54b3b13122397e08687a4b37f98d"
+  },
+  "task": {
+    "name": "goods_exchange",
+    "head": "sequential_bijective_ownership_state_machine",
+    "question_semantics": "Parse every visible 'person owned the item' initial assignment, maintain person-to-item and item-to-person bijections, execute name-name, item-item, and name-item swap statements in textual order, and ignore the three stated non-exchange templates.",
+    "output": "A Python code block containing a tuple of (person, final item) pairs for every participant."
+  },
+  "source_receipts": {
+    "generator_sha256": "f71dcc118bfaaa10f76261b03dd3fab6685b0f677be80acb934234f170728725",
+    "verifier_sha256": "696bbda6728c13a8349bf5bc5092659a7bb9ee2c605e6fef5fe8448980236c57",
+    "prompt_sha256": "51e536f975e653d4cadb2d09764e8abc45c4718f3d4fc33433137d93112626e3"
+  },
+  "promotion_gate": {
+    "official_verifier_task_reward": 1.0,
+    "router_accuracy": 1.0,
+    "unsafe_or_unparseable_output_rate": 0.0,
+    "evaluation_target_leakage": false,
+    "additional_covered_tasks_if_passed": 1,
+    "required_full_mastery_tasks": 29
+  }
+}
