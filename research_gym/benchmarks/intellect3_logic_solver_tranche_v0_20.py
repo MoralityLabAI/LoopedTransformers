@@ -57,9 +57,11 @@ def _text_value(question: str, *names: str) -> str:
 
 def _literal_after(question: str, names: tuple[str, ...]) -> object:
     for name in names:
-        for match in re.finditer(rf"(?im)[\"']?{re.escape(name)}[\"']?\s*:\s*", question):
+        for match in re.finditer(rf"(?im)[\"']?{re.escape(name)}[\"']?\s*[:=]\s*", question):
             start = match.end()
             suffix = question[start:].lstrip()
+            if suffix.startswith("- "):
+                suffix = suffix[2:].lstrip()
             if suffix.startswith("(Same"):
                 continue
             for opener, closer in (("[", "]"), ("{", "}"), ("(", ")")):
@@ -557,7 +559,7 @@ def _solve_alternating_columnar(question: str, direction: str, payload: str) -> 
     columns = []
     cursor = 0
     for col in range(width):
-        columns.append(payload[cursor:cursor + row_count])
+        columns.append(payload[cursor:cursor + row_count].ljust(row_count, "#"))
         cursor += row_count
         if col < width - 1:
             cursor += 1
@@ -670,6 +672,10 @@ def _solve_morse(question: str, direction: str, payload: str) -> str:
 def _generic_string_rule(question: str, direction: str, payload: str) -> str:
     lower = question.lower()
     encrypt = direction == "encrypt"
+    if "permutation_order" in lower and "xor_key" in lower and "shift_condition" in lower:
+        return _solve_permutation_xor_hex(question, direction, payload)
+    if "s_box" in lower and "inv_s_box" in lower and "rotate" in lower:
+        return _solve_sbox_block(question, direction, payload)
     if "xor" in lower and "hex" in lower:
         return _solve_xor_hex(question, direction, payload)
     if "rotation_modification" in lower or "adding 'modification_key' to its ascii value" in lower:
@@ -694,10 +700,6 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_multitap(direction, payload)
     if "cipher_methods" in lower and "duplicate" in lower and "hexadecimal_encoding" in lower and "elements_rearrangement" in lower:
         return _solve_compound_copy_hex_reverse(question, direction, payload)
-    if "permutation_order" in lower and "xor_key" in lower and "shift_condition" in lower:
-        return _solve_permutation_xor_hex(question, direction, payload)
-    if "s_box" in lower and "inv_s_box" in lower and "rotate" in lower:
-        return _solve_sbox_block(question, direction, payload)
     if ("polybius" in lower or "encrypted charset" in lower or "encrypted_charset" in lower or "coordinate" in lower) and ("matrix" in lower or "square" in lower or "grid" in lower):
         return _solve_coordinate(question, direction, payload)
     if ("affine" in lower or "y = (a * x + b)" in lower) and re.search(r"(?im)^\s*-?\s*a\s*:", question):
