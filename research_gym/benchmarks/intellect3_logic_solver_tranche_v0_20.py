@@ -458,7 +458,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_reels(question, direction, payload)
     if "morse" in lower and "table" in lower:
         return _solve_morse(question, direction, payload)
-    if "multiply" in lower and "ascii" in lower and any(key in lower for key in ("matrix_key", "k_q_x")):
+    if "ascii" in lower and any(key in lower for key in ("matrix_key", "k_q_x")) and ("multiply" in lower or "x * k_q_x" in lower):
         key = _number(question, "matrix_key", "k_q_x")
         if encrypt:
             return ",".join(str(ord(char) * key) for char in payload)
@@ -472,11 +472,11 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
     if any(name in lower for name in ("mapping_table", "mapping table", "encryption_map", "replacement_map", "substitution map", "substitution table")):
         return _substitute(payload, _mapping(question), direction == "decrypt")
 
-    if "hexadecimal" in lower and ("convert" in lower or "encoding" in lower) and not re.search(r"(?im)hexadecimal_encoding\s*[:=]\s*(?:false|False)", question):
+    if "hexadecimal" in lower and ("convert" in lower or "encoding" in lower) and not re.search(r"(?im)[\"']?hexadecimal_encoding[\"']?\s*[:=]\s*false", question):
         return payload.encode("utf-8").hex() if encrypt else bytes.fromhex(payload).decode("utf-8")
     if "binary representation" in lower and "8-bit" in lower and "xor" not in lower:
         return "".join(format(ord(char), "08b") for char in payload) if encrypt else "".join(chr(int(payload[i:i + 8], 2)) for i in range(0, len(payload), 8))
-    if "ascii" in lower and ("comma-separated" in lower or "specified separator" in lower):
+    if "ascii" in lower and ("comma-separated" in lower or "specified separator" in lower or "ascii values with commas" in lower):
         separator = " " if re.search(r"(?im)Separator\s*:\s*Space", question) else ","
         try:
             prefix = _text_value(question, "Prefix", "prefix")
@@ -531,7 +531,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         if not encrypt:
             raise SolverError("alphabetical sorting is not reversibly decryptable")
         result = "".join(sorted(result))
-    if "caesar" in lower or re.search(r"shift (?:each|it|the|value|key|forward)", lower):
+    if "caesar" in lower or "shift" in lower and "alphabet" in lower:
         try:
             shift = _number(question, "shift_value", "Shift Value", "shift_key", "Shift Key", "shift", "Rotation Amount", "rotation_amount", "key")
             result = _caesar(result, shift if encrypt else -shift)
