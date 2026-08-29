@@ -1,0 +1,50 @@
+{
+  "schema": "intellect3-logic-solver-tranche-registration-v0.15",
+  "lineage": {
+    "curriculum": "configs/intellect3_logic_curriculum_v0_1.json",
+    "tranche_v0_14_result": "data/benchmarks/intellect3_logic_solver_tranche_v0_14.json",
+    "router_checkpoint": "experiments/intellect3_logic_router_v0_1/checkpoints/seed-193.pt"
+  },
+  "claim": "A question-only constrained-domino subset solver can achieve official-verifier reward 1.0 on every held-out Norinori row.",
+  "claim_boundary": [
+    "Incremental one-task milestone; full mastery remains open.",
+    "Integrated policy input is question text only with the frozen seed-193 router.",
+    "Held-out region layouts and verifier feedback remain sealed until implementation commit.",
+    "The solver enforces the stated puzzle semantics, including exactly two covered cells in every named region, even though the official verifier only checks regions represented in the submitted dominoes."
+  ],
+  "dataset": {
+    "revision": "a9eb9183224cec63fe9a71e7a3a80cff14868624",
+    "sha256": "91be0da16cec15ef67c6ec7e4de1371811344507df15d8a412077ce95dc39f41"
+  },
+  "environment": {
+    "recovered_git_commit": "36de2d0f79baff7150a758e3a44efd542accd040",
+    "logic_env_tree": "3f1ef67a8ec599d1d4816e4bb54f6f3439711118"
+  },
+  "split": {
+    "schema": "per-task-question-hash-v1",
+    "evaluation_fraction": 0.2,
+    "training_rows": 387,
+    "evaluation_rows": 97,
+    "training_split_sha256": "bd7287691d16b1b50996f45a67502a7a21505716e202b5b8b65e744ea18371bc",
+    "evaluation_split_sha256": "844808e6a45c51485e719f03c69f7679b03d54b3b13122397e08687a4b37f98d"
+  },
+  "task": {
+    "name": "norinori",
+    "head": "noncontacting_domino_region_exact_cover",
+    "question_semantics": "Parse the visible region grid, enumerate every orthogonal domino placement, and select a nonoverlapping subset whose distinct dominoes do not share an edge, covers every X shadow, and covers exactly two cells in every named region.",
+    "output": "A Python-style list of dominoes, each represented by two 1-indexed coordinate tuples."
+  },
+  "source_receipts": {
+    "generator_sha256": "a1e8f173f400fbff9156ab08694608afa305b9dd6d23e4c2b7a6946bebd4fe3",
+    "verifier_sha256": "4926f5542447ebef9c7dcd4413c59324fced0da9c385d85425575b457dd23aac",
+    "prompt_sha256": "a85e23d0a038f9a27372f92fb2e176f0538b40e2a0c23dcb9d01e57e1f214784"
+  },
+  "promotion_gate": {
+    "official_verifier_task_reward": 1.0,
+    "router_accuracy": 1.0,
+    "unsafe_or_unparseable_output_rate": 0.0,
+    "evaluation_target_leakage": false,
+    "additional_covered_tasks_if_passed": 1,
+    "required_full_mastery_tasks": 29
+  }
+}
