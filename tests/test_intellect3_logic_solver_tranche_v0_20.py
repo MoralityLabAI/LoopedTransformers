@@ -100,6 +100,46 @@ Ciphertext: "NJVWXUHHMIT"
     assert solve_cipher(affine) == "```python\n[['SLTQNKYYAFJ']]\n```"
 
 
+def test_cipher_compiles_caesar_reverse_ascii_and_context_xor_key() -> None:
+    ascii_rule = """
+- Context: {"shift": 17, "delimiter": ","}
+- Apply Caesar Shift, reverse the shifted text, convert each character to its ASCII value,
+  and join ASCII values with delimiter ','.
+### Question:
+Ciphertext: "69,74,65,65,73,66,87,68,74,65,70,88,84"
+"""
+    xor_rule = """
+- XOR Key: Provided in CONTEXT.
+### Context:
+encryption_method: xor_hex
+xor_key: NbKYpckC8nyTHK4j
+### Question:
+Plaintext: "38NKjqqXYODMOTJOxXCYEkmF5tH2uX6pGHxJkn"
+"""
+    assert solve_cipher(ascii_rule) == "```python\n[['CGOJSMFKRJJSN']]\n```"
+    assert solve_cipher(xor_rule) == "```python\n[['7d5a05121a121a1b61213d19071f7e25363a0800350806050d1a31663d13021a092a33131b0d']]\n```"
+
+
+def test_cipher_dispatches_example2_columns_and_numerical_three_grid() -> None:
+    columnar = """
+- Odd lines are written left to right, even lines right to left.
+- Read the grid column by column.
+### Question:
+Context: {"cipher_type": "example2", "max_line_length": 5}
+Ciphertext: "RMGA#EYNP#XXVV#NFY#QEY"
+"""
+    three_grid = """
+- grid1: [['Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O'], ['P', 'A', 'S', 'D', 'F', 'G', 'H', 'J', 'K'], ['L', 'Z', 'X', 'C', 'V', 'B', 'N', 'M', '#']]
+- grid2: [['Q', 'W', 'E'], ['R', 'T', 'Y'], ['U', 'I', 'O'], ['P', 'A', 'S'], ['D', 'F', 'G'], ['H', 'J', 'K'], ['L', 'Z', 'X'], ['C', 'V', 'B'], ['N', 'M', '#']]
+- grid3: [['1', '2', '3'], ['4', '5', '6'], ['7', '8', '9']]
+- Form a numerical triple using the grid indices.
+### Question:
+Plaintext: "CIPHER"
+"""
+    assert solve_cipher(columnar) == "```python\n[['REXNQEFXYMGNVYYVPA']]\n```"
+    assert solve_cipher(three_grid) == "```python\n[['382045211']]\n```"
+
+
 def test_cipher_unwraps_context_tuple_matrix() -> None:
     question = '- Substitution Matrix: ACLEVQOHTURXJSMIWDGNBKFZPY\n"substitution_matrix": "ACLEVQOHTURXJSMIWDGNBKFZPY",'
     assert _solve_matrix_substitution(question, "encrypt", "ABC") == "ACL"

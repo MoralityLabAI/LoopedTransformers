@@ -191,12 +191,29 @@ def _substitute(text: str, mapping: dict[str, str], decrypt: bool) -> str:
 
 
 def _solve_xor_hex(question: str, direction: str, payload: str) -> str:
-    key_matches = re.findall(r"(?im)^\s*-?\s*key\s*:\s*['\"]?([A-Za-z0-9]+)['\"]?\s*$", question)
+    key_matches = re.findall(r"(?im)^\s*-?\s*(?:xor[_ ]key|key)\s*:\s*['\"]?([A-Za-z0-9]+)['\"]?\s*$", question)
     key = key_matches[-1] if key_matches else _text_value(question, "XOR Key", "xor_key", "key")
     key_bytes = bytes.fromhex(key) if "key from hexadecimal string" in question.lower() else key.encode("utf-8")
     data = payload.encode("utf-8") if direction == "encrypt" else bytes.fromhex(payload)
     result = bytes(value ^ key_bytes[index % len(key_bytes)] for index, value in enumerate(data))
     return result.hex() if direction == "encrypt" else result.decode("utf-8")
+
+
+def _solve_caesar_reverse_ascii(question: str, direction: str, payload: str) -> str:
+    try:
+        shift = _number(question, "shift", "Shift")
+    except SolverError:
+        matches = re.findall(r"(?i)['\"]shift['\"]\s*:\s*(-?\d+)", question)
+        if not matches:
+            raise
+        shift = int(matches[-1])
+    delimiter_match = re.findall(r"(?im)['\"]?delimiter['\"]?\s*:\s*['\"]([^'\"\r\n]+)['\"]", question)
+    delimiter = delimiter_match[-1] if delimiter_match else ","
+    if direction == "encrypt":
+        transformed = _caesar(payload, shift)[::-1]
+        return delimiter.join(str(ord(char)) for char in transformed)
+    transformed = "".join(chr(int(value)) for value in payload.split(delimiter))
+    return _caesar(transformed[::-1], -shift)
 
 
 def _solve_binary_xor_permutation(question: str, direction: str, payload: str) -> str:
@@ -1213,6 +1230,8 @@ def _solve_morse(question: str, direction: str, payload: str) -> str:
 def _generic_string_rule(question: str, direction: str, payload: str) -> str:
     lower = question.lower()
     encrypt = direction == "encrypt"
+    if "caesar shift" in lower and "ascii value" in lower and "reverse" in lower and "delimiter" in lower:
+        return _solve_caesar_reverse_ascii(question, direction, payload)
     if "concatenate the prefix" in lower and "concatenate the suffix" in lower:
         return _solve_prefix_suffix(question, direction, payload)
     if "shift the row index and column index by the shift value" in lower or "add the 'shift' value to both the row and column" in lower:
@@ -1313,7 +1332,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_key_rotation(question, direction, payload)
     if "insertion character start" in lower and "insertion character end" in lower and "operation value" in lower:
         return _solve_ascii_frame(question, direction, payload)
-    if "grid1" in lower and "grid2" in lower and "grid3" in lower and "ciphertext triples" in lower:
+    if "grid1" in lower and "grid2" in lower and "grid3" in lower and ("ciphertext triples" in lower or "numerical triple" in lower):
         return _solve_three_grid(question, direction, payload)
     if "conditional_reverse" in lower:
         count = lower.count("operation 1: conditional_reverse") + lower.count("operation 2: conditional_reverse")
@@ -1362,6 +1381,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_pattern_substitution(question, direction, payload)
     if "cipher_type: columnar_transposition_reverse_rows" in lower or "cipher_type: columnar_transposition_alt_row" in lower or (
         "even-numbered lines" in lower and "reverse" in lower and "column" in lower
+    ) or (
+        "even lines right to left" in lower and "column" in lower
     ) or any(
         phrase in lower for phrase in (
             "reverse even-numbered lines", "reverse every even-numbered line",
