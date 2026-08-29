@@ -1033,3 +1033,43 @@ def test_cipher_executes_insertion_only_serialized_operations() -> None:
     decrypt_question = rule + '\n### Question:\nCiphertext: "XAZB"'
     assert solve_cipher(encrypt_question) == "```python\n[['XAZB']]\n```"
     assert solve_cipher(decrypt_question) == "```python\n[['AB']]\n```"
+
+
+def test_cipher_parses_symbol_mapping_with_apostrophe_value() -> None:
+    rule = "Character Mapping: {'A': '^', 'E': ''', 'Z': '3'}\nReverse Character Mapping."
+    encrypt_question = rule + '\n### Question:\nPlaintext: "AEZ"'
+    decrypt_question = rule + '''\n### Question:\nCiphertext: "^'3"'''
+    assert solve_cipher(encrypt_question) == "```python\n[[\"^'3\"]]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['AEZ']]\n```"
+
+
+def test_cipher_reads_composed_alphabet_shift_from_context() -> None:
+    rule = """
+standard_alphabet: ABCDEFGHIJKLMNOPQRSTUVWXYZ
+reversed_alphabet: ZYXWVUTSRQPONMLKJIHGFEDCBA
+substitution_alphabet: ABCDEFGHIJKLMNOPQRSTUVWXYZ
+Shift this index forward by `shift`.
+shift: 1
+"""
+    encrypt_question = rule + '\n### Question:\nPlaintext: "A"'
+    decrypt_question = rule + '\n### Question:\nCiphertext: "A"'
+    assert solve_cipher(encrypt_question) == "```python\n[['A']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['A']]\n```"
+
+
+def test_cipher_reads_composed_alphabet_shift_value_alias() -> None:
+    rule = """
+standard_alphabet: ABCDEFGHIJKLMNOPQRSTUVWXYZ
+reversed_alphabet: ZYXWVUTSRQPONMLKJIHGFEDCBA
+substitution_alphabet: ABCDEFGHIJKLMNOPQRSTUVWXYZ
+shift_value: 1
+"""
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "A"') == "```python\n[['A']]\n```"
+
+
+def test_cipher_accepts_code_to_letter_polybius_dictionary() -> None:
+    rule = "Polybius Square: {'11': 'A', '12': 'B', '13': 'C'}"
+    encrypt_question = rule + '\n### Question:\nPlaintext: "ABC"'
+    decrypt_question = rule + '\n### Question:\nCiphertext: "111213"'
+    assert solve_cipher(encrypt_question) == "```python\n[['111213']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['ABC']]\n```"

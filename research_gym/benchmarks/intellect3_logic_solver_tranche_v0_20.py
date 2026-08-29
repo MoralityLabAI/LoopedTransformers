@@ -246,9 +246,7 @@ def _solve_reverse_shift_alphabet(question: str, direction: str, payload: str) -
     reversed_alphabet = _text_value(question, "reversed_alphabet", "Reversed Alphabet")
     substitution = _text_value(question, "substitution_alphabet", "Substitution Alphabet")
     match = re.search(r"(?i)shift[^\r\n]*?\b(?:forward|backward)(?:\s+by)?\s+(\d+)\s+(?:places|positions)", question)
-    if not match:
-        raise SolverError("Cipher composed alphabet shift not found")
-    shift = int(match.group(1))
+    shift = int(match.group(1)) if match else _number(question, "shift", "Shift", "shift_value", "Shift Value")
     out = []
     for char in payload:
         if direction == "encrypt":
@@ -845,10 +843,11 @@ def _solve_header_coordinates(question: str, direction: str, payload: str) -> st
 
 
 def _solve_polybius_mapping(question: str, direction: str, payload: str) -> str:
-    mapping = {
+    raw = {
         str(key): str(value)
         for key, value in dict(_literal_after(question, ("Polybius Square", "polybius_square"))).items()
     }
+    mapping = {value: key for key, value in raw.items()} if raw and all(key.isdigit() for key in raw) else raw
     mapping["O"] = "66"
     if direction == "encrypt":
         return "".join(mapping[char] for char in payload)
@@ -1070,6 +1069,15 @@ def _solve_payload_length_shift_mapping(question: str, direction: str, payload: 
 def _solve_counted_replacement(question: str, direction: str, payload: str) -> str:
     element = _text_value(question, "element_to_count", "Element to count")
     return payload.replace(element, "COUNTED") if direction == "encrypt" else payload.replace("COUNTED", element)
+
+
+def _solve_character_symbol_mapping(question: str, direction: str, payload: str) -> str:
+    matches = re.findall(r"(?is)Character Mapping\s*:\s*(\{.*?\})", question)
+    if not matches:
+        raise SolverError("Cipher character mapping not found")
+    literal = re.sub(r"'([A-Z])'\s*:\s*'''", lambda match: f"'{match.group(1)}': \"'\"", matches[-1])
+    mapping = {str(key): str(value) for key, value in dict(ast.literal_eval(literal)).items()}
+    return _substitute(payload, mapping, direction == "decrypt")
 
 
 def _rotate_grid_ccw(grid: list[list[bool]]) -> list[list[bool]]:
@@ -1750,6 +1758,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_letter_key_caesar(question, direction, payload)
     if "reel_shift" in lower and "shift_key" in lower:
         return _solve_reel_shift(question, direction, payload)
+    if "character mapping" in lower and "reverse character mapping" in lower:
+        return _solve_character_symbol_mapping(question, direction, payload)
     if "modification parameters" in lower and "shift_value" in lower and "modification type: shift" in lower:
         return _solve_modification_parameter_shift(question, direction, payload)
     if "mapping rule" in lower and "binary encoding scheme" in lower and "rotation amount" in lower:
@@ -1772,7 +1782,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_substitution_alphabet(question, direction, payload)
     if re.search(r"(?im)^\s*-?\s*lookup[_ ]table\s*:\s*['\"]?[A-Za-z]{26}", question):
         return _solve_substitution_alphabet(question, direction, payload)
-    if "standard_alphabet" in lower and "reversed_alphabet" in lower and "substitution_alphabet" in lower and "shift forward" in lower:
+    if "standard_alphabet" in lower and "reversed_alphabet" in lower and "substitution_alphabet" in lower and "shift" in lower:
         return _solve_reverse_shift_alphabet(question, direction, payload)
     if "method: elements_counting" in lower and "hexadecimal count" in lower:
         return _solve_count_prefix(question, direction, payload)
