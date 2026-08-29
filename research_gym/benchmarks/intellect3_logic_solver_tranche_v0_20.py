@@ -27,6 +27,8 @@ def _question_payload(question: str) -> tuple[str, str]:
             raise SolverError("Cipher payload not found")
     try:
         value = ast.literal_eval(match.group(0).split(":", 1)[1].strip())
+        if not isinstance(value, str):
+            value = match.group(2)
     except Exception:
         value = match.group(2)
     return ("decrypt" if match.group(1).lower().startswith("cipher") else "encrypt", str(value))
@@ -125,7 +127,7 @@ def _rotate(text: str, amount: int, left: bool = True) -> str:
 
 def _mapping(question: str) -> dict[str, str]:
     names = (
-        "Encryption Map", "encryption_map", "Mapping Table", "mapping_table",
+        "Encryption Table", "encryption_table", "Encryption Map", "encryption_map", "Mapping Table", "mapping_table",
         "Substitution Table", "substitution_table", "Replacement Map", "replacement_map",
         "Substitution Map", "substitution_map", "Lookup Table", "lookup_table",
     )
@@ -154,6 +156,9 @@ def _matrix(question: str) -> list[list[str]]:
         same = [row for row in rows if len(row) == size]
         if same:
             return same[:size]
+    inline = re.search(r"(?im)^\s*-?\s*(?:5x5\s+)?grid\s*:\s*-?\s*(\[\[.+\]\])\s*$", question)
+    if inline:
+        return [[str(cell) for cell in row] for row in ast.literal_eval(inline.group(1))]
     table_rows = []
     for line in question.splitlines():
         match = re.match(r"^\s*\d+\s+([A-Z](?:\s+[A-Z])+)\s*$", line)
@@ -172,7 +177,7 @@ def _substitute(text: str, mapping: dict[str, str], decrypt: bool) -> str:
 
 def _solve_xor_hex(question: str, direction: str, payload: str) -> str:
     key = _text_value(question, "XOR Key", "xor_key", "key")
-    key_bytes = key.encode("utf-8")
+    key_bytes = bytes.fromhex(key) if "key from hexadecimal string" in question.lower() else key.encode("utf-8")
     data = payload.encode("utf-8") if direction == "encrypt" else bytes.fromhex(payload)
     result = bytes(value ^ key_bytes[index % len(key_bytes)] for index, value in enumerate(data))
     return result.hex() if direction == "encrypt" else result.decode("utf-8")
@@ -245,7 +250,10 @@ def _solve_affine(question: str, direction: str, payload: str) -> str:
 
 
 def _solve_reels(question: str, direction: str, payload: str) -> str:
-    reels = _literal_after(question, ("Reels", "reels", "Reel List", "reels_list"))
+    try:
+        reels = _literal_after(question, ("REELS", "Reels", "reels", "Reel List", "reels_list"))
+    except SolverError:
+        reels = re.findall(r"(?im)Reel\d+\s*:\s*[\"']([A-Z]+)[\"']", question)
     reels = ["".join(map(str, reel)) for reel in reels]
     out = []
     for index, char in enumerate(payload):
@@ -339,8 +347,12 @@ def _solve_pattern_substitution(question: str, direction: str, payload: str) -> 
 
 def _solve_matrix_substitution(question: str, direction: str, payload: str) -> str:
     matrix = _literal_after(question, ("substitution_matrix", "Substitution Matrix"))
-    flat = [str(cell) for row in matrix for cell in row]
-    alphabet = _text_value(question, "alphabet", "Alphabet")
+    if isinstance(matrix, str):
+        flat = list(matrix)
+        alphabet = string.ascii_uppercase
+    else:
+        flat = [str(cell) for row in matrix for cell in row]
+        alphabet = _text_value(question, "alphabet", "Alphabet")
     return _substitute(payload, dict(zip(alphabet, flat)), direction == "decrypt")
 
 
@@ -382,6 +394,85 @@ def _solve_multitap(direction: str, payload: str) -> str:
         return "".join(mapping[char] for char in payload)
     inverse = {value: key for key, value in mapping.items()}
     return "".join(inverse[token] for token in re.findall(r"\d\^\d", payload))
+
+
+def _solve_binary_symbol_substitution(question: str, direction: str, payload: str) -> str:
+    mapping = _literal_after(question, ("substitution_key", "Substitution Key"))
+    mapping = {str(key): str(value) for key, value in mapping.items()}
+    if direction == "encrypt":
+        bits = "".join(format(ord(char), "08b") for char in payload)
+        return "".join(mapping[bit] for bit in bits)
+    inverse = {value: key for key, value in mapping.items()}
+    bits = "".join(inverse[char] for char in payload)
+    return "".join(chr(int(bits[index:index + 8], 2)) for index in range(0, len(bits), 8))
+
+
+def _solve_substitution_shift(question: str, direction: str, payload: str) -> str:
+    alphabet = string.ascii_uppercase
+    substitution = _text_value(question, "Substitution Alphabet", "substitution_alphabet")
+    shift = _number(question, "Shift Value", "shift_value")
+    if direction == "encrypt":
+        mapped = _substitute(payload, dict(zip(alphabet, substitution)), False)
+        return _caesar(mapped, shift)
+    unshifted = _caesar(payload, -shift)
+    return _substitute(unshifted, dict(zip(alphabet, substitution)), True)
+
+
+def _solve_reverse_shift_substitution(question: str, direction: str, payload: str) -> str:
+    standard = _text_value(question, "Standard Alphabet", "standard_alphabet")
+    reversed_alphabet = _text_value(question, "Reversed Alphabet", "reversed_alphabet")
+    substitution = _text_value(question, "Substitution Alphabet", "substitution_alphabet")
+    shift_match = re.search(r"(?i)(?:forward|backward)\s+by\s+(\d+)\s+positions", question)
+    shift = int(shift_match.group(1)) if shift_match else 4
+    if direction == "encrypt":
+        stage = _substitute(payload, dict(zip(standard, reversed_alphabet)), False)
+        stage = _caesar(stage, shift)
+        return _substitute(stage, dict(zip(standard, substitution)), False)
+    stage = _substitute(payload, dict(zip(standard, substitution)), True)
+    stage = _caesar(stage, -shift)
+    return _substitute(stage, dict(zip(standard, reversed_alphabet)), True)
+
+
+def _solve_keyword_alphabet(question: str, direction: str, payload: str) -> str:
+    keyword = _text_value(question, "Keyword", "keyword")
+    standard = string.ascii_uppercase
+    unique = "".join(dict.fromkeys(keyword.upper()))
+    substitution = unique + "".join(char for char in standard if char not in unique)
+    mapping = dict(zip(standard, substitution))
+    out = []
+    if direction == "decrypt":
+        mapping = {value: key for key, value in mapping.items()}
+    for char in payload:
+        mapped = mapping.get(char.upper(), char.upper())
+        out.append(mapped.lower() if char.islower() else mapped)
+    return "".join(out)
+
+
+def _solve_matrix_shift(question: str, direction: str, payload: str) -> str:
+    matrix = _literal_after(question, ("substitution_matrix", "Substitution Matrix"))
+    row_shift = _number(question, "row_shift", "Row Shift")
+    col_shift = _number(question, "col_shift", "Column Shift")
+    if direction == "decrypt":
+        row_shift, col_shift = -row_shift, -col_shift
+    out = []
+    for char in payload:
+        row, col = next((r, c) for r, values in enumerate(matrix) for c, value in enumerate(values) if value == char)
+        out.append(matrix[(row + row_shift) % len(matrix)][(col + col_shift) % len(matrix[row])])
+    return "".join(out)
+
+
+def _solve_combined_add_reverse(question: str, direction: str, payload: str) -> str:
+    key = _number(question, "key")
+    cols = _number(question, "matrix_cols")
+    if direction == "encrypt":
+        values = [ord(char) + key for char in payload]
+        rows = [values[index:index + cols] for index in range(0, len(values), cols)]
+        values = [value for row in rows for value in reversed(row)]
+        return ",".join(map(str, values))
+    values = [int(value) for value in payload.split(",")]
+    rows = [values[index:index + cols] for index in range(0, len(values), cols)]
+    values = [value for row in rows for value in reversed(row)]
+    return "".join(chr(value - key) for value in values)
 
 
 def _solve_binary_affixes(question: str, direction: str, payload: str) -> str:
@@ -473,7 +564,7 @@ def _solve_substitution_alphabet(question: str, direction: str, payload: str) ->
 
 
 def _solve_morse(question: str, direction: str, payload: str) -> str:
-    table = _literal_after(question, ("Morse Code Table", "morse_code_table", "Morse Table", "morse_table"))
+    table = _literal_after(question, ("Morse Code Table", "morse_code_table", "morse_code_dict", "Morse Table", "morse_table"))
     mapping = {str(k): str(v) for k, v in dict(table).items()}
     if direction == "encrypt":
         separator = "/" if "separate each morse code with '/'" in question.lower() else " "
@@ -494,13 +585,23 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_binary_xor_permutation(question, direction, payload)
     if "prefix for even index characters" in lower and "suffix for odd index characters" in lower:
         return _solve_binary_affixes(question, direction, payload)
+    if "binary" in lower and "substitution_key" in lower and "'0': 'x'" in lower:
+        return _solve_binary_symbol_substitution(question, direction, payload)
+    if "shift_substitution" in lower or "reverse mapping" in lower and "substitution alphabet" in lower:
+        return _solve_reverse_shift_substitution(question, direction, payload)
+    if "substitution_shift" in lower:
+        return _solve_substitution_shift(question, direction, payload)
+    if "keyword" in lower and "unique keyword characters" in lower:
+        return _solve_keyword_alphabet(question, direction, payload)
+    if "row_shift" in lower and "col_shift" in lower and "substitution_matrix" in lower:
+        return _solve_matrix_shift(question, direction, payload)
     if "matrix_substitution" in lower or "substitution_matrix" in lower and "alphabet_index" in lower:
         return _solve_matrix_substitution(question, direction, payload)
     if "multitap" in lower:
         return _solve_multitap(direction, payload)
     if "cipher_methods" in lower and "duplicate" in lower and "hexadecimal_encoding" in lower and "elements_rearrangement" in lower:
         return _solve_compound_copy_hex_reverse(question, direction, payload)
-    if ("polybius" in lower or "encrypted charset" in lower or "coordinate" in lower) and ("matrix" in lower or "square" in lower or "grid" in lower):
+    if ("polybius" in lower or "encrypted charset" in lower or "encrypted_charset" in lower or "coordinate" in lower) and ("matrix" in lower or "square" in lower or "grid" in lower):
         return _solve_coordinate(question, direction, payload)
     if ("affine" in lower or "y = (a * x + b)" in lower) and re.search(r"(?im)^\s*-?\s*a\s*:", question):
         return _solve_affine(question, direction, payload)
@@ -514,7 +615,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_coordinate_transpose(question, payload)
     if "operation_type: transpose" in lower or "operation type: matrix_operation" in lower and "column-wise" in lower:
         return _solve_matrix_transpose(question, direction, payload)
-    if "cipher_alphabets" in lower and "corresponding key character" in lower:
+    if "cipher_alphabets" in lower:
         return _solve_alphabet_cipher(question, direction, payload)
     if "alphabet order" in lower and "shift pattern" in lower:
         return _solve_pattern_substitution(question, direction, payload)
@@ -527,6 +628,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         if encrypt:
             return ",".join(str(ord(char) * key) for char in payload)
         return "".join(chr(int(value) // key) for value in payload.split(","))
+    if "combined_cipher" in lower and "operation_type" in lower and "reverse_lines" in lower:
+        return _solve_combined_add_reverse(question, direction, payload)
     if "permutation" in lower and any(name in lower for name in ("permutation_order", "permutation order", "permutation_key", "permutation key")):
         return _solve_permutation(question, direction, payload)
     if "transpose_key" in lower:
@@ -535,7 +638,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_substitution_alphabet(question, direction, payload)
     if "keyword" in lower and ("corresponding" in lower or "repeated" in lower) and "shift" in lower:
         return _solve_vigenere(question, direction, payload)
-    if any(name in lower for name in ("mapping_table", "mapping table", "encryption_map", "replacement_map", "substitution map", "substitution table")):
+    if any(name in lower for name in ("mapping_table", "mapping table", "encryption table", "encryption_map", "replacement_map", "substitution map", "substitution table")):
         return _substitute(payload, _mapping(question), direction == "decrypt")
 
     if "hexadecimal" in lower and ("convert" in lower or "encoding" in lower) and not re.search(r"(?im)[\"']?hexadecimal_encoding[\"']?\s*[:=]\s*false", question):
@@ -587,7 +690,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
     if "rotate" in lower and ("plaintext" in lower or "input string" in lower or "elements" in lower):
         try:
             amount = _number(question, "rotation_shift", "Rotation Amount", "rotation amount", "amount", "shift_value")
-            visible_left = "rotate" in lower and "to the left" in lower
+            directions = re.findall(r'(?im)rotation_direction[\"\']?\s*[:=]\s*[\"\']?(left|right)', question)
+            visible_left = directions[-1].lower() == "left" if directions else "to the left" in lower
             result = _rotate(result, amount, left=(visible_left == encrypt))
         except SolverError:
             pass
