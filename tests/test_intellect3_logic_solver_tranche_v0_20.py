@@ -381,6 +381,38 @@ Encrypted Data: "GICBEFE"
     assert solve_cipher(question) == "```python\n[['EFEGICB']]\n```"
 
 
+def test_cipher_compiles_shift_amount_caesar() -> None:
+    question = """
+- shift_amount: 17
+- Shift letters left during decryption, wrapping around the alphabet.
+### Question:
+Ciphertext: "LVIPQCBML"
+"""
+    assert solve_cipher(question) == "```python\n[['UERYZLKVU']]\n```"
+
+
+def test_cipher_parses_compact_string_three_grids() -> None:
+    question = """
+- grid1: QWERTYUIOPASDFGHJKLZXCVBNM# (3 rows, 9 columns)
+- grid2: QWERTYUIOPASDFGHJKLZXCVBNM# (9 rows, 3 columns, row-wise)
+- grid3: [['1', '2', '3'], ['4', '5', '6'], ['7', '8', '9']]
+- Ciphertext for pair: l1_col + grid3_digit + l2_row.
+### Question:
+Ciphertext: "043622174626046317363898898"
+"""
+    assert solve_cipher(question) == "```python\n[['PPUIZDUZPLRCDS']]\n```"
+
+
+def test_cipher_restores_sorted_letters_from_original_indices() -> None:
+    question = """
+- Sort the letters alphabetically.
+method_parameters: {'original_indices': ['6', '7', '4', '8', '9', '1', '11', '10', '12', '2', '0', '3', '5']}
+### Question:
+Ciphertext: "BBCEIJJMNPUZZ"
+"""
+    assert solve_cipher(question) == "```python\n[['UJPZCZBBEIMJN']]\n```"
+
+
 def test_cipher_unwraps_context_tuple_matrix() -> None:
     question = '- Substitution Matrix: ACLEVQOHTURXJSMIWDGNBKFZPY\n"substitution_matrix": "ACLEVQOHTURXJSMIWDGNBKFZPY",'
     assert _solve_matrix_substitution(question, "encrypt", "ABC") == "ACL"

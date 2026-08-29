@@ -884,8 +884,24 @@ def _solve_ascii_frame(question: str, direction: str, payload: str) -> str:
 
 
 def _solve_three_grid(question: str, direction: str, payload: str) -> str:
-    grid1 = [[str(cell) for cell in row] for row in _literal_after(question, ("grid1",))]
-    grid2 = [[str(cell) for cell in row] for row in _literal_after(question, ("grid2",))]
+    def parse_grid(name: str) -> list[list[str]]:
+        try:
+            value = _literal_after(question, (name,))
+            return [[str(cell) for cell in row] for row in value]
+        except (SolverError, TypeError):
+            match = re.search(
+                rf"(?im)^\s*-?\s*{re.escape(name)}\s*:\s*([A-Z#]+)\s*\((\d+)\s+rows,\s*(\d+)\s+columns",
+                question,
+            )
+            if not match:
+                raise SolverError(f"Cipher compact {name} not found")
+            chars, rows, cols = match.group(1), int(match.group(2)), int(match.group(3))
+            if len(chars) != rows * cols:
+                raise SolverError(f"Cipher compact {name} dimensions do not match")
+            return [list(chars[index:index + cols]) for index in range(0, len(chars), cols)]
+
+    grid1 = parse_grid("grid1")
+    grid2 = parse_grid("grid2")
     grid3 = [[str(cell) for cell in row] for row in _literal_after(question, ("grid3",))]
     if direction == "encrypt":
         text = "".join(char for char in payload.upper() if char.isalpha())
@@ -1191,6 +1207,18 @@ def _solve_elements_moving(question: str, direction: str, payload: str) -> str:
     return _rotate(payload, shift, left=left_on_encrypt == (direction == "encrypt"))
 
 
+def _solve_sort_indices(question: str, direction: str, payload: str) -> str:
+    indices = [int(value) for value in _literal_after(question, ("original_indices", "Original Indices"))]
+    if direction == "encrypt":
+        return "".join(sorted(payload))
+    if len(indices) != len(payload) or sorted(indices) != list(range(len(payload))):
+        raise SolverError("Cipher original sorting indices are not a permutation")
+    result = [""] * len(payload)
+    for char, original_index in zip(payload, indices):
+        result[original_index] = char
+    return "".join(result)
+
+
 def _solve_rotated_base_grid(question: str, direction: str, payload: str) -> str:
     base = [[str(cell) for cell in row] for row in _literal_after(question, ("base_grid", "Base Grid"))]
     grids = []
@@ -1427,6 +1455,11 @@ def _solve_morse(question: str, direction: str, payload: str) -> str:
 def _generic_string_rule(question: str, direction: str, payload: str) -> str:
     lower = question.lower()
     encrypt = direction == "encrypt"
+    if "original_indices" in lower and "sort the letters" in lower:
+        return _solve_sort_indices(question, direction, payload)
+    if "shift_amount" in lower and "wrapping around" in lower:
+        shift = _number(question, "shift_amount", "Shift Amount")
+        return _caesar(payload, shift if encrypt else -shift)
     if "method: elements moving" in lower and "shift the elements" in lower:
         return _solve_elements_moving(question, direction, payload)
     if "apply swap cipher" in lower and "apply xor cipher" in lower and "index pairs" in lower:
@@ -1567,6 +1600,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_ascii_frame(question, direction, payload)
     if "grid1" in lower and "grid2" in lower and "grid3" in lower and (
         "ciphertext triples" in lower or "numerical triple" in lower or "construct a triple" in lower
+        or "ciphertext for pair" in lower
     ):
         return _solve_three_grid(question, direction, payload)
     if "conditional_reverse" in lower:
