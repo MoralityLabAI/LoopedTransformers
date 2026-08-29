@@ -172,6 +172,42 @@ Plaintext: "ABCD"
     assert solve_cipher(question) == "```python\n[['DCBA']]\n```"
 
 
+def test_cipher_compiles_combined_index_shift_and_symmetric_segments() -> None:
+    combined = """
+- Calculate the shift from the sum of ASCII values in the key.
+- Shift only the configured indices, optionally using ASCII, and reverse_output when enabled.
+### Context:
+cipher_type: CombinedCipher
+key: XUA
+use_ascii: False
+reverse_output: False
+index_operation: odd
+### Question:
+Plaintext: "DALEMFYFVDH"
+"""
+    segments = """
+- Divide the input into segments of length `swap_interval` = 2.
+- Within each segment, swap elements symmetrically around the center.
+### Question:
+Plaintext: "ROACS"
+"""
+    assert solve_cipher(combined) == "```python\n[['DELIMJYJVHH']]\n```"
+    assert solve_cipher(segments) == "```python\n[['ORCAS']]\n```"
+
+
+def test_cipher_accepts_equals_form_affine_parameters() -> None:
+    question = """
+- Affine Alphabet: XMJQUDONPRGTVBWFAKSHZCYEIL
+- A = 3
+- B = 5
+- A_inv = 9
+- Use the affine transformation.
+### Question:
+Plaintext: "RJCOSVR"
+"""
+    assert solve_cipher(question) == "```python\n[['OTAENFO']]\n```"
+
+
 def test_cipher_unwraps_context_tuple_matrix() -> None:
     question = '- Substitution Matrix: ACLEVQOHTURXJSMIWDGNBKFZPY\n"substitution_matrix": "ACLEVQOHTURXJSMIWDGNBKFZPY",'
     assert _solve_matrix_substitution(question, "encrypt", "ABC") == "ACL"

@@ -36,7 +36,7 @@ def _question_payload(question: str) -> tuple[str, str]:
 
 def _number(question: str, *names: str, default: int | None = None) -> int:
     for name in names:
-        match = re.search(rf"(?im)(?:^|[-* ]+)['\"]?{re.escape(name)}['\"]?(?:[*_]+)?\s*[:=]\s*(?:[*_]+)?\s*(-?\d+)", question)
+        match = re.search(rf"(?im)(?:^|[-* ]+)[`'\"]?{re.escape(name)}[`'\"]?(?:[*_]+)?\s*[:=]\s*(?:[*_]+)?\s*(-?\d+)", question)
         if match:
             return int(match.group(1))
     if default is not None:
@@ -214,6 +214,23 @@ def _solve_caesar_reverse_ascii(question: str, direction: str, payload: str) -> 
         return delimiter.join(str(ord(char)) for char in transformed)
     transformed = "".join(chr(int(value)) for value in payload.split(delimiter))
     return _caesar(transformed[::-1], -shift)
+
+
+def _solve_combined_index_shift(question: str, direction: str, payload: str) -> str:
+    key = _text_value(question, "key", "Key")
+    operation = _text_value(question, "index_operation").lower()
+    use_ascii = bool(re.search(r"(?im)^\s*use_ascii\s*:\s*true\s*$", question))
+    reverse_output = bool(re.search(r"(?im)^\s*reverse_output\s*:\s*true\s*$", question))
+    result = payload[::-1] if direction == "decrypt" and reverse_output else payload
+    shift = sum(map(ord, key)) * (1 if direction == "encrypt" else -1)
+    chars = list(result)
+    for index, char in enumerate(chars):
+        applies = operation == "all" or operation == "even" and index % 2 == 0 or operation == "odd" and index % 2 == 1
+        if not applies:
+            continue
+        chars[index] = chr((ord(char) + shift) % 256) if use_ascii else _caesar(char, shift)
+    result = "".join(chars)
+    return result[::-1] if direction == "encrypt" and reverse_output else result
 
 
 def _solve_binary_xor_permutation(question: str, direction: str, payload: str) -> str:
@@ -1237,6 +1254,8 @@ def _solve_morse(question: str, direction: str, payload: str) -> str:
 def _generic_string_rule(question: str, direction: str, payload: str) -> str:
     lower = question.lower()
     encrypt = direction == "encrypt"
+    if "cipher_type: combinedcipher" in lower and "index_operation" in lower:
+        return _solve_combined_index_shift(question, direction, payload)
     if "caesar shift" in lower and "ascii value" in lower and "reverse" in lower and "delimiter" in lower:
         return _solve_caesar_reverse_ascii(question, direction, payload)
     if "concatenate the prefix" in lower and "concatenate the suffix" in lower:
@@ -1375,7 +1394,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_coordinate_transpose(question, payload)
     if ("polybius" in lower or "encrypted charset" in lower or "encrypted_charset" in lower or "coordinate" in lower) and ("matrix" in lower or "square" in lower or "grid" in lower):
         return _solve_coordinate(question, direction, payload)
-    if ("affine" in lower or "y = (a * x + b)" in lower) and re.search(r"(?im)^\s*-?\s*a\s*:", question):
+    if ("affine" in lower or "y = (a * x + b)" in lower) and re.search(r"(?im)^\s*-?\s*a\s*[:=]", question):
         return _solve_affine(question, direction, payload)
     if "grids:" in lower and "row+1" in lower and "col+1" in lower:
         return _solve_grids(question, direction, payload)
@@ -1467,6 +1486,9 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
             pass
     if "method: swap" in lower and "indices" in lower and "specified indices" in lower:
         result = _solve_index_swap(question, result)
+    if "swap_interval" in lower and "symmetrically around the center" in lower:
+        interval = _number(question, "swap_interval", "Swap Interval")
+        result = "".join(result[index:index + interval][::-1] for index in range(0, len(result), interval))
     if "repeat each character" in lower or "repeat the character" in lower or "repeat it by the repetition factor" in lower:
         factor = _number(question, "Repetition Factor", "repetition_factor", "Repeat Count", "repeat_count", default=2)
         result = "".join(char * factor for char in result) if encrypt else result[::factor]
