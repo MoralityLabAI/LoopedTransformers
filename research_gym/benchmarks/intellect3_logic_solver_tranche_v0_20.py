@@ -642,9 +642,9 @@ def _solve_combined_add_reverse(question: str, direction: str, payload: str) -> 
 
 def _solve_permutation_xor_hex(question: str, direction: str, payload: str) -> str:
     order = [int(value) for value in _literal_after(question, ("permutation_order", "Permutation Order"))]
-    xor_key = _number(question, "xor_key")
-    shift = _number(question, "shift_value")
-    condition = _text_value(question, "shift_condition")
+    xor_key = _number(question, "xor_key", "XOR Key")
+    shift = _number(question, "shift_value", "Shift Value")
+    condition = _text_value(question, "shift_condition", "Shift Condition")
     should_shift = (condition == "even_length" and len(payload if direction == "encrypt" else bytes.fromhex(payload)) % 2 == 0) or (
         condition == "odd_length" and len(payload if direction == "encrypt" else bytes.fromhex(payload)) % 2 == 1
     )
@@ -1031,6 +1031,14 @@ def _solve_key_length_shift(question: str, direction: str, payload: str) -> str:
         raise SolverError("Cipher question key not found")
     shift = len(key_match.group(1)) % 26
     return _caesar(payload, shift if direction == "encrypt" else -shift)
+
+
+def _solve_payload_length_shift_mapping(question: str, direction: str, payload: str) -> str:
+    mapping = _mapping(question)
+    shift = len(payload) % 26
+    if direction == "encrypt":
+        return _substitute(_caesar(payload, shift), mapping, False)
+    return _caesar(_substitute(payload, mapping, True), -shift)
 
 
 def _rotate_grid_ccw(grid: list[list[bool]]) -> list[list[bool]]:
@@ -1610,7 +1618,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_morse_pairs(question, direction, payload)
     if "8 girds" in lower and "grid 1" in lower:
         return _solve_text_grids(question, direction, payload)
-    if "method: split_cipher" in lower and "split pattern: reverse_chunks" in lower:
+    if "split pattern: reverse_chunks" in lower and "chunk size" in lower:
         return _solve_reverse_chunks(question, payload)
     if "circular shift (pushpop)" in lower and "substitution_key" in lower:
         return _solve_circular_shift_substitution(question, direction, payload)
@@ -1630,7 +1638,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_conditional_substitution(question, direction, payload)
     if "chunk size" in lower and "keys:" in lower and "xor" in lower and "hex" in lower:
         return _solve_chunk_xor(question, direction, payload)
-    if "permutation_order" in lower and "xor_key" in lower and "shift_condition" in lower:
+    if ("permutation_order" in lower or "permutation order" in lower) and ("xor_key" in lower or "xor key" in lower) and ("shift_condition" in lower or "shift condition" in lower):
         return _solve_permutation_xor_hex(question, direction, payload)
     if (("s_box" in lower and "inv_s_box" in lower) or ("s-box" in lower and "inverse s-box" in lower)) and ("rotat" in lower or "circular shift" in lower):
         return _solve_sbox_block(question, direction, payload)
@@ -1761,6 +1769,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_substitution_alphabet(question, direction, payload)
     if "keyword" in lower and ("corresponding" in lower or "repeated" in lower) and "shift" in lower:
         return _solve_vigenere(question, direction, payload)
+    if "mapping table" in lower and "length of the plaintext modulo 26" in lower:
+        return _solve_payload_length_shift_mapping(question, direction, payload)
     if any(name in lower for name in ("mapping_table", "mapping table", "encryption table", "encryption_table", "encryption_map", "replacement_map", "substitution map", "substitution table")):
         return _substitute(payload, _mapping(question), direction == "decrypt")
 

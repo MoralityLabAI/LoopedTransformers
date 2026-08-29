@@ -633,3 +633,36 @@ def test_cipher_recognizes_nested_polybius_mapping_assignment() -> None:
 Plaintext: "XIIBZMX"
 """
     assert solve_cipher(question) == "```python\n[['13555535312313']]\n```"
+
+
+def test_cipher_accepts_spaced_permutation_xor_hex_parameters() -> None:
+    rule = """
+- Permutation Order: ['2', '0', '1']
+- XOR Key: 1
+- Shift Value: 3
+- Shift Condition: None
+"""
+    encrypt_question = rule + '\n### Question:\nPlaintext: "ABC"'
+    decrypt_question = rule + '\n### Question:\nCiphertext: "424043"'
+    assert solve_cipher(encrypt_question) == "```python\n[['424043']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['ABC']]\n```"
+
+
+def test_cipher_composes_payload_length_shift_with_mapping_table() -> None:
+    rule = """
+- Mapping Table: {'A': 'Z', 'B': 'Y', 'C': 'X', 'D': 'W', 'E': 'V', 'F': 'U'}
+- Calculate the shift key by taking the length of the plaintext modulo 26.
+- Shift forward, then substitute using the mapping table.
+"""
+    encrypt_question = rule + '\n### Question:\nPlaintext: "ABC"'
+    decrypt_question = rule + '\n### Question:\nCiphertext: "WVU"'
+    assert solve_cipher(encrypt_question) == "```python\n[['WVU']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['ABC']]\n```"
+
+
+def test_cipher_dispatches_reverse_chunks_without_method_label() -> None:
+    rule = "- Chunk size: 2\n- Split pattern: reverse_chunks"
+    encrypt_question = rule + '\n### Question:\nPlaintext: "ABCDEFG"'
+    decrypt_question = rule + '\n### Question:\nCiphertext: "BADCFEG"'
+    assert solve_cipher(encrypt_question) == "```python\n[['BADCFEG']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['ABCDEFG']]\n```"
