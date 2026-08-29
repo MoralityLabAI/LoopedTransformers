@@ -666,3 +666,40 @@ def test_cipher_dispatches_reverse_chunks_without_method_label() -> None:
     decrypt_question = rule + '\n### Question:\nCiphertext: "BADCFEG"'
     assert solve_cipher(encrypt_question) == "```python\n[['BADCFEG']]\n```"
     assert solve_cipher(decrypt_question) == "```python\n[['ABCDEFG']]\n```"
+
+
+def test_cipher_dispatches_reverse_even_lines_columnar_wording() -> None:
+    rule = """
+- Maximum characters per line: 3
+- Reverse even lines.
+- Read the grid column by column, separating columns with '#'.
+"""
+    encrypt_question = rule + '\n### Question:\nPlaintext: "ABCDE"'
+    decrypt_question = rule + '\n### Question:\nCiphertext: "AE#BD#C"'
+    assert solve_cipher(encrypt_question) == "```python\n[['AE#BD#C']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['ABCDE']]\n```"
+
+
+def test_cipher_compiles_swap_caesar_scaled_ascii_pipeline() -> None:
+    rule = """
+- swap_enabled: True
+- caesar_key: -1
+- multiply_factor: 2
+- Swap adjacent characters, apply Caesar, multiply ASCII, and join with commas.
+"""
+    encrypt_question = rule + '\n### Question:\nPlaintext: "ABCD"'
+    decrypt_question = rule + '\n### Question:\nCiphertext: "130,180,134,132"'
+    assert solve_cipher(encrypt_question) == "```python\n[['130,180,134,132']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['ABCD']]\n```"
+
+
+def test_cipher_dispatches_inline_rotated_matrix_grids() -> None:
+    rule = """
+- 8 Rotated 5x5 Matrix Grids
+  Grid 1: [['A', 'B', 'C', 'D', 'E'], ['F', 'G', 'H', 'I', 'J'], ['K', 'L', 'M', 'N', 'O'], ['P', 'Q', 'R', 'S', 'T'], ['U', 'V', 'W', 'X', 'Y']]
+- Replace with the position shifted one row down and one column to the right.
+"""
+    encrypt_question = rule + '\n### Question:\nPlaintext: "A"'
+    decrypt_question = rule + '\n### Question:\nCiphertext: "G"'
+    assert solve_cipher(encrypt_question) == "```python\n[['G']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['A']]\n```"

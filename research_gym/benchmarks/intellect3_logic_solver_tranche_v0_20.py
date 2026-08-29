@@ -698,7 +698,7 @@ def _solve_sbox_block(question: str, direction: str, payload: str) -> str:
 def _solve_alternating_columnar(question: str, direction: str, payload: str) -> str:
     width = _number(
         question, "max_chars_per_line", "max_line_length", "max_characters_per_line",
-        "Max chars per line", "Max line length", "Max characters per line", "columns",
+        "Max chars per line", "Max line length", "Max characters per line", "Maximum characters per line", "columns",
     )
     if direction == "encrypt":
         rows = [list(payload[index:index + width]) for index in range(0, len(payload), width)]
@@ -1152,6 +1152,26 @@ def _solve_reverse_hex(direction: str, payload: str) -> str:
     return bytes.fromhex(payload).decode("ascii")[::-1]
 
 
+def _solve_swap_caesar_scaled_ascii(question: str, direction: str, payload: str) -> str:
+    swap_enabled = bool(re.search(r"(?im)swap_enabled\s*:\s*True", question))
+    caesar_key = _number(question, "caesar_key", "Caesar Key")
+    factor = _number(question, "multiply_factor", "Multiply Factor")
+
+    def swap_pairs(text: str) -> str:
+        chars = list(text)
+        for index in range(0, len(chars) - 1, 2):
+            chars[index], chars[index + 1] = chars[index + 1], chars[index]
+        return "".join(chars)
+
+    if direction == "encrypt":
+        swapped = swap_pairs(payload) if swap_enabled else payload
+        shifted = _caesar(swapped, caesar_key)
+        return ",".join(str(ord(char) * factor) for char in shifted)
+    shifted = "".join(chr(int(value) // factor) for value in payload.split(","))
+    plaintext = _caesar(shifted, -caesar_key)
+    return swap_pairs(plaintext) if swap_enabled else plaintext
+
+
 def _solve_conditional_operations(question: str, payload: str) -> str:
     operations = _literal_after(question, ("Operations", "operations"))
     result = payload
@@ -1586,6 +1606,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_matrix_diagonal_shift(question, direction, payload)
     if "operations:" in lower and "'type': 'insertion'" in lower and "'type': 'reverse'" in lower:
         return _solve_serialized_operations(question, direction, payload)
+    if "swap_enabled" in lower and "caesar_key" in lower and "multiply_factor" in lower:
+        return _solve_swap_caesar_scaled_ascii(question, direction, payload)
     if "reels:" in lower and "hexadecimal representation" in lower:
         return _solve_reels_hex(question, direction, payload)
     if "methods: ['swap', 'binary_encode', 'insertion']" in lower:
@@ -1607,6 +1629,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
     ):
         return _solve_grids(question, direction, payload)
     if "grid 1:" in lower and "shifted by one row and one column" in lower:
+        return _solve_grid_pattern(question, direction, payload)
+    if "5x5 matrix grids" in lower and "one row down and one column to the right" in lower:
         return _solve_grid_pattern(question, direction, payload)
     if "methods: ['mapping', 'elements_decompose', 'elements_swap']" in lower:
         return _solve_mapping_reverse_swap(question, direction, payload)
@@ -1744,6 +1768,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         phrase in lower for phrase in (
             "reverse even-numbered lines", "reverse every even-numbered line",
             "reverse the characters in every even line", "reverse the characters in even-numbered lines",
+            "reverse even lines",
         )
     ) and "column" in lower:
         return _solve_alternating_columnar(question, direction, payload)
