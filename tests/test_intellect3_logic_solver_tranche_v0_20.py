@@ -1551,3 +1551,27 @@ def test_cipher_transposes_structured_matrix_payload() -> None:
     rule = "The encryption operation is matrix transposition by swapping rows and columns."
     question = rule + '\n### Question:\nNON ENCRYPTED DATA: [[74, 44], [61, 25]]'
     assert solve_cipher(question) == "```python\n[['[74, 61], [44, 25]']]\n```"
+
+
+def test_cipher_dispatches_key_length_modulo_alphabet_wording() -> None:
+    rule = 'The shift value is the length of the key modulo the length of the alphabet.\nkey: RVKVTC\nalphabet: ABCDEFGHIJKLMNOPQRSTUVWXYZ'
+    question = rule + '\n### Question:\nCiphertext: "EASYNIHNTQDOEEMMX"'
+    assert solve_cipher(question) == "```python\n[['YUMSHCBHNKXIYYGGR']]\n```"
+
+
+def test_cipher_executes_multiple_element_swaps_in_order() -> None:
+    rule = "method: elements_swap\nswap_indices: ['(3, 8)', '(7, 9)', '(1, 5)', '(10, 6)', '(2, 0)']"
+    encrypt_question = rule + '\n### Question:\nPlaintext: "OSZYQUYBXDY"'
+    decrypt_question = rule + '\n### Question:\nCiphertext: "ZUOXQSYDYBY"'
+    assert solve_cipher(encrypt_question) == "```python\n[['ZUOXQSYDYBY']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['OSZYQUYBXDY']]\n```"
+
+
+def test_cipher_parses_question_prefixed_payload_and_four_grids() -> None:
+    rule = """
+- grid1 and grid4 provide plaintext coordinates; grid2 and grid3 provide ciphertext coordinates.
+- cipher_type: grid_cipher
+- grids: ["[['K', 'L', 'M', 'N', 'O'], ['P', 'R', 'S', 'T', 'U'], ['V', 'W', 'X', 'Y', 'Z'], ['A', 'B', 'C', 'D', 'E'], ['F', 'G', 'H', 'I', 'J']]", "[['E', 'C', 'H', 'O', 'A'], ['B', 'D', 'F', 'G', 'I'], ['J', 'K', 'L', 'M', 'N'], ['P', 'R', 'S', 'T', 'U'], ['V', 'W', 'X', 'Y', 'Z']]", "[['V', 'O', 'R', 'T', 'E'], ['X', 'A', 'B', 'C', 'D'], ['F', 'G', 'H', 'I', 'J'], ['K', 'L', 'M', 'N', 'P'], ['S', 'U', 'W', 'Y', 'Z']]", "[['K', 'L', 'M', 'N', 'O'], ['P', 'R', 'S', 'T', 'U'], ['V', 'W', 'X', 'Y', 'Z'], ['A', 'B', 'C', 'D', 'E'], ['F', 'G', 'H', 'I', 'J']]"]
+Question: Ciphertext: "PF"
+"""
+    assert solve_cipher(rule) == "```python\n[['AV']]\n```"

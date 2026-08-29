@@ -18,11 +18,11 @@ from research_gym.benchmarks.intellect3_logic_solver_tranche_v0_1 import (
 
 def _question_payload(question: str) -> tuple[str, str]:
     tail = question.rsplit("### Question:", 1)[-1]
-    match = re.search(r'(?m)^(Plaintext|Ciphertext|Non[- ]Encrypted Data|Encrypted Data):\s*"((?:[^"\\]|\\.)*)"', tail, re.I)
+    match = re.search(r'(?m)^(?:Question:\s*)?(Plaintext|Ciphertext|Non[- ]Encrypted Data|Encrypted Data):\s*"((?:[^"\\]|\\.)*)"', tail, re.I)
     if not match:
-        match = re.search(r"(?m)^(Plaintext|Ciphertext|Non[- ]Encrypted Data|Encrypted Data):\s*'((?:[^'\\]|\\.)*)'", tail, re.I)
+        match = re.search(r"(?m)^(?:Question:\s*)?(Plaintext|Ciphertext|Non[- ]Encrypted Data|Encrypted Data):\s*'((?:[^'\\]|\\.)*)'", tail, re.I)
     if not match:
-        match = re.search(r"(?m)^(Plaintext|Ciphertext|Non[- ]Encrypted Data|Encrypted Data):\s*([^\r\n]+)", tail, re.I)
+        match = re.search(r"(?m)^(?:Question:\s*)?(Plaintext|Ciphertext|Non[- ]Encrypted Data|Encrypted Data):\s*([^\r\n]+)", tail, re.I)
     if not match:
         match = re.search(
             r"(?im)^#{1,3}\s*(NON ENCRYPTED DATA|ENCRYPTED DATA)\s*:\s*\r?\n\s*['\"]?([^'\"\r\n]+)['\"]?\s*$",
@@ -785,6 +785,36 @@ def _solve_index_swap(question: str, payload: str) -> str:
     chars = list(payload)
     chars[indices[0]], chars[indices[1]] = chars[indices[1]], chars[indices[0]]
     return "".join(chars)
+
+
+def _solve_elements_swap(question: str, direction: str, payload: str) -> str:
+    raw_pairs = _literal_after(question, ("swap_indices", "Swap Indices"))
+    pairs = [ast.literal_eval(value) if isinstance(value, str) else value for value in raw_pairs]
+    if direction == "decrypt":
+        pairs.reverse()
+    chars = list(payload)
+    for left, right in pairs:
+        chars[int(left)], chars[int(right)] = chars[int(right)], chars[int(left)]
+    return "".join(chars)
+
+
+def _solve_four_grid_pairs(question: str, direction: str, payload: str) -> str:
+    raw_grids = _literal_after(question, ("grids", "Grids"))
+    grids = [ast.literal_eval(value) if isinstance(value, str) else value for value in raw_grids]
+    grids = [[[str(cell) for cell in row] for row in grid] for grid in grids]
+    if len(grids) != 4:
+        raise SolverError("Cipher four-grid rule requires exactly four grids")
+    text = "".join(char for char in payload.upper() if char.isalpha() and (direction == "decrypt" or char != "Q"))
+    if direction == "encrypt" and len(text) % 2:
+        text += "X"
+    out = []
+    for left, right in zip(text[::2], text[1::2]):
+        left_source, right_source = (grids[0], grids[3]) if direction == "encrypt" else (grids[1], grids[2])
+        left_target, right_target = (grids[1], grids[2]) if direction == "encrypt" else (grids[0], grids[3])
+        row1, col1 = next((r, c) for r, row in enumerate(left_source) for c, value in enumerate(row) if value == left)
+        row2, col2 = next((r, c) for r, row in enumerate(right_source) for c, value in enumerate(row) if value == right)
+        out.extend((left_target[row1][col1], right_target[row2][col2]))
+    return "".join(out)
 
 
 def _solve_elements_deletion(question: str, direction: str, payload: str) -> str:
@@ -1980,6 +2010,10 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_caesar_morse(question, direction, payload)
     if "rotation_swap_cipher" in lower and "swap_indices" in lower:
         return _solve_rotation_swap(question, direction, payload)
+    if "method: elements_swap" in lower and "swap_indices" in lower:
+        return _solve_elements_swap(question, direction, payload)
+    if "cipher_type: grid_cipher" in lower and "grids:" in lower and "grid4" in lower:
+        return _solve_four_grid_pairs(question, direction, payload)
     if "operations:" in lower and "suffix_insert" in lower and "xor_cipher" in lower:
         return _solve_operation_pipeline(question, direction, payload)
     if "cipher_type: combinedcipher" in lower and "index_operation" in lower:
@@ -2037,6 +2071,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
     if "index_operation" in lower and "use_ascii" in lower and "reverse_output" in lower:
         return _solve_combined_index_shift(question, direction, payload)
     if "shift value is determined by the length of the key" in lower and "alphabet" in lower:
+        return _solve_context_key_length_shift(question, direction, payload)
+    if "shift value is the length of the key" in lower and "alphabet" in lower:
         return _solve_context_key_length_shift(question, direction, payload)
     if "grille cipher template" in lower and "rotated 90 degrees" in lower:
         return _solve_grille(question, direction, payload)
