@@ -658,15 +658,17 @@ def _solve_matrix_shift(question: str, direction: str, payload: str) -> str:
 def _solve_combined_add_reverse(question: str, direction: str, payload: str) -> str:
     key = _number(question, "key")
     cols = _number(question, "matrix_cols")
+    operation = _text_value(question, "operation_type", "Operation Type").lower()
+    reverse_lines = bool(re.search(r"(?im)^\s*-?\s*[\"']?reverse[_ ]lines[\"']?\s*:\s*true\s*,?\s*$", question))
     if direction == "encrypt":
-        values = [ord(char) + key for char in payload]
+        values = [ord(char) * key if operation == "multiply" else ord(char) + key for char in payload]
         rows = [values[index:index + cols] for index in range(0, len(values), cols)]
-        values = [value for row in rows for value in reversed(row)]
+        values = [value for row in rows for value in (reversed(row) if reverse_lines else row)]
         return ",".join(map(str, values))
     values = [int(value) for value in payload.split(",")]
     rows = [values[index:index + cols] for index in range(0, len(values), cols)]
-    values = [value for row in rows for value in reversed(row)]
-    return "".join(chr(value - key) for value in values)
+    values = [value for row in rows for value in (reversed(row) if reverse_lines else row)]
+    return "".join(chr(value // key if operation == "multiply" else value - key) for value in values)
 
 
 def _solve_permutation_xor_hex(question: str, direction: str, payload: str) -> str:
@@ -694,10 +696,10 @@ def _solve_permutation_xor_hex(question: str, direction: str, payload: str) -> s
 
 
 def _solve_sbox_block(question: str, direction: str, payload: str) -> str:
-    key_match = re.search(r"(?im)^\s*-?\s*KEY\s*:\s*b['\"]([^'\"]+)['\"]", question)
+    key_match = re.search(r"(?im)^\s*-?\s*[\"']?KEY[\"']?\s*:\s*[\"']?(b['\"](?:\\.|[^'\"])+['\"])[\"']?", question)
     if not key_match:
         raise SolverError("Cipher S-BOX byte key not found")
-    key = ast.literal_eval("b'" + key_match.group(1) + "'")
+    key = ast.literal_eval(key_match.group(1))
     s_box = {int(k): int(v) for k, v in _literal_after(question, ("S_BOX", "S-box", "S-Box")).items()}
     inv_box = {int(k): int(v) for k, v in _literal_after(question, ("INV_S_BOX", "Inverse S-box", "Inverse S-Box")).items()}
 
@@ -2162,7 +2164,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_matrix_transpose(question, direction, payload)
     if "cipher_alphabets" in lower or "cipher alphabets" in lower:
         return _solve_alphabet_cipher(question, direction, payload)
-    if "alphabet order" in lower and "shift pattern" in lower:
+    if ("alphabet order" in lower or "alphabet_order" in lower) and ("shift pattern" in lower or "shift_pattern" in lower):
         return _solve_pattern_substitution(question, direction, payload)
     if "cipher_type: columnar_transposition_reverse_rows" in lower or "cipher_type: columnar_transposition_alt_row" in lower or (
         "even-numbered lines" in lower and "reverse" in lower and "column" in lower

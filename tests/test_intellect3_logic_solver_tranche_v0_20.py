@@ -1495,3 +1495,36 @@ def test_cipher_dispatches_implicit_rotated_base_grid_sequence() -> None:
 Plaintext: "HAKWMKKIAGDW"
 """
     assert solve_cipher(rule) == "```python\n[['CGTIUTTDGRNI']]\n```"
+
+
+def test_cipher_combined_numeric_matrix_supports_multiply_without_reversal() -> None:
+    rule = "operation_type: multiply\nkey: 3\nreverse_lines: False\nmatrix_cols: 3\ncipher_type: combined_cipher"
+    encrypt_question = rule + '\n### Question:\nPlaintext: "EXELXNZHQAZ"'
+    decrypt_question = rule + '\n### Question:\nCiphertext: "207,264,207,228,264,234,270,216,243,195,270"'
+    assert solve_cipher(encrypt_question) == "```python\n[['207,264,207,228,264,234,270,216,243,195,270']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['EXELXNZHQAZ']]\n```"
+
+
+def test_cipher_combined_numeric_matrix_preserves_quoted_reverse_flag() -> None:
+    rule = '''"cipher_type": "combined_cipher",
+"operation_type": "add",
+"key": 2,
+"reverse_lines": true,
+"matrix_cols": 3'''
+    question = rule + '\n### Question:\nPlaintext: "UOFSSJUYAJP"'
+    assert solve_cipher(question) == "```python\n[['72,81,87,76,85,85,67,91,87,82,76']]\n```"
+
+
+def test_cipher_dispatches_underscore_pattern_substitution_parameters() -> None:
+    rule = "alphabet_order: NKQFCUVORHXALYIDZBJWTMEPGS\nshift_pattern: ['2', '0', '-1', '-6']\nuse_hex_encoding: False"
+    question = rule + '\n### Question:\nCiphertext: "HYVYGXGQXLSFRGFAD"'
+    assert solve_cipher(question) == "```python\n[['DNTWWKJTGMUMXYYYR']]\n```"
+
+
+def test_cipher_decodes_quoted_json_sbox_byte_key() -> None:
+    rule = r'''"KEY": "b'\x124Vx\x90\xab\xcd\xef'",
+"S_BOX": {"0": "15", "1": "10", "2": "7", "3": "5", "4": "9", "5": "3", "6": "13", "7": "0", "8": "14", "9": "8", "10": "4", "11": "6", "12": "1", "13": "2", "14": "11", "15": "12"},
+"INV_S_BOX": {"15": "0", "10": "1", "7": "2", "5": "3", "9": "4", "3": "5", "13": "6", "0": "7", "14": "8", "8": "9", "4": "10", "6": "11", "1": "12", "2": "13", "11": "14", "12": "15"}
+Inverse permute each byte by rotating right and substitute nibble-wise using INV_S_BOX.'''
+    question = rule + '\n### Question:\nCiphertext: "7A201FCAC866C4712D2819648F27E996"'
+    assert solve_cipher(question) == "```python\n[['HELLO WORLD']]\n```"
