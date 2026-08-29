@@ -1248,3 +1248,30 @@ def test_cipher_random_ascii_accepts_spaced_parameter_names() -> None:
 """
     question = rule + '\n### Question:\nCiphertext: "GENHNHVJAME"'
     assert solve_cipher(question) == "```python\n[['GENHNHVJAME']]\n```"
+
+
+def test_cipher_decodes_minimal_context_ascii_multiplication() -> None:
+    question = 'Context: matrix_key: 10\nEncrypted Data: "750,850,820,770,800,670,720,720,710,710,650,780,800,850,800"'
+    assert solve_cipher(question) == "```python\n[['KURMPCHHGGANPUP']]\n```"
+
+
+def test_cipher_dispatches_three_grid_segment_wording() -> None:
+    rule = """
+- grid1: ['QWERTYUIO', 'PASDFGHJK', 'LZXCVBNM#']
+- grid2: ['QWE', 'RTY', 'UIO', 'PAS', 'DFG', 'HJK', 'LZX', 'CVB', 'NM#']
+- grid3: ['123', '456', '789']
+- Construct a 3-digit ciphertext segment from the three grid coordinates.
+### Question:
+Plaintext: "UBJMWINCYRNO"
+"""
+    assert solve_cipher(rule) == "```python\n[['637758122677511692']]\n```"
+
+
+def test_cipher_dispatches_parenthesized_coordinate_transpose() -> None:
+    rule = """
+- 5x5 Matrix: [['O', 'W', 'D', 'R', 'X'], ['F', 'K', 'C', 'U', 'I'], ['Y', 'J', 'N', 'Q', 'A'], ['L', 'S', 'Z', 'B', 'V'], ['T', 'G', 'E', 'H', 'M']]
+- Replace it with the character at the transposed position (column, row).
+### Question:
+Ciphertext: "TVGIYCFKWZ"
+"""
+    assert solve_cipher(rule) == "```python\n[['XHIGDJWKFQ']]\n```"

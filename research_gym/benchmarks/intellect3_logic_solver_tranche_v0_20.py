@@ -1858,6 +1858,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_custom_alphabet_vigenere(question, direction, payload)
     if "shift its ascii value" in lower and "rearrangement" in lower:
         return _solve_ascii_shift_rearrangement(question, direction, payload)
+    if "context: matrix_key" in lower and re.fullmatch(r"\d+(?:,\d+)+", payload):
+        return _solve_ascii_multiply(question, direction, payload)
     if "collect all row indices and column indices separately" in lower and "concatenate row indices and column indices" in lower:
         return _solve_coordinate_fractionation(question, direction, payload)
     if "hexadecimal_encoding" in lower and "rearrangement_type" in lower and "rotation_amount" in lower:
@@ -2023,6 +2025,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         "ciphertext triples" in lower or "numerical triple" in lower or "construct a triple" in lower
         or "ciphertext for pair" in lower or "ciphertext for the pair" in lower
         or "encrypted representation of the pair" in lower
+        or "construct a 3-digit ciphertext segment" in lower
     ):
         return _solve_three_grid(question, direction, payload)
     if "conditional_reverse" in lower:
@@ -2051,7 +2054,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_multitap(direction, payload)
     if "cipher_methods" in lower and "duplicate" in lower and "hexadecimal_encoding" in lower and "elements_rearrangement" in lower:
         return _solve_compound_copy_hex_reverse(question, direction, payload)
-    if "swap the row and column indices" in lower or "position (column_index, row_index)" in lower or "transposed position (column index, row index)" in lower or "transposed row and column index" in lower:
+    if "swap the row and column indices" in lower or "position (column_index, row_index)" in lower or "transposed position (column index, row index)" in lower or "transposed position (column, row)" in lower or "transposed row and column index" in lower:
         return _solve_coordinate_transpose(question, payload)
     if ("polybius" in lower or "encrypted charset" in lower or "encrypted_charset" in lower or "encrypted_chars" in lower or "coordinate" in lower) and ("matrix" in lower or "square" in lower or "grid" in lower):
         return _solve_coordinate(question, direction, payload)
