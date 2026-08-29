@@ -703,3 +703,52 @@ def test_cipher_dispatches_inline_rotated_matrix_grids() -> None:
     decrypt_question = rule + '\n### Question:\nCiphertext: "G"'
     assert solve_cipher(encrypt_question) == "```python\n[['G']]\n```"
     assert solve_cipher(decrypt_question) == "```python\n[['A']]\n```"
+
+
+def test_cipher_compiles_hex_rotate_reverse_pipeline() -> None:
+    rule = """
+- hexadecimal_encoding: True
+- rearrangement_type: reverse
+- rotation_amount: 2
+- rotation_direction: left
+"""
+    encrypt_question = rule + '\n### Question:\nNon Encrypted Data: "ab"'
+    decrypt_question = rule + '\n### Question:\nEncrypted Data: "1626"'
+    assert solve_cipher(encrypt_question) == "```python\n[['1626']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['ab']]\n```"
+
+
+def test_cipher_skips_disabled_hex_stage_in_rotate_reverse_pipeline() -> None:
+    rule = """
+{"hexadecimal_encoding": false, "rearrangement_type": "reverse",
+ "rotation_amount": 1, "rotation_direction": "right"}
+"""
+    encrypt_question = rule + '\n### Question:\nPlaintext: "abcd"'
+    decrypt_question = rule + '\n### Question:\nCiphertext: "cbad"'
+    assert solve_cipher(encrypt_question) == "```python\n[['cbad']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['abcd']]\n```"
+
+
+def test_cipher_compiles_decimal_digit_matrix_addition() -> None:
+    rule = """
+- method: combined_cipher
+- matrix_key: ['1', '2']
+- decomposition_factor: 10
+"""
+    encrypt_question = rule + '\n### Question:\nPlaintext: "AB"'
+    decrypt_question = rule + '\n### Question:\nCiphertext: "7778"'
+    assert solve_cipher(encrypt_question) == "```python\n[['7778']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['AB']]\n```"
+
+
+def test_cipher_decodes_explicit_hexadecimal_xor_key() -> None:
+    rule = """
+- Key: Hexadecimal string provided in the context.
+- Convert the hexadecimal key to bytes.
+method: XOR_HEX
+key: 0f
+"""
+    encrypt_question = rule + '\n### Question:\nPlaintext: "A"'
+    decrypt_question = rule + '\n### Question:\nCiphertext: "4e"'
+    assert solve_cipher(encrypt_question) == "```python\n[['4e']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['A']]\n```"

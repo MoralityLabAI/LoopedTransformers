@@ -194,7 +194,9 @@ def _substitute(text: str, mapping: dict[str, str], decrypt: bool) -> str:
 def _solve_xor_hex(question: str, direction: str, payload: str) -> str:
     key_matches = re.findall(r"(?im)^\s*-?\s*(?:xor[_ ]key|key)\s*:\s*['\"]?([A-Za-z0-9]+)['\"]?\s*$", question)
     key = key_matches[-1] if key_matches else _text_value(question, "XOR Key", "xor_key", "key")
-    key_bytes = bytes.fromhex(key) if "key from hexadecimal string" in question.lower() else key.encode("utf-8")
+    lower = question.lower()
+    hexadecimal_key = "key from hexadecimal string" in lower or "convert the hexadecimal key to bytes" in lower or "key: hexadecimal string" in lower
+    key_bytes = bytes.fromhex(key) if hexadecimal_key else key.encode("utf-8")
     data = payload.encode("utf-8") if direction == "encrypt" else bytes.fromhex(payload)
     result = bytes(value ^ key_bytes[index % len(key_bytes)] for index, value in enumerate(data))
     return result.hex() if direction == "encrypt" else result.decode("utf-8")
@@ -1152,6 +1154,30 @@ def _solve_reverse_hex(direction: str, payload: str) -> str:
     return bytes.fromhex(payload).decode("ascii")[::-1]
 
 
+def _solve_hex_rotate_reverse(question: str, direction: str, payload: str) -> str:
+    amount = _number(question, "rotation_amount", "Rotation Amount")
+    rotation_direction = _text_value(question, "rotation_direction", "Rotation Direction").lower()
+    use_hex = bool(re.search(r"(?im)['\"]?hexadecimal_encoding['\"]?\s*[:=]\s*(?:['\"])?true", question))
+    if direction == "encrypt":
+        encoded = payload.encode("utf-8").hex() if use_hex else payload
+        rotated = _rotate(encoded, amount, left=rotation_direction == "left")
+        return rotated[::-1]
+    rotated = payload[::-1]
+    restored = _rotate(rotated, amount, left=rotation_direction != "left")
+    return bytes.fromhex(restored).decode("utf-8") if use_hex else restored
+
+
+def _solve_digit_matrix(question: str, direction: str, payload: str) -> str:
+    key = [int(value) for value in _literal_after(question, ("matrix_key", "Matrix Key"))]
+    if direction == "encrypt":
+        digits = "".join(str(ord(char)) for char in payload)
+        return "".join(str((int(digit) + key[index % len(key)]) % 10) for index, digit in enumerate(digits))
+    digits = "".join(str((int(digit) - key[index % len(key)]) % 10) for index, digit in enumerate(payload))
+    if len(digits) % 2:
+        raise SolverError("Cipher digit-matrix payload has odd length")
+    return "".join(chr(int(digits[index:index + 2])) for index in range(0, len(digits), 2))
+
+
 def _solve_swap_caesar_scaled_ascii(question: str, direction: str, payload: str) -> str:
     swap_enabled = bool(re.search(r"(?im)swap_enabled\s*:\s*True", question))
     caesar_key = _number(question, "caesar_key", "Caesar Key")
@@ -1576,6 +1602,10 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_letter_key_caesar(question, direction, payload)
     if "reel_shift" in lower and "shift_key" in lower:
         return _solve_reel_shift(question, direction, payload)
+    if "hexadecimal_encoding" in lower and "rearrangement_type" in lower and "rotation_amount" in lower:
+        return _solve_hex_rotate_reverse(question, direction, payload)
+    if "method: combined_cipher" in lower and "matrix_key" in lower and "decomposition_factor" in lower:
+        return _solve_digit_matrix(question, direction, payload)
     if ("polybius_square" in lower or "polybius square" in lower) and re.search(
         r"(?is)polybius[_ ]square\s*(?::\s*-?\s*polybius[_ ]square\s*)?[:=]\s*\{", question
     ):
