@@ -1,0 +1,54 @@
+{
+  "additional_covered_official_solver_tasks": 1,
+  "by_task": {
+    "web_of_lies": {
+      "correct": 91,
+      "reward": 1.0,
+      "route_accuracy": 1.0,
+      "rows": 91
+    },
+    "word_sorting_mistake": {
+      "correct": 81,
+      "reward": 0.9642857142857143,
+      "route_accuracy": 1.0,
+      "rows": 84
+    }
+  },
+  "checks": {
+    "macro_reward": false,
+    "micro_reward": false,
+    "minimum_each_task_reward": false,
+    "no_evaluation_target_leakage": true,
+    "router_accuracy": true,
+    "unsafe_or_unparseable_output_rate": true
+  },
+  "evaluation_target_leakage": false,
+  "failures": [
+    {
+      "response": "\\boxed{No}",
+      "source_index": 8289,
+      "task_name": "word_sorting_mistake"
+    },
+    {
+      "response": "\\boxed{No}",
+      "source_index": 8350,
+      "task_name": "word_sorting_mistake"
+    },
+    {
+      "response": "\\boxed{No}",
+      "source_index": 8379,
+      "task_name": "word_sorting_mistake"
+    }
+  ],
+  "macro_reward": 0.9821428571428572,
+  "micro_reward": 0.9828571428571429,
+  "minimum_task_reward": 0.9642857142857143,
+  "passed": false,
+  "required_official_solver_tasks": 29,
+  "route_accuracy": 1.0,
+  "rows": 175,
+  "schema": "intellect3-logic-solver-tranche-result-v0.2",
+  "scope": "incremental two-task official solver milestone",
+  "split": "evaluation",
+  "unsafe_or_unparseable_outputs": 0
+}
