@@ -1,0 +1,61 @@
+{
+  "schema": "intellect3-logic-solver-tranche-registration-v0.3",
+  "lineage": {
+    "curriculum": "configs/intellect3_logic_curriculum_v0_1.json",
+    "tranche_v0_2_result": "data/benchmarks/intellect3_logic_solver_tranche_v0_2.json",
+    "router_checkpoint": "experiments/intellect3_logic_router_v0_1/checkpoints/seed-193.pt",
+    "router_checkpoint_sha256": "15b9bce6d44bbcdc5836ff5ac19a203ac772c151fcb2380027e2519fe560b0e0"
+  },
+  "claim": "A question-only five-minute interval-algebra head can achieve official-verifier reward 1.0 on every held-out Time Sequence row.",
+  "claim_boundary": [
+    "This is an incremental one-task milestone; full INTELLECT-3 logic mastery remains open.",
+    "The integrated policy receives only question text and uses the frozen seed-193 router.",
+    "Training questions, targets, and pinned generator/verifier source are allowed before implementation freeze.",
+    "Held-out game_data_str and verifier feedback are unavailable until every held-out answer is frozen.",
+    "Exact coverage requires reward 1.0 on all 93 held-out rows."
+  ],
+  "dataset": {
+    "revision": "a9eb9183224cec63fe9a71e7a3a80cff14868624",
+    "sha256": "91be0da16cec15ef67c6ec7e4de1371811344507df15d8a412077ce95dc39f41"
+  },
+  "environment": {
+    "recovered_git_commit": "36de2d0f79baff7150a758e3a44efd542accd040",
+    "logic_env_tree": "3f1ef67a8ec599d1d4816e4bb54f6f3439711118"
+  },
+  "split": {
+    "schema": "per-task-question-hash-v1",
+    "evaluation_fraction": 0.2,
+    "training_split_sha256": "bd7287691d16b1b50996f45a67502a7a21505716e202b5b8b65e744ea18371bc",
+    "evaluation_split_sha256": "844808e6a45c51485e719f03c69f7679b03d54b3b13122397e08687a4b37f98d"
+  },
+  "task": {
+    "name": "time_sequence",
+    "training_rows": 371,
+    "evaluation_rows": 93,
+    "observed_training_language": "English only",
+    "observed_participant_count": 4,
+    "head": "five_minute_interval_algebra",
+    "question_semantics": [
+      "Parse each weekday as explicit free intervals or busy intervals over 09:00-17:00.",
+      "Convert free descriptions to their busy complement.",
+      "Apply the pinned per-person rule transform exactly, including generator boundary behavior.",
+      "Union all participant busy slots on a 96-by-5 weekday lattice.",
+      "Enumerate starts at lattice rows 0,6,...,90; extend until the first occupied slot, workday end, or registered duration cap.",
+      "Return maximum minutes and the number of starts attaining that maximum."
+    ],
+    "output": "A final JSON-style list [maximum_minutes, option_count]."
+  },
+  "source_receipts": {
+    "generator_sha256": "65e23d8cab39f5abbd5adac64a9458edc2191a93711ceef8d22e5c880d8076db",
+    "verifier_sha256": "e71bf991600bbbec759c72f42a979da939648d240818241f09d84eb20e6ebbb8"
+  },
+  "promotion_gate": {
+    "official_verifier_micro_reward": 1.0,
+    "official_verifier_task_reward": 1.0,
+    "router_accuracy": 1.0,
+    "unsafe_or_unparseable_output_rate": 0.0,
+    "evaluation_target_leakage": false,
+    "additional_covered_tasks_if_passed": 1,
+    "required_full_mastery_tasks": 29
+  }
+}
