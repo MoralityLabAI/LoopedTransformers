@@ -382,7 +382,7 @@ def _solve_alphabet_cipher(question: str, direction: str, payload: str) -> str:
     else:
         alphabets = _literal_after(question, ("cipher_alphabets", "Cipher Alphabets"))
         standard = string.ascii_uppercase
-    key_matches = re.findall(r"(?im)^\s*-?\s*key\s*:\s*['\"]?([A-Z]+)['\"]?\s*$", question)
+    key_matches = re.findall(r"(?im)^\s*-?\s*(?:key[_ ]string|key)\s*:\s*['\"]?([A-Z]+)['\"]?\s*$", question)
     key = key_matches[-1] if key_matches else _text_value(question, "Key String", "key_string", "Key", "key")
     out = []
     for index, char in enumerate(payload):
@@ -1026,6 +1026,49 @@ def _solve_conditional_operations(question: str, payload: str) -> str:
     return result
 
 
+def _solve_operation_pipeline(question: str, direction: str, payload: str) -> str:
+    operations = list(_literal_after(question, ("Operations", "operations")))
+    if direction == "decrypt":
+        operations.reverse()
+    result = payload
+    for operation in operations:
+        kind = str(operation.get("type", ""))
+        if kind == "suffix_insert":
+            suffix = str(operation.get("suffix", ""))
+            result = result + suffix if direction == "encrypt" else result[:-len(suffix)] if suffix and result.endswith(suffix) else result
+        elif kind == "xor_cipher":
+            key = int(operation["key"])
+            result = "".join(chr(ord(char) ^ key) for char in result)
+        elif kind == "conditional_reverse":
+            condition = str(operation.get("condition", ""))
+            applies = condition in ("even", "even_length") and len(result) % 2 == 0 or condition in ("odd", "odd_length") and len(result) % 2 == 1
+            if applies:
+                result = result[::-1]
+    return result
+
+
+def _solve_method_pipeline(question: str, direction: str, payload: str) -> str:
+    methods = [str(value) for value in _literal_after(question, ("methods", "Methods"))]
+    if direction == "decrypt":
+        methods.reverse()
+    result = payload
+    for method in methods:
+        if method == "swap":
+            swaps = _literal_after(question, ("swap_indices", "Swap Indices"))
+            pairs = [ast.literal_eval(value) if isinstance(value, str) else value for value in swaps]
+            chars = list(result)
+            for left, right in pairs:
+                chars[int(left)], chars[int(right)] = chars[int(right)], chars[int(left)]
+            result = "".join(chars)
+        elif method == "caesar_shift":
+            shift = _number(question, "caesar_shift_value", "Caesar Shift Value")
+            result = _caesar(result, shift if direction == "encrypt" else -shift)
+        elif method == "xor":
+            key = _number(question, "xor_key", "XOR Key")
+            result = "".join(chr(ord(char) ^ key) for char in result)
+    return result
+
+
 def _solve_rotated_base_grid(question: str, direction: str, payload: str) -> str:
     base = [[str(cell) for cell in row] for row in _literal_after(question, ("base_grid", "Base Grid"))]
     grids = []
@@ -1254,6 +1297,10 @@ def _solve_morse(question: str, direction: str, payload: str) -> str:
 def _generic_string_rule(question: str, direction: str, payload: str) -> str:
     lower = question.lower()
     encrypt = direction == "encrypt"
+    if "methods: ['swap', 'caesar_shift', 'xor']" in lower:
+        return _solve_method_pipeline(question, direction, payload)
+    if "operations:" in lower and "suffix_insert" in lower and "xor_cipher" in lower:
+        return _solve_operation_pipeline(question, direction, payload)
     if "cipher_type: combinedcipher" in lower and "index_operation" in lower:
         return _solve_combined_index_shift(question, direction, payload)
     if "caesar shift" in lower and "ascii value" in lower and "reverse" in lower and "delimiter" in lower:

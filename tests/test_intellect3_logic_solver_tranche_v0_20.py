@@ -208,6 +208,40 @@ Plaintext: "RJCOSVR"
     assert solve_cipher(question) == "```python\n[['OTAENFO']]\n```"
 
 
+def test_cipher_compiles_swap_caesar_xor_method_pipeline() -> None:
+    question = """
+- methods: ['swap', 'caesar_shift', 'xor']
+- caesar_shift_value: 2
+- swap_indices: ['(0, 3)']
+- xor_key: 63
+### Question:
+Ciphertext: "~mjrh}"
+"""
+    assert solve_cipher(question) == "```python\n[['KPSYUZ']]\n```"
+
+
+def test_cipher_reverses_serialized_suffix_xor_pipeline() -> None:
+    question = """
+- Operations: [{'type': 'suffix_insert', 'suffix': '_POST'}, {'type': 'xor_cipher', 'key': 10}, {'type': 'conditional_reverse', 'condition': 'even'}, {'type': 'xor_cipher', 'key': 20}]
+### Question:
+Ciphertext: "JMQNAP]][PGTWO"
+"""
+    assert solve_cipher(question) == "```python\n[['QIJYNECCN']]\n```"
+
+
+def test_cipher_prefers_concrete_key_string_context() -> None:
+    question = """
+- Key String: Determined by context.
+- Cipher Alphabets: Determined by context.
+### Context:
+key_string: ETD
+cipher_alphabets: {'CD': 'ZNOPQRSTUVWXYBCDEFGHIJKLMA', 'EF': 'YZNOPQRSTUVWXCDEFGHIJKLMAB', 'ST': 'RSTUVWXYZNOPQJKLMABCDEFGHI'}
+### Question:
+Ciphertext: "SALSVWGJVNOCCXHGLMLR"
+"""
+    assert solve_cipher(question) == "```python\n[['HRXHEKRNJCKONGTRPYWA']]\n```"
+
+
 def test_cipher_unwraps_context_tuple_matrix() -> None:
     question = '- Substitution Matrix: ACLEVQOHTURXJSMIWDGNBKFZPY\n"substitution_matrix": "ACLEVQOHTURXJSMIWDGNBKFZPY",'
     assert _solve_matrix_substitution(question, "encrypt", "ABC") == "ACL"
