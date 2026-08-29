@@ -559,7 +559,7 @@ def run_benchmark(
         "promotion": {"passed": all(checks.values()), "checks": checks},
         "seed_results": seed_results,
         "mastery": {
-            "achieved": false,
+            "achieved": False,
             "reason": "Task routing alone does not produce or verify task answers.",
             "covered_official_solver_tasks": 0,
             "required_official_solver_tasks": 29,
