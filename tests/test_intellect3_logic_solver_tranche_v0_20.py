@@ -2833,3 +2833,21 @@ def test_cipher_reverses_morse_by_keyword_index_parity() -> None:
     rule = "Keyword: AB\nIf the alphabetical index (A=0, B=1, ...) of the keyword character is odd, reverse the Morse code."
     assert solve_cipher(rule + '\n### Question:\nPlaintext: "AB"') == "```python\n[['.- ...-']]\n```"
     assert solve_cipher(rule + '\n### Question:\nCiphertext: ".- ...-"') == "```python\n[['AB']]\n```"
+
+
+def test_cipher_compiles_prefix_insert_operation_list() -> None:
+    rule = "Operation list: [{'type': 'prefix_insert', 'prefix': 'BEGIN_'}]"
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "ABC"') == "```python\n[['BEGIN_ABC']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "BEGIN_ABC"') == "```python\n[['ABC']]\n```"
+
+
+def test_cipher_parses_quoted_cipher_alphabet_pairs() -> None:
+    rule = "Cipher alphabets:\n- 'AB': 'BCDEFGHIJKLMNOPQRSTUVWXYZA'\n- 'CD': 'CDEFGHIJKLMNOPQRSTUVWXYZAB'\nKey: AC"
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "AA"') == "```python\n[['BC']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "BC"') == "```python\n[['AA']]\n```"
+
+
+def test_cipher_polybius_literal_matrix_preserves_o_as_66() -> None:
+    rule = "Polybius Square: [['A', 'B'], ['C', 'D']]\nUse 1-indexed row and column numbers. If the character is 'O', replace it with '66'."
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "ABO"') == "```python\n[['111266']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "111266"') == "```python\n[['ABO']]\n```"

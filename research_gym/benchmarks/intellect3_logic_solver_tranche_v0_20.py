@@ -578,7 +578,7 @@ def _solve_alphabet_cipher(question: str, direction: str, payload: str) -> str:
         try:
             alphabets = _literal_after(question, ("cipher_alphabets", "Cipher Alphabets", "cipher_alphabets_rule"))
         except SolverError:
-            alphabets = dict(re.findall(r"(?im)^\s*-\s*([A-Z]{2})\s*:\s*([A-Z]{26})\s*$", question))
+            alphabets = dict(re.findall(r"(?im)^\s*-\s*['\"]?([A-Z]{2})['\"]?\s*:\s*['\"]?([A-Z]{26})['\"]?\s*$", question))
             if not alphabets:
                 raise
         standard = string.ascii_uppercase
@@ -1265,11 +1265,16 @@ def _solve_header_coordinates(question: str, direction: str, payload: str) -> st
 
 def _solve_polybius_mapping(question: str, direction: str, payload: str) -> str:
     try:
-        raw = {
-            str(key): str(value)
-            for key, value in dict(_literal_after(question, ("Polybius Square", "polybius_square"))).items()
-        }
-        mapping = {value: key for key, value in raw.items()} if raw and all(key.isdigit() for key in raw) else raw
+        value = _literal_after(question, ("Polybius Square", "polybius_square"))
+        if isinstance(value, (list, tuple)) and value and isinstance(value[0], (list, tuple)):
+            mapping = {
+                str(cell): f"{row + 1}{col + 1}"
+                for row, values in enumerate(value)
+                for col, cell in enumerate(values)
+            }
+        else:
+            raw = {str(key): str(item) for key, item in dict(value).items()}
+            mapping = {item: key for key, item in raw.items()} if raw and all(key.isdigit() for key in raw) else raw
     except (SolverError, TypeError, ValueError):
         mapping = {}
         for match in re.finditer(r"(?m)^\|\s*(\d+)\s*\|([^\r\n]+)$", question):
@@ -1934,7 +1939,7 @@ def _solve_reverse_string_steps(question: str, payload: str) -> str:
 
 
 def _solve_operation_pipeline(question: str, direction: str, payload: str) -> str:
-    operations = list(_literal_after(question, ("Operations", "operations")))
+    operations = list(_literal_after(question, ("Operations", "operations", "Operation list")))
     if direction == "decrypt":
         operations.reverse()
     result = payload
@@ -1951,6 +1956,9 @@ def _solve_operation_pipeline(question: str, direction: str, payload: str) -> st
             applies = condition in ("even", "even_length") and len(result) % 2 == 0 or condition in ("odd", "odd_length") and len(result) % 2 == 1
             if applies:
                 result = result[::-1]
+        elif kind == "prefix_insert":
+            prefix = str(operation.get("prefix", ""))
+            result = prefix + result if direction == "encrypt" else result[len(prefix):] if prefix and result.startswith(prefix) else result
     return result
 
 
@@ -2922,6 +2930,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_four_grid_pairs(question, direction, payload)
     if "operations:" in lower and "suffix_insert" in lower and "xor_cipher" in lower:
         return _solve_operation_pipeline(question, direction, payload)
+    if "operation list" in lower and "prefix_insert" in lower:
+        return _solve_operation_pipeline(question, direction, payload)
     if ("cipher_type: combined_cipher" in lower or re.search(r"['\"]cipher_type['\"]\s*:\s*['\"]combined_cipher['\"]", lower)) and "padding_char" in lower and "copy_char" in lower and "rotation_shift" in lower:
         return _solve_conditional_matrix_rotation(question, direction, payload)
     if "cipher_type: combinedcipher" in lower and "index_operation" in lower:
@@ -3091,6 +3101,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
     if "row_headers" in lower and "column_footers" in lower:
         return _solve_header_coordinates(question, direction, payload)
     if "polybius square" in lower and re.search(r"(?is)Polybius Square\s*:\s*\n?\s*-?\s*\{", question):
+        return _solve_polybius_mapping(question, direction, payload)
+    if "polybius square" in lower and "replace it with '66'" in lower:
         return _solve_polybius_mapping(question, direction, payload)
     if "polybius_square" in lower and "crcc=66" in lower and re.search(r"(?m)^\|\s*1\s*\|", question):
         return _solve_polybius_mapping(question, direction, payload)
