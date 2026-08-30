@@ -178,6 +178,30 @@ def _frame_interior(grid: Grid) -> Grid:
     return [row[left + 1:right] for row in grid[top + 1:bottom]]
 
 
+def _recolor_inside_marker_bbox(grid: Grid, marker: int, source_color: int, fill: int) -> Grid:
+    cells = [
+        (row, col)
+        for row, values in enumerate(grid)
+        for col, value in enumerate(values)
+        if value == marker
+    ]
+    if len(cells) < 2:
+        raise SolverError("ARC marker bounding box not found")
+    rows, cols = zip(*cells)
+    if max(rows) - min(rows) + 1 >= len(grid) or max(cols) - min(cols) + 1 >= len(grid[0]):
+        raise SolverError("ARC marker bounding box is not localized")
+    result = _copy(grid)
+    changed = False
+    for row in range(min(rows), max(rows) + 1):
+        for col in range(min(cols), max(cols) + 1):
+            if result[row][col] == source_color:
+                result[row][col] = fill
+                changed = True
+    if not changed:
+        raise SolverError("ARC marker bounding box contains no recolorable cells")
+    return result
+
+
 def _fill_rectangle_interiors(grid: Grid) -> Grid:
     result = _copy(grid)
     changed = False
@@ -225,6 +249,15 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases: list[Callable[[Grid], Grid]] = [_fill_rectangle_interiors, _frame_interior, _framed_center, _region_with_most_markers, _symmetric_component_crop, _copy, _rot90, lambda g: _rot90(_rot90(g)), lambda g: _rot90(_rot90(_rot90(g))), _flip_h, _flip_v, _transpose,
         lambda g: _crop(g), lambda g: _crop(g, 0), lambda g: _component_crop(g, "largest"), lambda g: _component_crop(g, "smallest"),
         lambda g: _concat_h(g, _flip_h), lambda g: _concat_h(_flip_h(g), _copy), lambda g: _concat_v(g, _flip_v), lambda g: _concat_v(_flip_v(g), _copy)]
+    source_colors = {cell for row in source for cell in row}
+    added_colors = {cell for row in target for cell in row} - source_colors
+    bases += [
+        lambda g, m=marker, s=source_color, f=fill: _recolor_inside_marker_bbox(g, m, s, f)
+        for marker in source_colors
+        for source_color in source_colors
+        for fill in added_colors
+        if marker != source_color
+    ]
     if ho % hi == 0 and wo % wi == 0:
         rf, cf = ho // hi, wo // wi
         bases += [lambda g, r=rf, c=cf: _scale(g, r, c), lambda g, r=rf, c=cf: _tile(g, r, c)]

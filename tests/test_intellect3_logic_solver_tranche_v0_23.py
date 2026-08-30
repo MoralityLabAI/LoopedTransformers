@@ -44,3 +44,10 @@ def test_arc_extracts_largest_monochrome_frame_interior() -> None:
  program=synthesize_arc([(source,target)])
  test=[[3,3,3,3,3],[3,4,1,0,3],[3,2,8,7,3],[3,3,3,3,3]]
  assert program(test)==[[4,1,0],[2,8,7]]
+
+def test_arc_recolors_pattern_cells_inside_marker_bbox() -> None:
+ source=[[1,0,1,0,1],[0,8,1,8,0],[1,1,8,1,1],[0,8,1,8,0],[1,0,1,0,1]]
+ target=[[1,0,1,0,1],[0,8,3,8,0],[1,3,8,3,1],[0,8,3,8,0],[1,0,1,0,1]]
+ program=synthesize_arc([(source,target)])
+ test=[[1,0,1,0,1,0],[0,8,0,1,8,1],[1,0,8,1,1,0],[0,8,1,0,8,1],[1,0,1,0,1,0]]
+ assert program(test)==[[1,0,1,0,1,0],[0,8,0,3,8,1],[1,0,8,3,3,0],[0,8,3,0,8,1],[1,0,1,0,1,0]]
