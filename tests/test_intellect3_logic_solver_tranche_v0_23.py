@@ -1,4 +1,9 @@
-from research_gym.benchmarks.intellect3_logic_solver_tranche_v0_23 import SolverError, parse_arc_question, synthesize_arc
+from research_gym.benchmarks.intellect3_logic_solver_tranche_v0_23 import (
+ SolverError,
+ _propagate_reflected_shape_tiles,
+ parse_arc_question,
+ synthesize_arc,
+)
 
 def test_arc_balanced_parser() -> None:
  q="Demonstration 1:\nInput: [[1,0],[0,1]]\nOutput: [[0,1],[1,0]]\nTest:\nInput: [[1,1],[0,0]]"
@@ -693,3 +698,36 @@ def test_arc_reflects_diagonal_signal_once_off_solid_wall() -> None:
  expected=[row[:] for row in test]
  for row,col in ((6,6),(5,5),(4,4),(3,3),(2,2),(3,1),(4,0)):expected[row][col]=3
  assert program(test)==expected
+
+def test_arc_propagates_reflected_shape_tiles_from_color_seeds() -> None:
+ source=[[0]*15 for _ in range(12)]
+ mask={(0,0),(0,3),(1,0),(1,1),(1,2),(1,3),(2,2)}
+ for row,col in mask:source[6+row][2+col]=2
+ right_mask={(row,3-col) for row,col in mask}
+ source[6+2][6+1]=4
+ up_mask={(2-row,col) for row,col in right_mask}
+ source[3+0][6+1]=7
+ target=[row[:] for row in source]
+ for row,col in right_mask:target[6+row][6+col]=4
+ for row,col in up_mask:target[3+row][6+col]=7
+ program=synthesize_arc([(source,target)])
+ test=[[8]*18 for _ in range(14)]
+ test_mask={(0,1),(1,0),(1,1),(1,2),(2,1)}
+ for row,col in test_mask:test[5+row][7+col]=3
+ down_mask={(2-row,col) for row,col in test_mask}
+ test[8+0][7+1]=6
+ left_mask={(row,2-col) for row,col in down_mask}
+ test[8+1][4+0]=1
+ expected=[row[:] for row in test]
+ for row,col in down_mask:expected[8+row][7+col]=6
+ for row,col in left_mask:expected[8+row][4+col]=1
+ assert program(test)==expected
+
+def test_arc_reflected_shape_tiles_do_not_consume_another_template_as_a_seed() -> None:
+ source=[[0]*14 for _ in range(10)]
+ source[3][1]=source[4][1]=source[5][1]=source[5][2]=2
+ source[5][4]=6
+ source[4][5]=source[5][6]=7
+ expected=[row[:] for row in source]
+ expected[3][4]=expected[4][4]=expected[5][3]=6
+ assert _propagate_reflected_shape_tiles(source)==expected

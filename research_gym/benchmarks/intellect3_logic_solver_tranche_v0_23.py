@@ -1401,6 +1401,125 @@ def _project_two_by_two_seed_outward(grid: Grid) -> Grid:
     return result
 
 
+def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
+    background = _background(grid)
+    height, width = len(grid), len(grid[0])
+    seen_cells: set[tuple[int, int]] = set()
+    template_cells: set[tuple[int, int]] = set()
+    templates: list[tuple[set[tuple[int, int]], int, int, int, int, int]] = []
+    for start_row, values in enumerate(grid):
+        for start_col, color in enumerate(values):
+            if color == background or (start_row, start_col) in seen_cells:
+                continue
+            queue = deque([(start_row, start_col)])
+            seen_cells.add((start_row, start_col))
+            cells: list[tuple[int, int]] = []
+            while queue:
+                row, col = queue.popleft()
+                cells.append((row, col))
+                for dr in (-1, 0, 1):
+                    for dc in (-1, 0, 1):
+                        if dr == dc == 0:
+                            continue
+                        nr, nc = row + dr, col + dc
+                        if (
+                            0 <= nr < height
+                            and 0 <= nc < width
+                            and grid[nr][nc] == color
+                            and (nr, nc) not in seen_cells
+                        ):
+                            seen_cells.add((nr, nc))
+                            queue.append((nr, nc))
+            if len(cells) < 2:
+                continue
+            rows, cols = zip(*cells)
+            top, left = min(rows), min(cols)
+            tile_height, tile_width = max(rows) - top + 1, max(cols) - left + 1
+            if tile_height < 2 or tile_width < 2:
+                continue
+            mask = {(row - top, col - left) for row, col in cells}
+            template_cells.update(cells)
+            templates.append((mask, tile_height, tile_width, top, left, color))
+    if not templates:
+        raise SolverError("ARC reflected shape templates are absent")
+
+    result = _copy(grid)
+    changed = False
+    for initial_mask, tile_height, tile_width, initial_top, initial_left, initial_color in templates:
+        queue: deque[tuple[set[tuple[int, int]], int, int, int]] = deque(
+            [(initial_mask, initial_top, initial_left, initial_color)]
+        )
+        seen_tiles: set[tuple[int, int, frozenset[tuple[int, int]]]] = set()
+        while queue:
+            mask, top, left, color = queue.popleft()
+            key = top, left, frozenset(mask)
+            if key in seen_tiles:
+                continue
+            seen_tiles.add(key)
+            neighbors = (
+                (
+                    {(row, tile_width - 1 - col) for row, col in mask},
+                    top,
+                    left - tile_width,
+                ),
+                (
+                    {(row, tile_width - 1 - col) for row, col in mask},
+                    top,
+                    left + tile_width,
+                ),
+                (
+                    {(tile_height - 1 - row, col) for row, col in mask},
+                    top - tile_height,
+                    left,
+                ),
+                (
+                    {(tile_height - 1 - row, col) for row, col in mask},
+                    top + tile_height,
+                    left,
+                ),
+            )
+            for neighbor_mask, neighbor_top, neighbor_left in neighbors:
+                if (
+                    neighbor_top < 0
+                    or neighbor_left < 0
+                    or neighbor_top + tile_height > height
+                    or neighbor_left + tile_width > width
+                ):
+                    continue
+                existing = [
+                    (row - neighbor_top, col - neighbor_left, result[row][col])
+                    for row in range(neighbor_top, neighbor_top + tile_height)
+                    for col in range(neighbor_left, neighbor_left + tile_width)
+                    if result[row][col] != background
+                ]
+                if not existing:
+                    continue
+                colors = {value for _, _, value in existing}
+                positions = {(row, col) for row, col, _ in existing}
+                contains_template_cell = any(
+                    (neighbor_top + row, neighbor_left + col) in template_cells
+                    for row, col, _ in existing
+                )
+                if contains_template_cell or len(colors) != 1 or not positions <= neighbor_mask:
+                    continue
+                neighbor_color = next(iter(colors))
+                if positions == neighbor_mask:
+                    queue.append((neighbor_mask, neighbor_top, neighbor_left, neighbor_color))
+                    continue
+                for row, col in neighbor_mask:
+                    target_row, target_col = neighbor_top + row, neighbor_left + col
+                    if result[target_row][target_col] == background:
+                        result[target_row][target_col] = neighbor_color
+                        changed = True
+                queue.append((neighbor_mask, neighbor_top, neighbor_left, neighbor_color))
+    if not changed:
+        raise SolverError("ARC reflected shape seeds complete no neighboring tiles")
+    return result
+
+
+_propagate_reflected_shape_tiles._preserve_colors = True  # type: ignore[attr-defined]
+
+
 def _expand_singletons_to_directional_crosses(
     grid: Grid,
     up_color: int,
@@ -2674,7 +2793,7 @@ def _concat_v(grid: Grid, other: Callable[[Grid], Grid]) -> Grid:
 
 def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     source, target = pair; hi, wi, ho, wo = len(source), len(source[0]), len(target), len(target[0])
-    bases: list[Callable[[Grid], Grid]] = [_extend_unique_center_to_diagonals, _shift_bottom_rectangles_up_by_height, _project_markers_to_solid_bar_edges, _complete_sampled_concentric_square_lattice, _bounce_corner_singleton_upward, _extract_cross_completed_dense_rectangle, _stamp_template_objects_at_marker_patterns, _denoise_axis_aligned_color_bands, _complete_rotational_checkerboard_tile, _recover_zero_mask_from_symmetry, _fill_rectangle_interiors, _crop_unique_monochrome_frame, _frame_interior, _overlay_separator_quadrants, _summarize_mirrored_uniform_panels, _summarize_zero_separated_panels, _columns_for_largest_components, _extend_l_triomino_missing_corners, _recolor_shape_matching_framed_exemplar, _connect_aligned_markers_to_two_by_two_hub, _extract_recolored_corner_box, _project_inner_markers_to_opposite_outer_corners, _emit_upward_signal_diagonals, _mirror_uniform_top_prefix_to_bottom, _expand_rows_from_two_color_template, _stamp_reference_at_marker_pairs, _complete_learned_three_cell_lines, _tile_colored_pattern_with_mask, _project_two_by_two_seed_outward, _shift_objects_right_with_anchors, _repeat_foreground_band_vertically, _extend_framed_rectangle_to_marker, _extend_marked_rectangle_beams, _framed_center, _region_with_most_markers, _symmetric_component_crop, _copy, _rot90, lambda g: _rot90(_rot90(g)), lambda g: _rot90(_rot90(_rot90(g))), _flip_h, _flip_v, _transpose,
+    bases: list[Callable[[Grid], Grid]] = [_propagate_reflected_shape_tiles, _extend_unique_center_to_diagonals, _shift_bottom_rectangles_up_by_height, _project_markers_to_solid_bar_edges, _complete_sampled_concentric_square_lattice, _bounce_corner_singleton_upward, _extract_cross_completed_dense_rectangle, _stamp_template_objects_at_marker_patterns, _denoise_axis_aligned_color_bands, _complete_rotational_checkerboard_tile, _recover_zero_mask_from_symmetry, _fill_rectangle_interiors, _crop_unique_monochrome_frame, _frame_interior, _overlay_separator_quadrants, _summarize_mirrored_uniform_panels, _summarize_zero_separated_panels, _columns_for_largest_components, _extend_l_triomino_missing_corners, _recolor_shape_matching_framed_exemplar, _connect_aligned_markers_to_two_by_two_hub, _extract_recolored_corner_box, _project_inner_markers_to_opposite_outer_corners, _emit_upward_signal_diagonals, _mirror_uniform_top_prefix_to_bottom, _expand_rows_from_two_color_template, _stamp_reference_at_marker_pairs, _complete_learned_three_cell_lines, _tile_colored_pattern_with_mask, _project_two_by_two_seed_outward, _shift_objects_right_with_anchors, _repeat_foreground_band_vertically, _extend_framed_rectangle_to_marker, _extend_marked_rectangle_beams, _framed_center, _region_with_most_markers, _symmetric_component_crop, _copy, _rot90, lambda g: _rot90(_rot90(g)), lambda g: _rot90(_rot90(_rot90(g))), _flip_h, _flip_v, _transpose,
         lambda g: _crop(g), lambda g: _crop(g, 0), lambda g: _component_crop(g, "largest"), lambda g: _component_crop(g, "smallest"),
         lambda g: _concat_h(g, _flip_h), lambda g: [left + right for left, right in zip(_flip_h(g), g)], lambda g: _concat_v(g, _flip_v), lambda g: _flip_v(g) + _copy(g)]
     try:
