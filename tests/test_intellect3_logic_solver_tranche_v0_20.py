@@ -2179,3 +2179,36 @@ def test_cipher_dispatches_unquoted_letter_shift_key() -> None:
     rule = "shift_key: 'E'\ncipher_type: 'caesar_shift'"
     assert solve_cipher(rule + '\n### Question:\nPlaintext: "KXFITRDZTQPYI"') == "```python\n[['OBJMXVHDXUTCM']]\n```"
     assert solve_cipher(rule + '\n### Question:\nCiphertext: "OBJMXVHDXUTCM"') == "```python\n[['KXFITRDZTQPYI']]\n```"
+
+
+def test_cipher_parses_quoted_grid_elements_with_shifted_by_wording() -> None:
+    grids = [
+        "[['A', 'B'], ['C', 'D']]",
+        "[['C', 'D'], ['A', 'B']]",
+    ]
+    rule = f"grids: {grids!r}\nblock_size: 2\nShifted by one row down and one column to the right."
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "ABCD"') == "```python\n[['DCBA']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "DCBA"') == "```python\n[['ABCD']]\n```"
+
+
+def test_cipher_parses_unquoted_numbered_reels() -> None:
+    rule = """
+Reel1: ABCEIGDJFVUYMHTQKZOLRXSPWN,
+Reel2: "ACDEHFIJKTLMOUVYGZNPQXRWSB",
+Reel3: ADKOMJUBGEPHSCZINXFYQRTVWL,
+Reel4: "AEDCBIFGJHLKMRUOQVPTNWYXZS",
+Reel5: AFNQUKDOPITJBRHCYSLWEMZVXG
+Use reels in sequential order and replace each letter with the next character in the reel.
+"""
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "GBIFW"') == "```python\n[['DANGE']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "DANGE"') == "```python\n[['GBIFW']]\n```"
+
+
+def test_cipher_composes_reel_substitution_with_signed_caesar_shift() -> None:
+    rule = """
+reels: ['KMXHDCNYBJEGTALWSUIPFORVQZ', 'ZXGPIYVOKRDSWLQAHCEFNUTJBM', 'WEQBISOMAKJVHNTDFUYRZGPLCX', 'QLUXWHABRTKVJDSOYFCZGEINMP']
+shift_key: -1
+Substitute each letter with the next letter in the current reel, then apply a Caesar shift.
+"""
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "DKZNQUOGQYIY"') == "```python\n[['JWMSOYGWOMKC']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "JWMSOYGWOMKC"') == "```python\n[['DKZNQUOGQYIY']]\n```"

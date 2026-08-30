@@ -393,7 +393,7 @@ def _solve_reels(question: str, direction: str, payload: str) -> str:
     try:
         reels = _literal_after(question, ("REELS", "Reels", "reels", "Reel List", "reels_list"))
     except SolverError:
-        reels = re.findall(r"(?im)Reel\d+\s*:\s*[\"']([A-Z]+)[\"']", question)
+        reels = re.findall(r"(?im)Reel\d+\s*:\s*[\"']?([A-Z]+)[\"']?\s*,?\s*$", question)
     if not reels:
         match = re.search(r"(?im)REELS\s*=\s*(\[[^\r\n]+\])", question)
         if not match:
@@ -2262,7 +2262,10 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_letter_key_caesar(question, direction, payload)
     if "cipher_type: 'caesar_shift'" in lower and re.search(r"(?im)^\s*-?\s*shift_key\s*:\s*['\"][A-Z]['\"]\s*$", question):
         return _solve_letter_key_caesar(question, direction, payload)
-    if "reel_shift" in lower and "shift_key" in lower:
+    if "shift_key" in lower and (
+        "reel_shift" in lower
+        or "reels:" in lower and "next letter in the current reel" in lower and "caesar shift" in lower
+    ):
         return _solve_reel_shift(question, direction, payload)
     if "conditional_rotation_cipher" in lower and "index is even" in lower and "index is odd" in lower:
         return _solve_alternating_rotation(question, direction, payload)
@@ -2451,6 +2454,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         "shifted one step down and one step right" in lower
         or "shifted one step down and one step to the right" in lower
         or "shifted one row down and one column to the right" in lower
+        or "shifted by one row down and one column to the right" in lower
         or "one row below and one column to the right" in lower
     ):
         return _solve_grids(question, direction, payload)
