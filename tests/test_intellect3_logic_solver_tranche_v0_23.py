@@ -1850,3 +1850,11 @@ def test_arc_recolors_threes_by_the_nearest_opposite_edge_rail() -> None:
  for row,col in [(0,1),(3,3),(5,3),(7,4),(8,2)]: wanted[row][col]=5
  for row,col in [(1,5),(1,8),(4,6),(8,6)]: wanted[row][col]=4
  assert program(transfer)==wanted
+
+def test_arc_compacts_each_column_downward_preserving_color_order() -> None:
+ source=[[0,4,0,9],[0,0,0,0],[0,4,6,0],[1,0,0,0]]
+ expected=[[0,0,0,0],[0,0,0,0],[0,4,0,0],[1,4,6,9]]
+ program=synthesize_arc([(source,expected)])
+ transfer=[[0,2,0,4,3],[5,0,0,0,0],[0,0,6,0,0],[5,2,0,4,0],[5,0,0,0,0]]
+ wanted=[[0,0,0,0,0],[0,0,0,0,0],[5,0,0,0,0],[5,2,0,4,0],[5,2,6,4,3]]
+ assert program(transfer)==wanted

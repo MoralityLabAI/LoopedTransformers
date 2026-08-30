@@ -3855,6 +3855,20 @@ def _recolor_threes_by_nearest_opposite_edge_rails(grid: Grid) -> Grid:
     return result
 
 
+def _compact_each_column_downward(grid: Grid) -> Grid:
+    if 0 not in {value for row in grid for value in row}:
+        raise SolverError("ARC column gravity requires a zero background")
+    height, width = len(grid), len(grid[0])
+    result = [[0] * width for _ in range(height)]
+    for col in range(width):
+        values = [grid[row][col] for row in range(height) if grid[row][col] != 0]
+        for row, value in zip(range(height - len(values), height), values):
+            result[row][col] = value
+    if result == grid:
+        raise SolverError("ARC column gravity adds no movement")
+    return result
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -5365,6 +5379,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _expand_vertical_seven_line_as_alternating_triangle)
     bases.insert(0, _propagate_glyph_annotations_from_unique_exemplar)
     bases.insert(0, _recolor_threes_by_nearest_opposite_edge_rails)
+    bases.insert(0, _compact_each_column_downward)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:
