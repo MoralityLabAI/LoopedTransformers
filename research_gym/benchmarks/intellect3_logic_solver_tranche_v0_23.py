@@ -4527,6 +4527,50 @@ def _scale_by_distinct_nonzero_color_count(grid: Grid) -> Grid:
     return _scale(grid, factor, factor)
 
 
+def _scale_palette_and_add_diagonal_rays_around_block(grid: Grid) -> Grid:
+    if len(grid) != 5 or len(grid[0]) != 5:
+        raise SolverError("ARC palette-scale ray program requires a five-by-five source")
+    palette = {value for row in grid for value in row if value != 0}
+    factor = len(palette)
+    if factor < 2 or 2 in palette:
+        raise SolverError("ARC palette-scale ray program requires two or more colors excluding two")
+    blocks = [
+        (row, col)
+        for row in range(4)
+        for col in range(4)
+        if grid[row][col] != 0
+        and len({grid[row + dr][col + dc] for dr in (0, 1) for dc in (0, 1)}) == 1
+    ]
+    if len(blocks) != 1:
+        raise SolverError("ARC palette-scale ray block is missing or ambiguous")
+    block_row, block_col = blocks[0]
+    allowed = {
+        (row, col)
+        for row in range(5)
+        for col in range(5)
+        if row in (block_row, block_row + 1) and col in (block_col, block_col + 1)
+        or row == 4
+        or col == 4
+    }
+    foreground = {(row, col) for row in range(5) for col in range(5) if grid[row][col] != 0}
+    if not foreground <= allowed:
+        raise SolverError("ARC palette-scale source has foreground outside its block and borders")
+    result = _scale(grid, factor, factor)
+    top, left = block_row * factor, block_col * factor
+    bottom, right = (block_row + 2) * factor - 1, (block_col + 2) * factor - 1
+    for row, col, dr, dc in (
+        (top - 1, left - 1, -1, -1),
+        (top - 1, right + 1, -1, 1),
+        (bottom + 1, left - 1, 1, -1),
+        (bottom + 1, right + 1, 1, 1),
+    ):
+        while 0 <= row < len(result) and 0 <= col < len(result[0]) and result[row][col] == 0:
+            result[row][col] = 2
+            row += dr
+            col += dc
+    return result
+
+
 def _scale(grid: Grid, row_factor: int, col_factor: int) -> Grid:
     return [[cell for cell in row for _ in range(col_factor)] for row in grid for _ in range(row_factor)]
 
@@ -4589,6 +4633,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _extract_two_frame_interiors_as_three)
     bases.insert(0, _extend_periodic_cross_sequences)
     bases.insert(0, _connect_collinear_one_markers_with_eight)
+    bases.insert(0, _scale_palette_and_add_diagonal_rays_around_block)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:

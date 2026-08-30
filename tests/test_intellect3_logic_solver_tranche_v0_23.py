@@ -1510,3 +1510,17 @@ def test_arc_connects_all_collinear_one_markers_with_eight() -> None:
  for row in range(3,12):
   if wanted[row][4]==0: wanted[row][4]=8
  assert program(transfer)==wanted
+
+def test_arc_scales_by_palette_and_adds_block_corner_diagonal_rays() -> None:
+ source=[[0,0,0,0,7],[4,4,0,0,7],[4,4,0,0,6],[0,0,0,0,6],[7,7,6,6,6]]
+ expected=[[cell for cell in row for _ in range(3)] for row in source for _ in range(3)]
+ for row,col,dr,dc in [(2,6,-1,1),(9,6,1,1)]:
+  while 0<=row<15 and 0<=col<15 and expected[row][col]==0:
+   expected[row][col]=2;row+=dr;col+=dc
+ program=synthesize_arc([(source,expected)])
+ transfer=[[0,6,6,0,8],[0,6,6,0,8],[0,0,0,0,1],[0,0,0,0,7],[8,8,1,7,9]]
+ wanted=[[cell for cell in row for _ in range(5)] for row in transfer for _ in range(5)]
+ for row,col,dr,dc in [(10,4,1,-1),(10,15,1,1)]:
+  while 0<=row<25 and 0<=col<25 and wanted[row][col]==0:
+   wanted[row][col]=2;row+=dr;col+=dc
+ assert program(transfer)==wanted
