@@ -851,3 +851,18 @@ def test_arc_replaces_gray_diagonal_wedges_with_parallel_lines() -> None:
  for row,col in ((1,2),(1,3),(1,4),(2,3),(2,4),(3,4),(7,6),(8,7),(8,6)):transfer[row][col]=5
  expected=[[4 if col-row in (-4,0,5) else 8 for col in range(12)] for row in range(12)]
  assert program(transfer)==expected
+
+def test_arc_mirrors_an_upper_left_motif_across_a_removed_cross() -> None:
+ source=[[0]*7 for _ in range(7)]
+ for index in range(7):source[3][index]=source[index][3]=4
+ source[0][0]=source[1][1]=source[1][2]=source[2][1]=2
+ motif=[[4 if source[row][col]!=0 else 0 for col in range(3)] for row in range(3)]
+ top=[row+row[::-1] for row in motif];target=top+[row[:] for row in top[::-1]]
+ program=synthesize_arc([(source,target)])
+ transfer=[[8]*9 for _ in range(9)]
+ for index in range(9):transfer[4][index]=transfer[index][4]=6
+ for row,col in ((0,2),(1,0),(1,1),(2,1),(3,3)):transfer[row][col]=3
+ transfer_motif=[[6 if transfer[row][col]!=8 else 8 for col in range(4)] for row in range(4)]
+ transfer_top=[row+row[::-1] for row in transfer_motif]
+ expected=transfer_top+[row[:] for row in transfer_top[::-1]]
+ assert program(transfer)==expected
