@@ -1838,6 +1838,32 @@ def _solve_rotation_swap(question: str, direction: str, payload: str) -> str:
     return _rotate(swap(payload, list(reversed(pairs))), amount, left=True)
 
 
+def _solve_caesar_rotate_chunks_swaps(question: str, direction: str, payload: str) -> str:
+    shift = _number(question, "Shift Key", "shift_key")
+    rotation = _number(question, "Rotation Amount", "rotation_amount")
+    chunk_size = _number(question, "Chunk Size", "chunk_size")
+    raw_pairs = _literal_after(question, ("Swap Indices", "swap_indices"))
+    pairs = [ast.literal_eval(value) if isinstance(value, str) else value for value in raw_pairs]
+
+    def reverse_chunks(text: str) -> str:
+        return "".join(text[index:index + chunk_size][::-1] for index in range(0, len(text), chunk_size))
+
+    def swap(text: str, values: list[object]) -> str:
+        chars = list(text)
+        for left, right in values:
+            chars[int(left)], chars[int(right)] = chars[int(right)], chars[int(left)]
+        return "".join(chars)
+
+    if direction == "encrypt":
+        shifted = _caesar(payload, shift)
+        rotated = _rotate(shifted, rotation, left=False)
+        return swap(reverse_chunks(rotated), pairs)
+    unswapped = swap(payload, list(reversed(pairs)))
+    unchunked = reverse_chunks(unswapped)
+    unrotated = _rotate(unchunked, rotation, left=True)
+    return _caesar(unrotated, -shift)
+
+
 def _solve_swap_xor_text(question: str, direction: str, payload: str) -> str:
     pairs = list(dict.fromkeys(
         (int(left), int(right))
@@ -2452,6 +2478,14 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_caesar_morse(question, direction, payload)
     if "rotation_swap_cipher" in lower and "swap_indices" in lower:
         return _solve_rotation_swap(question, direction, payload)
+    if (
+        ("shift_key" in lower or "shift key" in lower)
+        and ("rotation_amount" in lower or "rotation amount" in lower)
+        and ("chunk_size" in lower or "chunk size" in lower)
+        and ("swap_indices" in lower or "swap indices" in lower)
+        and "reverse" in lower
+    ):
+        return _solve_caesar_rotate_chunks_swaps(question, direction, payload)
     if "for every even line" in lower and "read the grid column by column" in lower and "after each column" in lower:
         return _solve_alternating_columnar(question, direction, payload)
     if "if it's an even line" in lower and "read the grid column by column" in lower and "line length" in lower:
@@ -2765,6 +2799,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
     if ("alphabet order" in lower or "alphabet_order" in lower) and ("shift pattern" in lower or "shift_pattern" in lower):
         return _solve_pattern_substitution(question, direction, payload)
     if "cipher_type: columnar_transposition_reverse_rows" in lower or "cipher_type: columnar_transposition_alt_row" in lower or (
+        "columnar_transposition" in lower and "max_line_length" in lower and "right to left for even lines" in lower
+    ) or (
         "even-numbered lines" in lower and "reverse" in lower and "column" in lower
     ) or (
         "even lines right to left" in lower and "column" in lower

@@ -2394,3 +2394,28 @@ Collect all the row coordinates and column coordinates. Concatenate row coordina
     ciphertext = "QGFOACLFH"
     assert solve_cipher(rule + f'\n### Question:\nPlaintext: "{plaintext}"') == f"```python\n[['{ciphertext}']]\n```"
     assert solve_cipher(rule + f'\n### Question:\nCiphertext: "{ciphertext}"') == f"```python\n[['{plaintext}']]\n```"
+
+
+def test_cipher_composes_caesar_rotation_chunk_reversal_and_swaps() -> None:
+    rule = """
+Shift Key: 10
+Rotation Amount: 4
+Chunk Size: 2
+Swap Indices: ['(2, 8)', '(7, 9)']
+Apply Caesar, rotate right, reverse each chunk, then swap the specified indices.
+"""
+    plaintext = "EOSLVYXTSWGTA"
+    ciphertext = "QGIDYOVFKCDHC"
+    assert solve_cipher(rule + f'\n### Question:\nPlaintext: "{plaintext}"') == f"```python\n[['{ciphertext}']]\n```"
+    assert solve_cipher(rule + f'\n### Question:\nCiphertext: "{ciphertext}"') == f"```python\n[['{plaintext}']]\n```"
+
+
+def test_cipher_dispatches_plain_columnar_transposition_context() -> None:
+    rule = """
+Context: {"cipher_type": "columnar_transposition", "max_line_length": 5}
+Write characters left to right for odd lines, and right to left for even lines. Read characters column by column and connect them with '#'.
+"""
+    plaintext = "LIDAHELLOWORLD"
+    ciphertext = "LWO#IOR#DLL#ALD#HE"
+    assert solve_cipher(rule + f'\n### Question:\nPlaintext: "{plaintext}"') == f"```python\n[['{ciphertext}']]\n```"
+    assert solve_cipher(rule + f'\n### Question:\nCiphertext: "{ciphertext}"') == f"```python\n[['{plaintext}']]\n```"
