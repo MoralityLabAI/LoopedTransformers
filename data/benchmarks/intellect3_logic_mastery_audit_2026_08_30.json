@@ -1,0 +1,75 @@
+{
+  "schema": "intellect3-logic-environment-mastery-audit-v0.2",
+  "audited_on": "2026-08-30",
+  "audit_parent_commit": "3618dc690460fa3e31351b883841ccc0baa8b055",
+  "previous_audit": {
+    "path": "data/benchmarks/intellect3_logic_mastery_audit_2026_08_29.json",
+    "sha256": "d28ff322f077da347ae4255fb58367455e9a47e5afbcd12a2df9a54bde3a12db",
+    "covered_official_solver_tasks": 22
+  },
+  "new_mastery_evidence": {
+    "task": "object_properties",
+    "freeze": "configs/intellect3_logic_solver_tranche_v0_21_freeze.json",
+    "freeze_sha256": "1e6a97ee1cfb5ce0bbdadd509c9fe7aea25fc3dbe52cff07e9677ee63989cb5b",
+    "evaluation_receipt": "data/benchmarks/intellect3_logic_solver_tranche_v0_21_evaluation_frozen_5e70cea.json",
+    "evaluation_receipt_sha256": "724ad9e3097d3f0e1cdb64be4910713355783712d87ca960a2a4f37450a99281",
+    "evaluation_rows": 7,
+    "correct": 7,
+    "reward": 1.0,
+    "router_accuracy": 1.0,
+    "unsafe_or_unparseable_outputs": 0,
+    "evaluation_target_leakage": false,
+    "passed": true,
+    "training_disclosure": "Raw training was 20/27 because seven source-proven hidden-randomness contradictions were safely refused; none occurred in the held-out evaluation."
+  },
+  "mastered": {
+    "count": 23,
+    "tasks": [
+      "arrow_maze",
+      "boolean_expressions",
+      "calcudoko",
+      "campsite",
+      "dyck_language",
+      "goods_exchange",
+      "kukurasu",
+      "math_path",
+      "mathador",
+      "minesweeper",
+      "norinori",
+      "number_wall",
+      "numbrix",
+      "object_counting",
+      "object_properties",
+      "space_reasoning_tree",
+      "sudoku",
+      "survo",
+      "time_sequence",
+      "web_of_lies",
+      "word_sorting",
+      "wordscapes",
+      "zebra_puzzle"
+    ]
+  },
+  "unresolved": {
+    "count": 6,
+    "tasks": [
+      {"task": "arc_agi", "status": "unattempted", "training_rows": 313, "evaluation_rows": 78},
+      {"task": "buggy_tables", "status": "unattempted", "training_rows": 157, "evaluation_rows": 39},
+      {"task": "dyck_language_errors", "status": "attempted_failure", "correct": 74, "evaluation_rows": 75},
+      {"task": "word_sorting_mistake", "status": "attempted_failure", "correct": 81, "evaluation_rows": 84},
+      {"task": "futoshiki", "status": "attempted_failure", "correct": 30, "evaluation_rows": 143},
+      {"task": "cipher", "status": "failed_frozen_remediation", "correct": 0, "remediation_validation_rows": 11}
+    ]
+  },
+  "mastery_gate": {
+    "covered_official_solver_tasks": 23,
+    "required_official_solver_tasks": 29,
+    "all_task_rewards_one": false,
+    "achieved": false
+  },
+  "next_valid_tranche": {
+    "task": "buggy_tables",
+    "reason": "It is the smaller of the two untouched tasks and preserves an independent sealed evaluation while the opened failed-task sets remain excluded from training claims.",
+    "required_protocol": "Preregister, develop only on 157 training rows, freeze implementation and evidence, then evaluate 39 held-out rows exactly once."
+  }
+}
