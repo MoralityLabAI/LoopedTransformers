@@ -2082,3 +2082,34 @@ Construct a 3 digit ciphertext from the first column, grids3 digit, and second r
     ciphertext = "448266073424848038"
     assert solve_cipher(rule + f'\n### Question:\nPlaintext: "{plaintext}"') == f"```python\n[['{ciphertext}']]\n```"
     assert solve_cipher(rule + f'\n### Question:\nCiphertext: "{ciphertext}"') == f"```python\n[['{plaintext}']]\n```"
+
+
+def test_cipher_dispatches_pushpop_circular_shift_then_substitution() -> None:
+    rule = """
+Pushpop (Circular Shift): positive shift moves right.
+substitution_key: {'A': 'E', 'B': 'S', 'C': 'J', 'D': 'A', 'E': 'O', 'F': 'Z', 'G': 'X', 'H': 'I', 'I': 'B', 'J': 'F', 'K': 'Q', 'L': 'U', 'M': 'G', 'N': 'V', 'O': 'Y', 'P': 'H', 'Q': 'L', 'R': 'K', 'S': 'D', 'T': 'M', 'U': 'T', 'V': 'R', 'W': 'P', 'X': 'C', 'Y': 'W', 'Z': 'N'}
+shift_value: 1
+"""
+    plaintext = "VDEYAUEKFTA"
+    ciphertext = "ERAOWETOQZM"
+    assert solve_cipher(rule + f'\n### Question:\nPlaintext: "{plaintext}"') == f"```python\n[['{ciphertext}']]\n```"
+    assert solve_cipher(rule + f'\n### Question:\nCiphertext: "{ciphertext}"') == f"```python\n[['{plaintext}']]\n```"
+
+
+def test_cipher_dispatches_underscored_insert_swap_context() -> None:
+    rule = "insertion_index: 6\ninsertion_value: C\nswap_indices: (2, 8)"
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "FUKHEJALGGIQ"') == "```python\n[['FULHEJCAKGGIQ']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "FULHEJCAKGGIQ"') == "```python\n[['FUKHEJALGGIQ']]\n```"
+
+
+def test_cipher_maps_then_rotates_in_directional_order() -> None:
+    rule = """
+Mapping Table: {'A': 'B', 'B': 'C', 'C': 'D', 'D': 'E', 'E': 'F', 'F': 'G', 'G': 'H', 'H': 'I', 'I': 'J', 'J': 'K', 'K': 'L', 'L': 'M', 'M': 'N', 'N': 'O', 'O': 'P', 'P': 'Q', 'Q': 'R', 'R': 'S', 'S': 'T', 'T': 'U', 'U': 'V', 'V': 'W', 'W': 'X', 'X': 'Y', 'Y': 'Z', 'Z': 'A'}
+Rotation Amount: 5
+Rotation Direction: right
+Apply the mapping table, then rotate the resulting string.
+"""
+    plaintext = "QDYYGOMUY"
+    ciphertext = "HPNVZREZZ"
+    assert solve_cipher(rule + f'\n### Question:\nCiphertext: "{ciphertext}"') == f"```python\n[['{plaintext}']]\n```"
+    assert solve_cipher(rule + f'\n### Question:\nPlaintext: "{plaintext}"') == f"```python\n[['{ciphertext}']]\n```"

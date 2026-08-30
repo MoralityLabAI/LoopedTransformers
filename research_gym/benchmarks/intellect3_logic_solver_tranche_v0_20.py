@@ -981,6 +981,18 @@ def _solve_interval_end_swap(question: str, payload: str) -> str:
     return "".join(out)
 
 
+def _solve_mapping_rotation(question: str, direction: str, payload: str) -> str:
+    mapping = _mapping(question)
+    amount = _number(question, "Rotation Amount", "rotation_amount")
+    rotation_directions = re.findall(r"(?im)^\s*-?\s*Rotation Direction\s*:\s*(left|right)\s*$", question)
+    right_on_encrypt = not rotation_directions or rotation_directions[-1].lower() == "right"
+    if direction == "encrypt":
+        mapped = _substitute(payload, mapping, False)
+        return _rotate(mapped, amount, left=not right_on_encrypt)
+    unrotated = _rotate(payload, amount, left=right_on_encrypt)
+    return _substitute(unrotated, mapping, True)
+
+
 def _solve_cumulative_keyword_shift(question: str, direction: str, payload: str) -> str:
     keyword = _text_value(question, "Keyword", "keyword").upper()
     cumulative = _number(question, "Initial Shift", "initial_shift")
@@ -2327,7 +2339,10 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return payload[::-1]
     if "accumulate the shift value to the initial shift" in lower and "cycling through the keyword" in lower:
         return _solve_cumulative_keyword_shift(question, direction, payload)
-    if "insertion index" in lower and "insertion value" in lower and "swap indices" in lower:
+    if (
+        "insertion index" in lower and "insertion value" in lower and "swap indices" in lower
+        or "insertion_index" in lower and "insertion_value" in lower and "swap_indices" in lower
+    ):
         return _solve_insert_swap(question, direction, payload)
     if "ascii value of the keyword character minus the ascii value of 'a'" in lower and "reverse the order of the shifted ascii values" in lower:
         return _solve_ascii_keyword_reverse(question, direction, payload)
@@ -2454,6 +2469,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_repetition_alphabetical(question, direction, payload)
     if "circular shift (pushpop)" in lower and "substitution_key" in lower:
         return _solve_circular_shift_substitution(question, direction, payload)
+    if "pushpop (circular shift)" in lower and "substitution_key" in lower:
+        return _solve_circular_shift_substitution(question, direction, payload)
     if "substitution_key" in lower and re.search(r"(?is)substitution_key\s*:\s*\{", question):
         return _solve_dictionary_substitution(question, direction, payload)
     if "substitution key:" in lower and re.search(r"(?is)substitution key\s*:\s*(?:\n\s*)?(?:-\s*)?\{", question):
@@ -2520,6 +2537,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_row_transposition(question, direction, payload)
     if "keyword permutation" in lower and "shift cipher" in lower:
         return _solve_keyword_shift(question, direction, payload)
+    if "apply the mapping table" in lower and "rotate the resulting string" in lower and "rotation direction" in lower:
+        return _solve_mapping_rotation(question, direction, payload)
     if "new index by adding the shift" in lower and "letter at the new index in the substitution alphabet" in lower:
         return _solve_shifted_keyword_alphabet(question, direction, payload)
     if "cipher_type: rsa" in lower or "rsa_like" in lower and "mod n" in lower or "encryption exponent (e)" in lower and "modulus (n)" in lower or "c = p^e mod n" in lower or "pow(x, e, n)" in lower or re.search(r"(?:y\s*=\s*\(x\s*\^\s*e\)|\([^)]*\)\s*\^\s*e)\s*mod\s*n", lower):
