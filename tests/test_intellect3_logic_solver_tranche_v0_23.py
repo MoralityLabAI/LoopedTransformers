@@ -1332,3 +1332,17 @@ def test_arc_draws_lines_between_matching_boundary_markers() -> None:
  wanted[5]=[6]*19
  for row in range(16): wanted[row][3]=6
  assert program(transfer)==wanted
+
+def test_arc_isolates_the_unique_color_singleton_in_a_two_frame() -> None:
+ source=[[0]*10 for _ in range(10)]
+ for row,col,color in [(0,3,1),(1,7,1),(2,0,2),(2,5,2),(4,2,8),(5,8,8),(6,1,4),(8,8,3),(9,7,3)]: source[row][col]=color
+ expected=[[0]*10 for _ in range(10)]
+ for row in range(5,8):
+  for col in range(0,3): expected[row][col]=4 if (row,col)==(6,1) else 2
+ program=synthesize_arc([(source,expected)])
+ transfer=[[0]*10 for _ in range(10)]
+ for row,col,color in [(0,4,2),(1,6,2),(8,9,2),(2,6,3),(3,4,3),(8,2,3),(6,5,9)]: transfer[row][col]=color
+ wanted=[[0]*10 for _ in range(10)]
+ for row in range(5,8):
+  for col in range(4,7): wanted[row][col]=9 if (row,col)==(6,5) else 2
+ assert program(transfer)==wanted

@@ -2842,6 +2842,23 @@ def _draw_lines_between_matching_boundary_markers(grid: Grid) -> Grid:
     return result
 
 
+def _isolate_unique_color_singleton_with_two_frame(grid: Grid) -> Grid:
+    counts = Counter(value for row in grid for value in row if value != 0)
+    unique_colors = [color for color, count in counts.items() if count == 1]
+    if len(unique_colors) != 1:
+        raise SolverError("ARC unique-color singleton is missing or ambiguous")
+    color = unique_colors[0]
+    positions = [(row, col) for row, values in enumerate(grid) for col, value in enumerate(values) if value == color]
+    row, col = positions[0]
+    if row < 1 or col < 1 or row + 1 >= len(grid) or col + 1 >= len(grid[0]):
+        raise SolverError("ARC unique-color singleton frame does not fit")
+    result = [[0] * len(grid[0]) for _ in grid]
+    for target_row in range(row - 1, row + 2):
+        for target_col in range(col - 1, col + 2):
+            result[target_row][target_col] = color if (target_row, target_col) == (row, col) else 2
+    return result
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -4268,6 +4285,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _shift_foreground_down_one_row)
     bases.insert(0, _mirror_tile_to_double_dimensions)
     bases.insert(0, _draw_lines_between_matching_boundary_markers)
+    bases.insert(0, _isolate_unique_color_singleton_with_two_frame)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:
