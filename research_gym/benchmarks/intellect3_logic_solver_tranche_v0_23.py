@@ -425,6 +425,50 @@ def _color_extreme_background_regions(grid: Grid, small_fill: int, large_fill: i
     return result
 
 
+def _summarize_zero_separated_panels(grid: Grid) -> Grid:
+    background = _background(grid)
+    separator_rows = {
+        row for row, values in enumerate(grid) if all(value == background for value in values)
+    }
+    separator_cols = {
+        col
+        for col in range(len(grid[0]))
+        if all(grid[row][col] == background for row in range(len(grid)))
+    }
+    if not separator_rows or not separator_cols:
+        raise SolverError("ARC panel separators not found")
+
+    def spans(length: int, separators: set[int]) -> list[tuple[int, int]]:
+        result: list[tuple[int, int]] = []
+        start = 0
+        for index in range(length + 1):
+            if index == length or index in separators:
+                if start < index:
+                    result.append((start, index))
+                start = index + 1
+        return result
+
+    row_spans = spans(len(grid), separator_rows)
+    col_spans = spans(len(grid[0]), separator_cols)
+    if len(row_spans) < 2 or len(col_spans) < 2:
+        raise SolverError("ARC panel layout is not two-dimensional")
+    result: Grid = []
+    for top, bottom in row_spans:
+        output_row: list[int] = []
+        for left, right in col_spans:
+            counts = Counter(
+                grid[row][col]
+                for row in range(top, bottom)
+                for col in range(left, right)
+                if grid[row][col] != background
+            )
+            if not counts:
+                raise SolverError("ARC panel contains no foreground color")
+            output_row.append(max(counts, key=counts.get))
+        result.append(output_row)
+    return result
+
+
 def _fill_rectangle_interiors(grid: Grid) -> Grid:
     result = _copy(grid)
     changed = False
@@ -469,7 +513,7 @@ def _concat_v(grid: Grid, other: Callable[[Grid], Grid]) -> Grid:
 
 def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     source, target = pair; hi, wi, ho, wo = len(source), len(source[0]), len(target), len(target[0])
-    bases: list[Callable[[Grid], Grid]] = [_fill_rectangle_interiors, _frame_interior, _overlay_separator_quadrants, _extend_marked_rectangle_beams, _framed_center, _region_with_most_markers, _symmetric_component_crop, _copy, _rot90, lambda g: _rot90(_rot90(g)), lambda g: _rot90(_rot90(_rot90(g))), _flip_h, _flip_v, _transpose,
+    bases: list[Callable[[Grid], Grid]] = [_fill_rectangle_interiors, _frame_interior, _overlay_separator_quadrants, _summarize_zero_separated_panels, _extend_marked_rectangle_beams, _framed_center, _region_with_most_markers, _symmetric_component_crop, _copy, _rot90, lambda g: _rot90(_rot90(g)), lambda g: _rot90(_rot90(_rot90(g))), _flip_h, _flip_v, _transpose,
         lambda g: _crop(g), lambda g: _crop(g, 0), lambda g: _component_crop(g, "largest"), lambda g: _component_crop(g, "smallest"),
         lambda g: _concat_h(g, _flip_h), lambda g: _concat_h(_flip_h(g), _copy), lambda g: _concat_v(g, _flip_v), lambda g: _concat_v(_flip_v(g), _copy)]
     source_colors = {cell for row in source for cell in row}
