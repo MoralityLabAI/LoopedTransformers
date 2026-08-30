@@ -1,0 +1,42 @@
+{
+  "schema": "intellect3-logic-cipher-remediation-freeze-runner-compat-v0.2",
+  "canonical_freeze": "configs/intellect3_logic_solver_tranche_v0_20_remediation_freeze_v0_2.json",
+  "canonical_freeze_sha256": "e10a8baca0a57bd2df2d0518b5b4bc3d16e3c12e994d5236cf641639f5dba108",
+  "implementation": {
+    "path": "research_gym/benchmarks/intellect3_logic_solver_tranche_v0_20.py",
+    "sha256": "32332259907bc0f4226f1db6c42d6d0d386f9c974e5070ab018c138cb253c5dc"
+  },
+  "tests": {
+    "path": "tests/test_intellect3_logic_solver_tranche_v0_20.py",
+    "sha256": "af0f87704070b102fed0d8d89c5c947c936f25e9d141c8ce5e590c9a5d6f47a8"
+  },
+  "router_checkpoint": {
+    "path": "experiments/intellect3_logic_router_v0_1/checkpoints/seed-193.pt",
+    "sha256": "15b9bce6d44bbcdc5836ff5ac19a203ac772c151fcb2380027e2519fe560b0e0"
+  },
+  "registration": {
+    "path": "configs/intellect3_logic_solver_tranche_v0_20.json",
+    "sha256": "4375d10fced057c1ca15e9ade8f8696e72ef1c92e3d61f7612ea338111d9936a"
+  },
+  "remediation_registration_sha256": "edc05093c77a3ad60efd511547aec398dcf941b03056c30c8cbb8354e8b505fe",
+  "training_evidence": {
+    "official_receipt": "data/benchmarks/intellect3_logic_solver_tranche_v0_20_training_iteration_111.json",
+    "official_receipt_sha256": "ca1d2a8776c9a7416d90ff2bfcdf9f7be5bff123c16aa008b43fdbb8e3815f9e"
+  },
+  "development_evidence": {
+    "official_receipt": "data/benchmarks/intellect3_logic_solver_tranche_v0_20_remediation_development_iteration_110.json",
+    "official_receipt_sha256": "2f8ef8ab001c07389d988afbe28984400a5984be7fcd0ca33180f72e4f24ebd0"
+  },
+  "dataset": {
+    "sha256": "91be0da16cec15ef67c6ec7e4de1371811344507df15d8a412077ce95dc39f41"
+  },
+  "compatibility_only": {
+    "legacy_fields_added": ["router_checkpoint", "registration", "remediation_registration_sha256", "training_evidence.official_receipt", "development_evidence", "dataset"],
+    "implementation_changed": false,
+    "tests_changed": false,
+    "predictions_changed": false,
+    "subset_membership_changed": false,
+    "targets_inspected": false,
+    "verifier_calls_before_this_artifact": 0
+  }
+}
