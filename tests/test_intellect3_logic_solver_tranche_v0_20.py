@@ -1600,3 +1600,26 @@ def test_cipher_reads_key_from_bulleted_heading() -> None:
     rule = "Method: Concatenation\nKey:\n- FAODBWPQ\nAppend the Key to the end of the Plaintext."
     question = rule + '\n### Question:\nPlaintext: "YZJNKSXXYXOP"'
     assert solve_cipher(question) == "```python\n[['YZJNKSXXYXOPFAODBWPQ']]\n```"
+
+
+def test_cipher_shifts_each_character_by_its_index() -> None:
+    rule = "method: elements_counting\nShift this position forward by i positions."
+    encrypt_question = rule + '\n### Question:\nPlaintext: "LIIGFZN"'
+    decrypt_question = rule + '\n### Question:\nCiphertext: "LJKJJET"'
+    assert solve_cipher(encrypt_question) == "```python\n[['LJKJJET']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['LIIGFZN']]\n```"
+
+
+def test_cipher_decodes_ascii_integer_list_payload() -> None:
+    rule = "Ciphertext: A list of integers. Convert each integer based on ASCII encoding."
+    question = rule + '\n### Question:\nCiphertext: [65, 84, 87, 70, 69, 79, 88, 81, 69, 89, 76, 78, 66, 89, 66]'
+    assert solve_cipher(question) == "```python\n[['ATWFEOXQEYLNBYB']]\n```"
+
+
+def test_cipher_parses_colonless_heading_payload_for_adjacent_swap() -> None:
+    question = """
+method: adjacent_swap
+NON ENCRYPTED DATA
+WDVQSYGNZTI
+"""
+    assert solve_cipher(question) == "```python\n[['DWQVYSNGTZI']]\n```"

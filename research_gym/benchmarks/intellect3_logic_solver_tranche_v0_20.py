@@ -29,6 +29,11 @@ def _question_payload(question: str) -> tuple[str, str]:
             tail,
         )
         if not match:
+            match = re.search(
+                r"(?im)^(NON ENCRYPTED DATA|ENCRYPTED DATA)\s*:?\s*\r?\n\s*['\"]?([^'\"\r\n]+)['\"]?\s*$",
+                tail,
+            )
+        if not match:
             raise SolverError("Cipher payload not found")
     try:
         value = ast.literal_eval(match.group(0).split(":", 1)[1].strip())
@@ -796,6 +801,18 @@ def _solve_elements_swap(question: str, direction: str, payload: str) -> str:
     for left, right in pairs:
         chars[int(left)], chars[int(right)] = chars[int(right)], chars[int(left)]
     return "".join(chars)
+
+
+def _solve_index_caesar(direction: str, payload: str) -> str:
+    sign = 1 if direction == "encrypt" else -1
+    return "".join(_caesar(char, sign * index) for index, char in enumerate(payload))
+
+
+def _solve_ascii_integer_list(payload: str) -> str:
+    values = ast.literal_eval(payload)
+    if not isinstance(values, list) or not all(isinstance(value, int) for value in values):
+        raise SolverError("Cipher ASCII integer-list payload is invalid")
+    return "".join(chr(value) for value in values)
 
 
 def _solve_four_grid_pairs(question: str, direction: str, payload: str) -> str:
@@ -2014,6 +2031,12 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_alternating_columnar(question, direction, payload)
     if "method: elements_swap" in lower and "swap_indices" in lower:
         return _solve_elements_swap(question, direction, payload)
+    if "method: elements_counting" in lower and "shift this position forward by i positions" in lower:
+        return _solve_index_caesar(direction, payload)
+    if "ciphertext: a list of integers" in lower and "ascii encoding" in lower:
+        return _solve_ascii_integer_list(payload)
+    if "method: adjacent_swap" in lower:
+        return "".join(payload[index:index + 2][::-1] for index in range(0, len(payload), 2))
     if "cipher_type: grid_cipher" in lower and "grids:" in lower and "grid4" in lower:
         return _solve_four_grid_pairs(question, direction, payload)
     if "operations:" in lower and "suffix_insert" in lower and "xor_cipher" in lower:
