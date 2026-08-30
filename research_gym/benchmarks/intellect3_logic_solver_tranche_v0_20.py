@@ -47,7 +47,7 @@ def _question_payload(question: str) -> tuple[str, str]:
 
 def _number(question: str, *names: str, default: int | None = None) -> int:
     for name in names:
-        match = re.search(rf"(?im)(?:^|[-* ]+)[`'\"]?{re.escape(name)}[`'\"]?(?:[*_]+)?\s*[:=]\s*(?:[*_]+)?\s*(-?\d+)", question)
+        match = re.search(rf"(?im)(?:^|[-* {{,]+)[`'\"]?{re.escape(name)}[`'\"]?(?:[*_]+)?\s*[:=]\s*(?:[*_]+)?\s*[`'\"]?(-?\d+)[`'\"]?", question)
         if match:
             return int(match.group(1))
     if default is not None:
@@ -913,6 +913,21 @@ def _solve_structured_matrix_operation(question: str, direction: str, payload: s
         rebuilt.append(out[offset:offset + len(row)])
         offset += len(row)
     return repr(rebuilt)[1:-1]
+
+
+def _solve_cumulative_keyword_shift(question: str, direction: str, payload: str) -> str:
+    keyword = _text_value(question, "Keyword", "keyword").upper()
+    cumulative = _number(question, "Initial Shift", "initial_shift")
+    key_index = 0
+    out = []
+    for char in payload:
+        if "A" <= char <= "Z":
+            cumulative += ord(keyword[key_index % len(keyword)]) - ord("A")
+            out.append(_caesar(char, cumulative if direction == "encrypt" else -cumulative))
+            key_index += 1
+        else:
+            out.append(char)
+    return "".join(out)
 
 
 def _solve_substitution_conditional_reverse(question: str, direction: str, payload: str) -> str:
@@ -2163,6 +2178,10 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return "".join(payload[index:index + 2][::-1] for index in range(0, len(payload), 2))
     if "method: pushpop" in lower and "simply reverse the order of the characters" in lower:
         return payload[::-1]
+    if "method: gather" in lower and "type: reverse" in lower:
+        return payload[::-1]
+    if "accumulate the shift value to the initial shift" in lower and "cycling through the keyword" in lower:
+        return _solve_cumulative_keyword_shift(question, direction, payload)
     if "cipher type: xor" in lower and "xor_key" in lower and "convert the resulting value back to a character" in lower:
         return _solve_cp1252_xor(question, direction, payload)
     if "method\": \"matrix_operation" in lower and "cycle through the matrix if the data is larger" in lower:

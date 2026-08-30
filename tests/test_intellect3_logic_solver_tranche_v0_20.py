@@ -1771,3 +1771,34 @@ For each element, perform the operation with the corresponding matrix element. C
 '''
     assert solve_cipher(rule + '\n### Question:\nEncrypted data: [[12, 13]]') == "```python\n[['[9, 10]']]\n```"
     assert solve_cipher(rule + '\n### Question:\nNon-encrypted data: [[9, 10]]') == "```python\n[['[12, 13]']]\n```"
+
+
+def test_cipher_gather_reverse_alias_is_involutive() -> None:
+    rule = "method: gather\ntype: reverse\nReverse the order of the characters."
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "jyrjr"') == "```python\n[['rjryj']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "rjryj"') == "```python\n[['jyrjr']]\n```"
+
+
+def test_cipher_accumulates_cycling_keyword_shifts() -> None:
+    rule = """
+Keyword: HRKQYOZERL
+Initial Shift: 5
+Determine the shift value based on the current keyword character (cycling through the keyword).
+Accumulate the shift value to the initial shift.
+Spaces remain unchanged.
+"""
+    plaintext = "THOWPYX VQCRLALGL"
+    ciphertext = "FKBZQNL NZWSDCDWP"
+    assert solve_cipher(rule + f'\n### Question:\nPlaintext: "{plaintext}"') == f"```python\n[['{ciphertext}']]\n```"
+    assert solve_cipher(rule + f'\n### Question:\nCiphertext: "{ciphertext}"') == f"```python\n[['{plaintext}']]\n```"
+
+
+def test_cipher_reads_quoted_numeric_modification_parameter() -> None:
+    rule = """
+Method: modification
+Modification_type: shift
+Modification_params: {'shift_value': '3'}
+Shift each letter backward or forward modulo 26.
+"""
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "SLNNJMMUNYVI"') == "```python\n[['PIKKGJJRKVSF']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "PIKKGJJRKVSF"') == "```python\n[['SLNNJMMUNYVI']]\n```"
