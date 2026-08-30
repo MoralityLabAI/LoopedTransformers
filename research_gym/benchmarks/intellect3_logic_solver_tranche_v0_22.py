@@ -65,20 +65,22 @@ def _table_extent(question: str) -> tuple[str, int, int]:
 
 
 def _bug_kind(table: str, suffix: str) -> str:
-    lower = suffix.lower()
+    description = next((line.strip() for line in suffix.splitlines() if line.strip()), "")
+    lower = description.lower()
     if "ERROR" in table:
         return "error"
-    if re.search(r"\(\d+\s*,\s*\d+\)", suffix) and ("null" in lower or "空值" in suffix or "空数据" in suffix):
+    if re.search(r"\(\d+\s*,\s*\d+\)", description) and ("null" in lower or "空值" in description or "空数据" in description):
         return "null"
-    if " && " in table or "merged every two rows" in lower or "pairs of rows" in lower or "成对" in suffix:
+    if " && " in table or "merged every two rows" in lower or "pairs of rows" in lower or "成对" in description:
         return "merge_rows"
-    if ("column" in lower and ("rotated down" in lower or "shifted downward" in lower or "rotate" in lower)) or ("列" in suffix and ("旋转" in suffix or "向下" in suffix)):
+    if ("column" in lower and ("rotated down" in lower or "shifted downward" in lower or "rotate" in lower)) or ("列" in description and ("旋转" in description or "向下" in description)):
         return "rotate_columns"
-    if ("row" in lower and ("rotated right" in lower or "shift horizontally" in lower or "circularly shifted" in lower)) or ("行" in suffix and ("旋转" in suffix or "右" in suffix)):
+    if ("row" in lower and ("rotated right" in lower or "shift horizontally" in lower or "circularly shifted" in lower)) or ("行" in description and ("旋转" in description or "右" in description)):
         return "rotate_rows"
-    if ("random values" in lower or "spurious values" in lower or "随机值" in suffix) and ("column" in lower or "列" in suffix):
+    appended = any(word in lower for word in ("random values", "spurious values", "additional values", "extra values", "surplus values", "appended")) or "随机值" in description
+    if appended and ("column" in lower or "列" in description):
         return "add_end_column"
-    if ("random values" in lower or "spurious values" in lower or "随机值" in suffix) and ("row" in lower or "行" in suffix):
+    if appended and ("row" in lower or "行" in description):
         return "add_end_row"
     return "clean"
 
@@ -177,12 +179,12 @@ def _repair_grid(question: str) -> list[dict[str, object]]:
     elif kind == "merge_rows":
         grid = _expand_merged(grid, rows)
     elif kind == "rotate_rows":
-        grid = [row[index % len(COLUMNS):] + row[:index % len(COLUMNS)] for index, row in enumerate(grid[:rows])]
+        grid = [row[index:] + row[:index] if index < len(COLUMNS) else row for index, row in enumerate(grid[:rows])]
     elif kind == "rotate_columns":
         grid = grid[:rows]
         for column in range(len(COLUMNS)):
             values = [row[column] for row in grid]
-            shift = column % rows
+            shift = column if column < rows else 0
             values = values[shift:] + values[:shift]
             for index, value in enumerate(values):
                 grid[index][column] = value

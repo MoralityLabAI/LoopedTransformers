@@ -11,7 +11,7 @@ def test_buggy_tables_statistics_match_pandas_contract() -> None:
     assert _statistic([1.0], "stdev") is None
 
 def test_buggy_tables_response_instructions_do_not_imply_error_corruption() -> None:
-    suffix = 'Random values were appended to the end of each row. Avoid parsing errors.'
+    suffix = 'Random values were appended to the end of each row.\nAvoid parsing errors.'
     assert _bug_kind("[date, 1]", suffix) == "add_end_row"
     assert _bug_kind("[date, ERROR]", suffix) == "error"
 
