@@ -1886,3 +1886,21 @@ def test_arc_draws_full_seven_eight_crosses_with_two_intersections() -> None:
  for row in range(10): wanted[row][7]=8;wanted[row][3]=7
  wanted[1][3]=wanted[8][7]=2
  assert program(transfer)==wanted
+
+def test_arc_draws_two_step_zigzag_rays_from_an_eight() -> None:
+ def expected(anchor: tuple[int,int]) -> list[list[int]]:
+  result=[[0]*13 for _ in range(13)];result[anchor[0]][anchor[1]]=8
+  for directions in [((-1,0),(0,1)),((1,0),(0,-1))]:
+   row,col=anchor;segment=0;stopped=False
+   while not stopped:
+    dr,dc=directions[segment%2]
+    for _ in range(2):
+     row,col=row+dr,col+dc
+     if not (0<=row<13 and 0<=col<13): stopped=True;break
+     result[row][col]=5
+    segment+=1
+  return result
+ source=[[0]*13 for _ in range(13)];source[3][4]=8
+ program=synthesize_arc([(source,expected((3,4)))])
+ transfer=[[0]*13 for _ in range(13)];transfer[5][5]=8
+ assert program(transfer)==expected((5,5))

@@ -3919,6 +3919,30 @@ def _draw_full_seven_eight_crosses_with_two_intersections(grid: Grid) -> Grid:
     return result
 
 
+def _draw_two_step_zigzag_rays_from_eight(grid: Grid) -> Grid:
+    if {value for row in grid for value in row} != {0, 8}:
+        raise SolverError("ARC two-step zigzag requires colors zero and eight")
+    markers = [(row, col) for row, values in enumerate(grid) for col, value in enumerate(values) if value == 8]
+    if len(markers) != 1:
+        raise SolverError("ARC two-step zigzag requires one anchor")
+    height, width = len(grid), len(grid[0])
+    result = [row[:] for row in grid]
+    for directions in (((-1, 0), (0, 1)), ((1, 0), (0, -1))):
+        row, col = markers[0]
+        segment = 0
+        stopped = False
+        while not stopped:
+            dr, dc = directions[segment % 2]
+            for _ in range(2):
+                row, col = row + dr, col + dc
+                if not (0 <= row < height and 0 <= col < width):
+                    stopped = True
+                    break
+                result[row][col] = 5
+            segment += 1
+    return result
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -5432,6 +5456,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _compact_each_column_downward)
     bases.insert(0, _remove_eight_neighbor_isolated_cells)
     bases.insert(0, _draw_full_seven_eight_crosses_with_two_intersections)
+    bases.insert(0, _draw_two_step_zigzag_rays_from_eight)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:
