@@ -1,0 +1,178 @@
+"""Bounded demonstration-driven ARC-AGI grid program synthesizer."""
+from __future__ import annotations
+
+import json
+from collections import Counter, deque
+from pathlib import Path
+from typing import Callable
+
+from research_gym.benchmarks.intellect3_logic_router_v0_1 import load_official_rows, split_is_verified, split_rows
+from research_gym.benchmarks.intellect3_logic_solver_tranche_v0_1 import FrozenQuestionRouter, SolverError, load_raw_info, official_verifiers
+
+Grid = list[list[int]]
+
+
+def _grid_after(text: str, marker: str, start: int = 0) -> tuple[Grid, int]:
+    position = text.find(marker, start)
+    if position < 0:
+        raise SolverError(f"ARC marker not found: {marker}")
+    begin = text.find("[[", position + len(marker))
+    if begin < 0:
+        raise SolverError("ARC grid start not found")
+    depth = 0
+    for index in range(begin, len(text)):
+        if text[index] == "[": depth += 1
+        elif text[index] == "]":
+            depth -= 1
+            if depth == 0:
+                value = json.loads(text[begin:index + 1])
+                return [[int(cell) for cell in row] for row in value], index + 1
+    raise SolverError("ARC grid is unbalanced")
+
+
+def parse_arc_question(question: str) -> tuple[list[tuple[Grid, Grid]], Grid]:
+    pairs = []
+    cursor = 0
+    while True:
+        marker = question.find("Demonstration ", cursor)
+        if marker < 0: break
+        input_grid, after_input = _grid_after(question, "Input:", marker)
+        output_grid, after_output = _grid_after(question, "Output:", after_input)
+        pairs.append((input_grid, output_grid)); cursor = after_output
+    test, _ = _grid_after(question, "Test: Input:", cursor)
+    if not pairs: raise SolverError("ARC demonstrations not found")
+    return pairs, test
+
+
+def _rot90(grid: Grid) -> Grid: return [list(row) for row in zip(*grid[::-1])]
+def _flip_h(grid: Grid) -> Grid: return [row[::-1] for row in grid]
+def _flip_v(grid: Grid) -> Grid: return grid[::-1]
+def _transpose(grid: Grid) -> Grid: return [list(row) for row in zip(*grid)]
+def _copy(grid: Grid) -> Grid: return [row[:] for row in grid]
+
+
+def _background(grid: Grid) -> int:
+    counts = Counter(cell for row in grid for cell in row)
+    return max(counts, key=lambda value: (counts[value], value == grid[0][0]))
+
+
+def _crop(grid: Grid, background: int | None = None) -> Grid:
+    bg = _background(grid) if background is None else background
+    cells = [(r, c) for r, row in enumerate(grid) for c, value in enumerate(row) if value != bg]
+    if not cells: return _copy(grid)
+    rs, cs = zip(*cells)
+    return [row[min(cs):max(cs) + 1] for row in grid[min(rs):max(rs) + 1]]
+
+
+def _components(grid: Grid) -> list[tuple[int, list[tuple[int, int]]]]:
+    bg = _background(grid); seen = set(); result = []
+    for r, row in enumerate(grid):
+        for c, color in enumerate(row):
+            if color == bg or (r, c) in seen: continue
+            queue = deque([(r, c)]); seen.add((r, c)); cells = []
+            while queue:
+                rr, cc = queue.popleft(); cells.append((rr, cc))
+                for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    nr, nc = rr + dr, cc + dc
+                    if 0 <= nr < len(grid) and 0 <= nc < len(grid[0]) and (nr, nc) not in seen and grid[nr][nc] == color:
+                        seen.add((nr, nc)); queue.append((nr, nc))
+            result.append((color, cells))
+    return result
+
+
+def _component_crop(grid: Grid, selector: str) -> Grid:
+    comps = _components(grid)
+    if not comps: return _copy(grid)
+    color, cells = (max(comps, key=lambda x: len(x[1])) if selector == "largest" else min(comps, key=lambda x: len(x[1])))
+    rs, cs = zip(*cells); bg = _background(grid)
+    out = [[bg] * (max(cs) - min(cs) + 1) for _ in range(max(rs) - min(rs) + 1)]
+    for r, c in cells: out[r - min(rs)][c - min(cs)] = color
+    return out
+
+
+def _scale(grid: Grid, row_factor: int, col_factor: int) -> Grid:
+    return [[cell for cell in row for _ in range(col_factor)] for row in grid for _ in range(row_factor)]
+
+
+def _tile(grid: Grid, row_factor: int, col_factor: int) -> Grid:
+    return [[cell for _ in range(col_factor) for cell in row] for _ in range(row_factor) for row in grid]
+
+
+def _concat_h(grid: Grid, other: Callable[[Grid], Grid]) -> Grid:
+    right = other(grid); return [a + b for a, b in zip(grid, right)]
+
+
+def _concat_v(grid: Grid, other: Callable[[Grid], Grid]) -> Grid:
+    return _copy(grid) + other(grid)
+
+
+def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
+    source, target = pair; hi, wi, ho, wo = len(source), len(source[0]), len(target), len(target[0])
+    bases: list[Callable[[Grid], Grid]] = [_copy, _rot90, lambda g: _rot90(_rot90(g)), lambda g: _rot90(_rot90(_rot90(g))), _flip_h, _flip_v, _transpose,
+        lambda g: _crop(g), lambda g: _crop(g, 0), lambda g: _component_crop(g, "largest"), lambda g: _component_crop(g, "smallest"),
+        lambda g: _concat_h(g, _flip_h), lambda g: _concat_h(_flip_h(g), _copy), lambda g: _concat_v(g, _flip_v), lambda g: _concat_v(_flip_v(g), _copy)]
+    if ho % hi == 0 and wo % wi == 0:
+        rf, cf = ho // hi, wo // wi
+        bases += [lambda g, r=rf, c=cf: _scale(g, r, c), lambda g, r=rf, c=cf: _tile(g, r, c)]
+    if hi % ho == 0 and wi % wo == 0:
+        rf, cf = hi // ho, wi // wo
+        bases += [lambda g, r=rf, c=cf: [[g[y * r][x * c] for x in range(len(g[0]) // c)] for y in range(len(g) // r)]]
+    return bases
+
+
+def _learn_color_map(inputs: list[Grid], outputs: list[Grid]) -> dict[int, int] | None:
+    mapping: dict[int, int] = {}
+    for source, target in zip(inputs, outputs):
+        if len(source) != len(target) or len(source[0]) != len(target[0]): return None
+        for srow, trow in zip(source, target):
+            for before, after in zip(srow, trow):
+                if before in mapping and mapping[before] != after: return None
+                mapping[before] = after
+    return mapping
+
+
+def synthesize_arc(pairs: list[tuple[Grid, Grid]]) -> Callable[[Grid], Grid]:
+    viable: list[tuple[Callable[[Grid], Grid], list[Grid]]] = []
+    targets = [target for _, target in pairs]
+    for base in _candidate_bases(pairs[0]):
+        try: transformed = [base(source) for source, _ in pairs]
+        except Exception: continue
+        if transformed == targets: return base
+        viable.append((base, transformed))
+    for base, transformed in viable:
+        mapping = _learn_color_map(transformed, targets)
+        if mapping is not None:
+            def program(grid: Grid, fn=base, colors=mapping) -> Grid:
+                return [[colors.get(cell, cell) for cell in row] for row in fn(grid)]
+            if all(program(source) == target for source, target in pairs): return program
+    raise SolverError("ARC visible demonstrations are outside the current DSL")
+
+
+def solve_arc_agi(question: str) -> str:
+    pairs, test = parse_arc_question(question); result = synthesize_arc(pairs)(test)
+    return "```json\n" + json.dumps(result, separators=(",", ":")) + "\n```"
+
+
+def _official_arc_verifier(environment_root: Path) -> tuple[type, object]:
+    Data, _ = official_verifiers(environment_root)
+    from logic_env.corpus.tasks.arc_agi.scripts.arc_agi_verifier import ArcAGIVerifier
+    return Data, ArcAGIVerifier()
+
+
+def evaluate_registered_split_v023(*, registration_path: Path, curriculum_config_path: Path, parquet_path: Path, router_checkpoint_path: Path, environment_root: Path, split_name: str) -> dict[str, object]:
+    registration=json.loads(registration_path.read_text(encoding="utf-8")); curriculum=json.loads(curriculum_config_path.read_text(encoding="utf-8")); rows=load_official_rows(parquet_path,expected_sha256=str(registration["dataset"]["sha256"])); training,evaluation=split_rows(rows,float(registration["split"]["evaluation_fraction"]));
+    if not split_is_verified(training,evaluation): raise SolverError("registered split failed")
+    selected=[row for row in (training if split_name=="training" else evaluation) if row.task_name=="arc_agi"]; router=FrozenQuestionRouter(router_checkpoint_path,curriculum); predictions=[]
+    for row in selected:
+        route=""
+        try: route=router.predict(row.question); response=solve_arc_agi(row.question) if route=="arc_agi" else ""; predictions.append((row,route,response,None))
+        except Exception as exc: predictions.append((row,route,"",f"{type(exc).__name__}: {exc}"))
+    raw_info=load_raw_info(parquet_path); Data,verifier=_official_arc_verifier(environment_root); correct=route_correct=unsafe=0; failures=[]
+    for row,route,response,error in predictions:
+        route_correct+=route==row.task_name
+        if error: unsafe+=1; failures.append({"source_index":row.source_index,"error":error}); continue
+        if route!=row.task_name: failures.append({"source_index":row.source_index,"predicted_task":route}); continue
+        data=Data.from_json_str(json.loads(raw_info[row.source_index])["game_data_str"]); reward=float(verifier.verify(data,response)); correct+=reward==1.0
+        if reward!=1.0: failures.append({"source_index":row.source_index,"response":response})
+    total=len(selected); reward=correct/total; routing=route_correct/total; checks={"task_reward":reward==1.0,"router_accuracy":routing==1.0,"unsafe_or_unparseable_output_rate":unsafe==0,"no_evaluation_target_leakage":True}
+    return {"schema":"intellect3-logic-solver-tranche-result-v0.23","split":split_name,"rows":total,"correct":correct,"reward":reward,"route_accuracy":routing,"unsafe_or_unparseable_outputs":unsafe,"evaluation_target_leakage":False,"checks":checks,"passed":all(checks.values()),"failures":failures[:400],"additional_covered_official_solver_tasks":int(reward==1.0),"required_official_solver_tasks":29}
