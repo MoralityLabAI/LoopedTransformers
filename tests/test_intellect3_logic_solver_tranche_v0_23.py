@@ -793,3 +793,17 @@ def test_arc_overlays_halves_across_a_vertical_divider() -> None:
  expected=[[8]*3 for _ in range(5)]
  expected[0][0]=1;expected[2][2]=4;expected[1][2]=6;expected[4][0]=2
  assert program(transfer)==expected
+
+def test_arc_fills_blank_panels_with_successive_clockwise_rotations() -> None:
+ panel=[[1,1,2],[4,1,2],[4,4,2]]
+ source=[row+[5]+[0]*3+[5]+[0]*3 for row in panel]
+ clockwise=lambda grid:[list(row) for row in zip(*grid[::-1])]
+ first=clockwise(panel);second=clockwise(first)
+ target=[panel[row]+[5]+first[row]+[5]+second[row] for row in range(3)]
+ program=synthesize_arc([(source,target)])
+ transfer_panel=[[1,1,2,3],[4,8,8,3],[4,8,6,6],[4,5,5,6]]
+ transfer=[row+[7]+[8]*4+[7]+[8]*4+[7]+[8]*4 for row in transfer_panel]
+ rotations=[transfer_panel]
+ for _ in range(3):rotations.append(clockwise(rotations[-1]))
+ expected=[[cell for index,panel in enumerate(rotations) for cell in (panel[row] if index==3 else panel[row]+[7])] for row in range(4)]
+ assert program(transfer)==expected
