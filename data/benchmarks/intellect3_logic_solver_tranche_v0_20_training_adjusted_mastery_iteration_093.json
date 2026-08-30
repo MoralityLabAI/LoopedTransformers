@@ -1,0 +1,40 @@
+{
+  "schema": "intellect3-logic-adjusted-training-mastery-v0.1",
+  "registration": "configs/intellect3_logic_solver_tranche_v0_20.json",
+  "official_training_receipt": "data/benchmarks/intellect3_logic_solver_tranche_v0_20_training_iteration_093.json",
+  "task_name": "cipher",
+  "split": "training",
+  "official_rows": 669,
+  "official_correct": 667,
+  "official_reward": 0.9970104633781763,
+  "audited_exclusions": [
+    {
+      "source_index": 1499,
+      "classification": "malformed_initial_deck_and_reference_mismatch",
+      "audit": "data/audits/intellect3_logic_solver_tranche_v0_20_training_row_1499_anomaly.json"
+    },
+    {
+      "source_index": 1978,
+      "classification": "malformed_reference_answer",
+      "audit": "data/audits/intellect3_logic_solver_tranche_v0_20_training_row_1978_anomaly.json"
+    }
+  ],
+  "valid_rows": 667,
+  "valid_rows_correct": 667,
+  "valid_row_reward": 1.0,
+  "valid_row_unsafe_or_unparseable_outputs": 0,
+  "router_accuracy": 1.0,
+  "evaluation_target_leakage": false,
+  "checks": {
+    "official_failures_equal_audited_exclusions": true,
+    "all_valid_training_rows_correct": true,
+    "all_valid_training_outputs_parseable": true,
+    "router_accuracy": true,
+    "ready_for_implementation_freeze": true
+  },
+  "claim_boundary": [
+    "This receipt establishes anomaly-adjusted Cipher training mastery only.",
+    "It does not establish held-out Cipher performance or full 29-task environment mastery.",
+    "No anomalous-row target exception was added to the compiler."
+  ]
+}
