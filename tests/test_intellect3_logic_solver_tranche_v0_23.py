@@ -1196,3 +1196,11 @@ def test_arc_extends_zero_defects_across_color_bands() -> None:
   for row in range(top,bottom+1):
    for col in cols: wanted[row][col]=0
  assert program(transfer)==wanted
+
+def test_arc_paints_five_masks_from_the_row_legend() -> None:
+ source=[[0,0,0,0,0],[1,0,5,5,0],[2,0,5,0,5],[1,0,0,5,5]]
+ expected=[[0,0,0,0,0],[1,0,1,1,0],[2,0,2,0,2],[1,0,0,1,1]]
+ program=synthesize_arc([(source,expected)])
+ transfer=[[1,0,5,5,0,0],[8,0,5,0,5,0],[7,0,0,5,5,5],[8,0,5,5,5,0]]
+ wanted=[[1,0,1,1,0,0],[8,0,8,0,8,0],[7,0,0,7,7,7],[8,0,8,8,8,0]]
+ assert program(transfer)==wanted

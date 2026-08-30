@@ -2536,6 +2536,22 @@ def _extend_zero_defects_across_color_bands(grid: Grid) -> Grid:
     return result
 
 
+def _paint_fives_by_row_legend(grid: Grid) -> Grid:
+    rows_with_mask = [row for row, values in enumerate(grid) if 5 in values]
+    if not rows_with_mask:
+        raise SolverError("ARC row-legend mask is absent")
+    labels = {grid[row][0] for row in rows_with_mask}
+    if 0 in labels or 5 in labels or len(labels) < 2:
+        raise SolverError("ARC row-legend labels are missing or ambiguous")
+    if any(value not in {0, 5, grid[row][0]} for row, values in enumerate(grid) for value in values):
+        raise SolverError("ARC row-legend grid contains an unsupported color")
+    result = [row[:] for row in grid]
+    for row in rows_with_mask:
+        label = grid[row][0]
+        result[row] = [label if value == 5 else value for value in grid[row]]
+    return result
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -3953,6 +3969,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _hollow_solid_monochrome_rectangles)
     bases.insert(0, _extract_panel_with_most_twos)
     bases.insert(0, _extend_zero_defects_across_color_bands)
+    bases.insert(0, _paint_fives_by_row_legend)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:
