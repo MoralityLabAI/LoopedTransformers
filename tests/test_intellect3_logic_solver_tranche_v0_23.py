@@ -669,3 +669,13 @@ def test_arc_shifts_bottom_rectangles_up_by_own_height() -> None:
  for row in range(4,8):expected[row][2:5]=[3,3,3]
  expected[-2][8:13]=[7]*5
  assert program(test)==expected
+
+def test_arc_extends_unique_center_color_along_both_diagonals() -> None:
+ source=[[4]*5 for _ in range(5)];source[2][2]=1
+ target=[row[:] for row in source]
+ for index in range(5):target[index][index]=1;target[index][4-index]=1
+ program=synthesize_arc([(source,target)])
+ test=[[8]*9 for _ in range(9)];test[4][4]=2
+ expected=[row[:] for row in test]
+ for index in range(9):expected[index][index]=2;expected[index][8-index]=2
+ assert program(test)==expected
