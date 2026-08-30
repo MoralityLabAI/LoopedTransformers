@@ -1708,3 +1708,20 @@ def test_arc_expands_a_three_by_three_motif_as_its_own_block_mask() -> None:
    if motif2[tile_row][tile_col]:
     for row,values in enumerate(motif2): wanted[tile_row*3+row][tile_col*3:tile_col*3+3]=values
  assert program(transfer)==wanted
+
+def test_arc_completes_the_missing_quarter_turn_copy_with_two() -> None:
+ def rotated(cell: tuple[int,int],center_twice: tuple[int,int]) -> tuple[int,int]:
+  row_twice,col_twice=2*cell[0],2*cell[1];center_row_twice,center_col_twice=center_twice
+  return ((center_row_twice+col_twice-center_col_twice)//2,(center_col_twice-row_twice+center_row_twice)//2)
+ def case(seed: set[tuple[int,int]],center_twice: tuple[int,int],missing_turn: int) -> tuple[list[list[int]],list[list[int]]]:
+  turns=[];current=seed
+  for _ in range(4): turns.append(current);current={rotated(cell,center_twice) for cell in current}
+  source_cells=set().union(*(turn for index,turn in enumerate(turns) if index!=missing_turn))
+  completed=set().union(*turns);source=[[0]*10 for _ in range(10)];expected=[[0]*10 for _ in range(10)]
+  for row,col in source_cells: source[row][col]=expected[row][col]=1
+  for row,col in completed-source_cells: expected[row][col]=2
+  return source,expected
+ source,expected=case({(1,3),(1,4),(1,5),(2,4),(2,5),(3,4)},(9,9),3)
+ program=synthesize_arc([(source,expected)])
+ transfer,wanted=case({(1,3),(1,4),(1,5),(1,6),(2,5),(3,5)},(10,10),2)
+ assert program(transfer)==wanted

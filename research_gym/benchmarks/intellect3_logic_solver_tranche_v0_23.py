@@ -3520,6 +3520,57 @@ def _expand_three_by_three_motif_as_self_mask(grid: Grid) -> Grid:
     return result
 
 
+def _complete_missing_quarter_turn_copy_with_two(grid: Grid) -> Grid:
+    if {value for row in grid for value in row} != {0, 1}:
+        raise SolverError("ARC quarter-turn completion requires colors zero and one")
+    height, width = len(grid), len(grid[0])
+    foreground = {(row, col) for row, values in enumerate(grid) for col, value in enumerate(values) if value == 1}
+    candidates: list[set[tuple[int, int]]] = []
+    for center_row_twice in range(2 * height - 1):
+        for center_col_twice in range(2 * width - 1):
+            if (center_row_twice - center_col_twice) % 2:
+                continue
+            orbits: set[frozenset[tuple[int, int]]] = set()
+            valid = True
+            for row, col in foreground:
+                orbit: set[tuple[int, int]] = set()
+                row_twice, col_twice = 2 * row, 2 * col
+                for _ in range(4):
+                    if (
+                        row_twice % 2
+                        or col_twice % 2
+                        or not (0 <= row_twice // 2 < height and 0 <= col_twice // 2 < width)
+                    ):
+                        valid = False
+                        break
+                    orbit.add((row_twice // 2, col_twice // 2))
+                    row_twice, col_twice = (
+                        center_row_twice + col_twice - center_col_twice,
+                        center_col_twice - row_twice + center_row_twice,
+                    )
+                if not valid:
+                    break
+                orbits.add(frozenset(orbit))
+            if not valid:
+                continue
+            missing: set[tuple[int, int]] = set()
+            for orbit in orbits:
+                occupied = len(orbit & foreground)
+                if (len(orbit) < 4 and occupied != len(orbit)) or (len(orbit) == 4 and occupied < 3):
+                    valid = False
+                    break
+                missing.update(orbit - foreground)
+            if valid and missing:
+                candidates.append(missing)
+    unique = {frozenset(missing) for missing in candidates}
+    if len(unique) != 1:
+        raise SolverError("ARC quarter-turn completion center is missing or ambiguous")
+    result = [row[:] for row in grid]
+    for row, col in next(iter(unique)):
+        result[row][col] = 2
+    return result
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -5022,6 +5073,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _surround_twos_with_one_neighborhoods)
     bases.insert(0, _connect_matching_color_pairs_diagonally)
     bases.insert(0, _expand_three_by_three_motif_as_self_mask)
+    bases.insert(0, _complete_missing_quarter_turn_copy_with_two)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:
