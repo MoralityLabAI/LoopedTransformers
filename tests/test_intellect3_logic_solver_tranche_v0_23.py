@@ -259,3 +259,21 @@ def test_arc_intersects_equal_panels_across_separator() -> None:
   [0,1,0],
  ]
  assert program(test)==[[0,2,0],[0,0,2],[0,2,0]]
+
+def test_arc_extends_framed_rectangle_to_detached_marker() -> None:
+ source=[[0]*10 for _ in range(8)]
+ for row in range(2,6):
+  for col in range(1,5):source[row][col]=2 if row in (2,5) or col in (1,4) else 1
+ source[3][8]=8
+ target=[[0]*10 for _ in range(8)]
+ for row in range(2,6):
+  for col in range(1,9):target[row][col]=2 if row in (2,5) or col in (1,8) else 1
+ program=synthesize_arc([(source,target)])
+ test=[[0]*8 for _ in range(10)]
+ for row in range(5,9):
+  for col in range(2,6):test[row][col]=6 if row in (5,8) or col in (2,5) else 4
+ test[1][3]=8
+ expected=[[0]*8 for _ in range(10)]
+ for row in range(1,9):
+  for col in range(2,6):expected[row][col]=6 if row in (1,8) or col in (2,5) else 4
+ assert program(test)==expected

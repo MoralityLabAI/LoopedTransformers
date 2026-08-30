@@ -1040,6 +1040,79 @@ def _intersect_separator_panels(grid: Grid, fill: int) -> Grid:
     return result
 
 
+def _extend_framed_rectangle_to_marker(grid: Grid) -> Grid:
+    background = _background(grid)
+    seen: set[tuple[int, int]] = set()
+    objects: list[list[tuple[int, int]]] = []
+    for start_row, values in enumerate(grid):
+        for start_col, value in enumerate(values):
+            if value == background or (start_row, start_col) in seen:
+                continue
+            queue = deque([(start_row, start_col)])
+            seen.add((start_row, start_col))
+            cells: list[tuple[int, int]] = []
+            while queue:
+                row, col = queue.popleft()
+                cells.append((row, col))
+                for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    nr, nc = row + dr, col + dc
+                    if (
+                        0 <= nr < len(grid)
+                        and 0 <= nc < len(grid[0])
+                        and grid[nr][nc] != background
+                        and (nr, nc) not in seen
+                    ):
+                        seen.add((nr, nc))
+                        queue.append((nr, nc))
+            objects.append(cells)
+    markers = [cells for cells in objects if len(cells) == 1]
+    frames = [cells for cells in objects if len(cells) > 1]
+    if len(markers) != 1 or len(frames) != 1:
+        raise SolverError("ARC framed rectangle and marker are not unique")
+    marker_row, marker_col = markers[0][0]
+    marker_color = grid[marker_row][marker_col]
+    cells = frames[0]
+    rows, cols = zip(*cells)
+    top, bottom, left, right = min(rows), max(rows), min(cols), max(cols)
+    if bottom - top < 2 or right - left < 2 or len(cells) != (bottom - top + 1) * (right - left + 1):
+        raise SolverError("ARC marked object is not a filled rectangle")
+    border = {
+        grid[row][col]
+        for row in range(top, bottom + 1)
+        for col in range(left, right + 1)
+        if row in (top, bottom) or col in (left, right)
+    }
+    interior = {
+        grid[row][col]
+        for row in range(top + 1, bottom)
+        for col in range(left + 1, right)
+    }
+    if len(border) != 1 or len(interior) != 1 or border == interior or marker_color in border | interior:
+        raise SolverError("ARC rectangle does not have a distinct frame, interior, and marker")
+    frame_color, interior_color = next(iter(border)), next(iter(interior))
+    extensions = []
+    if left <= marker_col <= right and marker_row < top:
+        extensions.append((marker_row, bottom, left, right))
+    if left <= marker_col <= right and marker_row > bottom:
+        extensions.append((top, marker_row, left, right))
+    if top <= marker_row <= bottom and marker_col < left:
+        extensions.append((top, bottom, marker_col, right))
+    if top <= marker_row <= bottom and marker_col > right:
+        extensions.append((top, bottom, left, marker_col))
+    if len(extensions) != 1:
+        raise SolverError("ARC rectangle marker has no unique aligned direction")
+    new_top, new_bottom, new_left, new_right = extensions[0]
+    result = _copy(grid)
+    for row in range(new_top, new_bottom + 1):
+        for col in range(new_left, new_right + 1):
+            result[row][col] = (
+                frame_color
+                if row in (new_top, new_bottom) or col in (new_left, new_right)
+                else interior_color
+            )
+    return result
+
+
 def _fill_rectangle_interiors(grid: Grid) -> Grid:
     result = _copy(grid)
     changed = False
@@ -1084,7 +1157,7 @@ def _concat_v(grid: Grid, other: Callable[[Grid], Grid]) -> Grid:
 
 def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     source, target = pair; hi, wi, ho, wo = len(source), len(source[0]), len(target), len(target[0])
-    bases: list[Callable[[Grid], Grid]] = [_fill_rectangle_interiors, _frame_interior, _overlay_separator_quadrants, _summarize_zero_separated_panels, _mirror_uniform_top_prefix_to_bottom, _expand_rows_from_two_color_template, _stamp_reference_at_marker_pairs, _complete_learned_three_cell_lines, _tile_colored_pattern_with_mask, _project_two_by_two_seed_outward, _shift_objects_right_with_anchors, _repeat_foreground_band_vertically, _extend_marked_rectangle_beams, _framed_center, _region_with_most_markers, _symmetric_component_crop, _copy, _rot90, lambda g: _rot90(_rot90(g)), lambda g: _rot90(_rot90(_rot90(g))), _flip_h, _flip_v, _transpose,
+    bases: list[Callable[[Grid], Grid]] = [_fill_rectangle_interiors, _frame_interior, _overlay_separator_quadrants, _summarize_zero_separated_panels, _mirror_uniform_top_prefix_to_bottom, _expand_rows_from_two_color_template, _stamp_reference_at_marker_pairs, _complete_learned_three_cell_lines, _tile_colored_pattern_with_mask, _project_two_by_two_seed_outward, _shift_objects_right_with_anchors, _repeat_foreground_band_vertically, _extend_framed_rectangle_to_marker, _extend_marked_rectangle_beams, _framed_center, _region_with_most_markers, _symmetric_component_crop, _copy, _rot90, lambda g: _rot90(_rot90(g)), lambda g: _rot90(_rot90(_rot90(g))), _flip_h, _flip_v, _transpose,
         lambda g: _crop(g), lambda g: _crop(g, 0), lambda g: _component_crop(g, "largest"), lambda g: _component_crop(g, "smallest"),
         lambda g: _concat_h(g, _flip_h), lambda g: [left + right for left, right in zip(_flip_h(g), g)], lambda g: _concat_v(g, _flip_v), lambda g: _flip_v(g) + _copy(g)]
     try:
