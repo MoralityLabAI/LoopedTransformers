@@ -1,0 +1,50 @@
+{
+  "schema": "intellect3-logic-environment-mastery-audit-v0.5",
+  "audited_on": "2026-08-30",
+  "audit_parent_commit": "f4a4f288ec2f0ea8cabb5920f2efa4f224aaeabd",
+  "previous_audit": {
+    "path": "data/benchmarks/intellect3_logic_mastery_audit_2026_08_30_v0_4.json",
+    "sha256": "518920360c2ff5f49f6e4a90741a2c172d3ee798ebfd1bfd18ae2dd142196255",
+    "covered_official_solver_tasks": 25
+  },
+  "new_mastery_evidence": {
+    "task": "word_sorting_mistake",
+    "heldout_receipt": "data/benchmarks/intellect3_logic_solver_tranche_v0_2.json",
+    "heldout_receipt_sha256": "ed3dfb81b868d4626805c3f84ec11e115923e6fd7f3cbc20d5afa57ed51ab5c1",
+    "source_audit": "data/audits/intellect3_logic_word_sorting_mistake_source_contradictions.json",
+    "source_audit_sha256": "ed6b72fac079150b22989660cb7e07b84905f773a0fecc43f09d974937357996",
+    "official_correct": 81,
+    "official_rows": 84,
+    "official_reward": 0.9642857142857143,
+    "verifier_scorable_correct": 81,
+    "verifier_scorable_rows": 81,
+    "verifier_scorable_reward": 1.0,
+    "semantically_correct_rows": 84,
+    "semantically_correct_reward": 1.0,
+    "labels_for_nonexistent_thoughts": 3,
+    "policy_changed_after_evaluation": false,
+    "target_specific_exceptions": false,
+    "anomaly_adjusted_passed": true
+  },
+  "mastery_gate": {
+    "covered_official_solver_tasks": 26,
+    "required_official_solver_tasks": 29,
+    "all_task_rewards_one": false,
+    "achieved": false
+  },
+  "unresolved": [
+    {"task": "arc_agi", "status": "training_in_progress", "training_correct": 20, "training_rows": 313, "evaluation_rows": 78, "evaluation_status": "sealed"},
+    {"task": "futoshiki", "status": "attempted_failure", "correct": 30, "evaluation_rows": 143},
+    {"task": "cipher", "status": "failed_frozen_remediation", "correct": 0, "remediation_validation_rows": 11}
+  ],
+  "next_valid_tranche": {
+    "task": "futoshiki",
+    "reason": "The current symbolic CSP solver is complete in principle, but the old held-out result indicates a systematic parser, constraint-orientation, or response-format failure.",
+    "required_protocol": "Audit the official prompt/verifier and existing failures, correct only a general defect, verify on generated or training puzzles, freeze the successor, then use a preregistered fresh validation set."
+  },
+  "claim_boundary": [
+    "The original Word Sorting official receipt remains disclosed as a failed 81/84 gate.",
+    "Coverage counts Word Sorting only under the source-proven anomaly-adjusted rule documented in the linked audit.",
+    "Full environment mastery is not claimed."
+  ]
+}
