@@ -1254,3 +1254,26 @@ def test_arc_recolors_all_shapes_matching_a_closed_frame_exemplar() -> None:
    if value==1 and (row,col) not in {(12,10),(12,11),(12,12),(12,13)}: expected[row][col]=2
  program=synthesize_arc([(source,expected)])
  assert program(source)==expected
+
+def test_arc_connects_overlapping_rectangle_rows_with_nine() -> None:
+ source=[[0]*10 for _ in range(10)]
+ for top,bottom,left,right in [(2,4,0,2),(3,7,7,8),(6,9,3,4)]:
+  for row in range(top,bottom+1):
+   for col in range(left,right+1): source[row][col]=2
+ expected=[row[:] for row in source]
+ for row in range(3,5):
+  for col in range(3,7): expected[row][col]=9
+ for row in range(6,8):
+  for col in range(5,7): expected[row][col]=9
+ program=synthesize_arc([(source,expected)])
+ transfer=[[0]*10 for _ in range(10)]
+ for top,bottom,left,right in [(0,1,0,2),(1,3,6,9),(3,7,1,3),(5,6,5,8)]:
+  for row in range(top,bottom+1):
+   for col in range(left,right+1): transfer[row][col]=2
+ wanted=[row[:] for row in transfer]
+ for row in [1]:
+  for col in range(3,6): wanted[row][col]=9
+ for row in [3]:
+  for col in range(4,6): wanted[row][col]=9
+ for row in [5,6]: wanted[row][4]=9
+ assert program(transfer)==wanted

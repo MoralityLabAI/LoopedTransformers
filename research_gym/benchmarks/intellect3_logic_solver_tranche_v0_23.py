@@ -2671,6 +2671,84 @@ def _recolor_all_shapes_matching_closed_frame_exemplar(grid: Grid) -> Grid:
     return result
 
 
+def _connect_overlapping_rectangle_rows_with_nine(grid: Grid) -> Grid:
+    background = 0
+    if {value for row in grid for value in row} != {0, 2}:
+        raise SolverError("ARC rectangle connectors require color-two rectangles")
+    rectangles: list[tuple[int, int, int, int]] = []
+    seen: set[tuple[int, int]] = set()
+    components: list[list[tuple[int, int]]] = []
+    for start_row, values in enumerate(grid):
+        for start_col, value in enumerate(values):
+            if value != 2 or (start_row, start_col) in seen:
+                continue
+            queue = deque([(start_row, start_col)])
+            seen.add((start_row, start_col))
+            cells: list[tuple[int, int]] = []
+            while queue:
+                row, col = queue.popleft()
+                cells.append((row, col))
+                for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    next_row, next_col = row + dr, col + dc
+                    if (
+                        0 <= next_row < len(grid)
+                        and 0 <= next_col < len(grid[0])
+                        and grid[next_row][next_col] == 2
+                        and (next_row, next_col) not in seen
+                    ):
+                        seen.add((next_row, next_col))
+                        queue.append((next_row, next_col))
+            components.append(cells)
+    for cells in components:
+        rows = [row for row, _ in cells]
+        cols = [col for _, col in cells]
+        top, bottom, left, right = min(rows), max(rows), min(cols), max(cols)
+        rectangle = {(row, col) for row in range(top, bottom + 1) for col in range(left, right + 1)}
+        if set(cells) != rectangle:
+            raise SolverError("ARC color-two component is not a solid rectangle")
+        rectangles.append((top, bottom, left, right))
+    if len(rectangles) < 2:
+        raise SolverError("ARC rectangle connector requires multiple rectangles")
+    result = [row[:] for row in grid]
+    changed = False
+    ordered = sorted(rectangles)
+    for index, current in enumerate(ordered[1:], 1):
+        top, bottom, left, right = current
+        candidates: list[tuple[int, tuple[int, int, int, int]]] = []
+        for previous in ordered[:index]:
+            previous_top, previous_bottom, previous_left, previous_right = previous
+            if previous_bottom < top:
+                continue
+            if previous_right < left:
+                gap = left - previous_right - 1
+            elif right < previous_left:
+                gap = previous_left - right - 1
+            else:
+                continue
+            candidates.append((gap, previous))
+        if not candidates:
+            continue
+        minimum_gap = min(gap for gap, _ in candidates)
+        nearest = [previous for gap, previous in candidates if gap == minimum_gap]
+        if len(nearest) != 1:
+            raise SolverError("ARC rectangle has ambiguous nearest active neighbor")
+        previous_top, previous_bottom, previous_left, previous_right = nearest[0]
+        connector_left, connector_right = (
+            (previous_right + 1, left - 1)
+            if previous_right < left
+            else (right + 1, previous_left - 1)
+        )
+        for row in range(top, min(bottom, previous_bottom) + 1):
+            for col in range(connector_left, connector_right + 1):
+                if grid[row][col] != background:
+                    raise SolverError("ARC rectangle connector is obstructed")
+                result[row][col] = 9
+                changed = True
+    if not changed:
+        raise SolverError("ARC rectangles have no overlapping rows to connect")
+    return result
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -4092,6 +4170,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _fill_enclosed_square_zero_holes_with_two)
     bases.insert(0, _frame_singletons_by_color_code)
     bases.insert(0, _recolor_all_shapes_matching_closed_frame_exemplar)
+    bases.insert(0, _connect_overlapping_rectangle_rows_with_nine)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:
