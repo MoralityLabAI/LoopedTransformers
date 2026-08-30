@@ -1122,3 +1122,14 @@ def test_arc_decorates_opposite_color_corner_markers_and_connects_them() -> None
  assert program(transfer)==wanted
  assert [wanted[4][col] for col in range(4,11)]==[5,0,5,0,5,0,5]
  assert [wanted[row][2] for row in range(6,14)]==[5,0,5,0,0,5,0,5]
+
+def test_arc_classifies_whether_eight_connects_two_two_by_two_blocks() -> None:
+ positive=[[0]*8 for _ in range(6)]
+ negative=[[0]*8 for _ in range(6)]
+ for grid in (positive,negative):
+  for row,col in [(1,0),(1,1),(2,0),(2,1),(3,6),(3,7),(4,6),(4,7)]: grid[row][col]=2
+ for row,col in [(2,2),(2,3),(2,4),(2,5),(3,5)]: positive[row][col]=8
+ for row,col in [(0,1),(0,2),(4,4),(4,5)]: negative[row][col]=8
+ program=synthesize_arc([(positive,[[8]]),(negative,[[0]])])
+ transfer=[[2,2,8,8,0,8],[2,2,0,8,0,0],[8,8,0,0,0,8],[0,8,8,8,0,0],[8,0,8,0,0,8],[0,0,8,2,2,0],[8,0,0,2,2,0],[0,8,0,0,0,8]]
+ assert program(transfer)==[[8]]

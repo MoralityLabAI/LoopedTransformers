@@ -2379,6 +2379,38 @@ def _decorate_opposite_color_corner_markers(grid: Grid) -> Grid:
     return result
 
 
+def _classify_eight_bridge_between_two_blocks(grid: Grid) -> Grid:
+    background = _background(grid)
+    if {value for row in grid for value in row} != {background, 2, 8}:
+        raise SolverError("ARC bridge classifier requires colors two and eight")
+    blocks: list[set[tuple[int, int]]] = []
+    eight_components: list[set[tuple[int, int]]] = []
+    for color, cells in _components(grid):
+        cell_set = set(cells)
+        if color == 2:
+            rows = {row for row, _ in cells}
+            cols = {col for _, col in cells}
+            if len(cells) != 4 or len(rows) != 2 or len(cols) != 2 or cell_set != {(r, c) for r in rows for c in cols}:
+                raise SolverError("ARC color-two object is not a solid two-by-two block")
+            blocks.append(cell_set)
+        elif color == 8:
+            eight_components.append(cell_set)
+        else:
+            raise SolverError("ARC bridge classifier has an unsupported foreground color")
+    if len(blocks) != 2 or not eight_components:
+        raise SolverError("ARC bridge classifier requires exactly two blocks and an eight path")
+
+    def touches(component: set[tuple[int, int]], block: set[tuple[int, int]]) -> bool:
+        return any(
+            (row + dr, col + dc) in block
+            for row, col in component
+            for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1))
+        )
+
+    bridged = any(all(touches(component, block) for block in blocks) for component in eight_components)
+    return [[8 if bridged else 0]]
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -3791,6 +3823,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _compress_ragged_bands_to_ordered_palette)
     bases.insert(0, _fill_interiors_of_four_corner_rectangles)
     bases.insert(0, _decorate_opposite_color_corner_markers)
+    bases.insert(0, _classify_eight_bridge_between_two_blocks)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:
