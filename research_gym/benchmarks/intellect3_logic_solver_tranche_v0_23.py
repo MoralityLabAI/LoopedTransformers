@@ -3733,6 +3733,89 @@ def _expand_vertical_seven_line_as_alternating_triangle(grid: Grid) -> Grid:
     return result
 
 
+def _propagate_glyph_annotations_from_unique_exemplar(grid: Grid) -> Grid:
+    if {value for row in grid for value in row} != {0, 1, 2, 3, 4}:
+        raise SolverError("ARC glyph annotation transfer requires colors zero through four")
+    height, width = len(grid), len(grid[0])
+    unseen = {(row, col) for row in range(height) for col in range(width) if grid[row][col] != 0}
+    components: list[set[tuple[int, int]]] = []
+    while unseen:
+        start = next(iter(unseen))
+        unseen.remove(start)
+        component = {start}
+        queue = deque([start])
+        while queue:
+            row, col = queue.popleft()
+            for dr in (-1, 0, 1):
+                for dc in (-1, 0, 1):
+                    neighbor = (row + dr, col + dc)
+                    if (dr or dc) and neighbor in unseen:
+                        unseen.remove(neighbor)
+                        component.add(neighbor)
+                        queue.append(neighbor)
+        components.append(component)
+    if len(components) < 3 or any(sum(grid[row][col] == 2 for row, col in component) != 1 for component in components):
+        raise SolverError("ARC annotation glyphs require one two anchor each")
+    exemplars = [component for component in components if any(grid[row][col] in (1, 3) for row, col in component)]
+    if len(exemplars) != 1:
+        raise SolverError("ARC annotation exemplar is missing or ambiguous")
+    exemplar = exemplars[0]
+    annotations = {(row, col): grid[row][col] for row, col in exemplar if grid[row][col] in (1, 3)}
+    if {value for value in annotations.values()} != {1, 3}:
+        raise SolverError("ARC annotation exemplar requires both annotation colors")
+    exemplar_structure = {(row, col): grid[row][col] for row, col in exemplar if grid[row][col] in (2, 4)}
+
+    transforms = (
+        lambda row, col: (row, col),
+        lambda row, col: (row, -col),
+        lambda row, col: (-row, col),
+        lambda row, col: (-row, -col),
+        lambda row, col: (col, row),
+        lambda row, col: (col, -row),
+        lambda row, col: (-col, row),
+        lambda row, col: (-col, -row),
+    )
+
+    result = [row[:] for row in grid]
+    for component in components:
+        if component is exemplar:
+            continue
+        if any(grid[row][col] in (1, 3) for row, col in component):
+            raise SolverError("ARC target glyph is already annotated")
+        target_structure = {(row, col): grid[row][col] for row, col in component}
+        target_top = min(row for row, _ in target_structure)
+        target_left = min(col for _, col in target_structure)
+        normalized_target = {(row - target_top, col - target_left): value for (row, col), value in target_structure.items()}
+        candidate_annotations: set[frozenset[tuple[tuple[int, int], int]]] = set()
+        for transform in transforms:
+            transformed_structure = {transform(row, col): value for (row, col), value in exemplar_structure.items()}
+            transformed_top = min(row for row, _ in transformed_structure)
+            transformed_left = min(col for _, col in transformed_structure)
+            normalized = {
+                (row - transformed_top, col - transformed_left): value
+                for (row, col), value in transformed_structure.items()
+            }
+            if normalized != normalized_target:
+                continue
+            mapped = frozenset(
+                (
+                    (
+                        transform(row, col)[0] - transformed_top + target_top,
+                        transform(row, col)[1] - transformed_left + target_left,
+                    ),
+                    value,
+                )
+                for (row, col), value in annotations.items()
+            )
+            if all(0 <= row < height and 0 <= col < width and grid[row][col] in (0, value) for ((row, col), value) in mapped):
+                candidate_annotations.add(mapped)
+        if len(candidate_annotations) != 1:
+            raise SolverError("ARC target glyph orientation is missing or ambiguous")
+        for (row, col), value in next(iter(candidate_annotations)):
+            result[row][col] = value
+    return result
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -5241,6 +5324,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _slide_three_object_to_two_rail_and_cap_with_eight)
     bases.insert(0, _select_unique_hollow_rectangle_color)
     bases.insert(0, _expand_vertical_seven_line_as_alternating_triangle)
+    bases.insert(0, _propagate_glyph_annotations_from_unique_exemplar)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:

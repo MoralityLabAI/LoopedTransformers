@@ -1818,3 +1818,20 @@ def test_arc_expands_a_vertical_seven_line_as_an_alternating_triangle() -> None:
   radius=6-row
   for col in range(max(0,5-radius),min(9,5+radius+1)): wanted[row][col]=7 if abs(col-5)%2==0 else 8
  assert program(transfer)==wanted
+
+def test_arc_propagates_glyph_annotations_from_a_unique_exemplar() -> None:
+ structure={(1,0):4,(1,1):4,(2,0):4,(2,2):4,(3,1):4,(3,2):4,(1,2):2}
+ annotations={(0,0):1,(0,1):3,(2,3):3,(3,3):1}
+ transforms=[lambda r,c:(r,c),lambda r,c:(r,-c),lambda r,c:(-r,-c),lambda r,c:(c,r),lambda r,c:(-c,r)]
+ def place(canvas: list[list[int]],offset: tuple[int,int],kind: int,annotate: bool) -> None:
+  transformed={transforms[kind](row,col):value for (row,col),value in structure.items()};top=min(row for row,_ in transformed);left=min(col for _,col in transformed)
+  for (row,col),value in transformed.items(): canvas[offset[0]+row-top][offset[1]+col-left]=value
+  if annotate:
+   for (row,col),value in annotations.items():
+    mapped=transforms[kind](row,col);canvas[offset[0]+mapped[0]-top][offset[1]+mapped[1]-left]=value
+ source=[[0]*18 for _ in range(14)];expected=[[0]*18 for _ in range(14)]
+ for canvas in (source,expected): place(canvas,(1,1),0,True);place(canvas,(1,10),1,canvas is expected);place(canvas,(8,3),2,canvas is expected)
+ program=synthesize_arc([(source,expected)])
+ transfer=[[0]*18 for _ in range(15)];wanted=[[0]*18 for _ in range(15)]
+ for canvas in (transfer,wanted): place(canvas,(1,2),3,True);place(canvas,(2,11),0,canvas is wanted);place(canvas,(9,7),4,canvas is wanted)
+ assert program(transfer)==wanted
