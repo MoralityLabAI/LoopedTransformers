@@ -1,0 +1,48 @@
+{
+  "schema": "intellect3-logic-contamination-adjusted-evaluation-v0.1",
+  "registration": "configs/intellect3_logic_solver_tranche_v0_20.json",
+  "freeze_manifest": "configs/intellect3_logic_solver_tranche_v0_20_freeze.json",
+  "freeze_commit": "e959cf776c701aa8987c6f9e60e8d5aba9e765e4",
+  "raw_receipt": "data/benchmarks/intellect3_logic_solver_tranche_v0_20_evaluation_frozen_e959cf7.json",
+  "raw_receipt_sha256": "5e8727523c95f4d198e5b333b97434fbeab51504af59e705609421dbc02c908e",
+  "split": "evaluation",
+  "sealed_status": "partially_contaminated_before_freeze",
+  "contamination_audit": "data/audits/intellect3_logic_solver_tranche_v0_20_evaluation_contamination.json",
+  "overall": {
+    "rows": 167,
+    "correct": 104,
+    "failures": 63,
+    "reward": 0.6227544910179641,
+    "unsafe_or_unparseable_outputs": 47,
+    "router_accuracy": 1.0
+  },
+  "contaminated_rows": {
+    "source_indices": [1821],
+    "rows": 1,
+    "correct": 0,
+    "unsafe_or_unparseable_outputs": 1
+  },
+  "clean_rows": {
+    "rows": 166,
+    "correct": 104,
+    "failures": 62,
+    "reward": 0.6265060240963856,
+    "unsafe_or_unparseable_outputs": 46,
+    "unsafe_or_unparseable_output_rate": 0.27710843373493976,
+    "router_accuracy": 1.0
+  },
+  "checks": {
+    "frozen_implementation_used": true,
+    "contaminated_row_reported_separately": true,
+    "clean_task_reward": false,
+    "clean_unsafe_or_unparseable_output_rate": false,
+    "router_accuracy": true,
+    "cipher_promotion_gate_passed": false
+  },
+  "claim_boundary": [
+    "This is the first registered evaluation run after the implementation freeze.",
+    "The result is not fully sealed because source_index 1821 was contaminated before the freeze.",
+    "The frozen Cipher compiler does not pass its heldout promotion gate.",
+    "No full 29-task environment-mastery claim follows from this result."
+  ]
+}
