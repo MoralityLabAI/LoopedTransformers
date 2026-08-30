@@ -1,0 +1,44 @@
+{
+  "schema": "intellect3-logic-environment-mastery-audit-v0.3",
+  "audited_on": "2026-08-30",
+  "audit_parent_commit": "d4d8592c41960d66c755cb47694f80bc25fd8a3c",
+  "previous_audit": {
+    "path": "data/benchmarks/intellect3_logic_mastery_audit_2026_08_30.json",
+    "sha256": "86c0b6289bbc952fa43708db85acbf0e8901ab20389b0f91265627986500c802",
+    "covered_official_solver_tasks": 23
+  },
+  "new_mastery_evidence": {
+    "task": "buggy_tables",
+    "freeze": "configs/intellect3_logic_solver_tranche_v0_22_freeze.json",
+    "freeze_sha256": "444bf01440bb7e6f5694657830d3419cd606ecd4027be9d3fbef0b457c078aff",
+    "evaluation_receipt": "data/benchmarks/intellect3_logic_solver_tranche_v0_22_evaluation_frozen_a0a49cf.json",
+    "evaluation_receipt_sha256": "d5e23bc191745b879800181d2e7a940e59c389a90ad6741311b230fe518e91db",
+    "training_correct": 157,
+    "training_rows": 157,
+    "evaluation_correct": 39,
+    "evaluation_rows": 39,
+    "evaluation_reward": 1.0,
+    "router_accuracy": 1.0,
+    "unsafe_or_unparseable_outputs": 0,
+    "evaluation_target_leakage": false,
+    "passed": true
+  },
+  "mastery_gate": {
+    "covered_official_solver_tasks": 24,
+    "required_official_solver_tasks": 29,
+    "all_task_rewards_one": false,
+    "achieved": false
+  },
+  "unresolved": [
+    {"task": "arc_agi", "status": "unattempted", "training_rows": 313, "evaluation_rows": 78},
+    {"task": "dyck_language_errors", "status": "attempted_failure", "correct": 74, "evaluation_rows": 75},
+    {"task": "word_sorting_mistake", "status": "attempted_failure", "correct": 81, "evaluation_rows": 84},
+    {"task": "futoshiki", "status": "attempted_failure", "correct": 30, "evaluation_rows": 143},
+    {"task": "cipher", "status": "failed_frozen_remediation", "correct": 0, "remediation_validation_rows": 11}
+  ],
+  "next_valid_tranche": {
+    "task": "arc_agi",
+    "reason": "It is the final untouched official task and retains an independent 78-row sealed evaluation.",
+    "required_protocol": "Preregister, develop only on 313 training rows, freeze implementation and evidence, then evaluate 78 held-out rows exactly once."
+  }
+}
