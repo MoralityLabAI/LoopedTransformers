@@ -1960,3 +1960,31 @@ Find the corresponding letter from the reversed Encryption Table.
     ciphertext = "0+%$" + r"\sim"
     assert solve_cipher(rule + f'\n### Question:\nCiphertext: "{ciphertext}"') == "```python\n[['QLEDN']]\n```"
     assert solve_cipher(rule + '\n### Question:\nPlaintext: "QLEDN"') == "```python\n[['0+%$~']]\n```"
+
+
+def test_cipher_composes_insertion_then_swap_in_directional_order() -> None:
+    rule = "Insertion Index: 6\nInsertion Value: U\nSwap Indices: (2, 4)"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "FSIUHNUCAC"') == "```python\n[['FSHUINCAC']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "FSHUINCAC"') == "```python\n[['FSIUHNUCAC']]\n```"
+
+
+def test_cipher_rotates_letters_and_digits_before_morse() -> None:
+    rule = "cipher_methods: ['rotation', 'morse_code']\nRotation shift: 22"
+    plaintext = "0QQQU311U0Z2O0O"
+    ciphertext = "..--- -- -- -- --.- ..... ...-- ...-- --.- ..--- ...- ....- -.- ..--- -.-"
+    assert solve_cipher(rule + f'\n### Question:\nPlaintext: "{plaintext}"') == f"```python\n[['{ciphertext}']]\n```"
+    assert solve_cipher(rule + f'\n### Question:\nCiphertext: "{ciphertext}"') == f"```python\n[['{plaintext}']]\n```"
+
+
+def test_cipher_prefers_concrete_permutation_shift_condition() -> None:
+    rule = """
+shift_condition: A condition ('even_length' or 'odd_length').
+permutation_order: ['0', '10', '7', '2', '3', '8', '9', '5', '6', '11', '1', '4']
+xor_key: 54
+shift_value: 1
+shift_condition: even_length
+"""
+    plaintext = "DBZJVDAYVGYC"
+    ciphertext = "7370706D7D61727378767561"
+    assert solve_cipher(rule + f'\n### Question:\nCiphertext: "{ciphertext}"') == f"```python\n[['{plaintext}']]\n```"
+    assert solve_cipher(rule + f'\n### Question:\nPlaintext: "{plaintext}"') == f"```python\n[['{ciphertext}']]\n```"

@@ -692,7 +692,8 @@ def _solve_permutation_xor_hex(question: str, direction: str, payload: str) -> s
     order = [int(value) for value in _literal_after(question, ("permutation_order", "Permutation Order"))]
     xor_key = _number(question, "xor_key", "XOR Key")
     shift = _number(question, "shift_value", "Shift Value")
-    condition = _text_value(question, "shift_condition", "Shift Condition").rsplit(":", 1)[-1].strip("`'\" ")
+    condition_matches = re.findall(r"(?im)^\s*shift_condition\s*:\s*(even_length|odd_length)\s*$", question)
+    condition = condition_matches[-1] if condition_matches else _text_value(question, "shift_condition", "Shift Condition").rsplit(":", 1)[-1].strip("`'\" ")
     should_shift = (condition == "even_length" and len(payload if direction == "encrypt" else bytes.fromhex(payload)) % 2 == 0) or (
         condition == "odd_length" and len(payload if direction == "encrypt" else bytes.fromhex(payload)) % 2 == 1
     )
@@ -972,6 +973,39 @@ def _solve_ascii_keyword_reverse(question: str, direction: str, payload: str) ->
         for index, char in enumerate(payload)
     )
     return out[::-1] if direction == "encrypt" else out
+
+
+def _solve_insert_swap(question: str, direction: str, payload: str) -> str:
+    insertion_index = _number(question, "Insertion Index", "insertion_index")
+    insertion_value = _text_value(question, "Insertion Value", "insertion_value")
+    left, right = (int(value) for value in _literal_after(question, ("Swap Indices", "swap_indices")))
+    chars = list(payload)
+    if direction == "encrypt":
+        chars.insert(insertion_index, insertion_value)
+        chars[left], chars[right] = chars[right], chars[left]
+        return "".join(chars)
+    chars[left], chars[right] = chars[right], chars[left]
+    del chars[insertion_index]
+    return "".join(chars)
+
+
+def _solve_rotation_morse(question: str, direction: str, payload: str) -> str:
+    shift = _number(question, "Rotation shift", "rotation_shift")
+
+    def rotate(text: str, amount: int) -> str:
+        out = []
+        for char in text:
+            if "A" <= char <= "Z":
+                out.append(chr((ord(char) - ord("A") + amount) % 26 + ord("A")))
+            elif "0" <= char <= "9":
+                out.append(chr((ord(char) - ord("0") + amount) % 10 + ord("0")))
+            else:
+                out.append(char)
+        return "".join(out)
+
+    if direction == "encrypt":
+        return _solve_morse(question, "encrypt", rotate(payload.upper(), shift))
+    return rotate(_solve_morse(question, "decrypt", payload), -shift)
 
 
 def _solve_substitution_conditional_reverse(question: str, direction: str, payload: str) -> str:
@@ -2233,8 +2267,12 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return payload[::-1]
     if "accumulate the shift value to the initial shift" in lower and "cycling through the keyword" in lower:
         return _solve_cumulative_keyword_shift(question, direction, payload)
+    if "insertion index" in lower and "insertion value" in lower and "swap indices" in lower:
+        return _solve_insert_swap(question, direction, payload)
     if "ascii value of the keyword character minus the ascii value of 'a'" in lower and "reverse the order of the shifted ascii values" in lower:
         return _solve_ascii_keyword_reverse(question, direction, payload)
+    if "cipher_methods: ['rotation', 'morse_code']" in lower:
+        return _solve_rotation_morse(question, direction, payload)
     if "cipher type: xor" in lower and "xor_key" in lower and "convert the resulting value back to a character" in lower:
         return _solve_cp1252_xor(question, direction, payload)
     if "integer key for xor operation" in lower and "2-digit hexadecimal string" in lower:
