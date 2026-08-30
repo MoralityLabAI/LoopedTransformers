@@ -1217,6 +1217,26 @@ def _solve_keyword_shift(question: str, direction: str, payload: str) -> str:
     return _solve_keyword_alphabet(question, direction, _caesar(payload, -shift))
 
 
+def _solve_shifted_keyword_alphabet(question: str, direction: str, payload: str) -> str:
+    key_matches = re.findall(r"(?im)^\s*-?\s*key\s*:\s*['\"]?([A-Za-z]+)['\"]?\s*$", question)
+    if not key_matches:
+        raise SolverError("Cipher shifted-keyword key not found")
+    keyword = key_matches[-1].upper()
+    standard = _text_value(question, "alphabet", "Alphabet").upper()
+    shift = _number(question, "shift", "Shift")
+    unique = "".join(dict.fromkeys(keyword))
+    substitution = unique + "".join(char for char in standard if char not in unique)
+    out = []
+    for char in payload:
+        if direction == "encrypt" and char in standard:
+            out.append(substitution[(standard.index(char) + shift) % len(standard)])
+        elif direction == "decrypt" and char in substitution:
+            out.append(standard[(substitution.index(char) - shift) % len(standard)])
+        else:
+            out.append(char)
+    return "".join(out)
+
+
 def _solve_modular_exponent(question: str, payload: str) -> str:
     exponent = _number(question, "Encryption exponent (e)", "e")
     modulus = _number(question, "Modulus (n)", "n")
@@ -1544,7 +1564,7 @@ def _solve_reverse_chunks(question: str, payload: str) -> str:
 
 
 def _solve_dictionary_substitution(question: str, direction: str, payload: str) -> str:
-    mapping = {str(key): str(value) for key, value in _literal_after(question, ("substitution_key",)).items()}
+    mapping = {str(key): str(value) for key, value in _literal_after(question, ("substitution_key", "Substitution Key")).items()}
     return _substitute(payload, mapping, direction == "decrypt")
 
 
@@ -2306,6 +2326,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_four_grid_pairs(question, direction, payload)
     if "grids1:" in lower and "grids2:" in lower and "grids3:" in lower and "form a triple" in lower:
         return _solve_three_grid(question, direction, payload)
+    if "grids1:" in lower and "grids2:" in lower and "grids3:" in lower and "create a triple consisting" in lower:
+        return _solve_three_grid(question, direction, payload)
     if "grid1:" in lower and "grid2:" in lower and "grid3:" in lower and "three numbers xyz" in lower:
         return _solve_three_grid(question, direction, payload)
     if "matrix_indices_lookup" in lower and "matrix_value_lookup" in lower:
@@ -2407,6 +2429,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_circular_shift_substitution(question, direction, payload)
     if "substitution_key" in lower and re.search(r"(?is)substitution_key\s*:\s*\{", question):
         return _solve_dictionary_substitution(question, direction, payload)
+    if "substitution key:" in lower and re.search(r"(?is)substitution key\s*:\s*(?:\n\s*)?(?:-\s*)?\{", question):
+        return _solve_dictionary_substitution(question, direction, payload)
     if "apply element swap" in lower and "hexadecimal" in lower:
         return _solve_swaps_hex(question, direction, payload)
     if "cipher_type: swapcalccipher" in lower:
@@ -2469,6 +2493,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_row_transposition(question, direction, payload)
     if "keyword permutation" in lower and "shift cipher" in lower:
         return _solve_keyword_shift(question, direction, payload)
+    if "new index by adding the shift" in lower and "letter at the new index in the substitution alphabet" in lower:
+        return _solve_shifted_keyword_alphabet(question, direction, payload)
     if "cipher_type: rsa" in lower or "rsa_like" in lower and "mod n" in lower or "encryption exponent (e)" in lower and "modulus (n)" in lower or "c = p^e mod n" in lower or "pow(x, e, n)" in lower or re.search(r"(?:y\s*=\s*\(x\s*\^\s*e\)|\([^)]*\)\s*\^\s*e)\s*mod\s*n", lower):
         return _solve_modular_exponent(question, payload)
     if "encoding_method: hexadecimal" in lower and "split_size" in lower and "split_delimiter" in lower and "concatenation_order: reversed" in lower:

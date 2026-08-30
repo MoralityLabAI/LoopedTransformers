@@ -2017,3 +2017,38 @@ decryption steps: [{'method': 'matrix_value_lookup'}, {'method': 'elements_conca
 """
     assert solve_cipher(rule + '\n### Question:\nCiphertext: "1204202023"') == "```python\n[['HELLO']]\n```"
     assert solve_cipher(rule + '\n### Question:\nPlaintext: "HELLO"') == "```python\n[['1204202023']]\n```"
+
+
+def test_cipher_dispatches_create_triple_three_grid_wording() -> None:
+    rule = """
+grids1: [['Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O'], ['P', 'A', 'S', 'D', 'F', 'G', 'H', 'J', 'K'], ['L', 'Z', 'X', 'C', 'V', 'B', 'N', 'M', '#']]
+grids2: [['Q', 'W', 'E'], ['R', 'T', 'Y'], ['U', 'I', 'O'], ['P', 'A', 'S'], ['D', 'F', 'G'], ['H', 'J', 'K'], ['L', 'Z', 'X'], ['C', 'V', 'B'], ['N', 'M', '#']]
+grids3: [['1', '2', '3'], ['4', '5', '6'], ['7', '8', '9']]
+Create a triple consisting of the first column index, grids3 digit, and second row index.
+"""
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "660076838"') == "```python\n[['HELLO']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "HELLO"') == "```python\n[['660076838']]\n```"
+
+
+def test_cipher_reads_spaced_dictionary_substitution_key() -> None:
+    rule = """
+Substitution Key:
+{'A': 'D', 'B': 'E', 'C': 'F', 'D': 'G', 'E': 'H', 'F': 'I', 'G': 'J', 'H': 'K', 'I': 'L', 'J': 'M', 'K': 'N', 'L': 'O', 'M': 'P', 'N': 'Q', 'O': 'R', 'P': 'S', 'Q': 'T', 'R': 'U', 'S': 'V', 'T': 'W', 'U': 'X', 'V': 'Y', 'W': 'Z', 'X': 'A', 'Y': 'B', 'Z': 'C', '0': '3', '1': '4', '2': '5', '3': '6', '4': '7', '5': '8', '6': '9', '7': '0', '8': '1', '9': '2'}
+"""
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "KHOOR ZRUOG 456"') == "```python\n[['HELLO WORLD 123']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "HELLO WORLD 123"') == "```python\n[['KHOOR ZRUOG 456']]\n```"
+
+
+def test_cipher_shifts_index_before_keyword_substitution() -> None:
+    rule = """
+alphabet: ABCDEFGHIJKLMNOPQRSTUVWXYZ
+key: TGFTTP
+shift: 8
+Create a substitution alphabet from the unique keyword letters and remaining alphabet.
+Calculate the new index by adding the shift to the original index.
+Replace with the letter at the new index in the substitution alphabet.
+"""
+    plaintext = "DLWIABXEZFWECPAXLWJRV"
+    ciphertext = "JSAOEHBKDLAKIXEBSAQZP"
+    assert solve_cipher(rule + f'\n### Question:\nPlaintext: "{plaintext}"') == f"```python\n[['{ciphertext}']]\n```"
+    assert solve_cipher(rule + f'\n### Question:\nCiphertext: "{ciphertext}"') == f"```python\n[['{plaintext}']]\n```"
