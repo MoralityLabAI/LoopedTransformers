@@ -200,3 +200,10 @@ def test_arc_shifts_objects_right_while_anchoring_bottom_and_right() -> None:
  target[1][2:5]=[6,6,6];target[2][2]=6;target[2][5]=6;target[3][3]=6;target[3][5]=6;target[4][3:6]=[6,6,6]
  program=synthesize_arc([(source,target)])
  assert program(source)==target
+
+def test_arc_repeats_foreground_band_vertically_with_phase() -> None:
+ source=[[0,0,0],[0,0,0],[2,0,2],[2,2,2],[0,0,0],[0,0,0],[0,0,0]]
+ target=[[2,0,2],[2,2,2],[2,0,2],[2,2,2],[2,0,2],[2,2,2],[2,0,2]]
+ program=synthesize_arc([(source,target)])
+ test=[[0,0],[0,0],[0,0],[3,0],[0,3],[0,0],[0,0],[0,0]]
+ assert program(test)==[[0,3],[3,0],[0,3],[3,0],[0,3],[3,0],[0,3],[3,0]]
