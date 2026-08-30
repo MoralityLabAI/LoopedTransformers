@@ -1802,3 +1802,33 @@ Shift each letter backward or forward modulo 26.
 """
     assert solve_cipher(rule + '\n### Question:\nCiphertext: "SLNNJMMUNYVI"') == "```python\n[['PIKKGJJRKVSF']]\n```"
     assert solve_cipher(rule + '\n### Question:\nPlaintext: "PIKKGJJRKVSF"') == "```python\n[['SLNNJMMUNYVI']]\n```"
+
+
+def test_cipher_dispatches_context_serialized_four_grid_pairs() -> None:
+    rule = """
+4 Girds
+Find the corresponding letter `C1` in `GRID2` and `C2` in `GRID3`.
+Context: {'cipher_type': 'grid', 'grids': ["['KLMNO', 'PRSTU', 'VWXYZ', 'ABCDE', 'FGHIJ']", "['ECHOA', 'BDFGI', 'JKLMN', 'PRSTU', 'VWXYZ']", "['VORTE', 'XABCD', 'FGHIJ', 'KLMNP', 'SUWYZ']", "['KLMNO', 'PRSTU', 'VWXYZ', 'ABCDE', 'FGHIJ']"]}
+"""
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "HELLOZORLD"') == "```python\n[['XPCOAJAACN']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "XPCOAJAACN"') == "```python\n[['HELLOZORLD']]\n```"
+
+
+def test_cipher_recognizes_zero_based_positional_shift_wording() -> None:
+    rule = "Method: elements_counting\nShift by the index of the letter in the plaintext (starting from 0)."
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "AOXAPZQLAUP"') == "```python\n[['APZDTEWSIDZ']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "APZDTEWSIDZ"') == "```python\n[['AOXAPZQLAUP']]\n```"
+
+
+def test_cipher_cancels_two_explicit_reverse_steps() -> None:
+    rule = """
+Step 1: Conditional Operation
+If condition is met: reverse
+If condition is not met: reverse
+Step 2: Elements Reverse
+Operation: reverse
+Step 3: Elements Deletion
+Operation: none
+"""
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "WFYXOMHILD"') == "```python\n[['WFYXOMHILD']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "WFYXOMHILD"') == "```python\n[['WFYXOMHILD']]\n```"

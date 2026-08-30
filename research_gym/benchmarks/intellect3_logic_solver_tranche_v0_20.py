@@ -2172,6 +2172,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_elements_swap(question, direction, payload)
     if "method: elements_counting" in lower and "shift this position forward by i positions" in lower:
         return _solve_index_caesar(direction, payload)
+    if "method: elements_counting" in lower and "index of the letter" in lower and "starting from 0" in lower:
+        return _solve_index_caesar(direction, payload)
     if "ciphertext: a list of integers" in lower and "ascii encoding" in lower:
         return _solve_ascii_integer_list(payload)
     if "method: adjacent_swap" in lower:
@@ -2190,6 +2192,10 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_search_pattern(question, direction, payload)
     if "substitute each character in the plaintext using the substitution table" in lower and "bitwise xor operation on the ascii value of each substituted character" in lower:
         return _solve_substitution_xor_reverse(question, direction, payload)
+    if "4 girds" in lower and "find the corresponding letter `c1` in `grid2`" in lower:
+        return _solve_four_grid_pairs(question, direction, payload)
+    if "if condition is met: reverse" in lower and "if condition is not met: reverse" in lower and "step 2: elements reverse" in lower:
+        return payload
     if "swap adjacent characters" in lower and "shifting it forward by" in lower and "reverse map each letter" in lower:
         return _solve_adjacent_caesar(question, direction, payload)
     if "decompose elements of the plaintext string" in lower and "split the ciphertext string by" in lower:
