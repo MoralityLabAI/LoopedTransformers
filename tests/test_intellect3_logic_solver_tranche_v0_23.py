@@ -494,3 +494,19 @@ def test_arc_marks_symmetric_difference_across_separator_panels() -> None:
  program=synthesize_arc([(source,[[0,3,3],[0,0,3]])])
  test=[[5,0,5,7,0,5,5],[0,5,0,7,0,5,5],[5,5,0,7,5,0,0]]
  assert program(test)==[[3,3,0],[0,0,3],[0,3,0]]
+
+def test_arc_recolors_components_by_three_size_ranks() -> None:
+ source=[[0]*10 for _ in range(8)]
+ for row,col in ((1,1),(1,2),(2,1),(2,2),(1,5),(1,6),(2,5),(5,2),(5,3)):source[row][col]=6
+ target=[row[:] for row in source]
+ for row,col in ((1,1),(1,2),(2,1),(2,2)):target[row][col]=1
+ for row,col in ((1,5),(1,6),(2,5)):target[row][col]=2
+ for row,col in ((5,2),(5,3)):target[row][col]=3
+ program=synthesize_arc([(source,target)])
+ test=[[8]*12 for _ in range(9)]
+ for row,col in ((1,1),(1,2),(1,3),(2,1),(2,2),(1,7),(1,8),(2,7),(6,5)):test[row][col]=4
+ expected=[row[:] for row in test]
+ for row,col in ((1,1),(1,2),(1,3),(2,1),(2,2)):expected[row][col]=1
+ for row,col in ((1,7),(1,8),(2,7)):expected[row][col]=2
+ expected[6][5]=3
+ assert program(test)==expected

@@ -90,6 +90,34 @@ def _component_crop(grid: Grid, selector: str) -> Grid:
     return out
 
 
+def _recolor_components_by_size_rank(
+    grid: Grid,
+    largest_color: int,
+    middle_color: int,
+    smallest_color: int,
+) -> Grid:
+    background = _background(grid)
+    components = _components(grid)
+    if not components or len({color for color, _ in components}) != 1:
+        raise SolverError("ARC size ranks require monochrome components")
+    sizes = sorted({len(cells) for _, cells in components}, reverse=True)
+    if len(sizes) != 3 or len({largest_color, middle_color, smallest_color}) != 3:
+        raise SolverError("ARC component sizes do not form three distinct ranks")
+    source_color = components[0][0]
+    if background in {largest_color, middle_color, smallest_color} or source_color in {
+        largest_color,
+        middle_color,
+        smallest_color,
+    }:
+        raise SolverError("ARC component rank colors conflict with the input")
+    rank_colors = dict(zip(sizes, (largest_color, middle_color, smallest_color)))
+    result = _copy(grid)
+    for _, cells in components:
+        for row, col in cells:
+            result[row][col] = rank_colors[len(cells)]
+    return result
+
+
 def _recover_zero_mask_from_symmetry(grid: Grid) -> Grid:
     height, width = len(grid), len(grid[0])
     masked = [
@@ -1966,6 +1994,15 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
         for upper in added_colors
         for lower in added_colors
         if upper != lower
+    ]
+    bases += [
+        lambda g, large=large, middle=middle, small=small: _recolor_components_by_size_rank(
+            g, large, middle, small
+        )
+        for large in added_colors
+        for middle in added_colors
+        for small in added_colors
+        if len({large, middle, small}) == 3
     ]
     bases += [
         lambda g, c=corner, e=edge, i=interior: _recolor_solid_rectangles_by_depth(g, c, e, i)
