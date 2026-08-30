@@ -1363,7 +1363,20 @@ def _solve_ascii_frame(question: str, direction: str, payload: str) -> str:
 
 
 def _solve_three_grid(question: str, direction: str, payload: str) -> str:
+    combined_grids = None
+    try:
+        candidate = _literal_after(question, ("grids", "Grids"))
+        if isinstance(candidate, list) and len(candidate) == 3:
+            combined_grids = [
+                [[str(cell) for cell in row] for row in grid]
+                for grid in candidate
+            ]
+    except (SolverError, TypeError):
+        pass
+
     def parse_grid(name: str) -> list[list[str]]:
+        if combined_grids is not None:
+            return combined_grids[int(name[-1]) - 1]
         spaced_name = re.sub(r"(\D)(\d+)$", r"\1 \2", name)
         plural_name = name.replace("grid", "grids", 1)
         try:
@@ -2613,6 +2626,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_three_grid(question, direction, payload)
     if "grids1:" in lower and "grids2:" in lower and "grids3:" in lower and "create a triple consisting" in lower:
         return _solve_three_grid(question, direction, payload)
+    if "grids:" in lower and "encrypted triplet" in lower and "grid3" in lower:
+        return _solve_three_grid(question, direction, payload)
     if "grid1:" in lower and "grid2:" in lower and "grid3:" in lower and "construct a 3 digit ciphertext" in lower:
         return _solve_three_grid(question, direction, payload)
     if "grid1:" in lower and "grid2:" in lower and "grid3:" in lower and "three numbers xyz" in lower:
@@ -2825,6 +2840,10 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
     if "conditional_reverse" in lower:
         count = lower.count("operation 1: conditional_reverse") + lower.count("operation 2: conditional_reverse")
         return payload[::-1] if len(payload) % 2 == 1 and count % 2 == 1 else payload
+    substring = re.search(r"(?i)reverse substring from index\s+(\d+)\s+to\s+(\d+)\s*\(inclusive", question)
+    if substring:
+        start, end = map(int, substring.groups())
+        return payload[:start] + payload[start:end + 1][::-1] + payload[end + 1:]
     if "queue data structure" in lower and "pop each letter" in lower:
         return payload
     simple_caesar = (
@@ -3004,7 +3023,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
             if match:
                 shift = int(match.group(1))
                 result = _caesar(result, shift if encrypt else -shift)
-    if result != payload or "copy" in lower or "no encryption" in lower or "directly copying" in lower:
+    if result != payload or "copy" in lower or "copied directly" in lower or "no encryption" in lower or "directly copying" in lower:
         return result
     raise SolverError("Cipher visible rule is outside the frozen compiler grammar")
 

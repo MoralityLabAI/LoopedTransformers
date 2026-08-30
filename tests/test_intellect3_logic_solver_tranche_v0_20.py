@@ -2536,3 +2536,26 @@ Element Replacement: replace each character with its corresponding character fro
 For decryption, use the Reverse Mapping."""
     assert solve_cipher(rule + '\n### Question:\nPlaintext: "ABC"') == "```python\n[['CAB']]\n```"
     assert solve_cipher(rule + '\n### Question:\nCiphertext: "CAB"') == "```python\n[['ABC']]\n```"
+
+
+def test_cipher_recognizes_copied_directly_identity_wording() -> None:
+    rule = "The plaintext is copied directly as the ciphertext. The ciphertext is copied directly as the plaintext."
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "IDENTITY"') == "```python\n[['IDENTITY']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "IDENTITY"') == "```python\n[['IDENTITY']]\n```"
+
+
+def test_cipher_reverses_inclusive_substring_indices() -> None:
+    rule = "Operations: Reverse substring from index 2 to 4 (inclusive, 0-indexed)."
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "ABCDEFG"') == "```python\n[['ABEDCFG']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "ABEDCFG"') == "```python\n[['ABCDEFG']]\n```"
+
+
+def test_cipher_reads_combined_three_grid_literal() -> None:
+    rule = """grids: [
+        [['A', 'B', 'C'], ['D', 'E', 'F'], ['G', 'H', 'I']],
+        [['A', 'B', 'C'], ['D', 'E', 'F'], ['G', 'H', 'I']],
+        [['1', '2', '3'], ['4', '5', '6'], ['7', '8', '9']]
+    ]
+The encrypted triplet is: column of l1, digit from grid3, row of l2."""
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "ABCDEF"') == "```python\n[['020211161']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "020211161"') == "```python\n[['ABCDEF']]\n```"
