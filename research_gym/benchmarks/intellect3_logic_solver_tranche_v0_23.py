@@ -3894,6 +3894,31 @@ def _remove_eight_neighbor_isolated_cells(grid: Grid) -> Grid:
     ]
 
 
+def _draw_full_seven_eight_crosses_with_two_intersections(grid: Grid) -> Grid:
+    if {value for row in grid for value in row} != {0, 7, 8}:
+        raise SolverError("ARC mixed crosses require colors zero, seven, and eight")
+    markers = {
+        color: [(row, col) for row, values in enumerate(grid) for col, value in enumerate(values) if value == color]
+        for color in (7, 8)
+    }
+    if any(len(cells) != 1 for cells in markers.values()):
+        raise SolverError("ARC mixed crosses require one marker of each color")
+    (seven_row, seven_col), (eight_row, eight_col) = markers[7][0], markers[8][0]
+    if seven_row == eight_row or seven_col == eight_col:
+        raise SolverError("ARC mixed cross markers require distinct rows and columns")
+    height, width = len(grid), len(grid[0])
+    assignments: dict[tuple[int, int], set[int]] = {}
+    for color, ((row, col),) in markers.items():
+        for target_col in range(width):
+            assignments.setdefault((row, target_col), set()).add(color)
+        for target_row in range(height):
+            assignments.setdefault((target_row, col), set()).add(color)
+    result = [[0] * width for _ in range(height)]
+    for (row, col), colors in assignments.items():
+        result[row][col] = next(iter(colors)) if len(colors) == 1 else 2
+    return result
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -5406,6 +5431,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _recolor_threes_by_nearest_opposite_edge_rails)
     bases.insert(0, _compact_each_column_downward)
     bases.insert(0, _remove_eight_neighbor_isolated_cells)
+    bases.insert(0, _draw_full_seven_eight_crosses_with_two_intersections)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:

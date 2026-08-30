@@ -1872,3 +1872,17 @@ def test_arc_removes_eight_neighbor_isolated_foreground_cells() -> None:
  wanted=[row[:] for row in transfer]
  for row,col in noise: wanted[row][col]=0
  assert program(transfer)==wanted
+
+def test_arc_draws_full_seven_eight_crosses_with_two_intersections() -> None:
+ source=[[0]*9 for _ in range(9)];source[2][2]=8;source[6][6]=7
+ expected=[[0]*9 for _ in range(9)]
+ for col in range(9): expected[2][col]=8;expected[6][col]=7
+ for row in range(9): expected[row][2]=8;expected[row][6]=7
+ expected[2][6]=expected[6][2]=2
+ program=synthesize_arc([(source,expected)])
+ transfer=[[0]*11 for _ in range(10)];transfer[1][7]=8;transfer[8][3]=7
+ wanted=[[0]*11 for _ in range(10)]
+ for col in range(11): wanted[1][col]=8;wanted[8][col]=7
+ for row in range(10): wanted[row][7]=8;wanted[row][3]=7
+ wanted[1][3]=wanted[8][7]=2
+ assert program(transfer)==wanted
