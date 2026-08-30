@@ -178,3 +178,17 @@ def test_arc_projects_two_by_two_seed_diagonally_outward() -> None:
  test=[[0]*6 for _ in range(6)]
  test[3][2:4]=[5,6];test[4][2:4]=[7,8]
  assert program(test)==[[0,0,0,0,0,0],[8,8,0,0,7,7],[8,8,0,0,7,7],[0,0,5,6,0,0],[0,0,7,8,0,0],[6,6,0,0,5,5]]
+
+def test_arc_learns_corner_labels_for_two_by_two_blocks() -> None:
+ source=[[0]*6 for _ in range(6)]
+ source[2][2:4]=[5,5];source[3][2:4]=[5,5]
+ target=[row[:] for row in source]
+ for row,col,value in ((1,1,6),(1,4,7),(4,1,8),(4,4,9)):target[row][col]=value
+ program=synthesize_arc([(source,target)])
+ test=[[0]*9 for _ in range(9)]
+ for top,left in ((1,1),(5,5)):
+  test[top][left:left+2]=[5,5];test[top+1][left:left+2]=[5,5]
+ expected=[row[:] for row in test]
+ for top,left in ((1,1),(5,5)):
+  for dr,dc,value in ((-1,-1,6),(-1,2,7),(2,-1,8),(2,2,9)):expected[top+dr][left+dc]=value
+ assert program(test)==expected

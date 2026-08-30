@@ -819,6 +819,59 @@ def _learn_marker_column_encoder(source: Grid, target: Grid) -> Callable[[Grid],
     return program
 
 
+def _learn_two_by_two_corner_labeler(source: Grid, target: Grid) -> Callable[[Grid], Grid]:
+    if len(source) != len(target) or len(source[0]) != len(target[0]):
+        raise SolverError("ARC corner-labeler shape mismatch")
+    background = _background(source)
+    foreground_colors = {cell for row in source for cell in row if cell != background}
+    if len(foreground_colors) != 1:
+        raise SolverError("ARC corner-labeler requires one block color")
+    block_color = next(iter(foreground_colors))
+
+    def blocks(grid: Grid) -> list[tuple[int, int]]:
+        result: list[tuple[int, int]] = []
+        for color, cells in _components(grid):
+            if color != block_color:
+                raise SolverError("ARC corner-labeler encountered another foreground color")
+            rows, cols = zip(*cells)
+            top, bottom = min(rows), max(rows)
+            left, right = min(cols), max(cols)
+            if bottom - top != 1 or right - left != 1 or len(cells) != 4:
+                raise SolverError("ARC corner-labeler object is not two-by-two")
+            result.append((top, left))
+        if not result:
+            raise SolverError("ARC corner-labeler blocks not found")
+        return result
+
+    offsets = ((-1, -1), (-1, 2), (2, -1), (2, 2))
+    labels: dict[tuple[int, int], int] = {}
+    for top, left in blocks(source):
+        for offset in offsets:
+            row, col = top + offset[0], left + offset[1]
+            if 0 <= row < len(source) and 0 <= col < len(source[0]):
+                value = target[row][col]
+                if value == background:
+                    raise SolverError("ARC corner-labeler demonstration omits a visible label")
+                if offset in labels and labels[offset] != value:
+                    raise SolverError("ARC corner-labeler labels are inconsistent")
+                labels[offset] = value
+    if set(labels) != set(offsets):
+        raise SolverError("ARC corner-labeler lacks all four labels")
+
+    def program(grid: Grid) -> Grid:
+        result = _copy(grid)
+        for top, left in blocks(grid):
+            for offset, label in labels.items():
+                row, col = top + offset[0], left + offset[1]
+                if 0 <= row < len(grid) and 0 <= col < len(grid[0]):
+                    if result[row][col] not in (background, label):
+                        raise SolverError("ARC corner-labeler labels conflict")
+                    result[row][col] = label
+        return result
+
+    return program
+
+
 def _project_two_by_two_seed_outward(grid: Grid) -> Grid:
     background = _background(grid)
     cells = [
@@ -896,6 +949,10 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
         lambda g: _concat_h(g, _flip_h), lambda g: [left + right for left, right in zip(_flip_h(g), g)], lambda g: _concat_v(g, _flip_v), lambda g: _flip_v(g) + _copy(g)]
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
+    except SolverError:
+        pass
+    try:
+        bases.insert(0, _learn_two_by_two_corner_labeler(source, target))
     except SolverError:
         pass
     source_colors = {cell for row in source for cell in row}
