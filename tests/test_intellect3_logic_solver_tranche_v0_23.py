@@ -1304,3 +1304,10 @@ def test_arc_shifts_the_whole_foreground_down_one_row() -> None:
  expected=[[0,0,0],[0,1,0],[1,1,0]]
  program=synthesize_arc([(source,expected),([[0,2,2],[0,0,2],[0,0,0]],[[0,0,0],[0,2,2],[0,0,2]])])
  assert program([[0,0,0],[0,1,0],[0,0,0]])==[[0,0,0],[0,0,0],[0,1,0]]
+
+def test_arc_mirrors_a_tile_to_double_both_dimensions() -> None:
+ source=[[5,3,4],[3,4,5],[3,4,4]]
+ expected=[[5,3,4,4,3,5],[3,4,5,5,4,3],[3,4,4,4,4,3],[3,4,4,4,4,3],[3,4,5,5,4,3],[5,3,4,4,3,5]]
+ program=synthesize_arc([(source,expected)])
+ transfer=[[1,6,6],[5,2,2],[2,2,2]]
+ assert program(transfer)==[[1,6,6,6,6,1],[5,2,2,2,2,5],[2,2,2,2,2,2],[2,2,2,2,2,2],[5,2,2,2,2,5],[1,6,6,6,6,1]]

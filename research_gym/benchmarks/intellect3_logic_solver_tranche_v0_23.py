@@ -2808,6 +2808,13 @@ def _shift_foreground_down_one_row(grid: Grid) -> Grid:
     return result
 
 
+def _mirror_tile_to_double_dimensions(grid: Grid) -> Grid:
+    if not grid or not grid[0]:
+        raise SolverError("ARC mirrored tile is empty")
+    top = [row + list(reversed(row)) for row in grid]
+    return top + [row[:] for row in reversed(top)]
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -4232,6 +4239,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _connect_overlapping_rectangle_rows_with_nine)
     bases.insert(0, _label_two_solid_rectangles_by_area)
     bases.insert(0, _shift_foreground_down_one_row)
+    bases.insert(0, _mirror_tile_to_double_dimensions)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:
