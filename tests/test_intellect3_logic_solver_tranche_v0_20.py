@@ -2212,3 +2212,36 @@ Substitute each letter with the next letter in the current reel, then apply a Ca
 """
     assert solve_cipher(rule + '\n### Question:\nCiphertext: "DKZNQUOGQYIY"') == "```python\n[['JWMSOYGWOMKC']]\n```"
     assert solve_cipher(rule + '\n### Question:\nPlaintext: "JWMSOYGWOMKC"') == "```python\n[['DKZNQUOGQYIY']]\n```"
+
+
+def test_cipher_executes_conditional_reverse_segment_operation() -> None:
+    rule = """
+Context: operations: ["{'method': 'conditional', 'condition_type': 'uppercase', 'operation_type': 'reverse_segment', 'segment_indices': (0, 4)}"]
+"""
+    plaintext = "S0beafnE8aEZ"
+    ciphertext = "aeb0SfnE8aEZ"
+    assert solve_cipher(rule + f'\n### Question:\nPlaintext: "{plaintext}"') == f"```python\n[['{ciphertext}']]\n```"
+    assert solve_cipher(rule + f'\n### Question:\nCiphertext: "{ciphertext}"') == f"```python\n[['{plaintext}']]\n```"
+
+
+def test_cipher_parses_prose_declared_reel_list() -> None:
+    reels = [
+        'ABCEIGDJFVUYMHTQKZOLRXSPWN', 'ACDEHFIJKTLMOUVYGZNPQXRWSB',
+        'ADKOMJUBGEPHSCZINXFYQRTVWL', 'AEDCBIFGJHLKMRUOQVPTNWYXZS',
+        'AFNQUKDOPITJBRHCYSLWEMZVXG', 'AGPOCIXLURNDYZHWBJSQFKVMET',
+        'AHXJEZBNIKPVROGSYDULCFMQTW', 'AIHPJOBWKCVFZLQERYNSUMGTDX',
+        'AJDSKQOIVTZEFHGYUNLPMBXWCR', 'AKELBDFJGHONMTPRQSVZUXYWIC',
+        'ALTMSXVQPNOHUWDIZYCGKRFBEJ', 'AMNFLHQGCUJTBYPZKXISRDVEWO',
+        'ANCJILDHBMKGXUZTSWQYVORPFE',
+    ]
+    rule = f"Reels: A list of strings. In this case, the reels are: {reels!r}\nCycle through the reels and use the next character."
+    plaintext = "HZNSCOIHRPXFL"
+    ciphertext = "TNXAYCKPARVLD"
+    assert solve_cipher(rule + f'\n### Question:\nPlaintext: "{plaintext}"') == f"```python\n[['{ciphertext}']]\n```"
+    assert solve_cipher(rule + f'\n### Question:\nCiphertext: "{ciphertext}"') == f"```python\n[['{plaintext}']]\n```"
+
+
+def test_cipher_dispatches_implicit_one_step_uppercase_caesar() -> None:
+    rule = "Replace an uppercase letter with the next uppercase letter in the alphabet. For decryption, use the previous uppercase letter in the alphabet."
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "AQDAZW"') == "```python\n[['BREBAX']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "BREBAX"') == "```python\n[['AQDAZW']]\n```"

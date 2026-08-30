@@ -398,6 +398,8 @@ def _solve_reels(question: str, direction: str, payload: str) -> str:
         match = re.search(r"(?im)REELS\s*=\s*(\[[^\r\n]+\])", question)
         if not match:
             match = re.search(r"(?im)^\s*-\s*(\[['\"][A-Z]+['\"].+\])\s*$", question)
+        if not match:
+            match = re.search(r"(?im)reels\s+are\s*:\s*(\[[^\r\n]+\])", question)
         if match:
             reels = ast.literal_eval(match.group(1))
     reels = ["".join(map(str, reel)) for reel in reels]
@@ -1954,7 +1956,7 @@ def _solve_serialized_operations(question: str, direction: str, payload: str) ->
         operations = list(reversed(operations))
     result = payload
     for operation in operations:
-        kind = operation.get("type")
+        kind = operation.get("type", operation.get("method"))
         if kind == "insertion":
             index = int(operation["index"])
             char = str(operation["char"])
@@ -1962,6 +1964,14 @@ def _solve_serialized_operations(question: str, direction: str, payload: str) ->
         elif kind == "reverse":
             start, end = int(operation["start_index"]), int(operation["end_index"])
             result = result[:start] + result[start:end + 1][::-1] + result[end + 1:]
+        elif kind == "conditional" and operation.get("operation_type") == "reverse_segment":
+            start, end = (int(value) for value in operation["segment_indices"])
+            candidate = result[:start] + result[start:end + 1][::-1] + result[end + 1:]
+            condition = str(operation.get("condition_type", "")).lower()
+            condition_text = result if direction == "encrypt" else candidate
+            applies = condition == "uppercase" and bool(condition_text) and condition_text[0].isupper()
+            if applies:
+                result = candidate
     return result
 
 
@@ -2425,6 +2435,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_matrix_diagonal_shift(question, direction, payload)
     if "operations:" in lower and ("'type': 'insertion'" in lower or "'type': 'reverse'" in lower and "start_index" in lower and "end_index" in lower):
         return _solve_serialized_operations(question, direction, payload)
+    if "operations:" in lower and "method" in lower and "conditional" in lower and "operation_type" in lower and "reverse_segment" in lower:
+        return _solve_serialized_operations(question, direction, payload)
     if re.search(r"(?im)^\s*-?\s*steps\s*:", question) and "reverse_string" in lower:
         return _solve_reverse_string_steps(question, payload)
     if "swap_enabled" in lower and "caesar_key" in lower and "multiply_factor" in lower:
@@ -2646,6 +2658,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_alternating_columnar(question, direction, payload)
     if "reel" in lower and ("cycl" in lower or "sequential" in lower or "reels:" in lower or re.search(r"(?im)^\s*Reel1\s*:", question)):
         return _solve_reels(question, direction, payload)
+    if "next uppercase letter in the alphabet" in lower and "previous uppercase letter in the alphabet" in lower:
+        return _caesar(payload, 1 if encrypt else -1)
     if "morse" in lower and ("table" in lower or "morse_code_dict" in lower or "morse code dictionary" in lower):
         return _solve_morse(question, direction, payload)
     if "ascii" in lower and any(key in lower for key in ("matrix_key", "k_q_x")) and ("multiply" in lower or "x * k_q_x" in lower):
