@@ -1428,3 +1428,21 @@ def test_arc_classifies_three_glyphs_by_path_topology() -> None:
   for col,value in enumerate(values):
    if value==3: wanted[row][col]=6 if row<3 and col<=4 else 2 if row<5 else 1
  assert program(transfer)==wanted
+
+def test_arc_connects_aligned_color_pairs_with_vertical_precedence() -> None:
+ source=[[0]*12 for _ in range(12)]
+ for row,col,color in [(1,4,2),(9,4,2),(5,1,3),(5,10,3),(2,8,6),(7,8,6),(8,2,5),(8,9,5)]: source[row][col]=color
+ expected=[row[:] for row in source]
+ for row,color,left,right in [(5,3,1,10),(8,5,2,9)]:
+  for col in range(left,right+1): expected[row][col]=color
+ for col,color,top,bottom in [(4,2,1,9),(8,6,2,7)]:
+  for row in range(top,bottom+1): expected[row][col]=color
+ program=synthesize_arc([(source,expected)])
+ transfer=[[0]*20 for _ in range(20)]
+ for row,col,color in [(1,3,3),(18,3,3),(2,9,5),(9,9,5),(3,1,2),(3,16,2),(7,7,7),(7,13,7),(14,8,8),(14,14,8)]: transfer[row][col]=color
+ wanted=[row[:] for row in transfer]
+ for row,color,left,right in [(3,2,1,16),(7,7,7,13),(14,8,8,14)]:
+  for col in range(left,right+1): wanted[row][col]=color
+ for col,color,top,bottom in [(3,3,1,18),(9,5,2,9)]:
+  for row in range(top,bottom+1): wanted[row][col]=color
+ assert program(transfer)==wanted

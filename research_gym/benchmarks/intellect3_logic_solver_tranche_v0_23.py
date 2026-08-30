@@ -3003,6 +3003,34 @@ def _classify_three_glyphs_by_path_topology(grid: Grid) -> Grid:
     return result
 
 
+def _connect_aligned_color_pairs_vertical_over_horizontal(grid: Grid) -> Grid:
+    positions_by_color = {
+        color: [(row, col) for row, values in enumerate(grid) for col, value in enumerate(values) if value == color]
+        for color in {value for row in grid for value in row if value != 0}
+    }
+    if not positions_by_color or any(len(positions) != 2 for positions in positions_by_color.values()):
+        raise SolverError("ARC aligned-pair connector requires exactly two markers per color")
+    horizontal: list[tuple[int, int, int, int]] = []
+    vertical: list[tuple[int, int, int, int]] = []
+    for color, ((row_a, col_a), (row_b, col_b)) in positions_by_color.items():
+        if row_a == row_b and col_a != col_b:
+            horizontal.append((color, row_a, min(col_a, col_b), max(col_a, col_b)))
+        elif col_a == col_b and row_a != row_b:
+            vertical.append((color, col_a, min(row_a, row_b), max(row_a, row_b)))
+        else:
+            raise SolverError("ARC matching marker pair is not axis aligned")
+    if not horizontal or not vertical:
+        raise SolverError("ARC aligned-pair connector requires both line orientations")
+    result = [row[:] for row in grid]
+    for color, row, left, right in horizontal:
+        for col in range(left, right + 1):
+            result[row][col] = color
+    for color, col, top, bottom in vertical:
+        for row in range(top, bottom + 1):
+            result[row][col] = color
+    return result
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -4442,6 +4470,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _recolor_closed_rectangular_frames_to_three)
     bases.insert(0, _scale_by_distinct_nonzero_color_count)
     bases.insert(0, _classify_three_glyphs_by_path_topology)
+    bases.insert(0, _connect_aligned_color_pairs_vertical_over_horizontal)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:
