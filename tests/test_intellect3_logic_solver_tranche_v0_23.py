@@ -1093,3 +1093,19 @@ def test_arc_compresses_ragged_bands_to_their_ordered_palette() -> None:
  transfer=[[3]*3+[2]*3+[1]*3+[8]*3 for _ in range(10)]
  transfer[1][2]=2;transfer[4][5]=1;transfer[7][8]=8
  assert program(transfer)==[[3,2,1,8]]
+
+def test_arc_fills_interiors_of_four_corner_rectangles_with_two() -> None:
+ source=[[0]*10 for _ in range(10)]
+ for row,col in [(1,1),(1,6),(6,1),(6,6)]: source[row][col]=4
+ expected=[row[:] for row in source]
+ for row in range(2,6):
+  for col in range(2,6): expected[row][col]=2
+ program=synthesize_arc([(source,expected)])
+ transfer=[[0]*10 for _ in range(10)]
+ for row,col in [(0,5),(0,9),(4,5),(4,9),(5,0),(5,3),(8,0),(8,3)]: transfer[row][col]=4
+ wanted=[row[:] for row in transfer]
+ for row in range(1,4):
+  for col in range(6,9): wanted[row][col]=2
+ for row in range(6,8):
+  for col in range(1,3): wanted[row][col]=2
+ assert program(transfer)==wanted

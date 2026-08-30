@@ -2282,6 +2282,44 @@ def _compress_ragged_bands_to_ordered_palette(grid: Grid) -> Grid:
     return [[color] for color in row_sequence] if row_valid else [col_sequence]
 
 
+def _fill_interiors_of_four_corner_rectangles(grid: Grid) -> Grid:
+    background = _background(grid)
+    foreground = {value for row in grid for value in row if value != background}
+    if foreground != {4}:
+        raise SolverError("ARC four-corner rectangles must use color four")
+
+    rows_by_columns: dict[tuple[int, int], list[int]] = {}
+    marker_cells: set[tuple[int, int]] = set()
+    for row, values in enumerate(grid):
+        columns = tuple(col for col, value in enumerate(values) if value == 4)
+        if not columns:
+            continue
+        if len(columns) != 2:
+            raise SolverError("ARC rectangle marker row does not have two corners")
+        rows_by_columns.setdefault(columns, []).append(row)
+        marker_cells.update((row, col) for col in columns)
+
+    rectangles: list[tuple[int, int, int, int]] = []
+    covered: set[tuple[int, int]] = set()
+    for (left, right), rows in rows_by_columns.items():
+        if len(rows) != 2 or rows[1] - rows[0] < 2 or right - left < 2:
+            raise SolverError("ARC four-corner rectangle is incomplete or has no interior")
+        top, bottom = rows
+        rectangles.append((top, bottom, left, right))
+        covered.update({(top, left), (top, right), (bottom, left), (bottom, right)})
+    if not rectangles or covered != marker_cells:
+        raise SolverError("ARC four-corner rectangle markers are ambiguous")
+
+    result = [row[:] for row in grid]
+    for top, bottom, left, right in rectangles:
+        for row in range(top + 1, bottom):
+            for col in range(left + 1, right):
+                if result[row][col] != background:
+                    raise SolverError("ARC rectangle interior is obstructed")
+                result[row][col] = 2
+    return result
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -3692,6 +3730,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _extract_top_left_rotational_quadrant)
     bases.insert(0, _recolor_singleton_twos_to_one)
     bases.insert(0, _compress_ragged_bands_to_ordered_palette)
+    bases.insert(0, _fill_interiors_of_four_corner_rectangles)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:
