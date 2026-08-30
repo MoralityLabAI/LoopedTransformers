@@ -2722,3 +2722,24 @@ elements_swap: {'swap_pairs': [(0, 1)]}
 pushpop: {'steps': '1'}"""
     assert solve_cipher(rule + '\n### Question:\nNon Encrypted Data: "ABCD"') == "```python\n[['ACDB']]\n```"
     assert solve_cipher(rule + '\n### Question:\nEncrypted Data: "ACDB"') == "```python\n[['ABCD']]\n```"
+
+
+def test_cipher_routes_quoted_combined_matrix_context() -> None:
+    rule = '''{"cipher_type": "combined_cipher", "padding_char": "#", "copy_char": "$", "rotation_shift": 1, "operation_type": "matrix", "original_length_parity": "even"}'''
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "ABCD"') == "```python\n[['$ACBD$']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "$ACBD$"') == "```python\n[['ABCD']]\n```"
+
+
+def test_cipher_parses_quoted_binary_xor_permutations() -> None:
+    rule = """fixed_key='00000000'
+permutation_table='(2, 0, 3, 1, 4, 6, 5, 7)'
+inverse_permutation_table='(1, 3, 0, 2, 4, 6, 5, 7)'
+Use 8-bit binary XOR and permutation."""
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "A"') == "```python\n[['00010001']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "00010001"') == "```python\n[['A']]\n```"
+
+
+def test_cipher_routes_every_even_numbered_line_wording() -> None:
+    rule = "max_line_length: 3\nReverse the characters in every even-numbered line, then read the matrix column by column, adding '#' after each column. Remove the trailing '#' at the end."
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "ABCDEF"') == "```python\n[['AF#BE#CD']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "AF#BE#CD"') == "```python\n[['ABCDEF']]\n```"

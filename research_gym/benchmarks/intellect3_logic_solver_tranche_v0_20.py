@@ -327,9 +327,17 @@ def _solve_adfgvx_table(question: str, direction: str, payload: str) -> str:
 
 
 def _solve_binary_xor_permutation(question: str, direction: str, payload: str) -> str:
-    key = _text_value(question, "Fixed Key", "XOR Key", "Key", "key")
-    permutation = tuple(int(x) for x in _literal_after(question, ("Permutation Table", "permutation_table")))
-    inverse = tuple(int(x) for x in _literal_after(question, ("Inverse Permutation Table", "inverse_permutation_table")))
+    key_matches = re.findall(r"(?im)['\"]?fixed_key['\"]?\s*[:=]\s*['\"]([01]{8})['\"]", question)
+    key = key_matches[-1] if key_matches else _text_value(question, "Fixed Key", "XOR Key", "Key", "key")
+
+    def permutation_value(*names: str) -> tuple[int, ...]:
+        value = _literal_after(question, names)
+        if isinstance(value, str):
+            value = ast.literal_eval(value)
+        return tuple(int(item) for item in value)
+
+    permutation = permutation_value("Permutation Table", "permutation_table")
+    inverse = permutation_value("Inverse Permutation Table", "inverse_permutation_table")
     if direction == "encrypt":
         chunks = [format(ord(char), "08b") for char in payload]
         return "".join("".join("1" if bits[i] != key[i] else "0" for i in range(8))[index] for bits in chunks for index in permutation)
@@ -824,9 +832,10 @@ def _solve_alternating_columnar(question: str, direction: str, payload: str) -> 
         columns = ["".join(row[col] for row in rows if col < len(row)) for col in range(width)]
         result = "#".join(columns)
         lower = question.lower()
-        trailing_separator = "after each column" in lower or (
+        removes_trailing_separator = "remove the trailing '#'" in lower or "remove the trailing separator" in lower
+        trailing_separator = not removes_trailing_separator and ("after each column" in lower or (
             "fixed columns" in lower and "separate each column in the ciphertext" in lower
-        )
+        ))
         return result + "#" if trailing_separator else result
     serialized = payload[:-1] if payload.endswith("#") and payload.count("#") == width else payload
     if serialized.count("#") == width - 1:
@@ -2821,7 +2830,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_four_grid_pairs(question, direction, payload)
     if "operations:" in lower and "suffix_insert" in lower and "xor_cipher" in lower:
         return _solve_operation_pipeline(question, direction, payload)
-    if "cipher_type: combined_cipher" in lower and "padding_char" in lower and "copy_char" in lower and "rotation_shift" in lower:
+    if ("cipher_type: combined_cipher" in lower or re.search(r"['\"]cipher_type['\"]\s*:\s*['\"]combined_cipher['\"]", lower)) and "padding_char" in lower and "copy_char" in lower and "rotation_shift" in lower:
         return _solve_conditional_matrix_rotation(question, direction, payload)
     if "cipher_type: combinedcipher" in lower and "index_operation" in lower:
         return _solve_combined_index_shift(question, direction, payload)
@@ -2947,7 +2956,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_rotation_modification(question, direction, payload)
     if "permutation table" in lower and "inverse permutation table" in lower and "substitution key" in lower and "insertion bits count" in lower and "binary encoding" in lower:
         return _solve_permutation_caesar_binary(question, direction, payload)
-    if "permutation table" in lower and "8-bit binary" in lower and "xor" in lower:
+    if ("permutation table" in lower or "permutation_table" in lower) and "8-bit binary" in lower and "xor" in lower:
         return _solve_binary_xor_permutation(question, direction, payload)
     if ("prefix for even index characters" in lower or "prefix for even index" in lower) and ("suffix for odd index characters" in lower or "suffix for odd index" in lower):
         return _solve_binary_affixes(question, direction, payload)
@@ -3091,7 +3100,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
     ) or any(
         phrase in lower for phrase in (
             "reverse even-numbered lines", "reverse every even-numbered line",
-            "reverse the characters in every even line", "reverse the characters in even-numbered lines",
+            "reverse the characters in every even line", "reverse the characters in every even-numbered line", "reverse the characters in even-numbered lines",
             "reverse even lines", "reverse every second row",
         )
     ) and "column" in lower:
