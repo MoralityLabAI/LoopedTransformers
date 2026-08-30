@@ -377,6 +377,28 @@ def _solve_coordinate(question: str, direction: str, payload: str) -> str:
     return "".join(out)
 
 
+def _solve_permutation_caesar_binary(question: str, direction: str, payload: str) -> str:
+    permutation = tuple(int(value) for value in _literal_after(question, ("Permutation Table", "permutation_table")))
+    inverse = tuple(int(value) for value in _literal_after(question, ("Inverse Permutation Table", "inverse_permutation_table")))
+    shift = _number(question, "Substitution Key", "substitution_key")
+    insertion = _number(question, "Insertion Bits Count", "insertion_bits_count")
+
+    def permute(text: str, table: tuple[int, ...]) -> str:
+        width = len(table)
+        out = []
+        for start in range(0, len(text), width):
+            chunk = text[start:start + width]
+            out.append("".join(chunk[index] for index in table) if len(chunk) == width else chunk)
+        return "".join(out)
+
+    if direction == "encrypt":
+        shifted = _caesar(permute(payload, permutation), shift)
+        return "".join(f"{ord(char):08b}" + "0" * insertion for char in shifted)
+    width = 8 + insertion
+    decoded = "".join(chr(int(payload[start:start + 8], 2)) for start in range(0, len(payload), width))
+    return permute(_caesar(decoded, -shift), inverse)
+
+
 def _solve_affine(question: str, direction: str, payload: str) -> str:
     try:
         alphabet = _text_value(question, "affine_alphabet", "Affine Alphabet", "Alphabet", "alphabet")
@@ -2770,6 +2792,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_xor_hex(question, direction, payload)
     if "rotation_modification" in lower or "adding 'modification_key' to its ascii value" in lower:
         return _solve_rotation_modification(question, direction, payload)
+    if "permutation table" in lower and "inverse permutation table" in lower and "substitution key" in lower and "insertion bits count" in lower and "binary encoding" in lower:
+        return _solve_permutation_caesar_binary(question, direction, payload)
     if "permutation table" in lower and "8-bit binary" in lower and "xor" in lower:
         return _solve_binary_xor_permutation(question, direction, payload)
     if ("prefix for even index characters" in lower or "prefix for even index" in lower) and ("suffix for odd index characters" in lower or "suffix for odd index" in lower):

@@ -2573,3 +2573,14 @@ keyword: CAB
 alphabet: ABCDEFGHIJKLMNOPQRSTUVWXYZ"""
     assert solve_cipher(rule + '\n### Question:\nPlaintext: "ABCXYZ"') == "```python\n[['CABXYZ']]\n```"
     assert solve_cipher(rule + '\n### Question:\nCiphertext: "CABXYZ"') == "```python\n[['ABCXYZ']]\n```"
+
+
+def test_cipher_compiles_permutation_caesar_binary_pipeline() -> None:
+    rule = """Permutation Table: (2, 1, 0)
+Inverse Permutation Table: (2, 1, 0)
+Substitution Key: 1
+Insertion Bits Count: 0
+Apply the permutation, Caesar substitution, Binary Encoding to an 8-bit binary representation, and insertion."""
+    ciphertext = "0100010001000011010000100100010101000110"
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "ABCDE"') == "```python\n" + repr([[ciphertext]]) + "\n```"
+    assert solve_cipher(rule + f'\n### Question:\nCiphertext: "{ciphertext}"') == "```python\n[['ABCDE']]\n```"
