@@ -1,4 +1,4 @@
-from research_gym.benchmarks.intellect3_logic_solver_tranche_v0_23 import parse_arc_question, synthesize_arc
+from research_gym.benchmarks.intellect3_logic_solver_tranche_v0_23 import SolverError, parse_arc_question, synthesize_arc
 
 def test_arc_balanced_parser() -> None:
  q="Demonstration 1:\nInput: [[1,0],[0,1]]\nOutput: [[0,1],[1,0]]\nTest:\nInput: [[1,1],[0,0]]"
@@ -547,3 +547,25 @@ def test_arc_completes_rotational_checkerboard_orbits() -> None:
   for col in range(5):test[2+row][1+col]=full_test[row][col];expected[2+row][1+col]=full_test[row][col]
  for row,col in ((0,0),(1,1),(2,4),(3,1)):test[2+row][1+col]=8
  assert program(test)==expected
+
+def test_arc_denoises_majority_color_bands_on_learned_axis() -> None:
+ target=[[1,1,2,2,2,3,3,3] for _ in range(6)]
+ source=[row[:] for row in target]
+ for row,col,value in ((0,0,4),(1,3,5),(2,6,1),(4,1,3),(5,5,2)):source[row][col]=value
+ program=synthesize_arc([(source,target)])
+ row_colors=[6,6,6,4,4,2,2,2]
+ expected=[[color]*7 for color in row_colors]
+ test=[row[:] for row in expected]
+ for row,col,value in ((0,1,3),(1,5,4),(3,0,6),(5,6,5),(7,3,6)):test[row][col]=value
+ assert program(test)==expected
+
+def test_arc_color_band_denoiser_refuses_learned_recoloring() -> None:
+ pairs=[
+  ([[4,4,4],[2,3,2],[2,3,3]],[[5,5,5],[0,0,0],[0,0,0]]),
+  ([[7,3,3],[6,6,6],[3,7,7]],[[0,0,0],[5,5,5],[0,0,0]]),
+  ([[2,9,2],[4,4,4],[9,9,9]],[[0,0,0],[5,5,5],[5,5,5]]),
+  ([[2,2,4],[2,2,4],[1,1,1]],[[0,0,0],[0,0,0],[5,5,5]]),
+ ]
+ try:synthesize_arc(pairs)
+ except SolverError:pass
+ else:raise AssertionError("color-preserving denoiser accepted a learned recoloring")
