@@ -1357,3 +1357,11 @@ def test_arc_crops_a_panel_and_flips_it_horizontally() -> None:
  transfer_panel=[[1,1,1,8,1,1],[1,1,1,1,8,8],[8,8,8,1,1,1],[1,1,8,8,8,1]]
  for row,values in enumerate(transfer_panel,4): transfer[row][2:8]=values
  assert program(transfer)==[list(reversed(row)) for row in transfer_panel]
+
+def test_arc_marks_every_cell_in_an_all_zero_two_by_two_window() -> None:
+ source=[[5,5,5,5,5,5],[5,0,0,5,0,5],[5,0,0,5,0,5],[5,5,5,5,0,5],[5,0,0,5,5,5],[5,0,0,5,5,5]]
+ expected=[[5,5,5,5,5,5],[5,2,2,5,0,5],[5,2,2,5,0,5],[5,5,5,5,0,5],[5,2,2,5,5,5],[5,2,2,5,5,5]]
+ program=synthesize_arc([(source,expected)])
+ transfer=[[5,0,0,5,5],[5,0,0,5,0],[5,0,0,5,0],[5,5,5,5,0],[0,0,5,5,5]]
+ wanted=[[5,2,2,5,5],[5,2,2,5,0],[5,2,2,5,0],[5,5,5,5,0],[0,0,5,5,5]]
+ assert program(transfer)==wanted

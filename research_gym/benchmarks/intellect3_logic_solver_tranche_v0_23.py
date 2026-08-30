@@ -2868,6 +2868,34 @@ def _crop_and_flip_horizontal(grid: Grid) -> Grid:
     return _flip_h(cropped)
 
 
+def _mark_cells_in_zero_two_by_two_windows(grid: Grid) -> Grid:
+    if {value for row in grid for value in row} != {0, 5}:
+        raise SolverError("ARC zero-window detector requires colors zero and five")
+    rectangles: list[tuple[int, set[tuple[int, int]]]] = []
+    for top in range(len(grid) - 1):
+        for bottom in range(top + 1, len(grid)):
+            for left in range(len(grid[0]) - 1):
+                for right in range(left + 1, len(grid[0])):
+                    cells = {(row, col) for row in range(top, bottom + 1) for col in range(left, right + 1)}
+                    if all(grid[row][col] == 0 for row, col in cells):
+                        rectangles.append((len(cells), cells))
+    maximal = [
+        (area, cells)
+        for area, cells in rectangles
+        if not any(cells < other_cells for _, other_cells in rectangles)
+    ]
+    marked: set[tuple[int, int]] = set()
+    for _, cells in sorted(maximal, key=lambda candidate: candidate[0], reverse=True):
+        if not marked & cells:
+            marked.update(cells)
+    if not marked:
+        raise SolverError("ARC grid has no all-zero two-by-two window")
+    result = [row[:] for row in grid]
+    for row, col in marked:
+        result[row][col] = 2
+    return result
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -4296,6 +4324,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _draw_lines_between_matching_boundary_markers)
     bases.insert(0, _isolate_unique_color_singleton_with_two_frame)
     bases.insert(0, _crop_and_flip_horizontal)
+    bases.insert(0, _mark_cells_in_zero_two_by_two_windows)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:
