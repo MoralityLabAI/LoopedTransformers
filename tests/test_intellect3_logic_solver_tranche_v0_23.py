@@ -2071,3 +2071,10 @@ def test_arc_marks_uniform_rows_with_five() -> None:
  program=synthesize_arc([(source,expected)])
  transfer=[[7,7,7,7,7],[1,2,1,2,1],[8,8,8,8,8],[3,3,4,3,3]]
  assert program(transfer)==[[5]*5,[0]*5,[5]*5,[0]*5]
+
+def test_arc_extends_sparse_seeds_downward() -> None:
+ source=[[0,0,6],[0,4,0],[3,0,0]]
+ expected=[[0,0,6],[0,4,6],[3,4,6]]
+ program=synthesize_arc([(source,expected)])
+ transfer=[[5,0,0,0,8],[0,0,3,0,0],[0,7,0,0,0],[0,0,0,0,0]]
+ assert program(transfer)==[[5,0,0,0,8],[5,0,3,0,8],[5,7,3,0,8],[5,7,3,0,8]]

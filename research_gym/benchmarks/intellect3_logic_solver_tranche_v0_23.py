@@ -4366,6 +4366,24 @@ def _mark_uniform_rows_with_five(grid: Grid) -> Grid:
     return [[5 if is_uniform else 0] * width for is_uniform in uniform]
 
 
+def _extend_sparse_seeds_downward(grid: Grid) -> Grid:
+    background = _background(grid)
+    height, width = len(grid), len(grid[0])
+    seeds = [(row, col) for row in range(height) for col in range(width) if grid[row][col] != background]
+    if len(seeds) < 2 or len(seeds) > width or len({col for _, col in seeds}) != len(seeds):
+        raise SolverError("ARC downward seed extension requires sparse seeds in distinct columns")
+    if all(row == height - 1 for row, _ in seeds):
+        raise SolverError("ARC downward seed extension has nothing to extend")
+    result = [row[:] for row in grid]
+    for row, col in seeds:
+        for target_row in range(row + 1, height):
+            result[target_row][col] = grid[row][col]
+    return result
+
+
+_extend_sparse_seeds_downward._preserve_colors = True  # type: ignore[attr-defined]
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -5890,6 +5908,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _project_markers_below_arch_to_bottom)
     bases.insert(0, _assemble_four_rotations_as_pinwheel)
     bases.insert(0, _mark_uniform_rows_with_five)
+    bases.insert(0, _extend_sparse_seeds_downward)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:
