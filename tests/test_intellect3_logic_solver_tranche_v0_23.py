@@ -102,3 +102,10 @@ def test_arc_mirrors_uniform_top_prefix_to_bottom() -> None:
  program=synthesize_arc([(source,target)])
  test=[[4,4],[5,5],[6,6],[0,0],[0,0],[0,0],[0,0],[0,0]]
  assert program(test)==[[4,4],[5,5],[6,6],[0,0],[0,0],[6,6],[5,5],[4,4]]
+
+def test_arc_expands_seed_rows_from_two_color_template() -> None:
+ source=[[0,0,0,0,0,0],[2,2,3,2,3,3],[0,0,0,0,0,0],[8,8,4,0,0,0],[0,0,0,0,0,0]]
+ target=[[0,0,0,0,0,0],[2,2,3,2,3,3],[0,0,0,0,0,0],[8,8,4,8,4,4],[0,0,0,0,0,0]]
+ program=synthesize_arc([(source,target)])
+ test=[[5,6,5,6,6,5],[0,0,0,0,0,0],[1,2,0,0,0,0],[0,0,0,0,0,0],[7,8,0,0,0,0]]
+ assert program(test)==[[5,6,5,6,6,5],[0,0,0,0,0,0],[1,2,1,2,2,1],[0,0,0,0,0,0],[7,8,7,8,8,7]]

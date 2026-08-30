@@ -487,6 +487,41 @@ def _mirror_uniform_top_prefix_to_bottom(grid: Grid) -> Grid:
     return result
 
 
+def _expand_rows_from_two_color_template(grid: Grid) -> Grid:
+    background = _background(grid)
+    templates = [
+        (index, row)
+        for index, row in enumerate(grid)
+        if all(cell != background for cell in row) and len(set(row)) == 2
+    ]
+    if len(templates) != 1:
+        raise SolverError("ARC unique two-color template row not found")
+    template_index, template = templates[0]
+    template_colors = set(template)
+    result = _copy(grid)
+    expanded = 0
+    for index, row in enumerate(grid):
+        if index == template_index or all(cell == background for cell in row):
+            continue
+        prefix = 0
+        while prefix < len(row) and row[prefix] != background:
+            prefix += 1
+        if prefix == 0 or any(cell != background for cell in row[prefix:]):
+            raise SolverError("ARC template seed row is not a foreground prefix")
+        mapping: dict[int, int] = {}
+        for source, target in zip(template[:prefix], row[:prefix]):
+            if source in mapping and mapping[source] != target:
+                raise SolverError("ARC template seed mapping is inconsistent")
+            mapping[source] = target
+        if set(mapping) != template_colors or len(set(mapping.values())) != len(template_colors):
+            raise SolverError("ARC template seed does not distinguish both colors")
+        result[index] = [mapping[cell] for cell in template]
+        expanded += 1
+    if not expanded:
+        raise SolverError("ARC template has no seed rows")
+    return result
+
+
 def _fill_rectangle_interiors(grid: Grid) -> Grid:
     result = _copy(grid)
     changed = False
@@ -531,7 +566,7 @@ def _concat_v(grid: Grid, other: Callable[[Grid], Grid]) -> Grid:
 
 def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     source, target = pair; hi, wi, ho, wo = len(source), len(source[0]), len(target), len(target[0])
-    bases: list[Callable[[Grid], Grid]] = [_fill_rectangle_interiors, _frame_interior, _overlay_separator_quadrants, _summarize_zero_separated_panels, _mirror_uniform_top_prefix_to_bottom, _extend_marked_rectangle_beams, _framed_center, _region_with_most_markers, _symmetric_component_crop, _copy, _rot90, lambda g: _rot90(_rot90(g)), lambda g: _rot90(_rot90(_rot90(g))), _flip_h, _flip_v, _transpose,
+    bases: list[Callable[[Grid], Grid]] = [_fill_rectangle_interiors, _frame_interior, _overlay_separator_quadrants, _summarize_zero_separated_panels, _mirror_uniform_top_prefix_to_bottom, _expand_rows_from_two_color_template, _extend_marked_rectangle_beams, _framed_center, _region_with_most_markers, _symmetric_component_crop, _copy, _rot90, lambda g: _rot90(_rot90(g)), lambda g: _rot90(_rot90(_rot90(g))), _flip_h, _flip_v, _transpose,
         lambda g: _crop(g), lambda g: _crop(g, 0), lambda g: _component_crop(g, "largest"), lambda g: _component_crop(g, "smallest"),
         lambda g: _concat_h(g, _flip_h), lambda g: _concat_h(_flip_h(g), _copy), lambda g: _concat_v(g, _flip_v), lambda g: _concat_v(_flip_v(g), _copy)]
     source_colors = {cell for row in source for cell in row}
