@@ -2281,3 +2281,27 @@ operation_type: matrix
     ciphertext = "$FJBDFUTJOEGNSZCP$"
     assert solve_cipher(rule + f'\n### Question:\nPlaintext: "{plaintext}"') == f"```python\n[['{ciphertext}']]\n```"
     assert solve_cipher(rule + f'\n### Question:\nCiphertext: "{ciphertext}"') == f"```python\n[['{plaintext}']]\n```"
+
+
+def test_cipher_dispatches_underscored_reverse_alphabet_mapping() -> None:
+    rule = "alphabet_mapping: {'A': 'D', 'B': 'C', 'C': 'M'}\nReverse the plaintext, then substitute uppercase letters."
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "A!BC"') == "```python\n[['MC!D']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "MC!D"') == "```python\n[['A!BC']]\n```"
+
+
+def test_cipher_dispatches_spaced_transposition_sequence() -> None:
+    rule = "Transposition Sequence: ['1', '4', '0', '6', '5', '2', '3']\nRearrange the columns and pad the grid with '$'."
+    plaintext = "XPZSQVADQEEPMDGWYYEPOC"
+    ciphertext = "PQXAVZSQPDDMEEWEGOPYY$$C$$$$"
+    assert solve_cipher(rule + f'\n### Question:\nPlaintext: "{plaintext}"') == f"```python\n[['{ciphertext}']]\n```"
+    assert solve_cipher(rule + f'\n### Question:\nCiphertext: "{ciphertext}"') == f"```python\n[['{plaintext}']]\n```"
+
+
+def test_cipher_dispatches_encrypted_character_set_coordinates() -> None:
+    rule = """
+6x6 Matrix:
+[['R', 'U', 'A', '0', 'Q', 'B'], ['D', '2', 'W', 'K', 'S', '1'], ['H', '4', '5', 'F', 'T', 'Z'], ['Y', 'C', 'G', 'X', '7', 'L'], ['9', '8', 'I', '3', 'P', 'N'], ['6', 'J', 'V', 'O', 'E', 'M']]
+Encrypted Character Set: ADFGVX
+"""
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "EN"') == "```python\n[['XVVX']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "XVVX"') == "```python\n[['EN']]\n```"

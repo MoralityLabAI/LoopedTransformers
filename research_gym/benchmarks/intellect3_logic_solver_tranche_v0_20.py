@@ -1216,7 +1216,7 @@ def _solve_row_transposition(question: str, direction: str, payload: str) -> str
         int(value)
         for value in _literal_after(
             question,
-            ("transposed_sequence_list", "Transposed Sequence List", "Transposed_sequence", "transposed_sequence"),
+            ("transposed_sequence_list", "Transposed Sequence List", "Transposed_sequence", "transposed_sequence", "Transposition Sequence", "transposition_sequence"),
         )
     ]
     width = len(order)
@@ -2327,7 +2327,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_structured_matrix_transpose(payload)
     if "character mapping" in lower and "reverse character mapping" in lower:
         return _solve_character_symbol_mapping(question, direction, payload)
-    if "alphabet mapping" in lower and "reverse the plaintext string" in lower:
+    if ("alphabet mapping" in lower or "alphabet_mapping" in lower) and "reverse the plaintext" in lower:
         return _solve_reverse_alphabet_mapping(question, direction, payload)
     if "cipher_type: substitution" in lower and re.search(r"(?is)(?:^|\n)\s*key\s*:\s*\{", question):
         return _solve_context_key_mapping(question, direction, payload)
@@ -2612,7 +2612,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_header_coordinates(question, direction, payload)
     if "polybius square" in lower and re.search(r"(?is)Polybius Square\s*:\s*\n?\s*-?\s*\{", question):
         return _solve_polybius_mapping(question, direction, payload)
-    if "transposed_sequence_list" in lower or "transposed_sequence:" in lower:
+    if "transposed_sequence_list" in lower or "transposed_sequence:" in lower or "transposition sequence" in lower and "rearrange the columns" in lower:
         return _solve_row_transposition(question, direction, payload)
     if "keyword permutation" in lower and "shift cipher" in lower:
         return _solve_keyword_shift(question, direction, payload)
@@ -2666,7 +2666,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_compound_copy_hex_reverse(question, direction, payload)
     if "swap the row and column indices" in lower or "position (column_index, row_index)" in lower or "transposed position (column index, row index)" in lower or "transposed position (column, row)" in lower or "transposed row and column index" in lower or "row index c_idx and column index r_idx" in lower:
         return _solve_coordinate_transpose(question, payload)
-    if ("polybius" in lower or "encrypted charset" in lower or "encrypted_charset" in lower or "encrypted_chars" in lower or "coordinate" in lower) and ("matrix" in lower or "square" in lower or "grid" in lower):
+    if ("polybius" in lower or "encrypted charset" in lower or "encrypted_charset" in lower or "encrypted_chars" in lower or "encrypted character set" in lower or "coordinate" in lower) and ("matrix" in lower or "square" in lower or "grid" in lower):
         return _solve_coordinate(question, direction, payload)
     if ("affine" in lower or "y = (a * x + b)" in lower) and re.search(r"(?i)(?:^|[ ,])a\s*[:=]\s*\d+", question):
         return _solve_affine(question, direction, payload)
