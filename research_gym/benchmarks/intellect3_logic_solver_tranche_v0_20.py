@@ -505,7 +505,12 @@ def _solve_alphabet_cipher(question: str, direction: str, payload: str) -> str:
         alphabets = context["cipher_alphabets"]
         standard = context.get("standard_alphabet", string.ascii_uppercase)
     else:
-        alphabets = _literal_after(question, ("cipher_alphabets", "Cipher Alphabets", "cipher_alphabets_rule"))
+        try:
+            alphabets = _literal_after(question, ("cipher_alphabets", "Cipher Alphabets", "cipher_alphabets_rule"))
+        except SolverError:
+            alphabets = dict(re.findall(r"(?im)^\s*-\s*([A-Z]{2})\s*:\s*([A-Z]{26})\s*$", question))
+            if not alphabets:
+                raise
         standard = string.ascii_uppercase
     key_matches = re.findall(r"(?im)^\s*-?\s*(?:key[_ ]string|key)\s*:\s*['\"]?([A-Z]+)['\"]?\s*$", question)
     key = key_matches[-1] if key_matches else _text_value(question, "Key String", "key_string", "Key", "key")
@@ -747,7 +752,7 @@ def _solve_sbox_block(question: str, direction: str, payload: str) -> str:
 def _solve_alternating_columnar(question: str, direction: str, payload: str) -> str:
     width = _number(
         question, "max_chars_per_line", "max_line_length", "max_characters_per_line",
-        "Max chars per line", "Max line length", "Max characters per line", "Maximum characters per line", "columns",
+        "Max chars per line", "Max line length", "Max characters per line", "Maximum characters per line", "Line Length", "line_length", "columns",
     )
     if direction == "encrypt":
         rows = [list(payload[index:index + width]) for index in range(0, len(payload), width)]
@@ -1565,18 +1570,22 @@ def _solve_morse_pairs(question: str, direction: str, payload: str) -> str:
 
 
 def _solve_text_grids(question: str, direction: str, payload: str) -> str:
-    grids = []
-    matches = list(re.finditer(r"(?im)^\s*-\s*Grid\s+\d+\s*:\s*$", question))
-    for index, match in enumerate(matches):
-        end = matches[index + 1].start() if index + 1 < len(matches) else question.find("- Encryption Steps", match.end())
-        section = question[match.end():end if end >= 0 else len(question)]
-        rows = []
-        for line in section.splitlines():
-            cells = re.findall(r"\b[A-Z]\b", line)
-            if len(cells) >= 5:
-                rows.append(cells[:5])
-        if rows:
-            grids.append(rows)
+    grids = [
+        [[str(cell) for cell in row] for row in ast.literal_eval(match.group(1))]
+        for match in re.finditer(r"(?im)^\s*-\s*Grid\s+\d+\s*:\s*(\[\[.+\]\])\s*$", question)
+    ]
+    if not grids:
+        matches = list(re.finditer(r"(?im)^\s*-\s*Grid\s+\d+\s*:\s*$", question))
+        for index, match in enumerate(matches):
+            end = matches[index + 1].start() if index + 1 < len(matches) else question.find("- Encryption Steps", match.end())
+            section = question[match.end():end if end >= 0 else len(question)]
+            rows = []
+            for line in section.splitlines():
+                cells = re.findall(r"\b[A-Z]\b", line)
+                if len(cells) >= 5:
+                    rows.append(cells[:5])
+            if rows:
+                grids.append(rows)
     if not grids:
         raise SolverError("Cipher text grids not found")
     delta = 1 if direction == "encrypt" else -1
@@ -2316,6 +2325,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_rotation_swap(question, direction, payload)
     if "for every even line" in lower and "read the grid column by column" in lower and "after each column" in lower:
         return _solve_alternating_columnar(question, direction, payload)
+    if "if it's an even line" in lower and "read the grid column by column" in lower and "line length" in lower:
+        return _solve_alternating_columnar(question, direction, payload)
     if "for odd rows, fill from left to right" in lower and "for even rows, fill from right to left" in lower and "read the matrix column by column" in lower:
         return _solve_alternating_columnar(question, direction, payload)
     if "method: elements_swap" in lower and "swap_indices" in lower:
@@ -2428,6 +2439,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_text_grids(question, direction, payload)
     if "grid cipher with a sequence of 8 grids" in lower:
         return _solve_inline_grid_sequence(question, direction, payload)
+    if "grid 1:" in lower and "grid 8:" in lower and "shifted one step down and one step to the right" in lower:
+        return _solve_text_grids(question, direction, payload)
     if "grids:" in lower and (
         "shifted one step down and one step right" in lower
         or "shifted one step down and one step to the right" in lower

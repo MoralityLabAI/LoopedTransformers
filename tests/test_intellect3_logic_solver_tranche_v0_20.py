@@ -2113,3 +2113,50 @@ Apply the mapping table, then rotate the resulting string.
     ciphertext = "HPNVZREZZ"
     assert solve_cipher(rule + f'\n### Question:\nCiphertext: "{ciphertext}"') == f"```python\n[['{plaintext}']]\n```"
     assert solve_cipher(rule + f'\n### Question:\nPlaintext: "{plaintext}"') == f"```python\n[['{ciphertext}']]\n```"
+
+
+def test_cipher_reads_line_length_for_alternating_columnar_layout() -> None:
+    rule = "Line Length: 5\nIf it's an even line, reverse it.\nRead the grid column by column, separating columns with '#'."
+    plaintext = "OQONZNYIYVYYJZ"
+    ciphertext = "OVY#QYY#OIJ#NYZ#ZN"
+    assert solve_cipher(rule + f'\n### Question:\nCiphertext: "{ciphertext}"') == f"```python\n[['{plaintext}']]\n```"
+    assert solve_cipher(rule + f'\n### Question:\nPlaintext: "{plaintext}"') == f"```python\n[['{ciphertext}']]\n```"
+
+
+def test_cipher_parses_inline_labeled_eight_grid_sequence() -> None:
+    grids = [
+        [['P', 'H', 'I', 'L', 'S'], ['A', 'B', 'C', 'D', 'E'], ['F', 'G', 'K', 'M', 'N'], ['O', 'Q', 'R', 'T', 'U'], ['V', 'W', 'X', 'Y', 'Z']],
+        [['V', 'W', 'X', 'Y', 'Z'], ['P', 'H', 'I', 'L', 'S'], ['A', 'B', 'C', 'D', 'E'], ['F', 'G', 'K', 'M', 'N'], ['O', 'Q', 'R', 'T', 'U']],
+        [['O', 'Q', 'R', 'T', 'U'], ['V', 'W', 'X', 'Y', 'Z'], ['P', 'H', 'I', 'L', 'S'], ['A', 'B', 'C', 'D', 'E'], ['F', 'G', 'K', 'M', 'N']],
+        [['F', 'G', 'K', 'M', 'N'], ['O', 'Q', 'R', 'T', 'U'], ['V', 'W', 'X', 'Y', 'Z'], ['P', 'H', 'I', 'L', 'S'], ['A', 'B', 'C', 'D', 'E']],
+        [['A', 'B', 'C', 'D', 'E'], ['F', 'G', 'K', 'M', 'N'], ['O', 'Q', 'R', 'T', 'U'], ['V', 'W', 'X', 'Y', 'Z'], ['P', 'H', 'I', 'L', 'S']],
+    ]
+    grids = grids + grids[:3]
+    rule = "\n".join(f"- Grid {index + 1}: {grid!r}" for index, grid in enumerate(grids))
+    rule += "\nShifted one step down and one step to the right. Grid 1 through Grid 8."
+    plaintext = "SNAIHTRRDPCED"
+    ciphertext = "AOGDCZYYNBMFN"
+    assert solve_cipher(rule + f'\n### Question:\nPlaintext: "{plaintext}"') == f"```python\n[['{ciphertext}']]\n```"
+    assert solve_cipher(rule + f'\n### Question:\nCiphertext: "{ciphertext}"') == f"```python\n[['{plaintext}']]\n```"
+
+
+def test_cipher_parses_bulleted_cipher_alphabets() -> None:
+    rule = """
+Key String: ZYSQ
+Cipher Alphabets:
+- AB: NOPQRSTUVWXYZABCDEFGHIJKLM
+- CD: ZNOPQRSTUVWXYBCDEFGHIJKLMA
+- EF: YZNOPQRSTUVWXCDEFGHIJKLMAB
+- GH: XYZNOPQRSTUVWDEFGHIJKLMABC
+- IJ: WXYZNOPQRSTUVEFGHIJKLMABCD
+- KL: VWXYZNOPQRSTUFGHIJKLMABCDE
+- MN: UVWXYZNOPQRSTGHIJKLMABCDEF
+- OP: TUVWXYZNOPQRSHIJKLMABCDEFG
+- QR: STUVWXYZNOPQRIJKLMABCDEFGH
+- ST: RSTUVWXYZNOPQJKLMABCDEFGHI
+- UV: QRSTUVWXYZNOPKLMABCDEFGHIJ
+- WX: PQRSTUVWXYZNOLMABCDEFGHIJK
+- YZ: OPQRSTUVWXYZNMABCDEFGHIJKL
+"""
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "YOAVEUNNP"') == "```python\n[['KARDSGJIB']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "KARDSGJIB"') == "```python\n[['YOAVEUNNP']]\n```"
