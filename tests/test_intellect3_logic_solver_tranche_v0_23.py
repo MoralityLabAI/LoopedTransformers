@@ -911,3 +911,11 @@ def test_arc_crops_guides_and_projects_markers_to_the_matching_edge() -> None:
  for row,col in ((2,3),(4,7)):
   for target_col in range(1,col+1):expected[row][target_col]=5
  assert program(transfer)==expected
+
+def test_arc_recolors_every_third_checker_column() -> None:
+ source=[[4 if col%2==0 else 0 for col in range(10)],[4]*10,[0 if col%2==0 else 4 for col in range(10)]]
+ target=[[6 if value==4 and col%3==0 else value for col,value in enumerate(row)] for row in source]
+ program=synthesize_arc([(source,target)])
+ transfer=[[0 if col%2==0 else 4 for col in range(17)],[4]*17,[4 if col%2==0 else 0 for col in range(17)]]
+ expected=[[6 if value==4 and col%3==0 else value for col,value in enumerate(row)] for row in transfer]
+ assert program(transfer)==expected

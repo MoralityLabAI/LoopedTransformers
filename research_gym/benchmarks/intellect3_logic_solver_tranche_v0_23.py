@@ -1892,6 +1892,29 @@ def _crop_guided_rectangle_and_project_markers_to_matching_edge(grid: Grid) -> G
 _crop_guided_rectangle_and_project_markers_to_matching_edge._preserve_colors = True  # type: ignore[attr-defined]
 
 
+def _recolor_every_third_checker_column(grid: Grid) -> Grid:
+    if len(grid) != 3 or not grid[0] or any(value != 4 for value in grid[1]):
+        raise SolverError("ARC checker cadence requires a solid yellow middle row")
+    width = len(grid[0])
+    if any(len(row) != width for row in grid):
+        raise SolverError("ARC checker cadence grid is ragged")
+    if any(
+        grid[0][col] not in (0, 4)
+        or grid[2][col] not in (0, 4)
+        or grid[0][col] == grid[2][col]
+        or (col and grid[0][col] == grid[0][col - 1])
+        for col in range(width)
+    ):
+        raise SolverError("ARC outer rows are not complementary yellow checkers")
+    return [
+        [6 if value == 4 and col % 3 == 0 else value for col, value in enumerate(row)]
+        for row in grid
+    ]
+
+
+_recolor_every_third_checker_column._preserve_colors = True  # type: ignore[attr-defined]
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -3288,6 +3311,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
         lambda g: _crop(g), lambda g: _crop(g, 0), lambda g: _component_crop(g, "largest"), lambda g: _component_crop(g, "smallest"),
         lambda g: _concat_h(g, _flip_h), lambda g: [left + right for left, right in zip(_flip_h(g), g)], lambda g: _concat_v(g, _flip_v), lambda g: _flip_v(g) + _copy(g)]
     bases.insert(0, _crop_guided_rectangle_and_project_markers_to_matching_edge)
+    bases.insert(0, _recolor_every_third_checker_column)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:
