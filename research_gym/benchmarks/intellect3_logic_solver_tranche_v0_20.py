@@ -908,7 +908,7 @@ def _solve_adjacent_caesar(question: str, direction: str, payload: str) -> str:
 
 
 def _solve_element_separator(question: str, direction: str, payload: str) -> str:
-    separator = _text_value(question, "Separator", "separator")
+    separator = _text_value(question, "Concatenation separator", "concatenation_separator", "Separator", "separator")
     return separator.join(payload) if direction == "encrypt" else "".join(payload.split(separator))
 
 
@@ -1437,7 +1437,8 @@ def _solve_three_grid(question: str, direction: str, payload: str) -> str:
         spaced_name = re.sub(r"(\D)(\d+)$", r"\1 \2", name)
         plural_name = name.replace("grid", "grids", 1)
         try:
-            value = _literal_after(question, (name, spaced_name, plural_name))
+            typo_name = name.replace("grid", "gird", 1)
+            value = _literal_after(question, (name, spaced_name, plural_name, typo_name))
             return [[str(cell) for cell in row] for row in value]
         except (SolverError, TypeError):
             match = re.search(
@@ -2941,6 +2942,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_adjacent_caesar(question, direction, payload)
     if "decompose elements of the plaintext string" in lower and "split the ciphertext string by" in lower:
         return _solve_element_separator(question, direction, payload)
+    if "cipher methods: ['concatenation']" in lower and "concatenation separator" in lower:
+        return _solve_element_separator(question, direction, payload)
     if "method: elements_partition" in lower and "divide the plaintext into segments" in lower:
         return _solve_partition_delimiter(question, direction, payload)
     if "operation sequence: ['matrix_substitution', 'conditional_shift', 'reverse']" in lower:
@@ -3158,11 +3161,16 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_key_rotation(question, direction, payload)
     if "insertion character start" in lower and "insertion character end" in lower and "operation value" in lower:
         return _solve_ascii_frame(question, direction, payload)
-    if (("grid1" in lower and "grid2" in lower and "grid3" in lower) or ("grid 1" in lower and "grid 2" in lower and "grid 3" in lower)) and (
+    if (
+        ("grid1" in lower and "grid2" in lower and "grid3" in lower)
+        or ("grid 1" in lower and "grid 2" in lower and "grid 3" in lower)
+        or ("gird1" in lower and "gird2" in lower and "gird3" in lower)
+    ) and (
         "ciphertext triples" in lower or "numerical triple" in lower or "construct a triple" in lower
         or "ciphertext for pair" in lower or "ciphertext for the pair" in lower
         or "encrypted representation of the pair" in lower
         or "construct a 3-digit ciphertext segment" in lower
+        or "triple of ciphertext" in lower or "triplet of digits" in lower
     ):
         return _solve_three_grid(question, direction, payload)
     if "conditional_reverse" in lower:

@@ -2900,3 +2900,15 @@ def test_cipher_prioritizes_explicit_reel_context() -> None:
     rule = 'Reels: A list of cipher alphabets. Select a reel from the provided list sequentially.\n{"cipher_type": "reel", "reels": ["ABC", "BCA"]}'
     assert solve_cipher(rule + '\n### Question:\nPlaintext: "AB"') == "```python\n[['BC']]\n```"
     assert solve_cipher(rule + '\n### Question:\nCiphertext: "BC"') == "```python\n[['AB']]\n```"
+
+
+def test_cipher_parses_three_gird_typo() -> None:
+    rule = "Gird1: [['Q', 'W', 'E'], ['R', 'T', 'Y'], ['U', 'I', '#']]\nGird2: [['Q', 'W', 'E'], ['R', 'T', 'Y'], ['U', 'I', '#']]\nGird3: [['1', '2', '3'], ['4', '5', '6'], ['7', '8', '9']]\nUse the column index, marker, and row index as a triple of ciphertext."
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "QW"') == "```python\n[['020292292']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "020292292"') == "```python\n[['QW']]\n```"
+
+
+def test_cipher_routes_concatenation_separator() -> None:
+    rule = "Cipher methods: ['concatenation']\nConcatenation separator: $\nConcatenate each character with the separator."
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "ABC"') == "```python\n[['A$B$C']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "A$B$C"') == "```python\n[['ABC']]\n```"
