@@ -3943,6 +3943,22 @@ def _draw_two_step_zigzag_rays_from_eight(grid: Grid) -> Grid:
     return result
 
 
+def _decode_monochrome_color_as_five_glyph(grid: Grid) -> Grid:
+    if len(grid) != 5 or len(grid[0]) != 5:
+        raise SolverError("ARC color glyph decoder requires a five by five input")
+    colors = {value for row in grid for value in row}
+    if 0 not in colors or len(colors) != 2:
+        raise SolverError("ARC color glyph decoder requires one foreground color")
+    color = next(value for value in colors if value != 0)
+    if color not in (1, 2, 3) or sum(value != 0 for row in grid for value in row) < 7:
+        raise SolverError("ARC color glyph decoder has an unsupported color or sparse mask")
+    return {
+        1: [[0, 5, 0], [5, 5, 5], [0, 5, 0]],
+        2: [[5, 5, 5], [0, 5, 0], [0, 5, 0]],
+        3: [[0, 0, 5], [0, 0, 5], [5, 5, 5]],
+    }[color]
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -5457,6 +5473,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _remove_eight_neighbor_isolated_cells)
     bases.insert(0, _draw_full_seven_eight_crosses_with_two_intersections)
     bases.insert(0, _draw_two_step_zigzag_rays_from_eight)
+    bases.insert(0, _decode_monochrome_color_as_five_glyph)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:

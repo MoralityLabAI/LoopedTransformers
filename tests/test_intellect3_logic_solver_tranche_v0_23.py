@@ -1904,3 +1904,12 @@ def test_arc_draws_two_step_zigzag_rays_from_an_eight() -> None:
  program=synthesize_arc([(source,expected((3,4)))])
  transfer=[[0]*13 for _ in range(13)];transfer[5][5]=8
  assert program(transfer)==expected((5,5))
+
+def test_arc_decodes_a_monochrome_color_as_a_five_glyph() -> None:
+ one=[[1,1,1,0,0],[0,1,0,1,0],[1,0,0,0,1],[0,0,1,0,0],[1,0,0,1,0]]
+ two=[[2,0,2,0,2],[2,0,0,0,2],[2,2,0,0,0],[2,0,0,2,2],[2,2,2,0,2]]
+ three=[[0,3,0,3,0],[3,3,0,0,0],[0,3,0,0,0],[0,0,3,0,0],[3,3,3,0,0]]
+ plus=[[0,5,0],[5,5,5],[0,5,0]];top_t=[[5,5,5],[0,5,0],[0,5,0]];bottom_t=[[0,0,5],[0,0,5],[5,5,5]]
+ program=synthesize_arc([(one,plus),(two,top_t),(three,bottom_t)])
+ transfer=[[1,1,1,1,0],[0,0,1,0,1],[0,1,0,0,0],[0,1,0,0,1],[0,0,1,0,0]]
+ assert program(transfer)==plus
