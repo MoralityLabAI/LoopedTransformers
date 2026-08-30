@@ -1184,6 +1184,43 @@ def _grow_triangles_from_left_bar(grid: Grid, upper: int, lower: int) -> Grid:
     return result
 
 
+def _recolor_solid_rectangles_by_depth(
+    grid: Grid, corner: int, edge: int, interior: int
+) -> Grid:
+    if len({corner, edge, interior}) != 3:
+        raise SolverError("ARC rectangle depth colors are not distinct")
+    background = _background(grid)
+    components = _components(grid)
+    if not components:
+        raise SolverError("ARC solid rectangles not found")
+    result = _copy(grid)
+    for source_color, cells in components:
+        if source_color in {corner, edge, interior}:
+            raise SolverError("ARC rectangle depth colors overlap the source")
+        rows, cols = zip(*cells)
+        top, bottom, left, right = min(rows), max(rows), min(cols), max(cols)
+        if bottom - top < 2 or right - left < 2:
+            raise SolverError("ARC solid rectangle is too small")
+        rectangle = {
+            (row, col)
+            for row in range(top, bottom + 1)
+            for col in range(left, right + 1)
+        }
+        if set(cells) != rectangle:
+            raise SolverError("ARC foreground component is not a solid rectangle")
+        for row, col in cells:
+            vertical_edge = row in (top, bottom)
+            horizontal_edge = col in (left, right)
+            result[row][col] = (
+                corner
+                if vertical_edge and horizontal_edge
+                else edge
+                if vertical_edge or horizontal_edge
+                else interior
+            )
+    return result
+
+
 def _fill_rectangle_interiors(grid: Grid) -> Grid:
     result = _copy(grid)
     changed = False
@@ -1263,6 +1300,13 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
         for upper in added_colors
         for lower in added_colors
         if upper != lower
+    ]
+    bases += [
+        lambda g, c=corner, e=edge, i=interior: _recolor_solid_rectangles_by_depth(g, c, e, i)
+        for corner in added_colors
+        for edge in added_colors
+        for interior in added_colors
+        if len({corner, edge, interior}) == 3
     ]
     bases += [
         lambda g, small=small_fill, large=large_fill: _color_extreme_background_regions(g, small, large)
