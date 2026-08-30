@@ -1,0 +1,58 @@
+{
+  "schema": "intellect3-logic-dyck-language-errors-source-audit-v0.1",
+  "audited_on": "2026-08-30",
+  "task": "dyck_language_errors",
+  "official_generator": {
+    "path": ".venv/intellect3-cache/logic-env-36de2d0/logic_env/games/tasks/dyck_language_errors/scripts/dyck_language_errors.py",
+    "sha256": "9caa4baa3b42aa5ff2c0e17057ac825fa981753bc290ad17b2d53a4a5477e7b1"
+  },
+  "official_verifier": {
+    "path": ".venv/intellect3-cache/logic-env-36de2d0/logic_env/games/tasks/dyck_language_errors/scripts/dyck_language_errors_verifier.py",
+    "sha256": "81927ed1918f308c453c59d56742bb2883eb6e2ef7d2856e4785e3095a40006e"
+  },
+  "heldout_receipt": {
+    "path": "data/benchmarks/intellect3_logic_solver_tranche_v0_1.json",
+    "sha256": "c171f03dccbc889d0e9fb02e67ca3858f0f996e54555e298cf6d67ba3c595e83",
+    "rows": 75,
+    "correct": 74,
+    "official_reward": 0.9866666666666667
+  },
+  "contradictory_row": {
+    "source_index": 6403,
+    "visible_sequence": "(()())<><>",
+    "semantic_result": "valid",
+    "policy_response": "-1",
+    "hidden_metadata": {
+      "first_error_pos": null,
+      "is_valid": false,
+      "answer": "None"
+    }
+  },
+  "source_proof": [
+    "The generator's unclosed mutation deletes one closing bracket, appends an independently random bracket, and recomputes the first error position.",
+    "That mutation can accidentally restore a fully balanced sequence; _find_first_error_position then returns None.",
+    "The invalid branch does not repair is_valid when this occurs, so it serializes answer='None', first_error_pos=null, and is_valid=false for a visibly valid sequence.",
+    "The verifier turns null into the string 'None', then attempts int(test_answer) for every non--1 answer. No submitted answer can satisfy int(test_answer) == int('None'); the row is verifier-unsatisfiable.",
+    "The question-only stack policy returns -1, which is the unique semantically correct answer for the visible sequence."
+  ],
+  "adjusted_evidence": {
+    "provably_scorable_rows": 74,
+    "correct_on_provably_scorable_rows": 74,
+    "scorable_reward": 1.0,
+    "semantically_correct_rows": 75,
+    "semantically_correct_reward": 1.0,
+    "source_contradictions": 1
+  },
+  "checks": {
+    "target_specific_exception_added_to_policy": false,
+    "policy_changed_after_evaluation": false,
+    "official_raw_gate_rewritten": false,
+    "contradiction_source_proven": true,
+    "anomaly_adjusted_task_mastery_supported": true
+  },
+  "claim_boundary": [
+    "The immutable official receipt remains 74/75 and failed.",
+    "The adjustment excludes only a verifier-unsatisfiable generator contradiction, not a difficult or incorrectly solved example.",
+    "No source-index lookup or hidden metadata is used by the solver."
+  ]
+}
