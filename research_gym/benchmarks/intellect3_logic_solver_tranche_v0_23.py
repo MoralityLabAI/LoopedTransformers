@@ -3992,6 +3992,49 @@ def _interleave_two_uniform_rows_as_checkerboard(grid: Grid) -> Grid:
     return [[colors[(row + col) % 2] for col in range(len(grid[0]))] for row in range(2)]
 
 
+def _recolor_five_rectangles_by_nearest_top_legend(grid: Grid) -> Grid:
+    if len(grid) < 4 or any(value != 0 for value in grid[1]):
+        raise SolverError("ARC top legend requires a blank separator row")
+    legend = [(col, value) for col, value in enumerate(grid[0]) if value != 0]
+    if len(legend) != 3 or len({value for _, value in legend}) != 3 or any(value == 5 for _, value in legend):
+        raise SolverError("ARC top legend requires three distinct non-five colors")
+    if any(value not in (0, 5) for row in grid[2:] for value in row):
+        raise SolverError("ARC top legend canvas has stray colors")
+    height, width = len(grid), len(grid[0])
+    unseen = {(row, col) for row in range(2, height) for col in range(width) if grid[row][col] == 5}
+    components: list[set[tuple[int, int]]] = []
+    while unseen:
+        start = next(iter(unseen))
+        unseen.remove(start)
+        component = {start}
+        queue = deque([start])
+        while queue:
+            row, col = queue.popleft()
+            for neighbor in ((row - 1, col), (row + 1, col), (row, col - 1), (row, col + 1)):
+                if neighbor in unseen:
+                    unseen.remove(neighbor)
+                    component.add(neighbor)
+                    queue.append(neighbor)
+        components.append(component)
+    if len(components) < 3:
+        raise SolverError("ARC top legend requires at least three rectangles")
+    result = [row[:] for row in grid]
+    for component in components:
+        rows, cols = zip(*component)
+        top, bottom, left, right = min(rows), max(rows), min(cols), max(cols)
+        box = {(row, col) for row in range(top, bottom + 1) for col in range(left, right + 1)}
+        if component != box:
+            raise SolverError("ARC top legend object is not a solid rectangle")
+        distances = [(abs(2 * legend_col - left - right), color) for legend_col, color in legend]
+        minimum = min(distance for distance, _ in distances)
+        matches = [color for distance, color in distances if distance == minimum]
+        if len(matches) != 1:
+            raise SolverError("ARC rectangle center is tied between legend colors")
+        for row, col in component:
+            result[row][col] = matches[0]
+    return result
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -5509,6 +5552,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _decode_monochrome_color_as_five_glyph)
     bases.insert(0, _mark_full_line_crossing_neighborhood_with_four)
     bases.insert(0, _interleave_two_uniform_rows_as_checkerboard)
+    bases.insert(0, _recolor_five_rectangles_by_nearest_top_legend)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:

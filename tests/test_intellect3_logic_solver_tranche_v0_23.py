@@ -1940,3 +1940,23 @@ def test_arc_interleaves_two_uniform_rows_as_a_checkerboard() -> None:
  program=synthesize_arc([(source,expected)])
  transfer=[[6]*8,[2]*8]
  assert program(transfer)==[[6,2,6,2,6,2,6,2],[2,6,2,6,2,6,2,6]]
+
+def test_arc_recolors_five_rectangles_by_the_nearest_top_legend() -> None:
+ source=[[0,1,0,0,0,4,0,0,7,0],[0]*10]+[[0]*10 for _ in range(8)]
+ for top,left,height,width in [(2,0,4,4),(2,7,4,3),(7,3,2,4)]:
+  for row in range(top,top+height):
+   for col in range(left,left+width): source[row][col]=5
+ expected=[row[:] for row in source]
+ for top,left,height,width,color in [(2,0,4,4,1),(2,7,4,3,7),(7,3,2,4,4)]:
+  for row in range(top,top+height):
+   for col in range(left,left+width): expected[row][col]=color
+ program=synthesize_arc([(source,expected)])
+ transfer=[[3,0,0,0,6,0,0,0,9,0],[0]*10]+[[0]*10 for _ in range(8)]
+ for top,left,height,width in [(2,2,4,5),(2,8,7,2),(7,0,2,4)]:
+  for row in range(top,top+height):
+   for col in range(left,left+width): transfer[row][col]=5
+ wanted=[row[:] for row in transfer]
+ for top,left,height,width,color in [(2,2,4,5,6),(2,8,7,2,9),(7,0,2,4,3)]:
+  for row in range(top,top+height):
+   for col in range(left,left+width): wanted[row][col]=color
+ assert program(transfer)==wanted
