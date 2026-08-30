@@ -81,3 +81,10 @@ def test_arc_fills_periodic_three_row_weave_regions() -> None:
  program=synthesize_arc([(source,target)])
  test=[[5,0,0,0,5,0,0,0,5,0,0,0,5,0,0],[0,5,0,5,0,5,0,5,0,5,0,5,0,5,0],[0,0,5,0,0,0,5,0,0,0,5,0,0,0,5]]
  assert program(test)==[[5,0,0,0,5,8,8,8,5,0,0,0,5,0,0],[8,5,0,5,0,5,8,5,0,5,0,5,8,5,0],[8,8,5,0,0,0,5,0,0,0,5,8,8,8,5]]
+
+def test_arc_colors_smallest_and_largest_background_regions() -> None:
+ source=[[0,2,0,0,2,0,0,0] for _ in range(5)]
+ target=[[8,2,0,0,2,1,1,1] for _ in range(5)]
+ program=synthesize_arc([(source,target)])
+ test=[[0,0,2,0,0,2,0,0,0] for _ in range(5)]
+ assert program(test)==[[8,8,2,8,8,2,1,1,1] for _ in range(5)]

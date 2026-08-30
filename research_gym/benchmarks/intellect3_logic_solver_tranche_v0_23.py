@@ -388,6 +388,43 @@ def _fill_three_row_weave(grid: Grid, fill: int) -> Grid:
     return result
 
 
+def _color_extreme_background_regions(grid: Grid, small_fill: int, large_fill: int) -> Grid:
+    background = _background(grid)
+    seen: set[tuple[int, int]] = set()
+    regions: list[list[tuple[int, int]]] = []
+    for start_row, values in enumerate(grid):
+        for start_col, value in enumerate(values):
+            if value != background or (start_row, start_col) in seen:
+                continue
+            queue = deque([(start_row, start_col)])
+            seen.add((start_row, start_col))
+            cells: list[tuple[int, int]] = []
+            while queue:
+                row, col = queue.popleft()
+                cells.append((row, col))
+                for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    nr, nc = row + dr, col + dc
+                    if (
+                        0 <= nr < len(grid)
+                        and 0 <= nc < len(grid[0])
+                        and grid[nr][nc] == background
+                        and (nr, nc) not in seen
+                    ):
+                        seen.add((nr, nc))
+                        queue.append((nr, nc))
+            regions.append(cells)
+    sizes = [len(region) for region in regions]
+    if len(set(sizes)) < 2 or sizes.count(max(sizes)) != 1:
+        raise SolverError("ARC background regions lack unique size extremes")
+    result = _copy(grid)
+    for region in regions:
+        fill = small_fill if len(region) == min(sizes) else large_fill if len(region) == max(sizes) else None
+        if fill is not None:
+            for row, col in region:
+                result[row][col] = fill
+    return result
+
+
 def _fill_rectangle_interiors(grid: Grid) -> Grid:
     result = _copy(grid)
     changed = False
@@ -438,6 +475,12 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     source_colors = {cell for row in source for cell in row}
     added_colors = {cell for row in target for cell in row} - source_colors
     bases += [lambda g, f=fill: _fill_three_row_weave(g, f) for fill in added_colors]
+    bases += [
+        lambda g, small=small_fill, large=large_fill: _color_extreme_background_regions(g, small, large)
+        for small_fill in added_colors
+        for large_fill in added_colors
+        if small_fill != large_fill
+    ]
     bases += [
         lambda g, m=marker, s=source_color, f=fill: _recolor_inside_marker_bbox(g, m, s, f)
         for marker in source_colors
