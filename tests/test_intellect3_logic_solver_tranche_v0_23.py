@@ -2036,3 +2036,19 @@ def test_arc_expands_rectangle_markers_using_an_external_glyph() -> None:
   for row,col in markers: expected[row][col]=3
  program=synthesize_arc([(source,expected)])
  assert program(source)==expected
+
+def test_arc_projects_markers_below_an_arch_to_the_bottom() -> None:
+ source=[[0]*16 for _ in range(17)]
+ for row,col in [(2,7),(3,6),(3,7),(3,8),(4,5),(4,6),(4,8),(4,9),(5,4),(5,10)]: source[row][col]=9
+ for row,col in [(1,7),(8,6),(10,7),(13,9),(12,2),(16,14)]: source[row][col]=3
+ expected=[row[:] for row in source]
+ for col,start in [(6,5),(7,4),(9,5)]:
+  for row in range(start,17): expected[row][col]=3
+ program=synthesize_arc([(source,expected)])
+ transfer=[[0]*18 for _ in range(15)]
+ for row,col in [(1,9),(2,8),(2,9),(2,10),(3,7),(3,8),(3,10),(3,11),(4,6),(4,12)]: transfer[row][col]=1
+ for row,col in [(7,8),(9,10),(12,4),(14,16)]: transfer[row][col]=6
+ wanted=[row[:] for row in transfer]
+ for col,start in [(8,4),(10,4)]:
+  for row in range(start,15): wanted[row][col]=6
+ assert program(transfer)==wanted

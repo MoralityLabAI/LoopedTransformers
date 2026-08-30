@@ -4287,6 +4287,59 @@ def _expand_rectangle_markers_from_external_glyph(grid: Grid) -> Grid:
     return result
 
 
+def _project_markers_below_arch_to_bottom(grid: Grid) -> Grid:
+    height, width = len(grid), len(grid[0])
+    background = _background(grid)
+    colors = {cell for row in grid for cell in row if cell != background}
+    if len(colors) != 2:
+        raise SolverError("ARC arch projection requires exactly two foreground colors")
+    arch_shape = frozenset({(0, 3), (1, 2), (1, 3), (1, 4), (2, 1), (2, 2), (2, 4), (2, 5), (3, 0), (3, 6)})
+    arches: list[tuple[int, set[tuple[int, int]]]] = []
+    for color in colors:
+        unseen = {(row, col) for row in range(height) for col in range(width) if grid[row][col] == color}
+        while unseen:
+            start = next(iter(unseen))
+            unseen.remove(start)
+            component = {start}
+            queue = deque([start])
+            while queue:
+                row, col = queue.popleft()
+                for dr in (-1, 0, 1):
+                    for dc in (-1, 0, 1):
+                        neighbor = (row + dr, col + dc)
+                        if neighbor in unseen:
+                            unseen.remove(neighbor)
+                            component.add(neighbor)
+                            queue.append(neighbor)
+            top = min(row for row, _ in component)
+            left = min(col for _, col in component)
+            normalized = frozenset((row - top, col - left) for row, col in component)
+            if normalized == arch_shape:
+                arches.append((color, component))
+    if len(arches) != 1:
+        raise SolverError("ARC projection arch is missing or ambiguous")
+    arch_color, arch = arches[0]
+    marker_color = next(color for color in colors if color != arch_color)
+    bottom = max(row for row, _ in arch)
+    bottom_by_col = {
+        col: max(row for row, candidate_col in arch if candidate_col == col)
+        for col in {col for _, col in arch}
+    }
+    projected_cols = {
+        col
+        for row in range(bottom + 1, height)
+        for col in bottom_by_col
+        if grid[row][col] == marker_color
+    }
+    if not projected_cols:
+        raise SolverError("ARC arch has no aligned marker below it")
+    result = [row[:] for row in grid]
+    for col in projected_cols:
+        for row in range(bottom_by_col[col] + 1, height):
+            result[row][col] = marker_color
+    return result
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -5808,6 +5861,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _fill_five_frame_holes_from_matching_colored_shapes)
     bases.insert(0, _broadcast_populated_panel_across_divider_lattice)
     bases.insert(0, _expand_rectangle_markers_from_external_glyph)
+    bases.insert(0, _project_markers_below_arch_to_bottom)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:
