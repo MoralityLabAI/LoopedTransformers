@@ -1,0 +1,49 @@
+{
+  "schema": "intellect3-logic-object-properties-question-solvability-audit-v0.1",
+  "recorded_on": "2026-08-29",
+  "registration": "configs/intellect3_logic_solver_tranche_v0_21.json",
+  "registration_commit": "eec6e8aa4df273e9892765e3d281e0b12947cd66",
+  "scope": "Registered Object Properties training questions only; all seven evaluation questions and targets remained sealed.",
+  "generator": {
+    "path": ".venv/intellect3-cache/logic-env-36de2d0/logic_env/games/tasks/object_properties/scripts/object_properties.py",
+    "sha256": "86af7c06a6d110e3fee834cf3efbb0760d883cb065f8f5d4fa10bc3c9b3a429c",
+    "defect": "neighbor_transform removes every item of a stated origin, then generates the same number of replacement items with visible size and material but hidden random country, name, smell, and color."
+  },
+  "prompt_contract": {
+    "stated_unknown_rule": "If the exact number cannot be computed, the answer must be unknown.",
+    "generator_behavior": "The stored answer is always the integer count computed from the hidden final_collection, including hidden random replacement properties."
+  },
+  "verifier": {
+    "path": ".venv/intellect3-cache/logic-env-36de2d0/logic_env/games/tasks/object_properties/scripts/object_properties_verifier.py",
+    "sha256": "d91e4aac9790e6544c8f646dd92040b226c50a8816de6178343e2467f53878ae",
+    "behavior": "The verifier casts both the stored answer and boxed response to int, so it rejects the prompt-prescribed unknown response."
+  },
+  "training_rows_with_hidden_random_replacements": [6494, 6501, 6502, 6504, 6505, 6516, 6518, 6520, 6523, 6525],
+  "provably_underdetermined_training_rows": [6494, 6501, 6504, 6516, 6518, 6520, 6523],
+  "underdetermination_reasons": {
+    "6494": "The query directly tests hidden replacement color, origin, and smell; hidden color can also trigger a later duplication.",
+    "6501": "All replacements satisfy visible size, but a later smell-color novelty transform duplicates a hidden-choice-dependent subset.",
+    "6504": "The query directly tests hidden replacement color, origin, and smell, and hidden smell can trigger a twin duplication.",
+    "6516": "The query tests hidden replacement origin, smell, and color, and a later novelty transform duplicates a hidden-choice-dependent subset.",
+    "6518": "The final query tests whether hidden replacement color is cyan.",
+    "6520": "All replacements satisfy visible material, but hidden replacement smell controls a later twin duplication and therefore the final count.",
+    "6523": "The final query directly tests hidden replacement origin and smell."
+  },
+  "query_invariant_trade_rows": {
+    "6502": "Every replacement satisfies the queried visible material and no later hidden-dependent duplication occurs.",
+    "6505": "Every replacement satisfies the queried visible size and the trade is the final transformation.",
+    "6525": "Every replacement and any duplicate of it retains medium size, and all medium items are subsequently removed."
+  },
+  "counts": {
+    "training_rows": 27,
+    "training_rows_with_trade": 10,
+    "provably_underdetermined_training_rows": 7,
+    "evaluation_rows_inspected": 0
+  },
+  "implications": [
+    "A question-only policy cannot deterministically reproduce the official integer target on every affected row.",
+    "These rows must not be silently treated as ordinary learning failures or solved by reading game_data_str.",
+    "The tranche may still be implemented and frozen on all determinate training rows, but any mastery claim must separately disclose this generator/verifier contradiction.",
+    "No conclusion about held-out-row solvability is made before the preregistered freeze and one-time evaluation."
+  ]
+}
