@@ -1988,3 +1988,32 @@ shift_condition: even_length
     ciphertext = "7370706D7D61727378767561"
     assert solve_cipher(rule + f'\n### Question:\nCiphertext: "{ciphertext}"') == f"```python\n[['{plaintext}']]\n```"
     assert solve_cipher(rule + f'\n### Question:\nPlaintext: "{plaintext}"') == f"```python\n[['{ciphertext}']]\n```"
+
+
+def test_cipher_dispatches_pushpop_as_named_caesar_shift() -> None:
+    rule = "Method: pushpop\nShift Value: 11\nConvert to numerical representation (A=0, B=1, ..., Z=25)."
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "TXFOUKCZTM"') == "```python\n[['EIQZFVNKEX']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "EIQZFVNKEX"') == "```python\n[['TXFOUKCZTM']]\n```"
+
+
+def test_cipher_dispatches_xyz_three_grid_decryption_wording() -> None:
+    rule = """
+grid1: ['QWERTYUIO', 'PASDFGHJK', 'LZXCVBNM#']
+grid2: ['QWE', 'RTY', 'UIO', 'PAS', 'DFG', 'HJK', 'LZX', 'CVB', 'NM#']
+grid3: ['123', '456', '789']
+For each of the three numbers xyz, interpret x as a grid1 column, y in grid3, and z as a grid2 row.
+"""
+    plaintext = "SCHWRCLWHTJN"
+    ciphertext = "247650317080651748"
+    assert solve_cipher(rule + f'\n### Question:\nCiphertext: "{ciphertext}"') == f"```python\n[['{plaintext}']]\n```"
+    assert solve_cipher(rule + f'\n### Question:\nPlaintext: "{plaintext}"') == f"```python\n[['{ciphertext}']]\n```"
+
+
+def test_cipher_serializes_zero_based_matrix_indices() -> None:
+    rule = """
+Substitution Matrix: [['A', 'B', 'C', 'D', 'E'], ['F', 'G', 'H', 'I', 'K'], ['L', 'M', 'N', 'O', 'P'], ['Q', 'R', 'S', 'T', 'U'], ['V', 'W', 'X', 'Y', 'Z']]
+encryption steps: [{'method': 'matrix_indices_lookup'}, {'method': 'elements_concatenation'}]
+decryption steps: [{'method': 'matrix_value_lookup'}, {'method': 'elements_concatenation'}]
+"""
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "1204202023"') == "```python\n[['HELLO']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "HELLO"') == "```python\n[['1204202023']]\n```"

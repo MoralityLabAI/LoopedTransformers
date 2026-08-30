@@ -946,6 +946,20 @@ def _solve_structured_matrix_operation(question: str, direction: str, payload: s
     return repr(rebuilt)[1:-1]
 
 
+def _solve_matrix_indices(question: str, direction: str, payload: str) -> str:
+    matrix = _matrix(question)
+    if direction == "encrypt":
+        coordinates = {
+            cell: (row, col)
+            for row, values in enumerate(matrix)
+            for col, cell in enumerate(values)
+        }
+        return "".join(f"{coordinates[char][0]}{coordinates[char][1]}" for char in payload)
+    if len(payload) % 2 or not payload.isdigit():
+        raise SolverError("Cipher matrix-index payload must contain digit pairs")
+    return "".join(matrix[int(payload[index])][int(payload[index + 1])] for index in range(0, len(payload), 2))
+
+
 def _solve_cumulative_keyword_shift(question: str, direction: str, payload: str) -> str:
     keyword = _text_value(question, "Keyword", "keyword").upper()
     cumulative = _number(question, "Initial Shift", "initial_shift")
@@ -2263,6 +2277,9 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return "".join(payload[index:index + 2][::-1] for index in range(0, len(payload), 2))
     if "method: pushpop" in lower and "simply reverse the order of the characters" in lower:
         return payload[::-1]
+    if "method: pushpop" in lower and "numerical representation (a=0" in lower and "shift value" in lower:
+        shift = _number(question, "Shift Value", "shift_value")
+        return _caesar(payload, shift if direction == "encrypt" else -shift)
     if "method: gather" in lower and "type: reverse" in lower:
         return payload[::-1]
     if "accumulate the shift value to the initial shift" in lower and "cycling through the keyword" in lower:
@@ -2289,6 +2306,10 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_four_grid_pairs(question, direction, payload)
     if "grids1:" in lower and "grids2:" in lower and "grids3:" in lower and "form a triple" in lower:
         return _solve_three_grid(question, direction, payload)
+    if "grid1:" in lower and "grid2:" in lower and "grid3:" in lower and "three numbers xyz" in lower:
+        return _solve_three_grid(question, direction, payload)
+    if "matrix_indices_lookup" in lower and "matrix_value_lookup" in lower:
+        return _solve_matrix_indices(question, direction, payload)
     if "original_r = (r - shift)" in lower and "original_c = (c - shift)" in lower:
         return _solve_matrix_diagonal_shift(question, direction, payload)
     if "if condition is met: reverse" in lower and "if condition is not met: reverse" in lower and "step 2: elements reverse" in lower:
