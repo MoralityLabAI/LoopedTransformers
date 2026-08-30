@@ -2792,6 +2792,22 @@ def _label_two_solid_rectangles_by_area(grid: Grid) -> Grid:
     return result
 
 
+def _shift_foreground_down_one_row(grid: Grid) -> Grid:
+    background = _background(grid)
+    foreground = [
+        (row, col, value)
+        for row, values in enumerate(grid)
+        for col, value in enumerate(values)
+        if value != background
+    ]
+    if not foreground or any(row == len(grid) - 1 for row, _, _ in foreground):
+        raise SolverError("ARC foreground cannot shift down one row")
+    result = [[background for _ in row] for row in grid]
+    for row, col, value in foreground:
+        result[row + 1][col] = value
+    return result
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -4215,6 +4231,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _recolor_all_shapes_matching_closed_frame_exemplar)
     bases.insert(0, _connect_overlapping_rectangle_rows_with_nine)
     bases.insert(0, _label_two_solid_rectangles_by_area)
+    bases.insert(0, _shift_foreground_down_one_row)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:

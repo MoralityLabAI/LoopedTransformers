@@ -1298,3 +1298,9 @@ def test_arc_labels_two_solid_rectangle_interiors_by_area() -> None:
   for col in range(1,5): wanted[row][col]=2
  for col in range(5,9): wanted[8][col]=1
  assert program(transfer)==wanted
+
+def test_arc_shifts_the_whole_foreground_down_one_row() -> None:
+ source=[[0,1,0],[1,1,0],[0,0,0]]
+ expected=[[0,0,0],[0,1,0],[1,1,0]]
+ program=synthesize_arc([(source,expected),([[0,2,2],[0,0,2],[0,0,0]],[[0,0,0],[0,2,2],[0,0,2]])])
+ assert program([[0,0,0],[0,1,0],[0,0,0]])==[[0,0,0],[0,0,0],[0,1,0]]
