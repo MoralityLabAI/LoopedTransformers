@@ -2218,6 +2218,25 @@ def _extend_two_by_two_blocks_by_color_count(grid: Grid) -> Grid:
     return result
 
 
+def _extract_top_left_rotational_quadrant(grid: Grid) -> Grid:
+    cropped = _crop(grid, 0)
+    height, width = len(cropped), len(cropped[0])
+    if height != width or height < 4 or height % 2:
+        raise SolverError("ARC rotational assembly requires an even square crop")
+    size = height // 2
+    motif = [row[:size] for row in cropped[:size]]
+    clockwise = _rot90(motif)
+    half_turn = _rot90(clockwise)
+    counterclockwise = _rot90(half_turn)
+    expected = (
+        [motif[row] + clockwise[row] for row in range(size)]
+        + [counterclockwise[row] + half_turn[row] for row in range(size)]
+    )
+    if cropped != expected:
+        raise SolverError("ARC crop is not a four-rotation quadrant assembly")
+    return motif
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -3625,6 +3644,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _emit_parity_stripes_above_shifted_marker)
     bases.insert(0, _expand_plus_glyphs_to_axis_diagonal_stars)
     bases.insert(0, _extend_two_by_two_blocks_by_color_count)
+    bases.insert(0, _extract_top_left_rotational_quadrant)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:

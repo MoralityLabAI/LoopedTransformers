@@ -1058,3 +1058,20 @@ def test_arc_extends_two_by_two_blocks_by_their_color_count() -> None:
  for bottom,left,count in ((2,1,2),(3,7,4),(6,4,3)):
   for row in range(bottom+1,bottom+1+count):expected[row][left:left+2]=[3,3]
  assert program(transfer)==expected
+
+def test_arc_extracts_top_left_rotational_quadrant() -> None:
+ motif=[[1,0,0],[0,3,6],[0,5,2]]
+ clockwise=lambda value:[list(row) for row in zip(*value[::-1])]
+ rotations=[motif]
+ for _ in range(3):rotations.append(clockwise(rotations[-1]))
+ assembly=[rotations[0][row]+rotations[1][row] for row in range(3)]+[rotations[3][row]+rotations[2][row] for row in range(3)]
+ source=[[0]*10 for _ in range(10)]
+ for row in range(6):source[2+row][1:7]=assembly[row]
+ program=synthesize_arc([(source,motif)])
+ transfer_motif=[[7,0,2,1],[0,4,0,5],[6,0,3,0],[8,2,0,9]]
+ rotations=[transfer_motif]
+ for _ in range(3):rotations.append(clockwise(rotations[-1]))
+ transfer_assembly=[rotations[0][row]+rotations[1][row] for row in range(4)]+[rotations[3][row]+rotations[2][row] for row in range(4)]
+ transfer=[[0]*12 for _ in range(12)]
+ for row in range(8):transfer[1+row][3:11]=transfer_assembly[row]
+ assert program(transfer)==transfer_motif
