@@ -2185,6 +2185,39 @@ def _expand_plus_glyphs_to_axis_diagonal_stars(grid: Grid) -> Grid:
     return result
 
 
+def _extend_two_by_two_blocks_by_color_count(grid: Grid) -> Grid:
+    height, width = len(grid), len(grid[0])
+    foreground = {(row, col) for row, values in enumerate(grid) for col, value in enumerate(values) if value != 0}
+    unseen = set(foreground)
+    blocks: list[tuple[int, int, set[int]]] = []
+    while unseen:
+        start = unseen.pop()
+        queue = deque([start])
+        cells = {start}
+        while queue:
+            row, col = queue.popleft()
+            for dr in (-1, 0, 1):
+                for dc in (-1, 0, 1):
+                    neighbor = row + dr, col + dc
+                    if (dr or dc) and neighbor in unseen:
+                        unseen.remove(neighbor);cells.add(neighbor);queue.append(neighbor)
+        rows, cols = zip(*cells)
+        top, bottom, left, right = min(rows), max(rows), min(cols), max(cols)
+        if len(cells) != 4 or bottom - top != 1 or right - left != 1:
+            raise SolverError("ARC color-count trails require isolated filled two-by-two blocks")
+        colors = {grid[row][col] for row, col in cells}
+        blocks.append((bottom, left, colors))
+    if not blocks:
+        raise SolverError("ARC two-by-two color blocks are absent")
+    result = _copy(grid)
+    for bottom, left, colors in blocks:
+        for row in range(bottom + 1, bottom + 1 + len(colors)):
+            if row >= height or any(result[row][col] != 0 for col in (left, left + 1)):
+                raise SolverError("ARC color-count trail is obstructed")
+            result[row][left] = result[row][left + 1] = 3
+    return result
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -3591,6 +3624,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _tile_motif_at_modal_color_cells)
     bases.insert(0, _emit_parity_stripes_above_shifted_marker)
     bases.insert(0, _expand_plus_glyphs_to_axis_diagonal_stars)
+    bases.insert(0, _extend_two_by_two_blocks_by_color_count)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:

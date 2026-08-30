@@ -1042,3 +1042,19 @@ def test_arc_expands_plus_glyphs_to_axis_diagonal_stars() -> None:
    for dr in (-distance,distance):
     for dc in (-distance,distance):expected[row+dr][col+dc]=center
  assert program(transfer)==expected
+
+def test_arc_extends_two_by_two_blocks_by_their_color_count() -> None:
+ source=[[0]*10 for _ in range(10)]
+ for row,values in ((2,(9,9)),(3,(6,6))):source[row][1:3]=values
+ for row,values in ((5,(8,4)),(6,(7,7))):source[row][5:7]=values
+ target=[row[:] for row in source]
+ for row in range(4,6):target[row][1:3]=[3,3]
+ for row in range(7,10):target[row][5:7]=[3,3]
+ program=synthesize_arc([(source,target)])
+ transfer=[[0]*14 for _ in range(13)]
+ for top,left,values in ((1,1,((2,2),(3,2))),(2,7,((1,4),(6,8))),(5,4,((7,5),(9,7)))):
+  for offset,row_values in enumerate(values):transfer[top+offset][left:left+2]=list(row_values)
+ expected=[row[:] for row in transfer]
+ for bottom,left,count in ((2,1,2),(3,7,4),(6,4,3)):
+  for row in range(bottom+1,bottom+1+count):expected[row][left:left+2]=[3,3]
+ assert program(transfer)==expected
