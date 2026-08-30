@@ -3634,6 +3634,59 @@ def _pack_column_markers_into_three_wide_snake(grid: Grid) -> Grid:
     return result
 
 
+def _slide_three_object_to_two_rail_and_cap_with_eight(grid: Grid) -> Grid:
+    if {value for row in grid for value in row} != {0, 2, 3}:
+        raise SolverError("ARC capped rail slide requires colors zero, two, and three")
+    height, width = len(grid), len(grid[0])
+    horizontal = [row for row in range(height) if all(grid[row][col] == 2 for col in range(width))]
+    vertical = [col for col in range(width) if all(grid[row][col] == 2 for row in range(height))]
+    if len(horizontal) + len(vertical) != 1:
+        raise SolverError("ARC capped rail slide requires exactly one full two rail")
+    rail_cells = (
+        {(horizontal[0], col) for col in range(width)}
+        if horizontal
+        else {(row, vertical[0]) for row in range(height)}
+    )
+    if any(grid[row][col] == 2 and (row, col) not in rail_cells for row in range(height) for col in range(width)):
+        raise SolverError("ARC capped rail slide has stray twos")
+    threes = [(row, col) for row in range(height) for col in range(width) if grid[row][col] == 3]
+    rows, cols = zip(*threes)
+    top, bottom, left, right = min(rows), max(rows), min(cols), max(cols)
+    result = [[0] * width for _ in range(height)]
+    for row, col in rail_cells:
+        result[row][col] = 2
+    if horizontal:
+        rail = horizontal[0]
+        object_height = bottom - top + 1
+        if bottom < rail:
+            new_top, cap = rail - object_height, rail - object_height - 1
+        elif top > rail:
+            new_top, cap = rail + 1, rail + object_height + 1
+        else:
+            raise SolverError("ARC three object crosses its horizontal rail")
+        if not (0 <= new_top and new_top + object_height <= height and 0 <= cap < height):
+            raise SolverError("ARC capped horizontal slide does not fit")
+        for row, col in threes:
+            result[new_top + row - top][col] = 3
+        result[cap] = [8] * width
+    else:
+        rail = vertical[0]
+        object_width = right - left + 1
+        if right < rail:
+            new_left, cap = rail - object_width, rail - object_width - 1
+        elif left > rail:
+            new_left, cap = rail + 1, rail + object_width + 1
+        else:
+            raise SolverError("ARC three object crosses its vertical rail")
+        if not (0 <= new_left and new_left + object_width <= width and 0 <= cap < width):
+            raise SolverError("ARC capped vertical slide does not fit")
+        for row, col in threes:
+            result[row][new_left + col - left] = 3
+        for row in range(height):
+            result[row][cap] = 8
+    return result
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -5139,6 +5192,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _complete_missing_quarter_turn_copy_with_two)
     bases.insert(0, _project_twos_to_adjacent_eight_rails_with_frames)
     bases.insert(0, _pack_column_markers_into_three_wide_snake)
+    bases.insert(0, _slide_three_object_to_two_rail_and_cap_with_eight)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:

@@ -1760,3 +1760,21 @@ def test_arc_packs_column_markers_into_a_three_wide_snake() -> None:
  transfer=[[0]*10 for _ in range(10)]
  for row,col,value in [(7,0,5),(3,1,2),(9,2,9),(5,3,3),(1,4,5),(8,5,4),(2,6,9),(4,7,6),(0,9,1)]: transfer[row][col]=value
  assert program(transfer)==[[5,2,9],[4,5,3],[9,6,1]]
+
+def test_arc_slides_a_three_object_to_a_two_rail_and_caps_it_with_eight() -> None:
+ source=[[0]*6 for _ in range(15)]
+ for col in range(6): source[12][col]=2
+ shape=[[3,3,0,0,0,0],[3,0,0,0,0,0],[3,3,0,3,3,0],[0,3,3,3,0,0]]
+ for row,values in enumerate(shape,1): source[row]=values
+ expected=[[0]*6 for _ in range(15)];expected[7]=[8]*6
+ for row,values in enumerate(shape,8): expected[row]=values
+ expected[12]=[2]*6
+ program=synthesize_arc([(source,expected)])
+ transfer=[[0]*18 for _ in range(4)]
+ for row in range(4): transfer[row][4]=2
+ shape2=[[0,3,3],[3,0,3],[3,3,3],[3,0,0]]
+ for row,values in enumerate(shape2): transfer[row][11:14]=values
+ wanted=[[0]*18 for _ in range(4)]
+ for row,values in enumerate(shape2): wanted[row][5:8]=values
+ for row in range(4): wanted[row][4]=2;wanted[row][8]=8
+ assert program(transfer)==wanted
