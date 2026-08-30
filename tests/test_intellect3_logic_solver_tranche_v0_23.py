@@ -815,3 +815,27 @@ def test_arc_grows_a_prefix_into_a_downward_staircase() -> None:
  transfer=[[4,4,4,4,4,4,9,9,9,9]]
  expected=[[4 if col<min(10,6+row) else 9 for col in range(10)] for row in range(5)]
  assert program(transfer)==expected
+
+def test_arc_fills_open_containers_from_their_seed_colors() -> None:
+ source=[[0]*9 for _ in range(8)]
+ for row in range(2,7):source[row][2]=source[row][6]=1
+ for col in range(2,7):source[6][col]=1
+ for col in (2,3,5,6):source[2][col]=1
+ source[4][4]=3
+ target=[row[:] for row in source]
+ for col in range(2,7):target[1][col]=3
+ target[2][4]=3
+ for row in range(3,6):
+  for col in range(3,6):target[row][col]=3
+ program=synthesize_arc([(source,target)])
+ transfer=[[8]*12 for _ in range(8)]
+ for row in range(1,6):transfer[row][0]=transfer[row][6]=4
+ for col in range(7):transfer[5][col]=4
+ for col in (0,1,2,4,5,6):transfer[1][col]=4
+ transfer[3][5]=6
+ expected=[row[:] for row in transfer]
+ for col in range(7):expected[0][col]=6
+ expected[1][3]=6
+ for row in range(2,5):
+  for col in range(1,6):expected[row][col]=6
+ assert program(transfer)==expected

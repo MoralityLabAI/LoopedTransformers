@@ -1620,6 +1620,56 @@ def _grow_prefix_downward_staircase(grid: Grid) -> Grid:
 _grow_prefix_downward_staircase._preserve_colors = True  # type: ignore[attr-defined]
 
 
+def _fill_open_containers_from_seed(grid: Grid) -> Grid:
+    background = _background(grid)
+    result = _copy(grid)
+    matched = 0
+    for frame, cells in _components(grid):
+        rows, cols = zip(*cells)
+        top, bottom, left, right = min(rows), max(rows), min(cols), max(cols)
+        if top == 0 or bottom - top < 2 or right - left < 2:
+            continue
+        cell_set = set(cells)
+        possible_gaps = [
+            col
+            for col in range(left + 1, right)
+            if (top, col) not in cell_set
+        ]
+        if len(possible_gaps) != 1:
+            continue
+        gap = possible_gaps[0]
+        expected_frame = (
+            {(row, left) for row in range(top, bottom + 1)}
+            | {(row, right) for row in range(top, bottom + 1)}
+            | {(bottom, col) for col in range(left, right + 1)}
+            | {(top, col) for col in range(left, right + 1) if col != gap}
+        )
+        if cell_set != expected_frame:
+            continue
+        interior_nonbackground = [
+            grid[row][col]
+            for row in range(top + 1, bottom)
+            for col in range(left + 1, right)
+            if grid[row][col] != background
+        ]
+        if len(interior_nonbackground) != 1 or interior_nonbackground[0] == frame:
+            continue
+        seed = interior_nonbackground[0]
+        for col in range(left, right + 1):
+            result[top - 1][col] = seed
+        result[top][gap] = seed
+        for row in range(top + 1, bottom):
+            for col in range(left + 1, right):
+                result[row][col] = seed
+        matched += 1
+    if not matched:
+        raise SolverError("ARC open seeded containers are absent")
+    return result
+
+
+_fill_open_containers_from_seed._preserve_colors = True  # type: ignore[attr-defined]
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -3012,7 +3062,7 @@ def _concat_v(grid: Grid, other: Callable[[Grid], Grid]) -> Grid:
 
 def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     source, target = pair; hi, wi, ho, wo = len(source), len(source[0]), len(target), len(target[0])
-    bases: list[Callable[[Grid], Grid]] = [_grow_prefix_downward_staircase, _fill_blank_panels_with_clockwise_rotations, _overlay_halves_across_vertical_divider, _advance_framed_marker_on_dotted_line, _substitute_enlarged_motif_into_itself, _propagate_reflected_shape_tiles, _extend_unique_center_to_diagonals, _shift_bottom_rectangles_up_by_height, _project_markers_to_solid_bar_edges, _complete_sampled_concentric_square_lattice, _bounce_corner_singleton_upward, _extract_cross_completed_dense_rectangle, _stamp_template_objects_at_marker_patterns, _denoise_axis_aligned_color_bands, _complete_rotational_checkerboard_tile, _recover_zero_mask_from_symmetry, _fill_rectangle_interiors, _crop_unique_monochrome_frame, _frame_interior, _overlay_separator_quadrants, _summarize_mirrored_uniform_panels, _summarize_zero_separated_panels, _columns_for_largest_components, _extend_l_triomino_missing_corners, _recolor_shape_matching_framed_exemplar, _connect_aligned_markers_to_two_by_two_hub, _extract_recolored_corner_box, _project_inner_markers_to_opposite_outer_corners, _emit_upward_signal_diagonals, _mirror_uniform_top_prefix_to_bottom, _expand_rows_from_two_color_template, _stamp_reference_at_marker_pairs, _complete_learned_three_cell_lines, _tile_colored_pattern_with_mask, _project_two_by_two_seed_outward, _shift_objects_right_with_anchors, _repeat_foreground_band_vertically, _extend_framed_rectangle_to_marker, _extend_marked_rectangle_beams, _framed_center, _region_with_most_markers, _symmetric_component_crop, _copy, _rot90, lambda g: _rot90(_rot90(g)), lambda g: _rot90(_rot90(_rot90(g))), _flip_h, _flip_v, _transpose,
+    bases: list[Callable[[Grid], Grid]] = [_fill_open_containers_from_seed, _grow_prefix_downward_staircase, _fill_blank_panels_with_clockwise_rotations, _overlay_halves_across_vertical_divider, _advance_framed_marker_on_dotted_line, _substitute_enlarged_motif_into_itself, _propagate_reflected_shape_tiles, _extend_unique_center_to_diagonals, _shift_bottom_rectangles_up_by_height, _project_markers_to_solid_bar_edges, _complete_sampled_concentric_square_lattice, _bounce_corner_singleton_upward, _extract_cross_completed_dense_rectangle, _stamp_template_objects_at_marker_patterns, _denoise_axis_aligned_color_bands, _complete_rotational_checkerboard_tile, _recover_zero_mask_from_symmetry, _fill_rectangle_interiors, _crop_unique_monochrome_frame, _frame_interior, _overlay_separator_quadrants, _summarize_mirrored_uniform_panels, _summarize_zero_separated_panels, _columns_for_largest_components, _extend_l_triomino_missing_corners, _recolor_shape_matching_framed_exemplar, _connect_aligned_markers_to_two_by_two_hub, _extract_recolored_corner_box, _project_inner_markers_to_opposite_outer_corners, _emit_upward_signal_diagonals, _mirror_uniform_top_prefix_to_bottom, _expand_rows_from_two_color_template, _stamp_reference_at_marker_pairs, _complete_learned_three_cell_lines, _tile_colored_pattern_with_mask, _project_two_by_two_seed_outward, _shift_objects_right_with_anchors, _repeat_foreground_band_vertically, _extend_framed_rectangle_to_marker, _extend_marked_rectangle_beams, _framed_center, _region_with_most_markers, _symmetric_component_crop, _copy, _rot90, lambda g: _rot90(_rot90(g)), lambda g: _rot90(_rot90(_rot90(g))), _flip_h, _flip_v, _transpose,
         lambda g: _crop(g), lambda g: _crop(g, 0), lambda g: _component_crop(g, "largest"), lambda g: _component_crop(g, "smallest"),
         lambda g: _concat_h(g, _flip_h), lambda g: [left + right for left, right in zip(_flip_h(g), g)], lambda g: _concat_v(g, _flip_v), lambda g: _flip_v(g) + _copy(g)]
     try:
