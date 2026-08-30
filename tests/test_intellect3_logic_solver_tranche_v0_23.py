@@ -169,3 +169,12 @@ def test_arc_encodes_marker_column_as_uniform_row_color() -> None:
  )]
  test=[[0,0,7,0],[7,0,0,0],[0,0,0,7]]
  assert synthesize_arc(pairs)(test)==[[4,4,4,4],[2,2,2,2],[5,5,5,5]]
+
+def test_arc_projects_two_by_two_seed_diagonally_outward() -> None:
+ source=[[0]*6 for _ in range(6)]
+ source[2][2:4]=[1,2];source[3][2:4]=[3,4]
+ target=[[4,4,0,0,3,3],[4,4,0,0,3,3],[0,0,1,2,0,0],[0,0,3,4,0,0],[2,2,0,0,1,1],[2,2,0,0,1,1]]
+ program=synthesize_arc([(source,target)])
+ test=[[0]*6 for _ in range(6)]
+ test[3][2:4]=[5,6];test[4][2:4]=[7,8]
+ assert program(test)==[[0,0,0,0,0,0],[8,8,0,0,7,7],[8,8,0,0,7,7],[0,0,5,6,0,0],[0,0,7,8,0,0],[6,6,0,0,5,5]]

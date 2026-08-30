@@ -819,6 +819,34 @@ def _learn_marker_column_encoder(source: Grid, target: Grid) -> Callable[[Grid],
     return program
 
 
+def _project_two_by_two_seed_outward(grid: Grid) -> Grid:
+    background = _background(grid)
+    cells = [
+        (row, col, value)
+        for row, values in enumerate(grid)
+        for col, value in enumerate(values)
+        if value != background
+    ]
+    if len(cells) != 4 or len({value for _, _, value in cells}) != 4:
+        raise SolverError("ARC outward projection requires four unique seed cells")
+    rows = [row for row, _, _ in cells]
+    cols = [col for _, col, _ in cells]
+    top, left = min(rows), min(cols)
+    if max(rows) - top != 1 or max(cols) - left != 1:
+        raise SolverError("ARC outward projection seed is not two-by-two")
+    result = _copy(grid)
+    for row, col, color in cells:
+        relative_row, relative_col = row - top, col - left
+        start_row = top + (1 if relative_row == 0 else -1) * 2
+        start_col = left + (1 if relative_col == 0 else -1) * 2
+        for dr in range(2):
+            for dc in range(2):
+                target_row, target_col = start_row + dr, start_col + dc
+                if 0 <= target_row < len(grid) and 0 <= target_col < len(grid[0]):
+                    result[target_row][target_col] = color
+    return result
+
+
 def _fill_rectangle_interiors(grid: Grid) -> Grid:
     result = _copy(grid)
     changed = False
@@ -863,7 +891,7 @@ def _concat_v(grid: Grid, other: Callable[[Grid], Grid]) -> Grid:
 
 def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     source, target = pair; hi, wi, ho, wo = len(source), len(source[0]), len(target), len(target[0])
-    bases: list[Callable[[Grid], Grid]] = [_fill_rectangle_interiors, _frame_interior, _overlay_separator_quadrants, _summarize_zero_separated_panels, _mirror_uniform_top_prefix_to_bottom, _expand_rows_from_two_color_template, _stamp_reference_at_marker_pairs, _complete_learned_three_cell_lines, _tile_colored_pattern_with_mask, _extend_marked_rectangle_beams, _framed_center, _region_with_most_markers, _symmetric_component_crop, _copy, _rot90, lambda g: _rot90(_rot90(g)), lambda g: _rot90(_rot90(_rot90(g))), _flip_h, _flip_v, _transpose,
+    bases: list[Callable[[Grid], Grid]] = [_fill_rectangle_interiors, _frame_interior, _overlay_separator_quadrants, _summarize_zero_separated_panels, _mirror_uniform_top_prefix_to_bottom, _expand_rows_from_two_color_template, _stamp_reference_at_marker_pairs, _complete_learned_three_cell_lines, _tile_colored_pattern_with_mask, _project_two_by_two_seed_outward, _extend_marked_rectangle_beams, _framed_center, _region_with_most_markers, _symmetric_component_crop, _copy, _rot90, lambda g: _rot90(_rot90(g)), lambda g: _rot90(_rot90(_rot90(g))), _flip_h, _flip_v, _transpose,
         lambda g: _crop(g), lambda g: _crop(g, 0), lambda g: _component_crop(g, "largest"), lambda g: _component_crop(g, "smallest"),
         lambda g: _concat_h(g, _flip_h), lambda g: [left + right for left, right in zip(_flip_h(g), g)], lambda g: _concat_v(g, _flip_v), lambda g: _flip_v(g) + _copy(g)]
     try:
