@@ -1614,3 +1614,16 @@ def test_arc_projects_boundary_eights_with_perpendicular_two_shifts() -> None:
   for row in (2-crossed,5-crossed,8-crossed,10-crossed):
    if row>=0 and wanted[row][col]!=2: wanted[row][col]=8
  assert program(transfer)==wanted
+
+def test_arc_fills_five_square_interiors_by_side_length() -> None:
+ source=[[0]*12 for _ in range(12)]
+ for top,left,side in [(0,1,4),(5,6,3),(7,0,5)]:
+  for row in range(top,top+side):
+   for col in range(left,left+side):
+    if row in (top,top+side-1) or col in (left,left+side-1): source[row][col]=5
+ expected=[row[:] for row in source]
+ for top,left,side in [(0,1,4),(5,6,3),(7,0,5)]:
+  for row in range(top+1,top+side-1):
+   for col in range(left+1,left+side-1): expected[row][col]=side+3
+ program=synthesize_arc([(source,expected)])
+ assert program(source)==expected

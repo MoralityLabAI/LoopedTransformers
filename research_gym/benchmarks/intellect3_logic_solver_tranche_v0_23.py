@@ -3344,6 +3344,32 @@ def _project_boundary_eights_with_perpendicular_two_shifts(grid: Grid) -> Grid:
     return result
 
 
+def _fill_five_square_interiors_by_side_length(grid: Grid) -> Grid:
+    if {value for row in grid for value in row} != {0, 5}:
+        raise SolverError("ARC square-size fill requires colors zero and five")
+    foreground = {(row, col) for row, values in enumerate(grid) for col, value in enumerate(values) if value == 5}
+    unseen = set(foreground)
+    squares: list[tuple[int, int, int]] = []
+    while unseen:
+        start = next(iter(unseen)); component = {start}; queue = deque([start]); unseen.remove(start)
+        while queue:
+            row, col = queue.popleft()
+            for neighbor in ((row-1,col),(row+1,col),(row,col-1),(row,col+1)):
+                if neighbor in unseen:
+                    unseen.remove(neighbor); component.add(neighbor); queue.append(neighbor)
+        rows, cols = zip(*component); top, bottom, left, right = min(rows), max(rows), min(cols), max(cols)
+        side = bottom - top + 1
+        border = {(row,col) for row in range(top,bottom+1) for col in range(left,right+1) if row in (top,bottom) or col in (left,right)}
+        if side != right-left+1 or side not in (3,4,5) or component != border:
+            raise SolverError("ARC five component is not a supported hollow square")
+        squares.append((top,left,side))
+    result = [row[:] for row in grid]
+    for top,left,side in squares:
+        for row in range(top+1,top+side-1):
+            for col in range(left+1,left+side-1): result[row][col]=side+3
+    return result
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -4839,6 +4865,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _mark_shared_zero_cells_across_vertical_separator)
     bases.insert(0, _crop_and_repeat_horizontal_twice)
     bases.insert(0, _project_boundary_eights_with_perpendicular_two_shifts)
+    bases.insert(0, _fill_five_square_interiors_by_side_length)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:
