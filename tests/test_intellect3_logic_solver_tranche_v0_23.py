@@ -60,3 +60,10 @@ def test_arc_expands_marked_opposite_corners_into_blocks() -> None:
  program=synthesize_arc(pairs)
  test=[[0,4,4],[0,9,4],[0,0,0]]
  assert program(test)==[[0,0,0,0,4,4,4],[0,0,0,0,4,4,4],[0,0,0,0,4,4,4],[0,4,4,4,0,0,0],[0,4,4,4,0,0,0],[0,4,4,4,0,0,0],[0,0,0,0,0,0,0]]
+
+def test_arc_overlays_separator_quadrants_in_row_major_priority() -> None:
+ source=[[2,0,1,4,0],[0,2,1,0,4],[1,1,1,1,1],[8,0,1,6,6],[0,8,1,0,6]]
+ target=[[2,6],[0,2]]
+ program=synthesize_arc([(source,target)])
+ test=[[0,3,1,5,0],[3,0,1,0,5],[1,1,1,1,1],[7,7,1,6,0],[0,7,1,0,6]]
+ assert program(test)==[[5,3],[3,5]]

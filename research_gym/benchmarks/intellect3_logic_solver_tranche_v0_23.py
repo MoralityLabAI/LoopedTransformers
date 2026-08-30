@@ -237,6 +237,44 @@ def _expand_marked_diagonal(grid: Grid, block_size: int, out_height: int, out_wi
     return result
 
 
+def _overlay_separator_quadrants(grid: Grid) -> Grid:
+    height, width = len(grid), len(grid[0])
+    separators = [
+        (row, col)
+        for row in range(height)
+        for col in range(width)
+        if row == height - row - 1
+        and col == width - col - 1
+        and len(set(grid[row])) == 1
+        and len({grid[r][col] for r in range(height)}) == 1
+        and grid[row][0] == grid[0][col]
+    ]
+    if len(separators) != 1:
+        raise SolverError("ARC equal separator cross not found")
+    separator_row, separator_col = separators[0]
+    panel_counts = Counter(
+        grid[row][col]
+        for row in range(height)
+        for col in range(width)
+        if row != separator_row and col != separator_col
+    )
+    background = max(panel_counts, key=panel_counts.get)
+    panels = [
+        [row[:separator_col] for row in grid[:separator_row]],
+        [row[separator_col + 1:] for row in grid[:separator_row]],
+        [row[:separator_col] for row in grid[separator_row + 1:]],
+        [row[separator_col + 1:] for row in grid[separator_row + 1:]],
+    ]
+    result = [[background] * separator_col for _ in range(separator_row)]
+    for row in range(separator_row):
+        for col in range(separator_col):
+            result[row][col] = next(
+                (panel[row][col] for panel in panels if panel[row][col] != background),
+                background,
+            )
+    return result
+
+
 def _fill_rectangle_interiors(grid: Grid) -> Grid:
     result = _copy(grid)
     changed = False
@@ -281,7 +319,7 @@ def _concat_v(grid: Grid, other: Callable[[Grid], Grid]) -> Grid:
 
 def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     source, target = pair; hi, wi, ho, wo = len(source), len(source[0]), len(target), len(target[0])
-    bases: list[Callable[[Grid], Grid]] = [_fill_rectangle_interiors, _frame_interior, _framed_center, _region_with_most_markers, _symmetric_component_crop, _copy, _rot90, lambda g: _rot90(_rot90(g)), lambda g: _rot90(_rot90(_rot90(g))), _flip_h, _flip_v, _transpose,
+    bases: list[Callable[[Grid], Grid]] = [_fill_rectangle_interiors, _frame_interior, _overlay_separator_quadrants, _framed_center, _region_with_most_markers, _symmetric_component_crop, _copy, _rot90, lambda g: _rot90(_rot90(g)), lambda g: _rot90(_rot90(_rot90(g))), _flip_h, _flip_v, _transpose,
         lambda g: _crop(g), lambda g: _crop(g, 0), lambda g: _component_crop(g, "largest"), lambda g: _component_crop(g, "smallest"),
         lambda g: _concat_h(g, _flip_h), lambda g: _concat_h(_flip_h(g), _copy), lambda g: _concat_v(g, _flip_v), lambda g: _concat_v(_flip_v(g), _copy)]
     source_colors = {cell for row in source for cell in row}
