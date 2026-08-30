@@ -14,6 +14,7 @@ def test_buggy_tables_response_instructions_do_not_imply_error_corruption() -> N
     suffix = 'Random values were appended to the end of each row.\nAvoid parsing errors.'
     assert _bug_kind("[date, 1]", suffix) == "add_end_row"
     assert _bug_kind("[date, ERROR]", suffix) == "error"
+    assert _bug_kind("[date, 1]", "Each row's values were horizontally rotated.") == "rotate_rows"
 
 def test_buggy_tables_compared_columns_can_precede_statistic() -> None:
     table = "[" + ", ".join(COLUMNS + ["0"] * len(COLUMNS)) + "]."

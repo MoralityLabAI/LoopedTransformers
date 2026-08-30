@@ -75,7 +75,7 @@ def _bug_kind(table: str, suffix: str) -> str:
         return "merge_rows"
     if ("column" in lower and ("rotated down" in lower or "shifted downward" in lower or "rotate" in lower)) or ("列" in description and ("旋转" in description or "向下" in description)):
         return "rotate_columns"
-    if ("row" in lower and ("rotated right" in lower or "shift horizontally" in lower or "circularly shifted" in lower)) or ("行" in description and ("旋转" in description or "右" in description)):
+    if ("row" in lower and ("rotated right" in lower or "horizontally rotated" in lower or "shift horizontally" in lower or "circularly shifted" in lower)) or ("行" in description and ("旋转" in description or "右" in description)):
         return "rotate_rows"
     appended = any(word in lower for word in ("random values", "spurious values", "additional values", "extra values", "surplus values", "appended")) or "随机值" in description
     if appended and ("column" in lower or "列" in description):
