@@ -1339,7 +1339,8 @@ def _solve_shifted_keyword_alphabet(question: str, direction: str, payload: str)
     if not key_matches:
         raise SolverError("Cipher shifted-keyword key not found")
     keyword = key_matches[-1].upper()
-    standard = _text_value(question, "alphabet", "Alphabet").upper()
+    alphabet_matches = re.findall(r"(?im)^\s*-?\s*alphabet\s*:\s*['\"]?([A-Za-z]+)['\"]?\s*$", question)
+    standard = (alphabet_matches[-1] if alphabet_matches else _text_value(question, "alphabet", "Alphabet")).upper()
     shift = _number(question, "shift", "Shift")
     unique = "".join(dict.fromkeys(keyword))
     substitution = unique + "".join(char for char in standard if char not in unique)
@@ -1606,7 +1607,13 @@ def _solve_character_symbol_mapping(question: str, direction: str, payload: str)
 
 
 def _solve_reverse_alphabet_mapping(question: str, direction: str, payload: str) -> str:
-    mapping = {str(key): str(value) for key, value in _literal_after(question, ("Alphabet Mapping", "alphabet_mapping")).items()}
+    mapping = {
+        str(key): str(value)
+        for key, value in _literal_after(
+            question,
+            ("Alphabet Mapping", "alphabet_mapping", "Substitution alphabet mapping", "substitution_alphabet_mapping"),
+        ).items()
+    }
     if direction == "encrypt":
         return _substitute(payload[::-1], mapping, False)
     return _substitute(payload, mapping, True)[::-1]
@@ -2602,7 +2609,9 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_structured_matrix_transpose(payload)
     if "character mapping" in lower and "reverse character mapping" in lower:
         return _solve_character_symbol_mapping(question, direction, payload)
-    if ("alphabet mapping" in lower or "alphabet_mapping" in lower) and "reverse the plaintext" in lower:
+    if ("alphabet mapping" in lower or "alphabet_mapping" in lower) and (
+        "reverse the plaintext" in lower or "reverse the input plaintext" in lower
+    ):
         return _solve_reverse_alphabet_mapping(question, direction, payload)
     if "cipher_type: substitution" in lower and re.search(r"(?is)(?:^|\n)\s*-?\s*key\s*:\s*\{", question):
         return _solve_context_key_mapping(question, direction, payload)
@@ -2731,6 +2740,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
     if "grids1:" in lower and "grids2:" in lower and "grids3:" in lower and "form a triple" in lower:
         return _solve_three_grid(question, direction, payload)
     if "grids1:" in lower and "grids2:" in lower and "grids3:" in lower and "create a triple consisting" in lower:
+        return _solve_three_grid(question, direction, payload)
+    if "grid1" in lower and "grid2" in lower and "grid3" in lower and "form ciphertext triple" in lower:
         return _solve_three_grid(question, direction, payload)
     if "grids:" in lower and "encrypted triplet" in lower and "grid3" in lower:
         return _solve_three_grid(question, direction, payload)
@@ -2930,6 +2941,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
     if "apply the mapping table" in lower and "rotate the resulting string" in lower and "rotation direction" in lower:
         return _solve_mapping_rotation(question, direction, payload)
     if "new index by adding the shift" in lower and "letter at the new index in the substitution alphabet" in lower:
+        return _solve_shifted_keyword_alphabet(question, direction, payload)
+    if "shift this index by the value of 'shift'" in lower and "new index in the substitution alphabet" in lower:
         return _solve_shifted_keyword_alphabet(question, direction, payload)
     if "cipher_type: rsa" in lower or "rsa_like" in lower and "mod n" in lower or "encryption exponent (e)" in lower and "modulus (n)" in lower or "c = p^e mod n" in lower or "pow(x, e, n)" in lower or re.search(r"(?:y\s*=\s*\(x\s*\^\s*e\)|\([^)]*\)\s*\^\s*e)\s*mod\s*n", lower):
         return _solve_modular_exponent(question, payload)

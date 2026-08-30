@@ -2632,3 +2632,28 @@ def test_cipher_recognizes_x_times_matrix_key_wording() -> None:
     rule = "matrix_key: 3\nGet the ascii code x and calculate x * matrix_key."
     assert solve_cipher(rule + '\n### Question:\nPlaintext: "AB"') == "```python\n[['195,198']]\n```"
     assert solve_cipher(rule + '\n### Question:\nCiphertext: "195,198"') == "```python\n[['AB']]\n```"
+
+
+def test_cipher_routes_form_ciphertext_triple_wording() -> None:
+    rule = """grid1: [['A', 'B', 'C'], ['D', 'E', 'F'], ['G', 'H', 'I']]
+grid2: [['A', 'B', 'C'], ['D', 'E', 'F'], ['G', 'H', 'I']]
+grid3: [['1', '2', '3'], ['4', '5', '6'], ['7', '8', '9']]
+Form ciphertext triple: (l1_col, num3, l2_row)."""
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "ABCDEF"') == "```python\n[['020211161']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "020211161"') == "```python\n[['ABCDEF']]\n```"
+
+
+def test_cipher_routes_shift_index_into_substitution_alphabet_wording() -> None:
+    rule = """alphabet: ABCDEFGHIJKLMNOPQRSTUVWXYZ
+key: CAB
+shift: 1
+Shift this index by the value of 'shift' modulo 26 and use the character at the new index in the substitution alphabet."""
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "ABC"') == "```python\n[['ABD']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "ABD"') == "```python\n[['ABC']]\n```"
+
+
+def test_cipher_reverses_with_named_substitution_alphabet_mapping() -> None:
+    rule = """Substitution alphabet mapping: {'A': 'X', 'B': 'Y'}
+Reverse the input plaintext, then substitute uppercase letters. Decrypt with the reverse alphabet mapping, then reverse."""
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "A!B"') == "```python\n[['Y!X']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "Y!X"') == "```python\n[['A!B']]\n```"
