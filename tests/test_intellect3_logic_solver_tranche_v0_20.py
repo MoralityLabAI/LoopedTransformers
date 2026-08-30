@@ -2487,3 +2487,27 @@ def test_cipher_accepts_full_length_rotation_concatenation() -> None:
     rule = "cipher_method: rotation_concatenation\nrotation_amount: 7\nRotate left for encryption and right for decryption."
     assert solve_cipher(rule + '\n### Question:\nPlaintext: JJRDWAD') == "```python\n[['JJRDWAD']]\n```"
     assert solve_cipher(rule + '\n### Question:\nCiphertext: JJRDWAD') == "```python\n[['JJRDWAD']]\n```"
+
+
+def test_cipher_routes_odd_even_line_columnar_wording() -> None:
+    rule = """line_length: 3
+For odd lines, keep the characters in normal order.
+For even lines, reverse the order of characters in that line.
+Read the grid column by column, and add '#' between columns."""
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "ABCDEFGH"') == "```python\n[['AFG#BEH#CD']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "AFG#BEH#CD"') == "```python\n[['ABCDEFGH']]\n```"
+
+
+def test_cipher_recognizes_unique_letters_of_keyword_wording() -> None:
+    rule = """keyword: CAB
+shifted_alphabet: constructed by taking the unique letters of the keyword first, followed by the remaining letters of the alphabet in order."""
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "Abc XyZ"') == "```python\n[['Cab XyZ']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "Cab XyZ"') == "```python\n[['Abc XyZ']]\n```"
+
+
+def test_cipher_orders_adjacent_swap_and_caesar_by_direction() -> None:
+    rule = """Swap every adjacent pair of characters.
+For each letter, shift it forward by 3 positions for encryption.
+For decryption, shift it backward by 3 positions, then swap every adjacent pair."""
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "ABCDE"') == "```python\n[['EDGFH']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "EDGFH"') == "```python\n[['ABCDE']]\n```"

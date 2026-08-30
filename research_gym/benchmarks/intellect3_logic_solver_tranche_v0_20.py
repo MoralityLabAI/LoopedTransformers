@@ -1740,6 +1740,23 @@ def _solve_swap_caesar_scaled_ascii(question: str, direction: str, payload: str)
     return swap_pairs(plaintext) if swap_enabled else plaintext
 
 
+def _solve_swap_caesar(question: str, direction: str, payload: str) -> str:
+    match = re.search(r"(?i)shift\s+(?:it|each letter)\s+forward\s+by\s+(\d+)\s+positions", question)
+    if not match:
+        raise SolverError("Cipher adjacent-swap Caesar shift not found")
+    shift = int(match.group(1))
+
+    def swap_pairs(text: str) -> str:
+        chars = list(text)
+        for index in range(0, len(chars) - 1, 2):
+            chars[index], chars[index + 1] = chars[index + 1], chars[index]
+        return "".join(chars)
+
+    if direction == "encrypt":
+        return _caesar(swap_pairs(payload), shift)
+    return swap_pairs(_caesar(payload, -shift))
+
+
 def _solve_conditional_operations(question: str, payload: str) -> str:
     operations = _literal_after(question, ("Operations", "operations"))
     result = payload
@@ -2540,6 +2557,10 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_alternating_columnar(question, direction, payload)
     if "for odd rows, fill from left to right" in lower and "for even rows, fill from right to left" in lower and "read the matrix column by column" in lower:
         return _solve_alternating_columnar(question, direction, payload)
+    if "for odd lines" in lower and "for even lines" in lower and "read the grid column by column" in lower:
+        return _solve_alternating_columnar(question, direction, payload)
+    if "swap every adjacent pair" in lower and "shift it forward by" in lower and "shift it backward by" in lower:
+        return _solve_swap_caesar(question, direction, payload)
     if "method: elements_swap" in lower and "swap_indices" in lower:
         return _solve_elements_swap(question, direction, payload)
     if "method: elements_swap" in lower and "swap interval" in lower and "swap the first character with the third character" in lower:
@@ -2745,8 +2766,9 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
     if "keyword" in lower and (
         "unique keyword characters" in lower
         or "unique characters of the keyword" in lower
+        or "unique letters of the keyword" in lower
         or "generate a substitution key" in lower and "remaining letters" in lower
-    ):
+    ) and "shift cipher" not in lower:
         return _solve_keyword_alphabet(question, direction, payload)
     if "row_shift" in lower and "col_shift" in lower and "substitution_matrix" in lower:
         return _solve_matrix_shift(question, direction, payload)
