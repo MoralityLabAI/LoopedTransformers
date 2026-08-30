@@ -1,0 +1,66 @@
+{
+  "schema": "intellect3-logic-cipher-remediation-registration-v0.2",
+  "registered_on": "2026-08-30",
+  "registration_parent_commit": "5507c985812e93755152875f78b3a9d2e12ba0b5",
+  "parent_remediation_registration": {
+    "path": "configs/intellect3_logic_solver_tranche_v0_20_remediation_v0_1.json",
+    "sha256": "b2cd5eb8cb1f91cec27487af032d189c602e9be581acdb1695f604c4836cc4f4"
+  },
+  "failed_freeze": {
+    "path": "configs/intellect3_logic_solver_tranche_v0_20_remediation_freeze_v0_1.json",
+    "sha256": "6877ee9ef365a362ed682028ccee6c612a5e3f4e8192792bfe44f11be94c7f12"
+  },
+  "failed_validation_receipt": {
+    "path": "data/benchmarks/intellect3_logic_solver_tranche_v0_20_remediation_validation_frozen_1d19ad2_corrected.json",
+    "sha256": "c802ee81310f1b0fb567a642bc0ec91b3e120e2bf0a89316f51e201f5d6fb5f0",
+    "rows": 11,
+    "correct": 0,
+    "unsafe_or_unparseable": 9,
+    "verifier_failures": 2
+  },
+  "failed_regression_receipt": {
+    "path": "data/benchmarks/intellect3_logic_solver_tranche_v0_20_remediation_initially_correct_regression_frozen_1d19ad2.json",
+    "sha256": "5a3239de4c6711ac3d58748ba37736b95f784a5224a96874ad91f502bf57643b",
+    "rows": 104,
+    "correct": 103,
+    "failed_source_indices": [1492]
+  },
+  "remediation_cases": {
+    "source_indices": [1539, 1612, 1614, 1618, 1625, 1748, 1923, 2075, 2086, 2101, 2140],
+    "source_indices_sha256": "2fb3debbb4f3d4f5d7c0162177dc18c4f3ab6447c7c0b39f1a2839e6d21a3ec5",
+    "questions_available_after_registration": true,
+    "target_values_available": false,
+    "prior_binary_failure_class_available": true,
+    "development_rule": "Compiler changes must implement general visible-rule semantics and may not branch on source index, full question hash, payload value, or hidden answer."
+  },
+  "regression_gate": {
+    "source_indices_receipt": "data/benchmarks/intellect3_logic_solver_tranche_v0_20_remediation_initially_correct_regression_frozen_1d19ad2.json",
+    "source_indices_sha256": "c19d9b5e1a59a9c7d45fffa7e524eb8dbd629486235480901647ff71bb7d26f8",
+    "questions_and_targets_remain_uninspected_except_already_disclosed_failure_1492": true,
+    "required_correct": 104,
+    "rows": 104
+  },
+  "protocol": {
+    "development_may_use_official_training_questions_and_targets": true,
+    "development_may_use_the_11_disclosed_failure_questions_but_not_targets": true,
+    "compiler_and_tests_must_be_committed_before_replay": true,
+    "freeze_manifest_required_before_replay": true,
+    "the_11_target_values_must_not_be_recorded": true,
+    "all_104_regression_target_values_must_not_be_recorded": true,
+    "post_freeze_compiler_changes_forbidden": true
+  },
+  "promotion_gate": {
+    "anomaly_adjusted_training_reward": 1.0,
+    "disclosed_failure_replay_reward": 1.0,
+    "disclosed_failure_unsafe_or_unparseable_output_rate": 0.0,
+    "initially_correct_regression_reward": 1.0,
+    "router_accuracy": 1.0,
+    "target_specific_exceptions": 0
+  },
+  "claim_boundary": [
+    "The original frozen held-out result and failed remediation are not retroactively changed.",
+    "The official environment contains no local Cipher generator, so this protocol cannot create a pristine fresh official validation sample.",
+    "Passing proves target-blind repair across every disclosed failed rule instance plus zero regression across the 104 initially-correct rows.",
+    "This is post-failure official-population remediation evidence, not pristine held-out generalization."
+  ]
+}
