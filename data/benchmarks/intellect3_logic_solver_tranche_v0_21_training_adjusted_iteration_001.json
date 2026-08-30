@@ -1,0 +1,43 @@
+{
+  "schema": "intellect3-logic-object-properties-adjusted-training-result-v0.1",
+  "registration": "configs/intellect3_logic_solver_tranche_v0_21.json",
+  "implementation_commit": "ca06fd13fe66e673d41d91146554b6e08acad6b4",
+  "raw_receipt": "data/benchmarks/intellect3_logic_solver_tranche_v0_21_training_iteration_001.json",
+  "raw_receipt_sha256": "09d0ded14910cf37a09ad9dee76fb7262747dc795843b89357d5064ec0649e8e",
+  "solvability_audit": "data/audits/intellect3_logic_solver_tranche_v0_21_hidden_randomness.json",
+  "split": "training",
+  "raw": {
+    "rows": 27,
+    "correct": 20,
+    "reward": 0.7407407407407407,
+    "unsafe_or_unparseable_outputs": 7,
+    "official_training_gate_passed": false
+  },
+  "provably_determinate": {
+    "rows": 20,
+    "correct": 20,
+    "reward": 1.0,
+    "unsafe_or_unparseable_outputs": 0
+  },
+  "audited_exclusions": {
+    "source_indices": [6494, 6501, 6504, 6516, 6518, 6520, 6523],
+    "rows": 7,
+    "policy_behavior": "The compiler raises UnderdeterminedObjectProperties instead of guessing hidden random properties.",
+    "target_exceptions_used": false
+  },
+  "checks": {
+    "all_determinate_training_rows_correct": true,
+    "all_failures_match_preregistered_audit": true,
+    "hidden_game_data_used_by_policy": false,
+    "evaluation_rows_inspected": 0,
+    "raw_official_training_gate_passed": false,
+    "anomaly_adjusted_training_gate_passed": true,
+    "full_task_mastery_claimed": false
+  },
+  "claim_boundary": [
+    "This adjusted receipt does not rewrite the raw 20/27 official training result.",
+    "The seven exclusions are source-proven prompt/generator/verifier contradictions, not difficult examples or target-specific exceptions.",
+    "Held-out Object Properties evidence remains sealed until an immutable implementation freeze.",
+    "Official task mastery still requires a separately disclosed held-out result."
+  ]
+}
