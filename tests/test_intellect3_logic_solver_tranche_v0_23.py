@@ -334,3 +334,18 @@ def test_arc_crops_unique_monochrome_anomaly_frame() -> None:
   for col in range(2,8):
    if row in (1,6) or col in (2,7):test[row][col]=8
  assert program(test)==[row[2:8] for row in test[1:7]]
+
+def test_arc_summarizes_and_mirrors_uniform_panel_lattice() -> None:
+ panel_colors=[[1,0,3],[2,4,0],[0,3,1]]
+ source=[]
+ for panel_row,colors in enumerate(panel_colors):
+  if panel_row:source.append([9]*11)
+  for _ in range(2):source.append([value for index,color in enumerate(colors) for value in (([9] if index else [])+[color]*3)])
+ target=[row[::-1] for row in panel_colors]
+ program=synthesize_arc([(source,target)])
+ test_colors=[[5,0],[2,6],[0,1],[4,3]]
+ test=[]
+ for panel_row,colors in enumerate(test_colors):
+  if panel_row:test.append([8]*7)
+  for _ in range(3):test.append([value for index,color in enumerate(colors) for value in (([8] if index else [])+[color]*3)])
+ assert program(test)==[row[::-1] for row in test_colors]

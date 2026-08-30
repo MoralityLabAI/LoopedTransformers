@@ -1272,6 +1272,60 @@ def _crop_unique_monochrome_frame(grid: Grid) -> Grid:
     return [row[left:right + 1] for row in grid[top:bottom + 1]]
 
 
+def _summarize_mirrored_uniform_panels(grid: Grid) -> Grid:
+    def spans(length: int, separators: set[int]) -> list[tuple[int, int]]:
+        result: list[tuple[int, int]] = []
+        start = 0
+        for index in range(length + 1):
+            if index == length or index in separators:
+                if start < index:
+                    result.append((start, index))
+                start = index + 1
+        return result
+
+    candidates: list[Grid] = []
+    colors = {value for row in grid for value in row}
+    for separator_color in colors:
+        separator_rows = {
+            row
+            for row, values in enumerate(grid)
+            if all(value == separator_color for value in values)
+        }
+        separator_cols = {
+            col
+            for col in range(len(grid[0]))
+            if all(grid[row][col] == separator_color for row in range(len(grid)))
+        }
+        if not separator_rows or not separator_cols:
+            continue
+        row_spans = spans(len(grid), separator_rows)
+        col_spans = spans(len(grid[0]), separator_cols)
+        if len(row_spans) < 2 or len(col_spans) < 2:
+            continue
+        summary: Grid = []
+        valid = True
+        for top, bottom in row_spans:
+            output_row: list[int] = []
+            for left, right in col_spans:
+                panel = {
+                    grid[row][col]
+                    for row in range(top, bottom)
+                    for col in range(left, right)
+                }
+                if len(panel) != 1:
+                    valid = False
+                    break
+                output_row.append(next(iter(panel)))
+            if not valid:
+                break
+            summary.append(output_row[::-1])
+        if valid:
+            candidates.append(summary)
+    if len(candidates) != 1:
+        raise SolverError("ARC mirrored uniform-panel lattice is missing or ambiguous")
+    return candidates[0]
+
+
 def _fill_rectangle_interiors(grid: Grid) -> Grid:
     result = _copy(grid)
     changed = False
@@ -1316,7 +1370,7 @@ def _concat_v(grid: Grid, other: Callable[[Grid], Grid]) -> Grid:
 
 def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     source, target = pair; hi, wi, ho, wo = len(source), len(source[0]), len(target), len(target[0])
-    bases: list[Callable[[Grid], Grid]] = [_fill_rectangle_interiors, _crop_unique_monochrome_frame, _frame_interior, _overlay_separator_quadrants, _summarize_zero_separated_panels, _mirror_uniform_top_prefix_to_bottom, _expand_rows_from_two_color_template, _stamp_reference_at_marker_pairs, _complete_learned_three_cell_lines, _tile_colored_pattern_with_mask, _project_two_by_two_seed_outward, _shift_objects_right_with_anchors, _repeat_foreground_band_vertically, _extend_framed_rectangle_to_marker, _extend_marked_rectangle_beams, _framed_center, _region_with_most_markers, _symmetric_component_crop, _copy, _rot90, lambda g: _rot90(_rot90(g)), lambda g: _rot90(_rot90(_rot90(g))), _flip_h, _flip_v, _transpose,
+    bases: list[Callable[[Grid], Grid]] = [_fill_rectangle_interiors, _crop_unique_monochrome_frame, _frame_interior, _overlay_separator_quadrants, _summarize_mirrored_uniform_panels, _summarize_zero_separated_panels, _mirror_uniform_top_prefix_to_bottom, _expand_rows_from_two_color_template, _stamp_reference_at_marker_pairs, _complete_learned_three_cell_lines, _tile_colored_pattern_with_mask, _project_two_by_two_seed_outward, _shift_objects_right_with_anchors, _repeat_foreground_band_vertically, _extend_framed_rectangle_to_marker, _extend_marked_rectangle_beams, _framed_center, _region_with_most_markers, _symmetric_component_crop, _copy, _rot90, lambda g: _rot90(_rot90(g)), lambda g: _rot90(_rot90(_rot90(g))), _flip_h, _flip_v, _transpose,
         lambda g: _crop(g), lambda g: _crop(g, 0), lambda g: _component_crop(g, "largest"), lambda g: _component_crop(g, "smallest"),
         lambda g: _concat_h(g, _flip_h), lambda g: [left + right for left, right in zip(_flip_h(g), g)], lambda g: _concat_v(g, _flip_v), lambda g: _flip_v(g) + _copy(g)]
     try:
