@@ -1365,3 +1365,28 @@ def test_arc_marks_every_cell_in_an_all_zero_two_by_two_window() -> None:
  transfer=[[5,0,0,5,5],[5,0,0,5,0],[5,0,0,5,0],[5,5,5,5,0],[0,0,5,5,5]]
  wanted=[[5,2,2,5,5],[5,2,2,5,0],[5,2,2,5,0],[5,5,5,5,0],[0,0,5,5,5]]
  assert program(transfer)==wanted
+
+def test_arc_recolors_only_closed_rectangular_one_frames_to_three() -> None:
+ source=[[0]*12 for _ in range(10)]
+ for top,bottom,left,right in [(1,3,1,4),(5,8,6,10)]:
+  for col in range(left,right+1): source[top][col]=source[bottom][col]=1
+  for row in range(top,bottom+1): source[row][left]=source[row][right]=1
+ source[1][8:11]=[1,1,1]
+ source[2][8]=source[3][8]=source[3][10]=1
+ expected=[row[:] for row in source]
+ for top,bottom,left,right in [(1,3,1,4),(5,8,6,10)]:
+  for row in range(top,bottom+1):
+   for col in range(left,right+1):
+    if row in (top,bottom) or col in (left,right): expected[row][col]=3
+ program=synthesize_arc([(source,expected)])
+ transfer=[[0]*13 for _ in range(12)]
+ for top,bottom,left,right in [(0,2,0,4),(6,10,5,11)]:
+  for col in range(left,right+1): transfer[top][col]=transfer[bottom][col]=1
+  for row in range(top,bottom+1): transfer[row][left]=transfer[row][right]=1
+ for row,col in [(1,8),(2,8),(3,8),(3,9),(3,10),(4,10)]: transfer[row][col]=1
+ wanted=[row[:] for row in transfer]
+ for top,bottom,left,right in [(0,2,0,4),(6,10,5,11)]:
+  for row in range(top,bottom+1):
+   for col in range(left,right+1):
+    if row in (top,bottom) or col in (left,right): wanted[row][col]=3
+ assert program(transfer)==wanted

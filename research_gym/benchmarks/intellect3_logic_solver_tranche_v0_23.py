@@ -2896,6 +2896,53 @@ def _mark_cells_in_zero_two_by_two_windows(grid: Grid) -> Grid:
     return result
 
 
+def _recolor_closed_rectangular_frames_to_three(grid: Grid) -> Grid:
+    if {value for row in grid for value in row} != {0, 1}:
+        raise SolverError("ARC closed-frame recoloring requires colors zero and one")
+    height, width = len(grid), len(grid[0])
+    seen: set[tuple[int, int]] = set()
+    frames: list[set[tuple[int, int]]] = []
+    for start_row, values in enumerate(grid):
+        for start_col, value in enumerate(values):
+            if value != 1 or (start_row, start_col) in seen:
+                continue
+            component = {(start_row, start_col)}
+            queue = deque([(start_row, start_col)])
+            seen.add((start_row, start_col))
+            while queue:
+                row, col = queue.popleft()
+                for dr, dc in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+                    nr, nc = row + dr, col + dc
+                    if (
+                        0 <= nr < height
+                        and 0 <= nc < width
+                        and grid[nr][nc] == 1
+                        and (nr, nc) not in seen
+                    ):
+                        seen.add((nr, nc))
+                        component.add((nr, nc))
+                        queue.append((nr, nc))
+            rows, cols = zip(*component)
+            top, bottom, left, right = min(rows), max(rows), min(cols), max(cols)
+            if bottom - top < 2 or right - left < 2:
+                continue
+            border = {
+                (row, col)
+                for row in range(top, bottom + 1)
+                for col in range(left, right + 1)
+                if row in (top, bottom) or col in (left, right)
+            }
+            if component == border:
+                frames.append(component)
+    if not frames:
+        raise SolverError("ARC grid has no closed rectangular one-frame")
+    result = [row[:] for row in grid]
+    for frame in frames:
+        for row, col in frame:
+            result[row][col] = 3
+    return result
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -4325,6 +4372,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _isolate_unique_color_singleton_with_two_frame)
     bases.insert(0, _crop_and_flip_horizontal)
     bases.insert(0, _mark_cells_in_zero_two_by_two_windows)
+    bases.insert(0, _recolor_closed_rectangular_frames_to_three)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:
