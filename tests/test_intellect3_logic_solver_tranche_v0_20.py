@@ -2685,3 +2685,26 @@ Shift: 1
 Reverse alphabet substitution, shift forward, then use the substitution alphabet."""
     assert solve_cipher(rule + '\n### Question:\nPlaintext: "AB"') == "```python\n[['AZ']]\n```"
     assert solve_cipher(rule + '\n### Question:\nCiphertext: "AZ"') == "```python\n[['AB']]\n```"
+
+
+def test_cipher_routes_quoted_json_randomcipher_context() -> None:
+    rule = '''{"cipher_name": "RandomCipher", "use_permutation": false, "permutation_key": null, "permutation_threshold": 5, "shift_value": -2, "use_ascii_adjustment": true, "ascii_adjustment_value": -1}'''
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "DEF"') == "```python\n[['ABC']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "ABC"') == "```python\n[['DEF']]\n```"
+
+
+def test_cipher_recovers_underscored_malformed_symbol_table() -> None:
+    rule = """encryption_table: {'X': 'Y': '4', 'Z': '5'}
+- Encryption Steps:
+Substitute each letter from the encryption table."""
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "XYZ"') == "```python\n[['345']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "345"') == "```python\n[['XYZ']]\n```"
+
+
+def test_cipher_parses_ascii_art_polybius_square() -> None:
+    rule = """Polybius_square:
+| 1 | A | B |
+| 2 | C | D |
+Replace letters with row and column. If CrCc=66, replace with O."""
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "ADO"') == "```python\n[['112266']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "112266"') == "```python\n[['ADO']]\n```"

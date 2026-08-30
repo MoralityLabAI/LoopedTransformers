@@ -1186,10 +1186,10 @@ def _solve_positional_ascii(question: str, direction: str, payload: str) -> str:
 
 
 def _solve_random_ascii(question: str, direction: str, payload: str) -> str:
-    use_permutation = bool(re.search(r"(?im)use[_ ]permutation\s*:\s*True", question))
+    use_permutation = bool(re.search(r"(?im)['\"]?use[_ ]permutation['\"]?\s*:\s*True", question))
     threshold = _number(question, "permutation_threshold", "Permutation Threshold", default=len(payload))
     shift = _number(question, "shift_value", "Shift Value", default=0)
-    use_adjustment = bool(re.search(r"(?im)use[_ ]ascii[_ ]adjustment\s*:\s*True", question))
+    use_adjustment = bool(re.search(r"(?im)['\"]?use[_ ]ascii[_ ]adjustment['\"]?\s*:\s*True", question))
     adjustment = _number(question, "ascii_adjustment_value", "ASCII Adjustment Value", default=0) if use_adjustment else 0
     values = [ord(char) for char in payload]
     order = []
@@ -1255,11 +1255,21 @@ def _solve_header_coordinates(question: str, direction: str, payload: str) -> st
 
 
 def _solve_polybius_mapping(question: str, direction: str, payload: str) -> str:
-    raw = {
-        str(key): str(value)
-        for key, value in dict(_literal_after(question, ("Polybius Square", "polybius_square"))).items()
-    }
-    mapping = {value: key for key, value in raw.items()} if raw and all(key.isdigit() for key in raw) else raw
+    try:
+        raw = {
+            str(key): str(value)
+            for key, value in dict(_literal_after(question, ("Polybius Square", "polybius_square"))).items()
+        }
+        mapping = {value: key for key, value in raw.items()} if raw and all(key.isdigit() for key in raw) else raw
+    except (SolverError, TypeError, ValueError):
+        mapping = {}
+        for match in re.finditer(r"(?m)^\|\s*(\d+)\s*\|([^\r\n]+)$", question):
+            row = match.group(1)
+            cells = re.findall(r"\|\s*([A-Z])\s*", "|" + match.group(2))
+            for col, cell in enumerate(cells, start=1):
+                mapping[cell] = row + str(col)
+        if not mapping:
+            raise SolverError("Cipher Polybius ASCII table not found")
     mapping["O"] = "66"
     if direction == "encrypt":
         return "".join(mapping[char] for char in payload)
@@ -2369,7 +2379,7 @@ def _solve_list_substitution_reverse(question: str, direction: str, payload: str
 
 
 def _solve_recoverable_symbol_table(question: str, direction: str, payload: str) -> str:
-    match = re.search(r"(?is)Encryption Table\s*:\s*(.*?)(?:\n\s*-\s*Encryption Steps|\Z)", question)
+    match = re.search(r"(?is)Encryption[_ ]Table\s*:\s*(.*?)(?:\n\s*-\s*Encryption Steps|\Z)", question)
     if not match:
         raise SolverError("Cipher encryption-table section not found")
     section = match.group(1)
@@ -2939,7 +2949,9 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_elements_deletion(question, direction, payload)
     if "positional_conditional_cipher" in lower:
         return _solve_positional_ascii(question, direction, payload)
-    if "cipher_name: randomcipher" in lower or "cipher name: randomcipher" in lower:
+    if "cipher_name: randomcipher" in lower or "cipher name: randomcipher" in lower or (
+        "randomcipher" in lower and "shift_value" in lower and "ascii_adjustment_value" in lower
+    ):
         return _solve_random_ascii(question, direction, payload)
     if "transposition_sequence" in lower and "substitution_alphabet" in lower and "column_width" in lower and "caesar shift" in lower:
         return _solve_caesar_transposition_substitution(question, direction, payload)
@@ -2950,6 +2962,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
     if "row_headers" in lower and "column_footers" in lower:
         return _solve_header_coordinates(question, direction, payload)
     if "polybius square" in lower and re.search(r"(?is)Polybius Square\s*:\s*\n?\s*-?\s*\{", question):
+        return _solve_polybius_mapping(question, direction, payload)
+    if "polybius_square" in lower and "crcc=66" in lower and re.search(r"(?m)^\|\s*1\s*\|", question):
         return _solve_polybius_mapping(question, direction, payload)
     if (
         "transposed_sequence_list" in lower or "transposed_sequence:" in lower
