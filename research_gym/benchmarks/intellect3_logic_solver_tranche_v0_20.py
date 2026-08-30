@@ -691,7 +691,7 @@ def _solve_permutation_xor_hex(question: str, direction: str, payload: str) -> s
     order = [int(value) for value in _literal_after(question, ("permutation_order", "Permutation Order"))]
     xor_key = _number(question, "xor_key", "XOR Key")
     shift = _number(question, "shift_value", "Shift Value")
-    condition = _text_value(question, "shift_condition", "Shift Condition")
+    condition = _text_value(question, "shift_condition", "Shift Condition").rsplit(":", 1)[-1].strip("`'\" ")
     should_shift = (condition == "even_length" and len(payload if direction == "encrypt" else bytes.fromhex(payload)) % 2 == 0) or (
         condition == "odd_length" and len(payload if direction == "encrypt" else bytes.fromhex(payload)) % 2 == 1
     )
@@ -827,6 +827,14 @@ def _solve_adjacent_caesar(question: str, direction: str, payload: str) -> str:
 def _solve_element_separator(question: str, direction: str, payload: str) -> str:
     separator = _text_value(question, "Separator", "separator")
     return separator.join(payload) if direction == "encrypt" else "".join(payload.split(separator))
+
+
+def _solve_lookup_indices(question: str, direction: str, payload: str) -> str:
+    table = _text_value(question, "lookup_table", "Lookup Table")
+    separator = _text_value(question, "separator", "Separator")
+    if direction == "encrypt":
+        return separator.join(str(table.index(char)) for char in payload)
+    return "".join(table[int(value)] for value in payload.split(separator))
 
 
 def _solve_substitution_conditional_reverse(question: str, direction: str, payload: str) -> str:
@@ -2043,6 +2051,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_polybius_mapping(question, direction, payload)
     if re.search(r"(?im)^\s*-?\s*substitution[_ ]table\s*:\s*['\"]?[A-Za-z]{26}", question):
         return _solve_substitution_alphabet(question, direction, payload)
+    if "string of indices separated by the separator" in lower and "find the index of the character in the lookup_table" in lower:
+        return _solve_lookup_indices(question, direction, payload)
     if re.search(r"(?im)^\s*-?\s*lookup[_ ]table\s*:\s*['\"]?[A-Za-z]{26}", question):
         return _solve_substitution_alphabet(question, direction, payload)
     if "standard_alphabet" in lower and "reversed_alphabet" in lower and "substitution_alphabet" in lower and "shift" in lower:
@@ -2132,6 +2142,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
     if "methods: ['mapping', 'elements_decompose', 'elements_swap']" in lower:
         return _solve_mapping_reverse_swap(question, direction, payload)
     if "shift value as the length of the key" in lower:
+        return _solve_key_length_shift(question, direction, payload)
+    if "shift value by taking the length of the key modulo" in lower:
         return _solve_key_length_shift(question, direction, payload)
     if "index_operation" in lower and "use_ascii" in lower and "reverse_output" in lower:
         return _solve_combined_index_shift(question, direction, payload)

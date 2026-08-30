@@ -1673,3 +1673,40 @@ Operation Sequence: ['matrix_substitution', 'conditional_shift', 'reverse']
     decrypt_question = rule + '\n### Question:\nCiphertext: "VJVKTBNIEZFHG"'
     assert solve_cipher(encrypt_question) == "```python\n[['VJVKTBNIEZFHG']]\n```"
     assert solve_cipher(decrypt_question) == "```python\n[['NYEZOGTFLPXCX']]\n```"
+
+
+def test_cipher_maps_characters_to_zero_based_lookup_indices() -> None:
+    rule = """
+lookup_table: ABCDEFGHIJKLMNOPQRSTUVWXYZ
+separator: ;
+Output: Encrypted data is a string of indices separated by the separator.
+Find the index of the character in the lookup_table.
+Split the encrypted data string into indices using the separator.
+"""
+    encrypt_question = rule + "\n### Question:\nNon-encrypted data: PLLLH"
+    decrypt_question = rule + "\n### Question:\nEncrypted data: 15;11;11;11;7"
+    assert solve_cipher(encrypt_question) == "```python\n[['15;11;11;11;7']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['PLLLH']]\n```"
+
+
+def test_cipher_strips_backticks_from_permutation_shift_condition() -> None:
+    rule = """
+Permutation Order: `permutation_order: ['2', '10', '5', '9', '0', '6', '7', '1', '4', '8', '3']`
+XOR Key: `xor_key: 17`
+Shift Value: `shift_value: 1`
+Shift Condition: `shift_condition: odd_length`
+Permute the plaintext, XOR each character, convert to hexadecimal, then shift each hexadecimal pair.
+"""
+    encrypt_question = rule + '\n### Question:\nPlaintext: "IEDVGHHSICN"'
+    decrypt_question = rule + '\n### Question:\nCiphertext: "56605A53595A4355575948"'
+    assert solve_cipher(encrypt_question) == "```python\n[['56605A53595A4355575948']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['IEDVGHHSICN']]\n```"
+
+
+def test_cipher_recognizes_key_length_modulo_wording() -> None:
+    rule = "Calculate the shift value by taking the length of the key modulo the length of the alphabet (26)."
+    context = "\ncipher_type: substitution\nkey: ESGESK\nalphabet: ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    encrypt_question = rule + context + '\n### Question:\nPlaintext: "OHOQGYHTGDYCJOGY"\nKey: ESGESK'
+    decrypt_question = rule + context + '\n### Question:\nCiphertext: "UNUWMENZMJEIPUME"\nKey: ESGESK'
+    assert solve_cipher(encrypt_question) == "```python\n[['UNUWMENZMJEIPUME']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['OHOQGYHTGDYCJOGY']]\n```"
