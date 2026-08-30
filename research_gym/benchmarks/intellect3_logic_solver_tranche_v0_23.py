@@ -3071,6 +3071,57 @@ def _connect_aligned_color_pairs_vertical_over_horizontal(grid: Grid) -> Grid:
     return result
 
 
+def _extend_periodic_cross_sequences(grid: Grid) -> Grid:
+    palette = {value for row in grid for value in row if value != 0}
+    if len(palette) < 3:
+        raise SolverError("ARC periodic cross requires at least three foreground colors")
+    height, width = len(grid), len(grid[0])
+    candidates: list[tuple[int, int, int, int, int, int]] = []
+    for row, values in enumerate(grid):
+        for col, value in enumerate(values):
+            if value == 0:
+                continue
+            left = col
+            while left > 0 and grid[row][left - 1] != 0:
+                left -= 1
+            right = col
+            while right + 1 < width and grid[row][right + 1] != 0:
+                right += 1
+            top = row
+            while top > 0 and grid[top - 1][col] != 0:
+                top -= 1
+            bottom = row
+            while bottom + 1 < height and grid[bottom + 1][col] != 0:
+                bottom += 1
+            if right - left + 1 >= 3 and bottom - top + 1 >= 3:
+                candidates.append((row, col, left, right, top, bottom))
+    if len(candidates) != 1:
+        raise SolverError("ARC periodic cross center is missing or ambiguous")
+    center_row, center_col, left, right, top, bottom = candidates[0]
+    horizontal = grid[center_row][left:right + 1]
+    vertical = [grid[row][center_col] for row in range(top, bottom + 1)]
+    if (
+        len(horizontal) != len(palette)
+        or len(vertical) != len(palette)
+        or set(horizontal) != palette
+        or set(vertical) != palette
+    ):
+        raise SolverError("ARC cross arms do not each encode one palette cycle")
+    cross_cells = (
+        {(center_row, col) for col in range(left, right + 1)}
+        | {(row, center_col) for row in range(top, bottom + 1)}
+    )
+    foreground = {(row, col) for row, values in enumerate(grid) for col, value in enumerate(values) if value != 0}
+    if foreground != cross_cells:
+        raise SolverError("ARC periodic cross has foreground outside its encoded arms")
+    result = [[0] * width for _ in range(height)]
+    for col in range(width):
+        result[center_row][col] = horizontal[(col - left) % len(horizontal)]
+    for row in range(height):
+        result[row][center_col] = vertical[(row - top) % len(vertical)]
+    return result
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -4512,6 +4563,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _classify_three_glyphs_by_path_topology)
     bases.insert(0, _connect_aligned_color_pairs_vertical_over_horizontal)
     bases.insert(0, _extract_two_frame_interiors_as_three)
+    bases.insert(0, _extend_periodic_cross_sequences)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:

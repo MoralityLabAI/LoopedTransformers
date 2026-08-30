@@ -1470,3 +1470,22 @@ def test_arc_extracts_only_hollow_two_frame_interiors_as_three() -> None:
   for row in range(top+1,bottom):
    for col in range(left+1,right): wanted[row][col]=3
  assert program(transfer)==wanted
+
+def test_arc_extends_each_periodic_cross_axis_with_its_own_phase() -> None:
+ source=[[0]*14 for _ in range(15)]
+ source[6][7:11]=[2,3,8,4]
+ for row,value in zip(range(4,8),[4,8,3,2]): source[row][8]=value
+ expected=[[0]*14 for _ in range(15)]
+ horizontal=[2,3,8,4]
+ vertical=[4,8,3,2]
+ for col in range(14): expected[6][col]=horizontal[(col-7)%4]
+ for row in range(15): expected[row][8]=vertical[(row-4)%4]
+ program=synthesize_arc([(source,expected)])
+ transfer=[[0]*20 for _ in range(20)]
+ transfer[6][5:9]=[4,2,3,1]
+ for row,value in zip(range(5,9),[4,2,3,1]): transfer[row][6]=value
+ wanted=[[0]*20 for _ in range(20)]
+ cycle=[4,2,3,1]
+ for col in range(20): wanted[6][col]=cycle[(col-5)%4]
+ for row in range(20): wanted[row][6]=cycle[(row-5)%4]
+ assert program(transfer)==wanted
