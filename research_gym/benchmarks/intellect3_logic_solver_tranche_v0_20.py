@@ -1295,7 +1295,7 @@ def _solve_row_transposition(question: str, direction: str, payload: str) -> str
         )
     ]
     width = len(order)
-    target_positions = bool(re.search(r"(?i)character at position\s+0\s+moves to position", question))
+    target_positions = bool(re.search(r"(?i)character at (?:position|index)\s+0\s+moves to (?:position|index)", question))
     rows = [payload[index:index + width] for index in range(0, len(payload), width)]
     out = []
     for row in rows:
@@ -2733,6 +2733,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_lookup_indices(question, direction, payload)
     if "concatenate all row encrypted characters and then all column encrypted characters" in lower:
         return _solve_adfgvx_fractionation(question, direction, payload)
+    if "divide the ciphertext into two equal halves: row indicators and column indicators" in lower and "encrypted characters" in lower:
+        return _solve_adfgvx_fractionation(question, direction, payload)
     if re.search(r"(?im)^\s*-?\s*lookup[_ ]table\s*:\s*['\"]?[A-Za-z]{26}", question):
         return _solve_substitution_alphabet(question, direction, payload)
     if "standard_alphabet" in lower and "reversed_alphabet" in lower and "substitution_alphabet" in lower and "shift" in lower:
@@ -2949,6 +2951,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_circular_shift_substitution(question, direction, payload)
     if "substitution_key" in lower and re.search(r"(?is)substitution_key\s*:\s*\{", question):
         return _solve_dictionary_substitution(question, direction, payload)
+    if "binary" in lower and ("substitution_key" in lower or "substitution key" in lower) and "'0': 'x'" in lower:
+        return _solve_binary_symbol_substitution(question, direction, payload)
     if "substitution key:" in lower and re.search(r"(?is)substitution key\s*:\s*(?:\n\s*)?(?:-\s*)?\{", question):
         return _solve_dictionary_substitution(question, direction, payload)
     if "apply element swap" in lower and "hexadecimal" in lower:
@@ -2989,8 +2993,6 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_binary_xor_permutation(question, direction, payload)
     if ("prefix for even index characters" in lower or "prefix for even index" in lower) and ("suffix for odd index characters" in lower or "suffix for odd index" in lower):
         return _solve_binary_affixes(question, direction, payload)
-    if "binary" in lower and "substitution_key" in lower and "'0': 'x'" in lower:
-        return _solve_binary_symbol_substitution(question, direction, payload)
     if "shift_substitution" in lower or "reverse mapping" in lower and "substitution alphabet" in lower:
         return _solve_reverse_shift_substitution(question, direction, payload)
     if "substitution_shift" in lower:

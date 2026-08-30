@@ -2779,3 +2779,21 @@ def test_cipher_routes_repeating_key_character_wording() -> None:
     rule = "Key: IILHZVOFK\nDetermine the corresponding key character, repeating the key if necessary. Calculate its shift value (A=0, B=1, ... Z=25)."
     assert solve_cipher(rule + '\n### Question:\nPlaintext: "YTJWXQ"') == "```python\n[['GBUDWL']]\n```"
     assert solve_cipher(rule + '\n### Question:\nCiphertext: "GBUDWL"') == "```python\n[['YTJWXQ']]\n```"
+
+
+def test_cipher_routes_half_split_adfgvx_wording() -> None:
+    rule = "Matrix: [['A', 'B'], ['C', 'D']]\nEncrypted Characters: AB\nDivide the ciphertext into two equal halves: row indicators and column indicators."
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "ABCD"') == "```python\n[['AABBABAB']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "AABBABAB"') == "```python\n[['ABCD']]\n```"
+
+
+def test_cipher_routes_spaced_binary_substitution_key() -> None:
+    rule = "Substitution Key: {'0': 'X', '1': 'Y'}\nBinary Padding: True\nConvert each character to its 8-bit binary representation."
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "A"') == "```python\n[['XYXXXXXY']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "XYXXXXXY"') == "```python\n[['A']]\n```"
+
+
+def test_cipher_treats_transposition_index_list_as_target_positions() -> None:
+    rule = "transposed_sequence_list: ['1', '2', '0']\nThe character at index 0 moves to index 1, the character at index 1 moves to index 2, and so on. Pad with '$'."
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "ABCDE"') == "```python\n[['CAB$DE']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "CAB$DE"') == "```python\n[['ABCDE']]\n```"
