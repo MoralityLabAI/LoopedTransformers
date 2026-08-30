@@ -1860,3 +1860,45 @@ For each pair, form a triple from the column index, grids3 digit, and row index.
 """
     assert solve_cipher(rule + '\n### Question:\nCiphertext: "660076838"') == "```python\n[['HELLO']]\n```"
     assert solve_cipher(rule + '\n### Question:\nPlaintext: "HELLO"') == "```python\n[['660076838']]\n```"
+
+
+def test_cipher_accepts_row_down_column_right_grid_wording() -> None:
+    grids = [
+        "[['P', 'H', 'I', 'L', 'S'], ['A', 'B', 'C', 'D', 'E'], ['F', 'G', 'K', 'M', 'N'], ['O', 'Q', 'R', 'T', 'U'], ['V', 'W', 'X', 'Y', 'Z']]",
+        "[['V', 'W', 'X', 'Y', 'Z'], ['P', 'H', 'I', 'L', 'S'], ['A', 'B', 'C', 'D', 'E'], ['F', 'G', 'K', 'M', 'N'], ['O', 'Q', 'R', 'T', 'U']]",
+        "[['O', 'Q', 'R', 'T', 'U'], ['V', 'W', 'X', 'Y', 'Z'], ['P', 'H', 'I', 'L', 'S'], ['A', 'B', 'C', 'D', 'E'], ['F', 'G', 'K', 'M', 'N']]",
+        "[['F', 'G', 'K', 'M', 'N'], ['O', 'Q', 'R', 'T', 'U'], ['V', 'W', 'X', 'Y', 'Z'], ['P', 'H', 'I', 'L', 'S'], ['A', 'B', 'C', 'D', 'E']]",
+        "[['A', 'B', 'C', 'D', 'E'], ['F', 'G', 'K', 'M', 'N'], ['O', 'Q', 'R', 'T', 'U'], ['V', 'W', 'X', 'Y', 'Z'], ['P', 'H', 'I', 'L', 'S']]",
+    ]
+    grids = grids + grids[:3]
+    rule = f"Grids: {grids!r}\nShifted one row down and one column to the right."
+    plaintext = "UAGZWLRRVDKIGBYQRQCLBLVI"
+    ciphertext = "VGRPIEYYHNTDRKSXYXMEKEHD"
+    assert solve_cipher(rule + f'\n### Question:\nPlaintext: "{plaintext}"') == f"```python\n[['{ciphertext}']]\n```"
+    assert solve_cipher(rule + f'\n### Question:\nCiphertext: "{ciphertext}"') == f"```python\n[['{plaintext}']]\n```"
+
+
+def test_cipher_shifts_ascii_by_keyword_then_reverses() -> None:
+    rule = """
+Keyword: KNLEMF
+Shift by the ASCII value of the keyword character minus the ASCII value of 'A'.
+Reverse the order of the shifted ASCII values.
+"""
+    plaintext = "YSDHDLICNNRDPTHIR"
+    ciphertext = "^MSaZI^RYPSQPLO`c"
+    assert solve_cipher(rule + f'\n### Question:\nPlaintext: "{plaintext}"') == f"```python\n[[{ciphertext!r}]]\n```"
+    assert solve_cipher(rule + f'\n### Question:\nCiphertext: "{ciphertext}"') == f"```python\n[['{plaintext}']]\n```"
+
+
+def test_cipher_prefers_concrete_context_keyword_over_placeholder() -> None:
+    rule = """
+keyword: User-defined keyword.
+shift: User-defined shift number.
+Keyword Permutation: list unique keyword letters, then remaining alphabet letters.
+Shift Cipher: apply a Caesar shift.
+### Context:
+keyword: FOJJMQKCG
+shift: 2
+"""
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "PPGLLKFRJDO"') == "```python\n[['PPLCCNKQMJD']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "PPLCCNKQMJD"') == "```python\n[['PPGLLKFRJDO']]\n```"

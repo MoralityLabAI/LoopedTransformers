@@ -644,7 +644,8 @@ def _solve_reverse_shift_substitution(question: str, direction: str, payload: st
 
 
 def _solve_keyword_alphabet(question: str, direction: str, payload: str) -> str:
-    keyword = _text_value(question, "Keyword", "keyword")
+    keyword_matches = re.findall(r"(?im)^\s*-?\s*keyword\s*:\s*['\"]?([A-Za-z]+)['\"]?\s*$", question)
+    keyword = keyword_matches[-1] if keyword_matches else _text_value(question, "Keyword", "keyword")
     standard = string.ascii_uppercase
     unique = "".join(dict.fromkeys(keyword.upper()))
     substitution = unique + "".join(char for char in standard if char not in unique)
@@ -928,6 +929,20 @@ def _solve_cumulative_keyword_shift(question: str, direction: str, payload: str)
         else:
             out.append(char)
     return "".join(out)
+
+
+def _solve_ascii_keyword_reverse(question: str, direction: str, payload: str) -> str:
+    keyword_matches = re.findall(r"(?im)^\s*(?:context:\s*)?keyword\s*:\s*['\"]?([A-Za-z]+)['\"]?\s*$", question)
+    if not keyword_matches:
+        raise SolverError("Cipher ASCII keyword not found")
+    keyword = keyword_matches[-1]
+    if direction == "decrypt":
+        payload = payload[::-1]
+    out = "".join(
+        chr(ord(char) + (1 if direction == "encrypt" else -1) * (ord(keyword[index % len(keyword)].upper()) - ord("A")))
+        for index, char in enumerate(payload)
+    )
+    return out[::-1] if direction == "encrypt" else out
 
 
 def _solve_substitution_conditional_reverse(question: str, direction: str, payload: str) -> str:
@@ -2187,6 +2202,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return payload[::-1]
     if "accumulate the shift value to the initial shift" in lower and "cycling through the keyword" in lower:
         return _solve_cumulative_keyword_shift(question, direction, payload)
+    if "ascii value of the keyword character minus the ascii value of 'a'" in lower and "reverse the order of the shifted ascii values" in lower:
+        return _solve_ascii_keyword_reverse(question, direction, payload)
     if "cipher type: xor" in lower and "xor_key" in lower and "convert the resulting value back to a character" in lower:
         return _solve_cp1252_xor(question, direction, payload)
     if "method\": \"matrix_operation" in lower and "cycle through the matrix if the data is larger" in lower:
@@ -2254,6 +2271,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
     if "grids:" in lower and (
         "shifted one step down and one step right" in lower
         or "shifted one step down and one step to the right" in lower
+        or "shifted one row down and one column to the right" in lower
         or "one row below and one column to the right" in lower
     ):
         return _solve_grids(question, direction, payload)
