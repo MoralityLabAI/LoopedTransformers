@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import ast
 import json
+import math
 import re
 import string
 from pathlib import Path
@@ -202,13 +203,16 @@ def _substitute(text: str, mapping: dict[str, str], decrypt: bool) -> str:
 
 
 def _solve_xor_hex(question: str, direction: str, payload: str) -> str:
-    key_matches = re.findall(r"(?im)^\s*-?\s*(?:xor[_ ]key|key)\s*:\s*['\"]?([A-Za-z0-9]+)['\"]?\s*$", question)
+    key_matches = re.findall(r"(?im)^\s*-?\s*(?:xor[_ ]key|key_sha256|key)\s*:\s*['\"]?([A-Za-z0-9]+)['\"]?\s*$", question)
+    if not key_matches:
+        key_matches = re.findall(r"(?i)\bkey_sha256\s*:\s*([0-9a-f]+)", question)
     key = key_matches[-1] if key_matches else _text_value(question, "XOR Key", "xor_key", "key")
     lower = question.lower()
     hexadecimal_key = (
         "key from hexadecimal string" in lower
         or "convert the hexadecimal key to bytes" in lower
         or "key: hexadecimal string" in lower
+        or "key_sha256" in lower
         or any(phrase in lower for phrase in ("corresponding byte from the key", "corresponding byte of the key"))
         and len(key) % 2 == 0 and bool(re.fullmatch(r"[0-9a-fA-F]+", key))
     )
@@ -1160,14 +1164,27 @@ def _solve_header_coordinates(question: str, direction: str, payload: str) -> st
         ]
     else:
         matrix = [[str(cell) for cell in row] for row in grid_value]
-    try:
-        row_value = _literal_after(question, ("row_headers", "Row Headers"))
-    except SolverError:
-        row_value = _text_value(question, "row_headers", "Row Headers")
-    try:
-        col_value = _literal_after(question, ("col_bottoms", "Column Bottoms", "col_footers", "Column Footers", "column_footers"))
-    except SolverError:
-        col_value = _text_value(question, "col_bottoms", "Column Bottoms", "col_footers", "Column Footers", "column_footers")
+    def labels(pattern: str, literal_names: tuple[str, ...]) -> object:
+        for body in reversed(re.findall(pattern, question)):
+            body = body.strip()
+            try:
+                value = ast.literal_eval(body)
+            except (SyntaxError, ValueError):
+                value = body.strip("'\"")
+            if isinstance(value, str) and re.fullmatch(r"[A-Z]+", value):
+                return value
+            if isinstance(value, (list, tuple)) and value and all(re.fullmatch(r"[A-Z]", str(item)) for item in value):
+                return value
+        try:
+            return _literal_after(question, literal_names)
+        except SolverError:
+            return _text_value(question, *literal_names)
+
+    row_value = labels(r"(?im)^\s*-?\s*(?:row_headers|row headers)\s*:\s*(.+?)\s*$", ("row_headers", "Row Headers"))
+    col_value = labels(
+        r"(?im)^\s*-?\s*(?:col_bottoms|column bottoms|col_footers|column footers|column_footers)\s*:\s*(.+?)\s*$",
+        ("col_bottoms", "Column Bottoms", "col_footers", "Column Footers", "column_footers"),
+    )
     row_headers = [str(value) for value in row_value]
     col_bottoms = [str(value) for value in col_value]
     if direction == "encrypt":
@@ -1981,6 +1998,31 @@ def _solve_reels_hex(question: str, direction: str, payload: str) -> str:
     return result.encode("ascii").hex().upper() if direction == "encrypt" else result
 
 
+def _solve_conditional_matrix_rotation(question: str, direction: str, payload: str) -> str:
+    padding = _text_value(question, "padding_char", "Padding Char")
+    copy = _text_value(question, "copy_char", "Copy Char")
+    shift = _number(question, "rotation_shift", "Rotation Shift")
+    operation = _text_value(question, "operation_type", "Operation Type").lower()
+    if direction == "decrypt":
+        if payload.startswith(copy) and payload.endswith(copy):
+            payload = payload[len(copy):len(payload) - len(copy)]
+        if operation == "rotation":
+            return _rotate(payload, shift, left=True)
+        size = math.isqrt(len(payload))
+        if size * size != len(payload):
+            raise SolverError("Cipher transposed matrix payload is not square")
+        rows = [payload[index:index + size] for index in range(0, len(payload), size)]
+        return "".join(rows[row][col] for col in range(size) for row in range(size)).rstrip(padding)
+    if operation == "rotation" or operation not in ("matrix", "rotation") and len(payload) % 2:
+        intermediate = _rotate(payload, shift, left=False)
+    else:
+        size = math.ceil(math.sqrt(len(payload)))
+        padded = payload.ljust(size * size, padding)
+        rows = [padded[index:index + size] for index in range(0, len(padded), size)]
+        intermediate = "".join(rows[row][col] for col in range(size) for row in range(size))
+    return copy + intermediate + copy
+
+
 def _solve_insert_swap_binary(question: str, direction: str, payload: str) -> str:
     insertion = dict(_literal_after(question, ("Insertion Parameters",)))
     swap = dict(_literal_after(question, ("Swap Parameters",)))
@@ -2420,6 +2462,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_four_grid_pairs(question, direction, payload)
     if "operations:" in lower and "suffix_insert" in lower and "xor_cipher" in lower:
         return _solve_operation_pipeline(question, direction, payload)
+    if "cipher_type: combined_cipher" in lower and "padding_char" in lower and "copy_char" in lower and "rotation_shift" in lower:
+        return _solve_conditional_matrix_rotation(question, direction, payload)
     if "cipher_type: combinedcipher" in lower and "index_operation" in lower:
         return _solve_combined_index_shift(question, direction, payload)
     if "caesar shift" in lower and "ascii value" in lower and "reverse" in lower and "delimiter" in lower:

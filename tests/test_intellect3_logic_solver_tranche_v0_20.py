@@ -2245,3 +2245,39 @@ def test_cipher_dispatches_implicit_one_step_uppercase_caesar() -> None:
     rule = "Replace an uppercase letter with the next uppercase letter in the alphabet. For decryption, use the previous uppercase letter in the alphabet."
     assert solve_cipher(rule + '\n### Question:\nPlaintext: "AQDAZW"') == "```python\n[['BREBAX']]\n```"
     assert solve_cipher(rule + '\n### Question:\nCiphertext: "BREBAX"') == "```python\n[['AQDAZW']]\n```"
+
+
+def test_cipher_prefers_concrete_header_coordinate_context_values() -> None:
+    rule = """
+row_headers: A string of 5 uppercase letters representing row headers.
+col_footers: A string of 6 uppercase letters representing column footers.
+grid: ["['M', 'Z', 'S', 'D', 'P']", "['K', 'N', 'F', 'L', 'Q']", "['G', 'A', 'O', 'X', 'U']", "['W', 'R', 'Y', 'V', 'C']", "['B', 'T', 'E', 'H', 'I']"]
+row_headers: MKGWB
+col_footers: PQLUCI
+"""
+    plaintext = "FXUKIO"
+    ciphertext = "KLGUGCKPBCGL"
+    assert solve_cipher(rule + f'\n### Question:\nPlaintext: "{plaintext}"') == f"```python\n[['{ciphertext}']]\n```"
+    assert solve_cipher(rule + f'\n### Question:\nCiphertext: "{ciphertext}"') == f"```python\n[['{plaintext}']]\n```"
+
+
+def test_cipher_uses_key_sha256_as_hexadecimal_xor_bytes() -> None:
+    rule = "Key Derivation: key_sha256: 73ef2a4edd7a7fbf07fd5f6faf99674dc0c25a025fd74c221f4c35849e5c0fb3\nConvert key_sha256 to bytes, XOR ASCII bytes cyclically, and convert to hexadecimal."
+    plaintext = "BKLVBLONJG"
+    ciphertext = "31a466189f3630f14dba"
+    assert solve_cipher(rule + f'\n### Question:\nPlaintext: "{plaintext}"') == f"```python\n[['{ciphertext}']]\n```"
+    assert solve_cipher(rule + f'\n### Question:\nCiphertext: "{ciphertext}"') == f"```python\n[['{plaintext}']]\n```"
+
+
+def test_cipher_transposes_square_matrix_inside_copy_markers() -> None:
+    rule = """
+cipher_type: combined_cipher
+padding_char: #
+copy_char: $
+rotation_shift: 3
+operation_type: matrix
+"""
+    plaintext = "FFOSJUEZBTGCDJNP"
+    ciphertext = "$FJBDFUTJOEGNSZCP$"
+    assert solve_cipher(rule + f'\n### Question:\nPlaintext: "{plaintext}"') == f"```python\n[['{ciphertext}']]\n```"
+    assert solve_cipher(rule + f'\n### Question:\nCiphertext: "{ciphertext}"') == f"```python\n[['{plaintext}']]\n```"
