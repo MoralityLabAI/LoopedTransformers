@@ -2,6 +2,7 @@ from research_gym.benchmarks.intellect3_logic_solver_tranche_v0_20 import (
     _solve_alternating_columnar,
     _solve_elements_deletion,
     _solve_header_coordinates,
+    _solve_matrix_reverse,
     _solve_matrix_substitution,
     _solve_modular_exponent,
     _solve_permutation_xor_hex,
@@ -2305,3 +2306,26 @@ Encrypted Character Set: ADFGVX
 """
     assert solve_cipher(rule + '\n### Question:\nPlaintext: "EN"') == "```python\n[['XVVX']]\n```"
     assert solve_cipher(rule + '\n### Question:\nCiphertext: "XVVX"') == "```python\n[['EN']]\n```"
+
+
+def test_cipher_repeats_then_substitutes_with_mapping() -> None:
+    rule = "repetition_factor: 3\nmapping: {'A': 'X', 'B': 'Y'}\ninverse_mapping: {'X': 'A', 'Y': 'B'}\nRepeat each letter, then substitute it using the mapping."
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "AB"') == "```python\n[['XXXYYY']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "XXXYYY"') == "```python\n[['AB']]\n```"
+
+
+def test_cipher_parses_caesar_shift_value_of_prose() -> None:
+    rule = "Reverse the order of the letters in the plaintext, then apply a Caesar shift with a shift value of 3."
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "XXSBQ"') == "```python\n[['TEVAA']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "TEVAA"') == "```python\n[['XXSBQ']]\n```"
+
+
+def test_cipher_adds_matrix_values_then_reverses_fixed_segments() -> None:
+    rule = '''
+Context: {"method": "matrix_reverse", "matrix": ['[1, 9, 6]', '[7, 3, 8]', '[4, 4, 7]'], "reverse_segment_length": 5}
+'''
+    plaintext = "ERWZICLTJO"
+    ciphertext = "[76, 97, 93, 91, 70, 80, 81, 88, 80, 75]"
+    assert _solve_matrix_reverse(rule, "encrypt", plaintext) == ciphertext
+    assert _solve_matrix_reverse(rule, "decrypt", ciphertext) == plaintext
+    assert solve_cipher(rule + f'\n### Question:\nCiphertext: {ciphertext}') == f"```python\n[['{plaintext}']]\n```"

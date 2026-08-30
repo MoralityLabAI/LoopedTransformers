@@ -2136,6 +2136,37 @@ def _solve_repetition_alphabetical(question: str, direction: str, payload: str) 
     return restored[::factor]
 
 
+def _solve_repetition_mapping(question: str, direction: str, payload: str) -> str:
+    factor = _number(question, "repetition_factor", "Repetition Factor")
+    mapping = {str(key): str(value) for key, value in _literal_after(question, ("mapping", "Mapping")).items()}
+    if direction == "encrypt":
+        mapped = _substitute(payload, mapping, False)
+        return "".join(char * factor for char in mapped)
+    restored = _substitute(payload, mapping, True)
+    return restored[::factor]
+
+
+def _solve_matrix_reverse(question: str, direction: str, payload: str) -> str:
+    context = dict(_literal_after(question, ("Context", "context")))
+    matrix = [ast.literal_eval(row) if isinstance(row, str) else row for row in context["matrix"]]
+    flat = [int(value) for row in matrix for value in row]
+    segment = int(context["reverse_segment_length"])
+
+    def reverse_segments(values: list[int]) -> list[int]:
+        return [
+            value
+            for index in range(0, len(values), segment)
+            for value in reversed(values[index:index + segment])
+        ]
+
+    if direction == "encrypt":
+        shifted = [ord(char) + flat[index % len(flat)] for index, char in enumerate(payload)]
+        return repr(reverse_segments(shifted))
+    values = [int(value) for value in ast.literal_eval(payload)]
+    restored = reverse_segments(values)
+    return "".join(chr(value - flat[index % len(flat)]) for index, value in enumerate(restored))
+
+
 def _solve_modification_parameter_shift(question: str, direction: str, payload: str) -> str:
     parameters = dict(_literal_after(question, ("Modification Parameters", "modification_parameters")))
     shift = int(parameters["shift_value"])
@@ -2299,6 +2330,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _substitute(payload, _mapping(question), direction == "decrypt")
     if "vowel map" in lower and "consonant map" in lower and "reverse flag" in lower and "salt" in lower:
         return _solve_salted_maps(question, direction, payload)
+    if "repetition_factor" in lower and "mapping" in lower and "inverse_mapping" in lower:
+        return _solve_repetition_mapping(question, direction, payload)
     if "original_indices" in lower and "sort the letters" in lower:
         return _solve_sort_indices(question, direction, payload)
     if "shift_amount" in lower and "wrapping around" in lower:
@@ -2352,6 +2385,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_hex_rotate_reverse(question, direction, payload)
     if "method: combined_cipher" in lower and "matrix_key" in lower and "decomposition_factor" in lower:
         return _solve_digit_matrix(question, direction, payload)
+    if "matrix_reverse" in lower and "reverse_segment_length" in lower:
+        return _solve_matrix_reverse(question, direction, payload)
     if ("polybius_square" in lower or "polybius square" in lower) and re.search(
         r"(?is)polybius[_ ]square\s*(?::\s*-?\s*polybius[_ ]square\s*)?[:=]\s*\{", question
     ):
@@ -2806,7 +2841,10 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
             shift = _number(question, "shift_value", "Shift Value", "shift_key", "Shift Key", "shift", "Rotation Amount", "rotation_amount", "key")
             result = _caesar(result, shift if encrypt else -shift)
         except SolverError:
-            pass
+            match = re.search(r"(?i)shift value of\s+(-?\d+)", question)
+            if match:
+                shift = int(match.group(1))
+                result = _caesar(result, shift if encrypt else -shift)
     if result != payload or "copy" in lower or "no encryption" in lower or "directly copying" in lower:
         return result
     raise SolverError("Cipher visible rule is outside the frozen compiler grammar")
