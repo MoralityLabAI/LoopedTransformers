@@ -447,3 +447,17 @@ def test_arc_projects_inner_markers_to_opposite_outer_corners() -> None:
  for row,col in ((4,3),(4,7),(7,3),(7,7)):expected[row][col]=0
  for row,col,value in ((9,9,6),(9,1,5),(2,9,4),(2,1,2)):expected[row][col]=value
  assert program(test)==expected
+
+def test_arc_emits_upward_diagonals_from_signal_segment() -> None:
+ source=[[0]*7 for _ in range(7)]
+ source[-2]=[0,0,6,6,6,0,0]
+ source[-1]=[6,6,4,4,4,6,6]
+ target=[row[:] for row in source]
+ target[-3][1]=4;target[-3][5]=4;target[-4][0]=4;target[-4][6]=4
+ program=synthesize_arc([(source,target)])
+ test=[[0]*9 for _ in range(9)]
+ test[-2]=[0,0,0,8,8,8,0,0,0]
+ test[-1]=[8,8,8,2,2,2,8,8,8]
+ expected=[row[:] for row in test]
+ for distance in range(1,4):expected[-2-distance][3-distance]=2;expected[-2-distance][5+distance]=2
+ assert program(test)==expected
