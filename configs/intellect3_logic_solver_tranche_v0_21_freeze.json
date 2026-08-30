@@ -1,0 +1,64 @@
+{
+  "schema": "intellect3-logic-object-properties-freeze-v0.1",
+  "frozen_on": "2026-08-30",
+  "registration": "configs/intellect3_logic_solver_tranche_v0_21.json",
+  "registration_sha256": "2405bf0d736bf82bd159fd64c2c2412a64e30e3eb9471c5de877b3e9dc89c6b1",
+  "implementation_parent_commit": "32efe6fc9eb54a9d44f078e1ba43f975a91906e0",
+  "implementation": {
+    "path": "research_gym/benchmarks/intellect3_logic_solver_tranche_v0_21.py",
+    "sha256": "da974e0d77d6f9ef94b12ef7b3c6b9069bf58aa5b1baf6ef0ababd38a575eed0"
+  },
+  "runner": {
+    "path": "research_gym/scripts/bench_intellect3_logic_solver_tranche_v0_21.py",
+    "sha256": "85388487b41c4c8415b26c860b616f9c9b83eba0a421395e9200e63fbc5f476f"
+  },
+  "tests": {
+    "path": "tests/test_intellect3_logic_solver_tranche_v0_21.py",
+    "sha256": "4d754e17e9a22e2a0bf87542f00a3bda62e5f0d8cb32f6882370179225dc88f8",
+    "object_properties_passing": 4,
+    "focused_total_passing": 299
+  },
+  "router_checkpoint": {
+    "path": "experiments/intellect3_logic_router_v0_1/checkpoints/seed-193.pt",
+    "sha256": "15b9bce6d44bbcdc5836ff5ac19a203ac772c151fcb2380027e2519fe560b0e0",
+    "accuracy": 1.0
+  },
+  "dataset": {
+    "sha256": "91be0da16cec15ef67c6ec7e4de1371811344507df15d8a412077ce95dc39f41",
+    "training_split_sha256": "bd7287691d16b1b50996f45a67502a7a21505716e202b5b8b65e744ea18371bc",
+    "evaluation_split_sha256": "844808e6a45c51485e719f03c69f7679b03d54b3b13122397e08687a4b37f98d"
+  },
+  "training_evidence": {
+    "raw_receipt": "data/benchmarks/intellect3_logic_solver_tranche_v0_21_training_iteration_001.json",
+    "raw_receipt_sha256": "09d0ded14910cf37a09ad9dee76fb7262747dc795843b89357d5064ec0649e8e",
+    "raw_correct": 20,
+    "raw_rows": 27,
+    "raw_reward": 0.7407407407407407,
+    "raw_official_gate_passed": false,
+    "adjusted_receipt": "data/benchmarks/intellect3_logic_solver_tranche_v0_21_training_adjusted_iteration_001.json",
+    "adjusted_receipt_sha256": "80a042470122062be6e749c3b3c87911a24aecb3f7d6f0bd360acc6e8e2bee1a",
+    "determinate_correct": 20,
+    "determinate_rows": 20,
+    "adjusted_reward": 1.0,
+    "audited_exclusions": [6494, 6501, 6504, 6516, 6518, 6520, 6523]
+  },
+  "solvability_audit": {
+    "path": "data/audits/intellect3_logic_solver_tranche_v0_21_hidden_randomness.json",
+    "sha256": "b426a738d49d50fc7e41472129fa1ce148447b3c144e2612556ccdbd55355310"
+  },
+  "evaluation": {
+    "rows": 7,
+    "run_before_freeze": false,
+    "questions_targets_and_row_level_feedback_sealed_before_freeze": true,
+    "report_raw_official_result": true,
+    "report_source-proven_underdetermined_rows_separately": true
+  },
+  "policy": {
+    "implementation_changes_after_first_evaluation": false,
+    "evaluation_target_use_before_freeze": false,
+    "evaluation_target_use_after_freeze": false,
+    "training_target_exceptions_present": false,
+    "raw_official_training_gate_rewritten": false,
+    "full_29_task_mastery_claimed": false
+  }
+}
