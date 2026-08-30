@@ -1915,6 +1915,81 @@ def _recolor_every_third_checker_column(grid: Grid) -> Grid:
 _recolor_every_third_checker_column._preserve_colors = True  # type: ignore[attr-defined]
 
 
+def _slide_stemmed_rectangle_to_reference(grid: Grid) -> Grid:
+    background = _background(grid)
+    components = _components(grid)
+    if len(components) != 2:
+        raise SolverError("ARC stemmed slide requires two colored components")
+    solid: list[tuple[int, set[tuple[int, int]], tuple[int, int, int, int]]] = []
+    nonsolid: list[tuple[int, set[tuple[int, int]]]] = []
+    for color, cells_list in components:
+        cells = set(cells_list)
+        rows, cols = zip(*cells)
+        bounds = min(rows), max(rows), min(cols), max(cols)
+        top, bottom, left, right = bounds
+        if len(cells) == (bottom - top + 1) * (right - left + 1):
+            solid.append((color, cells, bounds))
+        else:
+            nonsolid.append((color, cells))
+    if len(solid) != 1 or len(nonsolid) != 1:
+        raise SolverError("ARC stemmed slide lacks one reference and one compound object")
+    _, _, (ref_top, ref_bottom, ref_left, ref_right) = solid[0]
+    mover_color, mover_cells = nonsolid[0]
+
+    rectangle_candidates: list[tuple[int, tuple[int, int, int, int], set[tuple[int, int]]]] = []
+    mover_rows = sorted({row for row, _ in mover_cells})
+    mover_cols = sorted({col for _, col in mover_cells})
+    for top in mover_rows:
+        for bottom in mover_rows:
+            if bottom <= top:
+                continue
+            for left in mover_cols:
+                for right in mover_cols:
+                    if right <= left:
+                        continue
+                    rectangle = {
+                        (row, col)
+                        for row in range(top, bottom + 1)
+                        for col in range(left, right + 1)
+                    }
+                    if rectangle < mover_cells:
+                        rectangle_candidates.append((len(rectangle), (top, bottom, left, right), rectangle))
+    if not rectangle_candidates:
+        raise SolverError("ARC compound object has no solid rectangle and stem")
+    _, (top, bottom, left, right), rectangle = max(rectangle_candidates)
+    stem = mover_cells - rectangle
+    if not stem:
+        raise SolverError("ARC compound rectangle has no stem")
+    result = _copy(grid)
+    for row, col in mover_cells:
+        result[row][col] = background
+    if len({col for _, col in stem}) == 1:
+        destination_top = ref_bottom + 1 if top > ref_bottom else ref_top - (bottom - top + 1)
+        destination_left = left
+    elif len({row for row, _ in stem}) == 1:
+        destination_left = ref_right + 1 if left > ref_right else ref_left - (right - left + 1)
+        destination_top = top
+    else:
+        raise SolverError("ARC rectangle connector is not a straight stem")
+    rect_height, rect_width = bottom - top + 1, right - left + 1
+    if (
+        destination_top < 0
+        or destination_left < 0
+        or destination_top + rect_height > len(grid)
+        or destination_left + rect_width > len(grid[0])
+    ):
+        raise SolverError("ARC stemmed rectangle destination is outside the grid")
+    for row in range(destination_top, destination_top + rect_height):
+        for col in range(destination_left, destination_left + rect_width):
+            if result[row][col] != background:
+                raise SolverError("ARC stemmed rectangle destination is obstructed")
+            result[row][col] = mover_color
+    return result
+
+
+_slide_stemmed_rectangle_to_reference._preserve_colors = True  # type: ignore[attr-defined]
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -3312,6 +3387,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
         lambda g: _concat_h(g, _flip_h), lambda g: [left + right for left, right in zip(_flip_h(g), g)], lambda g: _concat_v(g, _flip_v), lambda g: _flip_v(g) + _copy(g)]
     bases.insert(0, _crop_guided_rectangle_and_project_markers_to_matching_edge)
     bases.insert(0, _recolor_every_third_checker_column)
+    bases.insert(0, _slide_stemmed_rectangle_to_reference)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:

@@ -919,3 +919,23 @@ def test_arc_recolors_every_third_checker_column() -> None:
  transfer=[[0 if col%2==0 else 4 for col in range(17)],[4]*17,[4 if col%2==0 else 0 for col in range(17)]]
  expected=[[6 if value==4 and col%3==0 else value for col,value in enumerate(row)] for row in transfer]
  assert program(transfer)==expected
+
+def test_arc_slides_a_stemmed_rectangle_to_its_reference() -> None:
+ source=[[0]*14 for _ in range(17)]
+ for row in range(1,4):source[row][1:8]=[4]*7
+ for row in range(8,11):source[row][2:6]=[5]*4
+ for row in range(4,8):source[row][3]=5
+ target=[row[:] for row in source]
+ for row in range(4,11):
+  for col in range(2,6):target[row][col]=0
+ for row in range(4,7):target[row][2:6]=[5]*4
+ program=synthesize_arc([(source,target)])
+ transfer=[[8]*17 for _ in range(12)]
+ for row in range(3,11):transfer[row][1:6]=[3]*5
+ for row in range(4,7):transfer[row][11:14]=[7]*3
+ transfer[4][6:11]=[7]*5
+ expected=[row[:] for row in transfer]
+ expected[4][6:14]=[8]*8
+ expected[5][11:14]=[8]*3;expected[6][11:14]=[8]*3
+ for row in range(4,7):expected[row][6:9]=[7]*3
+ assert program(transfer)==expected
