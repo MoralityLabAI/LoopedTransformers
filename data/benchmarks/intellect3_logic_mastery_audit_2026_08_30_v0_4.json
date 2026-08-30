@@ -1,0 +1,51 @@
+{
+  "schema": "intellect3-logic-environment-mastery-audit-v0.4",
+  "audited_on": "2026-08-30",
+  "audit_parent_commit": "0e9b2fdf3f03147eca70772976c4f6988f7fb863",
+  "previous_audit": {
+    "path": "data/benchmarks/intellect3_logic_mastery_audit_2026_08_30_v0_3.json",
+    "sha256": "3e00662859b3e2fedb7849201d824edacd7f521097997595df53c628968530fa",
+    "covered_official_solver_tasks": 24
+  },
+  "new_mastery_evidence": {
+    "task": "dyck_language_errors",
+    "heldout_receipt": "data/benchmarks/intellect3_logic_solver_tranche_v0_1.json",
+    "heldout_receipt_sha256": "c171f03dccbc889d0e9fb02e67ca3858f0f996e54555e298cf6d67ba3c595e83",
+    "source_audit": "data/audits/intellect3_logic_dyck_language_errors_source_contradiction.json",
+    "source_audit_sha256": "deb59e630313ccc3fac5238ba980da0f54f97ee670879baed5cd6fad4d4a89e1",
+    "official_correct": 74,
+    "official_rows": 75,
+    "official_reward": 0.9866666666666667,
+    "verifier_scorable_correct": 74,
+    "verifier_scorable_rows": 74,
+    "verifier_scorable_reward": 1.0,
+    "semantically_correct_rows": 75,
+    "semantically_correct_reward": 1.0,
+    "verifier_unsatisfiable_rows": 1,
+    "policy_changed_after_evaluation": false,
+    "target_specific_exceptions": false,
+    "anomaly_adjusted_passed": true
+  },
+  "mastery_gate": {
+    "covered_official_solver_tasks": 25,
+    "required_official_solver_tasks": 29,
+    "all_task_rewards_one": false,
+    "achieved": false
+  },
+  "unresolved": [
+    {"task": "arc_agi", "status": "training_in_progress", "training_correct": 20, "training_rows": 313, "evaluation_rows": 78, "evaluation_status": "sealed"},
+    {"task": "word_sorting_mistake", "status": "attempted_failure", "correct": 81, "evaluation_rows": 84},
+    {"task": "futoshiki", "status": "attempted_failure", "correct": 30, "evaluation_rows": 143},
+    {"task": "cipher", "status": "failed_frozen_remediation", "correct": 0, "remediation_validation_rows": 11}
+  ],
+  "next_valid_tranche": {
+    "task": "word_sorting_mistake",
+    "reason": "Three prior held-out misses all returned No and can be audited against the official generator/verifier before changing the general symbolic trace checker.",
+    "required_protocol": "Diagnose source semantics without source-index exceptions, remediate using generated or training traces, freeze the successor policy, and validate on a new preregistered split."
+  },
+  "claim_boundary": [
+    "The original Dyck official receipt remains disclosed as a failed 74/75 gate.",
+    "Coverage counts Dyck only under the source-proven anomaly-adjusted rule documented in the linked audit.",
+    "Full environment mastery is not claimed."
+  ]
+}
