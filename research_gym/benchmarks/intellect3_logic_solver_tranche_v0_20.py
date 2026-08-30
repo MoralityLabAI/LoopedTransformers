@@ -874,6 +874,47 @@ def _solve_substitution_xor_reverse(question: str, direction: str, payload: str)
     return _substitute(unxored, mapping, True)
 
 
+def _solve_cp1252_xor(question: str, direction: str, payload: str) -> str:
+    key = _number(question, "xor_key", "XOR Key")
+    if direction == "decrypt":
+        try:
+            values = payload.encode("cp1252")
+        except UnicodeEncodeError as exc:
+            raise SolverError("Cipher XOR payload is not byte-recoverable") from exc
+        return "".join(chr(value ^ key) for value in values)
+    values = bytes(ord(char) ^ key for char in payload)
+    try:
+        return values.decode("cp1252")
+    except UnicodeDecodeError:
+        return values.decode("latin-1")
+
+
+def _solve_structured_matrix_operation(question: str, direction: str, payload: str) -> str:
+    context = dict(_literal_after(question, ("Context", "context")))
+    matrix = [ast.literal_eval(row) if isinstance(row, str) else row for row in context["matrix"]]
+    operation = str(context["operation"]).lower()
+    data = ast.literal_eval(payload)
+    if not isinstance(data, list) or not all(isinstance(row, list) for row in data):
+        raise SolverError("Cipher structured matrix-operation payload is invalid")
+    flat_key = [value for row in matrix for value in row]
+    flat_data = [value for row in data for value in row]
+    out = []
+    for index, value in enumerate(flat_data):
+        key = flat_key[index % len(flat_key)]
+        if operation == "add":
+            out.append(value + key if direction == "encrypt" else value - key)
+        elif operation == "multiply":
+            out.append(value * key if direction == "encrypt" else value / key)
+        else:
+            raise SolverError(f"Cipher matrix operation is unsupported: {operation}")
+    rebuilt = []
+    offset = 0
+    for row in data:
+        rebuilt.append(out[offset:offset + len(row)])
+        offset += len(row)
+    return repr(rebuilt)[1:-1]
+
+
 def _solve_substitution_conditional_reverse(question: str, direction: str, payload: str) -> str:
     shift_even = _number(question, "shift_even")
     shift_odd = _number(question, "shift_odd")
@@ -2120,6 +2161,12 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_ascii_integer_list(payload)
     if "method: adjacent_swap" in lower:
         return "".join(payload[index:index + 2][::-1] for index in range(0, len(payload), 2))
+    if "method: pushpop" in lower and "simply reverse the order of the characters" in lower:
+        return payload[::-1]
+    if "cipher type: xor" in lower and "xor_key" in lower and "convert the resulting value back to a character" in lower:
+        return _solve_cp1252_xor(question, direction, payload)
+    if "method\": \"matrix_operation" in lower and "cycle through the matrix if the data is larger" in lower:
+        return _solve_structured_matrix_operation(question, direction, payload)
     if "method: search_pattern" in lower or "replace all occurrences of the pattern with the replacement" in lower:
         return _solve_search_pattern(question, direction, payload)
     if "substitute each character in the plaintext using the substitution table" in lower and "bitwise xor operation on the ascii value of each substituted character" in lower:

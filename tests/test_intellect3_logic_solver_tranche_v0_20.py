@@ -1748,3 +1748,26 @@ Reverse the resulting XORed string.
     ciphertext = "H?(L:0O''4L2>"
     assert solve_cipher(rule + '\n### Question:\nPlaintext: "YDEATTQHZEGXI"') == f"```python\n[[{ciphertext!r}]]\n```"
     assert solve_cipher(rule + f'\n### Question:\nCiphertext: "{ciphertext}"') == "```python\n[['YDEATTQHZEGXI']]\n```"
+
+
+def test_cipher_pushpop_reverses_in_both_directions() -> None:
+    rule = "Method: Pushpop Cipher\nContext: method: pushpop\nSimply reverse the order of the characters in the input text."
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "Me6o9yjes7K5S8jSZ9I"') == "```python\n[['I9ZSj8S5K7sejy9o6eM']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "I9ZSj8S5K7sejy9o6eM"') == "```python\n[['Me6o9yjes7K5S8jSZ9I']]\n```"
+
+
+def test_cipher_recovers_cp1252_xor_bytes() -> None:
+    rule = "Cipher type: xor\nxor_key: 218\nConvert the resulting value back to a character."
+    ciphertext = bytes([0x9F, 0x8B, 0x9B, 0x94, 0x91, 0x82, 0x93, 0x8A, 0x96]).decode("cp1252")
+    assert solve_cipher(rule + f'\n### Question:\nCiphertext: "{ciphertext}"') == "```python\n[['EQANKXIPL']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "EQANKXIPL"') == "```python\n[[" + repr(ciphertext) + "]]\n```"
+
+
+def test_cipher_applies_structured_matrix_operation_cyclically() -> None:
+    rule = '''
+For each element, perform the operation with the corresponding matrix element. Cycle through the matrix if the data is larger.
+### Context:
+{"method": "matrix_operation", "matrix": ["[3, 3]", "[4, 1]"], "operation": "add"}
+'''
+    assert solve_cipher(rule + '\n### Question:\nEncrypted data: [[12, 13]]') == "```python\n[['[9, 10]']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nNon-encrypted data: [[9, 10]]') == "```python\n[['[12, 13]']]\n```"
