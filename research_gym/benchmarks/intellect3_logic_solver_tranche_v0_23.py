@@ -4035,6 +4035,90 @@ def _recolor_five_rectangles_by_nearest_top_legend(grid: Grid) -> Grid:
     return result
 
 
+def _fill_five_frame_holes_from_matching_colored_shapes(grid: Grid) -> Grid:
+    height, width = len(grid), len(grid[0])
+    five_cells = {(row, col) for row in range(height) for col in range(width) if grid[row][col] == 5}
+    unseen_fives = set(five_cells)
+    holes: list[set[tuple[int, int]]] = []
+    while unseen_fives:
+        start = next(iter(unseen_fives))
+        unseen_fives.remove(start)
+        component = {start}
+        queue = deque([start])
+        while queue:
+            row, col = queue.popleft()
+            for neighbor in ((row - 1, col), (row + 1, col), (row, col - 1), (row, col + 1)):
+                if neighbor in unseen_fives:
+                    unseen_fives.remove(neighbor)
+                    component.add(neighbor)
+                    queue.append(neighbor)
+        rows, cols = zip(*component)
+        top, bottom, left, right = min(rows), max(rows), min(cols), max(cols)
+        boundary = {
+            (row, col)
+            for row in range(top, bottom + 1)
+            for col in range(left, right + 1)
+            if row in (top, bottom) or col in (left, right)
+        }
+        if not boundary <= component:
+            continue
+        hole = {
+            (row, col)
+            for row in range(top + 1, bottom)
+            for col in range(left + 1, right)
+            if grid[row][col] == 0
+        }
+        if len(hole) >= 2 and all(grid[row][col] in (0, 5) for row in range(top, bottom + 1) for col in range(left, right + 1)):
+            holes.append(hole)
+    if len(holes) < 2:
+        raise SolverError("ARC shape-filled frames require at least two holes")
+
+    colored = {
+        (row, col)
+        for row in range(height)
+        for col in range(width)
+        if grid[row][col] not in (0, 5)
+    }
+    components: list[tuple[int, set[tuple[int, int]]]] = []
+    while colored:
+        start = next(iter(colored))
+        color = grid[start[0]][start[1]]
+        colored.remove(start)
+        component = {start}
+        queue = deque([start])
+        while queue:
+            row, col = queue.popleft()
+            for neighbor in ((row - 1, col), (row + 1, col), (row, col - 1), (row, col + 1)):
+                if neighbor in colored and grid[neighbor[0]][neighbor[1]] == color:
+                    colored.remove(neighbor)
+                    component.add(neighbor)
+                    queue.append(neighbor)
+        components.append((color, component))
+
+    component_counts = Counter(color for color, _ in components)
+    components = [(color, cells) for color, cells in components if component_counts[color] == 1]
+
+    def normalized(cells: set[tuple[int, int]]) -> frozenset[tuple[int, int]]:
+        top = min(row for row, _ in cells)
+        left = min(col for _, col in cells)
+        return frozenset((row - top, col - left) for row, col in cells)
+
+    result = [row[:] for row in grid]
+    used: set[int] = set()
+    for hole in holes:
+        matches = [index for index, (_, cells) in enumerate(components) if index not in used and normalized(cells) == normalized(hole)]
+        if len(matches) != 1:
+            raise SolverError("ARC frame hole has no unique matching colored shape")
+        index = matches[0]
+        color, source_cells = components[index]
+        used.add(index)
+        for row, col in source_cells:
+            result[row][col] = 0
+        for row, col in hole:
+            result[row][col] = color
+    return result
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -5553,6 +5637,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _mark_full_line_crossing_neighborhood_with_four)
     bases.insert(0, _interleave_two_uniform_rows_as_checkerboard)
     bases.insert(0, _recolor_five_rectangles_by_nearest_top_legend)
+    bases.insert(0, _fill_five_frame_holes_from_matching_colored_shapes)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:

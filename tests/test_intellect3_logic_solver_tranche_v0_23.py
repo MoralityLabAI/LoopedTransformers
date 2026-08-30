@@ -1960,3 +1960,36 @@ def test_arc_recolors_five_rectangles_by_the_nearest_top_legend() -> None:
   for row in range(top,top+height):
    for col in range(left,left+width): wanted[row][col]=color
  assert program(transfer)==wanted
+
+def test_arc_fills_five_frame_holes_from_matching_colored_shapes() -> None:
+ source=[[0]*14 for _ in range(12)]
+ for top,left,height,width,hole in [(0,0,5,6,{(1,1),(1,2),(1,3),(2,3)}),(6,7,5,7,{(1,1),(1,2),(1,3),(1,4),(2,1),(2,2),(2,3),(2,4)})]:
+  for row in range(height):
+   for col in range(width):
+    if row in (0,height-1) or col in (0,width-1) or (row,col) not in hole: source[top+row][left+col]=5
+ for row,col in [(5,0),(5,1),(5,2),(6,2)]: source[row][col]=3
+ for row in range(2):
+  for col in range(4): source[3+row][9+col]=9
+ for row,col in [(0,8),(0,9),(0,10),(1,10)]: source[row][col]=6
+ source[10][1]=6
+ expected=[row[:] for row in source]
+ for row,col in [(5,0),(5,1),(5,2),(6,2)]: expected[row][col]=0
+ for row in range(2):
+  for col in range(4): expected[3+row][9+col]=0
+ for row,col in [(1,1),(1,2),(1,3),(2,3)]: expected[row][col]=3
+ for row in range(7,9):
+  for col in range(8,12): expected[row][col]=9
+ program=synthesize_arc([(source,expected)])
+ transfer=[[0]*10 for _ in range(10)]
+ for top,left,height,width,hole in [(0,2,5,5,{(1,1),(1,2),(1,3),(2,2)}),(7,3,3,7,{(1,1),(1,2),(1,3)})]:
+  for row in range(height):
+   for col in range(width):
+    if row in (0,height-1) or col in (0,width-1) or (row,col) not in hole: transfer[top+row][left+col]=5
+ for row,col in [(5,0),(5,1),(5,2),(6,1)]: transfer[row][col]=7
+ for col in range(3): transfer[2][7+col]=4
+ transfer[0][9]=transfer[4][9]=2
+ wanted=[row[:] for row in transfer]
+ for row,col in [(5,0),(5,1),(5,2),(6,1),(2,7),(2,8),(2,9)]: wanted[row][col]=0
+ for row,col in [(1,3),(1,4),(1,5),(2,4)]: wanted[row][col]=7
+ for col in range(4,7): wanted[8][col]=4
+ assert program(transfer)==wanted
