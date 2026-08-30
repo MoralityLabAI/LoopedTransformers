@@ -807,3 +807,11 @@ def test_arc_fills_blank_panels_with_successive_clockwise_rotations() -> None:
  for _ in range(3):rotations.append(clockwise(rotations[-1]))
  expected=[[cell for index,panel in enumerate(rotations) for cell in (panel[row] if index==3 else panel[row]+[7])] for row in range(4)]
  assert program(transfer)==expected
+
+def test_arc_grows_a_prefix_into_a_downward_staircase() -> None:
+ source=[[3,3,0,0,0,0,0,0]]
+ target=[[3 if col<2+row else 0 for col in range(8)] for row in range(4)]
+ program=synthesize_arc([(source,target)])
+ transfer=[[4,4,4,4,4,4,9,9,9,9]]
+ expected=[[4 if col<min(10,6+row) else 9 for col in range(10)] for row in range(5)]
+ assert program(transfer)==expected
