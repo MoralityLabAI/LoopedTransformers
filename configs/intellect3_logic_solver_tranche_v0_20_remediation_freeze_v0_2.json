@@ -1,0 +1,60 @@
+{
+  "schema": "intellect3-logic-cipher-remediation-freeze-v0.2",
+  "frozen_on": "2026-08-30",
+  "remediation_registration": {
+    "path": "configs/intellect3_logic_solver_tranche_v0_20_remediation_v0_2.json",
+    "sha256": "58d42245871fac4e8e8c6d208f88ec5bee87505e4b7ca22376bfcaa88712b910"
+  },
+  "implementation_parent_commit": "c5a52bf22cb4355737ed790edd94f9aa67fc88c5",
+  "implementation": {
+    "path": "research_gym/benchmarks/intellect3_logic_solver_tranche_v0_20.py",
+    "sha256": "32332259907bc0f4226f1db6c42d6d0d386f9c974e5070ab018c138cb253c5dc"
+  },
+  "tests": {
+    "path": "tests/test_intellect3_logic_solver_tranche_v0_20.py",
+    "sha256": "af0f87704070b102fed0d8d89c5c947c936f25e9d141c8ce5e590c9a5d6f47a8",
+    "cipher_passing": 304,
+    "focused_passing": 314,
+    "focused_total": 314
+  },
+  "training_evidence": {
+    "path": "data/benchmarks/intellect3_logic_solver_tranche_v0_20_training_iteration_111.json",
+    "sha256": "ca1d2a8776c9a7416d90ff2bfcdf9f7be5bff123c16aa008b43fdbb8e3815f9e",
+    "raw_correct": 667,
+    "raw_rows": 669,
+    "valid_rows_correct": 667,
+    "valid_rows": 667,
+    "adjusted_reward": 1.0,
+    "previously_audited_anomalies": [1499, 1978]
+  },
+  "target_blind_compile_check": {
+    "source_indices": [1539, 1612, 1614, 1618, 1625, 1748, 1923, 2075, 2086, 2101, 2140],
+    "source_indices_sha256": "2fb3debbb4f3d4f5d7c0162177dc18c4f3ab6447c7c0b39f1a2839e6d21a3ec5",
+    "compiled_rows": 11,
+    "unsafe_or_unparseable": 0,
+    "prediction_sha256": "b6e5f97ee2008e7abe8d0abf31c439167a758e7383e497dc5454cca4edb19a55",
+    "verifier_run_during_development": false,
+    "target_values_inspected": false
+  },
+  "post_freeze_gates": {
+    "disclosed_failure_replay_rows": 11,
+    "disclosed_failure_required_correct": 11,
+    "initially_correct_regression_rows": 104,
+    "initially_correct_regression_required_correct": 104,
+    "router_accuracy_required": 1.0,
+    "unsafe_or_unparseable_required": 0
+  },
+  "policy": {
+    "compiler_changes_after_freeze": false,
+    "remediation_targets_used_before_freeze": false,
+    "regression_targets_used_before_freeze": false,
+    "source_index_or_question_hash_exceptions": false,
+    "original_failed_receipts_retroactively_changed": false,
+    "full_29_task_mastery_claimed": false
+  },
+  "claim_boundary": [
+    "This freeze permits exactly one replay of the 11 disclosed failed rows and the 104-row regression gate.",
+    "The 11 questions were visible during development, but their target values and post-change verifier feedback remained unavailable.",
+    "Passing is post-failure official-population remediation evidence, not pristine held-out generalization."
+  ]
+}
