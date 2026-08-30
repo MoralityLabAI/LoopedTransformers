@@ -974,6 +974,47 @@ def _project_two_by_two_seed_outward(grid: Grid) -> Grid:
     return result
 
 
+def _expand_singletons_to_directional_crosses(
+    grid: Grid,
+    up_color: int,
+    down_color: int,
+    left_color: int,
+    right_color: int,
+) -> Grid:
+    background = _background(grid)
+    components = _components(grid)
+    if not components or any(len(cells) != 1 for _, cells in components):
+        raise SolverError("ARC directional crosses require isolated markers")
+    if len({color for color, _ in components}) != 1:
+        raise SolverError("ARC directional cross markers are not monochrome")
+    marker_color = components[0][0]
+    direction_colors = {up_color, down_color, left_color, right_color}
+    if len(direction_colors) != 4 or background in direction_colors or marker_color in direction_colors:
+        raise SolverError("ARC directional cross colors conflict with the input")
+    result = _copy(grid)
+    assignments: dict[tuple[int, int], int] = {}
+    directions = (
+        (-1, 0, up_color),
+        (1, 0, down_color),
+        (0, -1, left_color),
+        (0, 1, right_color),
+    )
+    for _, cells in components:
+        row, col = cells[0]
+        for dr, dc, color in directions:
+            target = row + dr, col + dc
+            if not (0 <= target[0] < len(grid) and 0 <= target[1] < len(grid[0])):
+                continue
+            if grid[target[0]][target[1]] != background:
+                raise SolverError("ARC directional cross touches another marker")
+            if target in assignments and assignments[target] != color:
+                raise SolverError("ARC directional cross projections conflict")
+            assignments[target] = color
+    for (row, col), color in assignments.items():
+        result[row][col] = color
+    return result
+
+
 def _shift_objects_right_with_anchors(grid: Grid) -> Grid:
     background = _background(grid)
     seen: set[tuple[int, int]] = set()
@@ -2060,6 +2101,16 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
         for middle in added_colors
         for small in added_colors
         if len({large, middle, small}) == 3
+    ]
+    bases += [
+        lambda g, up=up, down=down, left=left, right=right: _expand_singletons_to_directional_crosses(
+            g, up, down, left, right
+        )
+        for up in added_colors
+        for down in added_colors
+        for left in added_colors
+        for right in added_colors
+        if len({up, down, left, right}) == 4
     ]
     bases += [
         lambda g, c=corner, e=edge, i=interior: _recolor_solid_rectangles_by_depth(g, c, e, i)

@@ -516,3 +516,18 @@ def test_arc_unions_different_color_separator_panels() -> None:
  program=synthesize_arc([(source,[[3,3,3],[3,3,0]])])
  test=[[5,0,8,4,4],[0,5,8,0,4],[5,0,8,4,0]]
  assert program(test)==[[3,3],[0,3],[3,0]]
+
+def test_arc_expands_singletons_into_learned_directional_crosses() -> None:
+ source=[[0]*7 for _ in range(6)]
+ source[1][2]=6;source[4][5]=6
+ target=[row[:] for row in source]
+ for row,col in ((1,2),(4,5)):
+  for dr,dc,color in ((-1,0,1),(1,0,2),(0,-1,3),(0,1,5)):target[row+dr][col+dc]=color
+ program=synthesize_arc([(source,target)])
+ test=[[8]*9 for _ in range(8)]
+ for row,col in ((0,0),(3,4),(7,8)):test[row][col]=4
+ expected=[row[:] for row in test]
+ for row,col in ((0,0),(3,4),(7,8)):
+  for dr,dc,color in ((-1,0,1),(1,0,2),(0,-1,3),(0,1,5)):
+   if 0<=row+dr<8 and 0<=col+dc<9:expected[row+dr][col+dc]=color
+ assert program(test)==expected
