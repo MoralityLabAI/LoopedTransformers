@@ -479,3 +479,12 @@ def test_arc_frames_component_boxes_and_fills_internal_gaps() -> None:
    for col in range(left-1,right+2):
     if expected[row][col]==8:expected[row][col]=3 if row in (top-1,bottom+1) or col in (left-1,right+1) else 4
  assert program(test)==expected
+
+def test_arc_recovers_rectangular_zero_mask_from_mirror_symmetry() -> None:
+ source=[[1,2,3,4,4,3,2,1],[5,6,7,8,8,7,6,5],[9,2,4,6,6,4,2,9],[9,2,4,6,6,4,2,9],[5,6,7,8,8,7,6,5],[1,2,3,4,4,3,2,1]]
+ source[1][1]=0;source[1][2]=0;source[2][1]=0;source[2][2]=0
+ program=synthesize_arc([(source,[[6,7],[2,4]])])
+ test=[[3,5,7,9,9,7,5,3],[4,6,8,2,2,8,6,4],[1,3,5,7,7,5,3,1],[1,3,5,7,7,5,3,1],[4,6,8,2,2,8,6,4],[3,5,7,9,9,7,5,3]]
+ for row in range(3,5):
+  for col in range(5,7):test[row][col]=0
+ assert program(test)==[[5,3],[8,6]]
