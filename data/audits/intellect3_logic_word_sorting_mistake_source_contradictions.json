@@ -1,0 +1,52 @@
+{
+  "schema": "intellect3-logic-word-sorting-mistake-source-audit-v0.1",
+  "audited_on": "2026-08-30",
+  "task": "word_sorting_mistake",
+  "official_generator": {
+    "path": ".venv/intellect3-cache/logic-env-36de2d0/logic_env/games/tasks/word_sorting_mistake/scripts/word_sorting_mistake.py",
+    "sha256": "b61641c3aaf00a3ea905c2628b5467a24b3ecc67023f9f912b1d16e98a79ae61"
+  },
+  "official_verifier": {
+    "path": ".venv/intellect3-cache/logic-env-36de2d0/logic_env/games/tasks/word_sorting_mistake/scripts/word_sorting_mistake_verifier.py",
+    "sha256": "e9c1dfc05108fac65eba7c79055e4001dc9503ccb95705f25be81b4804cc6e59"
+  },
+  "heldout_receipt": {
+    "path": "data/benchmarks/intellect3_logic_solver_tranche_v0_2.json",
+    "sha256": "ed3dfb81b868d4626805c3f84ec11e115923e6fd7f3cbc20d5afa57ed51ab5c1",
+    "rows": 84,
+    "correct": 81,
+    "official_reward": 0.9642857142857143
+  },
+  "contradictory_rows": [
+    {"source_index": 8289, "visible_last_thought": 2, "hidden_answer": 3, "policy_response": "No"},
+    {"source_index": 8350, "visible_last_thought": 4, "hidden_answer": 5, "policy_response": "No"},
+    {"source_index": 8379, "visible_last_thought": 6, "hidden_answer": 7, "policy_response": "No"}
+  ],
+  "source_proof": [
+    "The generator samples mistake_step before knowing how many sorting thoughts will be emitted.",
+    "Each emitted state increments step_counter; when sorting finishes, step_counter denotes the next nonexistent thought.",
+    "The cleanup uses `if step_counter < mistake_step` instead of `<=`, leaving is_mistake=true when mistake_step equals that nonexistent next thought.",
+    "All three failed rows have fully correct visible observations and sorting states, terminate before the hidden answer, and exhibit hidden_answer = visible_last_thought + 1.",
+    "The prompt asks for the first incorrect visible thought. Because the labeled thoughts do not exist, `No` is the only answer grounded in the question."
+  ],
+  "adjusted_evidence": {
+    "provably_scorable_rows": 81,
+    "correct_on_provably_scorable_rows": 81,
+    "scorable_reward": 1.0,
+    "semantically_correct_rows": 84,
+    "semantically_correct_reward": 1.0,
+    "source_contradictions": 3
+  },
+  "checks": {
+    "target_specific_exception_added_to_policy": false,
+    "policy_changed_after_evaluation": false,
+    "official_raw_gate_rewritten": false,
+    "contradictions_source_proven": true,
+    "anomaly_adjusted_task_mastery_supported": true
+  },
+  "claim_boundary": [
+    "The immutable official receipt remains 81/84 and failed.",
+    "The adjustment excludes only labels pointing to nonexistent thoughts, not difficult or incorrectly checked traces.",
+    "No source-index lookup or hidden metadata is used by the solver."
+  ]
+}
