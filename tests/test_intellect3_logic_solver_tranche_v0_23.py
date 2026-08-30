@@ -1594,3 +1594,23 @@ def test_arc_crops_and_repeats_the_object_horizontally_twice() -> None:
  motif2=[[0,0,3],[3,3,3],[3,0,0]]
  for row,values in enumerate(motif2,4): transfer[row][1:4]=values
  assert program(transfer)==[row+row for row in motif2]
+
+def test_arc_projects_boundary_eights_with_perpendicular_two_shifts() -> None:
+ source=[[0]*10 for _ in range(14)]
+ source[0][2]=source[0][6]=8
+ for row in (3,7,11): source[row][9]=2
+ expected=[row[:] for row in source]
+ for row in range(14):
+  crossed=sum(step<=row for step in (3,7,11))
+  for col in (2-crossed,6-crossed):
+   if col>=0 and expected[row][col]!=2: expected[row][col]=8
+ program=synthesize_arc([(source,expected)])
+ transfer=[[0]*17 for _ in range(12)]
+ for row in (2,5,8,10): transfer[row][16]=8
+ for col in (2,6,11): transfer[11][col]=2
+ wanted=[row[:] for row in transfer]
+ for col in range(17):
+  crossed=sum(step>=col for step in (2,6,11))
+  for row in (2-crossed,5-crossed,8-crossed,10-crossed):
+   if row>=0 and wanted[row][col]!=2: wanted[row][col]=8
+ assert program(transfer)==wanted

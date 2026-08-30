@@ -3301,6 +3301,49 @@ def _crop_and_repeat_horizontal_twice(grid: Grid) -> Grid:
     return [row + row for row in cropped]
 
 
+def _project_boundary_eights_with_perpendicular_two_shifts(grid: Grid) -> Grid:
+    if {value for row in grid for value in row} != {0, 2, 8}:
+        raise SolverError("ARC shifted boundary projection requires colors zero, two, and eight")
+    height, width = len(grid), len(grid[0])
+    positions = {
+        color: {(row, col) for row, values in enumerate(grid) for col, value in enumerate(values) if value == color}
+        for color in (2, 8)
+    }
+    def edge(cells: set[tuple[int, int]]) -> str:
+        matches = []
+        if all(row == 0 for row, _ in cells): matches.append("top")
+        if all(row == height - 1 for row, _ in cells): matches.append("bottom")
+        if all(col == 0 for _, col in cells): matches.append("left")
+        if all(col == width - 1 for _, col in cells): matches.append("right")
+        if len(matches) != 1: raise SolverError("ARC markers do not occupy one unambiguous boundary")
+        return matches[0]
+    signal_edge, step_edge = edge(positions[8]), edge(positions[2])
+    if (signal_edge in ("top", "bottom")) == (step_edge in ("top", "bottom")):
+        raise SolverError("ARC signal and shift boundaries must be perpendicular")
+    result = [row[:] for row in grid]
+    if signal_edge in ("top", "bottom"):
+        signals = [col for _, col in positions[8]]
+        steps = [row for row, _ in positions[2]]
+        shift_sign = 1 if step_edge == "left" else -1
+        for row in range(height):
+            crossed = sum(step <= row for step in steps) if signal_edge == "top" else sum(step >= row for step in steps)
+            for col in signals:
+                target_col = col + shift_sign * crossed
+                if 0 <= target_col < width and result[row][target_col] != 2:
+                    result[row][target_col] = 8
+    else:
+        signals = [row for row, _ in positions[8]]
+        steps = [col for _, col in positions[2]]
+        shift_sign = 1 if step_edge == "top" else -1
+        for col in range(width):
+            crossed = sum(step <= col for step in steps) if signal_edge == "left" else sum(step >= col for step in steps)
+            for row in signals:
+                target_row = row + shift_sign * crossed
+                if 0 <= target_row < height and result[target_row][col] != 2:
+                    result[target_row][col] = 8
+    return result
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -4795,6 +4838,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _complete_sampled_two_pluses_with_eight)
     bases.insert(0, _mark_shared_zero_cells_across_vertical_separator)
     bases.insert(0, _crop_and_repeat_horizontal_twice)
+    bases.insert(0, _project_boundary_eights_with_perpendicular_two_shifts)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:
