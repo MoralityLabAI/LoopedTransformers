@@ -1,0 +1,41 @@
+{
+  "schema": "intellect3-logic-cipher-remediation-validation-correction-v0.1",
+  "raw_receipt": "data/benchmarks/intellect3_logic_solver_tranche_v0_20_remediation_validation_frozen_1d19ad2.json",
+  "raw_receipt_sha256": "3144424afb6c78151f43495156ea18aad45c52e133880ccf959226135d320731",
+  "raw_receipt_commit": "ea9d4c18b4df8e779aab1c3b49709e4c2aaf9e2e",
+  "freeze_manifest": "configs/intellect3_logic_solver_tranche_v0_20_remediation_freeze_v0_1.json",
+  "freeze_commit": "1d19ad2fe1f980e023cf2326fd2c4541e720b613",
+  "evaluator_accounting_fix_commit": "0af338e0d29f809f9ef543b9a28dc26a3c43aa72",
+  "validation_was_rerun": false,
+  "correction": {
+    "field": "router_accuracy",
+    "raw_value": 0.18181818181818182,
+    "corrected_value": 1.0,
+    "reason": "The raw evaluator incremented route_correct after solve_cipher. Nine correctly routed rows threw inside solve_cipher before the increment, while the two rows that reached the verifier were also routed as Cipher. The accounting fix moves the increment immediately after router.predict."
+  },
+  "validation": {
+    "rows": 11,
+    "correct": 0,
+    "reward": 0.0,
+    "router_correct": 11,
+    "router_accuracy": 1.0,
+    "unsafe_or_unparseable_outputs": 9,
+    "verifier_failures": 2
+  },
+  "promotion_gate": {
+    "anomaly_adjusted_training_reward": 1.0,
+    "development_failure_remediation_reward": 1.0,
+    "validation_failure_generalization_reward": 0.0,
+    "validation_unsafe_or_unparseable_output_rate": 0.8181818181818182,
+    "router_accuracy": 1.0,
+    "passed": false
+  },
+  "checks": {
+    "raw_task_reward_unchanged": true,
+    "raw_unsafe_count_unchanged": true,
+    "validation_not_rerun": true,
+    "original_frozen_heldout_result_unchanged": true,
+    "remediation_promotion_gate_passed": false,
+    "full_29_task_mastery_claimed": false
+  }
+}
