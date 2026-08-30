@@ -3459,6 +3459,41 @@ def _surround_twos_with_one_neighborhoods(grid: Grid) -> Grid:
     return result
 
 
+def _connect_matching_color_pairs_diagonally(grid: Grid) -> Grid:
+    if any(value < 0 for row in grid for value in row) or 0 not in {value for row in grid for value in row}:
+        raise SolverError("ARC diagonal pairs require a zero background")
+    positions: dict[int, list[tuple[int, int]]] = {}
+    for row, values in enumerate(grid):
+        for col, value in enumerate(values):
+            if value != 0:
+                positions.setdefault(value, []).append((row, col))
+    if len(positions) < 2 or any(len(cells) != 2 for cells in positions.values()):
+        raise SolverError("ARC diagonal pairs require at least two paired colors")
+    assignments: dict[tuple[int, int], int] = {}
+    for color, ((row_a, col_a), (row_b, col_b)) in positions.items():
+        row_delta, col_delta = row_b - row_a, col_b - col_a
+        if row_delta == 0 or abs(row_delta) != abs(col_delta):
+            raise SolverError("ARC color pair is not diagonally aligned")
+        row_step = 1 if row_delta > 0 else -1
+        col_step = 1 if col_delta > 0 else -1
+        for step in range(abs(row_delta) + 1):
+            cell = (row_a + step * row_step, col_a + step * col_step)
+            if cell in assignments and assignments[cell] != color:
+                raise SolverError("ARC diagonal pairs cross with different colors")
+            if grid[cell[0]][cell[1]] not in (0, color):
+                raise SolverError("ARC diagonal pair crosses a different marker")
+            assignments[cell] = color
+    result = [row[:] for row in grid]
+    changed = False
+    for (row, col), color in assignments.items():
+        if result[row][col] == 0:
+            result[row][col] = color
+            changed = True
+    if not changed:
+        raise SolverError("ARC diagonal pairs add no cells")
+    return result
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -4959,6 +4994,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _draw_three_plus_at_midpoint_between_ones)
     bases.insert(0, _fill_eight_l_triomino_missing_corners_with_one)
     bases.insert(0, _surround_twos_with_one_neighborhoods)
+    bases.insert(0, _connect_matching_color_pairs_diagonally)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:

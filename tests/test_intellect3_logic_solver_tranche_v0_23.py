@@ -1674,3 +1674,17 @@ def test_arc_surrounds_twos_with_one_neighborhoods() -> None:
    for col in range(center_col-1,center_col+2):
     if wanted[row][col]==0: wanted[row][col]=1
  assert program(transfer)==wanted
+
+def test_arc_connects_matching_color_pairs_diagonally() -> None:
+ source=[[0]*8 for _ in range(8)]
+ for row,col,color in [(0,2,2),(2,0,2),(0,4,6),(3,7,6),(4,1,4),(7,4,4)]: source[row][col]=color
+ expected=[row[:] for row in source]
+ for color,(row_a,col_a),(row_b,col_b) in [(2,(0,2),(2,0)),(6,(0,4),(3,7)),(4,(4,1),(7,4))]:
+  for step in range(abs(row_b-row_a)+1): expected[row_a+step][col_a+(1 if col_b>col_a else -1)*step]=color
+ program=synthesize_arc([(source,expected)])
+ transfer=[[0]*10 for _ in range(10)]
+ for row,col,color in [(0,6,3),(3,3,3),(0,9,9),(3,6,9),(1,0,7),(7,6,7),(4,0,6),(7,3,6),(5,9,4),(9,5,4)]: transfer[row][col]=color
+ wanted=[row[:] for row in transfer]
+ for color,(row_a,col_a),(row_b,col_b) in [(3,(0,6),(3,3)),(9,(0,9),(3,6)),(7,(1,0),(7,6)),(6,(4,0),(7,3)),(4,(5,9),(9,5))]:
+  for step in range(abs(row_b-row_a)+1): wanted[row_a+step][col_a+(1 if col_b>col_a else -1)*step]=color
+ assert program(transfer)==wanted
