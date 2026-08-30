@@ -1474,6 +1474,44 @@ def _shift_objects_right_with_anchors(grid: Grid) -> Grid:
     return result
 
 
+def _shift_bottom_rectangles_up_by_height(grid: Grid) -> Grid:
+    background = _background(grid)
+    components = _components(grid)
+    if len(components) < 2:
+        raise SolverError("ARC bottom rectangles are absent")
+    height = len(grid)
+    rectangles: list[tuple[int, list[tuple[int, int]], int]] = []
+    for color, cells in components:
+        rows, cols = zip(*cells)
+        top, bottom = min(rows), max(rows)
+        left, right = min(cols), max(cols)
+        rectangle = {
+            (row, col)
+            for row in range(top, bottom + 1)
+            for col in range(left, right + 1)
+        }
+        object_height = bottom - top + 1
+        if set(cells) != rectangle or bottom != height - 1 or top - object_height < 0:
+            raise SolverError("ARC object is not a movable bottom rectangle")
+        rectangles.append((color, cells, object_height))
+    result = _copy(grid)
+    for _, cells, _ in rectangles:
+        for row, col in cells:
+            result[row][col] = background
+    occupied: set[tuple[int, int]] = set()
+    for color, cells, object_height in rectangles:
+        for row, col in cells:
+            target = row - object_height, col
+            if target in occupied or result[target[0]][target[1]] != background:
+                raise SolverError("ARC shifted bottom rectangles overlap")
+            occupied.add(target)
+            result[target[0]][target[1]] = color
+    return result
+
+
+_shift_bottom_rectangles_up_by_height._preserve_colors = True  # type: ignore[attr-defined]
+
+
 def _repeat_foreground_band_vertically(grid: Grid) -> Grid:
     background = _background(grid)
     occupied_rows = [
@@ -2539,7 +2577,7 @@ def _concat_v(grid: Grid, other: Callable[[Grid], Grid]) -> Grid:
 
 def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     source, target = pair; hi, wi, ho, wo = len(source), len(source[0]), len(target), len(target[0])
-    bases: list[Callable[[Grid], Grid]] = [_project_markers_to_solid_bar_edges, _complete_sampled_concentric_square_lattice, _bounce_corner_singleton_upward, _extract_cross_completed_dense_rectangle, _stamp_template_objects_at_marker_patterns, _denoise_axis_aligned_color_bands, _complete_rotational_checkerboard_tile, _recover_zero_mask_from_symmetry, _fill_rectangle_interiors, _crop_unique_monochrome_frame, _frame_interior, _overlay_separator_quadrants, _summarize_mirrored_uniform_panels, _summarize_zero_separated_panels, _columns_for_largest_components, _extend_l_triomino_missing_corners, _recolor_shape_matching_framed_exemplar, _connect_aligned_markers_to_two_by_two_hub, _extract_recolored_corner_box, _project_inner_markers_to_opposite_outer_corners, _emit_upward_signal_diagonals, _mirror_uniform_top_prefix_to_bottom, _expand_rows_from_two_color_template, _stamp_reference_at_marker_pairs, _complete_learned_three_cell_lines, _tile_colored_pattern_with_mask, _project_two_by_two_seed_outward, _shift_objects_right_with_anchors, _repeat_foreground_band_vertically, _extend_framed_rectangle_to_marker, _extend_marked_rectangle_beams, _framed_center, _region_with_most_markers, _symmetric_component_crop, _copy, _rot90, lambda g: _rot90(_rot90(g)), lambda g: _rot90(_rot90(_rot90(g))), _flip_h, _flip_v, _transpose,
+    bases: list[Callable[[Grid], Grid]] = [_shift_bottom_rectangles_up_by_height, _project_markers_to_solid_bar_edges, _complete_sampled_concentric_square_lattice, _bounce_corner_singleton_upward, _extract_cross_completed_dense_rectangle, _stamp_template_objects_at_marker_patterns, _denoise_axis_aligned_color_bands, _complete_rotational_checkerboard_tile, _recover_zero_mask_from_symmetry, _fill_rectangle_interiors, _crop_unique_monochrome_frame, _frame_interior, _overlay_separator_quadrants, _summarize_mirrored_uniform_panels, _summarize_zero_separated_panels, _columns_for_largest_components, _extend_l_triomino_missing_corners, _recolor_shape_matching_framed_exemplar, _connect_aligned_markers_to_two_by_two_hub, _extract_recolored_corner_box, _project_inner_markers_to_opposite_outer_corners, _emit_upward_signal_diagonals, _mirror_uniform_top_prefix_to_bottom, _expand_rows_from_two_color_template, _stamp_reference_at_marker_pairs, _complete_learned_three_cell_lines, _tile_colored_pattern_with_mask, _project_two_by_two_seed_outward, _shift_objects_right_with_anchors, _repeat_foreground_band_vertically, _extend_framed_rectangle_to_marker, _extend_marked_rectangle_beams, _framed_center, _region_with_most_markers, _symmetric_component_crop, _copy, _rot90, lambda g: _rot90(_rot90(g)), lambda g: _rot90(_rot90(_rot90(g))), _flip_h, _flip_v, _transpose,
         lambda g: _crop(g), lambda g: _crop(g, 0), lambda g: _component_crop(g, "largest"), lambda g: _component_crop(g, "smallest"),
         lambda g: _concat_h(g, _flip_h), lambda g: [left + right for left, right in zip(_flip_h(g), g)], lambda g: _concat_v(g, _flip_v), lambda g: _flip_v(g) + _copy(g)]
     try:

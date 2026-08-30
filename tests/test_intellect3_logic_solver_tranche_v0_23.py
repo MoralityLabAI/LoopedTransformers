@@ -653,3 +653,19 @@ def test_arc_projects_markers_to_solid_bar_edges() -> None:
  for row,col in ((1,0),(1,2),(6,3),(2,7),(5,7),(5,10)):expected[row][col]=8
  for row,col in ((1,2),(1,3),(6,3),(2,6),(5,6),(5,7)):expected[row][col]=2
  assert program(test)==expected
+
+def test_arc_shifts_bottom_rectangles_up_by_own_height() -> None:
+ source=[[0]*12 for _ in range(10)]
+ for row in range(7,10):source[row][1:3]=[6,6]
+ for row in range(8,10):source[row][6:9]=[4,4,4]
+ target=[[0]*12 for _ in range(10)]
+ for row in range(4,7):target[row][1:3]=[6,6]
+ for row in range(6,8):target[row][6:9]=[4,4,4]
+ program=synthesize_arc([(source,target)])
+ test=[[8]*14 for _ in range(12)]
+ for row in range(8,12):test[row][2:5]=[3,3,3]
+ test[-1][8:13]=[7]*5
+ expected=[[8]*14 for _ in range(12)]
+ for row in range(4,8):expected[row][2:5]=[3,3,3]
+ expected[-2][8:13]=[7]*5
+ assert program(test)==expected
