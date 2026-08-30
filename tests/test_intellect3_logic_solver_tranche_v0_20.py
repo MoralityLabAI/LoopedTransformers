@@ -2559,3 +2559,17 @@ def test_cipher_reads_combined_three_grid_literal() -> None:
 The encrypted triplet is: column of l1, digit from grid3, row of l2."""
     assert solve_cipher(rule + '\n### Question:\nPlaintext: "ABCDEF"') == "```python\n[['020211161']]\n```"
     assert solve_cipher(rule + '\n### Question:\nCiphertext: "020211161"') == "```python\n[['ABCDEF']]\n```"
+
+
+def test_cipher_routes_simple_v2_ascii_shift_without_rearrangement() -> None:
+    rule = "Cipher Type: simple_cipher_v2\nRearrangement: none\nShift Value: 4"
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "AZ["') == "```python\n[['E^_']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "E^_"') == "```python\n[['AZ[']]\n```"
+
+
+def test_cipher_recognizes_unique_characters_of_keyword_without_article() -> None:
+    rule = """Generate substitution_key by placing unique characters of keyword first, followed by remaining alphabet letters.
+keyword: CAB
+alphabet: ABCDEFGHIJKLMNOPQRSTUVWXYZ"""
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "ABCXYZ"') == "```python\n[['CABXYZ']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "CABXYZ"') == "```python\n[['ABCXYZ']]\n```"

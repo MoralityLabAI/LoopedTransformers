@@ -2783,6 +2783,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
     if "keyword" in lower and (
         "unique keyword characters" in lower
         or "unique characters of the keyword" in lower
+        or "unique characters of keyword" in lower
         or "unique letters of the keyword" in lower
         or "generate a substitution key" in lower and "remaining letters" in lower
     ) and "shift cipher" not in lower:
@@ -2846,6 +2847,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return payload[:start] + payload[start:end + 1][::-1] + payload[end + 1:]
     if "queue data structure" in lower and "pop each letter" in lower:
         return payload
+    if "simple_cipher_v2" in lower and "rearrangement" in lower and "shift value" in lower:
+        return _solve_ascii_shift_rearrangement(question, direction, payload)
     simple_caesar = (
         "cipher type:" in lower and "caesar cipher" in lower
         or "cipher type: caesar" in lower
