@@ -2447,3 +2447,25 @@ def test_cipher_dispatches_numeric_matrix_multiply_without_cipher_type() -> None
     ciphertext = "425,365,440,410,435,380,415,365"
     assert solve_cipher(rule + f'\n### Question:\nPlaintext: "{plaintext}"') == f"```python\n[['{ciphertext}']]\n```"
     assert solve_cipher(rule + f'\n### Question:\nCiphertext: "{ciphertext}"') == f"```python\n[['{plaintext}']]\n```"
+
+
+def test_cipher_recovers_consecutive_keys_in_malformed_symbol_table() -> None:
+    rule = "Encryption Table:\n- {'X': '3', 'Y': 'Z': '5'}\n\n- Encryption Steps:\nReplace each character from the encryption table."
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "XYZ"') == "```python\n[['345']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "345"') == "```python\n[['XYZ']]\n```"
+
+
+def test_cipher_dispatches_swapped_row_and_column_index_wording() -> None:
+    rule = "matrix: [\"['L', 'V', 'K', 'Y', 'T']\", \"['M', 'S', 'B', 'E', 'Q']\", \"['A', 'C', 'W', 'U', 'X']\", \"['J', 'R', 'O', 'G', 'F']\", \"['N', 'P', 'H', 'I', 'Z']\"]\nSubstitute with the character at the swapped row and column index."
+    plaintext = "ZQJIBXQBJU"
+    ciphertext = "ZPYFCHPCYO"
+    assert solve_cipher(rule + f'\n### Question:\nPlaintext: "{plaintext}"') == f"```python\n[['{ciphertext}']]\n```"
+    assert solve_cipher(rule + f'\n### Question:\nCiphertext: "{ciphertext}"') == f"```python\n[['{plaintext}']]\n```"
+
+
+def test_cipher_reads_list_metadata_from_json_context() -> None:
+    rule = '''Context: {"substitution_key": {"A": "D", "B": "E", "C": "F", "D": "G", "E": "H", "F": "I"}, "sorting_type": "reverse_order", "data_type": "list_of_strings"}'''
+    plaintext = "['AB', 'CD']"
+    ciphertext = "['FG', 'DE']"
+    assert solve_cipher(rule + f'\n### Question:\nPlaintext: {plaintext}') == "```python\n" + repr([[ciphertext[1:-1]]]) + "\n```"
+    assert solve_cipher(rule + f'\n### Question:\nEncrypted data: {ciphertext}') == "```python\n" + repr([[plaintext[1:-1]]]) + "\n```"

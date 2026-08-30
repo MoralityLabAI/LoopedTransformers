@@ -2221,6 +2221,22 @@ def _solve_list_substitution_reverse(question: str, direction: str, payload: str
     return repr(result)[1:-1]
 
 
+def _solve_recoverable_symbol_table(question: str, direction: str, payload: str) -> str:
+    match = re.search(r"(?is)Encryption Table\s*:\s*(.*?)(?:\n\s*-\s*Encryption Steps|\Z)", question)
+    if not match:
+        raise SolverError("Cipher encryption-table section not found")
+    section = match.group(1)
+    mapping = {key: value for key, value in re.findall(r"'([A-Z])'\s*:\s*'([^']*)'", section)}
+    malformed = re.search(r"'([A-Z])'\s*:\s*'([A-Z])'\s*:\s*'(\d)'", section)
+    if malformed and ord(malformed.group(2)) == ord(malformed.group(1)) + 1:
+        first, second, final_code = malformed.groups()
+        mapping[first] = str((int(final_code) - 1) % 10)
+        mapping[second] = final_code
+    if not mapping:
+        raise SolverError("Cipher encryption table is empty")
+    return _substitute(payload, mapping, direction == "decrypt")
+
+
 def _solve_matrix_reverse(question: str, direction: str, payload: str) -> str:
     context = dict(_literal_after(question, ("Context", "context")))
     matrix = [ast.literal_eval(row) if isinstance(row, str) else row for row in context["matrix"]]
@@ -2405,8 +2421,10 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _substitute(payload, _mapping(question), direction == "decrypt")
     if "vowel map" in lower and "consonant map" in lower and "reverse flag" in lower and "salt" in lower:
         return _solve_salted_maps(question, direction, payload)
-    if "data_type: list_of_strings" in lower and "sorting_type: reverse_order" in lower and "substitution_key" in lower:
+    if "list_of_strings" in lower and "reverse_order" in lower and "substitution_key" in lower:
         return _solve_list_substitution_reverse(question, direction, payload)
+    if "encryption table" in lower and re.search(r"'([A-Z])'\s*:\s*'([A-Z])'\s*:\s*'\d'", question):
+        return _solve_recoverable_symbol_table(question, direction, payload)
     if "repetition_factor" in lower and "mapping" in lower and "inverse_mapping" in lower:
         return _solve_repetition_mapping(question, direction, payload)
     if "original_indices" in lower and "sort the letters" in lower:
@@ -2794,7 +2812,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_multitap(direction, payload)
     if "cipher_methods" in lower and "duplicate" in lower and "hexadecimal_encoding" in lower and "elements_rearrangement" in lower:
         return _solve_compound_copy_hex_reverse(question, direction, payload)
-    if "swap the row and column indices" in lower or "position (column_index, row_index)" in lower or "transposed position (column index, row index)" in lower or "transposed position (column, row)" in lower or "transposed row and column index" in lower or "row index c_idx and column index r_idx" in lower:
+    if "swap the row and column indices" in lower or "swapped row and column index" in lower or "position (column_index, row_index)" in lower or "transposed position (column index, row index)" in lower or "transposed position (column, row)" in lower or "transposed row and column index" in lower or "row index c_idx and column index r_idx" in lower:
         return _solve_coordinate_transpose(question, payload)
     if ("polybius" in lower or "encrypted charset" in lower or "encrypted_charset" in lower or "encrypted_chars" in lower or "encrypted character set" in lower or "coordinate" in lower) and ("matrix" in lower or "square" in lower or "grid" in lower):
         return _solve_coordinate(question, direction, payload)
