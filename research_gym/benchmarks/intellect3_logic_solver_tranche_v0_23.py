@@ -999,6 +999,46 @@ def _mark_max_background_rows_and_columns(grid: Grid, fill: int) -> Grid:
     return result
 
 
+def _intersect_separator_panels(grid: Grid, fill: int) -> Grid:
+    background = _background(grid)
+    height, width = len(grid), len(grid[0])
+    candidates: list[Grid] = []
+    if width % 2 == 1:
+        separator = width // 2
+        color = grid[0][separator]
+        if color != background and all(row[separator] == color for row in grid):
+            candidates.append([
+                [
+                    fill
+                    if grid[row][col] != background
+                    and grid[row][separator + 1 + col] != background
+                    else background
+                    for col in range(separator)
+                ]
+                for row in range(height)
+            ])
+    if height % 2 == 1:
+        separator = height // 2
+        color = grid[separator][0]
+        if color != background and all(value == color for value in grid[separator]):
+            candidates.append([
+                [
+                    fill
+                    if grid[row][col] != background
+                    and grid[separator + 1 + row][col] != background
+                    else background
+                    for col in range(width)
+                ]
+                for row in range(separator)
+            ])
+    if len(candidates) != 1:
+        raise SolverError("ARC equal-panel separator is missing or ambiguous")
+    result = candidates[0]
+    if not any(value == fill for row in result for value in row):
+        raise SolverError("ARC separator panels do not intersect")
+    return result
+
+
 def _fill_rectangle_interiors(grid: Grid) -> Grid:
     result = _copy(grid)
     changed = False
@@ -1063,6 +1103,10 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases += [lambda g, f=fill: _fill_three_row_weave(g, f) for fill in added_colors]
     bases += [
         lambda g, f=fill: _mark_max_background_rows_and_columns(g, f)
+        for fill in added_colors
+    ]
+    bases += [
+        lambda g, f=fill: _intersect_separator_panels(g, f)
         for fill in added_colors
     ]
     bases += [
