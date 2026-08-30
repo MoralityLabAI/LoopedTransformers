@@ -2017,6 +2017,42 @@ def _frame_color_two_dominoes_with_three(grid: Grid) -> Grid:
 _frame_color_two_dominoes_with_three._preserve_colors = True  # type: ignore[attr-defined]
 
 
+def _label_eight_mask_by_outer_corner_quadrants(grid: Grid) -> Grid:
+    height, width = len(grid), len(grid[0])
+    frame_rows = [row for row in range(height) if all(value == 1 for value in grid[row])]
+    frame_cols = [col for col in range(width) if all(grid[row][col] == 1 for row in range(height))]
+    if len(frame_rows) != 2 or len(frame_cols) != 2:
+        raise SolverError("ARC quadrant labels require a rectangular color-one frame")
+    top, bottom = frame_rows
+    left, right = frame_cols
+    interior_height, interior_width = bottom - top - 1, right - left - 1
+    if interior_height < 2 or interior_width < 2 or interior_height % 2 or interior_width % 2:
+        raise SolverError("ARC quadrant-label interior must have even dimensions")
+    labels = (
+        (grid[top - 1][left - 1], grid[top - 1][right + 1]),
+        (grid[bottom + 1][left - 1], grid[bottom + 1][right + 1]),
+    )
+    if any(label in (0, 1, 8) for row in labels for label in row):
+        raise SolverError("ARC outer corner labels are invalid")
+    result: Grid = []
+    for row in range(interior_height):
+        output_row: list[int] = []
+        for col in range(interior_width):
+            value = grid[top + 1 + row][left + 1 + col]
+            if value not in (0, 8):
+                raise SolverError("ARC quadrant-label interior is not a zero/eight mask")
+            output_row.append(
+                labels[row >= interior_height // 2][col >= interior_width // 2]
+                if value == 8
+                else 0
+            )
+        result.append(output_row)
+    return result
+
+
+_label_eight_mask_by_outer_corner_quadrants._preserve_colors = True  # type: ignore[attr-defined]
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -3416,6 +3452,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _recolor_every_third_checker_column)
     bases.insert(0, _slide_stemmed_rectangle_to_reference)
     bases.insert(0, _frame_color_two_dominoes_with_three)
+    bases.insert(0, _label_eight_mask_by_outer_corner_quadrants)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:

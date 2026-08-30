@@ -959,3 +959,19 @@ def test_arc_frames_color_two_dominoes_with_three() -> None:
    for col in range(max(0,left),min(14,right)+1):
     if (row in (top,bottom) or col in (left,right)) and expected[row][col]==0:expected[row][col]=3
  assert program(transfer)==expected
+
+def test_arc_labels_eight_mask_cells_by_outer_corner_quadrants() -> None:
+ source=[[0]*6 for _ in range(6)]
+ source[0][0]=9;source[0][5]=4;source[5][0]=2;source[5][5]=3
+ for index in range(6):source[1][index]=source[4][index]=source[index][1]=source[index][4]=1
+ source[2][2]=source[2][3]=source[3][2]=8
+ target=[[9,4],[2,0]]
+ program=synthesize_arc([(source,target)])
+ transfer=[[0]*10 for _ in range(10)]
+ transfer[0][0]=3;transfer[0][9]=4;transfer[9][0]=7;transfer[9][9]=5
+ for index in range(10):transfer[1][index]=transfer[8][index]=transfer[index][1]=transfer[index][8]=1
+ mask={(0,0),(0,4),(1,2),(2,1),(2,5),(3,0),(3,3),(4,4),(5,2),(5,5)}
+ for row,col in mask:transfer[2+row][2+col]=8
+ labels=((3,4),(7,5))
+ expected=[[labels[row>=3][col>=3] if (row,col) in mask else 0 for col in range(6)] for row in range(6)]
+ assert program(transfer)==expected
