@@ -207,3 +207,36 @@ def test_arc_repeats_foreground_band_vertically_with_phase() -> None:
  program=synthesize_arc([(source,target)])
  test=[[0,0],[0,0],[0,0],[3,0],[0,3],[0,0],[0,0],[0,0]]
  assert program(test)==[[0,3],[3,0],[0,3],[3,0],[0,3],[3,0],[0,3],[3,0]]
+
+def test_arc_marks_rows_and_columns_with_most_background() -> None:
+ source=[
+  [2,2,0,0,0,0],
+  [2,0,0,0,0,0],
+  [0,0,2,2,0,0],
+  [0,0,2,0,0,0],
+  [0,0,0,0,2,2],
+  [0,0,0,0,2,0],
+ ]
+ target=[
+  [2,2,0,3,0,3],
+  [2,3,3,3,3,3],
+  [0,3,2,2,0,3],
+  [3,3,2,3,3,3],
+  [0,3,0,3,2,2],
+  [3,3,3,3,2,3],
+ ]
+ program=synthesize_arc([(source,target)])
+ test=[
+  [8,8,0,0,0],
+  [8,0,0,0,0],
+  [0,0,8,8,0],
+  [0,0,8,0,0],
+  [0,0,0,0,8],
+ ]
+ assert program(test)==[
+  [8,8,0,3,3],
+  [8,3,3,3,3],
+  [0,3,8,8,3],
+  [3,3,8,3,3],
+  [3,3,3,3,8],
+ ]

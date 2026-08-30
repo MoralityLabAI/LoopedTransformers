@@ -969,6 +969,36 @@ def _repeat_foreground_band_vertically(grid: Grid) -> Grid:
     return [band[(row - top) % period][:] for row in range(len(grid))]
 
 
+def _mark_max_background_rows_and_columns(grid: Grid, fill: int) -> Grid:
+    background = _background(grid)
+    height, width = len(grid), len(grid[0])
+    if fill == background:
+        raise SolverError("ARC maximum-gap fill matches the background")
+    row_counts = [sum(value == background for value in values) for values in grid]
+    col_counts = [
+        sum(grid[row][col] == background for row in range(height))
+        for col in range(width)
+    ]
+    max_rows, max_cols = max(row_counts), max(col_counts)
+    if max_rows == 0 or max_cols == 0 or max_rows == width or max_cols == height:
+        raise SolverError("ARC maximum gaps are not bounded")
+    selected_rows = {row for row, count in enumerate(row_counts) if count == max_rows}
+    selected_cols = {col for col, count in enumerate(col_counts) if count == max_cols}
+    result = _copy(grid)
+    changed = False
+    for row in range(height):
+        for col in range(width):
+            if (
+                grid[row][col] == background
+                and (row in selected_rows or col in selected_cols)
+            ):
+                result[row][col] = fill
+                changed = True
+    if not changed:
+        raise SolverError("ARC maximum gaps were not marked")
+    return result
+
+
 def _fill_rectangle_interiors(grid: Grid) -> Grid:
     result = _copy(grid)
     changed = False
@@ -1031,6 +1061,10 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
         for seed_color in source_colors
     ]
     bases += [lambda g, f=fill: _fill_three_row_weave(g, f) for fill in added_colors]
+    bases += [
+        lambda g, f=fill: _mark_max_background_rows_and_columns(g, f)
+        for fill in added_colors
+    ]
     bases += [
         lambda g, small=small_fill, large=large_fill: _color_extreme_background_regions(g, small, large)
         for small_fill in added_colors
