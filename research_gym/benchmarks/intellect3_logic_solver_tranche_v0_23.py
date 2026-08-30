@@ -2815,6 +2815,33 @@ def _mirror_tile_to_double_dimensions(grid: Grid) -> Grid:
     return top + [row[:] for row in reversed(top)]
 
 
+def _draw_lines_between_matching_boundary_markers(grid: Grid) -> Grid:
+    height, width = len(grid), len(grid[0])
+    candidates: list[tuple[int, list[int], list[int]]] = []
+    for color in {value for row in grid for value in row if value != 0}:
+        positions = {(row, col) for row, values in enumerate(grid) for col, value in enumerate(values) if value == color}
+        horizontal_rows = [row for row in range(height) if (row, 0) in positions and (row, width - 1) in positions]
+        vertical_cols = [col for col in range(width) if (0, col) in positions and (height - 1, col) in positions]
+        used = (
+            {(row, 0) for row in horizontal_rows}
+            | {(row, width - 1) for row in horizontal_rows}
+            | {(0, col) for col in vertical_cols}
+            | {(height - 1, col) for col in vertical_cols}
+        )
+        if (horizontal_rows or vertical_cols) and positions == used:
+            candidates.append((color, horizontal_rows, vertical_cols))
+    if len(candidates) != 1:
+        raise SolverError("ARC matching boundary-marker color is missing or ambiguous")
+    color, horizontal_rows, vertical_cols = candidates[0]
+    result = [[0] * width for _ in range(height)]
+    for row in horizontal_rows:
+        result[row] = [color] * width
+    for col in vertical_cols:
+        for row in range(height):
+            result[row][col] = color
+    return result
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -4240,6 +4267,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _label_two_solid_rectangles_by_area)
     bases.insert(0, _shift_foreground_down_one_row)
     bases.insert(0, _mirror_tile_to_double_dimensions)
+    bases.insert(0, _draw_lines_between_matching_boundary_markers)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:

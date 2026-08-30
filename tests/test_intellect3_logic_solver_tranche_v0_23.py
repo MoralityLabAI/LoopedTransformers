@@ -1311,3 +1311,24 @@ def test_arc_mirrors_a_tile_to_double_both_dimensions() -> None:
  program=synthesize_arc([(source,expected)])
  transfer=[[1,6,6],[5,2,2],[2,2,2]]
  assert program(transfer)==[[1,6,6,6,6,1],[5,2,2,2,2,5],[2,2,2,2,2,2],[2,2,2,2,2,2],[5,2,2,2,2,5],[1,6,6,6,6,1]]
+
+def test_arc_draws_lines_between_matching_boundary_markers() -> None:
+ cross=[[0]*9 for _ in range(7)]
+ for row,col in [(0,3),(4,0),(4,8),(6,3)]: cross[row][col]=6
+ cross[1][1]=cross[5][7]=2
+ cross_out=[[0]*9 for _ in range(7)]
+ cross_out[4]=[6]*9
+ for row in range(7): cross_out[row][3]=6
+ stripes=[[0]*8 for _ in range(6)]
+ for row,col in [(1,0),(1,7),(4,0),(4,7)]: stripes[row][col]=3
+ stripes[2][2]=stripes[3][5]=5
+ stripes_out=[[0]*8 for _ in range(6)]
+ stripes_out[1]=stripes_out[4]=[3]*8
+ program=synthesize_arc([(cross,cross_out),(stripes,stripes_out)])
+ transfer=[[0]*19 for _ in range(16)]
+ for row,col in [(0,3),(5,0),(5,18),(15,3)]: transfer[row][col]=6
+ transfer[1][6]=transfer[7][12]=transfer[14][13]=8
+ wanted=[[0]*19 for _ in range(16)]
+ wanted[5]=[6]*19
+ for row in range(16): wanted[row][3]=6
+ assert program(transfer)==wanted
