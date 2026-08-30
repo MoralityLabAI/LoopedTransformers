@@ -261,9 +261,16 @@ def _solve_combined_index_shift(question: str, direction: str, payload: str) -> 
 
 
 def _solve_reverse_shift_alphabet(question: str, direction: str, payload: str) -> str:
-    standard = _text_value(question, "standard_alphabet", "Standard Alphabet")
-    reversed_alphabet = _text_value(question, "reversed_alphabet", "Reversed Alphabet")
-    substitution = _text_value(question, "substitution_alphabet", "Substitution Alphabet")
+    def concrete(name: str, *fallback: str) -> str:
+        matches = re.findall(rf"(?im)^\s*-?\s*{re.escape(name)}\s*:\s*['\"]?([A-Za-z]+)['\"]?\s*$", question)
+        if matches:
+            return matches[-1]
+        parenthesized = re.search(rf"(?i){re.escape(name)}\s*\(([A-Z]{{26}})\)", question)
+        return parenthesized.group(1) if parenthesized else _text_value(question, name, *fallback)
+
+    standard = concrete("Standard Alphabet", "standard_alphabet")
+    reversed_alphabet = concrete("Reversed Alphabet", "reversed_alphabet")
+    substitution = concrete("Substitution Alphabet", "substitution_alphabet")
     match = re.search(r"(?i)shift[^\r\n]*?\b(?:forward|backward)(?:\s+by)?\s+(\d+)\s+(?:places|positions)", question)
     shift = int(match.group(1)) if match else _number(question, "shift", "Shift", "shift_value", "Shift Value")
     out = []
@@ -1219,7 +1226,7 @@ def _solve_header_coordinates(question: str, direction: str, payload: str) -> st
             try:
                 value = ast.literal_eval(body)
             except (SyntaxError, ValueError):
-                value = body.strip("'\"")
+                value = body.strip("'\"`")
             if isinstance(value, str) and re.fullmatch(r"[A-Z]+", value):
                 return value
             if isinstance(value, (list, tuple)) and value and all(re.fullmatch(r"[A-Z]", str(item)) for item in value):
@@ -1553,6 +1560,17 @@ def _solve_composed_repetition(question: str, direction: str, payload: str) -> s
     for factor in reversed(factors):
         result = result[::factor]
     return result
+
+
+def _solve_key_pattern_substitution(question: str, direction: str, payload: str) -> str:
+    keys = re.findall(r"(?im)^\s*-?\s*key\s*:\s*['\"]?([A-Za-z]+)['\"]?\s*$", question)
+    if not keys:
+        raise SolverError("Cipher substitution pattern key not found")
+    key = keys[-1].upper()
+    pattern_length = _number(question, "pattern_length", "Pattern Length")
+    shifts = [ord(key[index % len(key)]) - ord("A") for index in range(pattern_length)]
+    sign = 1 if direction == "encrypt" else -1
+    return "".join(_caesar(char, sign * shifts[index % len(shifts)]) for index, char in enumerate(payload))
 
 
 def _solve_mapping_reverse_swap(question: str, direction: str, payload: str) -> str:
@@ -2655,6 +2673,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_substitution_alphabet(question, direction, payload)
     if "standard_alphabet" in lower and "reversed_alphabet" in lower and "substitution_alphabet" in lower and "shift" in lower:
         return _solve_reverse_shift_alphabet(question, direction, payload)
+    if "standard alphabet" in lower and "reversed alphabet" in lower and "substitution alphabet" in lower and "shift" in lower:
+        return _solve_reverse_shift_alphabet(question, direction, payload)
     if "method: elements_counting" in lower and "hexadecimal count" in lower:
         return _solve_count_prefix(question, direction, payload)
     if "count the occurrences of the key character" in lower and "prepend the hexadecimal count" in lower:
@@ -2875,6 +2895,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_index_shift(question, direction, payload)
     if "block_size" in lower and "shift_even" in lower and "shift_odd" in lower:
         return _solve_block_shifts(question, direction, payload)
+    if "cipher_type: substitution_pattern" in lower and "pattern_length" in lower and "partition_size" in lower:
+        return _solve_key_pattern_substitution(question, direction, payload)
     if "conditional_substitution" in lower and "substitution_table_vowels" in lower or "conditional substitution" in lower and "vowel table" in lower and "consonant table" in lower:
         return _solve_conditional_substitution(question, direction, payload)
     if "method: compose" in lower and "method1: elements_repeatition" in lower and "method2: elements_repeatition" in lower:

@@ -2657,3 +2657,31 @@ def test_cipher_reverses_with_named_substitution_alphabet_mapping() -> None:
 Reverse the input plaintext, then substitute uppercase letters. Decrypt with the reverse alphabet mapping, then reverse."""
     assert solve_cipher(rule + '\n### Question:\nPlaintext: "A!B"') == "```python\n[['Y!X']]\n```"
     assert solve_cipher(rule + '\n### Question:\nCiphertext: "Y!X"') == "```python\n[['A!B']]\n```"
+
+
+def test_cipher_cycles_key_pattern_to_declared_length() -> None:
+    rule = """cipher_type: substitution_pattern
+key: BCD
+pattern_length: 2
+operation_type: add
+partition_size: 2"""
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "ABCD"') == "```python\n[['BDDF']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "BDDF"') == "```python\n[['ABCD']]\n```"
+
+
+def test_cipher_strips_backticks_from_header_coordinate_labels() -> None:
+    rule = """GRID = [['A', 'B'], ['C', 'D']]
+Row Headers: `XY`
+Column Footers: `MN`"""
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "AC"') == "```python\n[['XMYM']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "XMYM"') == "```python\n[['AC']]\n```"
+
+
+def test_cipher_routes_space_label_reverse_shift_substitution_pipeline() -> None:
+    rule = """Standard Alphabet: ABCDEFGHIJKLMNOPQRSTUVWXYZ
+Reversed Alphabet: ZYXWVUTSRQPONMLKJIHGFEDCBA
+Substitution Alphabet: ABCDEFGHIJKLMNOPQRSTUVWXYZ
+Shift: 1
+Reverse alphabet substitution, shift forward, then use the substitution alphabet."""
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "AB"') == "```python\n[['AZ']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "AZ"') == "```python\n[['AB']]\n```"
