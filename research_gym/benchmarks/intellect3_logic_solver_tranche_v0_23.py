@@ -2113,6 +2113,25 @@ def _emit_nonzero_count_as_colored_row(grid: Grid) -> Grid:
     return [[color] * count]
 
 
+def _tile_motif_at_modal_color_cells(grid: Grid) -> Grid:
+    height, width = len(grid), len(grid[0])
+    counts = Counter(cell for row in grid for cell in row)
+    maximum = max(counts.values())
+    modal = [color for color, count in counts.items() if count == maximum]
+    if len(modal) != 1 or height < 2 or width < 2:
+        raise SolverError("ARC motif tiling requires one modal placement color")
+    placement = modal[0]
+    return [
+        [
+            grid[inner_row][inner_col] if grid[outer_row][outer_col] == placement else 0
+            for outer_col in range(width)
+            for inner_col in range(width)
+        ]
+        for outer_row in range(height)
+        for inner_row in range(height)
+    ]
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -3516,6 +3535,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _recover_color_four_mask_from_reflection_orbits)
     bases.insert(0, _mark_bottom_centers_of_pi_glyphs)
     bases.insert(0, _emit_nonzero_count_as_colored_row)
+    bases.insert(0, _tile_motif_at_modal_color_cells)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:

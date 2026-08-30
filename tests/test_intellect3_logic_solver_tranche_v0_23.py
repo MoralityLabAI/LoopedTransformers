@@ -1004,3 +1004,11 @@ def test_arc_emits_nonzero_count_as_a_colored_row() -> None:
  transfer=[[0]*6 for _ in range(4)]
  for row,col in ((0,0),(0,4),(1,2),(2,1),(2,5),(3,3),(3,4)):transfer[row][col]=7
  assert program(transfer)==[[7]*7]
+
+def test_arc_tiles_a_motif_at_its_modal_color_cells() -> None:
+ source=[[3,8,7],[9,3,8],[7,9,3]]
+ target=[[source[inner_row][inner_col] if source[outer_row][outer_col]==3 else 0 for outer_col in range(3) for inner_col in range(3)] for outer_row in range(3) for inner_row in range(3)]
+ program=synthesize_arc([(source,target)])
+ transfer=[[5,1,5,2],[3,5,4,5],[5,6,7,8],[9,5,5,1]]
+ expected=[[transfer[inner_row][inner_col] if transfer[outer_row][outer_col]==5 else 0 for outer_col in range(4) for inner_col in range(4)] for outer_row in range(4) for inner_row in range(4)]
+ assert program(transfer)==expected
