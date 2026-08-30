@@ -136,3 +136,7 @@ def test_arc_stamps_oriented_reference_at_endpoint_pairs() -> None:
  for row in range(3):
   for col in range(3): expected[6+row][5+col]=oriented[row][col]
  assert program(test)==expected
+
+def test_arc_prepends_vertical_reflection_before_original() -> None:
+ pairs=[([[1,2],[3,4],[5,6]],[[5,6],[3,4],[1,2],[1,2],[3,4],[5,6]])]
+ assert synthesize_arc(pairs)([[7,8],[9,0]])==[[9,0],[7,8],[7,8],[9,0]]
