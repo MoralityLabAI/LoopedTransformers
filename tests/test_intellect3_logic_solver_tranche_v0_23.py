@@ -154,3 +154,10 @@ def test_arc_completes_learned_three_cell_line_motifs() -> None:
  target[4][5]=3;target[6][7]=3
  program=synthesize_arc([(source,target)])
  assert program(source)==target
+
+def test_arc_tiles_colored_pattern_with_monochrome_mask() -> None:
+ source=[[2,0,1,1],[0,3,1,0]]
+ target=[[2,2,0,0],[2,0,0,0],[0,0,3,3],[0,0,3,0]]
+ program=synthesize_arc([(source,target)])
+ test=[[4,0],[5,6],[0,8],[8,0]]
+ assert program(test)==[[0,4,0,0],[4,0,0,0],[0,5,0,6],[5,0,6,0]]

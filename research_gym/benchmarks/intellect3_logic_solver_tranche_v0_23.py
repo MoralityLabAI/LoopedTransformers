@@ -748,6 +748,42 @@ def _complete_learned_three_cell_lines(grid: Grid) -> Grid:
     return result
 
 
+def _tile_colored_pattern_with_mask(grid: Grid) -> Grid:
+    background = _background(grid)
+    height, width = len(grid), len(grid[0])
+    if width == 2 * height:
+        size = height
+        panels = ([row[:size] for row in grid], [row[size:] for row in grid])
+    elif height == 2 * width:
+        size = width
+        panels = (grid[:size], grid[size:])
+    else:
+        raise SolverError("ARC mask-product panels are not paired squares")
+    template_candidates = [
+        panel
+        for panel in panels
+        if len({cell for row in panel for cell in row if cell != background}) == 1
+    ]
+    if len(template_candidates) != 1:
+        raise SolverError("ARC unique monochrome mask panel not found")
+    mask = template_candidates[0]
+    pattern = panels[1] if panels[0] is mask else panels[0]
+    mask_color = next(cell for row in mask for cell in row if cell != background)
+    if not any(cell != background for row in pattern for cell in row):
+        raise SolverError("ARC mask-product pattern is empty")
+    result = [[background] * (size * size) for _ in range(size * size)]
+    for pattern_row in range(size):
+        for pattern_col in range(size):
+            color = pattern[pattern_row][pattern_col]
+            if color == background:
+                continue
+            for row in range(size):
+                for col in range(size):
+                    if mask[row][col] == mask_color:
+                        result[pattern_row * size + row][pattern_col * size + col] = color
+    return result
+
+
 def _fill_rectangle_interiors(grid: Grid) -> Grid:
     result = _copy(grid)
     changed = False
@@ -792,7 +828,7 @@ def _concat_v(grid: Grid, other: Callable[[Grid], Grid]) -> Grid:
 
 def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     source, target = pair; hi, wi, ho, wo = len(source), len(source[0]), len(target), len(target[0])
-    bases: list[Callable[[Grid], Grid]] = [_fill_rectangle_interiors, _frame_interior, _overlay_separator_quadrants, _summarize_zero_separated_panels, _mirror_uniform_top_prefix_to_bottom, _expand_rows_from_two_color_template, _stamp_reference_at_marker_pairs, _complete_learned_three_cell_lines, _extend_marked_rectangle_beams, _framed_center, _region_with_most_markers, _symmetric_component_crop, _copy, _rot90, lambda g: _rot90(_rot90(g)), lambda g: _rot90(_rot90(_rot90(g))), _flip_h, _flip_v, _transpose,
+    bases: list[Callable[[Grid], Grid]] = [_fill_rectangle_interiors, _frame_interior, _overlay_separator_quadrants, _summarize_zero_separated_panels, _mirror_uniform_top_prefix_to_bottom, _expand_rows_from_two_color_template, _stamp_reference_at_marker_pairs, _complete_learned_three_cell_lines, _tile_colored_pattern_with_mask, _extend_marked_rectangle_beams, _framed_center, _region_with_most_markers, _symmetric_component_crop, _copy, _rot90, lambda g: _rot90(_rot90(g)), lambda g: _rot90(_rot90(_rot90(g))), _flip_h, _flip_v, _transpose,
         lambda g: _crop(g), lambda g: _crop(g, 0), lambda g: _component_crop(g, "largest"), lambda g: _component_crop(g, "smallest"),
         lambda g: _concat_h(g, _flip_h), lambda g: [left + right for left, right in zip(_flip_h(g), g)], lambda g: _concat_v(g, _flip_v), lambda g: _flip_v(g) + _copy(g)]
     source_colors = {cell for row in source for cell in row}
