@@ -690,6 +690,64 @@ def _stamp_reference_at_marker_pairs(grid: Grid) -> Grid:
     return result
 
 
+def _complete_learned_three_cell_lines(grid: Grid) -> Grid:
+    background = _background(grid)
+    height, width = len(grid), len(grid[0])
+    directions = ((0, 1), (1, 0), (1, 1), (1, -1))
+    templates: set[tuple[int, int, int, int]] = set()
+    for row in range(height):
+        for col in range(width):
+            center = grid[row][col]
+            if center == background:
+                continue
+            for dr, dc in directions:
+                before = (row - dr, col - dc)
+                after = (row + dr, col + dc)
+                if not (
+                    0 <= before[0] < height
+                    and 0 <= before[1] < width
+                    and 0 <= after[0] < height
+                    and 0 <= after[1] < width
+                ):
+                    continue
+                endpoint = grid[before[0]][before[1]]
+                if endpoint != background and endpoint != center and grid[after[0]][after[1]] == endpoint:
+                    templates.add((endpoint, center, dr, dc))
+    if not templates:
+        raise SolverError("ARC complete three-cell line templates not found")
+    result = _copy(grid)
+    changed = False
+
+    def paint(row: int, col: int, color: int) -> None:
+        nonlocal changed
+        if result[row][col] not in (background, color):
+            raise SolverError("ARC line completions conflict")
+        if result[row][col] == background:
+            result[row][col] = color
+            changed = True
+
+    for endpoint, center, dr, dc in templates:
+        for row in range(height):
+            for col in range(width):
+                before = (row - dr, col - dc)
+                after = (row + dr, col + dc)
+                if not (
+                    0 <= before[0] < height
+                    and 0 <= before[1] < width
+                    and 0 <= after[0] < height
+                    and 0 <= after[1] < width
+                ):
+                    continue
+                if grid[row][col] == center and grid[before[0]][before[1]] in (background, endpoint) and grid[after[0]][after[1]] in (background, endpoint):
+                    paint(before[0], before[1], endpoint)
+                    paint(after[0], after[1], endpoint)
+                elif grid[row][col] == background and grid[before[0]][before[1]] == endpoint and grid[after[0]][after[1]] == endpoint:
+                    paint(row, col, center)
+    if not changed:
+        raise SolverError("ARC learned line motifs are already complete")
+    return result
+
+
 def _fill_rectangle_interiors(grid: Grid) -> Grid:
     result = _copy(grid)
     changed = False
@@ -734,7 +792,7 @@ def _concat_v(grid: Grid, other: Callable[[Grid], Grid]) -> Grid:
 
 def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     source, target = pair; hi, wi, ho, wo = len(source), len(source[0]), len(target), len(target[0])
-    bases: list[Callable[[Grid], Grid]] = [_fill_rectangle_interiors, _frame_interior, _overlay_separator_quadrants, _summarize_zero_separated_panels, _mirror_uniform_top_prefix_to_bottom, _expand_rows_from_two_color_template, _stamp_reference_at_marker_pairs, _extend_marked_rectangle_beams, _framed_center, _region_with_most_markers, _symmetric_component_crop, _copy, _rot90, lambda g: _rot90(_rot90(g)), lambda g: _rot90(_rot90(_rot90(g))), _flip_h, _flip_v, _transpose,
+    bases: list[Callable[[Grid], Grid]] = [_fill_rectangle_interiors, _frame_interior, _overlay_separator_quadrants, _summarize_zero_separated_panels, _mirror_uniform_top_prefix_to_bottom, _expand_rows_from_two_color_template, _stamp_reference_at_marker_pairs, _complete_learned_three_cell_lines, _extend_marked_rectangle_beams, _framed_center, _region_with_most_markers, _symmetric_component_crop, _copy, _rot90, lambda g: _rot90(_rot90(g)), lambda g: _rot90(_rot90(_rot90(g))), _flip_h, _flip_v, _transpose,
         lambda g: _crop(g), lambda g: _crop(g, 0), lambda g: _component_crop(g, "largest"), lambda g: _component_crop(g, "smallest"),
         lambda g: _concat_h(g, _flip_h), lambda g: [left + right for left, right in zip(_flip_h(g), g)], lambda g: _concat_v(g, _flip_v), lambda g: _flip_v(g) + _copy(g)]
     source_colors = {cell for row in source for cell in row}

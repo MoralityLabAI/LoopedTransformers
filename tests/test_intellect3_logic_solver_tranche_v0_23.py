@@ -140,3 +140,17 @@ def test_arc_stamps_oriented_reference_at_endpoint_pairs() -> None:
 def test_arc_prepends_vertical_reflection_before_original() -> None:
  pairs=[([[1,2],[3,4],[5,6]],[[5,6],[3,4],[1,2],[1,2],[3,4],[5,6]])]
  assert synthesize_arc(pairs)([[7,8],[9,0]])==[[9,0],[7,8],[7,8],[9,0]]
+
+def test_arc_completes_learned_three_cell_line_motifs() -> None:
+ source=[[0]*9 for _ in range(9)]
+ source[1][1:4]=[2,5,2]
+ source[4][1]=3;source[5][2]=6;source[6][3]=3
+ source[1][6]=5
+ source[7][5]=2;source[7][7]=2
+ source[5][6]=6
+ target=[row[:] for row in source]
+ target[1][5]=2;target[1][7]=2
+ target[7][6]=5
+ target[4][5]=3;target[6][7]=3
+ program=synthesize_arc([(source,target)])
+ assert program(source)==target
