@@ -3164,6 +3164,29 @@ def _encode_three_by_three_color_count_as_five_line(grid: Grid) -> Grid:
     return result
 
 
+def _crop_between_eight_capped_five_rails(grid: Grid) -> Grid:
+    if {value for row in grid for value in row} != {0, 5, 8}:
+        raise SolverError("ARC capped-rail crop requires colors zero, five, and eight")
+    candidates: list[tuple[int, int, int, int]] = []
+    for top in range(len(grid) - 2):
+        for bottom in range(top + 2, len(grid)):
+            rails = [
+                col
+                for col in range(len(grid[0]))
+                if grid[top][col] == 8
+                and grid[bottom][col] == 8
+                and all(grid[row][col] == 5 for row in range(top + 1, bottom))
+            ]
+            for left_index, left in enumerate(rails):
+                for right in rails[left_index + 1:]:
+                    if right - left >= 2:
+                        candidates.append((top, bottom, left, right))
+    if len(candidates) != 1:
+        raise SolverError("ARC five-rail rectangle is missing or ambiguous")
+    top, bottom, left, right = candidates[0]
+    return [row[left:right + 1] for row in grid[top:bottom + 1]]
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -4653,6 +4676,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _connect_collinear_one_markers_with_eight)
     bases.insert(0, _scale_palette_and_add_diagonal_rays_around_block)
     bases.insert(0, _encode_three_by_three_color_count_as_five_line)
+    bases.insert(0, _crop_between_eight_capped_five_rails)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:

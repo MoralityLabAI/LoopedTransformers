@@ -1534,3 +1534,20 @@ def test_arc_encodes_three_by_three_color_count_as_a_five_line() -> None:
  anti=[[0,0,5],[0,5,0],[5,0,0]]
  program=synthesize_arc([(one,top),(two,main),(three,anti)])
  assert program([[4,4,4],[2,3,2],[3,2,3]])==anti
+
+def test_arc_crops_between_eight_capped_five_rails() -> None:
+ source=[[0]*11 for _ in range(9)]
+ for row,col in [(0,1),(1,9),(7,0),(8,10)]: source[row][col]=8
+ top,bottom,left,right=2,7,3,8
+ source[top][left]=source[top][right]=source[bottom][left]=source[bottom][right]=8
+ for row in range(top+1,bottom): source[row][left]=source[row][right]=5
+ source[4][5]=source[6][6]=8
+ expected=[row[left:right+1] for row in source[top:bottom+1]]
+ program=synthesize_arc([(source,expected)])
+ transfer=[[0]*13 for _ in range(14)]
+ for row,col in [(0,0),(2,8),(4,12),(13,12)]: transfer[row][col]=8
+ top,bottom,left,right=3,12,0,3
+ transfer[top][left]=transfer[top][right]=transfer[bottom][left]=transfer[bottom][right]=8
+ for row in range(top+1,bottom): transfer[row][left]=transfer[row][right]=5
+ transfer[4][1]=transfer[8][2]=transfer[10][1]=8
+ assert program(transfer)==[row[left:right+1] for row in transfer[top:bottom+1]]
