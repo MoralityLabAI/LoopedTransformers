@@ -751,3 +751,31 @@ def test_arc_substitutes_an_enlarged_motif_into_its_occupied_cells() -> None:
      for col in range(4):transfer[1+outer_row*4+row][2+outer_col*4+col]=3
  expected=[[3 if transfer_motif[outer_row][outer_col] and transfer_motif[inner_row][inner_col] else 8 for outer_col in range(4) for inner_col in range(4)] for outer_row in range(4) for inner_row in range(4)]
  assert program(transfer)==expected
+
+def test_arc_advances_a_framed_marker_along_its_dotted_line() -> None:
+ source=[[0]*13 for _ in range(7)]
+ for col in (1,3,5,7,9,11):source[3][col]=3
+ for row in range(2,5):
+  for col in range(3):
+   if (row,col)!=(3,1):source[row][col]=2
+ target=[row[:] for row in source]
+ for row in range(2,5):
+  for col in range(3):
+   if (row,col)!=(3,1):target[row][col]=0
+ for row in range(2,5):
+  for col in range(2,5):
+   if (row,col)!=(3,3):target[row][col]=2
+ program=synthesize_arc([(source,target)])
+ transfer=[[8]*7 for _ in range(11)]
+ for row in (0,2,4,6,8,10):transfer[row][3]=7
+ for row in range(3,6):
+  for col in range(2,5):
+   if (row,col)!=(4,3):transfer[row][col]=4
+ expected=[row[:] for row in transfer]
+ for row in range(3,6):
+  for col in range(2,5):
+   if (row,col)!=(4,3):expected[row][col]=8
+ for row in range(5,8):
+  for col in range(2,5):
+   if (row,col)!=(6,3):expected[row][col]=4
+ assert program(transfer)==expected
