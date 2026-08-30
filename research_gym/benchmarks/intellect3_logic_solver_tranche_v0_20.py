@@ -334,7 +334,7 @@ def _solve_binary_xor_permutation(question: str, direction: str, payload: str) -
 def _solve_coordinate(question: str, direction: str, payload: str) -> str:
     matrix = _matrix(question)
     try:
-        charset = _text_value(question, "Encrypted Charset", "encrypted_chars", "Coordinate Characters", "charset")
+        charset = _text_value(question, "Encrypted Charset", "encrypted_charset", "encrypted_chars", "Coordinate Characters", "charset")
     except SolverError:
         if len(matrix) == 5:
             charset = "01234" if "starting from 0" in question.lower() else "12345"
@@ -351,13 +351,18 @@ def _solve_coordinate(question: str, direction: str, payload: str) -> str:
             if found is None:
                 raise SolverError(f"Cipher matrix has no {char!r}")
             coords.append(charset[found[0]] + charset[found[1]])
-        if (
-            "Concatenate all row characters and then all column characters" in question
-            or "concatenating all the row characters and then all the column characters" in question.lower()
-        ):
+        if any(phrase in question.lower() for phrase in (
+            "concatenate all row characters and then all column characters",
+            "concatenating all the row characters and then all the column characters",
+            "concatenate all the first characters of the pairs, and then concatenate all the second characters",
+        )):
             return "".join(pair[0] for pair in coords) + "".join(pair[1] for pair in coords)
         return "".join(coords)
-    if "split the ciphertext into two halves" in question.lower() or "concatenate all row characters and then all column characters" in question.lower():
+    if any(phrase in question.lower() for phrase in (
+        "split the ciphertext into two halves", "split the ciphertext into two equal halves",
+        "concatenate all row characters and then all column characters",
+        "concatenate all the first characters of the pairs, and then concatenate all the second characters",
+    )):
         half = len(payload) // 2
         pairs = zip(payload[:half], payload[half:])
     else:
@@ -406,6 +411,11 @@ def _solve_reels(question: str, direction: str, payload: str) -> str:
             match = re.search(r"(?im)reels\s+are\s*:\s*(\[[^\r\n]+\])", question)
         if match:
             reels = ast.literal_eval(match.group(1))
+    if not reels:
+        try:
+            reels = dict(_literal_after(question, ("Context", "context"))).get("reels", [])
+        except (SolverError, TypeError, ValueError):
+            reels = []
     reels = ["".join(map(str, reel)) for reel in reels]
     out = []
     for index, char in enumerate(payload):
@@ -1948,6 +1958,16 @@ def _solve_prefix_suffix(question: str, direction: str, payload: str) -> str:
     return payload[len(prefix):len(payload) - len(suffix)] if payload.startswith(prefix) and payload.endswith(suffix) else payload
 
 
+def _solve_reverse_frame(question: str, direction: str, payload: str) -> str:
+    prefix = _text_value(question, "prefix", "Prefix")
+    suffix = _text_value(question, "suffix", "Suffix")
+    if direction == "encrypt":
+        return prefix + payload[::-1] + suffix
+    if payload.startswith(prefix) and payload.endswith(suffix):
+        payload = payload[len(prefix):len(payload) - len(suffix)]
+    return payload[::-1]
+
+
 def _solve_matrix_diagonal_shift(question: str, direction: str, payload: str) -> str:
     matrix = _matrix(question)
     try:
@@ -2505,6 +2525,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_caesar_reverse_ascii(question, direction, payload)
     if "concatenate the prefix" in lower and "concatenate the suffix" in lower:
         return _solve_prefix_suffix(question, direction, payload)
+    if "method_name: compose" in lower and "reverse the plaintext" in lower and "prefix" in lower and "suffix" in lower:
+        return _solve_reverse_frame(question, direction, payload)
     if (
         "shift the row index and column index by the shift value" in lower
         or "shift the row index and column index" in lower and "shift value" in lower
@@ -2735,7 +2757,11 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         )
     ) and "column" in lower:
         return _solve_alternating_columnar(question, direction, payload)
-    if "reel" in lower and ("cycl" in lower or "sequential" in lower or "reels:" in lower or re.search(r"(?im)^\s*Reel1\s*:", question)):
+    if "reel" in lower and (
+        "cycl" in lower or "sequential" in lower or "reels:" in lower
+        or re.search(r"(?im)^\s*Reel1\s*:", question)
+        or re.search(r"[\"']reels[\"']\s*:", question)
+    ):
         return _solve_reels(question, direction, payload)
     if "next uppercase letter in the alphabet" in lower and "previous uppercase letter in the alphabet" in lower:
         return _caesar(payload, 1 if encrypt else -1)

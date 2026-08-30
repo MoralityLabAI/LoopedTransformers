@@ -2329,3 +2329,33 @@ Context: {"method": "matrix_reverse", "matrix": ['[1, 9, 6]', '[7, 3, 8]', '[4, 
     assert _solve_matrix_reverse(rule, "encrypt", plaintext) == ciphertext
     assert _solve_matrix_reverse(rule, "decrypt", ciphertext) == plaintext
     assert solve_cipher(rule + f'\n### Question:\nCiphertext: {ciphertext}') == f"```python\n[['{plaintext}']]\n```"
+
+
+def test_cipher_reverses_inside_prefix_suffix_frame() -> None:
+    rule = "method_name: compose\nprefix: RUI\nsuffix: HLZ\nReverse the plaintext string, add the prefix, and add the suffix."
+    plaintext = "BDIMLLMHVAXJJLDOIHVO"
+    ciphertext = "RUIOVHIODLJJXAVHMLLMIDBHLZ"
+    assert solve_cipher(rule + f'\n### Question:\nPlaintext: "{plaintext}"') == f"```python\n[['{ciphertext}']]\n```"
+    assert solve_cipher(rule + f'\n### Question:\nCiphertext: "{ciphertext}"') == f"```python\n[['{plaintext}']]\n```"
+
+
+def test_cipher_parses_reels_from_context_object() -> None:
+    rule = """
+Preparation: 3 Reels, each reel is a string of 26 uppercase letters.
+Context: {"reels": ['ABCEIGDJFVUYMHTQKZOLRXSPWN', 'ACDEHFIJKTLMOUVYGZNPQXRWSB', 'ADKOMJUBGEPHSCZINXFYQRTVWL']}
+Cycle through the reels and replace with the next character.
+"""
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "IEQ"') == "```python\n[['GHR']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "GHR"') == "```python\n[['IEQ']]\n```"
+
+
+def test_cipher_fractionates_first_then_second_coordinate_characters() -> None:
+    rule = """
+matrix_6x6: [['R', 'U', 'A', '0', 'Q', 'B'], ['D', '2', 'W', 'K', 'S', '1'], ['H', '4', '5', 'F', 'T', 'Z'], ['Y', 'C', 'G', 'X', '7', 'L'], ['9', '8', 'I', '3', 'P', 'N'], ['6', 'J', 'V', 'O', 'E', 'M']]
+encrypted_charset: ADFGVX
+Concatenate all the first characters of the pairs, and then concatenate all the second characters. Split the ciphertext into two equal halves for decryption.
+"""
+    plaintext = "QDJREH"
+    ciphertext = "ADXAXFVADAVA"
+    assert solve_cipher(rule + f'\n### Question:\nPlaintext: "{plaintext}"') == f"```python\n[['{ciphertext}']]\n```"
+    assert solve_cipher(rule + f'\n### Question:\nCiphertext: "{ciphertext}"') == f"```python\n[['{plaintext}']]\n```"
