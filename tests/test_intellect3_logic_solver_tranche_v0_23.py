@@ -1400,3 +1400,31 @@ def test_arc_scales_each_cell_by_the_distinct_foreground_color_count() -> None:
  transfer=[[0,1,0],[0,8,7],[9,9,0]]
  wanted=[[cell for cell in row for _ in range(4)] for row in transfer for _ in range(4)]
  assert program(transfer)==wanted
+
+def test_arc_classifies_three_glyphs_by_path_topology() -> None:
+ source=[[0]*12 for _ in range(10)]
+ for col in range(0,3): source[0][col]=3
+ source[1][2]=source[2][2]=3
+ for col in range(6,10): source[0][col]=3
+ for row in range(1,4): source[row][6]=source[row][9]=3
+ for col in range(1,6): source[6][col]=3
+ for row in range(7,9): source[row][3]=3
+ for col in range(3,7): source[8][col]=3
+ expected=[row[:] for row in source]
+ for row,values in enumerate(expected):
+  for col,value in enumerate(values):
+   if value==3: expected[row][col]=1 if row<=2 and col<=2 else 6 if row<=3 else 2
+ program=synthesize_arc([(source,expected)])
+ transfer=[[0]*14 for _ in range(12)]
+ for row in range(0,3): transfer[row][1]=transfer[row][4]=3
+ for col in range(1,5): transfer[2][col]=3
+ for row in range(0,4): transfer[row][9]=3
+ for col in range(9,13): transfer[2][col]=3
+ for row in range(3,5): transfer[row][12]=3
+ for col in range(1,7): transfer[8][col]=3
+ for row in range(9,11): transfer[row][6]=3
+ wanted=[row[:] for row in transfer]
+ for row,values in enumerate(wanted):
+  for col,value in enumerate(values):
+   if value==3: wanted[row][col]=6 if row<3 and col<=4 else 2 if row<5 else 1
+ assert program(transfer)==wanted

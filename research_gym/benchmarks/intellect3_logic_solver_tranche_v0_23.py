@@ -2943,6 +2943,66 @@ def _recolor_closed_rectangular_frames_to_three(grid: Grid) -> Grid:
     return result
 
 
+def _classify_three_glyphs_by_path_topology(grid: Grid) -> Grid:
+    if {value for row in grid for value in row} != {0, 3}:
+        raise SolverError("ARC path-glyph classifier requires colors zero and three")
+    height, width = len(grid), len(grid[0])
+    foreground = {(row, col) for row, values in enumerate(grid) for col, value in enumerate(values) if value == 3}
+    unseen = set(foreground)
+    classified: list[tuple[set[tuple[int, int]], int]] = []
+    while unseen:
+        start = next(iter(unseen))
+        component = {start}
+        queue = deque([start])
+        unseen.remove(start)
+        while queue:
+            row, col = queue.popleft()
+            for neighbor in ((row - 1, col), (row + 1, col), (row, col - 1), (row, col + 1)):
+                if neighbor in unseen:
+                    unseen.remove(neighbor)
+                    component.add(neighbor)
+                    queue.append(neighbor)
+        neighbors = {
+            cell: [
+                neighbor
+                for neighbor in (
+                    (cell[0] - 1, cell[1]),
+                    (cell[0] + 1, cell[1]),
+                    (cell[0], cell[1] - 1),
+                    (cell[0], cell[1] + 1),
+                )
+                if neighbor in component
+            ]
+            for cell in component
+        }
+        endpoints = sum(len(adjacent) == 1 for adjacent in neighbors.values())
+        branches = sum(len(adjacent) == 3 for adjacent in neighbors.values())
+        if any(len(adjacent) not in (1, 2, 3) for adjacent in neighbors.values()):
+            raise SolverError("ARC path glyph has unsupported graph degree")
+        turns = sum(
+            len(adjacent) == 2
+            and adjacent[0][0] != adjacent[1][0]
+            and adjacent[0][1] != adjacent[1][1]
+            for adjacent in neighbors.values()
+        )
+        if branches == 1 and endpoints == 3:
+            label = 2
+        elif branches == 0 and endpoints == 2 and turns == 1:
+            label = 1
+        elif branches == 0 and endpoints == 2 and turns == 2:
+            label = 6
+        else:
+            raise SolverError("ARC path glyph topology is not classified")
+        classified.append((component, label))
+    if not classified:
+        raise SolverError("ARC path glyphs are absent")
+    result = [row[:] for row in grid]
+    for component, label in classified:
+        for row, col in component:
+            result[row][col] = label
+    return result
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -4381,6 +4441,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _mark_cells_in_zero_two_by_two_windows)
     bases.insert(0, _recolor_closed_rectangular_frames_to_three)
     bases.insert(0, _scale_by_distinct_nonzero_color_count)
+    bases.insert(0, _classify_three_glyphs_by_path_topology)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:
