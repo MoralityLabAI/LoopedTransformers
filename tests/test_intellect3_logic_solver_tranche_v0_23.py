@@ -641,15 +641,15 @@ def test_arc_completes_sampled_concentric_square_lattice() -> None:
 def test_arc_projects_markers_to_solid_bar_edges() -> None:
  source=[[0]*10 for _ in range(9)]
  source[3]=[6]*10;source[4]=[6]*10
- for row,col in ((0,2),(2,7),(6,1),(8,8)):source[row][col]=3
+ for row,col in ((0,2),(0,7),(2,7),(6,1),(8,1),(8,8)):source[row][col]=3
  target=[row[:] for row in source]
- for row,col in ((0,2),(2,7),(6,1),(8,8)):target[row][col]=0
- for row,col in ((2,2),(2,7),(5,1),(5,8)):target[row][col]=6
+ for row,col in ((0,2),(0,7),(2,7),(6,1),(8,1),(8,8)):target[row][col]=0
+ for row,col in ((2,2),(1,7),(2,7),(5,1),(6,1),(5,8)):target[row][col]=6
  program=synthesize_arc([(source,target)])
  test=[[8]*11 for _ in range(8)]
  for row in range(8):test[row][4]=2;test[row][5]=2
- for row,col in ((1,0),(6,3),(2,7),(5,10)):test[row][col]=7
+ for row,col in ((1,0),(1,2),(6,3),(2,7),(5,7),(5,10)):test[row][col]=7
  expected=[row[:] for row in test]
- for row,col in ((1,0),(6,3),(2,7),(5,10)):expected[row][col]=8
- for row,col in ((1,3),(6,3),(2,6),(5,6)):expected[row][col]=2
+ for row,col in ((1,0),(1,2),(6,3),(2,7),(5,7),(5,10)):expected[row][col]=8
+ for row,col in ((1,2),(1,3),(6,3),(2,6),(5,6),(5,7)):expected[row][col]=2
  assert program(test)==expected

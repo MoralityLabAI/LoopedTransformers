@@ -1524,7 +1524,13 @@ def _project_markers_to_solid_bar_edges(grid: Grid) -> Grid:
             raise SolverError("ARC horizontal projection markers do not flank the bar")
         for row, col in cells:
             result[row][col] = background
-            result[top - 1 if row < top else bottom + 1][col] = bar_color
+        groups = Counter(("above" if row < top else "below", col) for row, col in cells)
+        for (side, col), count in groups.items():
+            for offset in range(1, count + 1):
+                target_row = top - offset if side == "above" else bottom + offset
+                if not 0 <= target_row < height:
+                    raise SolverError("ARC horizontal marker stack exceeds the grid")
+                result[target_row][col] = bar_color
     else:
         bar_color, left = vertical[0]
         bar_cols = [col for col in range(width) if all(grid[row][col] == bar_color for row in range(height))]
@@ -1543,7 +1549,13 @@ def _project_markers_to_solid_bar_edges(grid: Grid) -> Grid:
             raise SolverError("ARC vertical projection markers do not flank the bar")
         for row, col in cells:
             result[row][col] = background
-            result[row][left - 1 if col < left else right + 1] = bar_color
+        groups = Counter((row, "left" if col < left else "right") for row, col in cells)
+        for (row, side), count in groups.items():
+            for offset in range(1, count + 1):
+                target_col = left - offset if side == "left" else right + offset
+                if not 0 <= target_col < width:
+                    raise SolverError("ARC vertical marker stack exceeds the grid")
+                result[row][target_col] = bar_color
     return result
 
 
