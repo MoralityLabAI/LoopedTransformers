@@ -2084,6 +2084,26 @@ def _recover_color_four_mask_from_reflection_orbits(grid: Grid) -> Grid:
 _recover_color_four_mask_from_reflection_orbits._preserve_colors = True  # type: ignore[attr-defined]
 
 
+def _mark_bottom_centers_of_pi_glyphs(grid: Grid) -> Grid:
+    expected_mask = {(0, 0), (0, 1), (0, 2), (1, 0), (1, 2)}
+    centers: list[int] = []
+    for _, cells in _components(grid):
+        if len(cells) != 5:
+            raise SolverError("ARC bottom markers require five-cell pi glyphs")
+        rows, cols = zip(*cells)
+        top, left = min(rows), min(cols)
+        mask = {(row - top, col - left) for row, col in cells}
+        if mask != expected_mask:
+            raise SolverError("ARC component is not a two-by-three pi glyph")
+        centers.append(left + 1)
+    if not centers:
+        raise SolverError("ARC pi glyphs are absent")
+    result = _copy(grid)
+    for col in centers:
+        result[-1][col] = 4
+    return result
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -3485,6 +3505,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _frame_color_two_dominoes_with_three)
     bases.insert(0, _label_eight_mask_by_outer_corner_quadrants)
     bases.insert(0, _recover_color_four_mask_from_reflection_orbits)
+    bases.insert(0, _mark_bottom_centers_of_pi_glyphs)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:

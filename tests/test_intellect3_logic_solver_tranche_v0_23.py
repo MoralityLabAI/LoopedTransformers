@@ -985,3 +985,15 @@ def test_arc_recovers_color_four_damage_from_reflection_orbits() -> None:
  transfer=[row[:] for row in expected]
  for row,col in ((0,3),(11,3),(2,10),(9,10),(5,6),(6,7)):transfer[row][col]=4
  assert program(transfer)==expected
+
+def test_arc_marks_bottom_centers_of_pi_glyphs() -> None:
+ source=[[0]*9 for _ in range(6)]
+ for row,col in ((0,1),(0,2),(0,3),(1,1),(1,3),(2,5),(2,6),(2,7),(3,5),(3,7)):source[row][col]=6
+ target=[row[:] for row in source];target[-1][2]=target[-1][6]=4
+ program=synthesize_arc([(source,target)])
+ transfer=[[0]*14 for _ in range(9)]
+ for color,top,left in ((2,1,0),(7,3,5),(8,0,10)):
+  for row,col in ((0,0),(0,1),(0,2),(1,0),(1,2)):transfer[top+row][left+col]=color
+ expected=[row[:] for row in transfer]
+ for col in (1,6,11):expected[-1][col]=4
+ assert program(transfer)==expected
