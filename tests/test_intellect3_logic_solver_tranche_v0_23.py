@@ -402,3 +402,14 @@ def test_arc_connects_aligned_singletons_to_two_by_two_hub() -> None:
  expected=[row[:] for row in test]
  expected[2][3:8]=[8]*5;expected[4][1]=4;expected[5][1]=4;expected[6][1]=4
  assert program(test)==expected
+
+def test_arc_extracts_and_recolors_four_corner_box_interior() -> None:
+ source=[[0]*10 for _ in range(9)]
+ for row,col in ((1,1),(1,8),(6,1),(6,8)):source[row][col]=4
+ for row,col in ((2,3),(3,2),(3,3),(4,6),(5,5)):source[row][col]=7
+ target=[[4 if value else 0 for value in row[2:8]] for row in source[2:6]]
+ program=synthesize_arc([(source,target)])
+ test=[[0]*12 for _ in range(10)]
+ for row,col in ((0,2),(0,10),(8,2),(8,10)):test[row][col]=6
+ for row,col in ((1,4),(2,3),(4,7),(6,9),(7,5)):test[row][col]=8
+ assert program(test)==[[6 if value else 0 for value in row[3:10]] for row in test[1:8]]
