@@ -1086,6 +1086,62 @@ def _intersect_separator_panels(grid: Grid, fill: int) -> Grid:
     return result
 
 
+def _xor_separator_panels(grid: Grid, fill: int) -> Grid:
+    values = {value for row in grid for value in row}
+    background = 0 if 0 in values else _background(grid)
+    height, width = len(grid), len(grid[0])
+    candidates: list[Grid] = []
+
+    def combine(first: Grid, second: Grid, separator_color: int) -> None:
+        panel_colors = {
+            value
+            for panel in (first, second)
+            for row in panel
+            for value in row
+            if value != background
+        }
+        if len(panel_colors) != 1 or separator_color in panel_colors or fill in {
+            background,
+            separator_color,
+            *panel_colors,
+        }:
+            return
+        overlaps = any(
+            left != background and right != background
+            for left_row, right_row in zip(first, second)
+            for left, right in zip(left_row, right_row)
+        )
+        if not overlaps:
+            return
+        result = [
+            [
+                fill if (left != background) != (right != background) else background
+                for left, right in zip(left_row, right_row)
+            ]
+            for left_row, right_row in zip(first, second)
+        ]
+        if any(value == fill for row in result for value in row):
+            candidates.append(result)
+
+    if width % 2 == 1:
+        separator = width // 2
+        color = grid[0][separator]
+        if color != background and all(row[separator] == color for row in grid):
+            combine(
+                [row[:separator] for row in grid],
+                [row[separator + 1:] for row in grid],
+                color,
+            )
+    if height % 2 == 1:
+        separator = height // 2
+        color = grid[separator][0]
+        if color != background and all(value == color for value in grid[separator]):
+            combine(grid[:separator], grid[separator + 1:], color)
+    if len(candidates) != 1:
+        raise SolverError("ARC XOR-panel separator is missing or ambiguous")
+    return candidates[0]
+
+
 def _extend_framed_rectangle_to_marker(grid: Grid) -> Grid:
     background = _background(grid)
     seen: set[tuple[int, int]] = set()
@@ -1895,6 +1951,10 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     ]
     bases += [
         lambda g, f=fill: _intersect_separator_panels(g, f)
+        for fill in added_colors
+    ]
+    bases += [
+        lambda g, f=fill: _xor_separator_panels(g, f)
         for fill in added_colors
     ]
     bases += [

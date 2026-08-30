@@ -488,3 +488,9 @@ def test_arc_recovers_rectangular_zero_mask_from_mirror_symmetry() -> None:
  for row in range(3,5):
   for col in range(5,7):test[row][col]=0
  assert program(test)==[[5,3],[8,6]]
+
+def test_arc_marks_symmetric_difference_across_separator_panels() -> None:
+ source=[[2,0,2],[0,2,0],[4,4,4],[2,2,0],[0,2,2]]
+ program=synthesize_arc([(source,[[0,3,3],[0,0,3]])])
+ test=[[5,0,5,7,0,5,5],[0,5,0,7,0,5,5],[5,5,0,7,5,0,0]]
+ assert program(test)==[[3,3,0],[0,0,3],[0,3,0]]
