@@ -960,6 +960,27 @@ def _solve_matrix_indices(question: str, direction: str, payload: str) -> str:
     return "".join(matrix[int(payload[index])][int(payload[index + 1])] for index in range(0, len(payload), 2))
 
 
+def _solve_transposed_cipher_matrix(question: str, payload: str) -> str:
+    matrix = _literal_after(question, ("cipher_matrix", "Cipher Matrix"))
+    matrix = [[str(cell) for cell in row] for row in matrix]
+    out = []
+    for char in payload:
+        row, col = next((r, c) for r, values in enumerate(matrix) for c, value in enumerate(values) if value == char)
+        out.append(matrix[col][row])
+    return "".join(out)
+
+
+def _solve_interval_end_swap(question: str, payload: str) -> str:
+    interval = _number(question, "Swap Interval", "swap_interval")
+    out = []
+    for index in range(0, len(payload), interval):
+        chunk = list(payload[index:index + interval])
+        if len(chunk) == interval and len(chunk) >= 2:
+            chunk[0], chunk[-1] = chunk[-1], chunk[0]
+        out.extend(chunk)
+    return "".join(out)
+
+
 def _solve_cumulative_keyword_shift(question: str, direction: str, payload: str) -> str:
     keyword = _text_value(question, "Keyword", "keyword").upper()
     cumulative = _number(question, "Initial Shift", "initial_shift")
@@ -2287,6 +2308,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_alternating_columnar(question, direction, payload)
     if "method: elements_swap" in lower and "swap_indices" in lower:
         return _solve_elements_swap(question, direction, payload)
+    if "method: elements_swap" in lower and "swap interval" in lower and "swap the first character with the third character" in lower:
+        return _solve_interval_end_swap(question, payload)
     if "method: elements_counting" in lower and "shift this position forward by i positions" in lower:
         return _solve_index_caesar(direction, payload)
     if "method: elements_counting" in lower and "index of the letter" in lower and "starting from 0" in lower:
@@ -2328,10 +2351,14 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_three_grid(question, direction, payload)
     if "grids1:" in lower and "grids2:" in lower and "grids3:" in lower and "create a triple consisting" in lower:
         return _solve_three_grid(question, direction, payload)
+    if "grid1:" in lower and "grid2:" in lower and "grid3:" in lower and "construct a 3 digit ciphertext" in lower:
+        return _solve_three_grid(question, direction, payload)
     if "grid1:" in lower and "grid2:" in lower and "grid3:" in lower and "three numbers xyz" in lower:
         return _solve_three_grid(question, direction, payload)
     if "matrix_indices_lookup" in lower and "matrix_value_lookup" in lower:
         return _solve_matrix_indices(question, direction, payload)
+    if "encoding type: matrix_substitution_v2" in lower and "transposed position (column, row)" in lower:
+        return _solve_transposed_cipher_matrix(question, payload)
     if "original_r = (r - shift)" in lower and "original_c = (c - shift)" in lower:
         return _solve_matrix_diagonal_shift(question, direction, payload)
     if "if condition is met: reverse" in lower and "if condition is not met: reverse" in lower and "step 2: elements reverse" in lower:

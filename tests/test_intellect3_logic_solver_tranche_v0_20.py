@@ -2052,3 +2052,33 @@ Replace with the letter at the new index in the substitution alphabet.
     ciphertext = "JSAOEHBKDLAKIXEBSAQZP"
     assert solve_cipher(rule + f'\n### Question:\nPlaintext: "{plaintext}"') == f"```python\n[['{ciphertext}']]\n```"
     assert solve_cipher(rule + f'\n### Question:\nCiphertext: "{ciphertext}"') == f"```python\n[['{plaintext}']]\n```"
+
+
+def test_cipher_transposes_cipher_matrix_alias() -> None:
+    rule = """
+Cipher Matrix:
+cipher_matrix: [['E', 'P', 'M', 'I', 'T'], ['L', 'W', 'N', 'Z', 'S'], ['H', 'V', 'Q', 'C', 'K'], ['R', 'J', 'B', 'A', 'O'], ['G', 'D', 'X', 'F', 'Y']]
+Encoding Type: matrix_substitution_v2
+Use the transposed position (column, row) in the cipher matrix.
+"""
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "GXBFTTKCND"') == "```python\n[['TKCOGGXBVS']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "TKCOGGXBVS"') == "```python\n[['GXBFTTKCND']]\n```"
+
+
+def test_cipher_swaps_endpoints_of_complete_intervals_only() -> None:
+    rule = "Method: elements_swap\nSwap Interval: 3\nSwap the first character with the third character in each complete chunk."
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "HHVMM"') == "```python\n[['VHHMM']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "VHHMM"') == "```python\n[['HHVMM']]\n```"
+
+
+def test_cipher_dispatches_construct_three_digit_three_grid_wording() -> None:
+    rule = """
+grid1: ['QWERTYUIO', 'PASDFGHJK', 'LZXCVBNM#']
+grid2: ['QWE', 'RTY', 'UIO', 'PAS', 'DFG', 'HJK', 'LZX', 'CVB', 'NM#']
+grid3: ['123', '456', '789']
+Construct a 3 digit ciphertext from the first column, grids3 digit, and second row.
+"""
+    plaintext = "FNSXLPTFKNQ"
+    ciphertext = "448266073424848038"
+    assert solve_cipher(rule + f'\n### Question:\nPlaintext: "{plaintext}"') == f"```python\n[['{ciphertext}']]\n```"
+    assert solve_cipher(rule + f'\n### Question:\nCiphertext: "{ciphertext}"') == f"```python\n[['{plaintext}']]\n```"
