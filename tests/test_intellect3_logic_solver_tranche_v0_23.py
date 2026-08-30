@@ -1647,3 +1647,14 @@ def test_arc_draws_a_three_plus_at_the_midpoint_between_ones() -> None:
  wanted=[row[:] for row in vertical]
  for row,col in [(5,6),(4,6),(6,6),(5,5),(5,7)]: wanted[row][col]=3
  assert program(vertical)==wanted
+
+def test_arc_fills_eight_l_triomino_missing_corners_with_one() -> None:
+ source=[[0]*8 for _ in range(8)]
+ for row,col in [(1,1),(1,2),(2,2),(4,5),(5,4),(5,5)]: source[row][col]=8
+ expected=[row[:] for row in source];expected[2][1]=expected[4][4]=1
+ program=synthesize_arc([(source,expected)])
+ transfer=[[0]*7 for _ in range(7)]
+ for row,col in [(0,5),(0,6),(1,6),(1,0),(1,1),(2,0),(3,3),(4,3),(4,4),(5,1),(6,0),(6,1)]: transfer[row][col]=8
+ wanted=[row[:] for row in transfer]
+ for row,col in [(1,5),(2,1),(3,4),(5,0)]: wanted[row][col]=1
+ assert program(transfer)==wanted

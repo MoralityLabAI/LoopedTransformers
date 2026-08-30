@@ -3420,6 +3420,30 @@ def _draw_three_plus_at_midpoint_between_ones(grid: Grid) -> Grid:
     return result
 
 
+def _fill_eight_l_triomino_missing_corners_with_one(grid: Grid) -> Grid:
+    if {value for row in grid for value in row} != {0, 8}:
+        raise SolverError("ARC missing-corner fill requires colors zero and eight")
+    unseen={(row,col) for row,values in enumerate(grid) for col,value in enumerate(values) if value==8}
+    missing_cells: list[tuple[int,int]]=[]
+    while unseen:
+        start=next(iter(unseen)); component={start}; queue=deque([start]); unseen.remove(start)
+        while queue:
+            row,col=queue.popleft()
+            for neighbor in ((row-1,col),(row+1,col),(row,col-1),(row,col+1)):
+                if neighbor in unseen:
+                    unseen.remove(neighbor); component.add(neighbor); queue.append(neighbor)
+        rows,cols=zip(*component); top,bottom,left,right=min(rows),max(rows),min(cols),max(cols)
+        square={(row,col) for row in range(top,bottom+1) for col in range(left,right+1)}
+        missing=square-component
+        if len(component)!=3 or bottom-top!=1 or right-left!=1 or len(missing)!=1:
+            raise SolverError("ARC eight component is not an L-triomino")
+        missing_cells.append(next(iter(missing)))
+    if not missing_cells: raise SolverError("ARC L-triominoes are absent")
+    result=[row[:] for row in grid]
+    for row,col in missing_cells: result[row][col]=1
+    return result
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -4918,6 +4942,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _fill_five_square_interiors_by_side_length)
     bases.insert(0, _classify_five_tiles_as_lines_and_squares)
     bases.insert(0, _draw_three_plus_at_midpoint_between_ones)
+    bases.insert(0, _fill_eight_l_triomino_missing_corners_with_one)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:
