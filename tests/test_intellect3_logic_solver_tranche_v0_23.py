@@ -679,3 +679,17 @@ def test_arc_extends_unique_center_color_along_both_diagonals() -> None:
  expected=[row[:] for row in test]
  for index in range(9):expected[index][index]=2;expected[index][8-index]=2
  assert program(test)==expected
+
+def test_arc_reflects_diagonal_signal_once_off_solid_wall() -> None:
+ source=[[0]*10 for _ in range(10)]
+ for row in range(10):source[row][8]=2;source[row][9]=2
+ source[8][1]=6;source[7][2]=6
+ target=[row[:] for row in source]
+ for row,col in ((6,3),(5,4),(4,5),(3,6),(2,7),(1,6),(0,5)):target[row][col]=3
+ program=synthesize_arc([(source,target)])
+ test=[[8]*10 for _ in range(10)]
+ test[0]=[4]*10;test[1]=[4]*10
+ test[8][8]=2;test[7][7]=2
+ expected=[row[:] for row in test]
+ for row,col in ((6,6),(5,5),(4,4),(3,3),(2,2),(3,1),(4,0)):expected[row][col]=3
+ assert program(test)==expected

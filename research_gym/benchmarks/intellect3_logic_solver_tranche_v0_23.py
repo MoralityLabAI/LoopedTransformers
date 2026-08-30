@@ -1622,6 +1622,81 @@ def _project_markers_to_solid_bar_edges(grid: Grid) -> Grid:
 _project_markers_to_solid_bar_edges._preserve_colors = True  # type: ignore[attr-defined]
 
 
+def _reflect_diagonal_signal_off_wall(grid: Grid, fill: int) -> Grid:
+    background = _background(grid)
+    height, width = len(grid), len(grid[0])
+    colors = {value for row in grid for value in row if value != background}
+    walls: list[tuple[str, int, set[tuple[int, int]]]] = []
+    for color in colors:
+        cols = [col for col in range(width) if all(grid[row][col] == color for row in range(height))]
+        if cols and cols == list(range(min(cols), max(cols) + 1)) and (min(cols) == 0 or max(cols) == width - 1):
+            walls.append(("vertical", color, {(row, col) for row in range(height) for col in cols}))
+        rows = [row for row, values in enumerate(grid) if all(value == color for value in values)]
+        if rows and rows == list(range(min(rows), max(rows) + 1)) and (min(rows) == 0 or max(rows) == height - 1):
+            walls.append(("horizontal", color, {(row, col) for row in rows for col in range(width)}))
+    if len(walls) != 1:
+        raise SolverError("ARC reflecting wall is missing or ambiguous")
+    orientation, wall_color, wall_cells = walls[0]
+    if fill in {background, wall_color}:
+        raise SolverError("ARC reflected ray fill conflicts with the wall")
+    signal_colors = colors - {wall_color}
+    if len(signal_colors) != 1:
+        raise SolverError("ARC reflected ray signal is not monochrome")
+    signal = next(iter(signal_colors))
+    cells = sorted(
+        (row, col)
+        for row, values in enumerate(grid)
+        for col, value in enumerate(values)
+        if value == signal
+    )
+    if len(cells) < 2:
+        raise SolverError("ARC reflected ray signal is too short")
+    rows = sorted(row for row, _ in cells)
+    cols = sorted(col for _, col in cells)
+    if rows != list(range(min(rows), max(rows) + 1)) or cols != list(range(min(cols), max(cols) + 1)):
+        raise SolverError("ARC reflected ray signal is not a contiguous diagonal")
+    endpoints = [cells[0], cells[-1]]
+    candidates: list[tuple[tuple[int, int], tuple[int, int]]] = []
+    for endpoint, neighbor in ((endpoints[0], endpoints[1]), (endpoints[1], endpoints[0])):
+        dr = -1 if endpoint[0] < neighbor[0] else 1
+        dc = -1 if endpoint[1] < neighbor[1] else 1
+        row, col = endpoint
+        while 0 <= row + dr < height and 0 <= col + dc < width:
+            if (row + dr, col + dc) in wall_cells:
+                candidates.append((endpoint, (dr, dc)))
+                break
+            row, col = row + dr, col + dc
+    if len(candidates) != 1:
+        raise SolverError("ARC signal does not point uniquely toward the wall")
+    (row, col), (dr, dc) = candidates[0]
+    result = _copy(grid)
+    changed = False
+    while True:
+        next_row, next_col = row + dr, col + dc
+        if not (0 <= next_row < height and 0 <= next_col < width):
+            raise SolverError("ARC signal exits before reaching the wall")
+        if (next_row, next_col) in wall_cells:
+            break
+        if result[next_row][next_col] != background:
+            raise SolverError("ARC incident ray is obstructed")
+        result[next_row][next_col] = fill
+        changed = True
+        row, col = next_row, next_col
+    if orientation == "vertical":
+        dc *= -1
+    else:
+        dr *= -1
+    while 0 <= row + dr < height and 0 <= col + dc < width:
+        row, col = row + dr, col + dc
+        if result[row][col] != background:
+            raise SolverError("ARC reflected ray is obstructed")
+        result[row][col] = fill
+        changed = True
+    if not changed:
+        raise SolverError("ARC reflected ray adds no cells")
+    return result
+
+
 def _mark_max_background_rows_and_columns(grid: Grid, fill: int) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -2648,6 +2723,10 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     ]
     bases += [
         lambda g, f=fill: _alternate_diagonal_runs(g, f)
+        for fill in added_colors
+    ]
+    bases += [
+        lambda g, f=fill: _reflect_diagonal_signal_off_wall(g, f)
         for fill in added_colors
     ]
     bases += [
