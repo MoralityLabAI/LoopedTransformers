@@ -2870,3 +2870,21 @@ def test_cipher_routes_inline_grids_with_block_index_wording() -> None:
     rule = f"grids: [{grid}]\nSelect a grid based on the block index (modulo 8). Shift position: new_row = (row + 1) % 5, new_col = (col + 1) % 5."
     assert solve_cipher(rule + '\n### Question:\nPlaintext: "AB"') == "```python\n[['DC']]\n```"
     assert solve_cipher(rule + '\n### Question:\nCiphertext: "DC"') == "```python\n[['AB']]\n```"
+
+
+def test_cipher_parses_equals_sign_alphabet_key() -> None:
+    rule = "cipher_alphabets = {'AB': 'BCDEFGHIJKLMNOPQRSTUVWXYZA'}\nstandard_alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'\nKEY = A"
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: ABC') == "```python\n[['BCD']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: BCD') == "```python\n[['ABC']]\n```"
+
+
+def test_cipher_parses_shift_key_caesar_alias() -> None:
+    rule = "Cipher Type: Caesar Cipher\nShift Key: 12\nShift each uppercase letter forward by the Shift Key."
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "AZ"') == "```python\n[['ML']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "ML"') == "```python\n[['AZ']]\n```"
+
+
+def test_cipher_reverses_vowels_in_place() -> None:
+    rule = "method: reverse_vowels\nIdentify all vowels and reverse the order of these vowels in the same positions."
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "Abecid"') == "```python\n[['ibecAd']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "ibecAd"') == "```python\n[['Abecid']]\n```"

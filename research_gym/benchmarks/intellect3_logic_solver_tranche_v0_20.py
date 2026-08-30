@@ -582,7 +582,7 @@ def _solve_alphabet_cipher(question: str, direction: str, payload: str) -> str:
             if not alphabets:
                 raise
         standard = string.ascii_uppercase
-    key_matches = re.findall(r"(?im)^\s*-?\s*(?:key[_ ]string|key)\s*:\s*['\"]?([A-Z]+)['\"]?\s*$", question)
+    key_matches = re.findall(r"(?im)^\s*-?\s*(?:key[_ ]string|key)\s*[:=]\s*['\"]?([A-Z]+)['\"]?\s*$", question)
     key = key_matches[-1] if key_matches else _text_value(question, "Key String", "key_string", "Key", "key")
     out = []
     for index, char in enumerate(payload):
@@ -2725,6 +2725,11 @@ def _solve_keyword_morse_reverse(question: str, direction: str, payload: str) ->
     )
 
 
+def _solve_reverse_vowels(payload: str) -> str:
+    reversed_vowels = iter(char for char in reversed(payload) if char in "aeiouAEIOU")
+    return "".join(next(reversed_vowels) if char in "aeiouAEIOU" else char for char in payload)
+
+
 def _generic_string_rule(question: str, direction: str, payload: str) -> str:
     lower = question.lower()
     encrypt = direction == "encrypt"
@@ -3191,7 +3196,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
     )
     if simple_caesar:
         try:
-            shift = _number(question, "Shift Value", "shift_value", "Rotation Amount", "rotation_amount", "Shift Amount", "shift_amount", "Shift", "shift")
+            shift = _number(question, "Shift Value", "shift_value", "Shift Key", "shift_key", "Rotation Amount", "rotation_amount", "Shift Amount", "shift_amount", "Shift", "shift")
         except SolverError:
             match = re.search(r"(?i)shift of\s+(\d+)", question)
             if not match:
@@ -3257,6 +3262,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_morse(question, direction, payload)
     if "morse" in lower and "keyword" in lower and "alphabetical index" in lower and "reverse the morse" in lower:
         return _solve_keyword_morse_reverse(question, direction, payload)
+    if "reverse_vowels" in lower or "reverse the order of these vowels" in lower:
+        return _solve_reverse_vowels(payload)
     if "ascii" in lower and any(key in lower for key in ("matrix_key", "k_q_x")) and ("multiply" in lower or "x * k_q_x" in lower or "x * matrix_key" in lower):
         return _solve_ascii_multiply(question, direction, payload)
     if "operation_type" in lower and "reverse_lines" in lower and "matrix_cols" in lower:
