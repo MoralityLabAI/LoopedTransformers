@@ -404,7 +404,7 @@ def _solve_reels(question: str, direction: str, payload: str) -> str:
     try:
         reels = _literal_after(question, ("REELS", "Reels", "reels", "Reel List", "reels_list"))
     except SolverError:
-        reels = re.findall(r"(?im)Reel\d+\s*:\s*[\"']?([A-Z]+)[\"']?\s*,?\s*$", question)
+        reels = re.findall(r"(?im)Reel\s*\d+\s*:\s*[\"']?([A-Z](?:[A-Z ]*[A-Z])?)[\"']?\s*,?\s*$", question)
     if not reels:
         match = re.search(r"(?im)REELS\s*=\s*(\[[^\r\n]+\])", question)
         if not match:
@@ -418,7 +418,7 @@ def _solve_reels(question: str, direction: str, payload: str) -> str:
             reels = dict(_literal_after(question, ("Context", "context"))).get("reels", [])
         except (SolverError, TypeError, ValueError):
             reels = []
-    reels = ["".join(map(str, reel)) for reel in reels]
+    reels = ["".join(map(str, reel)).replace(" ", "") for reel in reels]
     out = []
     for index, char in enumerate(payload):
         reel = reels[index % len(reels)]
@@ -443,6 +443,19 @@ def _solve_grids(question: str, direction: str, payload: str) -> str:
         if not values:
             raise
     if values and isinstance(values, list) and isinstance(values[0], list) and values[0] and isinstance(values[0][0], str):
+        inline = re.search(r"(?im)^\s*-?\s*grids\s*:\s*(.+)\s*$", question)
+        if inline:
+            body = inline.group(1).strip().rstrip(",")
+            for candidate in ("[" + body + "]", "[" + body[:-1] + "]" if body.endswith("]") else ""):
+                if not candidate:
+                    continue
+                try:
+                    parsed = ast.literal_eval(candidate)
+                except (SyntaxError, ValueError):
+                    continue
+                if parsed and all(isinstance(grid, list) and grid and isinstance(grid[0], list) for grid in parsed):
+                    values = parsed
+                    break
         match = re.search(r"(?is)(?:^|\n)\s*-?\s*grids\s*:\s*(.*?)\n\s*-\s*Encryption Steps", question)
         if match:
             bulleted = []
@@ -2820,7 +2833,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_affine(question, direction, payload)
     if "5x5 gird" in lower and "row index" in lower and "column index" in lower:
         return _solve_coordinate(question, direction, payload)
-    if "grids:" in lower and "row+1" in lower and "col+1" in lower:
+    if "grids:" in lower and "row+1" in lower and ("col+1" in lower or "column+1" in lower):
         return _solve_grids(question, direction, payload)
     if "5x5 grids" in lower and "shift the row and column indices by +1" in lower:
         return _solve_grid_pattern(question, direction, payload)
@@ -2856,6 +2869,9 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         or re.search(r"[\"']reels[\"']\s*:", question)
     ):
         return _solve_reels(question, direction, payload)
+    if "cipher_method: rotation_concatenation" in lower and "rotation_amount" in lower:
+        amount = _number(question, "rotation_amount", "Rotation Amount")
+        return _rotate(payload, amount, left=encrypt)
     if "next uppercase letter in the alphabet" in lower and "previous uppercase letter in the alphabet" in lower:
         return _caesar(payload, 1 if encrypt else -1)
     if "morse" in lower and ("table" in lower or "morse_code_dict" in lower or "morse code dictionary" in lower):

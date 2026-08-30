@@ -2469,3 +2469,21 @@ def test_cipher_reads_list_metadata_from_json_context() -> None:
     ciphertext = "['FG', 'DE']"
     assert solve_cipher(rule + f'\n### Question:\nPlaintext: {plaintext}') == "```python\n" + repr([[ciphertext[1:-1]]]) + "\n```"
     assert solve_cipher(rule + f'\n### Question:\nEncrypted data: {ciphertext}') == "```python\n" + repr([[plaintext[1:-1]]]) + "\n```"
+
+
+def test_cipher_parses_spaced_numbered_reel_definitions() -> None:
+    rule = "Reels:\n- Reel 1: ABC EIGDJFVUYMHTQKZOLRXSPWN\n- Reel 2: ACD EHFIJKTLMOUVYGZNPQXRWSB\nUse reels in cyclical order."
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "AA"') == "```python\n[['BC']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "BC"') == "```python\n[['AA']]\n```"
+
+
+def test_cipher_parses_consecutive_inline_grid_literals() -> None:
+    rule = "grids: [['A', 'B'], ['C', 'D']], [['C', 'D'], ['A', 'B']]\nblock_size: 2\nReplace with (row+1) and (column+1)."
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "ABCD"') == "```python\n[['DCBA']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "DCBA"') == "```python\n[['ABCD']]\n```"
+
+
+def test_cipher_accepts_full_length_rotation_concatenation() -> None:
+    rule = "cipher_method: rotation_concatenation\nrotation_amount: 7\nRotate left for encryption and right for decryption."
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: JJRDWAD') == "```python\n[['JJRDWAD']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: JJRDWAD') == "```python\n[['JJRDWAD']]\n```"
