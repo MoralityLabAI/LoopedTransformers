@@ -360,3 +360,15 @@ def test_arc_outputs_columns_for_tied_largest_components() -> None:
  for color,cells in objects:
   for row,col in cells:test[row][col]=color
  assert program(test)==[[5,3,8] for _ in range(5)]
+
+def test_arc_extends_rays_from_missing_l_triomino_corners() -> None:
+ source=[[0]*9 for _ in range(9)]
+ for row,col in ((2,1),(3,1),(3,2),(5,6),(5,7),(6,7)):source[row][col]=7
+ target=[row[:] for row in source]
+ for row,col in ((1,3),(0,4),(7,5),(8,4)):target[row][col]=7
+ program=synthesize_arc([(source,target)])
+ test=[[0]*10 for _ in range(10)]
+ for row,col in ((3,4),(4,3),(4,4),(5,6),(5,7),(6,6),(7,1),(7,2),(8,1)):test[row][col]=8
+ expected=[row[:] for row in test]
+ for row,col in ((2,2),(1,1),(0,0),(7,8),(8,9),(9,3)):expected[row][col]=8
+ assert program(test)==expected
