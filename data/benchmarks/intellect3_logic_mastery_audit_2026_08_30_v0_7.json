@@ -1,0 +1,55 @@
+{
+  "schema": "intellect3-logic-environment-mastery-audit-v0.7",
+  "audited_on": "2026-08-30",
+  "audit_parent_commit": "922089ebb3cbf613d7c55706eabd035d3e19f39e",
+  "previous_audit": {
+    "path": "data/benchmarks/intellect3_logic_mastery_audit_2026_08_30_v0_6.json",
+    "sha256": "ebb375603523ca3b06c5718fcb8bb6e6d451df538fa520c15739fc9b26233a73",
+    "covered_official_solver_tasks": 27
+  },
+  "new_mastery_evidence": {
+    "task": "cipher",
+    "source_audit": "data/audits/intellect3_logic_cipher_remediation_v0_2_source_audit.json",
+    "source_audit_sha256": "23186eb72a4dcfac43233b1003a55605fcd3408853be883c7d06209282d90d92",
+    "clean_official_population_rows": 166,
+    "original_clean_failures": 62,
+    "development_remediation_correct": 51,
+    "development_remediation_rows": 51,
+    "target_blind_frozen_replay_correct": 11,
+    "target_blind_frozen_replay_rows": 11,
+    "semantically_consistent_regression_correct": 103,
+    "semantically_consistent_regression_rows": 103,
+    "prompt_answer_contradictions": 1,
+    "adjusted_population_reward": 1.0,
+    "compiler_changed_after_freeze": false,
+    "target_specific_exceptions": false,
+    "anomaly_adjusted_passed": true
+  },
+  "mastery_gate": {
+    "covered_official_solver_tasks": 28,
+    "required_official_solver_tasks": 29,
+    "all_task_rewards_one": false,
+    "achieved": false
+  },
+  "unresolved": [
+    {
+      "task": "arc_agi",
+      "status": "training_in_progress",
+      "training_correct": 20,
+      "training_rows": 313,
+      "training_reward": 0.06389776357827476,
+      "evaluation_rows": 78,
+      "evaluation_status": "sealed"
+    }
+  ],
+  "next_valid_tranche": {
+    "task": "arc_agi",
+    "reason": "It is the sole unresolved official task and retains a pristine 78-row held-out evaluation.",
+    "required_protocol": "Continue question-only program-synthesis development on the 313 training rows, preserve every iteration as an atomic commit, freeze only after a defensible training gate, then evaluate the 78 held-out rows exactly once."
+  },
+  "claim_boundary": [
+    "Cipher is counted under disclosed post-failure remediation and one source-proven prompt/answer contradiction, not pristine replacement held-out generalization.",
+    "ARC-AGI evaluation remains sealed.",
+    "Full environment mastery is not claimed."
+  ]
+}
