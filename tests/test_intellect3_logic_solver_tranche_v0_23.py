@@ -569,3 +569,23 @@ def test_arc_color_band_denoiser_refuses_learned_recoloring() -> None:
  try:synthesize_arc(pairs)
  except SolverError:pass
  else:raise AssertionError("color-preserving denoiser accepted a learned recoloring")
+
+def test_arc_stamps_dense_templates_at_sparse_marker_patterns() -> None:
+ template=[[8]*12 for _ in range(8)]
+ template[1][1:4]=[1,2,1];template[2][1:4]=[1,1,1]
+ template[4][7:10]=[1,3,1];template[5][7:10]=[1,1,1];template[6][7:10]=[1,3,1]
+ query=[[0]*12 for _ in range(8)]
+ query[2][5]=2;query[4][2]=3;query[6][2]=3;query[0][10]=7
+ source=template+query
+ target=[[0]*12 for _ in range(8)]
+ target[2][4:7]=[1,2,1];target[3][4:7]=[1,1,1]
+ target[4][1:4]=[1,3,1];target[5][1:4]=[1,1,1];target[6][1:4]=[1,3,1]
+ program=synthesize_arc([(source,target)])
+ test=[[4]*8+[6]*8 for _ in range(9)]
+ test[1][8+2:8+4]=[5,5];test[2][8+2:8+4]=[7,5];test[3][8+2:8+4]=[5,5]
+ test[5][8+1:8+5]=[5,9,5,5];test[6][8+1:8+5]=[5,5,5,9]
+ test[3][1]=7;test[6][2]=9;test[7][4]=9;test[0][7]=1
+ expected=[[4]*8 for _ in range(9)]
+ expected[2][1:3]=[5,5];expected[3][1:3]=[7,5];expected[4][1:3]=[5,5]
+ expected[6][1:5]=[5,9,5,5];expected[7][1:5]=[5,5,5,9]
+ assert program(test)==expected

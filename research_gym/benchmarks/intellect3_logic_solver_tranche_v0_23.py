@@ -869,6 +869,168 @@ def _stamp_reference_at_marker_pairs(grid: Grid) -> Grid:
     return result
 
 
+def _stamp_template_objects_at_marker_patterns(grid: Grid) -> Grid:
+    def objects(panel: Grid) -> tuple[int, list[dict[str, object]]]:
+        background = _background(panel)
+        height, width = len(panel), len(panel[0])
+        seen: set[tuple[int, int]] = set()
+        result: list[dict[str, object]] = []
+        for start_row in range(height):
+            for start_col in range(width):
+                if panel[start_row][start_col] == background or (start_row, start_col) in seen:
+                    continue
+                queue = deque([(start_row, start_col)])
+                seen.add((start_row, start_col))
+                cells: list[tuple[int, int]] = []
+                while queue:
+                    row, col = queue.popleft()
+                    cells.append((row, col))
+                    for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                        nr, nc = row + dr, col + dc
+                        if (
+                            0 <= nr < height
+                            and 0 <= nc < width
+                            and panel[nr][nc] != background
+                            and (nr, nc) not in seen
+                        ):
+                            seen.add((nr, nc))
+                            queue.append((nr, nc))
+                rows, cols = zip(*cells)
+                top, bottom = min(rows), max(rows)
+                left, right = min(cols), max(cols)
+                rectangle = {
+                    (row, col)
+                    for row in range(top, bottom + 1)
+                    for col in range(left, right + 1)
+                }
+                if set(cells) != rectangle:
+                    continue
+                counts = Counter(panel[row][col] for row, col in cells)
+                if len(counts) != 2:
+                    continue
+                ranked = counts.most_common()
+                if ranked[0][1] == ranked[1][1]:
+                    continue
+                marker = ranked[1][0]
+                patch = [panel[row][left:right + 1] for row in range(top, bottom + 1)]
+                pattern = {
+                    (row - top, col - left)
+                    for row, col in cells
+                    if panel[row][col] == marker
+                }
+                result.append({"marker": marker, "patch": patch, "pattern": pattern})
+        return background, result
+
+    def transfer(template: Grid, query: Grid) -> Grid:
+        _, templates = objects(template)
+        query_background = _background(query)
+        if len(templates) < 2:
+            raise SolverError("ARC marker templates are absent")
+        marker_colors = {int(item["marker"]) for item in templates}
+        if len(marker_colors) < 2:
+            raise SolverError("ARC marker templates lack distinct signatures")
+        relevant = {
+            (row, col)
+            for row, values in enumerate(query)
+            for col, value in enumerate(values)
+            if value in marker_colors
+        }
+        if not relevant or {
+            query[row][col] for row, col in relevant
+        } != marker_colors:
+            raise SolverError("ARC query does not use every template marker color")
+
+        occurrences: list[dict[str, object]] = []
+        for item in templates:
+            marker = int(item["marker"])
+            patch = item["patch"]
+            pattern = item["pattern"]
+            assert isinstance(patch, list) and isinstance(pattern, set)
+            first_row, first_col = min(pattern)
+            patch_height, patch_width = len(patch), len(patch[0])
+            for query_row, query_col in relevant:
+                if query[query_row][query_col] != marker:
+                    continue
+                top, left = query_row - first_row, query_col - first_col
+                if top < 0 or left < 0 or top + patch_height > len(query) or left + patch_width > len(query[0]):
+                    continue
+                consumed = {(top + row, left + col) for row, col in pattern}
+                if any(query[row][col] != marker for row, col in consumed):
+                    continue
+                box = {
+                    (row, col)
+                    for row in range(top, top + patch_height)
+                    for col in range(left, left + patch_width)
+                }
+                if (relevant & box) != consumed:
+                    continue
+                occurrences.append({
+                    "consumed": consumed,
+                    "box": box,
+                    "top": top,
+                    "left": left,
+                    "patch": patch,
+                })
+        if not occurrences:
+            raise SolverError("ARC marker templates have no query occurrences")
+
+        by_cell = {
+            cell: [item for item in occurrences if cell in item["consumed"]]
+            for cell in relevant
+        }
+        outputs: list[Grid] = []
+
+        def search(remaining: set[tuple[int, int]], used: set[tuple[int, int]], chosen: list[dict[str, object]]) -> None:
+            if len(outputs) > 8:
+                return
+            if not remaining:
+                output = [[query_background] * len(query[0]) for _ in query]
+                for item in chosen:
+                    patch = item["patch"]
+                    assert isinstance(patch, list)
+                    top, left = int(item["top"]), int(item["left"])
+                    for row, values in enumerate(patch):
+                        output[top + row][left:left + len(values)] = values[:]
+                if output not in outputs:
+                    outputs.append(output)
+                return
+            cell = min(remaining, key=lambda value: len(by_cell[value]))
+            for item in by_cell[cell]:
+                consumed = item["consumed"]
+                box = item["box"]
+                assert isinstance(consumed, set) and isinstance(box, set)
+                if not consumed <= remaining or box & used:
+                    continue
+                search(remaining - consumed, used | box, chosen + [item])
+
+        search(relevant, set(), [])
+        if len(outputs) != 1:
+            raise SolverError("ARC marker-template placement is missing or ambiguous")
+        return outputs[0]
+
+    candidates: list[Grid] = []
+    height, width = len(grid), len(grid[0])
+    panel_pairs: list[tuple[Grid, Grid]] = []
+    if height % 2 == 0:
+        middle = height // 2
+        panel_pairs.extend(((grid[:middle], grid[middle:]), (grid[middle:], grid[:middle])))
+    if width % 2 == 0:
+        middle = width // 2
+        left = [row[:middle] for row in grid]
+        right = [row[middle:] for row in grid]
+        panel_pairs.extend(((left, right), (right, left)))
+    for template, query in panel_pairs:
+        try:
+            candidate = transfer(template, query)
+        except SolverError:
+            continue
+        if candidate not in candidates:
+            candidates.append(candidate)
+    if len(candidates) != 1:
+        raise SolverError("ARC template/query panel split is missing or ambiguous")
+    return candidates[0]
+
+
 def _complete_learned_three_cell_lines(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -2141,7 +2303,7 @@ def _concat_v(grid: Grid, other: Callable[[Grid], Grid]) -> Grid:
 
 def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     source, target = pair; hi, wi, ho, wo = len(source), len(source[0]), len(target), len(target[0])
-    bases: list[Callable[[Grid], Grid]] = [_denoise_axis_aligned_color_bands, _complete_rotational_checkerboard_tile, _recover_zero_mask_from_symmetry, _fill_rectangle_interiors, _crop_unique_monochrome_frame, _frame_interior, _overlay_separator_quadrants, _summarize_mirrored_uniform_panels, _summarize_zero_separated_panels, _columns_for_largest_components, _extend_l_triomino_missing_corners, _recolor_shape_matching_framed_exemplar, _connect_aligned_markers_to_two_by_two_hub, _extract_recolored_corner_box, _project_inner_markers_to_opposite_outer_corners, _emit_upward_signal_diagonals, _mirror_uniform_top_prefix_to_bottom, _expand_rows_from_two_color_template, _stamp_reference_at_marker_pairs, _complete_learned_three_cell_lines, _tile_colored_pattern_with_mask, _project_two_by_two_seed_outward, _shift_objects_right_with_anchors, _repeat_foreground_band_vertically, _extend_framed_rectangle_to_marker, _extend_marked_rectangle_beams, _framed_center, _region_with_most_markers, _symmetric_component_crop, _copy, _rot90, lambda g: _rot90(_rot90(g)), lambda g: _rot90(_rot90(_rot90(g))), _flip_h, _flip_v, _transpose,
+    bases: list[Callable[[Grid], Grid]] = [_stamp_template_objects_at_marker_patterns, _denoise_axis_aligned_color_bands, _complete_rotational_checkerboard_tile, _recover_zero_mask_from_symmetry, _fill_rectangle_interiors, _crop_unique_monochrome_frame, _frame_interior, _overlay_separator_quadrants, _summarize_mirrored_uniform_panels, _summarize_zero_separated_panels, _columns_for_largest_components, _extend_l_triomino_missing_corners, _recolor_shape_matching_framed_exemplar, _connect_aligned_markers_to_two_by_two_hub, _extract_recolored_corner_box, _project_inner_markers_to_opposite_outer_corners, _emit_upward_signal_diagonals, _mirror_uniform_top_prefix_to_bottom, _expand_rows_from_two_color_template, _stamp_reference_at_marker_pairs, _complete_learned_three_cell_lines, _tile_colored_pattern_with_mask, _project_two_by_two_seed_outward, _shift_objects_right_with_anchors, _repeat_foreground_band_vertically, _extend_framed_rectangle_to_marker, _extend_marked_rectangle_beams, _framed_center, _region_with_most_markers, _symmetric_component_crop, _copy, _rot90, lambda g: _rot90(_rot90(g)), lambda g: _rot90(_rot90(_rot90(g))), _flip_h, _flip_v, _transpose,
         lambda g: _crop(g), lambda g: _crop(g, 0), lambda g: _component_crop(g, "largest"), lambda g: _component_crop(g, "smallest"),
         lambda g: _concat_h(g, _flip_h), lambda g: [left + right for left, right in zip(_flip_h(g), g)], lambda g: _concat_v(g, _flip_v), lambda g: _flip_v(g) + _copy(g)]
     try:
