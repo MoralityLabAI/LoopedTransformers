@@ -161,3 +161,11 @@ def test_arc_tiles_colored_pattern_with_monochrome_mask() -> None:
  program=synthesize_arc([(source,target)])
  test=[[4,0],[5,6],[0,8],[8,0]]
  assert program(test)==[[0,4,0,0],[4,0,0,0],[0,5,0,6],[5,0,6,0]]
+
+def test_arc_encodes_marker_column_as_uniform_row_color() -> None:
+ pairs=[(
+  [[7,0,0,0],[0,7,0,0],[0,0,7,0],[0,0,0,7]],
+  [[2,2,2,2],[3,3,3,3],[4,4,4,4],[5,5,5,5]],
+ )]
+ test=[[0,0,7,0],[7,0,0,0],[0,0,0,7]]
+ assert synthesize_arc(pairs)(test)==[[4,4,4,4],[2,2,2,2],[5,5,5,5]]

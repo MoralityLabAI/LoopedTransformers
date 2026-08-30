@@ -784,6 +784,41 @@ def _tile_colored_pattern_with_mask(grid: Grid) -> Grid:
     return result
 
 
+def _learn_marker_column_encoder(source: Grid, target: Grid) -> Callable[[Grid], Grid]:
+    if len(source) != len(target) or len(source[0]) != len(target[0]):
+        raise SolverError("ARC marker-column encoder shape mismatch")
+    background = _background(source)
+    marker_colors: set[int] = set()
+    mapping: dict[int, int] = {}
+    for source_row, target_row in zip(source, target):
+        positions = [col for col, value in enumerate(source_row) if value != background]
+        if len(positions) != 1 or len(set(target_row)) != 1:
+            raise SolverError("ARC marker-column encoder row mismatch")
+        position = positions[0]
+        marker_colors.add(source_row[position])
+        output_color = target_row[0]
+        if position in mapping and mapping[position] != output_color:
+            raise SolverError("ARC marker-column encoder is inconsistent")
+        mapping[position] = output_color
+    if len(marker_colors) != 1 or len(mapping) < 2:
+        raise SolverError("ARC marker-column encoder lacks coverage")
+    marker = next(iter(marker_colors))
+    width = len(source[0])
+
+    def program(grid: Grid) -> Grid:
+        if any(len(row) != width for row in grid):
+            raise SolverError("ARC marker-column encoder width mismatch")
+        result: Grid = []
+        for row in grid:
+            positions = [col for col, value in enumerate(row) if value != background]
+            if len(positions) != 1 or row[positions[0]] != marker or positions[0] not in mapping:
+                raise SolverError("ARC marker-column encoder test row mismatch")
+            result.append([mapping[positions[0]]] * width)
+        return result
+
+    return program
+
+
 def _fill_rectangle_interiors(grid: Grid) -> Grid:
     result = _copy(grid)
     changed = False
@@ -831,6 +866,10 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases: list[Callable[[Grid], Grid]] = [_fill_rectangle_interiors, _frame_interior, _overlay_separator_quadrants, _summarize_zero_separated_panels, _mirror_uniform_top_prefix_to_bottom, _expand_rows_from_two_color_template, _stamp_reference_at_marker_pairs, _complete_learned_three_cell_lines, _tile_colored_pattern_with_mask, _extend_marked_rectangle_beams, _framed_center, _region_with_most_markers, _symmetric_component_crop, _copy, _rot90, lambda g: _rot90(_rot90(g)), lambda g: _rot90(_rot90(_rot90(g))), _flip_h, _flip_v, _transpose,
         lambda g: _crop(g), lambda g: _crop(g, 0), lambda g: _component_crop(g, "largest"), lambda g: _component_crop(g, "smallest"),
         lambda g: _concat_h(g, _flip_h), lambda g: [left + right for left, right in zip(_flip_h(g), g)], lambda g: _concat_v(g, _flip_v), lambda g: _flip_v(g) + _copy(g)]
+    try:
+        bases.insert(0, _learn_marker_column_encoder(source, target))
+    except SolverError:
+        pass
     source_colors = {cell for row in source for cell in row}
     added_colors = {cell for row in target for cell in row} - source_colors
     bases += [
