@@ -2710,7 +2710,12 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         "collect all row indices and column indices separately" in lower
         or "collect all row indices and then all column indices" in lower
         or "collect all the row coordinates and column coordinates" in lower
-    ) and ("concatenate row indices and column indices" in lower or "concatenate row coordinates and column coordinates" in lower):
+        or "concatenate all `r_idx` followed by all `c_idx`" in lower
+    ) and (
+        "concatenate row indices and column indices" in lower
+        or "concatenate row coordinates and column coordinates" in lower
+        or "new_coords" in lower
+    ):
         return _solve_coordinate_fractionation(question, direction, payload)
     if "hexadecimal_encoding" in lower and "rearrangement_type" in lower and "rotation_amount" in lower:
         return _solve_hex_rotate_reverse(question, direction, payload)
@@ -2960,7 +2965,11 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_block_shifts(question, direction, payload)
     if "cipher_type: substitution_pattern" in lower and "pattern_length" in lower and "partition_size" in lower:
         return _solve_key_pattern_substitution(question, direction, payload)
-    if "conditional_substitution" in lower and "substitution_table_vowels" in lower or "conditional substitution" in lower and "vowel table" in lower and "consonant table" in lower:
+    if (
+        "substitution_table_vowels" in lower and "substitution_table_consonants" in lower
+    ) or (
+        "conditional substitution" in lower and "vowel table" in lower and "consonant table" in lower
+    ):
         return _solve_conditional_substitution(question, direction, payload)
     if "method: compose" in lower and "method1: elements_repeatition" in lower and "method2: elements_repeatition" in lower:
         return _solve_composed_repetition(question, direction, payload)
@@ -3158,6 +3167,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
     if any(name in lower for name in ("substitution alphabet", "substitution_alphabet", "substitution key", "substitution_key", "reversed alphabet", "reversed_alphabet")):
         return _solve_substitution_alphabet(question, direction, payload)
     if "keyword" in lower and ("corresponding" in lower or "repeated" in lower) and "shift" in lower:
+        return _solve_vigenere(question, direction, payload)
+    if "key character" in lower and "repeating the key" in lower and "a=0" in lower and "shift" in lower:
         return _solve_vigenere(question, direction, payload)
     if "cipher type: vigenere_simple" in lower:
         return _solve_vigenere(question, direction, payload)

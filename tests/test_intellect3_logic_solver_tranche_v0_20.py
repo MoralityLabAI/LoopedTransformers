@@ -2761,3 +2761,21 @@ def test_cipher_routes_alphanumeric_rotation_with_symbol_variable() -> None:
     rule = "cipher_methods: ['rotation']\nrotation_shift: 9\nIf p is an uppercase letter, shift it in the alphabet. If p is a digit, shift it in digits 0-9."
     assert solve_cipher(rule + '\n### Question:\nPlaintext: "G1IPY5DG"') == "```python\n[['P0RYH4MP']]\n```"
     assert solve_cipher(rule + '\n### Question:\nCiphertext: "P0RYH4MP"') == "```python\n[['G1IPY5DG']]\n```"
+
+
+def test_cipher_routes_named_vowel_and_consonant_tables() -> None:
+    rule = "substitution_table_vowels = {'A': '!', 'E': '@'}\nsubstitution_table_consonants = {'D': '3', 'K': '8', 'M': '0'}"
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "EKDAM"') == "```python\n[['@83!0']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "@83!0"') == "```python\n[['EKDAM']]\n```"
+
+
+def test_cipher_routes_new_coords_fractionation_wording() -> None:
+    rule = "grid = [['A', 'B'], ['C', 'D']]\nCollect all `r_idx` in order, and all `c_idx` in order. Concatenate all `r_idx` followed by all `c_idx` to form `new_coords`."
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "ABCD"') == "```python\n[['ADBB']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "ADBB"') == "```python\n[['ABCD']]\n```"
+
+
+def test_cipher_routes_repeating_key_character_wording() -> None:
+    rule = "Key: IILHZVOFK\nDetermine the corresponding key character, repeating the key if necessary. Calculate its shift value (A=0, B=1, ... Z=25)."
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "YTJWXQ"') == "```python\n[['GBUDWL']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "GBUDWL"') == "```python\n[['YTJWXQ']]\n```"
