@@ -327,8 +327,8 @@ def _solve_adfgvx_table(question: str, direction: str, payload: str) -> str:
 
 
 def _solve_binary_xor_permutation(question: str, direction: str, payload: str) -> str:
-    key_matches = re.findall(r"(?im)['\"]?fixed_key['\"]?\s*[:=]\s*['\"]([01]{8})['\"]", question)
-    key = key_matches[-1] if key_matches else _text_value(question, "Fixed Key", "XOR Key", "Key", "key")
+    key_matches = re.findall(r"(?im)['\"]?fixed_key['\"]?\s*[:=]\s*['\"]?([01]{8})['\"]?\s*$", question)
+    key = key_matches[-1] if key_matches else _text_value(question, "Fixed Key", "fixed_key", "XOR Key", "Key", "key")
 
     def permutation_value(*names: str) -> tuple[int, ...]:
         value = _literal_after(question, names)
@@ -1789,11 +1789,14 @@ def _solve_reversed_hex_chunks(question: str, direction: str, payload: str) -> s
     if not delimiter_match:
         raise SolverError("Cipher split delimiter not found")
     delimiter = delimiter_match.group(1)
+    order = _text_value(question, "Concatenation Order", "concatenation_order").lower()
+    reverse_chunks = order == "reversed"
     if direction == "encrypt":
         encoded = payload.encode("utf-8").hex()
         chunks = [encoded[index:index + size] for index in range(0, len(encoded), size)]
-        return delimiter.join(reversed(chunks))
-    encoded = "".join(reversed(payload.split(delimiter)))
+        return delimiter.join(reversed(chunks) if reverse_chunks else chunks)
+    chunks = payload.split(delimiter)
+    encoded = "".join(reversed(chunks) if reverse_chunks else chunks)
     return bytes.fromhex(encoded).decode("utf-8")
 
 
@@ -2680,6 +2683,27 @@ def _solve_caesar_morse(question: str, direction: str, payload: str) -> str:
     return _caesar(decoded, -shift)
 
 
+def _solve_keyword_morse_reverse(question: str, direction: str, payload: str) -> str:
+    keyword = _text_value(question, "Keyword", "keyword").upper()
+    symbols = (
+        ".- -... -.-. -.. . ..-. --. .... .. .--- -.- .-.. -- -. "
+        "--- .--. --.- .-. ... - ..- ...- .-- -..- -.-- --.."
+    ).split()
+    mapping = dict(zip(string.ascii_uppercase, symbols))
+    inverse = {value: key for key, value in mapping.items()}
+    if direction == "encrypt":
+        codes = [mapping[char] for char in payload]
+        return " ".join(
+            code[::-1] if (ord(keyword[index % len(keyword)]) - ord("A")) % 2 else code
+            for index, code in enumerate(codes)
+        )
+    codes = payload.split()
+    return "".join(
+        inverse[code[::-1] if (ord(keyword[index % len(keyword)]) - ord("A")) % 2 else code]
+        for index, code in enumerate(codes)
+    )
+
+
 def _generic_string_rule(question: str, direction: str, payload: str) -> str:
     lower = question.lower()
     encrypt = direction == "encrypt"
@@ -3087,7 +3111,11 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_shifted_keyword_alphabet(question, direction, payload)
     if "cipher_type: rsa" in lower or "rsa_like" in lower and "mod n" in lower or "encryption exponent (e)" in lower and "modulus (n)" in lower or "c = p^e mod n" in lower or "pow(x, e, n)" in lower or re.search(r"(?:y\s*=\s*\(x\s*\^\s*e\)|\([^)]*\)\s*\^\s*e)\s*mod\s*n", lower):
         return _solve_modular_exponent(question, payload)
-    if "encoding_method: hexadecimal" in lower and "split_size" in lower and "split_delimiter" in lower and "concatenation_order: reversed" in lower:
+    if ("encoding_method: hexadecimal" in lower or "encoding method: hexadecimal" in lower) and (
+        "split_size" in lower or "split size" in lower
+    ) and ("split_delimiter" in lower or "split delimiter" in lower) and (
+        "concatenation_order" in lower or "concatenation order" in lower
+    ):
         return _solve_reversed_hex_chunks(question, direction, payload)
     if "elements_reverse" in lower and "elements_insertion" in lower:
         return _solve_reverse_insert(question, direction, payload)
@@ -3198,6 +3226,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _caesar(payload, 1 if encrypt else -1)
     if "morse" in lower and ("table" in lower or "morse_code_dict" in lower or "morse code dictionary" in lower):
         return _solve_morse(question, direction, payload)
+    if "morse" in lower and "keyword" in lower and "alphabetical index" in lower and "reverse the morse" in lower:
+        return _solve_keyword_morse_reverse(question, direction, payload)
     if "ascii" in lower and any(key in lower for key in ("matrix_key", "k_q_x")) and ("multiply" in lower or "x * k_q_x" in lower or "x * matrix_key" in lower):
         return _solve_ascii_multiply(question, direction, payload)
     if "operation_type" in lower and "reverse_lines" in lower and "matrix_cols" in lower:

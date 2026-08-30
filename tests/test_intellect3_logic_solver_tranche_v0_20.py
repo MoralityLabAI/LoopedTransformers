@@ -2815,3 +2815,21 @@ def test_cipher_rotates_each_matrix_row_by_signed_key() -> None:
     rule = "matrix_rows: 2\nmatrix_cols: 3\nrotation_key: ['1', '-1']\nFor each row, rotate the row to the right by the shift value."
     assert solve_cipher(rule + '\n### Question:\nPlaintext: "ABCDEF"') == "```python\n[['CABEFD']]\n```"
     assert solve_cipher(rule + '\n### Question:\nCiphertext: "CABEFD"') == "```python\n[['ABCDEF']]\n```"
+
+
+def test_cipher_preserves_original_hex_chunk_order() -> None:
+    rule = "Encoding Method: hexadecimal\nSplit Size: 4\nSplit Delimiter: _\nConcatenation Order: original"
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "ABC"') == "```python\n[['4142_43']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "4142_43"') == "```python\n[['ABC']]\n```"
+
+
+def test_cipher_parses_unquoted_binary_xor_key() -> None:
+    rule = "fixed_key: 00000000\npermutation_table: (2, 0, 3, 1, 4, 6, 5, 7)\ninverse_permutation_table: (1, 3, 0, 2, 4, 6, 5, 7)\nUse 8-bit binary XOR and permutation."
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "A"') == "```python\n[['00010001']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "00010001"') == "```python\n[['A']]\n```"
+
+
+def test_cipher_reverses_morse_by_keyword_index_parity() -> None:
+    rule = "Keyword: AB\nIf the alphabetical index (A=0, B=1, ...) of the keyword character is odd, reverse the Morse code."
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "AB"') == "```python\n[['.- ...-']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: ".- ...-"') == "```python\n[['AB']]\n```"
