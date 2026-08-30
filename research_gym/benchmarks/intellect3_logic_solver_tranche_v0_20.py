@@ -1526,10 +1526,30 @@ def _solve_block_shifts(question: str, direction: str, payload: str) -> str:
 
 
 def _solve_conditional_substitution(question: str, direction: str, payload: str) -> str:
-    vowels = {str(key): str(value) for key, value in _literal_after(question, ("substitution_table_vowels",)).items()}
-    consonants = {str(key): str(value) for key, value in _literal_after(question, ("substitution_table_consonants",)).items()}
+    vowels = {str(key): str(value) for key, value in _literal_after(question, ("substitution_table_vowels", "Vowel Table", "vowel_table")).items()}
+    consonants = {str(key): str(value) for key, value in _literal_after(question, ("substitution_table_consonants", "Consonant Table", "consonant_table")).items()}
     mapping = vowels | consonants
     return _substitute(payload, mapping, direction == "decrypt")
+
+
+def _solve_composed_repetition(question: str, direction: str, payload: str) -> str:
+    factors = [
+        int(value)
+        for value in re.findall(
+            r"(?im)^\s*-?\s*Method[12]\s*:\s*elements_repeatition\s*,\s*repeat_factor\s*:\s*(\d+)",
+            question,
+        )
+    ]
+    if not factors:
+        raise SolverError("Cipher composed repetition factors not found")
+    result = payload
+    if direction == "encrypt":
+        for factor in factors:
+            result = "".join(char * factor for char in result)
+        return result
+    for factor in reversed(factors):
+        result = result[::factor]
+    return result
 
 
 def _solve_mapping_reverse_swap(question: str, direction: str, payload: str) -> str:
@@ -2817,8 +2837,10 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_index_shift(question, direction, payload)
     if "block_size" in lower and "shift_even" in lower and "shift_odd" in lower:
         return _solve_block_shifts(question, direction, payload)
-    if "conditional_substitution" in lower and "substitution_table_vowels" in lower:
+    if "conditional_substitution" in lower and "substitution_table_vowels" in lower or "conditional substitution" in lower and "vowel table" in lower and "consonant table" in lower:
         return _solve_conditional_substitution(question, direction, payload)
+    if "method: compose" in lower and "method1: elements_repeatition" in lower and "method2: elements_repeatition" in lower:
+        return _solve_composed_repetition(question, direction, payload)
     if "chunk size" in lower and "keys:" in lower and "xor" in lower and "hex" in lower:
         return _solve_chunk_xor(question, direction, payload)
     if ("permutation_order" in lower or "permutation order" in lower) and ("xor_key" in lower or "xor key" in lower) and ("shift_condition" in lower or "shift condition" in lower):
@@ -3004,6 +3026,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_vigenere(question, direction, payload)
     if ("mapping table" in lower or "mapping_table" in lower) and (
         "length of the plaintext modulo 26" in lower or "length of plaintext modulo 26" in lower
+        or "plaintext length mod 26" in lower
     ):
         return _solve_payload_length_shift_mapping(question, direction, payload)
     if any(name in lower for name in ("mapping_table", "mapping table", "encryption table", "encryption_table", "encryption_map", "replacement_map", "substitution map", "substitution_map", "substitution table", "lookup table", "lookup_table")):

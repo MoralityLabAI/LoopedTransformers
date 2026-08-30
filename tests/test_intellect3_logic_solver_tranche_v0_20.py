@@ -2592,3 +2592,26 @@ def test_cipher_compiles_json_cp1252_xor_swap_pipeline() -> None:
 Decryption reverses the methods and uses the same XOR key and swap pattern.'''
     assert solve_cipher(rule + '\n### Question:\nPlaintext: "ABC"') == "```python\n[['ÃÂÁ']]\n```"
     assert solve_cipher(rule + '\n### Question:\nCiphertext: "ÃÂÁ"') == "```python\n[['ABC']]\n```"
+
+
+def test_cipher_recognizes_plaintext_length_mod_mapping_wording() -> None:
+    rule = """mapping_table: {'A': 'Z', 'B': 'Y', 'C': 'X', 'D': 'W', 'E': 'V', 'F': 'U'}
+Calculate shift key by plaintext length mod 26, shift forward, then substitute using the mapping_table."""
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "ABC"') == "```python\n[['WVU']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "WVU"') == "```python\n[['ABC']]\n```"
+
+
+def test_cipher_compiles_composed_repetition_factors() -> None:
+    rule = """Method: compose
+Method1: elements_repeatition, repeat_factor: 3
+Method2: elements_repeatition, repeat_factor: 2"""
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "AB"') == "```python\n[['AAAAAABBBBBB']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "AAAAAABBBBBB"') == "```python\n[['AB']]\n```"
+
+
+def test_cipher_reads_named_vowel_and_consonant_tables() -> None:
+    rule = """Conditional Substitution based on Vowel and Consonant Tables.
+Vowel Table: {'A': '!', 'E': '@'}
+Consonant Table: {'B': '1', 'C': '2'}"""
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "ABCEZ"') == "```python\n[['!12@Z']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "!12@Z"') == "```python\n[['ABCEZ']]\n```"
