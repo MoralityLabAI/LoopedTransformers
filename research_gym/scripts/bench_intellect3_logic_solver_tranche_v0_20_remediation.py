@@ -114,8 +114,8 @@ def evaluate_remediation_subset(
         route = ""
         try:
             route = router.predict(row.question)
-            response = solve_cipher(row.question) if route == "cipher" else ""
             route_correct += route == row.task_name
+            response = solve_cipher(row.question) if route == "cipher" else ""
             if route != row.task_name:
                 row_reward = 0.0
                 failures.append({"source_index": row.source_index, "failure": "router"})
