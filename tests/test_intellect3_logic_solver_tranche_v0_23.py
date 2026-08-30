@@ -866,3 +866,18 @@ def test_arc_mirrors_an_upper_left_motif_across_a_removed_cross() -> None:
  transfer_top=[row+row[::-1] for row in transfer_motif]
  expected=transfer_top+[row[:] for row in transfer_top[::-1]]
  assert program(transfer)==expected
+
+def test_arc_fills_tapered_outline_spans() -> None:
+ source=[[0]*10 for _ in range(8)]
+ for row,left,right in ((1,1,8),(2,2,7),(3,3,6),(4,4,5),(5,4,5)):source[row][left]=source[row][right]=3
+ target=[row[:] for row in source]
+ for row,left,right in ((1,1,8),(2,2,7),(3,3,6),(4,4,5),(5,4,5)):
+  for col in range(left,right+1):target[row][col]=3
+ program=synthesize_arc([(source,target)])
+ transfer=[[8]*12 for _ in range(9)]
+ spans=((2,2,9),(3,3,8),(4,4,7),(5,5,6),(6,5,6))
+ for row,left,right in spans:transfer[row][left]=transfer[row][right]=4
+ expected=[row[:] for row in transfer]
+ for row,left,right in spans:
+  for col in range(left,right+1):expected[row][col]=4
+ assert program(transfer)==expected
