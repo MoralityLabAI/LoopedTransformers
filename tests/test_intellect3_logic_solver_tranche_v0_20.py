@@ -1931,3 +1931,32 @@ Generate a substitution key by first including the unique characters of the keyw
 """
     assert solve_cipher(rule + '\n### Question:\nCiphertext: "JCCRXJLHXTTHQS"') == "```python\n[['BIIDYBPNYEENUV']]\n```"
     assert solve_cipher(rule + '\n### Question:\nPlaintext: "BIIDYBPNYEENUV"') == "```python\n[['JCCRXJLHXTTHQS']]\n```"
+
+
+def test_cipher_reads_cipher_alphabets_rule_alias() -> None:
+    rule = """
+cipher_alphabets_rule = {'AB': 'NOPQRSTUVWXYZABCDEFGHIJKLM', 'CD': 'ZNOPQRSTUVWXYBCDEFGHIJKLMA', 'EF': 'YZNOPQRSTUVWXCDEFGHIJKLMAB', 'GH': 'XYZNOPQRSTUVWDEFGHIJKLMABC', 'IJ': 'WXYZNOPQRSTUVEFGHIJKLMABCD', 'KL': 'VWXYZNOPQRSTUFGHIJKLMABCDE', 'MN': 'UVWXYZNOPQRSTGHIJKLMABCDEF', 'OP': 'TUVWXYZNOPQRSHIJKLMABCDEFG', 'QR': 'STUVWXYZNOPQRIJKLMABCDEFGH', 'ST': 'RSTUVWXYZNOPQJKLMABCDEFGHI', 'UV': 'QRSTUVWXYZNOPKLMABCDEFGHIJ', 'WX': 'PQRSTUVWXYZNOLMABCDEFGHIJK', 'YZ': 'OPQRSTUVWXYZNMABCDEFGHIJKL'}
+standard_alphabet = ABCDEFGHIJKLMNOPQRSTUVWXYZ
+key = KEY
+"""
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "WORLD"') == "```python\n[['BDDTO']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "BDDTO"') == "```python\n[['WORLD']]\n```"
+
+
+def test_cipher_xors_hex_with_single_integer_byte_key() -> None:
+    rule = "Key: An integer key for XOR operation.\nConvert the XOR value to a 2-digit hexadecimal string.\nContext:\nkey: 133"
+    plaintext = "20eEa){yUZ;x 4>!"
+    ciphertext = "B7B5E0C0E4ACFEFCD0DFBEFDA5B1BBA4"
+    assert solve_cipher(rule + f'\n### Question:\nCiphertext: "{ciphertext}"') == f"```python\n[[{plaintext!r}]]\n```"
+    assert solve_cipher(rule + f'\n### Question:\nPlaintext: "{plaintext}"') == f"```python\n[['{ciphertext}']]\n```"
+
+
+def test_cipher_normalizes_rendered_sim_symbol_for_reverse_mapping() -> None:
+    rule = """
+Output: A symbols string.
+Encryption Table: {'D': '$', 'E': '%', 'L': '+', 'N': '~', 'Q': '0'}
+Find the corresponding letter from the reversed Encryption Table.
+"""
+    ciphertext = "0+%$" + r"\sim"
+    assert solve_cipher(rule + f'\n### Question:\nCiphertext: "{ciphertext}"') == "```python\n[['QLEDN']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "QLEDN"') == "```python\n[['0+%$~']]\n```"

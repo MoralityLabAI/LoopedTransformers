@@ -505,7 +505,7 @@ def _solve_alphabet_cipher(question: str, direction: str, payload: str) -> str:
         alphabets = context["cipher_alphabets"]
         standard = context.get("standard_alphabet", string.ascii_uppercase)
     else:
-        alphabets = _literal_after(question, ("cipher_alphabets", "Cipher Alphabets"))
+        alphabets = _literal_after(question, ("cipher_alphabets", "Cipher Alphabets", "cipher_alphabets_rule"))
         standard = string.ascii_uppercase
     key_matches = re.findall(r"(?im)^\s*-?\s*(?:key[_ ]string|key)\s*:\s*['\"]?([A-Z]+)['\"]?\s*$", question)
     key = key_matches[-1] if key_matches else _text_value(question, "Key String", "key_string", "Key", "key")
@@ -900,6 +900,23 @@ def _solve_cp1252_xor(question: str, direction: str, payload: str) -> str:
         return values.decode("cp1252")
     except UnicodeDecodeError:
         return values.decode("latin-1")
+
+
+def _solve_numeric_xor_hex(question: str, direction: str, payload: str) -> str:
+    key = _number(question, "Key", "key")
+    if not 0 <= key <= 255:
+        raise SolverError("Cipher numeric XOR key is outside byte range")
+    if direction == "encrypt":
+        return "".join(f"{ord(char) ^ key:02X}" for char in payload)
+    values = bytes.fromhex(payload)
+    return "".join(chr(value ^ key) for value in values)
+
+
+def _solve_rendered_symbol_mapping(question: str, direction: str, payload: str) -> str:
+    mapping = _mapping(question)
+    if direction == "decrypt":
+        payload = payload.replace(r"\sim", "~")
+    return _substitute(payload, mapping, direction == "decrypt")
 
 
 def _solve_structured_matrix_operation(question: str, direction: str, payload: str) -> str:
@@ -2220,12 +2237,16 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_ascii_keyword_reverse(question, direction, payload)
     if "cipher type: xor" in lower and "xor_key" in lower and "convert the resulting value back to a character" in lower:
         return _solve_cp1252_xor(question, direction, payload)
+    if "integer key for xor operation" in lower and "2-digit hexadecimal string" in lower:
+        return _solve_numeric_xor_hex(question, direction, payload)
     if "method\": \"matrix_operation" in lower and "cycle through the matrix if the data is larger" in lower:
         return _solve_structured_matrix_operation(question, direction, payload)
     if "method: search_pattern" in lower or "replace all occurrences of the pattern with the replacement" in lower:
         return _solve_search_pattern(question, direction, payload)
     if "substitute each character in the plaintext using the substitution table" in lower and "bitwise xor operation on the ascii value of each substituted character" in lower:
         return _solve_substitution_xor_reverse(question, direction, payload)
+    if "symbols string" in lower and "reversed encryption table" in lower:
+        return _solve_rendered_symbol_mapping(question, direction, payload)
     if "4 girds" in lower and "find the corresponding letter `c1` in `grid2`" in lower:
         return _solve_four_grid_pairs(question, direction, payload)
     if "grids1:" in lower and "grids2:" in lower and "grids3:" in lower and "form a triple" in lower:
