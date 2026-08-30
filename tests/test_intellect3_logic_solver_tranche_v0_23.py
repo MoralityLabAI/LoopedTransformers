@@ -1020,3 +1020,25 @@ def test_arc_emits_parity_stripes_above_a_shifted_marker() -> None:
  transfer=[[0]*10 for _ in range(9)];transfer[4][7]=3
  expected=[[4 if row<=4 and col%2==1 else 0 for col in range(10)] for row in range(9)];expected[5][7]=3
  assert program(transfer)==expected
+
+def test_arc_expands_plus_glyphs_to_axis_diagonal_stars() -> None:
+ source=[[0]*12 for _ in range(12)]
+ for row,col,value in ((2,2,7),(3,1,7),(3,2,2),(3,3,7),(4,2,7),(7,9,8),(8,8,8),(8,9,6),(8,10,8),(9,9,8)):source[row][col]=value
+ target=[row[:] for row in source]
+ for row,col,center,arm in ((3,2,2,7),(8,9,6,8)):
+  for distance in (1,2):
+   for dr,dc in ((-distance,0),(distance,0),(0,-distance),(0,distance)):target[row+dr][col+dc]=arm
+   for dr in (-distance,distance):
+    for dc in (-distance,distance):target[row+dr][col+dc]=center
+ program=synthesize_arc([(source,target)])
+ transfer=[[0]*14 for _ in range(13)]
+ for row,col,center,arm in ((2,10,5,3),(9,2,7,6)):
+  transfer[row][col]=center
+  for dr,dc in ((-1,0),(1,0),(0,-1),(0,1)):transfer[row+dr][col+dc]=arm
+ expected=[row[:] for row in transfer]
+ for row,col,center,arm in ((2,10,5,3),(9,2,7,6)):
+  for distance in (1,2):
+   for dr,dc in ((-distance,0),(distance,0),(0,-distance),(0,distance)):expected[row+dr][col+dc]=arm
+   for dr in (-distance,distance):
+    for dc in (-distance,distance):expected[row+dr][col+dc]=center
+ assert program(transfer)==expected

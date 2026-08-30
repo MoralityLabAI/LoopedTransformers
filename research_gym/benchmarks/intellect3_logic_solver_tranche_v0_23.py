@@ -2153,6 +2153,38 @@ def _emit_parity_stripes_above_shifted_marker(grid: Grid) -> Grid:
     return result
 
 
+def _expand_plus_glyphs_to_axis_diagonal_stars(grid: Grid) -> Grid:
+    height, width = len(grid), len(grid[0])
+    glyphs: list[tuple[int, int, int, int]] = []
+    covered: set[tuple[int, int]] = set()
+    for row in range(1, height - 1):
+        for col in range(1, width - 1):
+            center = grid[row][col]
+            arms = {
+                grid[row - 1][col],
+                grid[row + 1][col],
+                grid[row][col - 1],
+                grid[row][col + 1],
+            }
+            if center != 0 and len(arms) == 1:
+                arm = next(iter(arms))
+                if arm != 0 and arm != center:
+                    glyphs.append((row, col, center, arm))
+                    covered |= {(row, col),(row-1,col),(row+1,col),(row,col-1),(row,col+1)}
+    foreground = {(row, col) for row, values in enumerate(grid) for col, value in enumerate(values) if value != 0}
+    if not glyphs or covered != foreground:
+        raise SolverError("ARC star expansion requires disjoint two-color plus glyphs")
+    result = _copy(grid)
+    for row, col, center, arm in glyphs:
+        for distance in (1, 2):
+            for dr, dc in ((-distance,0),(distance,0),(0,-distance),(0,distance)):
+                if 0 <= row+dr < height and 0 <= col+dc < width: result[row+dr][col+dc]=arm
+            for dr in (-distance, distance):
+                for dc in (-distance, distance):
+                    if 0 <= row+dr < height and 0 <= col+dc < width: result[row+dr][col+dc]=center
+    return result
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -3558,6 +3590,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _emit_nonzero_count_as_colored_row)
     bases.insert(0, _tile_motif_at_modal_color_cells)
     bases.insert(0, _emit_parity_stripes_above_shifted_marker)
+    bases.insert(0, _expand_plus_glyphs_to_axis_diagonal_stars)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:
