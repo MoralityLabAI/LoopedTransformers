@@ -321,3 +321,16 @@ def test_arc_recolors_solid_rectangles_by_local_depth() -> None:
   for row in range(top,bottom+1):
    for col in range(left,right+1):expected[row][col]=1 if row in (top,bottom) and col in (left,right) else 4 if row in (top,bottom) or col in (left,right) else 2
  assert program(test)==expected
+
+def test_arc_crops_unique_monochrome_anomaly_frame() -> None:
+ source=[[(row+col)%2 for col in range(12)] for row in range(10)]
+ for row in range(2,8):
+  for col in range(3,10):
+   if row in (2,7) or col in (3,9):source[row][col]=7
+ target=[row[3:10] for row in source[2:8]]
+ program=synthesize_arc([(source,target)])
+ test=[[(row+col)%3 for col in range(11)] for row in range(9)]
+ for row in range(1,7):
+  for col in range(2,8):
+   if row in (1,6) or col in (2,7):test[row][col]=8
+ assert program(test)==[row[2:8] for row in test[1:7]]

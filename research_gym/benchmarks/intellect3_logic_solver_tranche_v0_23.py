@@ -1244,6 +1244,34 @@ def _recolor_solid_rectangles_by_depth(
     return result
 
 
+def _crop_unique_monochrome_frame(grid: Grid) -> Grid:
+    candidates: list[tuple[int, int, int, int]] = []
+    colors = {value for row in grid for value in row}
+    for color in colors:
+        cells = {
+            (row, col)
+            for row, values in enumerate(grid)
+            for col, value in enumerate(values)
+            if value == color
+        }
+        rows, cols = zip(*cells)
+        top, bottom, left, right = min(rows), max(rows), min(cols), max(cols)
+        if bottom - top < 2 or right - left < 2:
+            continue
+        border = {
+            (row, col)
+            for row in range(top, bottom + 1)
+            for col in range(left, right + 1)
+            if row in (top, bottom) or col in (left, right)
+        }
+        if cells == border:
+            candidates.append((top, bottom, left, right))
+    if len(candidates) != 1:
+        raise SolverError("ARC unique monochrome frame is missing or ambiguous")
+    top, bottom, left, right = candidates[0]
+    return [row[left:right + 1] for row in grid[top:bottom + 1]]
+
+
 def _fill_rectangle_interiors(grid: Grid) -> Grid:
     result = _copy(grid)
     changed = False
@@ -1288,7 +1316,7 @@ def _concat_v(grid: Grid, other: Callable[[Grid], Grid]) -> Grid:
 
 def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     source, target = pair; hi, wi, ho, wo = len(source), len(source[0]), len(target), len(target[0])
-    bases: list[Callable[[Grid], Grid]] = [_fill_rectangle_interiors, _frame_interior, _overlay_separator_quadrants, _summarize_zero_separated_panels, _mirror_uniform_top_prefix_to_bottom, _expand_rows_from_two_color_template, _stamp_reference_at_marker_pairs, _complete_learned_three_cell_lines, _tile_colored_pattern_with_mask, _project_two_by_two_seed_outward, _shift_objects_right_with_anchors, _repeat_foreground_band_vertically, _extend_framed_rectangle_to_marker, _extend_marked_rectangle_beams, _framed_center, _region_with_most_markers, _symmetric_component_crop, _copy, _rot90, lambda g: _rot90(_rot90(g)), lambda g: _rot90(_rot90(_rot90(g))), _flip_h, _flip_v, _transpose,
+    bases: list[Callable[[Grid], Grid]] = [_fill_rectangle_interiors, _crop_unique_monochrome_frame, _frame_interior, _overlay_separator_quadrants, _summarize_zero_separated_panels, _mirror_uniform_top_prefix_to_bottom, _expand_rows_from_two_color_template, _stamp_reference_at_marker_pairs, _complete_learned_three_cell_lines, _tile_colored_pattern_with_mask, _project_two_by_two_seed_outward, _shift_objects_right_with_anchors, _repeat_foreground_band_vertically, _extend_framed_rectangle_to_marker, _extend_marked_rectangle_beams, _framed_center, _region_with_most_markers, _symmetric_component_crop, _copy, _rot90, lambda g: _rot90(_rot90(g)), lambda g: _rot90(_rot90(_rot90(g))), _flip_h, _flip_v, _transpose,
         lambda g: _crop(g), lambda g: _crop(g, 0), lambda g: _component_crop(g, "largest"), lambda g: _component_crop(g, "smallest"),
         lambda g: _concat_h(g, _flip_h), lambda g: [left + right for left, right in zip(_flip_h(g), g)], lambda g: _concat_v(g, _flip_v), lambda g: _flip_v(g) + _copy(g)]
     try:
