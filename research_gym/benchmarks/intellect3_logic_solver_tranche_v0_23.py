@@ -2552,6 +2552,47 @@ def _paint_fives_by_row_legend(grid: Grid) -> Grid:
     return result
 
 
+def _fill_enclosed_square_zero_holes_with_two(grid: Grid) -> Grid:
+    if {value for row in grid for value in row} != {0, 5}:
+        raise SolverError("ARC square-hole filler requires colors zero and five")
+    height, width = len(grid), len(grid[0])
+    seen: set[tuple[int, int]] = set()
+    square_holes: list[list[tuple[int, int]]] = []
+    for start_row in range(height):
+        for start_col in range(width):
+            if grid[start_row][start_col] != 0 or (start_row, start_col) in seen:
+                continue
+            queue = deque([(start_row, start_col)])
+            seen.add((start_row, start_col))
+            cells: list[tuple[int, int]] = []
+            touches_boundary = False
+            while queue:
+                row, col = queue.popleft()
+                cells.append((row, col))
+                touches_boundary |= row in {0, height - 1} or col in {0, width - 1}
+                for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    next_row, next_col = row + dr, col + dc
+                    if (
+                        0 <= next_row < height
+                        and 0 <= next_col < width
+                        and grid[next_row][next_col] == 0
+                        and (next_row, next_col) not in seen
+                    ):
+                        seen.add((next_row, next_col))
+                        queue.append((next_row, next_col))
+            if touches_boundary:
+                continue
+            rows = {row for row, _ in cells}
+            cols = {col for _, col in cells}
+            if len(rows) == len(cols) and len(cells) == len(rows) * len(cols):
+                square_holes.append(cells)
+    result = [row[:] for row in grid]
+    for cells in square_holes:
+        for row, col in cells:
+            result[row][col] = 2
+    return result
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -3970,6 +4011,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _extract_panel_with_most_twos)
     bases.insert(0, _extend_zero_defects_across_color_bands)
     bases.insert(0, _paint_fives_by_row_legend)
+    bases.insert(0, _fill_enclosed_square_zero_holes_with_two)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:

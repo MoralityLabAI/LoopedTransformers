@@ -1204,3 +1204,22 @@ def test_arc_paints_five_masks_from_the_row_legend() -> None:
  transfer=[[1,0,5,5,0,0],[8,0,5,0,5,0],[7,0,0,5,5,5],[8,0,5,5,5,0]]
  wanted=[[1,0,1,1,0,0],[8,0,8,0,8,0],[7,0,0,7,7,7],[8,0,8,8,8,0]]
  assert program(transfer)==wanted
+
+def test_arc_fills_only_enclosed_square_zero_holes_with_two() -> None:
+ source=[[0]*15 for _ in range(8)]
+ for top,bottom,left,right in [(1,5,0,4),(1,4,8,13)]:
+  for col in range(left,right+1): source[top][col]=source[bottom][col]=5
+  for row in range(top,bottom+1): source[row][left]=source[row][right]=5
+ expected=[row[:] for row in source]
+ for row in range(2,5):
+  for col in range(1,4): expected[row][col]=2
+ program=synthesize_arc([(source,expected)])
+ transfer=[[0]*12 for _ in range(12)]
+ for top,bottom,left,right in [(1,5,0,4),(1,5,7,10),(8,11,2,7)]:
+  for col in range(left,right+1): transfer[top][col]=transfer[bottom][col]=5
+  for row in range(top,bottom+1): transfer[row][left]=transfer[row][right]=5
+ transfer[2][8]=5
+ wanted=[row[:] for row in transfer]
+ for row in range(2,5):
+  for col in range(1,4): wanted[row][col]=2
+ assert program(transfer)==wanted
