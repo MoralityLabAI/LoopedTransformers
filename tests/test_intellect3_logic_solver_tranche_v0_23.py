@@ -1564,3 +1564,14 @@ def test_arc_recovers_a_five_by_five_three_mask_from_axis_symmetry() -> None:
  wanted=[row[2:7][::-1] for row in transfer[5:10]]
  for row in range(5,10): transfer[row][9:14]=[3]*5
  assert program(transfer)==wanted
+
+def test_arc_completes_sampled_two_pluses_with_eight() -> None:
+ source=[[0]*12 for _ in range(11)]
+ for row,col in [(2,8),(3,8),(4,6),(4,8),(4,9),(4,10),(5,8)]: source[row][col]=2
+ for row,col in {(r,8) for r in range(2,7)}|{(4,c) for c in range(6,11)}:
+  if source[row][col]==0: source[row][col]=5
+ expected=[row[:] for row in source]
+ for row,col in {(r,8) for r in range(2,7)}|{(4,c) for c in range(6,11)}:
+  if expected[row][col]==5: expected[row][col]=8
+ program=synthesize_arc([(source,expected)])
+ assert program(source)==expected

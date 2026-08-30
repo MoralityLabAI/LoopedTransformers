@@ -3222,6 +3222,61 @@ def _recover_five_by_five_three_mask_from_axis_symmetry(grid: Grid) -> Grid:
     return patches[0]
 
 
+def _complete_sampled_two_pluses_with_eight(grid: Grid) -> Grid:
+    if not ({value for row in grid for value in row} <= {0, 2, 5}) or not any(2 in row for row in grid):
+        raise SolverError("ARC sampled-plus completion requires colors zero, two, and five")
+    twos = {(row, col) for row, values in enumerate(grid) for col, value in enumerate(values) if value == 2}
+    for radius in range(2, 5):
+        outputs: list[Grid] = []
+        candidates: list[tuple[set[tuple[int, int]], set[tuple[int, int]]]] = []
+        for center_row in range(len(grid)):
+            for center_col in range(len(grid[0])):
+                footprint = {
+                    (row, center_col)
+                    for row in range(center_row - radius, center_row + radius + 1)
+                    if 0 <= row < len(grid)
+                } | {
+                    (center_row, col)
+                    for col in range(center_col - radius, center_col + radius + 1)
+                    if 0 <= col < len(grid[0])
+                }
+                covered = footprint & twos
+                horizontal = {cell for cell in covered if cell[0] == center_row}
+                vertical = {cell for cell in covered if cell[1] == center_col}
+                if (
+                    len(covered) >= 3
+                    and horizontal
+                    and vertical
+                    and all(grid[row][col] in (2, 5) for row, col in footprint)
+                ):
+                    candidates.append((covered, footprint))
+        solutions: list[list[set[tuple[int, int]]]] = []
+        def search(remaining: set[tuple[int, int]], footprints: list[set[tuple[int, int]]]) -> None:
+            if len(solutions) > 20:
+                return
+            if not remaining:
+                solutions.append(footprints)
+                return
+            marker = next(iter(remaining))
+            for covered, footprint in candidates:
+                if marker in covered and covered <= remaining:
+                    search(remaining - covered, footprints + [footprint])
+        search(set(twos), [])
+        for footprints in solutions:
+            result = [row[:] for row in grid]
+            for footprint in footprints:
+                for row, col in footprint:
+                    if result[row][col] == 5:
+                        result[row][col] = 8
+            if result not in outputs:
+                outputs.append(result)
+        if len(outputs) == 1:
+            return outputs[0]
+        if len(outputs) > 1:
+            raise SolverError("ARC sampled plus completion is ambiguous at its minimum radius")
+    raise SolverError("ARC sampled plus completion is missing")
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -4713,6 +4768,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _encode_three_by_three_color_count_as_five_line)
     bases.insert(0, _crop_between_eight_capped_five_rails)
     bases.insert(0, _recover_five_by_five_three_mask_from_axis_symmetry)
+    bases.insert(0, _complete_sampled_two_pluses_with_eight)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:
