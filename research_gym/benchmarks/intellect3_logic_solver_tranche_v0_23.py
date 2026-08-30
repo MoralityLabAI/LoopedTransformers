@@ -2411,6 +2411,25 @@ def _classify_eight_bridge_between_two_blocks(grid: Grid) -> Grid:
     return [[8 if bridged else 0]]
 
 
+def _encode_two_by_two_block_count_as_x(grid: Grid) -> Grid:
+    background = _background(grid)
+    if {value for row in grid for value in row} != {background, 2}:
+        raise SolverError("ARC X-count encoder requires color-two blocks")
+    blocks = [cells for color, cells in _components(grid) if color == 2]
+    if not 1 <= len(blocks) <= 5:
+        raise SolverError("ARC X-count encoder supports one through five blocks")
+    for cells in blocks:
+        rows = {row for row, _ in cells}
+        cols = {col for _, col in cells}
+        if len(cells) != 4 or len(rows) != 2 or len(cols) != 2 or set(cells) != {(r, c) for r in rows for c in cols}:
+            raise SolverError("ARC X-count object is not a solid two-by-two block")
+    result = [[0, 0, 0] for _ in range(3)]
+    slots = [(0, 0), (0, 2), (1, 1), (2, 0), (2, 2)]
+    for row, col in slots[:len(blocks)]:
+        result[row][col] = 1
+    return result
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -3824,6 +3843,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _fill_interiors_of_four_corner_rectangles)
     bases.insert(0, _decorate_opposite_color_corner_markers)
     bases.insert(0, _classify_eight_bridge_between_two_blocks)
+    bases.insert(0, _encode_two_by_two_block_count_as_x)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:

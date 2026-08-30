@@ -1133,3 +1133,11 @@ def test_arc_classifies_whether_eight_connects_two_two_by_two_blocks() -> None:
  program=synthesize_arc([(positive,[[8]]),(negative,[[0]])])
  transfer=[[2,2,8,8,0,8],[2,2,0,8,0,0],[8,8,0,0,0,8],[0,8,8,8,0,0],[8,0,8,0,0,8],[0,0,8,2,2,0],[8,0,0,2,2,0],[0,8,0,0,0,8]]
  assert program(transfer)==[[8]]
+
+def test_arc_encodes_two_by_two_block_count_along_a_three_by_three_x() -> None:
+ one=[[2,2,0],[2,2,0],[0,0,0]]
+ two=[[0]*6 for _ in range(6)]
+ for row,col in [(0,0),(0,1),(1,0),(1,1),(4,3),(4,4),(5,3),(5,4)]: two[row][col]=2
+ program=synthesize_arc([(one,[[1,0,0],[0,0,0],[0,0,0]]),(two,[[1,0,1],[0,0,0],[0,0,0]])])
+ transfer=[[0,0,0,2,2,0],[2,2,0,2,2,0],[2,2,0,0,0,0],[0,0,2,2,0,0],[0,0,2,2,0,0],[0,0,0,0,0,0]]
+ assert program(transfer)==[[1,0,1],[0,1,0],[0,0,0]]
