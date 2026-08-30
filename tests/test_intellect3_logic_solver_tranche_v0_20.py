@@ -2912,3 +2912,54 @@ def test_cipher_routes_concatenation_separator() -> None:
     rule = "Cipher methods: ['concatenation']\nConcatenation separator: $\nConcatenate each character with the separator."
     assert solve_cipher(rule + '\n### Question:\nPlaintext: "ABC"') == "```python\n[['A$B$C']]\n```"
     assert solve_cipher(rule + '\n### Question:\nCiphertext: "A$B$C"') == "```python\n[['ABC']]\n```"
+
+
+def test_cipher_replaces_multi_character_patterns() -> None:
+    rule = "patterns: {'PATTERN_A': 'CODE_A', 'PATTERN_B': 'CODE_B'}\nReplace every matching pattern with its code."
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "PATTERN_A and PATTERN_B"') == "```python\n[['CODE_A and CODE_B']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "CODE_A and CODE_B"') == "```python\n[['PATTERN_A and PATTERN_B']]\n```"
+
+
+def test_cipher_compiles_raw_integer_xor() -> None:
+    rule = "cipher_type: xor\nxor_key: 9\nPerform XOR and convert the result back to a character."
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "AZ"') == "```python\n[['HS']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "HS"') == "```python\n[['AZ']]\n```"
+
+
+def test_cipher_parses_pair_substitution_matrix() -> None:
+    rule = "Substitution Matrix: [('A', 'X'), ('B', 'S'), ('C', 'A')]\nSubstitute every letter."
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "ABC"') == "```python\n[['XSA']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "XSA"') == "```python\n[['ABC']]\n```"
+
+
+def test_cipher_routes_adjacent_character_wording() -> None:
+    rule = "For encryption and decryption, iterate through the text, swapping each character with its adjacent character to the right."
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "BADCFE"') == "```python\n[['ABCDEF']]\n```"
+
+
+def test_cipher_routes_unique_keyword_alphabet_formula() -> None:
+    rule = "keyword: YKKEYHR\nalphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'\nshifted_alphabet = unique_keyword + remaining letters of the alphabet"
+    assert solve_cipher(rule + '\n### Question:\nNon Encrypted Data: "ABC"') == "```python\n[['YKE']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nEncrypted Data: "YKE"') == "```python\n[['ABC']]\n```"
+
+
+def test_cipher_routes_quoted_rsa_context() -> None:
+    rule = 'Public Key: e = 3, n = 299\n{"cipher_type": "rsa", "e": 3, "n": 299}\nplaintext_number ^ e mod n'
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "A"') == "```python\n[['143']]\n```"
+
+
+def test_cipher_parses_three_grid_string_rows() -> None:
+    rule = '''{"cipher_type": "grid", "grid1": ["['Q', 'W', 'E']", "['R', 'T', 'Y']", "['U', 'I', '#']"], "grid2": ["['Q', 'W', 'E']", "['R', 'T', 'Y']", "['U', 'I', '#']"], "grid3": ["['1', '2', '3']", "['4', '5', '6']", "['7', '8', '9']"]}\nForm a triple for every pair.'''
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "QW"') == "```python\n[['020292292']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "020292292"') == "```python\n[['QW']]\n```"
+
+
+def test_cipher_prioritizes_keyword_morse_over_plain_table() -> None:
+    rule = "Morse_code_dict: {'A':'.-', 'B':'-...'}\nKeyword: AB\nIf the alphabetical index (A=0, B=1) is odd, reverse the Morse code."
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "AB"') == "```python\n[['.- ...-']]\n```"
+
+
+def test_cipher_routes_sbox_cyclic_shift_wording() -> None:
+    identity = {str(index): str(index) for index in range(16)}
+    rule = f"KEY: b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00'\nS_BOX: {identity!r}\nINV_S_BOX: {identity!r}\nPermute bytes by cyclic left shift by 1 bit."
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "A"') == "```python\n[['8200000000000000']]\n```"

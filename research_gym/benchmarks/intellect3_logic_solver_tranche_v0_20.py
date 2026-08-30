@@ -145,7 +145,8 @@ def _mapping(question: str) -> dict[str, str]:
     names = (
         "Encryption Table", "encryption_table", "Encryption Map", "encryption_map", "Mapping Table", "mapping_table", "Mapping", "mapping",
         "Substitution Table", "substitution_table", "Replacement Map", "replacement_map",
-        "Substitution Map", "substitution_map", "Lookup Table", "lookup_table",
+        "Substitution Map", "substitution_map", "Substitution Matrix", "substitution_matrix",
+        "Lookup Table", "lookup_table",
     )
     value = _literal_after(question, names)
     if isinstance(value, dict):
@@ -204,6 +205,24 @@ def _substitute(text: str, mapping: dict[str, str], decrypt: bool) -> str:
     if decrypt:
         mapping = {value: key for key, value in mapping.items()}
     return "".join(mapping.get(char, char) for char in text)
+
+
+def _solve_pattern_replacement(question: str, direction: str, payload: str) -> str:
+    value = _literal_after(question, ("patterns", "Patterns"))
+    if not isinstance(value, dict):
+        raise SolverError("Cipher patterns parameter is not a dictionary")
+    mapping = {str(key): str(replacement) for key, replacement in value.items()}
+    if direction == "decrypt":
+        mapping = {replacement: key for key, replacement in mapping.items()}
+    result = payload
+    for source in sorted(mapping, key=len, reverse=True):
+        result = result.replace(source, mapping[source])
+    return result
+
+
+def _solve_raw_integer_xor(question: str, payload: str) -> str:
+    key = _number(question, "XOR Key", "xor_key", "Key", "key")
+    return "".join(chr(ord(char) ^ key) for char in payload)
 
 
 def _solve_xor_hex(question: str, direction: str, payload: str) -> str:
@@ -1439,6 +1458,11 @@ def _solve_three_grid(question: str, direction: str, payload: str) -> str:
         try:
             typo_name = name.replace("grid", "gird", 1)
             value = _literal_after(question, (name, spaced_name, plural_name, typo_name))
+            if (
+                isinstance(value, (list, tuple)) and value and isinstance(value[0], str)
+                and str(value[0]).lstrip().startswith("[")
+            ):
+                value = [ast.literal_eval(str(row)) for row in value]
             return [[str(cell) for cell in row] for row in value]
         except (SolverError, TypeError):
             match = re.search(
@@ -2735,6 +2759,16 @@ def _solve_reverse_vowels(payload: str) -> str:
 def _generic_string_rule(question: str, direction: str, payload: str) -> str:
     lower = question.lower()
     encrypt = direction == "encrypt"
+    if re.search(r"(?im)^\s*-?\s*patterns\s*:\s*\{", question) and "replace" in lower:
+        return _solve_pattern_replacement(question, direction, payload)
+    if "substitution matrix" in lower and re.search(r"(?is)substitution matrix\s*:\s*\[\s*\(", question):
+        return _substitute(payload, _mapping(question), direction == "decrypt")
+    if "cipher_type: xor" in lower and "xor_key" in lower and "back to a character" in lower:
+        return _solve_raw_integer_xor(question, payload)
+    if "composition order" in lower and "'xor'" in lower and "'reverse'" in lower:
+        result = payload[::-1] if direction == "decrypt" else payload
+        result = _solve_raw_integer_xor(question, result)
+        return result[::-1] if direction == "encrypt" else result
     if "swap_indices" in lower and "inverse_mapping" in lower and re.search(r"(?is)\bmapping\s*:\s*\{", question):
         return _solve_mapping_swap(question, direction, payload)
     if re.search(r"(?is)(?:^|\n)\s*-?\s*Mapping\s*:\s*\{", question) and "replace each letter" in lower:
@@ -3082,7 +3116,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_chunk_xor(question, direction, payload)
     if ("permutation_order" in lower or "permutation order" in lower) and ("xor_key" in lower or "xor key" in lower) and ("shift_condition" in lower or "shift condition" in lower):
         return _solve_permutation_xor_hex(question, direction, payload)
-    if (("s_box" in lower and "inv_s_box" in lower) or ("s-box" in lower and "inverse s-box" in lower)) and ("rotat" in lower or "circular shift" in lower):
+    if (("s_box" in lower and "inv_s_box" in lower) or ("s-box" in lower and "inverse s-box" in lower)) and ("rotat" in lower or "circular shift" in lower or "cyclic left shift" in lower):
         return _solve_sbox_block(question, direction, payload)
     if "xor" in lower and "hex" in lower:
         return _solve_xor_hex(question, direction, payload)
@@ -3104,6 +3138,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         or "unique characters of keyword" in lower
         or "unique letters of the keyword" in lower
         or "generate a substitution key" in lower and "remaining letters" in lower
+        or "shifted_alphabet = unique_keyword + remaining letters" in lower
     ) and "shift cipher" not in lower:
         return _solve_keyword_alphabet(question, direction, payload)
     if "row_shift" in lower and "col_shift" in lower and "substitution_matrix" in lower:
@@ -3147,7 +3182,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_shifted_keyword_alphabet(question, direction, payload)
     if "shift this index by the value of 'shift'" in lower and "new index in the substitution alphabet" in lower:
         return _solve_shifted_keyword_alphabet(question, direction, payload)
-    if "cipher_type: rsa" in lower or "rsa_like" in lower and "mod n" in lower or "encryption exponent (e)" in lower and "modulus (n)" in lower or "c = p^e mod n" in lower or "pow(x, e, n)" in lower or re.search(r"(?:y\s*=\s*\(x\s*\^\s*e\)|\([^)]*\)\s*\^\s*e)\s*mod\s*n", lower):
+    if "cipher_type: rsa" in lower or re.search(r"['\"]cipher_type['\"]\s*:\s*['\"]rsa['\"]", lower) or "rsa_like" in lower and "mod n" in lower or "encryption exponent (e)" in lower and "modulus (n)" in lower or "c = p^e mod n" in lower or "plaintext_number ^ e" in lower or "pow(x, e, n)" in lower or re.search(r"(?:y\s*=\s*\(x\s*\^\s*e\)|\([^)]*\)\s*\^\s*e)\s*mod\s*n", lower):
         return _solve_modular_exponent(question, payload)
     if ("encoding_method: hexadecimal" in lower or "encoding method: hexadecimal" in lower) and (
         "split_size" in lower or "split size" in lower
@@ -3167,6 +3202,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         or ("gird1" in lower and "gird2" in lower and "gird3" in lower)
     ) and (
         "ciphertext triples" in lower or "numerical triple" in lower or "construct a triple" in lower
+        or "form a ciphertext triple" in lower or "form a triple" in lower
         or "ciphertext for pair" in lower or "ciphertext for the pair" in lower
         or "encrypted representation of the pair" in lower
         or "construct a 3-digit ciphertext segment" in lower
@@ -3269,10 +3305,13 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _rotate(payload, amount, left=encrypt)
     if "next uppercase letter in the alphabet" in lower and "previous uppercase letter in the alphabet" in lower:
         return _caesar(payload, 1 if encrypt else -1)
+    if (
+        "morse" in lower and "keyword" in lower and "reverse the morse" in lower
+        and ("alphabetical index" in lower or "index of the keyword character in alphabet" in lower)
+    ):
+        return _solve_keyword_morse_reverse(question, direction, payload)
     if "morse" in lower and ("table" in lower or "morse_code_dict" in lower or "morse code dictionary" in lower):
         return _solve_morse(question, direction, payload)
-    if "morse" in lower and "keyword" in lower and "alphabetical index" in lower and "reverse the morse" in lower:
-        return _solve_keyword_morse_reverse(question, direction, payload)
     if "reverse_vowels" in lower or "reverse the order of these vowels" in lower:
         return _solve_reverse_vowels(payload)
     if "ascii" in lower and any(key in lower for key in ("matrix_key", "k_q_x")) and ("multiply" in lower or "x * k_q_x" in lower or "x * matrix_key" in lower):
@@ -3359,7 +3398,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
     if "repeat each character" in lower or "repeat the character" in lower or "repeat it by the repetition factor" in lower:
         factor = _number(question, "Repetition Factor", "repetition_factor", "Repeat Count", "repeat_count", default=2)
         result = "".join(char * factor for char in result) if encrypt else result[::factor]
-    if "swap adjacent" in lower or "swap every adjacent pair" in lower or "for every two adjacent" in lower:
+    if "swap adjacent" in lower or "swap every adjacent pair" in lower or "for every two adjacent" in lower or "swapping each character with its adjacent character to the right" in lower:
         chars = list(result)
         for index in range(0, len(chars) - 1, 2):
             chars[index], chars[index + 1] = chars[index + 1], chars[index]
