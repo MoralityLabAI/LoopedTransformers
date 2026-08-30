@@ -205,18 +205,25 @@ def _repair_grid(question: str) -> list[dict[str, object]]:
 
 
 def _query(question: str) -> tuple[str, str, str, list[tuple[str, str, object]]]:
-    table, _, end = _table_extent(question)
+    _, _, end = _table_extent(question)
     suffix = question[end:]
-    stat_match = re.search(r"\b(mean|median|stdev|sum|max|min|variance)\b", suffix)
+    query_line = next(
+        (
+            line.strip() for line in suffix.splitlines()
+            if ("difference" in line.lower() or "差" in line)
+            and re.search(r"\b(mean|median|stdev|sum|max|min|variance)\b", line)
+        ),
+        "",
+    )
+    stat_match = re.search(r"\b(mean|median|stdev|sum|max|min|variance)\b", query_line)
     if not stat_match:
         raise SolverError("Buggy Tables statistic not found")
-    query_text = suffix[stat_match.start():]
-    names = re.findall(r"\b(" + "|".join(map(re.escape, COLUMNS)) + r")\b", query_text)
+    names = re.findall(r"\b(" + "|".join(map(re.escape, COLUMNS)) + r")\b", query_line)
     if len(names) < 2:
         raise SolverError("Buggy Tables compared columns not found")
     conditions = []
     pattern = r"the (" + "|".join(map(re.escape, COLUMNS)) + r") was (between|>=|<=|==|!=|>|<) (\[[^\]]+\]|-?\d+(?:\.\d+)?)"
-    for column, operator, raw_value in re.findall(pattern, query_text):
+    for column, operator, raw_value in re.findall(pattern, query_line):
         if operator == "between":
             bounds = ast.literal_eval(raw_value)
             value: object = (float(bounds[0]), float(bounds[1]))
