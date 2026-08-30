@@ -202,6 +202,41 @@ def _recolor_inside_marker_bbox(grid: Grid, marker: int, source_color: int, fill
     return result
 
 
+def _expand_marked_diagonal(grid: Grid, block_size: int, out_height: int, out_width: int) -> Grid:
+    background = _background(grid)
+    foreground = [
+        (row, col, value)
+        for row, values in enumerate(grid)
+        for col, value in enumerate(values)
+        if value != background
+    ]
+    if len(foreground) != 4:
+        raise SolverError("ARC marked diagonal requires four foreground cells")
+    rows = [row for row, _, _ in foreground]
+    cols = [col for _, col, _ in foreground]
+    top, left = min(rows), min(cols)
+    if max(rows) - top != 1 or max(cols) - left != 1:
+        raise SolverError("ARC marked diagonal is not a two-by-two object")
+    counts = Counter(value for _, _, value in foreground)
+    if sorted(counts.values()) != [1, 3]:
+        raise SolverError("ARC marked diagonal lacks a unique marker")
+    marker = next(value for value, count in counts.items() if count == 1)
+    paint = next(value for value, count in counts.items() if count == 3)
+    marker_row, marker_col, _ = next(cell for cell in foreground if cell[2] == marker)
+    relative_row, relative_col = marker_row - top, marker_col - left
+    corners = [(relative_row, relative_col), (1 - relative_row, 1 - relative_col)]
+    result = [[background] * out_width for _ in range(out_height)]
+    for corner_row, corner_col in corners:
+        start_row = top + corner_row * block_size
+        start_col = left + corner_col * block_size
+        if start_row + block_size > out_height or start_col + block_size > out_width:
+            raise SolverError("ARC expanded diagonal does not fit output canvas")
+        for row in range(start_row, start_row + block_size):
+            for col in range(start_col, start_col + block_size):
+                result[row][col] = paint
+    return result
+
+
 def _fill_rectangle_interiors(grid: Grid) -> Grid:
     result = _copy(grid)
     changed = False
@@ -257,6 +292,10 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
         for source_color in source_colors
         for fill in added_colors
         if marker != source_color
+    ]
+    bases += [
+        lambda g, size=block_size, h=ho, w=wo: _expand_marked_diagonal(g, size, h, w)
+        for block_size in range(2, min(ho, wo) + 1)
     ]
     if ho % hi == 0 and wo % wi == 0:
         rf, cf = ho // hi, wo // wi
