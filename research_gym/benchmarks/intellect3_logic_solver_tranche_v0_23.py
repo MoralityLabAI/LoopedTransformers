@@ -3494,6 +3494,32 @@ def _connect_matching_color_pairs_diagonally(grid: Grid) -> Grid:
     return result
 
 
+def _expand_three_by_three_motif_as_self_mask(grid: Grid) -> Grid:
+    if len(grid) != 9 or len(grid[0]) != 9:
+        raise SolverError("ARC self-mask expansion requires a nine by nine canvas")
+    foreground = [(row, col) for row, values in enumerate(grid) for col, value in enumerate(values) if value != 0]
+    colors = {grid[row][col] for row, col in foreground}
+    if not foreground or len(colors) != 1:
+        raise SolverError("ARC self-mask expansion requires one foreground color")
+    rows, cols = zip(*foreground)
+    top, bottom, left, right = min(rows), max(rows), min(cols), max(cols)
+    if bottom - top != 2 or right - left != 2:
+        raise SolverError("ARC self-mask motif must occupy a three by three box")
+    motif = [row[left : right + 1] for row in grid[top : bottom + 1]]
+    result = [[0] * 9 for _ in range(9)]
+    for tile_row in range(3):
+        for tile_col in range(3):
+            if motif[tile_row][tile_col] == 0:
+                continue
+            for motif_row in range(3):
+                for motif_col in range(3):
+                    if motif[motif_row][motif_col] != 0:
+                        result[tile_row * 3 + motif_row][tile_col * 3 + motif_col] = motif[motif_row][motif_col]
+    if result == grid:
+        raise SolverError("ARC self-mask expansion adds no motif copies")
+    return result
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -4995,6 +5021,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _fill_eight_l_triomino_missing_corners_with_one)
     bases.insert(0, _surround_twos_with_one_neighborhoods)
     bases.insert(0, _connect_matching_color_pairs_diagonally)
+    bases.insert(0, _expand_three_by_three_motif_as_self_mask)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:

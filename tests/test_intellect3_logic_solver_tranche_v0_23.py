@@ -1688,3 +1688,23 @@ def test_arc_connects_matching_color_pairs_diagonally() -> None:
  for color,(row_a,col_a),(row_b,col_b) in [(3,(0,6),(3,3)),(9,(0,9),(3,6)),(7,(1,0),(7,6)),(6,(4,0),(7,3)),(4,(5,9),(9,5))]:
   for step in range(abs(row_b-row_a)+1): wanted[row_a+step][col_a+(1 if col_b>col_a else -1)*step]=color
  assert program(transfer)==wanted
+
+def test_arc_expands_a_three_by_three_motif_as_its_own_block_mask() -> None:
+ source=[[0]*9 for _ in range(9)]
+ motif=[[8,8,0],[0,0,8],[8,0,0]]
+ for row,values in enumerate(motif): source[row][:3]=values
+ expected=[[0]*9 for _ in range(9)]
+ for tile_row in range(3):
+  for tile_col in range(3):
+   if motif[tile_row][tile_col]:
+    for row,values in enumerate(motif): expected[tile_row*3+row][tile_col*3:tile_col*3+3]=values
+ program=synthesize_arc([(source,expected)])
+ transfer=[[0]*9 for _ in range(9)]
+ motif2=[[2,0,0],[2,2,0],[0,2,2]]
+ for row,values in enumerate(motif2,3): transfer[row][:3]=values
+ wanted=[[0]*9 for _ in range(9)]
+ for tile_row in range(3):
+  for tile_col in range(3):
+   if motif2[tile_row][tile_col]:
+    for row,values in enumerate(motif2): wanted[tile_row*3+row][tile_col*3:tile_col*3+3]=values
+ assert program(transfer)==wanted
