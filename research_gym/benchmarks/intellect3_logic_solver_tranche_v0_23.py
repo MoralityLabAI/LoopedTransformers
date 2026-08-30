@@ -3444,6 +3444,21 @@ def _fill_eight_l_triomino_missing_corners_with_one(grid: Grid) -> Grid:
     return result
 
 
+def _surround_twos_with_one_neighborhoods(grid: Grid) -> Grid:
+    twos=[(row,col) for row,values in enumerate(grid) for col,value in enumerate(values) if value==2]
+    if not twos: raise SolverError("ARC two neighborhoods require at least one two")
+    if any(abs(row_a-row_b)<=1 and abs(col_a-col_b)<=1 for index,(row_a,col_a) in enumerate(twos) for row_b,col_b in twos[index+1:]):
+        raise SolverError("ARC two neighborhoods overlap")
+    result=[row[:] for row in grid]
+    changed=False
+    for center_row,center_col in twos:
+        for row in range(max(0,center_row-1),min(len(grid),center_row+2)):
+            for col in range(max(0,center_col-1),min(len(grid[0]),center_col+2)):
+                if result[row][col]==0: result[row][col]=1;changed=True
+    if not changed: raise SolverError("ARC two neighborhoods add no cells")
+    return result
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -4943,6 +4958,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _classify_five_tiles_as_lines_and_squares)
     bases.insert(0, _draw_three_plus_at_midpoint_between_ones)
     bases.insert(0, _fill_eight_l_triomino_missing_corners_with_one)
+    bases.insert(0, _surround_twos_with_one_neighborhoods)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:

@@ -1658,3 +1658,19 @@ def test_arc_fills_eight_l_triomino_missing_corners_with_one() -> None:
  wanted=[row[:] for row in transfer]
  for row,col in [(1,5),(2,1),(3,4),(5,0)]: wanted[row][col]=1
  assert program(transfer)==wanted
+
+def test_arc_surrounds_twos_with_one_neighborhoods() -> None:
+ source=[[0]*8 for _ in range(8)];source[0][7]=source[6][2]=2;source[2][3]=3;source[4][6]=8
+ expected=[row[:] for row in source]
+ for center_row,center_col in [(0,7),(6,2)]:
+  for row in range(max(0,center_row-1),min(8,center_row+2)):
+   for col in range(max(0,center_col-1),min(8,center_col+2)):
+    if expected[row][col]==0: expected[row][col]=1
+ program=synthesize_arc([(source,expected)])
+ transfer=[[0]*10 for _ in range(10)];transfer[1][2]=transfer[3][7]=transfer[7][5]=2;transfer[0][8]=transfer[5][1]=7;transfer[9][9]=5
+ wanted=[row[:] for row in transfer]
+ for center_row,center_col in [(1,2),(3,7),(7,5)]:
+  for row in range(center_row-1,center_row+2):
+   for col in range(center_col-1,center_col+2):
+    if wanted[row][col]==0: wanted[row][col]=1
+ assert program(transfer)==wanted
