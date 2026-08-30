@@ -116,3 +116,23 @@ def test_arc_floods_background_regions_touching_seed_color() -> None:
  program=synthesize_arc([(source,target)])
  test=[[0,1,0,2,0],[0,0,0,2,0],[2,2,2,2,0],[0,0,5,0,0]]
  assert program(test)==[[1,1,1,2,0],[1,1,1,2,0],[2,2,2,2,0],[0,0,5,0,0]]
+
+def test_arc_stamps_oriented_reference_at_endpoint_pairs() -> None:
+ reference=[[2,5,5],[5,5,0],[5,0,3]]
+ source=[[0]*10 for _ in range(10)]
+ for row in range(3):
+  for col in range(3): source[1+row][1+col]=reference[row][col]
+ source[6][2]=2;source[8][4]=3
+ target=[row[:] for row in source]
+ for row in range(3):
+  for col in range(3): target[6+row][2+col]=reference[row][col]
+ program=synthesize_arc([(source,target)])
+ test=[[0]*10 for _ in range(10)]
+ for row in range(3):
+  for col in range(3): test[1+row][1+col]=reference[row][col]
+ test[6][7]=2;test[8][5]=3
+ expected=[row[:] for row in test]
+ oriented=[[5,5,2],[0,5,5],[3,0,5]]
+ for row in range(3):
+  for col in range(3): expected[6+row][5+col]=oriented[row][col]
+ assert program(test)==expected

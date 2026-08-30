@@ -558,6 +558,138 @@ def _flood_background_regions_touching_seed(grid: Grid, seed: int) -> Grid:
     return result
 
 
+def _stamp_reference_at_marker_pairs(grid: Grid) -> Grid:
+    background = _background(grid)
+    seen: set[tuple[int, int]] = set()
+    objects: list[list[tuple[int, int]]] = []
+    for start_row, values in enumerate(grid):
+        for start_col, value in enumerate(values):
+            if value == background or (start_row, start_col) in seen:
+                continue
+            queue = deque([(start_row, start_col)])
+            seen.add((start_row, start_col))
+            cells: list[tuple[int, int]] = []
+            while queue:
+                row, col = queue.popleft()
+                cells.append((row, col))
+                for dr in (-1, 0, 1):
+                    for dc in (-1, 0, 1):
+                        if dr == dc == 0:
+                            continue
+                        nr, nc = row + dr, col + dc
+                        if (
+                            0 <= nr < len(grid)
+                            and 0 <= nc < len(grid[0])
+                            and grid[nr][nc] != background
+                            and (nr, nc) not in seen
+                        ):
+                            seen.add((nr, nc))
+                            queue.append((nr, nc))
+            objects.append(cells)
+    references = [
+        cells
+        for cells in objects
+        if len({grid[row][col] for row, col in cells}) >= 3
+    ]
+    if len(references) != 1:
+        raise SolverError("ARC unique multicolor reference motif not found")
+    reference_cells = references[0]
+    rows, cols = zip(*reference_cells)
+    top, bottom = min(rows), max(rows)
+    left, right = min(cols), max(cols)
+    if bottom - top != right - left or bottom - top < 1:
+        raise SolverError("ARC reference motif is not square")
+    size = bottom - top + 1
+    reference = [
+        [grid[row][col] if (row, col) in reference_cells else background for col in range(left, right + 1)]
+        for row in range(top, bottom + 1)
+    ]
+    counts = Counter(cell for row in reference for cell in row if cell != background)
+    endpoints = [color for color, count in counts.items() if count == 1]
+    if len(endpoints) != 2:
+        raise SolverError("ARC reference motif lacks two unique endpoint colors")
+    endpoint_a, endpoint_b = endpoints
+
+    markers: dict[int, list[tuple[int, int, int]]] = {endpoint_a: [], endpoint_b: []}
+    for cells in objects:
+        colors = {grid[row][col] for row, col in cells}
+        if cells is reference_cells or len(colors) != 1:
+            continue
+        color = next(iter(colors))
+        if color not in markers:
+            continue
+        rows, cols = zip(*cells)
+        marker_top, marker_bottom = min(rows), max(rows)
+        marker_left, marker_right = min(cols), max(cols)
+        marker_size = marker_bottom - marker_top + 1
+        rectangle = {
+            (row, col)
+            for row in range(marker_top, marker_bottom + 1)
+            for col in range(marker_left, marker_right + 1)
+        }
+        if marker_size != marker_right - marker_left + 1 or set(cells) != rectangle:
+            raise SolverError("ARC endpoint marker is not a filled square")
+        markers[color].append((marker_top, marker_left, marker_size))
+    if not markers[endpoint_a] or not markers[endpoint_b]:
+        raise SolverError("ARC endpoint marker pairs not found")
+
+    orientations: list[Grid] = [reference]
+    for _ in range(3):
+        orientations.append(_rot90(orientations[-1]))
+    orientations += [_flip_h(item) for item in orientations]
+    result = _copy(grid)
+    used_b: set[int] = set()
+    stamped = 0
+    for marker_a in markers[endpoint_a]:
+        candidates: list[tuple[int, tuple[int, int, int], Grid, int, int]] = []
+        for b_index, marker_b in enumerate(markers[endpoint_b]):
+            if b_index in used_b or marker_a[2] != marker_b[2]:
+                continue
+            block = marker_a[2]
+            if abs(marker_a[0] - marker_b[0]) != (size - 1) * block or abs(marker_a[1] - marker_b[1]) != (size - 1) * block:
+                continue
+            stamp_top = min(marker_a[0], marker_b[0])
+            stamp_left = min(marker_a[1], marker_b[1])
+            for orientation in orientations:
+                a_position = next((
+                    (row, col)
+                    for row in range(size)
+                    for col in range(size)
+                    if orientation[row][col] == endpoint_a
+                ), None)
+                b_position = next((
+                    (row, col)
+                    for row in range(size)
+                    for col in range(size)
+                    if orientation[row][col] == endpoint_b
+                ), None)
+                if a_position is None or b_position is None:
+                    continue
+                if (
+                    (stamp_top + a_position[0] * block, stamp_left + a_position[1] * block) == marker_a[:2]
+                    and (stamp_top + b_position[0] * block, stamp_left + b_position[1] * block) == marker_b[:2]
+                ):
+                    candidates.append((b_index, marker_b, orientation, stamp_top, stamp_left))
+        unique = {(item[0], tuple(tuple(row) for row in item[2]), item[3], item[4]): item for item in candidates}
+        if len(unique) != 1:
+            raise SolverError("ARC endpoint marker pairing is ambiguous")
+        b_index, marker_b, orientation, stamp_top, stamp_left = next(iter(unique.values()))
+        used_b.add(b_index)
+        block = marker_a[2]
+        for row in range(size):
+            for col in range(size):
+                color = orientation[row][col]
+                if color == background:
+                    continue
+                for dr in range(block):
+                    for dc in range(block):
+                        result[stamp_top + row * block + dr][stamp_left + col * block + dc] = color
+        stamped += 1
+    if not stamped or len(used_b) != len(markers[endpoint_b]):
+        raise SolverError("ARC endpoint markers were not fully paired")
+    return result
+
+
 def _fill_rectangle_interiors(grid: Grid) -> Grid:
     result = _copy(grid)
     changed = False
@@ -602,7 +734,7 @@ def _concat_v(grid: Grid, other: Callable[[Grid], Grid]) -> Grid:
 
 def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     source, target = pair; hi, wi, ho, wo = len(source), len(source[0]), len(target), len(target[0])
-    bases: list[Callable[[Grid], Grid]] = [_fill_rectangle_interiors, _frame_interior, _overlay_separator_quadrants, _summarize_zero_separated_panels, _mirror_uniform_top_prefix_to_bottom, _expand_rows_from_two_color_template, _extend_marked_rectangle_beams, _framed_center, _region_with_most_markers, _symmetric_component_crop, _copy, _rot90, lambda g: _rot90(_rot90(g)), lambda g: _rot90(_rot90(_rot90(g))), _flip_h, _flip_v, _transpose,
+    bases: list[Callable[[Grid], Grid]] = [_fill_rectangle_interiors, _frame_interior, _overlay_separator_quadrants, _summarize_zero_separated_panels, _mirror_uniform_top_prefix_to_bottom, _expand_rows_from_two_color_template, _stamp_reference_at_marker_pairs, _extend_marked_rectangle_beams, _framed_center, _region_with_most_markers, _symmetric_component_crop, _copy, _rot90, lambda g: _rot90(_rot90(g)), lambda g: _rot90(_rot90(_rot90(g))), _flip_h, _flip_v, _transpose,
         lambda g: _crop(g), lambda g: _crop(g, 0), lambda g: _component_crop(g, "largest"), lambda g: _component_crop(g, "smallest"),
         lambda g: _concat_h(g, _flip_h), lambda g: _concat_h(_flip_h(g), _copy), lambda g: _concat_v(g, _flip_v), lambda g: _concat_v(_flip_v(g), _copy)]
     source_colors = {cell for row in source for cell in row}
