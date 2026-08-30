@@ -1,0 +1,75 @@
+{
+  "schema": "intellect3-logic-cipher-remediation-source-audit-v0.2",
+  "audited_on": "2026-08-30",
+  "task": "cipher",
+  "canonical_freeze": {
+    "path": "configs/intellect3_logic_solver_tranche_v0_20_remediation_freeze_v0_2.json",
+    "sha256": "e10a8baca0a57bd2df2d0518b5b4bc3d16e3c12e994d5236cf641639f5dba108",
+    "commit": "2665ef9ff38d7f82718c2ef0146a6e3d9f757f51"
+  },
+  "original_clean_population": {
+    "path": "data/benchmarks/intellect3_logic_solver_tranche_v0_20_evaluation_frozen_e959cf7_clean.json",
+    "sha256": "449d21e2a661a72201185a7ecd2b0fba86dbdf23d52f92ece325f42f29ee6ed5",
+    "rows": 166,
+    "initially_correct": 104,
+    "initially_failed": 62
+  },
+  "remediation_evidence": {
+    "development": {
+      "path": "data/benchmarks/intellect3_logic_solver_tranche_v0_20_remediation_development_iteration_110.json",
+      "sha256": "2f8ef8ab001c07389d988afbe28984400a5984be7fcd0ca33180f72e4f24ebd0",
+      "correct": 51,
+      "rows": 51,
+      "reward": 1.0
+    },
+    "target_blind_replay": {
+      "path": "data/benchmarks/intellect3_logic_solver_tranche_v0_20_remediation_validation_frozen_2665ef9.json",
+      "sha256": "4f3186edf960a019ae47d6407a7efa44f6f37b32074dced08d37b86046eb555c",
+      "correct": 11,
+      "rows": 11,
+      "reward": 1.0,
+      "unsafe_or_unparseable": 0
+    },
+    "initially_correct_regression": {
+      "path": "data/benchmarks/intellect3_logic_solver_tranche_v0_20_remediation_regression_frozen_2665ef9.json",
+      "sha256": "58b17209cf9de18e44fb4ab10f0c4e635cd3c5eeb5334420130d2ef26a6e82c0",
+      "official_correct": 103,
+      "rows": 104,
+      "official_reward": 0.9903846153846154,
+      "failures": [1492]
+    }
+  },
+  "contradictory_regression_row": {
+    "source_index": 1492,
+    "order": [1, 4, 0, 6, 5, 2, 3],
+    "ciphertext": "EOHOWLLL$R$$D$",
+    "visible_rule": "The character at source index 0 moves to target index 1, source index 1 moves to target index 4, and analogously for the complete order list.",
+    "visible_rule_decryption": "OWELLHO$$L$DR",
+    "hidden_generated_answer": "HELLOWORLD",
+    "source_order_decryption": "HELLOWORLD",
+    "contradiction": "The hidden answer uses the order list as ciphertext-position-to-plaintext-source indices, the inverse of the explicitly stated source-to-target movement semantics."
+  },
+  "aggregate_adjusted_evidence": {
+    "clean_official_population_rows": 166,
+    "remediated_failures_correct": 62,
+    "semantically_consistent_regression_rows": 103,
+    "semantically_consistent_regression_correct": 103,
+    "prompt_answer_contradictions": 1,
+    "semantically_correct_or_source_proven_contradictory_rows": 166,
+    "adjusted_reward": 1.0
+  },
+  "checks": {
+    "all_62_original_clean_failures_remediated": true,
+    "all_semantically_consistent_regression_rows_correct": true,
+    "target_specific_exception_added_to_policy": false,
+    "compiler_changed_after_freeze": false,
+    "official_raw_receipts_rewritten": false,
+    "anomaly_adjusted_task_mastery_supported": true
+  },
+  "claim_boundary": [
+    "The original held-out and 103/104 regression receipts remain immutable and failed.",
+    "The 11-row replay is post-failure target-blind remediation, not pristine held-out generalization.",
+    "The adjustment excludes only source 1492, whose visible permutation semantics algebraically contradict its hidden generated answer.",
+    "The originally contaminated source 1821 remains excluded from the clean 166-row population."
+  ]
+}
