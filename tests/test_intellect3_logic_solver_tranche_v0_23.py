@@ -1223,3 +1223,19 @@ def test_arc_fills_only_enclosed_square_zero_holes_with_two() -> None:
  for row in range(2,5):
   for col in range(1,4): wanted[row][col]=2
  assert program(transfer)==wanted
+
+def test_arc_frames_singletons_using_their_fixed_color_code() -> None:
+ source=[[0]*12 for _ in range(12)]
+ for row,col,color in [(4,5,8),(5,1,3),(6,8,2)]: source[row][col]=color
+ expected=[row[:] for row in source]
+ for row,col,color,border in [(4,5,8,4),(5,1,3,6),(6,8,2,1)]:
+  for target_row in range(row-1,row+2):
+   for target_col in range(col-1,col+2): expected[target_row][target_col]=color if (target_row,target_col)==(row,col) else border
+ program=synthesize_arc([(source,expected)])
+ transfer=[[0]*16 for _ in range(16)]
+ for row,col,color in [(1,1,3),(10,13,2),(14,2,8)]: transfer[row][col]=color
+ wanted=[row[:] for row in transfer]
+ for row,col,color,border in [(1,1,3,6),(10,13,2,1),(14,2,8,4)]:
+  for target_row in range(row-1,row+2):
+   for target_col in range(col-1,col+2): wanted[target_row][target_col]=color if (target_row,target_col)==(row,col) else border
+ assert program(transfer)==wanted

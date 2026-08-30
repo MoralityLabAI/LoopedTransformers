@@ -2593,6 +2593,36 @@ def _fill_enclosed_square_zero_holes_with_two(grid: Grid) -> Grid:
     return result
 
 
+def _frame_singletons_by_color_code(grid: Grid) -> Grid:
+    background = _background(grid)
+    cells = [
+        (row, col, value)
+        for row, values in enumerate(grid)
+        for col, value in enumerate(values)
+        if value != background
+    ]
+    border_by_center = {2: 1, 3: 6, 8: 4}
+    if not cells or any(value not in border_by_center for _, _, value in cells):
+        raise SolverError("ARC singleton badge color is unsupported")
+    occupied: set[tuple[int, int]] = set()
+    badges: list[tuple[int, int, int]] = []
+    for row, col, value in cells:
+        if row < 1 or col < 1 or row + 1 >= len(grid) or col + 1 >= len(grid[0]):
+            raise SolverError("ARC singleton badge does not fit inside the grid")
+        badge = {(target_row, target_col) for target_row in range(row - 1, row + 2) for target_col in range(col - 1, col + 2)}
+        if occupied & badge or any(grid[target_row][target_col] != background for target_row, target_col in badge - {(row, col)}):
+            raise SolverError("ARC singleton badges overlap or are obstructed")
+        occupied.update(badge)
+        badges.append((row, col, value))
+    result = [row[:] for row in grid]
+    for row, col, value in badges:
+        border = border_by_center[value]
+        for target_row in range(row - 1, row + 2):
+            for target_col in range(col - 1, col + 2):
+                result[target_row][target_col] = value if (target_row, target_col) == (row, col) else border
+    return result
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -4012,6 +4042,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _extend_zero_defects_across_color_bands)
     bases.insert(0, _paint_fives_by_row_legend)
     bases.insert(0, _fill_enclosed_square_zero_holes_with_two)
+    bases.insert(0, _frame_singletons_by_color_code)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:
