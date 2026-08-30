@@ -881,3 +881,15 @@ def test_arc_fills_tapered_outline_spans() -> None:
  for row,left,right in spans:
   for col in range(left,right+1):expected[row][col]=4
  assert program(transfer)==expected
+
+def test_arc_repairs_large_grids_from_vertical_periodicity() -> None:
+ target=[[1+(row*3+col*2)%7 for col in range(23)] for row in range(23)]
+ source=[row[:] for row in target]
+ for row in range(2,9):
+  for col in range(4,10):source[row][col]=0
+ program=synthesize_arc([(source,target)])
+ expected=[[1+(row*4+col*3)%8 for col in range(25)] for row in range(25)]
+ transfer=[row[:] for row in expected]
+ for row in range(3,12):
+  for col in range(6,14):transfer[row][col]=0
+ assert program(transfer)==expected

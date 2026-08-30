@@ -1810,6 +1810,44 @@ def _fill_tapered_outline_spans(grid: Grid) -> Grid:
 _fill_tapered_outline_spans._preserve_colors = True  # type: ignore[attr-defined]
 
 
+def _repair_large_grid_from_vertical_periodicity(grid: Grid) -> Grid:
+    height, width = len(grid), len(grid[0])
+    if height < 20 or width < 20 or not any(cell == 0 for row in grid for cell in row):
+        raise SolverError("ARC periodic repair requires a large damaged grid")
+    for period in range(1, height // 2 + 1):
+        exemplars: list[list[int]] = []
+        valid = True
+        for residue in range(period):
+            exemplar_row: list[int] = []
+            for col in range(width):
+                observed = {
+                    grid[row][col]
+                    for row in range(residue, height, period)
+                    if grid[row][col] != 0
+                }
+                if len(observed) != 1:
+                    valid = False
+                    break
+                exemplar_row.append(next(iter(observed)))
+            if not valid:
+                break
+            exemplars.append(exemplar_row)
+        if not valid:
+            continue
+        repaired = [exemplars[row % period][:] for row in range(height)]
+        if any(
+            grid[row][col] != 0 and grid[row][col] != repaired[row][col]
+            for row in range(height)
+            for col in range(width)
+        ):
+            continue
+        return repaired
+    raise SolverError("ARC damaged grid has no covered vertical period")
+
+
+_repair_large_grid_from_vertical_periodicity._preserve_colors = True  # type: ignore[attr-defined]
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -3202,7 +3240,7 @@ def _concat_v(grid: Grid, other: Callable[[Grid], Grid]) -> Grid:
 
 def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     source, target = pair; hi, wi, ho, wo = len(source), len(source[0]), len(target), len(target[0])
-    bases: list[Callable[[Grid], Grid]] = [_fill_tapered_outline_spans, _mirror_upper_left_motif_across_removed_cross, _replace_gray_diagonal_wedges_with_parallel_lines, _fill_open_containers_from_seed, _grow_prefix_downward_staircase, _fill_blank_panels_with_clockwise_rotations, _overlay_halves_across_vertical_divider, _advance_framed_marker_on_dotted_line, _substitute_enlarged_motif_into_itself, _propagate_reflected_shape_tiles, _extend_unique_center_to_diagonals, _shift_bottom_rectangles_up_by_height, _project_markers_to_solid_bar_edges, _complete_sampled_concentric_square_lattice, _bounce_corner_singleton_upward, _extract_cross_completed_dense_rectangle, _stamp_template_objects_at_marker_patterns, _denoise_axis_aligned_color_bands, _complete_rotational_checkerboard_tile, _recover_zero_mask_from_symmetry, _fill_rectangle_interiors, _crop_unique_monochrome_frame, _frame_interior, _overlay_separator_quadrants, _summarize_mirrored_uniform_panels, _summarize_zero_separated_panels, _columns_for_largest_components, _extend_l_triomino_missing_corners, _recolor_shape_matching_framed_exemplar, _connect_aligned_markers_to_two_by_two_hub, _extract_recolored_corner_box, _project_inner_markers_to_opposite_outer_corners, _emit_upward_signal_diagonals, _mirror_uniform_top_prefix_to_bottom, _expand_rows_from_two_color_template, _stamp_reference_at_marker_pairs, _complete_learned_three_cell_lines, _tile_colored_pattern_with_mask, _project_two_by_two_seed_outward, _shift_objects_right_with_anchors, _repeat_foreground_band_vertically, _extend_framed_rectangle_to_marker, _extend_marked_rectangle_beams, _framed_center, _region_with_most_markers, _symmetric_component_crop, _copy, _rot90, lambda g: _rot90(_rot90(g)), lambda g: _rot90(_rot90(_rot90(g))), _flip_h, _flip_v, _transpose,
+    bases: list[Callable[[Grid], Grid]] = [_repair_large_grid_from_vertical_periodicity, _fill_tapered_outline_spans, _mirror_upper_left_motif_across_removed_cross, _replace_gray_diagonal_wedges_with_parallel_lines, _fill_open_containers_from_seed, _grow_prefix_downward_staircase, _fill_blank_panels_with_clockwise_rotations, _overlay_halves_across_vertical_divider, _advance_framed_marker_on_dotted_line, _substitute_enlarged_motif_into_itself, _propagate_reflected_shape_tiles, _extend_unique_center_to_diagonals, _shift_bottom_rectangles_up_by_height, _project_markers_to_solid_bar_edges, _complete_sampled_concentric_square_lattice, _bounce_corner_singleton_upward, _extract_cross_completed_dense_rectangle, _stamp_template_objects_at_marker_patterns, _denoise_axis_aligned_color_bands, _complete_rotational_checkerboard_tile, _recover_zero_mask_from_symmetry, _fill_rectangle_interiors, _crop_unique_monochrome_frame, _frame_interior, _overlay_separator_quadrants, _summarize_mirrored_uniform_panels, _summarize_zero_separated_panels, _columns_for_largest_components, _extend_l_triomino_missing_corners, _recolor_shape_matching_framed_exemplar, _connect_aligned_markers_to_two_by_two_hub, _extract_recolored_corner_box, _project_inner_markers_to_opposite_outer_corners, _emit_upward_signal_diagonals, _mirror_uniform_top_prefix_to_bottom, _expand_rows_from_two_color_template, _stamp_reference_at_marker_pairs, _complete_learned_three_cell_lines, _tile_colored_pattern_with_mask, _project_two_by_two_seed_outward, _shift_objects_right_with_anchors, _repeat_foreground_band_vertically, _extend_framed_rectangle_to_marker, _extend_marked_rectangle_beams, _framed_center, _region_with_most_markers, _symmetric_component_crop, _copy, _rot90, lambda g: _rot90(_rot90(g)), lambda g: _rot90(_rot90(_rot90(g))), _flip_h, _flip_v, _transpose,
         lambda g: _crop(g), lambda g: _crop(g, 0), lambda g: _component_crop(g, "largest"), lambda g: _component_crop(g, "smallest"),
         lambda g: _concat_h(g, _flip_h), lambda g: [left + right for left, right in zip(_flip_h(g), g)], lambda g: _concat_v(g, _flip_v), lambda g: _flip_v(g) + _copy(g)]
     try:
