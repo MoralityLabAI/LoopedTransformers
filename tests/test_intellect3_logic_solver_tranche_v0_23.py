@@ -1141,3 +1141,21 @@ def test_arc_encodes_two_by_two_block_count_along_a_three_by_three_x() -> None:
  program=synthesize_arc([(one,[[1,0,0],[0,0,0],[0,0,0]]),(two,[[1,0,1],[0,0,0],[0,0,0]])])
  transfer=[[0,0,0,2,2,0],[2,2,0,2,2,0],[2,2,0,0,0,0],[0,0,2,2,0,0],[0,0,2,2,0,0],[0,0,0,0,0,0]]
  assert program(transfer)==[[1,0,1],[0,1,0],[0,0,0]]
+
+def test_arc_hollows_each_solid_monochrome_rectangle() -> None:
+ source=[[0]*7 for _ in range(8)]
+ for row in range(1,5):
+  for col in range(1,6): source[row][col]=2
+ expected=[row[:] for row in source]
+ for row in range(2,4):
+  for col in range(2,5): expected[row][col]=0
+ program=synthesize_arc([(source,expected)])
+ transfer=[[0]*12 for _ in range(10)]
+ for top,bottom,left,right,color in [(1,3,1,6,8),(5,9,2,7,4),(4,8,9,11,3)]:
+  for row in range(top,bottom+1):
+   for col in range(left,right+1): transfer[row][col]=color
+ wanted=[row[:] for row in transfer]
+ for top,bottom,left,right in [(1,3,1,6),(5,9,2,7),(4,8,9,11)]:
+  for row in range(top+1,bottom):
+   for col in range(left+1,right): wanted[row][col]=0
+ assert program(transfer)==wanted

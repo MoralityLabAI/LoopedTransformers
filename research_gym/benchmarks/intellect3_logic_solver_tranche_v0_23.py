@@ -2430,6 +2430,28 @@ def _encode_two_by_two_block_count_as_x(grid: Grid) -> Grid:
     return result
 
 
+def _hollow_solid_monochrome_rectangles(grid: Grid) -> Grid:
+    background = _background(grid)
+    components = _components(grid)
+    if not components:
+        raise SolverError("ARC solid rectangles are absent")
+    rectangles: list[tuple[int, int, int, int]] = []
+    for _, cells in components:
+        rows = [row for row, _ in cells]
+        cols = [col for _, col in cells]
+        top, bottom, left, right = min(rows), max(rows), min(cols), max(cols)
+        rectangle = {(row, col) for row in range(top, bottom + 1) for col in range(left, right + 1)}
+        if set(cells) != rectangle or bottom - top < 2 or right - left < 2:
+            raise SolverError("ARC foreground object is not a hollowable solid rectangle")
+        rectangles.append((top, bottom, left, right))
+    result = [row[:] for row in grid]
+    for top, bottom, left, right in rectangles:
+        for row in range(top + 1, bottom):
+            for col in range(left + 1, right):
+                result[row][col] = background
+    return result
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -3844,6 +3866,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _decorate_opposite_color_corner_markers)
     bases.insert(0, _classify_eight_bridge_between_two_blocks)
     bases.insert(0, _encode_two_by_two_block_count_as_x)
+    bases.insert(0, _hollow_solid_monochrome_rectangles)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:
