@@ -2301,6 +2301,31 @@ def _emit_upward_signal_diagonals(grid: Grid) -> Grid:
     return result
 
 
+def _bounce_corner_singleton_upward(grid: Grid) -> Grid:
+    background = _background(grid)
+    cells = [
+        (row, col, value)
+        for row, values in enumerate(grid)
+        for col, value in enumerate(values)
+        if value != background
+    ]
+    if len(cells) != 1 or len(grid[0]) < 2:
+        raise SolverError("ARC bouncing ray requires one singleton")
+    row, col, color = cells[0]
+    if row != len(grid) - 1 or col not in (0, len(grid[0]) - 1):
+        raise SolverError("ARC bouncing ray seed is not in a bottom corner")
+    direction = 1 if col == 0 else -1
+    result = _copy(grid)
+    for target_row in range(row - 1, -1, -1):
+        next_col = col + direction
+        if not 0 <= next_col < len(grid[0]):
+            direction *= -1
+            next_col = col + direction
+        col = next_col
+        result[target_row][col] = color
+    return result
+
+
 def _fill_rectangle_interiors(grid: Grid) -> Grid:
     result = _copy(grid)
     changed = False
@@ -2393,7 +2418,7 @@ def _concat_v(grid: Grid, other: Callable[[Grid], Grid]) -> Grid:
 
 def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     source, target = pair; hi, wi, ho, wo = len(source), len(source[0]), len(target), len(target[0])
-    bases: list[Callable[[Grid], Grid]] = [_extract_cross_completed_dense_rectangle, _stamp_template_objects_at_marker_patterns, _denoise_axis_aligned_color_bands, _complete_rotational_checkerboard_tile, _recover_zero_mask_from_symmetry, _fill_rectangle_interiors, _crop_unique_monochrome_frame, _frame_interior, _overlay_separator_quadrants, _summarize_mirrored_uniform_panels, _summarize_zero_separated_panels, _columns_for_largest_components, _extend_l_triomino_missing_corners, _recolor_shape_matching_framed_exemplar, _connect_aligned_markers_to_two_by_two_hub, _extract_recolored_corner_box, _project_inner_markers_to_opposite_outer_corners, _emit_upward_signal_diagonals, _mirror_uniform_top_prefix_to_bottom, _expand_rows_from_two_color_template, _stamp_reference_at_marker_pairs, _complete_learned_three_cell_lines, _tile_colored_pattern_with_mask, _project_two_by_two_seed_outward, _shift_objects_right_with_anchors, _repeat_foreground_band_vertically, _extend_framed_rectangle_to_marker, _extend_marked_rectangle_beams, _framed_center, _region_with_most_markers, _symmetric_component_crop, _copy, _rot90, lambda g: _rot90(_rot90(g)), lambda g: _rot90(_rot90(_rot90(g))), _flip_h, _flip_v, _transpose,
+    bases: list[Callable[[Grid], Grid]] = [_bounce_corner_singleton_upward, _extract_cross_completed_dense_rectangle, _stamp_template_objects_at_marker_patterns, _denoise_axis_aligned_color_bands, _complete_rotational_checkerboard_tile, _recover_zero_mask_from_symmetry, _fill_rectangle_interiors, _crop_unique_monochrome_frame, _frame_interior, _overlay_separator_quadrants, _summarize_mirrored_uniform_panels, _summarize_zero_separated_panels, _columns_for_largest_components, _extend_l_triomino_missing_corners, _recolor_shape_matching_framed_exemplar, _connect_aligned_markers_to_two_by_two_hub, _extract_recolored_corner_box, _project_inner_markers_to_opposite_outer_corners, _emit_upward_signal_diagonals, _mirror_uniform_top_prefix_to_bottom, _expand_rows_from_two_color_template, _stamp_reference_at_marker_pairs, _complete_learned_three_cell_lines, _tile_colored_pattern_with_mask, _project_two_by_two_seed_outward, _shift_objects_right_with_anchors, _repeat_foreground_band_vertically, _extend_framed_rectangle_to_marker, _extend_marked_rectangle_beams, _framed_center, _region_with_most_markers, _symmetric_component_crop, _copy, _rot90, lambda g: _rot90(_rot90(g)), lambda g: _rot90(_rot90(_rot90(g))), _flip_h, _flip_v, _transpose,
         lambda g: _crop(g), lambda g: _crop(g, 0), lambda g: _component_crop(g, "largest"), lambda g: _component_crop(g, "smallest"),
         lambda g: _concat_h(g, _flip_h), lambda g: [left + right for left, right in zip(_flip_h(g), g)], lambda g: _concat_v(g, _flip_v), lambda g: _flip_v(g) + _copy(g)]
     try:

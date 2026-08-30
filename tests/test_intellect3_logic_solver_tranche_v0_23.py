@@ -603,3 +603,19 @@ def test_arc_extracts_and_cross_completes_dense_rectangle() -> None:
  test[2][9]=1;test[7][6]=1
  expected=[[1 if row in (1,6) or col in (1,4) else 8 for col in range(6)] for row in range(8)]
  assert program(test)==expected
+
+def test_arc_bounces_corner_singleton_upward_between_walls() -> None:
+ source=[[0]*3 for _ in range(7)];source[-1][0]=6
+ target=[row[:] for row in source]
+ col=0;direction=1
+ for row in range(5,-1,-1):
+  if not 0<=col+direction<3:direction*=-1
+  col+=direction;target[row][col]=6
+ program=synthesize_arc([(source,target)])
+ test=[[8]*5 for _ in range(9)];test[-1][-1]=2
+ expected=[row[:] for row in test]
+ col=4;direction=-1
+ for row in range(7,-1,-1):
+  if not 0<=col+direction<5:direction*=-1
+  col+=direction;expected[row][col]=2
+ assert program(test)==expected
