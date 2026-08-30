@@ -1551,3 +1551,16 @@ def test_arc_crops_between_eight_capped_five_rails() -> None:
  for row in range(top+1,bottom): transfer[row][left]=transfer[row][right]=5
  transfer[4][1]=transfer[8][2]=transfer[10][1]=8
  assert program(transfer)==[row[left:right+1] for row in transfer[top:bottom+1]]
+
+def test_arc_recovers_a_five_by_five_three_mask_from_axis_symmetry() -> None:
+ horizontal=[[4+(row+min(col,15-col))%5 for col in range(16)] for row in range(16)]
+ expected_h=[row[3:8][::-1] for row in horizontal[4:9]]
+ for row in range(4,9): horizontal[row][8:13]=[3]*5
+ vertical=[[4+(col+min(row,15-row))%5 for col in range(16)] for row in range(16)]
+ expected_v=[vertical[15-row][7:12] for row in range(5)]
+ for row in range(5): vertical[row][7:12]=[3]*5
+ program=synthesize_arc([(horizontal,expected_h),(vertical,expected_v)])
+ transfer=[[4+(2*row+min(col,15-col))%5 for col in range(16)] for row in range(16)]
+ wanted=[row[2:7][::-1] for row in transfer[5:10]]
+ for row in range(5,10): transfer[row][9:14]=[3]*5
+ assert program(transfer)==wanted

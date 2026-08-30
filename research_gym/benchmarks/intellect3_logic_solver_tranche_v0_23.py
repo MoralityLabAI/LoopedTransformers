@@ -3187,6 +3187,41 @@ def _crop_between_eight_capped_five_rails(grid: Grid) -> Grid:
     return [row[left:right + 1] for row in grid[top:bottom + 1]]
 
 
+def _recover_five_by_five_three_mask_from_axis_symmetry(grid: Grid) -> Grid:
+    if len(grid) != 16 or len(grid[0]) != 16:
+        raise SolverError("ARC symmetry-mask recovery requires a sixteen-by-sixteen grid")
+    mask = {(row, col) for row, values in enumerate(grid) for col, value in enumerate(values) if value == 3}
+    if len(mask) != 25:
+        raise SolverError("ARC symmetry mask must contain exactly twenty-five threes")
+    rows, cols = zip(*mask)
+    top, left = min(rows), min(cols)
+    if mask != {(row, col) for row in range(top, top + 5) for col in range(left, left + 5)}:
+        raise SolverError("ARC threes do not form one five-by-five mask")
+    transforms = (
+        lambda row, col: (row, 15 - col),
+        lambda row, col: (15 - row, col),
+    )
+    patches: list[Grid] = []
+    for transform in transforms:
+        counterpart = {transform(row, col) for row, col in mask}
+        if counterpart & mask:
+            continue
+        if any(
+            grid[row][col] != grid[transform(row, col)[0]][transform(row, col)[1]]
+            for row in range(16)
+            for col in range(16)
+            if (row, col) not in mask and transform(row, col) not in mask
+        ):
+            continue
+        patches.append([
+            [grid[transform(row, col)[0]][transform(row, col)[1]] for col in range(left, left + 5)]
+            for row in range(top, top + 5)
+        ])
+    if not patches or any(patch != patches[0] for patch in patches[1:]):
+        raise SolverError("ARC symmetry mask has no unique reflected recovery")
+    return patches[0]
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -4677,6 +4712,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _scale_palette_and_add_diagonal_rays_around_block)
     bases.insert(0, _encode_three_by_three_color_count_as_five_line)
     bases.insert(0, _crop_between_eight_capped_five_rails)
+    bases.insert(0, _recover_five_by_five_three_mask_from_axis_symmetry)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:
