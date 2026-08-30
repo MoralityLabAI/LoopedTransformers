@@ -589,3 +589,17 @@ def test_arc_stamps_dense_templates_at_sparse_marker_patterns() -> None:
  expected[2][1:3]=[5,5];expected[3][1:3]=[7,5];expected[4][1:3]=[5,5]
  expected[6][1:5]=[5,7,5,5];expected[7][1:5]=[5,5,5,7]
  assert program(test)==expected
+
+def test_arc_extracts_and_cross_completes_dense_rectangle() -> None:
+ source=[[(row*3+col*5)%10 for col in range(13)] for row in range(10)]
+ for row in range(2,8):
+  for col in range(3,10):source[row][col]=6
+ source[3][5]=2;source[6][8]=2
+ target=[[2 if row in (1,4) or col in (2,5) else 6 for col in range(7)] for row in range(6)]
+ program=synthesize_arc([(source,target)])
+ test=[[(row*7+col*3)%10 for col in range(14)] for row in range(11)]
+ for row in range(1,9):
+  for col in range(5,11):test[row][col]=8
+ test[2][9]=1;test[7][6]=1
+ expected=[[1 if row in (1,6) or col in (1,4) else 8 for col in range(6)] for row in range(8)]
+ assert program(test)==expected
