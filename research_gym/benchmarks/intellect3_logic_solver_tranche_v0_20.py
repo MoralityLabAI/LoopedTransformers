@@ -220,7 +220,8 @@ def _solve_xor_hex(question: str, direction: str, payload: str) -> str:
         or any(phrase in lower for phrase in ("corresponding byte from the key", "corresponding byte of the key"))
         and len(key) % 2 == 0 and bool(re.fullmatch(r"[0-9a-fA-F]+", key))
     )
-    key_bytes = bytes.fromhex(key) if hexadecimal_key else key.encode("utf-8")
+    integer_key = key.isdigit() and ("integer key" in lower or "key: an integer" in lower)
+    key_bytes = bytes([int(key) % 256]) if integer_key else bytes.fromhex(key) if hexadecimal_key else key.encode("utf-8")
     data = payload.encode("utf-8") if direction == "encrypt" else bytes.fromhex(payload)
     result = bytes(value ^ key_bytes[index % len(key_bytes)] for index, value in enumerate(data))
     return result.hex() if direction == "encrypt" else result.decode("utf-8")
@@ -3227,6 +3228,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_matrix_row_rotation(question, direction, payload)
     if "operation_type: transpose" in lower or "operation type: matrix_operation" in lower and "column-wise" in lower:
         return _solve_matrix_transpose(question, direction, payload)
+    if '"cipher_type": "reel"' in lower or "select a reel from the provided list" in lower:
+        return _solve_reels(question, direction, payload)
     if "cipher_alphabets" in lower or "cipher alphabets" in lower:
         return _solve_alphabet_cipher(question, direction, payload)
     if ("alphabet order" in lower or "alphabet_order" in lower) and ("shift pattern" in lower or "shift_pattern" in lower):

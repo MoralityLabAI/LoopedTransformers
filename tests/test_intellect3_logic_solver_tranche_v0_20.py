@@ -2888,3 +2888,15 @@ def test_cipher_reverses_vowels_in_place() -> None:
     rule = "method: reverse_vowels\nIdentify all vowels and reverse the order of these vowels in the same positions."
     assert solve_cipher(rule + '\n### Question:\nPlaintext: "Abecid"') == "```python\n[['ibecAd']]\n```"
     assert solve_cipher(rule + '\n### Question:\nCiphertext: "ibecAd"') == "```python\n[['Abecid']]\n```"
+
+
+def test_cipher_treats_integer_xor_key_as_single_byte() -> None:
+    rule = "Key: An integer key.\nKey: 139\nCalculate XOR of each ASCII value with the key and convert it to a two-digit hexadecimal string."
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "A"') == "```python\n[['ca']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "ca"') == "```python\n[['A']]\n```"
+
+
+def test_cipher_prioritizes_explicit_reel_context() -> None:
+    rule = 'Reels: A list of cipher alphabets. Select a reel from the provided list sequentially.\n{"cipher_type": "reel", "reels": ["ABC", "BCA"]}'
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "AB"') == "```python\n[['BC']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "BC"') == "```python\n[['AB']]\n```"
