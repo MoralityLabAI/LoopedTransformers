@@ -1803,3 +1803,18 @@ def test_arc_selects_the_unique_hollow_rectangle_color() -> None:
   for col in range(10,14):
    if row in (11,13) or col in (10,13): transfer[row][col]=7
  assert program(transfer)==[[7]]
+
+def test_arc_expands_a_vertical_seven_line_as_an_alternating_triangle() -> None:
+ source=[[0]*7 for _ in range(5)]
+ for row in range(4): source[row][3]=7
+ expected=[row[:] for row in source]
+ for row in range(4):
+  for col in range(3-(3-row),3+(3-row)+1): expected[row][col]=7 if abs(col-3)%2==0 else 8
+ program=synthesize_arc([(source,expected)])
+ transfer=[[0]*9 for _ in range(9)]
+ for row in range(7): transfer[row][5]=7
+ wanted=[row[:] for row in transfer]
+ for row in range(7):
+  radius=6-row
+  for col in range(max(0,5-radius),min(9,5+radius+1)): wanted[row][col]=7 if abs(col-5)%2==0 else 8
+ assert program(transfer)==wanted

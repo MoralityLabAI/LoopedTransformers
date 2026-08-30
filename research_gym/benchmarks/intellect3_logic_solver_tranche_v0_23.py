@@ -3714,6 +3714,25 @@ def _select_unique_hollow_rectangle_color(grid: Grid) -> Grid:
     return [[hollow[0]]]
 
 
+def _expand_vertical_seven_line_as_alternating_triangle(grid: Grid) -> Grid:
+    if {value for row in grid for value in row} != {0, 7}:
+        raise SolverError("ARC alternating triangle requires colors zero and seven")
+    sevens = [(row, col) for row, values in enumerate(grid) for col, value in enumerate(values) if value == 7]
+    columns = {col for _, col in sevens}
+    if len(columns) != 1 or len(sevens) < 4:
+        raise SolverError("ARC alternating triangle requires one vertical seven line")
+    center_col = next(iter(columns))
+    length = len(sevens)
+    if {row for row, _ in sevens} != set(range(length)):
+        raise SolverError("ARC alternating triangle line must be contiguous and top anchored")
+    result = [row[:] for row in grid]
+    for row in range(length):
+        radius = length - row - 1
+        for col in range(max(0, center_col - radius), min(len(grid[0]), center_col + radius + 1)):
+            result[row][col] = 7 if abs(col - center_col) % 2 == 0 else 8
+    return result
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -5221,6 +5240,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _pack_column_markers_into_three_wide_snake)
     bases.insert(0, _slide_three_object_to_two_rail_and_cap_with_eight)
     bases.insert(0, _select_unique_hollow_rectangle_color)
+    bases.insert(0, _expand_vertical_seven_line_as_alternating_triangle)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:
