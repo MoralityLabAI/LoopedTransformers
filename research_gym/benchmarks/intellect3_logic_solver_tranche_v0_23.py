@@ -2237,6 +2237,31 @@ def _extract_top_left_rotational_quadrant(grid: Grid) -> Grid:
     return motif
 
 
+def _recolor_singleton_twos_to_one(grid: Grid) -> Grid:
+    if {cell for row in grid for cell in row} - {0, 2}:
+        raise SolverError("ARC singleton recoloring requires only zero and two")
+    result = _copy(grid)
+    singleton_count = 0
+    unseen = {(row, col) for row, values in enumerate(grid) for col, value in enumerate(values) if value == 2}
+    while unseen:
+        start = unseen.pop()
+        queue = deque([start])
+        cells = [start]
+        while queue:
+            row, col = queue.popleft()
+            for dr, dc in ((1,0),(-1,0),(0,1),(0,-1)):
+                neighbor = row + dr, col + dc
+                if neighbor in unseen:
+                    unseen.remove(neighbor);cells.append(neighbor);queue.append(neighbor)
+        if len(cells) == 1:
+            row, col = cells[0]
+            result[row][col] = 1
+            singleton_count += 1
+    if not singleton_count:
+        raise SolverError("ARC color-two singleton components are absent")
+    return result
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -3645,6 +3670,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _expand_plus_glyphs_to_axis_diagonal_stars)
     bases.insert(0, _extend_two_by_two_blocks_by_color_count)
     bases.insert(0, _extract_top_left_rotational_quadrant)
+    bases.insert(0, _recolor_singleton_twos_to_one)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:

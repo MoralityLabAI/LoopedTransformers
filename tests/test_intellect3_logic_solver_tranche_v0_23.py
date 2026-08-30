@@ -1075,3 +1075,13 @@ def test_arc_extracts_top_left_rotational_quadrant() -> None:
  transfer=[[0]*12 for _ in range(12)]
  for row in range(8):transfer[1+row][3:11]=transfer_assembly[row]
  assert program(transfer)==transfer_motif
+
+def test_arc_recolors_singleton_twos_to_one() -> None:
+ source=[[0,2,2,0],[0,2,0,2],[2,0,0,0],[0,0,2,2]]
+ target=[[0,2,2,0],[0,2,0,1],[1,0,0,0],[0,0,2,2]]
+ program=synthesize_arc([(source,target)])
+ transfer=[[0]*7 for _ in range(6)]
+ for row,col in ((0,0),(0,1),(1,1),(0,5),(2,3),(3,2),(4,2),(5,5),(5,6)):transfer[row][col]=2
+ expected=[row[:] for row in transfer]
+ expected[0][5]=expected[2][3]=1
+ assert program(transfer)==expected
