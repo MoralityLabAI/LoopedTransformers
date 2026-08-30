@@ -3277,6 +3277,21 @@ def _complete_sampled_two_pluses_with_eight(grid: Grid) -> Grid:
     raise SolverError("ARC sampled plus completion is missing")
 
 
+def _mark_shared_zero_cells_across_vertical_separator(grid: Grid) -> Grid:
+    separators = [col for col in range(len(grid[0])) if all(row[col] == 1 for row in grid)]
+    if len(separators) != 1:
+        raise SolverError("ARC shared-zero panels require one vertical separator")
+    separator = separators[0]
+    if separator == 0 or len(grid[0]) - separator - 1 != separator:
+        raise SolverError("ARC shared-zero panels must have equal widths")
+    if {value for row in grid for value in row} != {0, 1, 9}:
+        raise SolverError("ARC shared-zero panels require colors zero, one, and nine")
+    return [
+        [8 if row[col] == 0 and row[separator + 1 + col] == 0 else 0 for col in range(separator)]
+        for row in grid
+    ]
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -4769,6 +4784,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _crop_between_eight_capped_five_rails)
     bases.insert(0, _recover_five_by_five_three_mask_from_axis_symmetry)
     bases.insert(0, _complete_sampled_two_pluses_with_eight)
+    bases.insert(0, _mark_shared_zero_cells_across_vertical_separator)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:

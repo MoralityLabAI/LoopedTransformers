@@ -1575,3 +1575,11 @@ def test_arc_completes_sampled_two_pluses_with_eight() -> None:
   if expected[row][col]==5: expected[row][col]=8
  program=synthesize_arc([(source,expected)])
  assert program(source)==expected
+
+def test_arc_marks_shared_zero_cells_across_vertical_separator() -> None:
+ source=[[0,9,9,1,9,9,9],[0,0,9,1,9,9,0],[9,0,9,1,9,9,0],[0,0,0,1,9,0,0],[0,9,9,1,9,9,9]]
+ expected=[[0,0,0],[0,0,0],[0,0,0],[0,8,8],[0,0,0]]
+ program=synthesize_arc([(source,expected)])
+ transfer=[[9,9,0,1,0,9,0],[0,9,9,1,0,0,0],[9,9,0,1,0,9,0],[9,9,9,1,9,0,9],[0,9,9,1,0,9,9]]
+ wanted=[[0,0,8],[8,0,0],[0,0,8],[0,0,0],[8,0,0]]
+ assert program(transfer)==wanted
