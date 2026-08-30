@@ -731,3 +731,23 @@ def test_arc_reflected_shape_tiles_do_not_consume_another_template_as_a_seed() -
  expected=[row[:] for row in source]
  expected[3][4]=expected[4][4]=expected[5][3]=6
  assert _propagate_reflected_shape_tiles(source)==expected
+
+def test_arc_substitutes_an_enlarged_motif_into_its_occupied_cells() -> None:
+ motif=[[1,0,1],[0,1,0],[1,1,0]]
+ source=[[0]*14 for _ in range(13)]
+ for outer_row in range(3):
+  for outer_col in range(3):
+   if motif[outer_row][outer_col]:
+    for row in range(3):
+     for col in range(3):source[2+outer_row*3+row][3+outer_col*3+col]=5
+ target=[[5 if motif[outer_row][outer_col] and motif[inner_row][inner_col] else 0 for outer_col in range(3) for inner_col in range(3)] for outer_row in range(3) for inner_row in range(3)]
+ program=synthesize_arc([(source,target)])
+ transfer_motif=[[1,0,1,1],[0,1,0,0],[1,1,0,1],[0,0,1,0]]
+ transfer=[[8]*20 for _ in range(18)]
+ for outer_row in range(4):
+  for outer_col in range(4):
+   if transfer_motif[outer_row][outer_col]:
+    for row in range(4):
+     for col in range(4):transfer[1+outer_row*4+row][2+outer_col*4+col]=3
+ expected=[[3 if transfer_motif[outer_row][outer_col] and transfer_motif[inner_row][inner_col] else 8 for outer_col in range(4) for inner_col in range(4)] for outer_row in range(4) for inner_row in range(4)]
+ assert program(transfer)==expected

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 from collections import Counter, deque
+from math import isqrt
 from pathlib import Path
 from typing import Callable
 
@@ -1401,6 +1402,56 @@ def _project_two_by_two_seed_outward(grid: Grid) -> Grid:
     return result
 
 
+def _substitute_enlarged_motif_into_itself(grid: Grid) -> Grid:
+    background = _background(grid)
+    colors = {cell for row in grid for cell in row if cell != background}
+    if len(colors) != 1:
+        raise SolverError("ARC self-substitution requires one foreground color")
+    foreground = next(iter(colors))
+    cropped = _crop(grid, background)
+    height, width = len(cropped), len(cropped[0])
+    motif_height, motif_width = isqrt(height), isqrt(width)
+    if (
+        motif_height < 2
+        or motif_width < 2
+        or motif_height * motif_height != height
+        or motif_width * motif_width != width
+    ):
+        raise SolverError("ARC enlarged motif dimensions are not perfect squares")
+
+    motif: list[list[bool]] = []
+    for motif_row in range(motif_height):
+        motif_values: list[bool] = []
+        for motif_col in range(motif_width):
+            block = {
+                cropped[motif_row * motif_height + row][motif_col * motif_width + col]
+                for row in range(motif_height)
+                for col in range(motif_width)
+            }
+            if len(block) != 1 or next(iter(block)) not in (background, foreground):
+                raise SolverError("ARC enlarged motif contains a nonuniform tile")
+            motif_values.append(next(iter(block)) == foreground)
+        motif.append(motif_values)
+    occupied = sum(value for row in motif for value in row)
+    if occupied == 0 or occupied == motif_height * motif_width:
+        raise SolverError("ARC self-substitution motif must mix occupied and empty cells")
+
+    return [
+        [
+            foreground
+            if motif[outer_row][outer_col] and motif[inner_row][inner_col]
+            else background
+            for outer_col in range(motif_width)
+            for inner_col in range(motif_width)
+        ]
+        for outer_row in range(motif_height)
+        for inner_row in range(motif_height)
+    ]
+
+
+_substitute_enlarged_motif_into_itself._preserve_colors = True  # type: ignore[attr-defined]
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -2793,7 +2844,7 @@ def _concat_v(grid: Grid, other: Callable[[Grid], Grid]) -> Grid:
 
 def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     source, target = pair; hi, wi, ho, wo = len(source), len(source[0]), len(target), len(target[0])
-    bases: list[Callable[[Grid], Grid]] = [_propagate_reflected_shape_tiles, _extend_unique_center_to_diagonals, _shift_bottom_rectangles_up_by_height, _project_markers_to_solid_bar_edges, _complete_sampled_concentric_square_lattice, _bounce_corner_singleton_upward, _extract_cross_completed_dense_rectangle, _stamp_template_objects_at_marker_patterns, _denoise_axis_aligned_color_bands, _complete_rotational_checkerboard_tile, _recover_zero_mask_from_symmetry, _fill_rectangle_interiors, _crop_unique_monochrome_frame, _frame_interior, _overlay_separator_quadrants, _summarize_mirrored_uniform_panels, _summarize_zero_separated_panels, _columns_for_largest_components, _extend_l_triomino_missing_corners, _recolor_shape_matching_framed_exemplar, _connect_aligned_markers_to_two_by_two_hub, _extract_recolored_corner_box, _project_inner_markers_to_opposite_outer_corners, _emit_upward_signal_diagonals, _mirror_uniform_top_prefix_to_bottom, _expand_rows_from_two_color_template, _stamp_reference_at_marker_pairs, _complete_learned_three_cell_lines, _tile_colored_pattern_with_mask, _project_two_by_two_seed_outward, _shift_objects_right_with_anchors, _repeat_foreground_band_vertically, _extend_framed_rectangle_to_marker, _extend_marked_rectangle_beams, _framed_center, _region_with_most_markers, _symmetric_component_crop, _copy, _rot90, lambda g: _rot90(_rot90(g)), lambda g: _rot90(_rot90(_rot90(g))), _flip_h, _flip_v, _transpose,
+    bases: list[Callable[[Grid], Grid]] = [_substitute_enlarged_motif_into_itself, _propagate_reflected_shape_tiles, _extend_unique_center_to_diagonals, _shift_bottom_rectangles_up_by_height, _project_markers_to_solid_bar_edges, _complete_sampled_concentric_square_lattice, _bounce_corner_singleton_upward, _extract_cross_completed_dense_rectangle, _stamp_template_objects_at_marker_patterns, _denoise_axis_aligned_color_bands, _complete_rotational_checkerboard_tile, _recover_zero_mask_from_symmetry, _fill_rectangle_interiors, _crop_unique_monochrome_frame, _frame_interior, _overlay_separator_quadrants, _summarize_mirrored_uniform_panels, _summarize_zero_separated_panels, _columns_for_largest_components, _extend_l_triomino_missing_corners, _recolor_shape_matching_framed_exemplar, _connect_aligned_markers_to_two_by_two_hub, _extract_recolored_corner_box, _project_inner_markers_to_opposite_outer_corners, _emit_upward_signal_diagonals, _mirror_uniform_top_prefix_to_bottom, _expand_rows_from_two_color_template, _stamp_reference_at_marker_pairs, _complete_learned_three_cell_lines, _tile_colored_pattern_with_mask, _project_two_by_two_seed_outward, _shift_objects_right_with_anchors, _repeat_foreground_band_vertically, _extend_framed_rectangle_to_marker, _extend_marked_rectangle_beams, _framed_center, _region_with_most_markers, _symmetric_component_crop, _copy, _rot90, lambda g: _rot90(_rot90(g)), lambda g: _rot90(_rot90(_rot90(g))), _flip_h, _flip_v, _transpose,
         lambda g: _crop(g), lambda g: _crop(g, 0), lambda g: _component_crop(g, "largest"), lambda g: _component_crop(g, "smallest"),
         lambda g: _concat_h(g, _flip_h), lambda g: [left + right for left, right in zip(_flip_h(g), g)], lambda g: _concat_v(g, _flip_v), lambda g: _flip_v(g) + _copy(g)]
     try:
