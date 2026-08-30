@@ -354,6 +354,40 @@ def _extend_marked_rectangle_beams(grid: Grid) -> Grid:
     return result
 
 
+def _fill_three_row_weave(grid: Grid, fill: int) -> Grid:
+    if len(grid) != 3:
+        raise SolverError("ARC three-row weave height mismatch")
+    background = _background(grid)
+    colors = {cell for row in grid for cell in row}
+    if len(colors) != 2 or fill in colors:
+        raise SolverError("ARC three-row weave palette mismatch")
+    line = next(color for color in colors if color != background)
+    expected = (
+        lambda row, col: col % 4 == 0
+        if row == 0
+        else col % 2 == 1
+        if row == 1
+        else col % 4 == 2
+    )
+    if any(
+        (grid[row][col] == line) != expected(row, col)
+        for row in range(3)
+        for col in range(len(grid[0]))
+    ):
+        raise SolverError("ARC three-row weave motif mismatch")
+    fill_offsets = ({5, 6, 7}, {0, 6}, {0, 1, 11})
+    result = _copy(grid)
+    changed = False
+    for row in range(3):
+        for col in range(len(grid[0])):
+            if result[row][col] == background and col % 12 in fill_offsets[row]:
+                result[row][col] = fill
+                changed = True
+    if not changed:
+        raise SolverError("ARC three-row weave has no fill cells")
+    return result
+
+
 def _fill_rectangle_interiors(grid: Grid) -> Grid:
     result = _copy(grid)
     changed = False
@@ -403,6 +437,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
         lambda g: _concat_h(g, _flip_h), lambda g: _concat_h(_flip_h(g), _copy), lambda g: _concat_v(g, _flip_v), lambda g: _concat_v(_flip_v(g), _copy)]
     source_colors = {cell for row in source for cell in row}
     added_colors = {cell for row in target for cell in row} - source_colors
+    bases += [lambda g, f=fill: _fill_three_row_weave(g, f) for fill in added_colors]
     bases += [
         lambda g, m=marker, s=source_color, f=fill: _recolor_inside_marker_bbox(g, m, s, f)
         for marker in source_colors
