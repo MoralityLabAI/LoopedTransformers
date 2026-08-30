@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import ast
+import importlib.util
 import json
 import re
 import statistics
@@ -266,8 +267,13 @@ def solve_buggy_tables(question: str) -> str:
 
 def _official_buggy_tables_verifier(environment_root: Path) -> tuple[type, object]:
     Data, _ = official_verifiers(environment_root)
-    from logic_env.games.tasks.buggy_tables.scripts.game_of_buggy_tables_verifier import BuggyTableVerifier
-    return Data, BuggyTableVerifier()
+    source = environment_root / "logic_env/games/tasks/buggy_tables/scripts/game_of_buggy_tables_verifier.py"
+    spec = importlib.util.spec_from_file_location("_frozen_buggy_tables_verifier", source)
+    if spec is None or spec.loader is None:
+        raise SolverError("Buggy Tables verifier source could not be loaded")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return Data, module.BuggyTableVerifier()
 
 
 def evaluate_registered_split_v022(*, registration_path: Path, curriculum_config_path: Path,
