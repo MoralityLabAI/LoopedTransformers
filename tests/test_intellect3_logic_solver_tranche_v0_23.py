@@ -1012,3 +1012,11 @@ def test_arc_tiles_a_motif_at_its_modal_color_cells() -> None:
  transfer=[[5,1,5,2],[3,5,4,5],[5,6,7,8],[9,5,5,1]]
  expected=[[transfer[inner_row][inner_col] if transfer[outer_row][outer_col]==5 else 0 for outer_col in range(4) for inner_col in range(4)] for outer_row in range(4) for inner_row in range(4)]
  assert program(transfer)==expected
+
+def test_arc_emits_parity_stripes_above_a_shifted_marker() -> None:
+ source=[[0]*5 for _ in range(6)];source[2][2]=6
+ target=[[4 if row<=2 and col%2==0 else 0 for col in range(5)] for row in range(6)];target[3][2]=6
+ program=synthesize_arc([(source,target)])
+ transfer=[[0]*10 for _ in range(9)];transfer[4][7]=3
+ expected=[[4 if row<=4 and col%2==1 else 0 for col in range(10)] for row in range(9)];expected[5][7]=3
+ assert program(transfer)==expected

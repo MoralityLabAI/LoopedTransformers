@@ -2132,6 +2132,27 @@ def _tile_motif_at_modal_color_cells(grid: Grid) -> Grid:
     ]
 
 
+def _emit_parity_stripes_above_shifted_marker(grid: Grid) -> Grid:
+    cells = [
+        (row, col, value)
+        for row, values in enumerate(grid)
+        for col, value in enumerate(values)
+        if value != 0
+    ]
+    if len(cells) != 1:
+        raise SolverError("ARC parity stripes require one nonzero marker")
+    marker_row, marker_col, marker = cells[0]
+    if marker_row + 1 >= len(grid):
+        raise SolverError("ARC parity marker cannot shift below the grid")
+    result = [[0 for _ in values] for values in grid]
+    for row in range(marker_row + 1):
+        for col in range(len(grid[0])):
+            if col % 2 == marker_col % 2:
+                result[row][col] = 4
+    result[marker_row + 1][marker_col] = marker
+    return result
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -3536,6 +3557,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _mark_bottom_centers_of_pi_glyphs)
     bases.insert(0, _emit_nonzero_count_as_colored_row)
     bases.insert(0, _tile_motif_at_modal_color_cells)
+    bases.insert(0, _emit_parity_stripes_above_shifted_marker)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:
