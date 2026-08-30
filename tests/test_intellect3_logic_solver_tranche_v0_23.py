@@ -1778,3 +1778,28 @@ def test_arc_slides_a_three_object_to_a_two_rail_and_caps_it_with_eight() -> Non
  for row,values in enumerate(shape2): wanted[row][5:8]=values
  for row in range(4): wanted[row][4]=2;wanted[row][8]=8
  assert program(transfer)==wanted
+
+def test_arc_selects_the_unique_hollow_rectangle_color() -> None:
+ source=[[0]*13 for _ in range(12)]
+ for top,left,height,width,color in [(0,0,3,4,2),(1,6,4,3,5),(7,0,3,3,7),(7,4,4,5,8)]:
+  for row in range(top,top+height):
+   for col in range(left,left+width): source[row][col]=color
+ for row in range(4,9):
+  for col in range(10,13):
+   if row in (4,8) or col in (10,12): source[row][col]=6
+ source2=[[0]*13 for _ in range(12)]
+ for top,left,height,width,color in [(0,0,4,3,1),(0,5,3,5,3),(7,0,4,4,6),(7,5,3,5,9)]:
+  for row in range(top,top+height):
+   for col in range(left,left+width): source2[row][col]=color
+ for row in range(3,9):
+  for col in range(10,13):
+   if row in (3,8) or col in (10,12): source2[row][col]=4
+ program=synthesize_arc([(source,[[6]]),(source2,[[4]])])
+ transfer=[[0]*15 for _ in range(14)]
+ for top,left,height,width,color in [(0,0,6,8,2),(0,10,5,4,3),(6,9,4,4,4),(8,1,3,3,5),(9,4,3,4,8)]:
+  for row in range(top,top+height):
+   for col in range(left,left+width): transfer[row][col]=color
+ for row in range(11,14):
+  for col in range(10,14):
+   if row in (11,13) or col in (10,13): transfer[row][col]=7
+ assert program(transfer)==[[7]]

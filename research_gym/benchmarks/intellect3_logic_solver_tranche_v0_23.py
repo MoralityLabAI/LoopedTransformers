@@ -3687,6 +3687,33 @@ def _slide_three_object_to_two_rail_and_cap_with_eight(grid: Grid) -> Grid:
     return result
 
 
+def _select_unique_hollow_rectangle_color(grid: Grid) -> Grid:
+    colors = sorted({value for row in grid for value in row if value != 0})
+    if len(colors) < 4:
+        raise SolverError("ARC hollow-rectangle selector requires at least four colors")
+    hollow: list[int] = []
+    for color in colors:
+        cells = {(row, col) for row, values in enumerate(grid) for col, value in enumerate(values) if value == color}
+        rows, cols = zip(*cells)
+        top, bottom, left, right = min(rows), max(rows), min(cols), max(cols)
+        box = {(row, col) for row in range(top, bottom + 1) for col in range(left, right + 1)}
+        if cells == box:
+            continue
+        boundary = {
+            (row, col)
+            for row in range(top, bottom + 1)
+            for col in range(left, right + 1)
+            if row in (top, bottom) or col in (left, right)
+        }
+        if boundary <= cells and cells < box and bottom - top >= 2 and right - left >= 2:
+            hollow.append(color)
+        else:
+            raise SolverError("ARC colored object is neither solid nor boundary-complete")
+    if len(hollow) != 1:
+        raise SolverError("ARC hollow rectangle is missing or ambiguous")
+    return [[hollow[0]]]
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -5193,6 +5220,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _project_twos_to_adjacent_eight_rails_with_frames)
     bases.insert(0, _pack_column_markers_into_three_wide_snake)
     bases.insert(0, _slide_three_object_to_two_rail_and_cap_with_eight)
+    bases.insert(0, _select_unique_hollow_rectangle_color)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:
