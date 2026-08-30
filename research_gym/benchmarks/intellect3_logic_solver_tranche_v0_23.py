@@ -2498,6 +2498,44 @@ def _extract_panel_with_most_twos(grid: Grid) -> Grid:
     return [row[left:right + 1] for row in grid[top:bottom + 1]]
 
 
+def _extend_zero_defects_across_color_bands(grid: Grid) -> Grid:
+    height, width = len(grid), len(grid[0])
+    colors = {value for row in grid for value in row if value != 0}
+    if len(colors) < 2:
+        raise SolverError("ARC zero-defect bands require multiple colors")
+    bands: list[tuple[int, int, int, int, int]] = []
+    coverage: set[tuple[int, int]] = set()
+    for color in colors:
+        cells = [(row, col) for row, values in enumerate(grid) for col, value in enumerate(values) if value == color]
+        rows = [row for row, _ in cells]
+        cols = [col for _, col in cells]
+        top, bottom, left, right = min(rows), max(rows), min(cols), max(cols)
+        band_cells = {(row, col) for row in range(top, bottom + 1) for col in range(left, right + 1)}
+        if coverage & band_cells or any(grid[row][col] not in {0, color} for row, col in band_cells):
+            raise SolverError("ARC color bands overlap or contain another color")
+        if bottom - top == right - left:
+            raise SolverError("ARC color band has ambiguous orientation")
+        coverage.update(band_cells)
+        bands.append((color, top, bottom, left, right))
+    if len(coverage) != height * width:
+        raise SolverError("ARC color bands do not tile the grid")
+
+    result = [row[:] for row in grid]
+    for color, top, bottom, left, right in bands:
+        defects = [(row, col) for row in range(top, bottom + 1) for col in range(left, right + 1) if grid[row][col] == 0]
+        if not defects:
+            continue
+        if right - left > bottom - top:
+            for col in {col for _, col in defects}:
+                for row in range(top, bottom + 1):
+                    result[row][col] = 0
+        else:
+            for row in {row for row, _ in defects}:
+                for col in range(left, right + 1):
+                    result[row][col] = 0
+    return result
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -3914,6 +3952,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _encode_two_by_two_block_count_as_x)
     bases.insert(0, _hollow_solid_monochrome_rectangles)
     bases.insert(0, _extract_panel_with_most_twos)
+    bases.insert(0, _extend_zero_defects_across_color_bands)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:

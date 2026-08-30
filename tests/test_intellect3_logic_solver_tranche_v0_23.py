@@ -1176,3 +1176,23 @@ def test_arc_extracts_the_panel_with_the_most_twos() -> None:
    for col in range(left,right+1): transfer[row][col]=1
  for row,col in [(2,2),(6,3),(1,9),(3,11),(7,8),(8,10),(9,12),(11,7)]: transfer[row][col]=2
  assert program(transfer)==[row[7:14] for row in transfer[7:12]]
+
+def test_arc_extends_zero_defects_across_color_bands() -> None:
+ horizontal=[[3]*10 for _ in range(3)]+[[4]*10 for _ in range(5)]
+ horizontal[1][2]=horizontal[5][7]=0
+ horizontal_out=[row[:] for row in horizontal]
+ for row in range(3): horizontal_out[row][2]=0
+ for row in range(3,8): horizontal_out[row][7]=0
+ vertical=[[2]*4+[1]*5 for _ in range(8)]
+ vertical[2][1]=vertical[6][7]=0
+ vertical_out=[row[:] for row in vertical]
+ for col in range(4): vertical_out[2][col]=0
+ for col in range(4,9): vertical_out[6][col]=0
+ program=synthesize_arc([(horizontal,horizontal_out),(vertical,vertical_out)])
+ transfer=[[8]*15 for _ in range(4)]+[[1]*15 for _ in range(4)]+[[4]*15 for _ in range(5)]+[[2]*15 for _ in range(4)]
+ for row,col in [(0,4),(2,12),(6,6),(10,10),(15,1)]: transfer[row][col]=0
+ wanted=[row[:] for row in transfer]
+ for top,bottom,cols in [(0,3,{4,12}),(4,7,{6}),(8,12,{10}),(13,16,{1})]:
+  for row in range(top,bottom+1):
+   for col in cols: wanted[row][col]=0
+ assert program(transfer)==wanted
