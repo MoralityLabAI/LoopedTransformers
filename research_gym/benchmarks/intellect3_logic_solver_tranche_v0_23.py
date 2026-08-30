@@ -132,6 +132,32 @@ def _region_with_most_markers(grid: Grid) -> Grid:
     return [[best[2]]]
 
 
+def _fill_rectangle_interiors(grid: Grid) -> Grid:
+    result = _copy(grid)
+    changed = False
+    for color, cells in _components(grid):
+        rows, cols = zip(*cells)
+        top, bottom = min(rows), max(rows)
+        left, right = min(cols), max(cols)
+        if bottom - top < 2 or right - left < 2:
+            continue
+        rectangle = {
+            (row, col)
+            for row in range(top, bottom + 1)
+            for col in range(left, right + 1)
+        }
+        if set(cells) != rectangle:
+            continue
+        for row in range(top + 1, bottom):
+            for col in range(left + 1, right):
+                if result[row][col] != 8:
+                    result[row][col] = 8
+                    changed = True
+    if not changed:
+        raise SolverError("ARC filled rectangle interiors not found")
+    return result
+
+
 def _scale(grid: Grid, row_factor: int, col_factor: int) -> Grid:
     return [[cell for cell in row for _ in range(col_factor)] for row in grid for _ in range(row_factor)]
 
@@ -150,7 +176,7 @@ def _concat_v(grid: Grid, other: Callable[[Grid], Grid]) -> Grid:
 
 def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     source, target = pair; hi, wi, ho, wo = len(source), len(source[0]), len(target), len(target[0])
-    bases: list[Callable[[Grid], Grid]] = [_framed_center, _region_with_most_markers, _copy, _rot90, lambda g: _rot90(_rot90(g)), lambda g: _rot90(_rot90(_rot90(g))), _flip_h, _flip_v, _transpose,
+    bases: list[Callable[[Grid], Grid]] = [_fill_rectangle_interiors, _framed_center, _region_with_most_markers, _copy, _rot90, lambda g: _rot90(_rot90(g)), lambda g: _rot90(_rot90(_rot90(g))), _flip_h, _flip_v, _transpose,
         lambda g: _crop(g), lambda g: _crop(g, 0), lambda g: _component_crop(g, "largest"), lambda g: _component_crop(g, "smallest"),
         lambda g: _concat_h(g, _flip_h), lambda g: _concat_h(_flip_h(g), _copy), lambda g: _concat_v(g, _flip_v), lambda g: _concat_v(_flip_v(g), _copy)]
     if ho % hi == 0 and wo % wi == 0:

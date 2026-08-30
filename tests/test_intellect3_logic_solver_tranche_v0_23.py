@@ -22,3 +22,10 @@ def test_arc_selects_region_with_most_sparse_markers() -> None:
  )]
  test=[[3,4,2,2],[3,3,2,4],[1,1,2,4],[1,1,2,4]]
  assert synthesize_arc(pairs)(test)==[[2]]
+
+def test_arc_fills_solid_rectangle_interiors_with_eight() -> None:
+ source=[[0,0,0,0,0,0],[0,2,2,2,2,0],[0,2,2,2,2,0],[0,2,2,2,2,0],[0,2,2,2,2,0],[0,0,0,0,0,0]]
+ target=[[0,0,0,0,0,0],[0,2,2,2,2,0],[0,2,8,8,2,0],[0,2,8,8,2,0],[0,2,2,2,2,0],[0,0,0,0,0,0]]
+ program=synthesize_arc([(source,target)])
+ test=[[0,0,0,0,0],[0,3,3,3,0],[0,3,3,3,0],[0,3,3,3,0],[0,0,0,0,0]]
+ assert program(test)==[[0,0,0,0,0],[0,3,3,3,0],[0,3,8,3,0],[0,3,3,3,0],[0,0,0,0,0]]
