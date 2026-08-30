@@ -277,7 +277,7 @@ def _solve_count_prefix(question: str, direction: str, payload: str) -> str:
         if not separator or not prefix or any(char not in string.hexdigits for char in prefix):
             raise SolverError("Cipher hexadecimal count prefix is invalid")
         return plaintext
-    keys = re.findall(r"(?i)\bkey\s*:\s*([A-Za-z])(?:\s|$)", question)
+    keys = re.findall(r"(?i)\bkey(?:\s+character)?\s*:\s*['\"]?([A-Za-z])['\"]?(?:\s|$)", question)
     if not keys:
         raise SolverError("Cipher counting key not found")
     count = payload.lower().count(keys[-1].lower())
@@ -1160,8 +1160,9 @@ def _solve_ascii_frame(question: str, direction: str, payload: str) -> str:
 def _solve_three_grid(question: str, direction: str, payload: str) -> str:
     def parse_grid(name: str) -> list[list[str]]:
         spaced_name = re.sub(r"(\D)(\d+)$", r"\1 \2", name)
+        plural_name = name.replace("grid", "grids", 1)
         try:
-            value = _literal_after(question, (name, spaced_name))
+            value = _literal_after(question, (name, spaced_name, plural_name))
             return [[str(cell) for cell in row] for row in value]
         except (SolverError, TypeError):
             match = re.search(
@@ -2154,6 +2155,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_reverse_shift_alphabet(question, direction, payload)
     if "method: elements_counting" in lower and "hexadecimal count" in lower:
         return _solve_count_prefix(question, direction, payload)
+    if "count the occurrences of the key character" in lower and "prepend the hexadecimal count" in lower:
+        return _solve_count_prefix(question, direction, payload)
     if "encrypted chars" in lower and "|    | a" in lower and "adfgvx" in lower:
         return _solve_adfgvx_table(question, direction, payload)
     if "methods: ['swap', 'caesar_shift', 'xor']" in lower:
@@ -2194,6 +2197,10 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_substitution_xor_reverse(question, direction, payload)
     if "4 girds" in lower and "find the corresponding letter `c1` in `grid2`" in lower:
         return _solve_four_grid_pairs(question, direction, payload)
+    if "grids1:" in lower and "grids2:" in lower and "grids3:" in lower and "form a triple" in lower:
+        return _solve_three_grid(question, direction, payload)
+    if "original_r = (r - shift)" in lower and "original_c = (c - shift)" in lower:
+        return _solve_matrix_diagonal_shift(question, direction, payload)
     if "if condition is met: reverse" in lower and "if condition is not met: reverse" in lower and "step 2: elements reverse" in lower:
         return payload
     if "swap adjacent characters" in lower and "shifting it forward by" in lower and "reverse map each letter" in lower:

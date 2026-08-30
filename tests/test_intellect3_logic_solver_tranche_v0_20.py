@@ -1832,3 +1832,31 @@ Operation: none
 """
     assert solve_cipher(rule + '\n### Question:\nPlaintext: "WFYXOMHILD"') == "```python\n[['WFYXOMHILD']]\n```"
     assert solve_cipher(rule + '\n### Question:\nCiphertext: "WFYXOMHILD"') == "```python\n[['WFYXOMHILD']]\n```"
+
+
+def test_cipher_counts_quoted_key_character_as_hex_prefix() -> None:
+    rule = "Key character: 'g'\nCount the occurrences of the key character.\nPrepend the hexadecimal count followed by a hyphen."
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "btyPm"') == "```python\n[['0-btyPm']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "0-btyPm"') == "```python\n[['btyPm']]\n```"
+
+
+def test_cipher_dispatches_formula_style_inverse_matrix_shift() -> None:
+    rule = """
+Matrix: [['T', 'D', 'I', 'H', 'V'], ['O', 'S', 'L', 'X', 'F'], ['Y', 'N', 'B', 'R', 'G'], ['A', 'P', 'W', 'U', 'M'], ['Z', 'Q', 'E', 'K', 'C']]
+Shift: 4
+original_r = (r - shift) % 5
+original_c = (c - shift) % 5
+"""
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "TFWRGE"') == "```python\n[['SYKMAH']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "SYKMAH"') == "```python\n[['TFWRGE']]\n```"
+
+
+def test_cipher_dispatches_plural_named_three_grids() -> None:
+    rule = """
+grids1: [['Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O'], ['P', 'A', 'S', 'D', 'F', 'G', 'H', 'J', 'K'], ['L', 'Z', 'X', 'C', 'V', 'B', 'N', 'M', '#']]
+grids2: [['Q', 'W', 'E'], ['R', 'T', 'Y'], ['U', 'I', 'O'], ['P', 'A', 'S'], ['D', 'F', 'G'], ['H', 'J', 'K'], ['L', 'Z', 'X'], ['C', 'V', 'B'], ['N', 'M', '#']]
+grids3: [['1', '2', '3'], ['4', '5', '6'], ['7', '8', '9']]
+For each pair, form a triple from the column index, grids3 digit, and row index.
+"""
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "660076838"') == "```python\n[['HELLO']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "HELLO"') == "```python\n[['660076838']]\n```"
