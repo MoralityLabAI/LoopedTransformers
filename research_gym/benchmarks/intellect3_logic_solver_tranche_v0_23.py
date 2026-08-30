@@ -2452,6 +2452,52 @@ def _hollow_solid_monochrome_rectangles(grid: Grid) -> Grid:
     return result
 
 
+def _extract_panel_with_most_twos(grid: Grid) -> Grid:
+    background = 0
+    if {value for row in grid for value in row} != {0, 1, 2}:
+        raise SolverError("ARC marked panels require colors one and two")
+    height, width = len(grid), len(grid[0])
+    seen: set[tuple[int, int]] = set()
+    candidates: list[tuple[int, int, int, int, int]] = []
+    for start_row in range(height):
+        for start_col in range(width):
+            if grid[start_row][start_col] == background or (start_row, start_col) in seen:
+                continue
+            queue = deque([(start_row, start_col)])
+            seen.add((start_row, start_col))
+            cells: list[tuple[int, int]] = []
+            while queue:
+                row, col = queue.popleft()
+                cells.append((row, col))
+                for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    next_row, next_col = row + dr, col + dc
+                    if (
+                        0 <= next_row < height
+                        and 0 <= next_col < width
+                        and grid[next_row][next_col] != background
+                        and (next_row, next_col) not in seen
+                    ):
+                        seen.add((next_row, next_col))
+                        queue.append((next_row, next_col))
+            rows = [row for row, _ in cells]
+            cols = [col for _, col in cells]
+            top, bottom, left, right = min(rows), max(rows), min(cols), max(cols)
+            if len(cells) != (bottom - top + 1) * (right - left + 1):
+                raise SolverError("ARC marked panel is not a solid rectangle")
+            marker_count = sum(grid[row][col] == 2 for row, col in cells)
+            if not marker_count:
+                raise SolverError("ARC panel has no color-two markers")
+            candidates.append((marker_count, top, bottom, left, right))
+    if len(candidates) < 2:
+        raise SolverError("ARC marked-panel selection requires multiple panels")
+    best_count = max(candidate[0] for candidate in candidates)
+    best = [candidate for candidate in candidates if candidate[0] == best_count]
+    if len(best) != 1:
+        raise SolverError("ARC panel marker maximum is ambiguous")
+    _, top, bottom, left, right = best[0]
+    return [row[left:right + 1] for row in grid[top:bottom + 1]]
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -3867,6 +3913,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _classify_eight_bridge_between_two_blocks)
     bases.insert(0, _encode_two_by_two_block_count_as_x)
     bases.insert(0, _hollow_solid_monochrome_rectangles)
+    bases.insert(0, _extract_panel_with_most_twos)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:

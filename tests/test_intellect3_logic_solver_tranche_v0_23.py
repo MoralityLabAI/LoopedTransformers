@@ -1159,3 +1159,20 @@ def test_arc_hollows_each_solid_monochrome_rectangle() -> None:
   for row in range(top+1,bottom):
    for col in range(left+1,right): wanted[row][col]=0
  assert program(transfer)==wanted
+
+def test_arc_extracts_the_panel_with_the_most_twos() -> None:
+ source=[[0]*13 for _ in range(9)]
+ for row in range(1,4):
+  for col in range(1,5): source[row][col]=1
+ for row in range(4,8):
+  for col in range(7,12): source[row][col]=1
+ source[1][2]=source[3][4]=2
+ source[4][8]=source[6][10]=source[7][7]=2
+ target=[row[7:12] for row in source[4:8]]
+ program=synthesize_arc([(source,target)])
+ transfer=[[0]*14 for _ in range(12)]
+ for top,bottom,left,right in [(1,7,1,4),(1,4,8,12),(7,11,7,13)]:
+  for row in range(top,bottom+1):
+   for col in range(left,right+1): transfer[row][col]=1
+ for row,col in [(2,2),(6,3),(1,9),(3,11),(7,8),(8,10),(9,12),(11,7)]: transfer[row][col]=2
+ assert program(transfer)==[row[7:14] for row in transfer[7:12]]
