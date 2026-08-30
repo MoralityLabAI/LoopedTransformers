@@ -2359,3 +2359,38 @@ Concatenate all the first characters of the pairs, and then concatenate all the 
     ciphertext = "ADXAXFVADAVA"
     assert solve_cipher(rule + f'\n### Question:\nPlaintext: "{plaintext}"') == f"```python\n[['{ciphertext}']]\n```"
     assert solve_cipher(rule + f'\n### Question:\nCiphertext: "{ciphertext}"') == f"```python\n[['{plaintext}']]\n```"
+
+
+def test_cipher_dispatches_keyed_modulo_256_ascii_shift() -> None:
+    rule = "Key: 1\nConvert each character to its ASCII value, add the key, take modulo 256, and convert the resulting ASCII value back to a character."
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "ABC"') == "```python\n[['BCD']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "BCD"') == "```python\n[['ABC']]\n```"
+
+
+def test_cipher_moves_characters_to_target_transposition_positions() -> None:
+    rule = """
+Transposition Sequence: ['1', '4', '0', '6', '5', '2', '3']
+Context: cipher_type: transposition, transposition_sequence: ['1', '4', '0', '6', '5', '2', '3']
+The character at position 0 moves to position 1, position 1 moves to position 4, and so on.
+"""
+    plaintext = "FSGSGHRTUIUNXXZAJ"
+    ciphertext = "GFHRSGSITXXUNUJZ$$A$$"
+    assert solve_cipher(rule + f'\n### Question:\nPlaintext: "{plaintext}"') == f"```python\n[['{ciphertext}']]\n```"
+    assert solve_cipher(rule + f'\n### Question:\nCiphertext: "{ciphertext}"') == f"```python\n[['{plaintext}']]\n```"
+
+
+def test_cipher_fractionates_indented_unbulleted_gird_rows() -> None:
+    rule = """
+5x5 Grid
+    - Gird:
+        - X  Y  Z  K  Q
+        I  P  T  C  A
+        V  U  M  G  O
+        L  F  N  E  H
+        D  S  W  R  B
+Collect all the row coordinates and column coordinates. Concatenate row coordinates and column coordinates.
+"""
+    plaintext = "QSGELCURA"
+    ciphertext = "QGFOACLFH"
+    assert solve_cipher(rule + f'\n### Question:\nPlaintext: "{plaintext}"') == f"```python\n[['{ciphertext}']]\n```"
+    assert solve_cipher(rule + f'\n### Question:\nCiphertext: "{ciphertext}"') == f"```python\n[['{plaintext}']]\n```"

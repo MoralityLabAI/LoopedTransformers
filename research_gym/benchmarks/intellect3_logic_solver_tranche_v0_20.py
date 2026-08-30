@@ -189,6 +189,8 @@ def _matrix(question: str) -> list[list[str]]:
         match = re.match(r"^\s*\d+\s+([A-Z](?:\s+[A-Z])+)\s*$", line)
         if not match:
             match = re.match(r"^\s*-\s+([A-Z](?:\s+[A-Z]){4,})\s*$", line)
+        if not match and ("gird" in question.lower() or "grid" in question.lower()):
+            match = re.match(r"^\s*([A-Z0-9](?:\s+[A-Z0-9]){4,})\s*$", line)
         if match:
             table_rows.append(match.group(1).split())
     if table_rows:
@@ -1230,16 +1232,27 @@ def _solve_row_transposition(question: str, direction: str, payload: str) -> str
         )
     ]
     width = len(order)
+    target_positions = bool(re.search(r"(?i)character at position\s+0\s+moves to position", question))
     rows = [payload[index:index + width] for index in range(0, len(payload), width)]
     out = []
     for row in rows:
         row = row.ljust(width, "$")
         if direction == "encrypt":
-            out.append("".join(row[source] for source in order))
+            if target_positions:
+                reordered = [""] * width
+                for source, target in enumerate(order):
+                    reordered[target] = row[source]
+                out.append("".join(reordered))
+            else:
+                out.append("".join(row[source] for source in order))
         else:
             restored = [""] * width
-            for target, source in enumerate(order):
-                restored[source] = row[target]
+            if target_positions:
+                for source, target in enumerate(order):
+                    restored[source] = row[target]
+            else:
+                for target, source in enumerate(order):
+                    restored[source] = row[target]
             out.append("".join(restored))
     result = "".join(out)
     return result.rstrip("$") if direction == "decrypt" else result
@@ -1426,9 +1439,10 @@ def _solve_swap_calc(question: str, direction: str, payload: str) -> str:
 
 
 def _solve_ascii_shift(question: str, direction: str, payload: str) -> str:
-    amount = _number(question, "Shift Amount", "shift_amount")
+    amount = _number(question, "Shift Amount", "shift_amount", "Key", "key")
     sign = 1 if direction == "encrypt" else -1
-    return "".join(chr(ord(char) + sign * amount) for char in payload)
+    modulo = 256 if "modulo 256" in question.lower() else None
+    return "".join(chr((ord(char) + sign * amount) % modulo if modulo else ord(char) + sign * amount) for char in payload)
 
 
 def _solve_index_shift(question: str, direction: str, payload: str) -> str:
@@ -2399,7 +2413,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
     if (
         "collect all row indices and column indices separately" in lower
         or "collect all row indices and then all column indices" in lower
-    ) and "concatenate row indices and column indices" in lower:
+        or "collect all the row coordinates and column coordinates" in lower
+    ) and ("concatenate row indices and column indices" in lower or "concatenate row coordinates and column coordinates" in lower):
         return _solve_coordinate_fractionation(question, direction, payload)
     if "hexadecimal_encoding" in lower and "rearrangement_type" in lower and "rotation_amount" in lower:
         return _solve_hex_rotate_reverse(question, direction, payload)
@@ -2617,6 +2632,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_swap_calc(question, direction, payload)
     if "shift amount" in lower and "ascii table" in lower:
         return _solve_ascii_shift(question, direction, payload)
+    if "ascii value" in lower and "modulo 256" in lower and "resulting ascii value back" in lower:
+        return _solve_ascii_shift(question, direction, payload)
     if "condition: even_index" in lower or "condition: odd_index" in lower:
         return _solve_index_shift(question, direction, payload)
     if "block_size" in lower and "shift_even" in lower and "shift_odd" in lower:
@@ -2669,7 +2686,11 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_header_coordinates(question, direction, payload)
     if "polybius square" in lower and re.search(r"(?is)Polybius Square\s*:\s*\n?\s*-?\s*\{", question):
         return _solve_polybius_mapping(question, direction, payload)
-    if "transposed_sequence_list" in lower or "transposed_sequence:" in lower or "transposition sequence" in lower and "rearrange the columns" in lower:
+    if (
+        "transposed_sequence_list" in lower or "transposed_sequence:" in lower
+        or "transposition sequence" in lower and "rearrange the columns" in lower
+        or "cipher_type: transposition" in lower and "transposition_sequence" in lower
+    ):
         return _solve_row_transposition(question, direction, payload)
     if "keyword permutation" in lower and "shift cipher" in lower:
         return _solve_keyword_shift(question, direction, payload)
