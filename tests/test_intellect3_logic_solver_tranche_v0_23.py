@@ -1835,3 +1835,18 @@ def test_arc_propagates_glyph_annotations_from_a_unique_exemplar() -> None:
  transfer=[[0]*18 for _ in range(15)];wanted=[[0]*18 for _ in range(15)]
  for canvas in (transfer,wanted): place(canvas,(1,2),3,True);place(canvas,(2,11),0,canvas is wanted);place(canvas,(9,7),4,canvas is wanted)
  assert program(transfer)==wanted
+
+def test_arc_recolors_threes_by_the_nearest_opposite_edge_rail() -> None:
+ source=[[0]*10 for _ in range(10)];source[0]=[4]*10;source[-1]=[7]*10
+ for row,col in [(2,1),(2,7),(3,3),(6,4),(7,8)]: source[row][col]=3
+ expected=[row[:] for row in source]
+ for row,col in [(2,1),(2,7),(3,3)]: expected[row][col]=4
+ for row,col in [(6,4),(7,8)]: expected[row][col]=7
+ program=synthesize_arc([(source,expected)])
+ transfer=[[0]*10 for _ in range(10)]
+ for row in range(10): transfer[row][0]=5;transfer[row][9]=4
+ for row,col in [(0,1),(1,5),(1,8),(3,3),(4,6),(5,3),(7,4),(8,2),(8,6)]: transfer[row][col]=3
+ wanted=[row[:] for row in transfer]
+ for row,col in [(0,1),(3,3),(5,3),(7,4),(8,2)]: wanted[row][col]=5
+ for row,col in [(1,5),(1,8),(4,6),(8,6)]: wanted[row][col]=4
+ assert program(transfer)==wanted

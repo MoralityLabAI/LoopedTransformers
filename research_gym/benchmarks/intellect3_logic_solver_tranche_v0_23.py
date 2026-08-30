@@ -3816,6 +3816,45 @@ def _propagate_glyph_annotations_from_unique_exemplar(grid: Grid) -> Grid:
     return result
 
 
+def _recolor_threes_by_nearest_opposite_edge_rails(grid: Grid) -> Grid:
+    height, width = len(grid), len(grid[0])
+    top_color = grid[0][0] if len(set(grid[0])) == 1 and grid[0][0] not in (0, 3) else None
+    bottom_color = grid[-1][0] if len(set(grid[-1])) == 1 and grid[-1][0] not in (0, 3) else None
+    left_column = [grid[row][0] for row in range(height)]
+    right_column = [grid[row][-1] for row in range(height)]
+    left_color = left_column[0] if len(set(left_column)) == 1 and left_column[0] not in (0, 3) else None
+    right_color = right_column[0] if len(set(right_column)) == 1 and right_column[0] not in (0, 3) else None
+    horizontal = top_color is not None and bottom_color is not None and top_color != bottom_color
+    vertical = left_color is not None and right_color is not None and left_color != right_color
+    if horizontal == vertical:
+        raise SolverError("ARC nearest-rail recoloring requires one pair of opposite colored edges")
+    rail_cells = (
+        {(0, col) for col in range(width)} | {(height - 1, col) for col in range(width)}
+        if horizontal
+        else {(row, 0) for row in range(height)} | {(row, width - 1) for row in range(height)}
+    )
+    if any(
+        grid[row][col] not in (0, 3) and (row, col) not in rail_cells
+        for row in range(height)
+        for col in range(width)
+    ):
+        raise SolverError("ARC nearest-rail recoloring has stray colors")
+    markers = [(row, col) for row in range(height) for col in range(width) if grid[row][col] == 3]
+    if not markers:
+        raise SolverError("ARC nearest-rail recoloring has no threes")
+    result = [row[:] for row in grid]
+    for row, col in markers:
+        first_distance, second_distance = ((row, height - 1 - row) if horizontal else (col, width - 1 - col))
+        if first_distance == second_distance:
+            raise SolverError("ARC marker is equidistant from opposite rails")
+        result[row][col] = (
+            (top_color if first_distance < second_distance else bottom_color)
+            if horizontal
+            else (left_color if first_distance < second_distance else right_color)
+        )
+    return result
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -5325,6 +5364,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _select_unique_hollow_rectangle_color)
     bases.insert(0, _expand_vertical_seven_line_as_alternating_triangle)
     bases.insert(0, _propagate_glyph_annotations_from_unique_exemplar)
+    bases.insert(0, _recolor_threes_by_nearest_opposite_edge_rails)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:
