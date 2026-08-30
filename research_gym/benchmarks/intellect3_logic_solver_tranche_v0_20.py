@@ -1867,6 +1867,41 @@ def _solve_method_pipeline(question: str, direction: str, payload: str) -> str:
     return result
 
 
+def _solve_json_method_pipeline(question: str, direction: str, payload: str) -> str:
+    context = dict(_literal_after(question, ("Context", "context")))
+    methods = list(context.get("cipher_methods", []))
+    if direction == "decrypt":
+        methods.reverse()
+    result = payload
+    for method in methods:
+        name = str(method.get("name", "")).lower()
+        if name == "swap":
+            pairs = list(method.get("pattern", []))
+            if direction == "decrypt":
+                pairs.reverse()
+            chars = list(result)
+            for left, right in pairs:
+                chars[int(left)], chars[int(right)] = chars[int(right)], chars[int(left)]
+            result = "".join(chars)
+        elif name == "xor":
+            key = int(method["key"])
+            if direction == "decrypt":
+                try:
+                    values = result.encode("cp1252")
+                except UnicodeEncodeError as exc:
+                    raise SolverError("Cipher JSON XOR payload is not byte-recoverable") from exc
+                result = "".join(chr(value ^ key) for value in values)
+            else:
+                values = bytes(ord(char) ^ key for char in result)
+                try:
+                    result = values.decode("cp1252")
+                except UnicodeDecodeError:
+                    result = values.decode("latin-1")
+        else:
+            raise SolverError(f"Cipher JSON method is unsupported: {name}")
+    return result
+
+
 def _solve_insertion_modification(question: str, direction: str, payload: str) -> str:
     key = _text_value(question, "key", "Key").upper()
 
@@ -2574,6 +2609,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_method_pipeline(question, direction, payload)
     if "method_order" in lower and "xor_key" in lower:
         return _solve_method_pipeline(question, direction, payload)
+    if '"cipher_methods"' in lower and '"name": "xor"' in lower and '"name": "swap"' in lower:
+        return _solve_json_method_pipeline(question, direction, payload)
     if "method_sequence" in lower and "'insertion'" in lower and "'modification'" in lower:
         return _solve_insertion_modification(question, direction, payload)
     if "mapping_update" in lower and "morse_code_encoding" in lower and "caesar_shift" in lower:

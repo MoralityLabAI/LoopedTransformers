@@ -2584,3 +2584,11 @@ Apply the permutation, Caesar substitution, Binary Encoding to an 8-bit binary r
     ciphertext = "0100010001000011010000100100010101000110"
     assert solve_cipher(rule + '\n### Question:\nPlaintext: "ABCDE"') == "```python\n" + repr([[ciphertext]]) + "\n```"
     assert solve_cipher(rule + f'\n### Question:\nCiphertext: "{ciphertext}"') == "```python\n[['ABCDE']]\n```"
+
+
+def test_cipher_compiles_json_cp1252_xor_swap_pipeline() -> None:
+    rule = '''Context:
+{"cipher_methods": [{"name": "xor", "key": 128}, {"name": "swap", "pattern": [(0, 2)]}]}
+Decryption reverses the methods and uses the same XOR key and swap pattern.'''
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "ABC"') == "```python\n[['ÃÂÁ']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "ÃÂÁ"') == "```python\n[['ABC']]\n```"
