@@ -2943,6 +2943,46 @@ def _recolor_closed_rectangular_frames_to_three(grid: Grid) -> Grid:
     return result
 
 
+def _extract_two_frame_interiors_as_three(grid: Grid) -> Grid:
+    if {value for row in grid for value in row} != {0, 2}:
+        raise SolverError("ARC frame-interior extraction requires colors zero and two")
+    foreground = {(row, col) for row, values in enumerate(grid) for col, value in enumerate(values) if value == 2}
+    unseen = set(foreground)
+    frames: list[tuple[int, int, int, int]] = []
+    while unseen:
+        start = next(iter(unseen))
+        component = {start}
+        queue = deque([start])
+        unseen.remove(start)
+        while queue:
+            row, col = queue.popleft()
+            for neighbor in ((row - 1, col), (row + 1, col), (row, col - 1), (row, col + 1)):
+                if neighbor in unseen:
+                    unseen.remove(neighbor)
+                    component.add(neighbor)
+                    queue.append(neighbor)
+        rows, cols = zip(*component)
+        top, bottom, left, right = min(rows), max(rows), min(cols), max(cols)
+        if bottom - top < 2 or right - left < 2:
+            continue
+        border = {
+            (row, col)
+            for row in range(top, bottom + 1)
+            for col in range(left, right + 1)
+            if row in (top, bottom) or col in (left, right)
+        }
+        if component == border:
+            frames.append((top, bottom, left, right))
+    if not frames:
+        raise SolverError("ARC grid has no hollow two-frame")
+    result = [[0] * len(grid[0]) for _ in grid]
+    for top, bottom, left, right in frames:
+        for row in range(top + 1, bottom):
+            for col in range(left + 1, right):
+                result[row][col] = 3
+    return result
+
+
 def _classify_three_glyphs_by_path_topology(grid: Grid) -> Grid:
     if {value for row in grid for value in row} != {0, 3}:
         raise SolverError("ARC path-glyph classifier requires colors zero and three")
@@ -4471,6 +4511,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _scale_by_distinct_nonzero_color_count)
     bases.insert(0, _classify_three_glyphs_by_path_topology)
     bases.insert(0, _connect_aligned_color_pairs_vertical_over_horizontal)
+    bases.insert(0, _extract_two_frame_interiors_as_three)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:

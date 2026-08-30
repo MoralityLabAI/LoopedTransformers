@@ -1446,3 +1446,27 @@ def test_arc_connects_aligned_color_pairs_with_vertical_precedence() -> None:
  for col,color,top,bottom in [(3,3,1,18),(9,5,2,9)]:
   for row in range(top,bottom+1): wanted[row][col]=color
  assert program(transfer)==wanted
+
+def test_arc_extracts_only_hollow_two_frame_interiors_as_three() -> None:
+ source=[[0]*15 for _ in range(12)]
+ for top,bottom,left,right in [(1,3,1,5),(5,10,8,13)]:
+  for col in range(left,right+1): source[top][col]=source[bottom][col]=2
+  for row in range(top,bottom+1): source[row][left]=source[row][right]=2
+ for row in range(7,9):
+  for col in range(3,5): source[row][col]=2
+ expected=[[0]*15 for _ in range(12)]
+ for top,bottom,left,right in [(1,3,1,5),(5,10,8,13)]:
+  for row in range(top+1,bottom):
+   for col in range(left+1,right): expected[row][col]=3
+ program=synthesize_arc([(source,expected)])
+ transfer=[[0]*25 for _ in range(25)]
+ for top,bottom,left,right in [(1,3,1,7),(9,12,15,23),(18,23,1,5)]:
+  for col in range(left,right+1): transfer[top][col]=transfer[bottom][col]=2
+  for row in range(top,bottom+1): transfer[row][left]=transfer[row][right]=2
+ for row in range(7,9):
+  for col in range(4,6): transfer[row][col]=2
+ wanted=[[0]*25 for _ in range(25)]
+ for top,bottom,left,right in [(1,3,1,7),(9,12,15,23),(18,23,1,5)]:
+  for row in range(top+1,bottom):
+   for col in range(left+1,right): wanted[row][col]=3
+ assert program(transfer)==wanted
