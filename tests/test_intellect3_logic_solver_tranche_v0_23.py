@@ -1583,3 +1583,14 @@ def test_arc_marks_shared_zero_cells_across_vertical_separator() -> None:
  transfer=[[9,9,0,1,0,9,0],[0,9,9,1,0,0,0],[9,9,0,1,0,9,0],[9,9,9,1,9,0,9],[0,9,9,1,0,9,9]]
  wanted=[[0,0,8],[8,0,0],[0,0,8],[0,0,0],[8,0,0]]
  assert program(transfer)==wanted
+
+def test_arc_crops_and_repeats_the_object_horizontally_twice() -> None:
+ source=[[0]*8 for _ in range(8)]
+ motif=[[8,8,0],[0,8,0],[8,8,8]]
+ for row,values in enumerate(motif,1): source[row][1:4]=values
+ expected=[row+row for row in motif]
+ program=synthesize_arc([(source,expected)])
+ transfer=[[0]*8 for _ in range(8)]
+ motif2=[[0,0,3],[3,3,3],[3,0,0]]
+ for row,values in enumerate(motif2,4): transfer[row][1:4]=values
+ assert program(transfer)==[row+row for row in motif2]

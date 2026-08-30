@@ -3292,6 +3292,15 @@ def _mark_shared_zero_cells_across_vertical_separator(grid: Grid) -> Grid:
     ]
 
 
+def _crop_and_repeat_horizontal_twice(grid: Grid) -> Grid:
+    if 0 not in {value for row in grid for value in row}:
+        raise SolverError("ARC repeated crop requires a zero canvas")
+    cropped = _crop(grid, background=0)
+    if len(cropped) == len(grid) and len(cropped[0]) == len(grid[0]):
+        raise SolverError("ARC repeated crop has no removable canvas")
+    return [row + row for row in cropped]
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -4785,6 +4794,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _recover_five_by_five_three_mask_from_axis_symmetry)
     bases.insert(0, _complete_sampled_two_pluses_with_eight)
     bases.insert(0, _mark_shared_zero_cells_across_vertical_separator)
+    bases.insert(0, _crop_and_repeat_horizontal_twice)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:
