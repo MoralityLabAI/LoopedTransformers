@@ -2262,6 +2262,26 @@ def _recolor_singleton_twos_to_one(grid: Grid) -> Grid:
     return result
 
 
+def _compress_ragged_bands_to_ordered_palette(grid: Grid) -> Grid:
+    def collapse(values: list[int]) -> list[int]:
+        result: list[int] = []
+        for value in values:
+            if not result or result[-1] != value:
+                result.append(value)
+        return result
+
+    row_sequence = collapse([Counter(row).most_common(1)[0][0] for row in grid])
+    col_sequence = collapse([
+        Counter(grid[row][col] for row in range(len(grid))).most_common(1)[0][0]
+        for col in range(len(grid[0]))
+    ])
+    row_valid = len(row_sequence) >= 2 and len(row_sequence) == len(set(row_sequence))
+    col_valid = len(col_sequence) >= 2 and len(col_sequence) == len(set(col_sequence))
+    if row_valid == col_valid:
+        raise SolverError("ARC ragged band orientation is ambiguous")
+    return [[color] for color in row_sequence] if row_valid else [col_sequence]
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -3671,6 +3691,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _extend_two_by_two_blocks_by_color_count)
     bases.insert(0, _extract_top_left_rotational_quadrant)
     bases.insert(0, _recolor_singleton_twos_to_one)
+    bases.insert(0, _compress_ragged_bands_to_ordered_palette)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:

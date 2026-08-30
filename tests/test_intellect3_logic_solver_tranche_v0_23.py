@@ -1085,3 +1085,11 @@ def test_arc_recolors_singleton_twos_to_one() -> None:
  expected=[row[:] for row in transfer]
  expected[0][5]=expected[2][3]=1
  assert program(transfer)==expected
+
+def test_arc_compresses_ragged_bands_to_their_ordered_palette() -> None:
+ source=[[2]*7 for _ in range(3)]+[[8]*7 for _ in range(3)]+[[5]*7 for _ in range(3)]
+ horizontal=[[6]*3+[4]*4+[9]*3 for _ in range(8)]
+ program=synthesize_arc([(source,[[2],[8],[5]]),(horizontal,[[6,4,9]])])
+ transfer=[[3]*3+[2]*3+[1]*3+[8]*3 for _ in range(10)]
+ transfer[1][2]=2;transfer[4][5]=1;transfer[7][8]=8
+ assert program(transfer)==[[3,2,1,8]]
