@@ -2052,3 +2052,17 @@ def test_arc_projects_markers_below_an_arch_to_the_bottom() -> None:
  for col,start in [(8,4),(10,4)]:
   for row in range(start,15): wanted[row][col]=6
  assert program(transfer)==wanted
+
+def test_arc_assembles_four_rotations_as_a_pinwheel() -> None:
+ source=[[8,5,0],[8,5,3],[0,3,2]]
+ clockwise=[[0,8,8],[3,5,5],[2,3,0]]
+ half_turn=[[2,3,0],[3,5,8],[0,5,8]]
+ counterclockwise=[[0,3,2],[5,5,3],[8,8,0]]
+ expected=[source[row]+clockwise[row] for row in range(3)]+[counterclockwise[row]+half_turn[row] for row in range(3)]
+ program=synthesize_arc([(source,expected)])
+ transfer=[[1,2,3,4],[5,6,7,8],[9,0,1,2],[3,4,5,6]]
+ cw=[list(row) for row in zip(*transfer[::-1])]
+ half=[list(row) for row in zip(*cw[::-1])]
+ ccw=[list(row) for row in zip(*half[::-1])]
+ wanted=[transfer[row]+cw[row] for row in range(4)]+[ccw[row]+half[row] for row in range(4)]
+ assert program(transfer)==wanted

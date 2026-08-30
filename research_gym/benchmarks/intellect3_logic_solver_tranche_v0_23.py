@@ -4340,6 +4340,24 @@ def _project_markers_below_arch_to_bottom(grid: Grid) -> Grid:
     return result
 
 
+def _assemble_four_rotations_as_pinwheel(grid: Grid) -> Grid:
+    if len(grid) != len(grid[0]) or len(grid) < 2:
+        raise SolverError("ARC rotational pinwheel requires a square source")
+    clockwise = _rot90(grid)
+    half_turn = _rot90(clockwise)
+    counterclockwise = _rot90(half_turn)
+    return [
+        grid[row] + clockwise[row]
+        for row in range(len(grid))
+    ] + [
+        counterclockwise[row] + half_turn[row]
+        for row in range(len(grid))
+    ]
+
+
+_assemble_four_rotations_as_pinwheel._preserve_colors = True  # type: ignore[attr-defined]
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -5862,6 +5880,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _broadcast_populated_panel_across_divider_lattice)
     bases.insert(0, _expand_rectangle_markers_from_external_glyph)
     bases.insert(0, _project_markers_below_arch_to_bottom)
+    bases.insert(0, _assemble_four_rotations_as_pinwheel)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:
