@@ -3146,6 +3146,24 @@ def _connect_collinear_one_markers_with_eight(grid: Grid) -> Grid:
     return result
 
 
+def _encode_three_by_three_color_count_as_five_line(grid: Grid) -> Grid:
+    if len(grid) != 3 or len(grid[0]) != 3:
+        raise SolverError("ARC color-count line encoder requires a three-by-three grid")
+    color_count = len({value for row in grid for value in row})
+    if color_count not in (1, 2, 3):
+        raise SolverError("ARC color-count line encoder supports one to three colors")
+    result = [[0] * 3 for _ in range(3)]
+    if color_count == 1:
+        result[0] = [5, 5, 5]
+    elif color_count == 2:
+        for index in range(3):
+            result[index][index] = 5
+    else:
+        for index in range(3):
+            result[index][2 - index] = 5
+    return result
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -4634,6 +4652,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _extend_periodic_cross_sequences)
     bases.insert(0, _connect_collinear_one_markers_with_eight)
     bases.insert(0, _scale_palette_and_add_diagonal_rays_around_block)
+    bases.insert(0, _encode_three_by_three_color_count_as_five_line)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:

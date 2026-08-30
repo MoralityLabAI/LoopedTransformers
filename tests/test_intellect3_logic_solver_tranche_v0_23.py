@@ -1524,3 +1524,13 @@ def test_arc_scales_by_palette_and_adds_block_corner_diagonal_rays() -> None:
   while 0<=row<25 and 0<=col<25 and wanted[row][col]==0:
    wanted[row][col]=2;row+=dr;col+=dc
  assert program(transfer)==wanted
+
+def test_arc_encodes_three_by_three_color_count_as_a_five_line() -> None:
+ one=[[4]*3 for _ in range(3)]
+ two=[[2,2,2],[3,2,3],[3,3,3]]
+ three=[[3,3,3],[4,2,2],[4,4,2]]
+ top=[[5,5,5],[0,0,0],[0,0,0]]
+ main=[[5,0,0],[0,5,0],[0,0,5]]
+ anti=[[0,0,5],[0,5,0],[5,0,0]]
+ program=synthesize_arc([(one,top),(two,main),(three,anti)])
+ assert program([[4,4,4],[2,3,2],[3,2,3]])==anti
