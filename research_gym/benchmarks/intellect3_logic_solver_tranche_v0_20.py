@@ -1556,7 +1556,7 @@ def _solve_reverse_alphabet_mapping(question: str, direction: str, payload: str)
 
 
 def _solve_context_key_mapping(question: str, direction: str, payload: str) -> str:
-    matches = re.findall(r"(?is)(?:^|\n)\s*key\s*:\s*(\{.*?\})", question)
+    matches = re.findall(r"(?is)(?:^|\n)\s*-?\s*key\s*:\s*(\{.*?\})", question)
     if not matches:
         raise SolverError("Cipher context key mapping not found")
     mapping = {str(key): str(value) for key, value in ast.literal_eval(matches[-1]).items()}
@@ -2187,7 +2187,7 @@ def _solve_rotation_modification(question: str, direction: str, payload: str) ->
 
 
 def _solve_vigenere(question: str, direction: str, payload: str) -> str:
-    matches = re.findall(r"(?im)^\s*-?\s*(?:alphabetical_key|keyword|key)\s*:\s*['\"]?([A-Za-z]+)['\"]?\s*$", question)
+    matches = re.findall(r"(?im)^\s*-?\s*(?:context:\s*)?(?:alphabetical_key|keyword|key)\s*:\s*['\"]?([A-Za-z]+)['\"]?\s*$", question)
     key = matches[-1] if matches else _text_value(question, "Keyword", "keyword", "Key", "key")
     alphabet = string.ascii_uppercase if payload.upper() == payload else string.ascii_lowercase
     out = []
@@ -2487,8 +2487,10 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_character_symbol_mapping(question, direction, payload)
     if ("alphabet mapping" in lower or "alphabet_mapping" in lower) and "reverse the plaintext" in lower:
         return _solve_reverse_alphabet_mapping(question, direction, payload)
-    if "cipher_type: substitution" in lower and re.search(r"(?is)(?:^|\n)\s*key\s*:\s*\{", question):
+    if "cipher_type: substitution" in lower and re.search(r"(?is)(?:^|\n)\s*-?\s*key\s*:\s*\{", question):
         return _solve_context_key_mapping(question, direction, payload)
+    if "element replacement" in lower and "reverse mapping" in lower and re.search(r"(?is)(?:^|\n)\s*-?\s*mapping\s*:\s*(?:\r?\n\s*-?\s*)?\{", question):
+        return _substitute(payload, _mapping(question), direction == "decrypt")
     if "modification parameters" in lower and "shift_value" in lower and "modification type: shift" in lower:
         return _solve_modification_parameter_shift(question, direction, payload)
     if "mapping rule" in lower and "binary encoding scheme" in lower and "rotation amount" in lower:

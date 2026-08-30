@@ -2511,3 +2511,28 @@ For each letter, shift it forward by 3 positions for encryption.
 For decryption, shift it backward by 3 positions, then swap every adjacent pair."""
     assert solve_cipher(rule + '\n### Question:\nPlaintext: "ABCDE"') == "```python\n[['EDGFH']]\n```"
     assert solve_cipher(rule + '\n### Question:\nCiphertext: "EDGFH"') == "```python\n[['ABCDE']]\n```"
+
+
+def test_cipher_reads_bulleted_substitution_key_mapping() -> None:
+    rule = """- cipher_type: substitution
+- key: {'A': 'B', 'B': 'A', 'C': 'C'}
+Look up each character in the key; decrypt with the reverse key."""
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "ABC"') == "```python\n[['BAC']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "BAC"') == "```python\n[['ABC']]\n```"
+
+
+def test_cipher_reads_same_line_context_vigenere_key() -> None:
+    rule = """For each letter, determine the corresponding key character by cycling through the key.
+Shift by the alphabetical position of the key character (A=0).
+Context: key: B"""
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "AZ"') == "```python\n[['BA']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "BA"') == "```python\n[['AZ']]\n```"
+
+
+def test_cipher_routes_element_replacement_mapping_literal() -> None:
+    rule = """Mapping:
+    - {'A': 'C', 'B': 'A', 'C': 'B'}
+Element Replacement: replace each character with its corresponding character from the mapping.
+For decryption, use the Reverse Mapping."""
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "ABC"') == "```python\n[['CAB']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "CAB"') == "```python\n[['ABC']]\n```"
