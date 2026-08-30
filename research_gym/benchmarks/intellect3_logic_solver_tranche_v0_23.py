@@ -4384,6 +4384,59 @@ def _extend_sparse_seeds_downward(grid: Grid) -> Grid:
 _extend_sparse_seeds_downward._preserve_colors = True  # type: ignore[attr-defined]
 
 
+def _complete_panel_lattice_from_densest_motif(grid: Grid) -> Grid:
+    height, width = len(grid), len(grid[0])
+    background = _background(grid)
+    full_rows = [row for row in range(height) if len(set(grid[row])) == 1 and grid[row][0] != background]
+    full_cols = [
+        col
+        for col in range(width)
+        if len({grid[row][col] for row in range(height)}) == 1 and grid[0][col] != background
+    ]
+    if not full_rows or not full_cols:
+        raise SolverError("ARC motif lattice requires row and column dividers")
+    divider_colors = {grid[row][0] for row in full_rows} | {grid[0][col] for col in full_cols}
+    if len(divider_colors) != 1:
+        raise SolverError("ARC motif lattice dividers must share one color")
+    divider_color = next(iter(divider_colors))
+    row_bounds = [-1, *full_rows, height]
+    col_bounds = [-1, *full_cols, width]
+    row_ranges = [(row_bounds[index] + 1, row_bounds[index + 1]) for index in range(len(row_bounds) - 1)]
+    col_ranges = [(col_bounds[index] + 1, col_bounds[index + 1]) for index in range(len(col_bounds) - 1)]
+    if len(row_ranges) * len(col_ranges) < 4:
+        raise SolverError("ARC motif lattice requires at least four panels")
+    if len({stop - start for start, stop in row_ranges}) != 1 or len({stop - start for start, stop in col_ranges}) != 1:
+        raise SolverError("ARC motif lattice panels must be equal-sized")
+    patterns: list[frozenset[tuple[int, int]]] = []
+    for top, bottom in row_ranges:
+        for left, right in col_ranges:
+            pattern = frozenset(
+                (row - top, col - left)
+                for row in range(top, bottom)
+                for col in range(left, right)
+                if grid[row][col] not in (background, divider_color)
+            )
+            patterns.append(pattern)
+    largest = max(map(len, patterns))
+    motifs = {pattern for pattern in patterns if len(pattern) == largest}
+    if largest < 4 or len(motifs) != 1:
+        raise SolverError("ARC motif lattice has no unique densest pattern")
+    motif = next(iter(motifs))
+    if not all(pattern <= motif for pattern in patterns) or all(pattern == motif for pattern in patterns):
+        raise SolverError("ARC panel patterns are not partial copies of one motif")
+    result = [row[:] for row in grid]
+    for top, bottom in row_ranges:
+        for left, right in col_ranges:
+            for local_row, local_col in motif:
+                row, col = top + local_row, left + local_col
+                if result[row][col] == background:
+                    result[row][col] = divider_color
+    return result
+
+
+_complete_panel_lattice_from_densest_motif._preserve_colors = True  # type: ignore[attr-defined]
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -5909,6 +5962,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _assemble_four_rotations_as_pinwheel)
     bases.insert(0, _mark_uniform_rows_with_five)
     bases.insert(0, _extend_sparse_seeds_downward)
+    bases.insert(0, _complete_panel_lattice_from_densest_motif)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:

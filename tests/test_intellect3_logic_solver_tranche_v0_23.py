@@ -2078,3 +2078,29 @@ def test_arc_extends_sparse_seeds_downward() -> None:
  program=synthesize_arc([(source,expected)])
  transfer=[[5,0,0,0,8],[0,0,3,0,0],[0,7,0,0,0],[0,0,0,0,0]]
  assert program(transfer)==[[5,0,0,0,8],[5,0,3,0,8],[5,7,3,0,8],[5,7,3,0,8]]
+
+def test_arc_completes_panel_lattice_from_densest_motif() -> None:
+ source=[[0]*11 for _ in range(11)]
+ source[5]=[8]*11
+ for row in range(11): source[row][5]=8
+ ring={(1,1),(1,2),(1,3),(2,1),(2,3),(3,1),(3,2),(3,3)}
+ for row,col in ring: source[row][col]=2
+ for row,col in {(1,1),(2,1),(3,1)}: source[row][6+col]=2
+ expected=[row[:] for row in source]
+ for top in (0,6):
+  for left in (0,6):
+   for row,col in ring:
+    if expected[top+row][left+col]==0: expected[top+row][left+col]=8
+ program=synthesize_arc([(source,expected)])
+ transfer=[[0]*17 for _ in range(11)]
+ transfer[5]=[9]*17
+ for row in range(11): transfer[row][5]=transfer[row][11]=9
+ cross={(1,2),(2,1),(2,2),(2,3),(3,2)}
+ for row,col in cross: transfer[6+row][6+col]=4
+ for row,col in {(1,2),(2,2)}: transfer[row][12+col]=4
+ wanted=[row[:] for row in transfer]
+ for top in (0,6):
+  for left in (0,6,12):
+   for row,col in cross:
+    if wanted[top+row][left+col]==0: wanted[top+row][left+col]=9
+ assert program(transfer)==wanted
