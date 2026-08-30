@@ -1993,3 +1993,25 @@ def test_arc_fills_five_frame_holes_from_matching_colored_shapes() -> None:
  for row,col in [(1,3),(1,4),(1,5),(2,4)]: wanted[row][col]=7
  for col in range(4,7): wanted[8][col]=4
  assert program(transfer)==wanted
+
+def test_arc_broadcasts_one_populated_panel_across_a_divider_lattice() -> None:
+ panel=[[0,7,0,0],[2,0,0,3],[0,0,8,8],[5,0,0,0]]
+ source=[[0]*9 for _ in range(9)]
+ source[4]=[4]*9
+ for row in range(9): source[row][4]=4
+ for row in range(4): source[5+row][:4]=panel[row]
+ expected=[row[:] for row in source]
+ for top in (0,5):
+  for left in (0,5):
+   for row in range(4): expected[top+row][left:left+4]=panel[row]
+ program=synthesize_arc([(source,expected)])
+ transfer=[[0]*14 for _ in range(9)]
+ transfer[4]=[4]*14
+ for row in range(9):
+  transfer[row][4]=transfer[row][9]=4
+ for row in range(4): transfer[row][5:9]=panel[row]
+ wanted=[row[:] for row in transfer]
+ for top in (0,5):
+  for left in (0,5,10):
+   for row in range(4): wanted[top+row][left:left+4]=panel[row]
+ assert program(transfer)==wanted

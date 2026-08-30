@@ -4119,6 +4119,51 @@ def _fill_five_frame_holes_from_matching_colored_shapes(grid: Grid) -> Grid:
     return result
 
 
+def _broadcast_populated_panel_across_divider_lattice(grid: Grid) -> Grid:
+    height, width = len(grid), len(grid[0])
+    background = _background(grid)
+    full_rows = [row for row in range(height) if len(set(grid[row])) == 1 and grid[row][0] != background]
+    full_cols = [
+        col
+        for col in range(width)
+        if len({grid[row][col] for row in range(height)}) == 1 and grid[0][col] != background
+    ]
+    if not full_rows and not full_cols:
+        raise SolverError("ARC panel broadcast requires a full divider")
+    divider_colors = {grid[row][0] for row in full_rows} | {grid[0][col] for col in full_cols}
+    if len(divider_colors) != 1:
+        raise SolverError("ARC panel broadcast dividers must share one color")
+    row_bounds = [-1, *full_rows, height]
+    col_bounds = [-1, *full_cols, width]
+    row_ranges = [(row_bounds[index] + 1, row_bounds[index + 1]) for index in range(len(row_bounds) - 1)]
+    col_ranges = [(col_bounds[index] + 1, col_bounds[index + 1]) for index in range(len(col_bounds) - 1)]
+    if any(start == stop for start, stop in row_ranges + col_ranges):
+        raise SolverError("ARC panel broadcast has adjacent or edge dividers")
+    if len({stop - start for start, stop in row_ranges}) != 1 or len({stop - start for start, stop in col_ranges}) != 1:
+        raise SolverError("ARC panel broadcast panels must be equal-sized")
+    populated: list[tuple[int, int]] = []
+    for panel_row, (top, bottom) in enumerate(row_ranges):
+        for panel_col, (left, right) in enumerate(col_ranges):
+            if any(grid[row][col] != background for row in range(top, bottom) for col in range(left, right)):
+                populated.append((panel_row, panel_col))
+    panel_count = len(row_ranges) * len(col_ranges)
+    if len(populated) != 1 or panel_count < 2:
+        raise SolverError("ARC panel broadcast requires one populated panel and at least one blank panel")
+    source_panel_row, source_panel_col = populated[0]
+    source_top, source_bottom = row_ranges[source_panel_row]
+    source_left, source_right = col_ranges[source_panel_col]
+    payload = [grid[row][source_left:source_right] for row in range(source_top, source_bottom)]
+    result = [row[:] for row in grid]
+    for top, bottom in row_ranges:
+        for left, right in col_ranges:
+            for local_row, row in enumerate(range(top, bottom)):
+                result[row][left:right] = payload[local_row]
+    return result
+
+
+_broadcast_populated_panel_across_divider_lattice._preserve_colors = True  # type: ignore[attr-defined]
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -5638,6 +5683,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _interleave_two_uniform_rows_as_checkerboard)
     bases.insert(0, _recolor_five_rectangles_by_nearest_top_legend)
     bases.insert(0, _fill_five_frame_holes_from_matching_colored_shapes)
+    bases.insert(0, _broadcast_populated_panel_across_divider_lattice)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:
