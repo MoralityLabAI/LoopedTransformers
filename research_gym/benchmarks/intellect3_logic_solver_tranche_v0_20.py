@@ -1952,7 +1952,12 @@ def _solve_operation_pipeline(question: str, direction: str, payload: str) -> st
 
 
 def _solve_method_pipeline(question: str, direction: str, payload: str) -> str:
-    methods = [str(value) for value in _literal_after(question, ("methods", "Methods", "method_order", "Method Order"))]
+    methods = [
+        str(value)
+        for value in _literal_after(
+            question, ("methods", "Methods", "method_order", "Method Order", "Encryption methods sequence")
+        )
+    ]
     if direction == "decrypt":
         methods.reverse()
     result = payload
@@ -1967,6 +1972,12 @@ def _solve_method_pipeline(question: str, direction: str, payload: str) -> str:
         elif method == "caesar_shift":
             shift = _number(question, "caesar_shift_value", "Caesar Shift Value")
             result = _caesar(result, shift if direction == "encrypt" else -shift)
+        elif method == "compose":
+            shift = _number(question, "compose_key", "Compose Key")
+            result = _caesar(result, shift if direction == "encrypt" else -shift)
+        elif method == "elements_rearrangement":
+            if re.search(r"(?im)elements_rearrangement_enabled\s*:\s*true", question):
+                result = result[::-1]
         elif method == "xor":
             key = _number(question, "xor_key", "XOR Key")
             result = "".join(chr(ord(char) ^ key) for char in result)
@@ -2427,6 +2438,32 @@ def _solve_list_substitution_reverse(question: str, direction: str, payload: str
     return repr(result)[1:-1]
 
 
+def _solve_list_repetition(question: str, direction: str, payload: str) -> str:
+    values = ast.literal_eval(payload)
+    if not isinstance(values, list) or not all(isinstance(value, str) for value in values):
+        raise SolverError("Cipher list repetition payload is invalid")
+    factor = _number(question, "repeat_count", "Repeat Count")
+    if direction == "encrypt":
+        result = [value for value in values for _ in range(factor)]
+    else:
+        result = values[::factor]
+    return repr(result)[1:-1]
+
+
+def _solve_matrix_row_rotation(question: str, direction: str, payload: str) -> str:
+    rows = _number(question, "matrix_rows", "Matrix Rows")
+    columns = _number(question, "matrix_cols", "Matrix Cols")
+    shifts = [int(value) for value in _literal_after(question, ("rotation_key", "Rotation Key"))]
+    block_size = rows * columns
+    out = []
+    for block_start in range(0, len(payload), block_size):
+        block = payload[block_start:block_start + block_size]
+        for row_index, row_start in enumerate(range(0, len(block), columns)):
+            row = block[row_start:row_start + columns]
+            out.append(_rotate(row, shifts[row_index % len(shifts)], left=direction == "decrypt"))
+    return "".join(out)
+
+
 def _solve_recoverable_symbol_table(question: str, direction: str, payload: str) -> str:
     match = re.search(r"(?is)Encryption[_ ]Table\s*:\s*(.*?)(?:\n\s*-\s*Encryption Steps|\Z)", question)
     if not match:
@@ -2654,6 +2691,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_salted_maps(question, direction, payload)
     if "list_of_strings" in lower and "reverse_order" in lower and "substitution_key" in lower:
         return _solve_list_substitution_reverse(question, direction, payload)
+    if "cipher_type: elements_repetition" in lower and "repeat_count" in lower:
+        return _solve_list_repetition(question, direction, payload)
     if "encryption table" in lower and re.search(r"'([A-Z])'\s*:\s*'([A-Z])'\s*:\s*'\d'", question):
         return _solve_recoverable_symbol_table(question, direction, payload)
     if "repetition_factor" in lower and "mapping" in lower and "inverse_mapping" in lower:
@@ -2748,6 +2787,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
     if "encrypted chars" in lower and "|    | a" in lower and "adfgvx" in lower:
         return _solve_adfgvx_table(question, direction, payload)
     if "methods: ['swap', 'caesar_shift', 'xor']" in lower:
+        return _solve_method_pipeline(question, direction, payload)
+    if "encryption methods sequence: ['compose', 'elements_rearrangement', 'xor']" in lower:
         return _solve_method_pipeline(question, direction, payload)
     if "method_order" in lower and "xor_key" in lower:
         return _solve_method_pipeline(question, direction, payload)
@@ -3120,6 +3161,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_grid_pattern(question, direction, payload)
     if "matrix_move" in lower or "adding move_steps" in lower:
         return _solve_matrix_move(question, direction, payload)
+    if "matrix_rows" in lower and "matrix_cols" in lower and "rotation_key" in lower and "rotate the row" in lower:
+        return _solve_matrix_row_rotation(question, direction, payload)
     if "operation_type: transpose" in lower or "operation type: matrix_operation" in lower and "column-wise" in lower:
         return _solve_matrix_transpose(question, direction, payload)
     if "cipher_alphabets" in lower or "cipher alphabets" in lower:

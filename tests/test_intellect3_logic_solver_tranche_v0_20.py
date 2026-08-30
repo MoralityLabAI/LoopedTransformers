@@ -2797,3 +2797,21 @@ def test_cipher_treats_transposition_index_list_as_target_positions() -> None:
     rule = "transposed_sequence_list: ['1', '2', '0']\nThe character at index 0 moves to index 1, the character at index 1 moves to index 2, and so on. Pad with '$'."
     assert solve_cipher(rule + '\n### Question:\nPlaintext: "ABCDE"') == "```python\n[['CAB$DE']]\n```"
     assert solve_cipher(rule + '\n### Question:\nCiphertext: "CAB$DE"') == "```python\n[['ABCDE']]\n```"
+
+
+def test_cipher_compiles_compose_reverse_xor_sequence() -> None:
+    rule = "Encryption methods sequence: ['compose', 'elements_rearrangement', 'xor']\ncompose_key: 3\nelements_rearrangement_enabled: True\nxor_key: 1"
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "ABC"') == "```python\n[['GDE']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "GDE"') == "```python\n[['ABC']]\n```"
+
+
+def test_cipher_preserves_structured_list_repetition_output() -> None:
+    rule = "cipher_type: elements_repetition\nrepeat_count: 3\nRepeat each element in the plaintext list."
+    assert solve_cipher(rule + "\n### Question:\nPlaintext: ['a', 'b']") == "```python\n[[\"'a', 'a', 'a', 'b', 'b', 'b'\"]]\n```"
+    assert solve_cipher(rule + "\n### Question:\nCiphertext: ['a', 'a', 'a', 'b', 'b', 'b']") == "```python\n[[\"'a', 'b'\"]]\n```"
+
+
+def test_cipher_rotates_each_matrix_row_by_signed_key() -> None:
+    rule = "matrix_rows: 2\nmatrix_cols: 3\nrotation_key: ['1', '-1']\nFor each row, rotate the row to the right by the shift value."
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "ABCDEF"') == "```python\n[['CABEFD']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "CABEFD"') == "```python\n[['ABCDEF']]\n```"
