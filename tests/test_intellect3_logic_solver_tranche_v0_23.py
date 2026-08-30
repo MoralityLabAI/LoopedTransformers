@@ -192,3 +192,11 @@ def test_arc_learns_corner_labels_for_two_by_two_blocks() -> None:
  for top,left in ((1,1),(5,5)):
   for dr,dc,value in ((-1,-1,6),(-1,2,7),(2,-1,8),(2,2,9)):expected[top+dr][left+dc]=value
  assert program(test)==expected
+
+def test_arc_shifts_objects_right_while_anchoring_bottom_and_right() -> None:
+ source=[[0]*7 for _ in range(7)]
+ source[1][1:4]=[6,6,6];source[2][1]=6;source[2][4]=6;source[3][2]=6;source[3][5]=6;source[4][3:6]=[6,6,6]
+ target=[[0]*7 for _ in range(7)]
+ target[1][2:5]=[6,6,6];target[2][2]=6;target[2][5]=6;target[3][3]=6;target[3][5]=6;target[4][3:6]=[6,6,6]
+ program=synthesize_arc([(source,target)])
+ assert program(source)==target

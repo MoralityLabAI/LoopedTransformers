@@ -900,6 +900,60 @@ def _project_two_by_two_seed_outward(grid: Grid) -> Grid:
     return result
 
 
+def _shift_objects_right_with_anchors(grid: Grid) -> Grid:
+    background = _background(grid)
+    seen: set[tuple[int, int]] = set()
+    objects: list[list[tuple[int, int]]] = []
+    for start_row, values in enumerate(grid):
+        for start_col, color in enumerate(values):
+            if color == background or (start_row, start_col) in seen:
+                continue
+            queue = deque([(start_row, start_col)])
+            seen.add((start_row, start_col))
+            cells: list[tuple[int, int]] = []
+            while queue:
+                row, col = queue.popleft()
+                cells.append((row, col))
+                for dr in (-1, 0, 1):
+                    for dc in (-1, 0, 1):
+                        if dr == dc == 0:
+                            continue
+                        nr, nc = row + dr, col + dc
+                        if (
+                            0 <= nr < len(grid)
+                            and 0 <= nc < len(grid[0])
+                            and grid[nr][nc] == color
+                            and (nr, nc) not in seen
+                        ):
+                            seen.add((nr, nc))
+                            queue.append((nr, nc))
+            objects.append(cells)
+    if not objects:
+        raise SolverError("ARC anchored objects not found")
+    result = _copy(grid)
+    transformed = 0
+    for cells in objects:
+        rows, cols = zip(*cells)
+        bottom, right = max(rows), max(cols)
+        if bottom - min(rows) < 2 or right - min(cols) < 2:
+            raise SolverError("ARC anchored object is too small")
+        color = grid[cells[0][0]][cells[0][1]]
+        for row, col in cells:
+            result[row][col] = background
+        projected: set[tuple[int, int]] = set()
+        for row, col in cells:
+            if row == bottom or col == right:
+                projected.add((row, col))
+            if col < right:
+                projected.add((row, col + 1))
+        for row, col in projected:
+            result[row][col] = color
+        transformed += 1
+    if not transformed:
+        raise SolverError("ARC anchored objects were not transformed")
+    return result
+
+
 def _fill_rectangle_interiors(grid: Grid) -> Grid:
     result = _copy(grid)
     changed = False
@@ -944,7 +998,7 @@ def _concat_v(grid: Grid, other: Callable[[Grid], Grid]) -> Grid:
 
 def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     source, target = pair; hi, wi, ho, wo = len(source), len(source[0]), len(target), len(target[0])
-    bases: list[Callable[[Grid], Grid]] = [_fill_rectangle_interiors, _frame_interior, _overlay_separator_quadrants, _summarize_zero_separated_panels, _mirror_uniform_top_prefix_to_bottom, _expand_rows_from_two_color_template, _stamp_reference_at_marker_pairs, _complete_learned_three_cell_lines, _tile_colored_pattern_with_mask, _project_two_by_two_seed_outward, _extend_marked_rectangle_beams, _framed_center, _region_with_most_markers, _symmetric_component_crop, _copy, _rot90, lambda g: _rot90(_rot90(g)), lambda g: _rot90(_rot90(_rot90(g))), _flip_h, _flip_v, _transpose,
+    bases: list[Callable[[Grid], Grid]] = [_fill_rectangle_interiors, _frame_interior, _overlay_separator_quadrants, _summarize_zero_separated_panels, _mirror_uniform_top_prefix_to_bottom, _expand_rows_from_two_color_template, _stamp_reference_at_marker_pairs, _complete_learned_three_cell_lines, _tile_colored_pattern_with_mask, _project_two_by_two_seed_outward, _shift_objects_right_with_anchors, _extend_marked_rectangle_beams, _framed_center, _region_with_most_markers, _symmetric_component_crop, _copy, _rot90, lambda g: _rot90(_rot90(g)), lambda g: _rot90(_rot90(_rot90(g))), _flip_h, _flip_v, _transpose,
         lambda g: _crop(g), lambda g: _crop(g, 0), lambda g: _component_crop(g, "largest"), lambda g: _component_crop(g, "smallest"),
         lambda g: _concat_h(g, _flip_h), lambda g: [left + right for left, right in zip(_flip_h(g), g)], lambda g: _concat_v(g, _flip_v), lambda g: _flip_v(g) + _copy(g)]
     try:
