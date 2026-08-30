@@ -388,3 +388,17 @@ def test_arc_recolors_shape_matching_framed_exemplar() -> None:
  expected=[row[:] for row in test]
  for row,col in ((6,6),(7,5),(7,6),(7,7)):expected[row][col]=6
  assert program(test)==expected
+
+def test_arc_connects_aligned_singletons_to_two_by_two_hub() -> None:
+ source=[[0]*8 for _ in range(8)]
+ for row in (3,4):source[row][3:5]=[3,3]
+ source[3][0]=5;source[7][4]=6;source[0][0]=8
+ target=[row[:] for row in source]
+ target[3][1:3]=[5,5];target[5][4]=6;target[6][4]=6
+ program=synthesize_arc([(source,target)])
+ test=[[0]*9 for _ in range(8)]
+ for row in (2,3):test[row][1:3]=[7,7]
+ test[2][8]=8;test[7][1]=4;test[0][5]=6
+ expected=[row[:] for row in test]
+ expected[2][3:8]=[8]*5;expected[4][1]=4;expected[5][1]=4;expected[6][1]=4
+ assert program(test)==expected
