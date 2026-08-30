@@ -1,0 +1,23 @@
+{
+  "schema": "intellect3-logic-cipher-remediation-infrastructure-failure-v0.1",
+  "attempted_on": "2026-08-30",
+  "subset": "validation",
+  "freeze_commit": "2665ef9ff38d7f82718c2ef0146a6e3d9f757f51",
+  "freeze_manifest": "configs/intellect3_logic_solver_tranche_v0_20_remediation_freeze_v0_2.json",
+  "remediation_registration": "configs/intellect3_logic_solver_tranche_v0_20_remediation_v0_2.json",
+  "rows_reached": 0,
+  "verifier_calls": 0,
+  "targets_exposed": false,
+  "error": {
+    "type": "KeyError",
+    "message": "router_checkpoint",
+    "location": "research_gym/scripts/bench_intellect3_logic_solver_tranche_v0_20_remediation.py:79",
+    "cause": "The legacy remediation runner requires top-level router_checkpoint metadata that the v0.2 freeze manifest omitted."
+  },
+  "recovery_boundary": {
+    "compiler_change_allowed": false,
+    "prediction_change_allowed": false,
+    "compatibility_manifest_or_evaluator_metadata_fix_allowed": true,
+    "validation_replay_consumed": false
+  }
+}
