@@ -39,7 +39,7 @@ def parse_arc_question(question: str) -> tuple[list[tuple[Grid, Grid]], Grid]:
         input_grid, after_input = _grid_after(question, "Input:", marker)
         output_grid, after_output = _grid_after(question, "Output:", after_input)
         pairs.append((input_grid, output_grid)); cursor = after_output
-    test, _ = _grid_after(question, "Test: Input:", cursor)
+    test, _ = _grid_after(question, "Test:", cursor)
     if not pairs: raise SolverError("ARC demonstrations not found")
     return pairs, test
 

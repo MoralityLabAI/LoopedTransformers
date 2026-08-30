@@ -1,7 +1,7 @@
 from research_gym.benchmarks.intellect3_logic_solver_tranche_v0_23 import parse_arc_question, synthesize_arc
 
 def test_arc_balanced_parser() -> None:
- q="Demonstration 1: Input: [[1,0],[0,1]] Output: [[0,1],[1,0]] Test: Input: [[1,1],[0,0]]"
+ q="Demonstration 1:\nInput: [[1,0],[0,1]]\nOutput: [[0,1],[1,0]]\nTest:\nInput: [[1,1],[0,0]]"
  pairs,test=parse_arc_question(q);assert pairs==[([[1,0],[0,1]],[[0,1],[1,0]])];assert test==[[1,1],[0,0]]
 
 def test_arc_synthesizes_horizontal_flip() -> None:
