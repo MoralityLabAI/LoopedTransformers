@@ -3399,6 +3399,27 @@ def _classify_five_tiles_as_lines_and_squares(grid: Grid) -> Grid:
     return outputs[0]
 
 
+def _draw_three_plus_at_midpoint_between_ones(grid: Grid) -> Grid:
+    if {value for row in grid for value in row} != {0, 1}:
+        raise SolverError("ARC midpoint plus requires colors zero and one")
+    markers = [(row,col) for row,values in enumerate(grid) for col,value in enumerate(values) if value==1]
+    if len(markers)!=2:
+        raise SolverError("ARC midpoint plus requires exactly two markers")
+    (row_a,col_a),(row_b,col_b)=markers
+    if row_a==row_b and (col_a+col_b)%2==0:
+        center_row,center_col=row_a,(col_a+col_b)//2
+    elif col_a==col_b and (row_a+row_b)%2==0:
+        center_row,center_col=(row_a+row_b)//2,col_a
+    else:
+        raise SolverError("ARC midpoint markers are not evenly axis aligned")
+    plus={(center_row,center_col),(center_row-1,center_col),(center_row+1,center_col),(center_row,center_col-1),(center_row,center_col+1)}
+    if any(not (0<=row<len(grid) and 0<=col<len(grid[0])) or grid[row][col]!=0 for row,col in plus):
+        raise SolverError("ARC midpoint plus does not fit on zero canvas")
+    result=[row[:] for row in grid]
+    for row,col in plus: result[row][col]=3
+    return result
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -4896,6 +4917,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _project_boundary_eights_with_perpendicular_two_shifts)
     bases.insert(0, _fill_five_square_interiors_by_side_length)
     bases.insert(0, _classify_five_tiles_as_lines_and_squares)
+    bases.insert(0, _draw_three_plus_at_midpoint_between_ones)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:

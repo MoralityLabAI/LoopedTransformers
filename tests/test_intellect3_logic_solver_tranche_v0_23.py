@@ -1637,3 +1637,13 @@ def test_arc_classifies_touching_five_lines_and_squares() -> None:
   for row,col in cells: expected[row][col]=label
  program=synthesize_arc([(source,expected)])
  assert program(source)==expected
+
+def test_arc_draws_a_three_plus_at_the_midpoint_between_ones() -> None:
+ horizontal=[[0]*10 for _ in range(10)];horizontal[4][1]=horizontal[4][7]=1
+ expected=[row[:] for row in horizontal]
+ for row,col in [(4,4),(3,4),(5,4),(4,3),(4,5)]: expected[row][col]=3
+ program=synthesize_arc([(horizontal,expected)])
+ vertical=[[0]*12 for _ in range(12)];vertical[1][6]=vertical[9][6]=1
+ wanted=[row[:] for row in vertical]
+ for row,col in [(5,6),(4,6),(6,6),(5,5),(5,7)]: wanted[row][col]=3
+ assert program(vertical)==wanted
