@@ -1,0 +1,28 @@
+{
+  "schema": "intellect3-logic-training-anomaly-v0.1",
+  "dataset_split": "training",
+  "source_index": 1499,
+  "task_name": "Cipher",
+  "classification": "malformed_initial_deck_and_reference_mismatch",
+  "evidence": {
+    "reference_answer": "[[HELLO]]",
+    "ciphertext": "MBFGB",
+    "initial_deck_literal_parseable": false,
+    "initial_deck_literal_suffix": ", '45', '21]",
+    "recovered_numeric_card_count": 54,
+    "duplicate_cards": [9],
+    "missing_cards_from_1_through_54": [19],
+    "standard_solitaire_keystream_from_recovered_numeric_sequence": [14, 7, 13, 17, 12],
+    "visible_rule_result": "HELLX",
+    "iteration_093_solver_error": "SolverError: Cipher visible rule is outside the frozen compiler grammar",
+    "official_verifier_reward": 0.0
+  },
+  "handling": {
+    "memorized_exception_added": false,
+    "generic_visible_rule_implementation_retained": true,
+    "counts_as_mastered_training_row": false,
+    "requires_dataset_or_verifier_remediation": true
+  },
+  "formally_audited_after_iteration": 93,
+  "benchmark_receipt": "data/benchmarks/intellect3_logic_solver_tranche_v0_20_training_iteration_093.json"
+}
