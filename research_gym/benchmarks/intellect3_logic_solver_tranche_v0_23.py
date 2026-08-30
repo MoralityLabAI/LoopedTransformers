@@ -3370,6 +3370,35 @@ def _fill_five_square_interiors_by_side_length(grid: Grid) -> Grid:
     return result
 
 
+def _classify_five_tiles_as_lines_and_squares(grid: Grid) -> Grid:
+    if {value for row in grid for value in row} != {0, 5}:
+        raise SolverError("ARC tile classifier requires colors zero and five")
+    foreground = {(row,col) for row,values in enumerate(grid) for col,value in enumerate(values) if value==5}
+    candidates: list[tuple[set[tuple[int,int]],int]] = []
+    for row,col in foreground:
+        for cells,label in (
+            ({(row,col),(row,col+1),(row,col+2)},2),
+            ({(row,col),(row+1,col),(row+2,col)},2),
+            ({(row,col),(row,col+1),(row+1,col),(row+1,col+1)},8),
+        ):
+            if cells <= foreground: candidates.append((cells,label))
+    outputs: list[Grid] = []
+    def search(remaining: set[tuple[int,int]], labels: dict[tuple[int,int],int]) -> None:
+        if len(outputs)>1: return
+        if not remaining:
+            result=[[0]*len(grid[0]) for _ in grid]
+            for (row,col),label in labels.items(): result[row][col]=label
+            if result not in outputs: outputs.append(result)
+            return
+        cell=next(iter(remaining))
+        for cells,label in candidates:
+            if cell in cells and cells <= remaining:
+                search(remaining-cells,labels|{position:label for position in cells})
+    search(set(foreground),{})
+    if len(outputs)!=1: raise SolverError("ARC line-and-square tile cover is missing or ambiguous")
+    return outputs[0]
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -4866,6 +4895,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _crop_and_repeat_horizontal_twice)
     bases.insert(0, _project_boundary_eights_with_perpendicular_two_shifts)
     bases.insert(0, _fill_five_square_interiors_by_side_length)
+    bases.insert(0, _classify_five_tiles_as_lines_and_squares)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:

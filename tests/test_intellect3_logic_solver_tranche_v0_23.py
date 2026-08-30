@@ -1627,3 +1627,13 @@ def test_arc_fills_five_square_interiors_by_side_length() -> None:
    for col in range(left+1,left+side-1): expected[row][col]=side+3
  program=synthesize_arc([(source,expected)])
  assert program(source)==expected
+
+def test_arc_classifies_touching_five_lines_and_squares() -> None:
+ source=[[0]*10 for _ in range(8)]
+ for cells in [((1,1),(1,2),(2,1),(2,2)),((2,3),(2,4),(2,5)),((3,3),(4,3),(5,3)),((4,4),(4,5),(5,4),(5,5))]:
+  for row,col in cells: source[row][col]=5
+ expected=[[0]*10 for _ in range(8)]
+ for cells,label in [(((1,1),(1,2),(2,1),(2,2)),8),(((2,3),(2,4),(2,5)),2),(((3,3),(4,3),(5,3)),2),(((4,4),(4,5),(5,4),(5,5)),8)]:
+  for row,col in cells: expected[row][col]=label
+ program=synthesize_arc([(source,expected)])
+ assert program(source)==expected
