@@ -2708,3 +2708,17 @@ def test_cipher_parses_ascii_art_polybius_square() -> None:
 Replace letters with row and column. If CrCc=66, replace with O."""
     assert solve_cipher(rule + '\n### Question:\nPlaintext: "ADO"') == "```python\n[['112266']]\n```"
     assert solve_cipher(rule + '\n### Question:\nCiphertext: "112266"') == "```python\n[['ADO']]\n```"
+
+
+def test_cipher_uses_concrete_ascii_separator() -> None:
+    rule = "method: ascii_encoding\nseparator: ;\nJoin ASCII codes with the specified separator."
+    assert solve_cipher(rule + '\n### Question:\nNon-encrypted data: AB') == "```python\n[['65;66']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nEncrypted data: 65;66') == "```python\n[['AB']]\n```"
+
+
+def test_cipher_compiles_context_reverse_swap_pushpop_pipeline() -> None:
+    rule = """conditional_operation: {'operation_type': 'reverse'}
+elements_swap: {'swap_pairs': [(0, 1)]}
+pushpop: {'steps': '1'}"""
+    assert solve_cipher(rule + '\n### Question:\nNon Encrypted Data: "ABCD"') == "```python\n[['ACDB']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nEncrypted Data: "ACDB"') == "```python\n[['ABCD']]\n```"

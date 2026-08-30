@@ -1866,6 +1866,28 @@ def _solve_conditional_operations(question: str, payload: str) -> str:
     return result
 
 
+def _solve_context_operation_pipeline(question: str, direction: str, payload: str) -> str:
+    conditional = dict(_literal_after(question, ("conditional_operation", "Conditional Operation")))
+    swap = dict(_literal_after(question, ("elements_swap", "Elements Swap")))
+    pushpop = dict(_literal_after(question, ("pushpop", "Pushpop")))
+    pairs = [tuple(map(int, pair)) for pair in swap.get("swap_pairs", [])]
+    steps = int(pushpop.get("steps", 0))
+
+    def apply_swaps(text: str, swap_pairs: list[tuple[int, int]]) -> str:
+        chars = list(text)
+        for left, right in swap_pairs:
+            chars[left], chars[right] = chars[right], chars[left]
+        return "".join(chars)
+
+    if direction == "encrypt":
+        result = payload[::-1] if conditional.get("operation_type") == "reverse" else payload
+        result = apply_swaps(result, pairs)
+        return _rotate(result, steps, left=False) if steps else result
+    result = _rotate(payload, steps, left=True) if steps else payload
+    result = apply_swaps(result, list(reversed(pairs)))
+    return result[::-1] if conditional.get("operation_type") == "reverse" else result
+
+
 def _solve_named_conditional_reverse(question: str, payload: str) -> str:
     condition = _text_value(question, "Condition Type", "condition_type").lower()
     met = _text_value(question, "Operation if Condition Met", "operation_if_condition_met").lower()
@@ -2832,6 +2854,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_alphabet_permutation(question, direction, payload)
     if "**operations**" in lower and "then_operation" in lower:
         return _solve_conditional_operations(question, payload)
+    if "conditional_operation" in lower and "elements_swap" in lower and "pushpop" in lower and "swap_pairs" in lower:
+        return _solve_context_operation_pipeline(question, direction, payload)
     if (
         "condition type:" in lower and "operation if condition met:" in lower and "operation if condition not met:" in lower
         or "condition_type:" in lower and "operation_if_condition_met:" in lower and "operation_if_condition_not_met:" in lower
@@ -3121,7 +3145,12 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
     if ("binary representation" in lower or "8-bit binary string" in lower) and "8-bit" in lower and "xor" not in lower:
         return "".join(format(ord(char), "08b") for char in payload) if encrypt else "".join(chr(int(payload[i:i + 8], 2)) for i in range(0, len(payload), 8))
     if "ascii" in lower and ("comma-separated" in lower or "space-separated" in lower or "specified separator" in lower or "ascii values with commas" in lower):
-        separator = " " if "space-separated" in lower or re.search(r"(?im)Separator\s*:\s*Space", question) else ","
+        separator_matches = re.findall(r"(?im)^\s*-?\s*separator\s*:\s*['\"]?([^'\"\r\n]+?)['\"]?\s*$", question)
+        if separator_matches:
+            concrete_separator = separator_matches[-1].strip()
+            separator = " " if concrete_separator.lower() == "space" else concrete_separator
+        else:
+            separator = " " if "space-separated" in lower or re.search(r"(?im)Separator\s*:\s*Space", question) else ","
         try:
             prefix = _text_value(question, "Prefix", "prefix")
         except SolverError:
