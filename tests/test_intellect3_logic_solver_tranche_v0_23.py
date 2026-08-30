@@ -427,3 +427,23 @@ def test_arc_connects_directed_markers_with_orthogonal_path() -> None:
  for col in range(2,8):expected[1][col]=4
  for row in range(1,8):expected[row][2]=4
  assert program(test)==expected
+
+def test_arc_projects_inner_markers_to_opposite_outer_corners() -> None:
+ source=[[0]*10 for _ in range(10)]
+ for row in range(2,7):
+  for col in range(3,8):
+   if row in (2,6) or col in (3,7):source[row][col]=8
+ for row,col,value in ((3,4,1),(3,6,2),(5,4,3),(5,6,4)):source[row][col]=value
+ target=[row[:] for row in source]
+ for row,col in ((3,4),(3,6),(5,4),(5,6)):target[row][col]=0
+ for row,col,value in ((7,8,1),(7,2,2),(1,8,3),(1,2,4)):target[row][col]=value
+ program=synthesize_arc([(source,target)])
+ test=[[0]*12 for _ in range(11)]
+ for row in range(3,9):
+  for col in range(2,9):
+   if row in (3,8) or col in (2,8):test[row][col]=7
+ for row,col,value in ((4,3,6),(4,7,5),(7,3,4),(7,7,2)):test[row][col]=value
+ expected=[row[:] for row in test]
+ for row,col in ((4,3),(4,7),(7,3),(7,7)):expected[row][col]=0
+ for row,col,value in ((9,9,6),(9,1,5),(2,9,4),(2,1,2)):expected[row][col]=value
+ assert program(test)==expected
