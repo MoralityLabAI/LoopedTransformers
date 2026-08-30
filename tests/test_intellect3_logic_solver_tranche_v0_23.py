@@ -839,3 +839,15 @@ def test_arc_fills_open_containers_from_their_seed_colors() -> None:
  for row in range(2,5):
   for col in range(1,6):expected[row][col]=6
  assert program(transfer)==expected
+
+def test_arc_replaces_gray_diagonal_wedges_with_parallel_lines() -> None:
+ source=[[0]*10 for _ in range(10)]
+ for index in range(10):source[index][index]=7
+ for row,col in ((3,4),(3,5),(4,5)):source[row][col]=5
+ target=[[7 if col-row in (0,4) else 0 for col in range(10)] for row in range(10)]
+ program=synthesize_arc([(source,target)])
+ transfer=[[8]*12 for _ in range(12)]
+ for index in range(12):transfer[index][index]=4
+ for row,col in ((1,2),(1,3),(1,4),(2,3),(2,4),(3,4),(7,6),(8,7),(8,6)):transfer[row][col]=5
+ expected=[[4 if col-row in (-4,0,5) else 8 for col in range(12)] for row in range(12)]
+ assert program(transfer)==expected
