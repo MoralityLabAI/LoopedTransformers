@@ -2623,6 +2623,54 @@ def _frame_singletons_by_color_code(grid: Grid) -> Grid:
     return result
 
 
+def _recolor_all_shapes_matching_closed_frame_exemplar(grid: Grid) -> Grid:
+    if not {0, 1, 5}.issubset({value for row in grid for value in row}):
+        raise SolverError("ARC closed-frame exemplar palette is incomplete")
+    components = _components(grid)
+    frames: list[tuple[int, int, int, int, set[tuple[int, int]]]] = []
+    for color, cells in components:
+        if color != 5:
+            continue
+        rows = [row for row, _ in cells]
+        cols = [col for _, col in cells]
+        top, bottom, left, right = min(rows), max(rows), min(cols), max(cols)
+        border = (
+            {(top, col) for col in range(left, right + 1)}
+            | {(bottom, col) for col in range(left, right + 1)}
+            | {(row, left) for row in range(top, bottom + 1)}
+            | {(row, right) for row in range(top, bottom + 1)}
+        )
+        if bottom - top >= 2 and right - left >= 2 and set(cells) == border:
+            frames.append((top, bottom, left, right, border))
+    if len(frames) != 1:
+        raise SolverError("ARC closed exemplar frame is missing or ambiguous")
+    top, bottom, left, right, _ = frames[0]
+    exemplars = [
+        (color, cells)
+        for color, cells in components
+        if color not in {1, 5}
+        and all(top < row < bottom and left < col < right for row, col in cells)
+    ]
+    if len(exemplars) != 1:
+        raise SolverError("ARC closed-frame exemplar object is missing or ambiguous")
+    exemplar_color, exemplar_cells = exemplars[0]
+
+    def normalized(cells: list[tuple[int, int]]) -> frozenset[tuple[int, int]]:
+        min_row = min(row for row, _ in cells)
+        min_col = min(col for _, col in cells)
+        return frozenset((row - min_row, col - min_col) for row, col in cells)
+
+    exemplar_shape = normalized(exemplar_cells)
+    matches = [cells for color, cells in components if color == 1 and normalized(cells) == exemplar_shape]
+    if not matches:
+        raise SolverError("ARC closed-frame exemplar has no matching color-one object")
+    result = [row[:] for row in grid]
+    for cells in matches:
+        for row, col in cells:
+            result[row][col] = exemplar_color
+    return result
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -4043,6 +4091,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _paint_fives_by_row_legend)
     bases.insert(0, _fill_enclosed_square_zero_holes_with_two)
     bases.insert(0, _frame_singletons_by_color_code)
+    bases.insert(0, _recolor_all_shapes_matching_closed_frame_exemplar)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:

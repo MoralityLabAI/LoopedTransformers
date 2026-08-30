@@ -1239,3 +1239,18 @@ def test_arc_frames_singletons_using_their_fixed_color_code() -> None:
   for target_row in range(row-1,row+2):
    for target_col in range(col-1,col+2): wanted[target_row][target_col]=color if (target_row,target_col)==(row,col) else border
  assert program(transfer)==wanted
+
+def test_arc_recolors_all_shapes_matching_a_closed_frame_exemplar() -> None:
+ source=[[0]*16 for _ in range(16)]
+ for col in range(1,8): source[1][col]=source[7][col]=5
+ for row in range(1,8): source[row][1]=source[row][7]=5
+ for row,col in [(3,4),(4,3),(4,4),(4,5),(5,4)]: source[row][col]=2
+ for center_row,center_col in [(4,12),(11,3)]:
+  for row,col in [(center_row-1,center_col),(center_row,center_col-1),(center_row,center_col),(center_row,center_col+1),(center_row+1,center_col)]: source[row][col]=1
+ for col in range(10,14): source[12][col]=1
+ expected=[row[:] for row in source]
+ for row,values in enumerate(expected):
+  for col,value in enumerate(values):
+   if value==1 and (row,col) not in {(12,10),(12,11),(12,12),(12,13)}: expected[row][col]=2
+ program=synthesize_arc([(source,expected)])
+ assert program(source)==expected
