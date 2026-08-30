@@ -1489,6 +1489,67 @@ def _repeat_foreground_band_vertically(grid: Grid) -> Grid:
     return [band[(row - top) % period][:] for row in range(len(grid))]
 
 
+def _project_markers_to_solid_bar_edges(grid: Grid) -> Grid:
+    background = _background(grid)
+    height, width = len(grid), len(grid[0])
+    horizontal: list[tuple[int, int]] = []
+    vertical: list[tuple[int, int]] = []
+    for color in {value for row in grid for value in row if value != background}:
+        rows = [row for row, values in enumerate(grid) if all(value == color for value in values)]
+        if rows and rows == list(range(min(rows), max(rows) + 1)):
+            horizontal.append((color, min(rows)))
+        cols = [col for col in range(width) if all(grid[row][col] == color for row in range(height))]
+        if cols and cols == list(range(min(cols), max(cols) + 1)):
+            vertical.append((color, min(cols)))
+    orientations = int(bool(horizontal)) + int(bool(vertical))
+    if orientations != 1 or len(horizontal) > 1 or len(vertical) > 1:
+        raise SolverError("ARC solid projection bar is missing or ambiguous")
+
+    result = _copy(grid)
+    if horizontal:
+        bar_color, top = horizontal[0]
+        bar_rows = [row for row in range(height) if all(value == bar_color for value in grid[row])]
+        bottom = max(bar_rows)
+        marker_colors = {
+            value
+            for row, values in enumerate(grid)
+            for value in values
+            if value not in {background, bar_color}
+        }
+        if len(marker_colors) != 1 or top == 0 or bottom == height - 1:
+            raise SolverError("ARC horizontal projection markers are invalid")
+        marker = next(iter(marker_colors))
+        cells = [(row, col) for row, values in enumerate(grid) for col, value in enumerate(values) if value == marker]
+        if not cells or not any(row < top for row, _ in cells) or not any(row > bottom for row, _ in cells):
+            raise SolverError("ARC horizontal projection markers do not flank the bar")
+        for row, col in cells:
+            result[row][col] = background
+            result[top - 1 if row < top else bottom + 1][col] = bar_color
+    else:
+        bar_color, left = vertical[0]
+        bar_cols = [col for col in range(width) if all(grid[row][col] == bar_color for row in range(height))]
+        right = max(bar_cols)
+        marker_colors = {
+            value
+            for values in grid
+            for col, value in enumerate(values)
+            if value not in {background, bar_color}
+        }
+        if len(marker_colors) != 1 or left == 0 or right == width - 1:
+            raise SolverError("ARC vertical projection markers are invalid")
+        marker = next(iter(marker_colors))
+        cells = [(row, col) for row, values in enumerate(grid) for col, value in enumerate(values) if value == marker]
+        if not cells or not any(col < left for _, col in cells) or not any(col > right for _, col in cells):
+            raise SolverError("ARC vertical projection markers do not flank the bar")
+        for row, col in cells:
+            result[row][col] = background
+            result[row][left - 1 if col < left else right + 1] = bar_color
+    return result
+
+
+_project_markers_to_solid_bar_edges._preserve_colors = True  # type: ignore[attr-defined]
+
+
 def _mark_max_background_rows_and_columns(grid: Grid, fill: int) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -2466,7 +2527,7 @@ def _concat_v(grid: Grid, other: Callable[[Grid], Grid]) -> Grid:
 
 def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     source, target = pair; hi, wi, ho, wo = len(source), len(source[0]), len(target), len(target[0])
-    bases: list[Callable[[Grid], Grid]] = [_complete_sampled_concentric_square_lattice, _bounce_corner_singleton_upward, _extract_cross_completed_dense_rectangle, _stamp_template_objects_at_marker_patterns, _denoise_axis_aligned_color_bands, _complete_rotational_checkerboard_tile, _recover_zero_mask_from_symmetry, _fill_rectangle_interiors, _crop_unique_monochrome_frame, _frame_interior, _overlay_separator_quadrants, _summarize_mirrored_uniform_panels, _summarize_zero_separated_panels, _columns_for_largest_components, _extend_l_triomino_missing_corners, _recolor_shape_matching_framed_exemplar, _connect_aligned_markers_to_two_by_two_hub, _extract_recolored_corner_box, _project_inner_markers_to_opposite_outer_corners, _emit_upward_signal_diagonals, _mirror_uniform_top_prefix_to_bottom, _expand_rows_from_two_color_template, _stamp_reference_at_marker_pairs, _complete_learned_three_cell_lines, _tile_colored_pattern_with_mask, _project_two_by_two_seed_outward, _shift_objects_right_with_anchors, _repeat_foreground_band_vertically, _extend_framed_rectangle_to_marker, _extend_marked_rectangle_beams, _framed_center, _region_with_most_markers, _symmetric_component_crop, _copy, _rot90, lambda g: _rot90(_rot90(g)), lambda g: _rot90(_rot90(_rot90(g))), _flip_h, _flip_v, _transpose,
+    bases: list[Callable[[Grid], Grid]] = [_project_markers_to_solid_bar_edges, _complete_sampled_concentric_square_lattice, _bounce_corner_singleton_upward, _extract_cross_completed_dense_rectangle, _stamp_template_objects_at_marker_patterns, _denoise_axis_aligned_color_bands, _complete_rotational_checkerboard_tile, _recover_zero_mask_from_symmetry, _fill_rectangle_interiors, _crop_unique_monochrome_frame, _frame_interior, _overlay_separator_quadrants, _summarize_mirrored_uniform_panels, _summarize_zero_separated_panels, _columns_for_largest_components, _extend_l_triomino_missing_corners, _recolor_shape_matching_framed_exemplar, _connect_aligned_markers_to_two_by_two_hub, _extract_recolored_corner_box, _project_inner_markers_to_opposite_outer_corners, _emit_upward_signal_diagonals, _mirror_uniform_top_prefix_to_bottom, _expand_rows_from_two_color_template, _stamp_reference_at_marker_pairs, _complete_learned_three_cell_lines, _tile_colored_pattern_with_mask, _project_two_by_two_seed_outward, _shift_objects_right_with_anchors, _repeat_foreground_band_vertically, _extend_framed_rectangle_to_marker, _extend_marked_rectangle_beams, _framed_center, _region_with_most_markers, _symmetric_component_crop, _copy, _rot90, lambda g: _rot90(_rot90(g)), lambda g: _rot90(_rot90(_rot90(g))), _flip_h, _flip_v, _transpose,
         lambda g: _crop(g), lambda g: _crop(g, 0), lambda g: _component_crop(g, "largest"), lambda g: _component_crop(g, "smallest"),
         lambda g: _concat_h(g, _flip_h), lambda g: [left + right for left, right in zip(_flip_h(g), g)], lambda g: _concat_v(g, _flip_v), lambda g: _flip_v(g) + _copy(g)]
     try:
