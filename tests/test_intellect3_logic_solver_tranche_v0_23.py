@@ -67,3 +67,10 @@ def test_arc_overlays_separator_quadrants_in_row_major_priority() -> None:
  program=synthesize_arc([(source,target)])
  test=[[0,3,1,5,0],[3,0,1,0,5],[1,1,1,1,1],[7,7,1,6,0],[0,7,1,0,6]]
  assert program(test)==[[5,3],[3,5]]
+
+def test_arc_extends_beams_from_unique_rectangle_edge_markers() -> None:
+ source=[[0,0,0,0,0,0],[0,0,3,3,0,0],[0,0,2,3,0,0],[0,0,3,3,0,0],[0,0,0,0,0,0]]
+ target=[[0,0,0,0,0,0],[3,3,3,3,0,0],[2,2,2,3,0,0],[3,3,3,3,0,0],[0,0,0,0,0,0]]
+ program=synthesize_arc([(source,target)])
+ test=[[0,0,0,0,0,0],[0,0,0,0,0,0],[0,5,7,5,0,0],[0,5,5,5,0,0],[0,0,0,0,0,0]]
+ assert program(test)==[[0,5,7,5,0,0],[0,5,7,5,0,0],[0,5,7,5,0,0],[0,5,5,5,0,0],[0,0,0,0,0,0]]

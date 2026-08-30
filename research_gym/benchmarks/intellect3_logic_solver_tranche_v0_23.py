@@ -275,6 +275,85 @@ def _overlay_separator_quadrants(grid: Grid) -> Grid:
     return result
 
 
+def _extend_marked_rectangle_beams(grid: Grid) -> Grid:
+    background = _background(grid)
+    seen: set[tuple[int, int]] = set()
+    objects: list[list[tuple[int, int]]] = []
+    for start_row, values in enumerate(grid):
+        for start_col, value in enumerate(values):
+            if value == background or (start_row, start_col) in seen:
+                continue
+            queue = deque([(start_row, start_col)])
+            seen.add((start_row, start_col))
+            cells: list[tuple[int, int]] = []
+            while queue:
+                row, col = queue.popleft()
+                cells.append((row, col))
+                for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    nr, nc = row + dr, col + dc
+                    if (
+                        0 <= nr < len(grid)
+                        and 0 <= nc < len(grid[0])
+                        and grid[nr][nc] != background
+                        and (nr, nc) not in seen
+                    ):
+                        seen.add((nr, nc))
+                        queue.append((nr, nc))
+            objects.append(cells)
+    result = _copy(grid)
+    extended = 0
+    for cells in objects:
+        rows, cols = zip(*cells)
+        top, bottom = min(rows), max(rows)
+        left, right = min(cols), max(cols)
+        rectangle = {
+            (row, col)
+            for row in range(top, bottom + 1)
+            for col in range(left, right + 1)
+        }
+        if set(cells) != rectangle:
+            raise SolverError("ARC marked beam object is not a filled rectangle")
+        colors = Counter(grid[row][col] for row, col in cells)
+        if len(colors) != 2 or 1 not in colors.values():
+            raise SolverError("ARC marked beam object lacks one unique marker")
+        marker = next(color for color, count in colors.items() if count == 1)
+        paint = next(color for color, count in colors.items() if count != 1)
+        marker_row, marker_col = next(
+            (row, col) for row, col in cells if grid[row][col] == marker
+        )
+        edges = [
+            name
+            for name, matches in (
+                ("top", marker_row == top),
+                ("bottom", marker_row == bottom),
+                ("left", marker_col == left),
+                ("right", marker_col == right),
+            )
+            if matches
+        ]
+        if len(edges) != 1:
+            raise SolverError("ARC marked beam direction is ambiguous")
+        edge = edges[0]
+        depth = right - left + 1 if edge in ("left", "right") else bottom - top + 1
+        radius = depth - 1
+        if edge in ("left", "right"):
+            beam_rows = range(max(0, marker_row - radius), min(len(grid), marker_row + radius + 1))
+            beam_cols = range(0, left) if edge == "left" else range(right + 1, len(grid[0]))
+            for row in beam_rows:
+                for col in beam_cols:
+                    result[row][col] = marker if row == marker_row else paint
+        else:
+            beam_rows = range(0, top) if edge == "top" else range(bottom + 1, len(grid))
+            beam_cols = range(max(0, marker_col - radius), min(len(grid[0]), marker_col + radius + 1))
+            for row in beam_rows:
+                for col in beam_cols:
+                    result[row][col] = marker if col == marker_col else paint
+        extended += 1
+    if not extended:
+        raise SolverError("ARC marked rectangle beams not found")
+    return result
+
+
 def _fill_rectangle_interiors(grid: Grid) -> Grid:
     result = _copy(grid)
     changed = False
@@ -319,7 +398,7 @@ def _concat_v(grid: Grid, other: Callable[[Grid], Grid]) -> Grid:
 
 def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     source, target = pair; hi, wi, ho, wo = len(source), len(source[0]), len(target), len(target[0])
-    bases: list[Callable[[Grid], Grid]] = [_fill_rectangle_interiors, _frame_interior, _overlay_separator_quadrants, _framed_center, _region_with_most_markers, _symmetric_component_crop, _copy, _rot90, lambda g: _rot90(_rot90(g)), lambda g: _rot90(_rot90(_rot90(g))), _flip_h, _flip_v, _transpose,
+    bases: list[Callable[[Grid], Grid]] = [_fill_rectangle_interiors, _frame_interior, _overlay_separator_quadrants, _extend_marked_rectangle_beams, _framed_center, _region_with_most_markers, _symmetric_component_crop, _copy, _rot90, lambda g: _rot90(_rot90(g)), lambda g: _rot90(_rot90(_rot90(g))), _flip_h, _flip_v, _transpose,
         lambda g: _crop(g), lambda g: _crop(g, 0), lambda g: _component_crop(g, "largest"), lambda g: _component_crop(g, "smallest"),
         lambda g: _concat_h(g, _flip_h), lambda g: _concat_h(_flip_h(g), _copy), lambda g: _concat_v(g, _flip_v), lambda g: _concat_v(_flip_v(g), _copy)]
     source_colors = {cell for row in source for cell in row}
