@@ -4358,6 +4358,14 @@ def _assemble_four_rotations_as_pinwheel(grid: Grid) -> Grid:
 _assemble_four_rotations_as_pinwheel._preserve_colors = True  # type: ignore[attr-defined]
 
 
+def _mark_uniform_rows_with_five(grid: Grid) -> Grid:
+    uniform = [len(set(row)) == 1 for row in grid]
+    if not any(uniform) or all(uniform) or len({cell for row in grid for cell in row}) < 2:
+        raise SolverError("ARC uniform-row mask requires both uniform and non-uniform rows")
+    width = len(grid[0])
+    return [[5 if is_uniform else 0] * width for is_uniform in uniform]
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -5881,6 +5889,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _expand_rectangle_markers_from_external_glyph)
     bases.insert(0, _project_markers_below_arch_to_bottom)
     bases.insert(0, _assemble_four_rotations_as_pinwheel)
+    bases.insert(0, _mark_uniform_rows_with_five)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:

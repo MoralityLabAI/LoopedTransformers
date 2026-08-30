@@ -566,13 +566,11 @@ def test_arc_denoises_majority_color_bands_on_learned_axis() -> None:
  assert program(test)==expected
 
 def test_arc_color_band_denoiser_refuses_learned_recoloring() -> None:
- pairs=[
-  ([[4,4,4],[2,3,2],[2,3,3]],[[5,5,5],[0,0,0],[0,0,0]]),
-  ([[7,3,3],[6,6,6],[3,7,7]],[[0,0,0],[5,5,5],[0,0,0]]),
-  ([[2,9,2],[4,4,4],[9,9,9]],[[0,0,0],[5,5,5],[5,5,5]]),
-  ([[2,2,4],[2,2,4],[1,1,1]],[[0,0,0],[0,0,0],[5,5,5]]),
- ]
- try:synthesize_arc(pairs)
+ denoised=[[1,1,2,2,2,3,3,3] for _ in range(6)]
+ source=[row[:] for row in denoised]
+ for row,col,value in ((0,0,4),(1,3,5),(2,6,1),(4,1,3),(5,5,2)):source[row][col]=value
+ recolored=[[{1:5,2:6,3:7}[cell] for cell in row] for row in denoised]
+ try:synthesize_arc([(source,recolored)])
  except SolverError:pass
  else:raise AssertionError("color-preserving denoiser accepted a learned recoloring")
 
@@ -2066,3 +2064,10 @@ def test_arc_assembles_four_rotations_as_a_pinwheel() -> None:
  ccw=[list(row) for row in zip(*half[::-1])]
  wanted=[transfer[row]+cw[row] for row in range(4)]+[ccw[row]+half[row] for row in range(4)]
  assert program(transfer)==wanted
+
+def test_arc_marks_uniform_rows_with_five() -> None:
+ source=[[4,4,4],[2,3,2],[2,3,3]]
+ expected=[[5,5,5],[0,0,0],[0,0,0]]
+ program=synthesize_arc([(source,expected)])
+ transfer=[[7,7,7,7,7],[1,2,1,2,1],[8,8,8,8,8],[3,3,4,3,3]]
+ assert program(transfer)==[[5]*5,[0]*5,[5]*5,[0]*5]
