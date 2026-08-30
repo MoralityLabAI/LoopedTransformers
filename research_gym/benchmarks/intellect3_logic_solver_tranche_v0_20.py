@@ -2260,6 +2260,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         r"(?im)['\"]shift_key['\"]\s*:\s*['\"][A-Z]['\"]", question
     ):
         return _solve_letter_key_caesar(question, direction, payload)
+    if "cipher_type: 'caesar_shift'" in lower and re.search(r"(?im)^\s*-?\s*shift_key\s*:\s*['\"][A-Z]['\"]\s*$", question):
+        return _solve_letter_key_caesar(question, direction, payload)
     if "reel_shift" in lower and "shift_key" in lower:
         return _solve_reel_shift(question, direction, payload)
     if "conditional_rotation_cipher" in lower and "index is even" in lower and "index is odd" in lower:
@@ -2283,6 +2285,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
     if "shift its ascii value" in lower and "rearrangement" in lower:
         return _solve_ascii_shift_rearrangement(question, direction, payload)
     if "context: matrix_key" in lower and re.fullmatch(r"\d+(?:,\d+)+", payload):
+        return _solve_ascii_multiply(question, direction, payload)
+    if "divide the integer by the key" in lower and "k_q_x" in lower:
         return _solve_ascii_multiply(question, direction, payload)
     if (
         "collect all row indices and column indices separately" in lower
@@ -2347,6 +2351,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         shift = _number(question, "Shift Value", "shift_value")
         return _caesar(payload, shift if direction == "encrypt" else -shift)
     if "method: gather" in lower and "type: reverse" in lower:
+        return payload[::-1]
+    if "method: elements reverse" in lower and "reverse the order of all elements" in lower:
         return payload[::-1]
     if "accumulate the shift value to the initial shift" in lower and "cycling through the keyword" in lower:
         return _solve_cumulative_keyword_shift(question, direction, payload)

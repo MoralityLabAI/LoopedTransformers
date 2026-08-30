@@ -2160,3 +2160,22 @@ Cipher Alphabets:
 """
     assert solve_cipher(rule + '\n### Question:\nPlaintext: "YOAVEUNNP"') == "```python\n[['KARDSGJIB']]\n```"
     assert solve_cipher(rule + '\n### Question:\nCiphertext: "KARDSGJIB"') == "```python\n[['YOAVEUNNP']]\n```"
+
+
+def test_cipher_dispatches_spaced_elements_reverse_method() -> None:
+    rule = "Context: method: elements reverse\nReverse the order of all elements."
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "YMANDGSZJK"') == "```python\n[['KJZSGDNAMY']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "KJZSGDNAMY"') == "```python\n[['YMANDGSZJK']]\n```"
+
+
+def test_cipher_dispatches_ascii_multiplication_from_division_prose() -> None:
+    rule = "Key: k_q_x = 12\nDivide the integer by the key and convert it to the corresponding ASCII letter."
+    ciphertext = "924,828,888,1068,1008,876"
+    assert solve_cipher(rule + f'\n### Question:\nCiphertext: "{ciphertext}"') == "```python\n[['MEJYTI']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "MEJYTI"') == f"```python\n[['{ciphertext}']]\n```"
+
+
+def test_cipher_dispatches_unquoted_letter_shift_key() -> None:
+    rule = "shift_key: 'E'\ncipher_type: 'caesar_shift'"
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "KXFITRDZTQPYI"') == "```python\n[['OBJMXVHDXUTCM']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "OBJMXVHDXUTCM"') == "```python\n[['KXFITRDZTQPYI']]\n```"
