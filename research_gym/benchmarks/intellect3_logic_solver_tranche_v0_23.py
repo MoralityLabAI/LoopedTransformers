@@ -927,8 +927,8 @@ def _stamp_template_objects_at_marker_patterns(grid: Grid) -> Grid:
         if len(templates) < 2:
             raise SolverError("ARC marker templates are absent")
         marker_colors = {int(item["marker"]) for item in templates}
-        if len(marker_colors) < 2:
-            raise SolverError("ARC marker templates lack distinct signatures")
+        if not marker_colors:
+            raise SolverError("ARC marker templates lack signatures")
         relevant = {
             (row, col)
             for row, values in enumerate(query)
@@ -979,11 +979,19 @@ def _stamp_template_objects_at_marker_patterns(grid: Grid) -> Grid:
             for cell in relevant
         }
         outputs: list[Grid] = []
+        best_count: int | None = None
 
         def search(remaining: set[tuple[int, int]], used: set[tuple[int, int]], chosen: list[dict[str, object]]) -> None:
+            nonlocal best_count
             if len(outputs) > 8:
                 return
             if not remaining:
+                count = len(chosen)
+                if best_count is not None and count > best_count:
+                    return
+                if best_count is None or count < best_count:
+                    best_count = count
+                    outputs.clear()
                 output = [[query_background] * len(query[0]) for _ in query]
                 for item in chosen:
                     patch = item["patch"]
@@ -993,6 +1001,8 @@ def _stamp_template_objects_at_marker_patterns(grid: Grid) -> Grid:
                         output[top + row][left:left + len(values)] = values[:]
                 if output not in outputs:
                     outputs.append(output)
+                return
+            if best_count is not None and len(chosen) >= best_count:
                 return
             cell = min(remaining, key=lambda value: len(by_cell[value]))
             for item in by_cell[cell]:
@@ -1027,7 +1037,7 @@ def _stamp_template_objects_at_marker_patterns(grid: Grid) -> Grid:
         if candidate not in candidates:
             candidates.append(candidate)
     if len(candidates) != 1:
-        raise SolverError("ARC template/query panel split is missing or ambiguous")
+        raise SolverError(f"ARC template/query panel split produced {len(candidates)} candidates")
     return candidates[0]
 
 

@@ -583,9 +583,9 @@ def test_arc_stamps_dense_templates_at_sparse_marker_patterns() -> None:
  program=synthesize_arc([(source,target)])
  test=[[4]*8+[6]*8 for _ in range(9)]
  test[1][8+2:8+4]=[5,5];test[2][8+2:8+4]=[7,5];test[3][8+2:8+4]=[5,5]
- test[5][8+1:8+5]=[5,9,5,5];test[6][8+1:8+5]=[5,5,5,9]
- test[3][1]=7;test[6][2]=9;test[7][4]=9;test[0][7]=1
+ test[5][8+1:8+5]=[5,7,5,5];test[6][8+1:8+5]=[5,5,5,7]
+ test[3][1]=7;test[6][2]=7;test[7][4]=7;test[0][7]=1
  expected=[[4]*8 for _ in range(9)]
  expected[2][1:3]=[5,5];expected[3][1:3]=[7,5];expected[4][1:3]=[5,5]
- expected[6][1:5]=[5,9,5,5];expected[7][1:5]=[5,5,5,9]
+ expected[6][1:5]=[5,7,5,5];expected[7][1:5]=[5,5,5,7]
  assert program(test)==expected
