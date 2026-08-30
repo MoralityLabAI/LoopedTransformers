@@ -1000,7 +1000,8 @@ def _mark_max_background_rows_and_columns(grid: Grid, fill: int) -> Grid:
 
 
 def _intersect_separator_panels(grid: Grid, fill: int) -> Grid:
-    background = _background(grid)
+    values = {value for row in grid for value in row}
+    background = 0 if 0 in values else _background(grid)
     height, width = len(grid), len(grid[0])
     candidates: list[Grid] = []
     if width % 2 == 1:

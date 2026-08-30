@@ -243,19 +243,19 @@ def test_arc_marks_rows_and_columns_with_most_background() -> None:
 
 def test_arc_intersects_equal_panels_across_separator() -> None:
  source=[
-  [1,0,0,5,1,1,0],
-  [0,1,0,5,0,1,0],
-  [0,0,1,5,0,0,1],
+  [1,1,0,5,0,1,0],
+  [0,0,1,5,1,1,1],
+  [1,1,0,5,0,1,0],
  ]
- target=[[2,0,0],[0,2,0],[0,0,2]]
+ target=[[0,2,0],[0,0,2],[0,2,0]]
  program=synthesize_arc([(source,target)])
  test=[
-  [1,0,0],
-  [0,1,0],
-  [0,0,1],
-  [5,5,5],
   [1,1,0],
-  [0,1,0],
   [0,0,1],
+  [1,1,0],
+  [5,5,5],
+  [0,1,0],
+  [1,1,1],
+  [0,1,0],
  ]
- assert program(test)==[[2,0,0],[0,2,0],[0,0,2]]
+ assert program(test)==[[0,2,0],[0,0,2],[0,2,0]]
