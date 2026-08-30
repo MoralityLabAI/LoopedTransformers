@@ -1858,6 +1858,24 @@ def _solve_swap_caesar(question: str, direction: str, payload: str) -> str:
     return swap_pairs(_caesar(payload, -shift))
 
 
+def _solve_swap_map(question: str, direction: str, payload: str) -> str:
+    swap_enabled = bool(re.search(r"(?im)swap_enabled\s*:\s*true", question))
+    map_enabled = bool(re.search(r"(?im)map_enabled\s*:\s*true", question))
+    shift = _number(question, "shift_value", "Shift Value", default=0)
+
+    def swap_pairs(text: str) -> str:
+        chars = list(text)
+        for index in range(0, len(chars) - 1, 2):
+            chars[index], chars[index + 1] = chars[index + 1], chars[index]
+        return "".join(chars)
+
+    if direction == "encrypt":
+        result = swap_pairs(payload) if swap_enabled else payload
+        return _caesar(result, shift) if map_enabled else result
+    result = _caesar(payload, -shift) if map_enabled else payload
+    return swap_pairs(result) if swap_enabled else result
+
+
 def _solve_conditional_operations(question: str, payload: str) -> str:
     operations = _literal_after(question, ("Operations", "operations"))
     result = payload
@@ -2492,7 +2510,7 @@ def _solve_ascii_shift_rearrangement(question: str, direction: str, payload: str
 
 
 def _solve_uppercase_shift(question: str, direction: str, payload: str) -> str:
-    shift = _number(question, "Shift value", "Shift Value", "shift_value")
+    shift = _number(question, "Shift value", "Shift Value", "shift_value", "Rotation Amount", "rotation_amount")
     if direction == "decrypt":
         shift = -shift
     return "".join(
@@ -2752,6 +2770,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_alternating_columnar(question, direction, payload)
     if "swap every adjacent pair" in lower and "shift it forward by" in lower and "shift it backward by" in lower:
         return _solve_swap_caesar(question, direction, payload)
+    if "swapmapcipher" in lower and "swap_enabled" in lower and "map_enabled" in lower:
+        return _solve_swap_map(question, direction, payload)
     if "method: elements_swap" in lower and "swap_indices" in lower:
         return _solve_elements_swap(question, direction, payload)
     if "method: elements_swap" in lower and "swap interval" in lower and "swap the first character with the third character" in lower:
@@ -3039,9 +3059,15 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return payload[:start] + payload[start:end + 1][::-1] + payload[end + 1:]
     if "queue data structure" in lower and "pop each letter" in lower:
         return payload
-    if "if `p` is an uppercase letter" in lower and "otherwise" in lower and "keep `p` as it is" in lower:
+    if (
+        "if `p` is an uppercase letter" in lower and "otherwise" in lower and "keep `p` as it is" in lower
+    ) or (
+        "for each uppercase letter in the plaintext" in lower and "shift it forward by" in lower and "positions in the alphabet" in lower
+    ):
         return _solve_uppercase_shift(question, direction, payload)
-    if "cipher_methods: ['rotation']" in lower and "rotation_shift" in lower and "if the character is a digit" in lower:
+    if "cipher_methods: ['rotation']" in lower and "rotation_shift" in lower and (
+        "if the character is a digit" in lower or "if p is a digit" in lower
+    ):
         return _solve_alphanumeric_rotation(question, direction, payload)
     if "simple_cipher_v2" in lower and "rearrangement" in lower and "shift value" in lower:
         return _solve_ascii_shift_rearrangement(question, direction, payload)

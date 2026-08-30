@@ -2743,3 +2743,21 @@ def test_cipher_routes_every_even_numbered_line_wording() -> None:
     rule = "max_line_length: 3\nReverse the characters in every even-numbered line, then read the matrix column by column, adding '#' after each column. Remove the trailing '#' at the end."
     assert solve_cipher(rule + '\n### Question:\nPlaintext: "ABCDEF"') == "```python\n[['AF#BE#CD']]\n```"
     assert solve_cipher(rule + '\n### Question:\nCiphertext: "AF#BE#CD"') == "```python\n[['ABCDEF']]\n```"
+
+
+def test_cipher_compiles_swap_map_configuration() -> None:
+    rule = "This cipher is a SwapMapCipher.\nswap_enabled: True\nmap_enabled: True\nshift_value: 3"
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "JZZAGCHKMWD"') == "```python\n[['CMDCFJNKZPG']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "CMDCFJNKZPG"') == "```python\n[['JZZAGCHKMWD']]\n```"
+
+
+def test_cipher_routes_rotation_amount_prose_as_letter_shift() -> None:
+    rule = "Rotation Amount: 13\nFor each uppercase letter in the plaintext, shift it forward by 13 positions in the alphabet. During decryption, shift it backward by 13 positions."
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "DPNRLRDSGSYC"') == "```python\n[['QCAEYEQFTFLP']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "QCAEYEQFTFLP"') == "```python\n[['DPNRLRDSGSYC']]\n```"
+
+
+def test_cipher_routes_alphanumeric_rotation_with_symbol_variable() -> None:
+    rule = "cipher_methods: ['rotation']\nrotation_shift: 9\nIf p is an uppercase letter, shift it in the alphabet. If p is a digit, shift it in digits 0-9."
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "G1IPY5DG"') == "```python\n[['P0RYH4MP']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "P0RYH4MP"') == "```python\n[['G1IPY5DG']]\n```"
