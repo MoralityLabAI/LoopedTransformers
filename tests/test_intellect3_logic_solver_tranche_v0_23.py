@@ -109,3 +109,10 @@ def test_arc_expands_seed_rows_from_two_color_template() -> None:
  program=synthesize_arc([(source,target)])
  test=[[5,6,5,6,6,5],[0,0,0,0,0,0],[1,2,0,0,0,0],[0,0,0,0,0,0],[7,8,0,0,0,0]]
  assert program(test)==[[5,6,5,6,6,5],[0,0,0,0,0,0],[1,2,1,2,2,1],[0,0,0,0,0,0],[7,8,7,8,8,7]]
+
+def test_arc_floods_background_regions_touching_seed_color() -> None:
+ source=[[0,0,2,0,0],[0,1,2,0,0],[0,0,2,0,3],[2,2,2,0,0]]
+ target=[[1,1,2,0,0],[1,1,2,0,0],[1,1,2,0,3],[2,2,2,0,0]]
+ program=synthesize_arc([(source,target)])
+ test=[[0,1,0,2,0],[0,0,0,2,0],[2,2,2,2,0],[0,0,5,0,0]]
+ assert program(test)==[[1,1,1,2,0],[1,1,1,2,0],[2,2,2,2,0],[0,0,5,0,0]]

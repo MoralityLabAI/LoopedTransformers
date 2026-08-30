@@ -522,6 +522,42 @@ def _expand_rows_from_two_color_template(grid: Grid) -> Grid:
     return result
 
 
+def _flood_background_regions_touching_seed(grid: Grid, seed: int) -> Grid:
+    background = _background(grid)
+    if seed == background or not any(seed in row for row in grid):
+        raise SolverError("ARC flood seed color not found")
+    result = _copy(grid)
+    seen: set[tuple[int, int]] = set()
+    changed = False
+    for start_row, values in enumerate(grid):
+        for start_col, value in enumerate(values):
+            if value != background or (start_row, start_col) in seen:
+                continue
+            queue = deque([(start_row, start_col)])
+            seen.add((start_row, start_col))
+            cells: list[tuple[int, int]] = []
+            touches_seed = False
+            while queue:
+                row, col = queue.popleft()
+                cells.append((row, col))
+                for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    nr, nc = row + dr, col + dc
+                    if not (0 <= nr < len(grid) and 0 <= nc < len(grid[0])):
+                        continue
+                    if grid[nr][nc] == seed:
+                        touches_seed = True
+                    elif grid[nr][nc] == background and (nr, nc) not in seen:
+                        seen.add((nr, nc))
+                        queue.append((nr, nc))
+            if touches_seed:
+                for row, col in cells:
+                    result[row][col] = seed
+                changed = True
+    if not changed:
+        raise SolverError("ARC seed touches no background region")
+    return result
+
+
 def _fill_rectangle_interiors(grid: Grid) -> Grid:
     result = _copy(grid)
     changed = False
@@ -571,6 +607,10 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
         lambda g: _concat_h(g, _flip_h), lambda g: _concat_h(_flip_h(g), _copy), lambda g: _concat_v(g, _flip_v), lambda g: _concat_v(_flip_v(g), _copy)]
     source_colors = {cell for row in source for cell in row}
     added_colors = {cell for row in target for cell in row} - source_colors
+    bases += [
+        lambda g, seed=seed_color: _flood_background_regions_touching_seed(g, seed)
+        for seed_color in source_colors
+    ]
     bases += [lambda g, f=fill: _fill_three_row_weave(g, f) for fill in added_colors]
     bases += [
         lambda g, small=small_fill, large=large_fill: _color_extreme_background_regions(g, small, large)
