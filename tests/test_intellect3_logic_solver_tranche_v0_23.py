@@ -37,3 +37,10 @@ def test_arc_extracts_unique_horizontally_symmetric_component() -> None:
  )]
  test=[[0,3,3,0,0,0],[0,0,3,3,0,5],[0,0,0,0,5,5],[0,6,0,6,0,0],[0,6,6,6,0,0]]
  assert synthesize_arc(pairs)(test)==[[6,0,6],[6,6,6]]
+
+def test_arc_extracts_largest_monochrome_frame_interior() -> None:
+ source=[[0,0,0,0,0,1],[0,2,2,2,2,0],[0,2,7,8,2,0],[0,2,6,5,2,0],[0,2,2,2,2,0],[1,0,0,0,0,0]]
+ target=[[7,8],[6,5]]
+ program=synthesize_arc([(source,target)])
+ test=[[3,3,3,3,3],[3,4,1,0,3],[3,2,8,7,3],[3,3,3,3,3]]
+ assert program(test)==[[4,1,0],[2,8,7]]

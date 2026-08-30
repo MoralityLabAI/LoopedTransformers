@@ -152,6 +152,32 @@ def _symmetric_component_crop(grid: Grid) -> Grid:
     return candidates[0]
 
 
+def _frame_interior(grid: Grid) -> Grid:
+    best: tuple[int, int, int, int, int] | None = None
+    height, width = len(grid), len(grid[0])
+    for top in range(height - 2):
+        for bottom in range(top + 2, height):
+            for left in range(width - 2):
+                for right in range(left + 2, width):
+                    color = grid[top][left]
+                    border = (
+                        [grid[top][col] for col in range(left, right + 1)]
+                        + [grid[bottom][col] for col in range(left, right + 1)]
+                        + [grid[row][left] for row in range(top + 1, bottom)]
+                        + [grid[row][right] for row in range(top + 1, bottom)]
+                    )
+                    if any(cell != color for cell in border):
+                        continue
+                    area = (bottom - top + 1) * (right - left + 1)
+                    candidate = (area, top, bottom, left, right)
+                    if best is None or candidate[0] > best[0]:
+                        best = candidate
+    if best is None:
+        raise SolverError("ARC monochrome rectangular frame not found")
+    _, top, bottom, left, right = best
+    return [row[left + 1:right] for row in grid[top + 1:bottom]]
+
+
 def _fill_rectangle_interiors(grid: Grid) -> Grid:
     result = _copy(grid)
     changed = False
@@ -196,7 +222,7 @@ def _concat_v(grid: Grid, other: Callable[[Grid], Grid]) -> Grid:
 
 def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     source, target = pair; hi, wi, ho, wo = len(source), len(source[0]), len(target), len(target[0])
-    bases: list[Callable[[Grid], Grid]] = [_fill_rectangle_interiors, _framed_center, _region_with_most_markers, _symmetric_component_crop, _copy, _rot90, lambda g: _rot90(_rot90(g)), lambda g: _rot90(_rot90(_rot90(g))), _flip_h, _flip_v, _transpose,
+    bases: list[Callable[[Grid], Grid]] = [_fill_rectangle_interiors, _frame_interior, _framed_center, _region_with_most_markers, _symmetric_component_crop, _copy, _rot90, lambda g: _rot90(_rot90(g)), lambda g: _rot90(_rot90(_rot90(g))), _flip_h, _flip_v, _transpose,
         lambda g: _crop(g), lambda g: _crop(g, 0), lambda g: _component_crop(g, "largest"), lambda g: _component_crop(g, "smallest"),
         lambda g: _concat_h(g, _flip_h), lambda g: _concat_h(_flip_h(g), _copy), lambda g: _concat_v(g, _flip_v), lambda g: _concat_v(_flip_v(g), _copy)]
     if ho % hi == 0 and wo % wi == 0:
