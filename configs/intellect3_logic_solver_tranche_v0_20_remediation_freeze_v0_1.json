@@ -1,0 +1,62 @@
+{
+  "schema": "intellect3-logic-cipher-remediation-freeze-v0.1",
+  "frozen_on": "2026-08-29",
+  "remediation_registration": "configs/intellect3_logic_solver_tranche_v0_20_remediation_v0_1.json",
+  "remediation_registration_sha256": "b2cd5eb8cb1f91cec27487af032d189c602e9be581acdb1695f604c4836cc4f4",
+  "parent_freeze": "configs/intellect3_logic_solver_tranche_v0_20_freeze.json",
+  "implementation_parent_commit": "f8cd585ae11ee8529677a087abd07615d93b5dca",
+  "implementation": {
+    "path": "research_gym/benchmarks/intellect3_logic_solver_tranche_v0_20.py",
+    "sha256": "19ada8ff4c0aa25647f27bbd6528da067dec467954cd604e1657931fd14c27c4"
+  },
+  "tests": {
+    "path": "tests/test_intellect3_logic_solver_tranche_v0_20.py",
+    "sha256": "e1a1bd3c0b3e717bdbb523021d4fbc2105a859f1ab1074b44d3fb065813b122f",
+    "passing": 295,
+    "total": 295
+  },
+  "router_checkpoint": {
+    "path": "experiments/intellect3_logic_router_v0_1/checkpoints/seed-193.pt",
+    "sha256": "15b9bce6d44bbcdc5836ff5ac19a203ac772c151fcb2380027e2519fe560b0e0",
+    "accuracy": 1.0
+  },
+  "registration": {
+    "path": "configs/intellect3_logic_solver_tranche_v0_20.json",
+    "sha256": "4375d10fced057c1ca15e9ade8f8696e72ef1c92e3d61f7612ea338111d9936a"
+  },
+  "dataset": {
+    "sha256": "91be0da16cec15ef67c6ec7e4de1371811344507df15d8a412077ce95dc39f41",
+    "training_split_sha256": "bd7287691d16b1b50996f45a67502a7a21505716e202b5b8b65e744ea18371bc",
+    "evaluation_split_sha256": "844808e6a45c51485e719f03c69f7679b03d54b3b13122397e08687a4b37f98d"
+  },
+  "training_evidence": {
+    "official_receipt": "data/benchmarks/intellect3_logic_solver_tranche_v0_20_training_iteration_110.json",
+    "official_receipt_sha256": "ca1d2a8776c9a7416d90ff2bfcdf9f7be5bff123c16aa008b43fdbb8e3815f9e",
+    "valid_rows_correct": 667,
+    "valid_rows": 667,
+    "adjusted_reward": 1.0,
+    "audited_exclusions": [1499, 1978]
+  },
+  "development_evidence": {
+    "official_receipt": "data/benchmarks/intellect3_logic_solver_tranche_v0_20_remediation_development_iteration_110.json",
+    "official_receipt_sha256": "2f8ef8ab001c07389d988afbe28984400a5984be7fcd0ca33180f72e4f24ebd0",
+    "source_indices_sha256": "a982b9f7d54a831a257b89722bc1a2c6802938061073455dda8537c0506b345b",
+    "correct": 51,
+    "rows": 51,
+    "reward": 1.0
+  },
+  "validation": {
+    "source_indices_sha256": "2fb3debbb4f3d4f5d7c0162177dc18c4f3ab6447c7c0b39f1a2839e6d21a3ec5",
+    "rows": 11,
+    "run_before_freeze": false,
+    "row_level_feedback_sealed_before_freeze": true,
+    "contaminated_source_indices_excluded": [1821]
+  },
+  "policy": {
+    "compiler_changes_after_freeze": false,
+    "validation_target_use_before_freeze": false,
+    "training_target_exceptions_present": false,
+    "original_frozen_heldout_result_retroactively_changed": false,
+    "full_29_task_mastery_claimed": false
+  }
+}
