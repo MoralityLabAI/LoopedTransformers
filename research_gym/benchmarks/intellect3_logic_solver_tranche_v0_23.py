@@ -3617,6 +3617,23 @@ def _project_twos_to_adjacent_eight_rails_with_frames(grid: Grid) -> Grid:
     return result
 
 
+def _pack_column_markers_into_three_wide_snake(grid: Grid) -> Grid:
+    if len(grid) != 10 or len(grid[0]) != 10:
+        raise SolverError("ARC column snake requires a ten by ten canvas")
+    values: list[int] = []
+    for col in range(10):
+        markers = [grid[row][col] for row in range(10) if grid[row][col] != 0]
+        if len(markers) > 1:
+            raise SolverError("ARC column snake requires at most one marker per column")
+        values.extend(markers)
+    if not 4 <= len(values) <= 9:
+        raise SolverError("ARC column snake requires four to nine markers")
+    values += [0] * (9 - len(values))
+    result = [values[index : index + 3] for index in range(0, 9, 3)]
+    result[1].reverse()
+    return result
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -5121,6 +5138,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _expand_three_by_three_motif_as_self_mask)
     bases.insert(0, _complete_missing_quarter_turn_copy_with_two)
     bases.insert(0, _project_twos_to_adjacent_eight_rails_with_frames)
+    bases.insert(0, _pack_column_markers_into_three_wide_snake)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:

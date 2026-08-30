@@ -1751,3 +1751,12 @@ def test_arc_projects_twos_to_adjacent_eight_rails_with_frames() -> None:
     for frame_col in range(target-1,target+2): wanted[frame_row][frame_col]=8
    wanted[row][target]=2
  assert program(transfer)==wanted
+
+def test_arc_packs_column_markers_into_a_three_wide_snake() -> None:
+ source=[[0]*10 for _ in range(10)]
+ for row,col,value in [(4,0,3),(2,1,1),(8,2,8),(2,4,6),(5,6,7),(7,9,9)]: source[row][col]=value
+ expected=[[3,1,8],[9,7,6],[0,0,0]]
+ program=synthesize_arc([(source,expected)])
+ transfer=[[0]*10 for _ in range(10)]
+ for row,col,value in [(7,0,5),(3,1,2),(9,2,9),(5,3,3),(1,4,5),(8,5,4),(2,6,9),(4,7,6),(0,9,1)]: transfer[row][col]=value
+ assert program(transfer)==[[5,2,9],[4,5,3],[9,6,1]]
