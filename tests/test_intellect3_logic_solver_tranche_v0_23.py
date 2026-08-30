@@ -1913,3 +1913,23 @@ def test_arc_decodes_a_monochrome_color_as_a_five_glyph() -> None:
  program=synthesize_arc([(one,plus),(two,top_t),(three,bottom_t)])
  transfer=[[1,1,1,1,0],[0,0,1,0,1],[0,1,0,0,0],[0,1,0,0,1],[0,0,1,0,0]]
  assert program(transfer)==plus
+
+def test_arc_marks_a_full_line_crossing_neighborhood_with_four() -> None:
+ source=[[0]*8 for _ in range(8)]
+ for row in range(8): source[row][4]=6
+ for col in range(8): source[4][col]=8
+ source[4][4]=6
+ expected=[row[:] for row in source]
+ for row in range(3,6):
+  for col in range(3,6): expected[row][col]=4
+ expected[4][4]=6
+ program=synthesize_arc([(source,expected)])
+ transfer=[[0]*12 for _ in range(12)]
+ for row in range(12): transfer[row][8]=5
+ for col in range(12): transfer[6][col]=3
+ transfer[6][8]=5
+ wanted=[row[:] for row in transfer]
+ for row in range(5,8):
+  for col in range(7,10): wanted[row][col]=4
+ wanted[6][8]=5
+ assert program(transfer)==wanted

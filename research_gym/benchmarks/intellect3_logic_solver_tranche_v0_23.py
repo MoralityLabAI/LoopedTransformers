@@ -3959,6 +3959,30 @@ def _decode_monochrome_color_as_five_glyph(grid: Grid) -> Grid:
     }[color]
 
 
+def _mark_full_line_crossing_neighborhood_with_four(grid: Grid) -> Grid:
+    colors = {value for row in grid for value in row}
+    if 0 not in colors or len(colors) != 3 or 4 in colors:
+        raise SolverError("ARC crossing neighborhood requires zero and two line colors")
+    height, width = len(grid), len(grid[0])
+    full_rows = [row for row in range(height) if all(grid[row][col] != 0 for col in range(width))]
+    full_cols = [col for col in range(width) if all(grid[row][col] != 0 for row in range(height))]
+    if len(full_rows) != 1 or len(full_cols) != 1:
+        raise SolverError("ARC crossing neighborhood requires one full row and column")
+    crossing_row, crossing_col = full_rows[0], full_cols[0]
+    line_cells = {(crossing_row, col) for col in range(width)} | {(row, crossing_col) for row in range(height)}
+    if any(grid[row][col] != 0 and (row, col) not in line_cells for row in range(height) for col in range(width)):
+        raise SolverError("ARC crossing neighborhood has stray foreground")
+    if not (0 < crossing_row < height - 1 and 0 < crossing_col < width - 1):
+        raise SolverError("ARC crossing neighborhood does not fit")
+    result = [row[:] for row in grid]
+    center_color = grid[crossing_row][crossing_col]
+    for row in range(crossing_row - 1, crossing_row + 2):
+        for col in range(crossing_col - 1, crossing_col + 2):
+            result[row][col] = 4
+    result[crossing_row][crossing_col] = center_color
+    return result
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -5474,6 +5498,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _draw_full_seven_eight_crosses_with_two_intersections)
     bases.insert(0, _draw_two_step_zigzag_rays_from_eight)
     bases.insert(0, _decode_monochrome_color_as_five_glyph)
+    bases.insert(0, _mark_full_line_crossing_neighborhood_with_four)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:
