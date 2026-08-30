@@ -1390,3 +1390,13 @@ def test_arc_recolors_only_closed_rectangular_one_frames_to_three() -> None:
    for col in range(left,right+1):
     if row in (top,bottom) or col in (left,right): wanted[row][col]=3
  assert program(transfer)==wanted
+
+def test_arc_scales_each_cell_by_the_distinct_foreground_color_count() -> None:
+ two_colors=[[6,7,0],[0,6,6],[0,0,0]]
+ two_scaled=[[cell for cell in row for _ in range(2)] for row in two_colors for _ in range(2)]
+ three_colors=[[3,2,0],[0,7,3],[0,0,0]]
+ three_scaled=[[cell for cell in row for _ in range(3)] for row in three_colors for _ in range(3)]
+ program=synthesize_arc([(two_colors,two_scaled),(three_colors,three_scaled)])
+ transfer=[[0,1,0],[0,8,7],[9,9,0]]
+ wanted=[[cell for cell in row for _ in range(4)] for row in transfer for _ in range(4)]
+ assert program(transfer)==wanted

@@ -4317,6 +4317,13 @@ def _frame_component_boxes_and_fill_gaps(
     return result
 
 
+def _scale_by_distinct_nonzero_color_count(grid: Grid) -> Grid:
+    factor = len({value for row in grid for value in row if value != 0})
+    if factor < 2:
+        raise SolverError("ARC color-count scaling requires at least two foreground colors")
+    return _scale(grid, factor, factor)
+
+
 def _scale(grid: Grid, row_factor: int, col_factor: int) -> Grid:
     return [[cell for cell in row for _ in range(col_factor)] for row in grid for _ in range(row_factor)]
 
@@ -4373,6 +4380,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _crop_and_flip_horizontal)
     bases.insert(0, _mark_cells_in_zero_two_by_two_windows)
     bases.insert(0, _recolor_closed_rectangular_frames_to_three)
+    bases.insert(0, _scale_by_distinct_nonzero_color_count)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:
