@@ -1277,3 +1277,24 @@ def test_arc_connects_overlapping_rectangle_rows_with_nine() -> None:
   for col in range(4,6): wanted[row][col]=9
  for row in [5,6]: wanted[row][4]=9
  assert program(transfer)==wanted
+
+def test_arc_labels_two_solid_rectangle_interiors_by_area() -> None:
+ source=[[0]*10 for _ in range(10)]
+ for top,bottom,left,right in [(1,4,1,4),(6,9,3,8)]:
+  for row in range(top,bottom+1):
+   for col in range(left,right+1): source[row][col]=4
+ expected=[row[:] for row in source]
+ for row in range(2,4):
+  for col in range(2,4): expected[row][col]=1
+ for row in range(7,9):
+  for col in range(4,8): expected[row][col]=2
+ program=synthesize_arc([(source,expected)])
+ transfer=[[0]*10 for _ in range(10)]
+ for top,bottom,left,right in [(0,5,0,5),(7,9,4,9)]:
+  for row in range(top,bottom+1):
+   for col in range(left,right+1): transfer[row][col]=4
+ wanted=[row[:] for row in transfer]
+ for row in range(1,5):
+  for col in range(1,5): wanted[row][col]=2
+ for col in range(5,9): wanted[8][col]=1
+ assert program(transfer)==wanted

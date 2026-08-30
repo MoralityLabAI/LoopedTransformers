@@ -2749,6 +2749,49 @@ def _connect_overlapping_rectangle_rows_with_nine(grid: Grid) -> Grid:
     return result
 
 
+def _label_two_solid_rectangles_by_area(grid: Grid) -> Grid:
+    if {value for row in grid for value in row} != {0, 4}:
+        raise SolverError("ARC area labels require zero and color-four rectangles")
+    seen: set[tuple[int, int]] = set()
+    rectangles: list[tuple[int, int, int, int, int]] = []
+    for start_row, values in enumerate(grid):
+        for start_col, value in enumerate(values):
+            if value != 4 or (start_row, start_col) in seen:
+                continue
+            queue = deque([(start_row, start_col)])
+            seen.add((start_row, start_col))
+            cells: list[tuple[int, int]] = []
+            while queue:
+                row, col = queue.popleft()
+                cells.append((row, col))
+                for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    next_row, next_col = row + dr, col + dc
+                    if (
+                        0 <= next_row < len(grid)
+                        and 0 <= next_col < len(grid[0])
+                        and grid[next_row][next_col] == 4
+                        and (next_row, next_col) not in seen
+                    ):
+                        seen.add((next_row, next_col))
+                        queue.append((next_row, next_col))
+            rows = [row for row, _ in cells]
+            cols = [col for _, col in cells]
+            top, bottom, left, right = min(rows), max(rows), min(cols), max(cols)
+            rectangle = {(row, col) for row in range(top, bottom + 1) for col in range(left, right + 1)}
+            if set(cells) != rectangle or bottom - top < 2 or right - left < 2:
+                raise SolverError("ARC area-label object is not a solid hollowable rectangle")
+            rectangles.append((len(cells), top, bottom, left, right))
+    if len(rectangles) != 2 or rectangles[0][0] == rectangles[1][0]:
+        raise SolverError("ARC area labels require two differently sized rectangles")
+    rectangles.sort(key=lambda rectangle: rectangle[0])
+    result = [row[:] for row in grid]
+    for fill, (_, top, bottom, left, right) in zip((1, 2), rectangles):
+        for row in range(top + 1, bottom):
+            for col in range(left + 1, right):
+                result[row][col] = fill
+    return result
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -4171,6 +4214,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _frame_singletons_by_color_code)
     bases.insert(0, _recolor_all_shapes_matching_closed_frame_exemplar)
     bases.insert(0, _connect_overlapping_rectangle_rows_with_nine)
+    bases.insert(0, _label_two_solid_rectangles_by_area)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:
