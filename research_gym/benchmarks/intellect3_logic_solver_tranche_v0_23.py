@@ -1746,6 +1746,54 @@ def _fill_rectangle_interiors(grid: Grid) -> Grid:
     return result
 
 
+def _frame_component_boxes_and_fill_gaps(
+    grid: Grid,
+    frame_color: int,
+    gap_color: int,
+) -> Grid:
+    background = _background(grid)
+    components = _components(grid)
+    if len(components) < 2 or len({color for color, _ in components}) != 1:
+        raise SolverError("ARC component boxes require multiple same-color objects")
+    if frame_color in {background, components[0][0]} or gap_color in {
+        background,
+        components[0][0],
+        frame_color,
+    }:
+        raise SolverError("ARC component box colors are not distinct")
+    height, width = len(grid), len(grid[0])
+    boxes: list[tuple[int, int, int, int]] = []
+    has_gap = False
+    for _, cells in components:
+        rows, cols = zip(*cells)
+        top, bottom = min(rows), max(rows)
+        left, right = min(cols), max(cols)
+        if top == 0 or left == 0 or bottom == height - 1 or right == width - 1:
+            raise SolverError("ARC component box lacks room for an outer frame")
+        if bottom == top or right == left:
+            raise SolverError("ARC component box is not two-dimensional")
+        boxes.append((top, bottom, left, right))
+        has_gap |= any(
+            grid[row][col] == background
+            for row in range(top, bottom + 1)
+            for col in range(left, right + 1)
+        )
+    if not has_gap:
+        raise SolverError("ARC component boxes contain no gaps to fill")
+
+    result = _copy(grid)
+    for top, bottom, left, right in boxes:
+        for row in range(top - 1, bottom + 2):
+            for col in range(left - 1, right + 2):
+                if result[row][col] != background:
+                    continue
+                if row in (top - 1, bottom + 1) or col in (left - 1, right + 1):
+                    result[row][col] = frame_color
+                elif grid[row][col] == background:
+                    result[row][col] = gap_color
+    return result
+
+
 def _scale(grid: Grid, row_factor: int, col_factor: int) -> Grid:
     return [[cell for cell in row for _ in range(col_factor)] for row in grid for _ in range(row_factor)]
 
@@ -1782,6 +1830,12 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
         for seed_color in source_colors
     ]
     bases += [lambda g, f=fill: _fill_three_row_weave(g, f) for fill in added_colors]
+    bases += [
+        lambda g, frame=frame, gap=gap: _frame_component_boxes_and_fill_gaps(g, frame, gap)
+        for frame in added_colors
+        for gap in added_colors
+        if frame != gap
+    ]
     bases += [
         lambda g, r=row_marker, c=column_marker, f=fill: _connect_directed_markers(g, r, c, f)
         for row_marker in source_colors

@@ -461,3 +461,21 @@ def test_arc_emits_upward_diagonals_from_signal_segment() -> None:
  expected=[row[:] for row in test]
  for distance in range(1,4):expected[-2-distance][3-distance]=2;expected[-2-distance][5+distance]=2
  assert program(test)==expected
+
+def test_arc_frames_component_boxes_and_fills_internal_gaps() -> None:
+ source=[[0]*12 for _ in range(10)]
+ for row,col in ((2,2),(2,3),(3,2),(3,3),(5,7),(5,8),(5,9),(6,7),(6,9),(7,7),(7,8),(7,9)):source[row][col]=6
+ target=[row[:] for row in source]
+ for top,bottom,left,right in ((2,3,2,3),(5,7,7,9)):
+  for row in range(top-1,bottom+2):
+   for col in range(left-1,right+2):
+    if target[row][col]==0:target[row][col]=3 if row in (top-1,bottom+1) or col in (left-1,right+1) else 4
+ program=synthesize_arc([(source,target)])
+ test=[[8]*13 for _ in range(11)]
+ for row,col in ((1,3),(1,4),(1,5),(2,3),(2,5),(3,3),(3,4),(3,5),(6,8),(6,9),(7,8),(7,9)):test[row][col]=2
+ expected=[row[:] for row in test]
+ for top,bottom,left,right in ((1,3,3,5),(6,7,8,9)):
+  for row in range(top-1,bottom+2):
+   for col in range(left-1,right+2):
+    if expected[row][col]==8:expected[row][col]=3 if row in (top-1,bottom+1) or col in (left-1,right+1) else 4
+ assert program(test)==expected
