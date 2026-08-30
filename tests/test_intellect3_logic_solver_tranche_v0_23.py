@@ -29,3 +29,11 @@ def test_arc_fills_solid_rectangle_interiors_with_eight() -> None:
  program=synthesize_arc([(source,target)])
  test=[[0,0,0,0,0],[0,3,3,3,0],[0,3,3,3,0],[0,3,3,3,0],[0,0,0,0,0]]
  assert program(test)==[[0,0,0,0,0],[0,3,3,3,0],[0,3,8,3,0],[0,3,3,3,0],[0,0,0,0,0]]
+
+def test_arc_extracts_unique_horizontally_symmetric_component() -> None:
+ pairs=[(
+  [[0,2,2,0,0,0,0],[0,0,2,2,0,4,4],[0,0,0,0,0,4,4],[0,0,0,0,0,0,0]],
+  [[4,4],[4,4]],
+ )]
+ test=[[0,3,3,0,0,0],[0,0,3,3,0,5],[0,0,0,0,5,5],[0,6,0,6,0,0],[0,6,6,6,0,0]]
+ assert synthesize_arc(pairs)(test)==[[6,0,6],[6,6,6]]
