@@ -1151,6 +1151,39 @@ def _alternate_diagonal_runs(grid: Grid, fill: int) -> Grid:
     return result
 
 
+def _grow_triangles_from_left_bar(grid: Grid, upper: int, lower: int) -> Grid:
+    background = _background(grid)
+    foreground = [
+        (row, col)
+        for row, values in enumerate(grid)
+        for col, value in enumerate(values)
+        if value != background
+    ]
+    rows = {row for row, _ in foreground}
+    colors = {grid[row][col] for row, col in foreground}
+    if len(rows) != 1 or len(colors) != 1 or upper == lower or upper in colors or lower in colors:
+        raise SolverError("ARC triangular bar palette or geometry mismatch")
+    bar_row = next(iter(rows))
+    cols = sorted(col for _, col in foreground)
+    if len(cols) < 2 or cols != list(range(len(cols))):
+        raise SolverError("ARC triangular seed is not a left-anchored bar")
+    bar_length = len(cols)
+    if bar_length + bar_row > len(grid[0]):
+        raise SolverError("ARC upper triangle exceeds the grid")
+    result = _copy(grid)
+    for row in range(bar_row):
+        length = bar_length + bar_row - row
+        for col in range(length):
+            result[row][col] = upper
+    for distance in range(1, bar_length):
+        row = bar_row + distance
+        if row >= len(grid):
+            break
+        for col in range(bar_length - distance):
+            result[row][col] = lower
+    return result
+
+
 def _fill_rectangle_interiors(grid: Grid) -> Grid:
     result = _copy(grid)
     changed = False
@@ -1224,6 +1257,12 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases += [
         lambda g, f=fill: _alternate_diagonal_runs(g, f)
         for fill in added_colors
+    ]
+    bases += [
+        lambda g, u=upper, l=lower: _grow_triangles_from_left_bar(g, u, l)
+        for upper in added_colors
+        for lower in added_colors
+        if upper != lower
     ]
     bases += [
         lambda g, small=small_fill, large=large_fill: _color_extreme_background_regions(g, small, large)

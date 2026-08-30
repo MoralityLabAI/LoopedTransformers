@@ -289,3 +289,17 @@ def test_arc_recolors_alternating_cells_on_diagonal_runs() -> None:
  expected=[row[:] for row in test]
  for row,col in ((1,4),(3,2),(3,5),(5,3)):expected[row][col]=4
  assert program(test)==expected
+
+def test_arc_grows_opposed_triangles_from_left_bar() -> None:
+ source=[[0]*8 for _ in range(7)]
+ source[3][:3]=[2,2,2]
+ target=[row[:] for row in source]
+ for row in range(3):target[row][:6-row]=[3]*(6-row)
+ target[4][:2]=[1,1];target[5][0]=1
+ program=synthesize_arc([(source,target)])
+ test=[[0]*9 for _ in range(8)]
+ test[2][:4]=[6]*4
+ expected=[row[:] for row in test]
+ expected[0][:6]=[3]*6;expected[1][:5]=[3]*5
+ expected[3][:3]=[1]*3;expected[4][:2]=[1]*2;expected[5][0]=1
+ assert program(test)==expected
