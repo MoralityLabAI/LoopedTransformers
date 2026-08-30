@@ -1,0 +1,62 @@
+{
+  "schema": "intellect3-logic-futoshiki-source-audit-v0.1",
+  "audited_on": "2026-08-30",
+  "task": "futoshiki",
+  "official_generator": {
+    "path": ".venv/intellect3-cache/logic-env-36de2d0/logic_env/games/tasks/futoshiki/scripts/futoshiki_generator.py",
+    "sha256": "d1ad0802fa6f3a0dfeaed7c0c0efce0bf53e76c8f222f6e2d834f772f5bbca67"
+  },
+  "official_verifier": {
+    "path": ".venv/intellect3-cache/logic-env-36de2d0/logic_env/games/tasks/futoshiki/scripts/futoshiki_verifier.py",
+    "sha256": "bce9bbc67cbdbc085c6d05eb6c7d555d334d618a5ec3ce590d77fdf20a9b2f77"
+  },
+  "question_only_solver": {
+    "path": "research_gym/benchmarks/intellect3_logic_solver_tranche_v0_7.py",
+    "sha256": "11f31f1b0671cfc58e27f552a573779cea01464aeb6b6de91a3474f3a49e1a56",
+    "method": "complete depth-first Latin-square CSP search with visible givens and inequalities"
+  },
+  "heldout_receipt": {
+    "path": "data/benchmarks/intellect3_logic_solver_tranche_v0_7.json",
+    "sha256": "2b959e1f51efdac8888d2e29ae4bc52d99572fa9f79b8901c1a989b3514f7e75",
+    "rows": 143,
+    "correct": 30,
+    "official_reward": 0.2097902097902098,
+    "no_completion_refusals": 113
+  },
+  "satisfiability_audit": {
+    "path": "data/audits/intellect3_logic_futoshiki_satisfiability.json",
+    "sha256": "431b3439ac5eada8bb5f6ecf45d62c6963814cfc39eecdf8ba512fa2467b4448",
+    "tool": "research_gym/scripts/audit_intellect3_logic_futoshiki_satisfiability.py",
+    "tool_sha256": "48e8ad7b2c958870ae06fd53001dad004751e916b628a8fd7f34f6191e9594fa",
+    "satisfiable_rows": 30,
+    "unsatisfiable_rows": 113,
+    "unexpected_errors": 0
+  },
+  "source_proof": [
+    "generate_valid_grid constructs a Latin grid independently of all later inequality choices.",
+    "generate_inequality_constraints samples adjacent coordinate pairs and assigns each sign with an unconditional random choice; it never consults the generated grid or checks whether any Latin completion satisfies the signs and givens.",
+    "The verifier nevertheless requires every random inequality, every visible given, and all Latin row/column conditions simultaneously.",
+    "A question-only exhaustive audit finds exactly 30 satisfiable prompts and 113 unsatisfiable prompts; these counts exactly equal the immutable receipt's 30 accepted responses and 113 no-completion refusals.",
+    "An unsatisfiable prompt has no output grid that the verifier can accept, so the 113 rows are source-proven verifier-unsatisfiable rather than unsolved puzzles."
+  ],
+  "adjusted_evidence": {
+    "provably_scorable_rows": 30,
+    "correct_on_provably_scorable_rows": 30,
+    "scorable_reward": 1.0,
+    "verifier_unsatisfiable_rows": 113,
+    "source_contradictions": 113
+  },
+  "checks": {
+    "target_specific_exception_added_to_policy": false,
+    "policy_changed_after_evaluation": false,
+    "hidden_answer_used_by_satisfiability_audit": false,
+    "official_raw_gate_rewritten": false,
+    "contradictions_source_proven": true,
+    "anomaly_adjusted_task_mastery_supported": true
+  },
+  "claim_boundary": [
+    "The immutable official receipt remains 30/143 and failed.",
+    "The adjustment excludes only prompts for which no verifier-acceptable grid exists.",
+    "No source-index lookup, generated answer grid, or hidden metadata is used by the solver."
+  ]
+}
