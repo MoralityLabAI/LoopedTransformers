@@ -2859,6 +2859,15 @@ def _isolate_unique_color_singleton_with_two_frame(grid: Grid) -> Grid:
     return result
 
 
+def _crop_and_flip_horizontal(grid: Grid) -> Grid:
+    if 0 not in {value for row in grid for value in row}:
+        raise SolverError("ARC cropped reflection requires a zero canvas")
+    cropped = _crop(grid, background=0)
+    if len(cropped) == len(grid) and len(cropped[0]) == len(grid[0]):
+        raise SolverError("ARC cropped reflection has no removable canvas")
+    return _flip_h(cropped)
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -4286,6 +4295,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _mirror_tile_to_double_dimensions)
     bases.insert(0, _draw_lines_between_matching_boundary_markers)
     bases.insert(0, _isolate_unique_color_singleton_with_two_frame)
+    bases.insert(0, _crop_and_flip_horizontal)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:

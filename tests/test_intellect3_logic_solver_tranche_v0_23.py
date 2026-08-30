@@ -1346,3 +1346,14 @@ def test_arc_isolates_the_unique_color_singleton_in_a_two_frame() -> None:
  for row in range(5,8):
   for col in range(4,7): wanted[row][col]=9 if (row,col)==(6,5) else 2
  assert program(transfer)==wanted
+
+def test_arc_crops_a_panel_and_flips_it_horizontally() -> None:
+ source=[[0]*10 for _ in range(8)]
+ panel=[[4,4,4,4,4],[4,1,1,4,4],[4,4,1,1,4],[4,4,1,4,4]]
+ for row,values in enumerate(panel,2): source[row][3:8]=values
+ expected=[list(reversed(row)) for row in panel]
+ program=synthesize_arc([(source,expected)])
+ transfer=[[0]*12 for _ in range(10)]
+ transfer_panel=[[1,1,1,8,1,1],[1,1,1,1,8,8],[8,8,8,1,1,1],[1,1,8,8,8,1]]
+ for row,values in enumerate(transfer_panel,4): transfer[row][2:8]=values
+ assert program(transfer)==[list(reversed(row)) for row in transfer_panel]
