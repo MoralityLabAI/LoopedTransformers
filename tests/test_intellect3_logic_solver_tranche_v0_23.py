@@ -95,3 +95,10 @@ def test_arc_summarizes_zero_separated_monochrome_panels() -> None:
  program=synthesize_arc([(source,target)])
  test=[[6,0,0,7,7,0,8],[6,6,0,0,7,0,8],[0,0,0,0,0,0,0],[1,1,0,2,0,0,3],[0,1,0,2,2,0,3]]
  assert program(test)==[[6,7,8],[1,2,3]]
+
+def test_arc_mirrors_uniform_top_prefix_to_bottom() -> None:
+ source=[[2,2,2],[3,3,3],[0,0,0],[0,0,0],[0,0,0],[0,0,0]]
+ target=[[2,2,2],[3,3,3],[0,0,0],[0,0,0],[3,3,3],[2,2,2]]
+ program=synthesize_arc([(source,target)])
+ test=[[4,4],[5,5],[6,6],[0,0],[0,0],[0,0],[0,0],[0,0]]
+ assert program(test)==[[4,4],[5,5],[6,6],[0,0],[0,0],[6,6],[5,5],[4,4]]
