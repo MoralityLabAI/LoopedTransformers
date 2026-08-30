@@ -939,3 +939,23 @@ def test_arc_slides_a_stemmed_rectangle_to_its_reference() -> None:
  expected[5][11:14]=[8]*3;expected[6][11:14]=[8]*3
  for row in range(4,7):expected[row][6:9]=[7]*3
  assert program(transfer)==expected
+
+def test_arc_frames_color_two_dominoes_with_three() -> None:
+ source=[[0]*12 for _ in range(10)]
+ for row,col in ((2,4),(3,4),(0,8),(0,9),(7,0),(8,0),(6,6)):source[row][col]=2
+ target=[row[:] for row in source]
+ for cells in (((2,4),(3,4)),((0,8),(0,9)),((7,0),(8,0))):
+  rows,cols=zip(*cells);top,bottom=min(rows)-1,max(rows)+1;left,right=min(cols)-1,max(cols)+1
+  for row in range(max(0,top),min(9,bottom)+1):
+   for col in range(max(0,left),min(11,right)+1):
+    if (row in (top,bottom) or col in (left,right)) and target[row][col]==0:target[row][col]=3
+ program=synthesize_arc([(source,target)])
+ transfer=[[0]*15 for _ in range(12)]
+ for row,col in ((4,7),(4,8),(9,13),(10,13),(1,1),(3,3)):transfer[row][col]=2
+ expected=[row[:] for row in transfer]
+ for cells in (((4,7),(4,8)),((9,13),(10,13))):
+  rows,cols=zip(*cells);top,bottom=min(rows)-1,max(rows)+1;left,right=min(cols)-1,max(cols)+1
+  for row in range(max(0,top),min(11,bottom)+1):
+   for col in range(max(0,left),min(14,right)+1):
+    if (row in (top,bottom) or col in (left,right)) and expected[row][col]==0:expected[row][col]=3
+ assert program(transfer)==expected

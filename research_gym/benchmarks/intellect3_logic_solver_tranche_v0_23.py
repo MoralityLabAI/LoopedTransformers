@@ -1990,6 +1990,33 @@ def _slide_stemmed_rectangle_to_reference(grid: Grid) -> Grid:
 _slide_stemmed_rectangle_to_reference._preserve_colors = True  # type: ignore[attr-defined]
 
 
+def _frame_color_two_dominoes_with_three(grid: Grid) -> Grid:
+    background = _background(grid)
+    if {cell for row in grid for cell in row if cell != background} != {2}:
+        raise SolverError("ARC domino framing requires only color-two signals")
+    dominoes = [cells for color, cells in _components(grid) if color == 2 and len(cells) == 2]
+    if not dominoes or any(
+        abs(cells[0][0] - cells[1][0]) + abs(cells[0][1] - cells[1][1]) != 1
+        for cells in dominoes
+    ):
+        raise SolverError("ARC color-two dominoes are absent or malformed")
+    result = _copy(grid)
+    height, width = len(grid), len(grid[0])
+    for cells in dominoes:
+        rows, cols = zip(*cells)
+        top, bottom = min(rows) - 1, max(rows) + 1
+        left, right = min(cols) - 1, max(cols) + 1
+        for row in range(max(0, top), min(height - 1, bottom) + 1):
+            for col in range(max(0, left), min(width - 1, right) + 1):
+                if row in (top, bottom) or col in (left, right):
+                    if result[row][col] == background:
+                        result[row][col] = 3
+    return result
+
+
+_frame_color_two_dominoes_with_three._preserve_colors = True  # type: ignore[attr-defined]
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -3388,6 +3415,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _crop_guided_rectangle_and_project_markers_to_matching_edge)
     bases.insert(0, _recolor_every_third_checker_column)
     bases.insert(0, _slide_stemmed_rectangle_to_reference)
+    bases.insert(0, _frame_color_two_dominoes_with_three)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:
