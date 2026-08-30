@@ -3983,6 +3983,15 @@ def _mark_full_line_crossing_neighborhood_with_four(grid: Grid) -> Grid:
     return result
 
 
+def _interleave_two_uniform_rows_as_checkerboard(grid: Grid) -> Grid:
+    if len(grid) != 2 or not grid[0] or len(grid[0]) != len(grid[1]):
+        raise SolverError("ARC row checkerboard requires two equal-width rows")
+    if len(set(grid[0])) != 1 or len(set(grid[1])) != 1 or grid[0][0] == grid[1][0]:
+        raise SolverError("ARC row checkerboard requires two distinct uniform colors")
+    colors = (grid[0][0], grid[1][0])
+    return [[colors[(row + col) % 2] for col in range(len(grid[0]))] for row in range(2)]
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -5499,6 +5508,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _draw_two_step_zigzag_rays_from_eight)
     bases.insert(0, _decode_monochrome_color_as_five_glyph)
     bases.insert(0, _mark_full_line_crossing_neighborhood_with_four)
+    bases.insert(0, _interleave_two_uniform_rows_as_checkerboard)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:

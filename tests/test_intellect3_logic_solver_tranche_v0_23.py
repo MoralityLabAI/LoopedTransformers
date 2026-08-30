@@ -1933,3 +1933,10 @@ def test_arc_marks_a_full_line_crossing_neighborhood_with_four() -> None:
   for col in range(7,10): wanted[row][col]=4
  wanted[6][8]=5
  assert program(transfer)==wanted
+
+def test_arc_interleaves_two_uniform_rows_as_a_checkerboard() -> None:
+ source=[[3]*6,[9]*6]
+ expected=[[3,9,3,9,3,9],[9,3,9,3,9,3]]
+ program=synthesize_arc([(source,expected)])
+ transfer=[[6]*8,[2]*8]
+ assert program(transfer)==[[6,2,6,2,6,2,6,2],[2,6,2,6,2,6,2,6]]
