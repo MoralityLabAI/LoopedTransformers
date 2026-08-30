@@ -893,3 +893,21 @@ def test_arc_repairs_large_grids_from_vertical_periodicity() -> None:
  for row in range(3,12):
   for col in range(6,14):transfer[row][col]=0
  assert program(transfer)==expected
+
+def test_arc_crops_guides_and_projects_markers_to_the_matching_edge() -> None:
+ source=[[0]*11 for _ in range(9)]
+ for col in range(11):source[1][col]=3;source[7][col]=6
+ for row in range(9):source[row][2]=4;source[row][9]=8
+ source[3][5]=6;source[5][7]=6
+ target=[row[2:10] for row in source[1:8]]
+ for row,col in ((2,3),(4,5)):
+  for target_row in range(row,6):target[target_row][col]=6
+ program=synthesize_arc([(source,target)])
+ transfer=[[0]*12 for _ in range(10)]
+ for col in range(12):transfer[2][col]=1;transfer[8][col]=7
+ for row in range(10):transfer[row][1]=5;transfer[row][10]=2
+ transfer[4][4]=5;transfer[6][8]=5
+ expected=[row[1:11] for row in transfer[2:9]]
+ for row,col in ((2,3),(4,7)):
+  for target_col in range(1,col+1):expected[row][target_col]=5
+ assert program(transfer)==expected
