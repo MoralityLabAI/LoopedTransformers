@@ -3571,6 +3571,52 @@ def _complete_missing_quarter_turn_copy_with_two(grid: Grid) -> Grid:
     return result
 
 
+def _project_twos_to_adjacent_eight_rails_with_frames(grid: Grid) -> Grid:
+    if {value for row in grid for value in row} != {0, 2, 8}:
+        raise SolverError("ARC rail projection requires colors zero, two, and eight")
+    height, width = len(grid), len(grid[0])
+    horizontal = [row for row in range(height) if all(grid[row][col] == 8 for col in range(width))]
+    vertical = [col for col in range(width) if all(grid[row][col] == 8 for row in range(height))]
+    if bool(horizontal) == bool(vertical):
+        raise SolverError("ARC rail projection requires one rail orientation")
+    rails = horizontal or vertical
+    rail_cells = (
+        {(row, col) for row in horizontal for col in range(width)}
+        if horizontal
+        else {(row, col) for col in vertical for row in range(height)}
+    )
+    if any(grid[row][col] == 8 and (row, col) not in rail_cells for row in range(height) for col in range(width)):
+        raise SolverError("ARC rail projection has stray eights")
+    markers = [(row, col) for row in range(height) for col in range(width) if grid[row][col] == 2]
+    if not markers:
+        raise SolverError("ARC rail projection has no markers")
+    impacts: set[tuple[int, int]] = set()
+    paths: set[tuple[int, int]] = set()
+    for marker_row, marker_col in markers:
+        position = marker_row if horizontal else marker_col
+        lower = [rail for rail in rails if rail < position]
+        upper = [rail for rail in rails if rail > position]
+        targets = ([max(lower)] if lower else []) + ([min(upper)] if upper else [])
+        if not targets:
+            raise SolverError("ARC marker lies on a rail")
+        for target in targets:
+            impact = (target, marker_col) if horizontal else (marker_row, target)
+            impacts.add(impact)
+            if horizontal:
+                paths.update((row, marker_col) for row in range(min(marker_row, target), max(marker_row, target) + 1))
+            else:
+                paths.update((marker_row, col) for col in range(min(marker_col, target), max(marker_col, target) + 1))
+    result = [row[:] for row in grid]
+    for row, col in paths:
+        result[row][col] = 2
+    for center_row, center_col in impacts:
+        for row in range(max(0, center_row - 1), min(height, center_row + 2)):
+            for col in range(max(0, center_col - 1), min(width, center_col + 2)):
+                result[row][col] = 8
+        result[center_row][center_col] = 2
+    return result
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -5074,6 +5120,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _connect_matching_color_pairs_diagonally)
     bases.insert(0, _expand_three_by_three_motif_as_self_mask)
     bases.insert(0, _complete_missing_quarter_turn_copy_with_two)
+    bases.insert(0, _project_twos_to_adjacent_eight_rails_with_frames)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:

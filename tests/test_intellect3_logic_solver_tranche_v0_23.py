@@ -1725,3 +1725,29 @@ def test_arc_completes_the_missing_quarter_turn_copy_with_two() -> None:
  program=synthesize_arc([(source,expected)])
  transfer,wanted=case({(1,3),(1,4),(1,5),(1,6),(2,5),(3,5)},(10,10),2)
  assert program(transfer)==wanted
+
+def test_arc_projects_twos_to_adjacent_eight_rails_with_frames() -> None:
+ source=[[0]*11 for _ in range(12)]
+ for col in range(11): source[5][col]=8
+ source[1][2]=source[9][7]=2
+ expected=[row[:] for row in source]
+ for marker_row,col in [(1,2),(9,7)]:
+  for row in range(min(marker_row,5),max(marker_row,5)+1): expected[row][col]=2
+  for row in range(4,7):
+   for frame_col in range(col-1,col+2): expected[row][frame_col]=8
+  expected[5][col]=2
+ program=synthesize_arc([(source,expected)])
+ transfer=[[0]*16 for _ in range(13)]
+ for row in range(13): transfer[row][3]=transfer[row][12]=8
+ for row,col in [(2,0),(6,8),(10,15)]: transfer[row][col]=2
+ wanted=[row[:] for row in transfer];impacts=[];paths=set()
+ for row,col,targets in [(2,0,(3,)),(6,8,(3,12)),(10,15,(12,))]:
+  for target in targets:
+   impacts.append((row,target))
+   paths.update((row,path_col) for path_col in range(min(col,target),max(col,target)+1))
+ for row,col in paths: wanted[row][col]=2
+ for row,target in impacts:
+   for frame_row in range(row-1,row+2):
+    for frame_col in range(target-1,target+2): wanted[frame_row][frame_col]=8
+   wanted[row][target]=2
+ assert program(transfer)==wanted
