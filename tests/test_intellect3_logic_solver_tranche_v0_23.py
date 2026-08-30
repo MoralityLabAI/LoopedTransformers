@@ -1489,3 +1489,24 @@ def test_arc_extends_each_periodic_cross_axis_with_its_own_phase() -> None:
  for col in range(20): wanted[6][col]=cycle[(col-5)%4]
  for row in range(20): wanted[row][6]=cycle[(row-5)%4]
  assert program(transfer)==wanted
+
+def test_arc_connects_all_collinear_one_markers_with_eight() -> None:
+ source=[[0]*11 for _ in range(10)]
+ for row,col in [(0,4),(2,4),(2,8),(6,1),(6,7),(9,4),(8,9)]: source[row][col]=1
+ expected=[row[:] for row in source]
+ for row,left,right in [(2,4,8),(6,1,7)]:
+  for col in range(left,right+1):
+   if expected[row][col]==0: expected[row][col]=8
+ for col,top,bottom in [(4,0,9)]:
+  for row in range(top,bottom+1):
+   if expected[row][col]==0: expected[row][col]=8
+ program=synthesize_arc([(source,expected)])
+ transfer=[[0]*15 for _ in range(12)]
+ for row,col in [(0,2),(0,6),(0,11),(3,4),(5,4),(9,4),(11,4),(8,1),(8,13)]: transfer[row][col]=1
+ wanted=[row[:] for row in transfer]
+ for row,left,right in [(0,2,11),(8,1,13)]:
+  for col in range(left,right+1):
+   if wanted[row][col]==0: wanted[row][col]=8
+ for row in range(3,12):
+  if wanted[row][4]==0: wanted[row][4]=8
+ assert program(transfer)==wanted

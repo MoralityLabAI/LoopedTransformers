@@ -3122,6 +3122,30 @@ def _extend_periodic_cross_sequences(grid: Grid) -> Grid:
     return result
 
 
+def _connect_collinear_one_markers_with_eight(grid: Grid) -> Grid:
+    if {value for row in grid for value in row} != {0, 1}:
+        raise SolverError("ARC collinear marker connector requires colors zero and one")
+    result = [row[:] for row in grid]
+    connected = False
+    for row, values in enumerate(grid):
+        columns = [col for col, value in enumerate(values) if value == 1]
+        if len(columns) >= 2:
+            connected = True
+            for col in range(min(columns), max(columns) + 1):
+                if result[row][col] == 0:
+                    result[row][col] = 8
+    for col in range(len(grid[0])):
+        rows = [row for row in range(len(grid)) if grid[row][col] == 1]
+        if len(rows) >= 2:
+            connected = True
+            for row in range(min(rows), max(rows) + 1):
+                if result[row][col] == 0:
+                    result[row][col] = 8
+    if not connected:
+        raise SolverError("ARC grid has no collinear one markers")
+    return result
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -4564,6 +4588,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _connect_aligned_color_pairs_vertical_over_horizontal)
     bases.insert(0, _extract_two_frame_interiors_as_three)
     bases.insert(0, _extend_periodic_cross_sequences)
+    bases.insert(0, _connect_collinear_one_markers_with_eight)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:
