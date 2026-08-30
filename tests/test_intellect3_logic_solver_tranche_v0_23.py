@@ -1,5 +1,6 @@
 from research_gym.benchmarks.intellect3_logic_solver_tranche_v0_23 import (
  SolverError,
+ _decorate_opposite_color_corner_markers,
  _propagate_reflected_shape_tiles,
  parse_arc_question,
  synthesize_arc,
@@ -1109,3 +1110,15 @@ def test_arc_fills_interiors_of_four_corner_rectangles_with_two() -> None:
  for row in range(6,8):
   for col in range(1,3): wanted[row][col]=2
  assert program(transfer)==wanted
+
+def test_arc_decorates_opposite_color_corner_markers_and_connects_them() -> None:
+ source=[[0]*14 for _ in range(14)]
+ for row,col,color in [(2,1,2),(2,6,3),(8,1,3),(8,6,2)]: source[row][col]=color
+ expected=_decorate_opposite_color_corner_markers(source)
+ program=synthesize_arc([(source,expected)])
+ transfer=[[0]*18 for _ in range(17)]
+ for row,col,color in [(4,2,4),(4,12,1),(15,2,1),(15,12,4)]: transfer[row][col]=color
+ wanted=_decorate_opposite_color_corner_markers(transfer)
+ assert program(transfer)==wanted
+ assert [wanted[4][col] for col in range(4,11)]==[5,0,5,0,5,0,5]
+ assert [wanted[row][2] for row in range(6,14)]==[5,0,5,0,0,5,0,5]

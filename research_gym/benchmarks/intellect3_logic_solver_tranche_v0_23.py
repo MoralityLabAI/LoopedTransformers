@@ -2320,6 +2320,65 @@ def _fill_interiors_of_four_corner_rectangles(grid: Grid) -> Grid:
     return result
 
 
+def _decorate_opposite_color_corner_markers(grid: Grid) -> Grid:
+    background = _background(grid)
+    cells = [
+        (row, col, value)
+        for row, values in enumerate(grid)
+        for col, value in enumerate(values)
+        if value != background
+    ]
+    colors = Counter(value for _, _, value in cells)
+    if len(cells) != 4 or len(colors) != 2 or set(colors.values()) != {2}:
+        raise SolverError("ARC opposite-color corner markers are absent")
+    marker_rows = sorted({row for row, _, _ in cells})
+    marker_cols = sorted({col for _, col, _ in cells})
+    if len(marker_rows) != 2 or len(marker_cols) != 2:
+        raise SolverError("ARC markers do not form four rectangle corners")
+    top, bottom = marker_rows
+    left, right = marker_cols
+    by_position = {(row, col): value for row, col, value in cells}
+    if set(by_position) != {(top, left), (top, right), (bottom, left), (bottom, right)}:
+        raise SolverError("ARC marker rectangle is incomplete")
+    if (
+        by_position[top, left] != by_position[bottom, right]
+        or by_position[top, right] != by_position[bottom, left]
+        or by_position[top, left] == by_position[top, right]
+    ):
+        raise SolverError("ARC marker colors are not diagonally paired")
+    if top < 1 or left < 1 or bottom + 1 >= len(grid) or right + 1 >= len(grid[0]):
+        raise SolverError("ARC marker badges do not fit inside the grid")
+    if bottom - top < 4 or right - left < 4:
+        raise SolverError("ARC marker badges overlap")
+
+    color_a, color_b = colors
+    other = {color_a: color_b, color_b: color_a}
+    result = [row[:] for row in grid]
+    for row, col, value in cells:
+        for target_row in range(row - 1, row + 2):
+            for target_col in range(col - 1, col + 2):
+                result[target_row][target_col] = value if (target_row, target_col) == (row, col) else other[value]
+
+    def connect(axis: str, fixed: int, start: int, end: int) -> None:
+        gap_start, gap_end = start + 2, end - 2
+        gap_size = gap_end - gap_start + 1
+        if gap_size <= 0:
+            return
+        for offset in range(0, (gap_size + 1) // 2, 2):
+            positions = {gap_start + offset, gap_end - offset}
+            for position in positions:
+                row, col = (fixed, position) if axis == "horizontal" else (position, fixed)
+                if result[row][col] != background:
+                    raise SolverError("ARC badge connector is obstructed")
+                result[row][col] = 5
+
+    for row in marker_rows:
+        connect("horizontal", row, left, right)
+    for col in marker_cols:
+        connect("vertical", col, top, bottom)
+    return result
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -3731,6 +3790,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _recolor_singleton_twos_to_one)
     bases.insert(0, _compress_ragged_bands_to_ordered_palette)
     bases.insert(0, _fill_interiors_of_four_corner_rectangles)
+    bases.insert(0, _decorate_opposite_color_corner_markers)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:
