@@ -1580,6 +1580,42 @@ def _extract_recolored_corner_box(grid: Grid) -> Grid:
     return result
 
 
+def _connect_directed_markers(
+    grid: Grid, row_marker: int, column_marker: int, fill: int
+) -> Grid:
+    values = {value for row in grid for value in row}
+    background = 0 if 0 in values else _background(grid)
+    if len({background, row_marker, column_marker, fill}) != 4:
+        raise SolverError("ARC directed connector palette mismatch")
+    row_cells = [
+        (row, col)
+        for row, row_values in enumerate(grid)
+        for col, value in enumerate(row_values)
+        if value == row_marker
+    ]
+    column_cells = [
+        (row, col)
+        for row, row_values in enumerate(grid)
+        for col, value in enumerate(row_values)
+        if value == column_marker
+    ]
+    foreground = [
+        value for row in grid for value in row if value != background
+    ]
+    if len(row_cells) != 1 or len(column_cells) != 1 or len(foreground) != 2:
+        raise SolverError("ARC directed connector requires two singleton markers")
+    row, row_col = row_cells[0]
+    column_row, col = column_cells[0]
+    result = _copy(grid)
+    for current_col in range(min(row_col, col), max(row_col, col) + 1):
+        if result[row][current_col] == background:
+            result[row][current_col] = fill
+    for current_row in range(min(column_row, row), max(column_row, row) + 1):
+        if result[current_row][col] == background:
+            result[current_row][col] = fill
+    return result
+
+
 def _fill_rectangle_interiors(grid: Grid) -> Grid:
     result = _copy(grid)
     changed = False
@@ -1642,6 +1678,13 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
         for seed_color in source_colors
     ]
     bases += [lambda g, f=fill: _fill_three_row_weave(g, f) for fill in added_colors]
+    bases += [
+        lambda g, r=row_marker, c=column_marker, f=fill: _connect_directed_markers(g, r, c, f)
+        for row_marker in source_colors
+        for column_marker in source_colors
+        for fill in added_colors
+        if row_marker != column_marker
+    ]
     bases += [
         lambda g, f=fill: _mark_max_background_rows_and_columns(g, f)
         for fill in added_colors

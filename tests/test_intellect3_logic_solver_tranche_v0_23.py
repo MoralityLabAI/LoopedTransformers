@@ -413,3 +413,17 @@ def test_arc_extracts_and_recolors_four_corner_box_interior() -> None:
  for row,col in ((0,2),(0,10),(8,2),(8,10)):test[row][col]=6
  for row,col in ((1,4),(2,3),(4,7),(6,9),(7,5)):test[row][col]=8
  assert program(test)==[[6 if value else 0 for value in row[3:10]] for row in test[1:8]]
+
+def test_arc_connects_directed_markers_with_orthogonal_path() -> None:
+ source=[[0]*12 for _ in range(9)]
+ source[2][1]=8;source[7][10]=2
+ target=[row[:] for row in source]
+ for row in range(3,8):target[row][1]=4
+ for col in range(1,10):target[7][col]=4
+ program=synthesize_arc([(source,target)])
+ test=[[0]*10 for _ in range(10)]
+ test[1][8]=2;test[8][2]=8
+ expected=[row[:] for row in test]
+ for col in range(2,8):expected[1][col]=4
+ for row in range(1,8):expected[row][2]=4
+ assert program(test)==expected
