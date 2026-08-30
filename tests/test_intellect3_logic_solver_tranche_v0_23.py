@@ -779,3 +779,17 @@ def test_arc_advances_a_framed_marker_along_its_dotted_line() -> None:
   for col in range(2,5):
    if (row,col)!=(6,3):expected[row][col]=4
  assert program(transfer)==expected
+
+def test_arc_overlays_halves_across_a_vertical_divider() -> None:
+ source=[[0]*9 for _ in range(6)]
+ for row in range(6):source[row][4]=5
+ source[1][1]=2;source[2][3]=3;source[1][5]=4;source[3][8]=6
+ target=[[0]*4 for _ in range(6)]
+ target[1][1]=2;target[2][3]=3;target[1][3]=4;target[3][0]=6
+ program=synthesize_arc([(source,target)])
+ transfer=[[8]*7 for _ in range(5)]
+ for row in range(5):transfer[row][3]=9
+ transfer[0][0]=1;transfer[2][2]=4;transfer[1][4]=6;transfer[4][6]=2
+ expected=[[8]*3 for _ in range(5)]
+ expected[0][0]=1;expected[2][2]=4;expected[1][2]=6;expected[4][0]=2
+ assert program(transfer)==expected
