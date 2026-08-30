@@ -349,3 +349,14 @@ def test_arc_summarizes_and_mirrors_uniform_panel_lattice() -> None:
   if panel_row:test.append([8]*7)
   for _ in range(3):test.append([value for index,color in enumerate(colors) for value in (([8] if index else [])+[color]*3)])
  assert program(test)==[row[::-1] for row in test_colors]
+
+def test_arc_outputs_columns_for_tied_largest_components() -> None:
+ source=[[0]*10 for _ in range(8)]
+ for row,col in ((1,1),(2,1),(2,2),(3,1),(1,5),(1,6),(2,6),(3,6),(5,8),(6,8),(6,9)):source[row][col]=2 if col<4 else 4 if col<8 else 7
+ target=[[2,4] for _ in range(4)]
+ program=synthesize_arc([(source,target)])
+ test=[[0]*11 for _ in range(9)]
+ objects=((5,((1,1),(2,0),(2,1),(2,2),(3,1))), (3,((0,5),(1,5),(2,5),(3,5),(4,5))), (8,((5,8),(5,9),(6,9),(7,9),(7,10))), (6,((7,3),(8,3))))
+ for color,cells in objects:
+  for row,col in cells:test[row][col]=color
+ assert program(test)==[[5,3,8] for _ in range(5)]
