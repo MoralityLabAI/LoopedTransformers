@@ -1413,6 +1413,77 @@ def _extend_l_triomino_missing_corners(grid: Grid) -> Grid:
     return result
 
 
+def _recolor_shape_matching_framed_exemplar(grid: Grid) -> Grid:
+    values = {value for row in grid for value in row}
+    background = 0 if 0 in values else _background(grid)
+    seen: set[tuple[int, int]] = set()
+    objects: list[tuple[int, list[tuple[int, int]]]] = []
+    for start_row, row_values in enumerate(grid):
+        for start_col, color in enumerate(row_values):
+            if color == background or (start_row, start_col) in seen:
+                continue
+            queue = deque([(start_row, start_col)])
+            seen.add((start_row, start_col))
+            cells: list[tuple[int, int]] = []
+            while queue:
+                row, col = queue.popleft()
+                cells.append((row, col))
+                for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    nr, nc = row + dr, col + dc
+                    if (
+                        0 <= nr < len(grid)
+                        and 0 <= nc < len(grid[0])
+                        and grid[nr][nc] == color
+                        and (nr, nc) not in seen
+                    ):
+                        seen.add((nr, nc))
+                        queue.append((nr, nc))
+            objects.append((color, cells))
+    frames: list[tuple[int, int, int, int, int, list[tuple[int, int]]]] = []
+    for color, cells in objects:
+        rows, cols = zip(*cells)
+        top, bottom, left, right = min(rows), max(rows), min(cols), max(cols)
+        expected = {
+            (row, right) for row in range(top, bottom + 1)
+        } | {
+            (bottom, col) for col in range(left, right + 1)
+        }
+        if top == 0 and left == 0 and bottom - top == right - left and bottom - top >= 2 and set(cells) == expected:
+            frames.append((color, top, bottom, left, right, cells))
+    if len(frames) != 1:
+        raise SolverError("ARC framed exemplar border is missing or ambiguous")
+    frame_color, top, bottom, left, right, frame_cells = frames[0]
+    exemplars = [
+        (color, cells)
+        for color, cells in objects
+        if cells is not frame_cells
+        and all(top <= row < bottom and left <= col < right for row, col in cells)
+    ]
+    if len(exemplars) != 1:
+        raise SolverError("ARC framed exemplar object is missing or ambiguous")
+    _, exemplar_cells = exemplars[0]
+
+    def normalized(cells: list[tuple[int, int]]) -> frozenset[tuple[int, int]]:
+        min_row = min(row for row, _ in cells)
+        min_col = min(col for _, col in cells)
+        return frozenset((row - min_row, col - min_col) for row, col in cells)
+
+    exemplar_shape = normalized(exemplar_cells)
+    matches = [
+        cells
+        for _, cells in objects
+        if cells is not frame_cells
+        and cells is not exemplar_cells
+        and normalized(cells) == exemplar_shape
+    ]
+    if len(matches) != 1:
+        raise SolverError("ARC exemplar has no unique matching object")
+    result = _copy(grid)
+    for row, col in matches[0]:
+        result[row][col] = frame_color
+    return result
+
+
 def _fill_rectangle_interiors(grid: Grid) -> Grid:
     result = _copy(grid)
     changed = False
@@ -1457,7 +1528,7 @@ def _concat_v(grid: Grid, other: Callable[[Grid], Grid]) -> Grid:
 
 def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     source, target = pair; hi, wi, ho, wo = len(source), len(source[0]), len(target), len(target[0])
-    bases: list[Callable[[Grid], Grid]] = [_fill_rectangle_interiors, _crop_unique_monochrome_frame, _frame_interior, _overlay_separator_quadrants, _summarize_mirrored_uniform_panels, _summarize_zero_separated_panels, _columns_for_largest_components, _extend_l_triomino_missing_corners, _mirror_uniform_top_prefix_to_bottom, _expand_rows_from_two_color_template, _stamp_reference_at_marker_pairs, _complete_learned_three_cell_lines, _tile_colored_pattern_with_mask, _project_two_by_two_seed_outward, _shift_objects_right_with_anchors, _repeat_foreground_band_vertically, _extend_framed_rectangle_to_marker, _extend_marked_rectangle_beams, _framed_center, _region_with_most_markers, _symmetric_component_crop, _copy, _rot90, lambda g: _rot90(_rot90(g)), lambda g: _rot90(_rot90(_rot90(g))), _flip_h, _flip_v, _transpose,
+    bases: list[Callable[[Grid], Grid]] = [_fill_rectangle_interiors, _crop_unique_monochrome_frame, _frame_interior, _overlay_separator_quadrants, _summarize_mirrored_uniform_panels, _summarize_zero_separated_panels, _columns_for_largest_components, _extend_l_triomino_missing_corners, _recolor_shape_matching_framed_exemplar, _mirror_uniform_top_prefix_to_bottom, _expand_rows_from_two_color_template, _stamp_reference_at_marker_pairs, _complete_learned_three_cell_lines, _tile_colored_pattern_with_mask, _project_two_by_two_seed_outward, _shift_objects_right_with_anchors, _repeat_foreground_band_vertically, _extend_framed_rectangle_to_marker, _extend_marked_rectangle_beams, _framed_center, _region_with_most_markers, _symmetric_component_crop, _copy, _rot90, lambda g: _rot90(_rot90(g)), lambda g: _rot90(_rot90(_rot90(g))), _flip_h, _flip_v, _transpose,
         lambda g: _crop(g), lambda g: _crop(g, 0), lambda g: _component_crop(g, "largest"), lambda g: _component_crop(g, "smallest"),
         lambda g: _concat_h(g, _flip_h), lambda g: [left + right for left, right in zip(_flip_h(g), g)], lambda g: _concat_v(g, _flip_v), lambda g: _flip_v(g) + _copy(g)]
     try:

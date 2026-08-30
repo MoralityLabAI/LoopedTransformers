@@ -372,3 +372,19 @@ def test_arc_extends_rays_from_missing_l_triomino_corners() -> None:
  expected=[row[:] for row in test]
  for row,col in ((2,2),(1,1),(0,0),(7,8),(8,9),(9,3)):expected[row][col]=8
  assert program(test)==expected
+
+def test_arc_recolors_shape_matching_framed_exemplar() -> None:
+ source=[[0]*9 for _ in range(8)]
+ source[3][:4]=[5]*4
+ for row in range(4):source[row][3]=5
+ for row,col in ((0,1),(1,0),(1,1),(5,6),(6,5),(6,6),(4,1),(4,2)):source[row][col]=2 if row<2 else 7 if col>4 else 4
+ target=[row[:] for row in source]
+ for row,col in ((5,6),(6,5),(6,6)):target[row][col]=5
+ program=synthesize_arc([(source,target)])
+ test=[[0]*10 for _ in range(10)]
+ test[3][:4]=[6]*4
+ for row in range(4):test[row][3]=6
+ for row,col in ((0,1),(1,0),(1,1),(1,2),(6,6),(7,5),(7,6),(7,7),(5,1),(6,1),(7,1)):test[row][col]=3 if row<2 else 8 if col>4 else 4
+ expected=[row[:] for row in test]
+ for row,col in ((6,6),(7,5),(7,6),(7,7)):expected[row][col]=6
+ assert program(test)==expected
