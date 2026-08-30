@@ -531,3 +531,19 @@ def test_arc_expands_singletons_into_learned_directional_crosses() -> None:
   for dr,dc,color in ((-1,0,1),(1,0,2),(0,-1,3),(0,1,5)):
    if 0<=row+dr<8 and 0<=col+dc<9:expected[row+dr][col+dc]=color
  assert program(test)==expected
+
+def test_arc_completes_rotational_checkerboard_orbits() -> None:
+ source=[[0]*9 for _ in range(8)]
+ full=[[(6 if row in (0,4) and col in (0,4) else 7 if (row,col) in ((0,2),(2,0),(2,4),(4,2)) else 4 if row%2 and col%2 else 9) if (row+col)%2==0 else 0 for col in range(5)] for row in range(5)]
+ target=[row[:] for row in source]
+ for row in range(5):
+  for col in range(5):source[1+row][2+col]=full[row][col];target[1+row][2+col]=full[row][col]
+ for row,col in ((0,4),(2,0),(1,3),(4,2)):source[1+row][2+col]=0
+ program=synthesize_arc([(source,target)])
+ test=[[8]*10 for _ in range(9)]
+ expected=[row[:] for row in test]
+ full_test=[[(2 if row in (0,4) and col in (0,4) else 5 if (row,col) in ((0,2),(2,0),(2,4),(4,2)) else 3 if row%2 and col%2 else 7) if (row+col)%2==0 else 8 for col in range(5)] for row in range(5)]
+ for row in range(5):
+  for col in range(5):test[2+row][1+col]=full_test[row][col];expected[2+row][1+col]=full_test[row][col]
+ for row,col in ((0,0),(1,1),(2,4),(3,1)):test[2+row][1+col]=8
+ assert program(test)==expected
