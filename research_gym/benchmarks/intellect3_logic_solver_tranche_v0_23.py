@@ -349,6 +349,54 @@ def _complete_rotational_checkerboard_tile(grid: Grid) -> Grid:
     return result
 
 
+def _complete_sampled_concentric_square_lattice(grid: Grid) -> Grid:
+    height, width = len(grid), len(grid[0])
+    if height != width or height < 7 or height % 2 == 0:
+        raise SolverError("ARC concentric lattice is not an odd square")
+    background = _background(grid)
+    center = height // 2
+    samples = [
+        (row, col, value)
+        for row, values in enumerate(grid)
+        for col, value in enumerate(values)
+        if value != background
+    ]
+    if not samples or any(row % 2 != center % 2 or col % 2 != center % 2 for row, col, _ in samples):
+        raise SolverError("ARC concentric samples are off the shared lattice")
+    layers: dict[int, dict[str, set[int]]] = {}
+    for row, col, value in samples:
+        row_distance, col_distance = abs(row - center), abs(col - center)
+        distance = max(row_distance, col_distance)
+        if distance == 0:
+            raise SolverError("ARC concentric sample occupies the center")
+        role = "corner" if row_distance == col_distance == distance else "edge"
+        layers.setdefault(distance, {"corner": set(), "edge": set()})[role].add(value)
+    if len(layers) < 2 or any(len(roles["corner"]) != 1 or len(roles["edge"]) > 1 for roles in layers.values()):
+        raise SolverError("ARC concentric layer colors are missing or inconsistent")
+
+    result = _copy(grid)
+    for distance, roles in layers.items():
+        corner_color = next(iter(roles["corner"]))
+        edge_color = next(iter(roles["edge"])) if roles["edge"] else background
+        top, bottom = center - distance, center + distance
+        left, right = center - distance, center + distance
+        if top < 0 or left < 0 or bottom >= height or right >= width:
+            raise SolverError("ARC concentric layer exceeds the grid")
+        for row in range(top, bottom + 1, 2):
+            for col in range(left, right + 1, 2):
+                if row not in (top, bottom) and col not in (left, right):
+                    continue
+                result[row][col] = (
+                    corner_color
+                    if row in (top, bottom) and col in (left, right)
+                    else edge_color
+                )
+    return result
+
+
+_complete_sampled_concentric_square_lattice._preserve_colors = True  # type: ignore[attr-defined]
+
+
 def _framed_center(grid: Grid) -> Grid:
     for row in range(len(grid) - 2):
         for col in range(len(grid[0]) - 2):
@@ -2418,7 +2466,7 @@ def _concat_v(grid: Grid, other: Callable[[Grid], Grid]) -> Grid:
 
 def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     source, target = pair; hi, wi, ho, wo = len(source), len(source[0]), len(target), len(target[0])
-    bases: list[Callable[[Grid], Grid]] = [_bounce_corner_singleton_upward, _extract_cross_completed_dense_rectangle, _stamp_template_objects_at_marker_patterns, _denoise_axis_aligned_color_bands, _complete_rotational_checkerboard_tile, _recover_zero_mask_from_symmetry, _fill_rectangle_interiors, _crop_unique_monochrome_frame, _frame_interior, _overlay_separator_quadrants, _summarize_mirrored_uniform_panels, _summarize_zero_separated_panels, _columns_for_largest_components, _extend_l_triomino_missing_corners, _recolor_shape_matching_framed_exemplar, _connect_aligned_markers_to_two_by_two_hub, _extract_recolored_corner_box, _project_inner_markers_to_opposite_outer_corners, _emit_upward_signal_diagonals, _mirror_uniform_top_prefix_to_bottom, _expand_rows_from_two_color_template, _stamp_reference_at_marker_pairs, _complete_learned_three_cell_lines, _tile_colored_pattern_with_mask, _project_two_by_two_seed_outward, _shift_objects_right_with_anchors, _repeat_foreground_band_vertically, _extend_framed_rectangle_to_marker, _extend_marked_rectangle_beams, _framed_center, _region_with_most_markers, _symmetric_component_crop, _copy, _rot90, lambda g: _rot90(_rot90(g)), lambda g: _rot90(_rot90(_rot90(g))), _flip_h, _flip_v, _transpose,
+    bases: list[Callable[[Grid], Grid]] = [_complete_sampled_concentric_square_lattice, _bounce_corner_singleton_upward, _extract_cross_completed_dense_rectangle, _stamp_template_objects_at_marker_patterns, _denoise_axis_aligned_color_bands, _complete_rotational_checkerboard_tile, _recover_zero_mask_from_symmetry, _fill_rectangle_interiors, _crop_unique_monochrome_frame, _frame_interior, _overlay_separator_quadrants, _summarize_mirrored_uniform_panels, _summarize_zero_separated_panels, _columns_for_largest_components, _extend_l_triomino_missing_corners, _recolor_shape_matching_framed_exemplar, _connect_aligned_markers_to_two_by_two_hub, _extract_recolored_corner_box, _project_inner_markers_to_opposite_outer_corners, _emit_upward_signal_diagonals, _mirror_uniform_top_prefix_to_bottom, _expand_rows_from_two_color_template, _stamp_reference_at_marker_pairs, _complete_learned_three_cell_lines, _tile_colored_pattern_with_mask, _project_two_by_two_seed_outward, _shift_objects_right_with_anchors, _repeat_foreground_band_vertically, _extend_framed_rectangle_to_marker, _extend_marked_rectangle_beams, _framed_center, _region_with_most_markers, _symmetric_component_crop, _copy, _rot90, lambda g: _rot90(_rot90(g)), lambda g: _rot90(_rot90(_rot90(g))), _flip_h, _flip_v, _transpose,
         lambda g: _crop(g), lambda g: _crop(g, 0), lambda g: _component_crop(g, "largest"), lambda g: _component_crop(g, "smallest"),
         lambda g: _concat_h(g, _flip_h), lambda g: [left + right for left, right in zip(_flip_h(g), g)], lambda g: _concat_v(g, _flip_v), lambda g: _flip_v(g) + _copy(g)]
     try:

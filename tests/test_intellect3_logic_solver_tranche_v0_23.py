@@ -619,3 +619,21 @@ def test_arc_bounces_corner_singleton_upward_between_walls() -> None:
   if not 0<=col+direction<5:direction*=-1
   col+=direction;expected[row][col]=2
  assert program(test)==expected
+
+def test_arc_completes_sampled_concentric_square_lattice() -> None:
+ source=[[0]*15 for _ in range(15)]
+ source[1][1]=5;source[1][3]=2;source[3][1]=2;source[3][3]=7
+ target=[row[:] for row in source]
+ for distance,corner,edge in ((6,5,2),(4,7,0)):
+  for row in range(7-distance,8+distance,2):
+   for col in range(7-distance,8+distance,2):
+    if row in (7-distance,7+distance) or col in (7-distance,7+distance):target[row][col]=corner if row in (7-distance,7+distance) and col in (7-distance,7+distance) else edge
+ program=synthesize_arc([(source,target)])
+ test=[[9]*19 for _ in range(19)]
+ test[17][17]=1;test[17][15]=3;test[15][17]=3;test[3][3]=2;test[5][5]=4;test[5][7]=7
+ expected=[row[:] for row in test]
+ for distance,corner,edge in ((8,1,3),(6,2,9),(4,4,7)):
+  for row in range(9-distance,10+distance,2):
+   for col in range(9-distance,10+distance,2):
+    if row in (9-distance,9+distance) or col in (9-distance,9+distance):expected[row][col]=corner if row in (9-distance,9+distance) and col in (9-distance,9+distance) else edge
+ assert program(test)==expected
