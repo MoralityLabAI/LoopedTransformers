@@ -815,6 +815,40 @@ def _solve_ascii_integer_list(payload: str) -> str:
     return "".join(chr(value) for value in values)
 
 
+def _solve_adjacent_caesar(question: str, direction: str, payload: str) -> str:
+    match = re.search(r"(?i)shifting it forward by\s+(\d+)\s+positions", question)
+    if not match:
+        raise SolverError("Cipher adjacent-Caesar shift not found")
+    shift = int(match.group(1))
+    swap = lambda text: "".join(text[index:index + 2][::-1] for index in range(0, len(text), 2))
+    return _caesar(swap(payload), shift) if direction == "encrypt" else swap(_caesar(payload, -shift))
+
+
+def _solve_element_separator(question: str, direction: str, payload: str) -> str:
+    separator = _text_value(question, "Separator", "separator")
+    return separator.join(payload) if direction == "encrypt" else "".join(payload.split(separator))
+
+
+def _solve_substitution_conditional_reverse(question: str, direction: str, payload: str) -> str:
+    shift_even = _number(question, "shift_even")
+    shift_odd = _number(question, "shift_odd")
+    if direction == "encrypt":
+        mapping = _literal_after(question, ("substitution_map", "Substitution Map"))
+        substituted = "".join(mapping.get(char, char) for char in payload)
+        shifted = "".join(
+            _caesar(char, shift_even if index % 2 == 0 else shift_odd)
+            for index, char in enumerate(substituted)
+        )
+        return shifted[::-1]
+    mapping = _literal_after(question, ("inverse_substitution_map", "Inverse Substitution Map"))
+    reversed_text = payload[::-1]
+    unshifted = "".join(
+        _caesar(char, -(shift_even if index % 2 == 0 else shift_odd))
+        for index, char in enumerate(reversed_text)
+    )
+    return "".join(mapping.get(char, char) for char in unshifted)
+
+
 def _solve_four_grid_pairs(question: str, direction: str, payload: str) -> str:
     raw_grids = _literal_after(question, ("grids", "Grids"))
     grids = [ast.literal_eval(value) if isinstance(value, str) else value for value in raw_grids]
@@ -2037,6 +2071,12 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_ascii_integer_list(payload)
     if "method: adjacent_swap" in lower:
         return "".join(payload[index:index + 2][::-1] for index in range(0, len(payload), 2))
+    if "swap adjacent characters" in lower and "shifting it forward by" in lower and "reverse map each letter" in lower:
+        return _solve_adjacent_caesar(question, direction, payload)
+    if "decompose elements of the plaintext string" in lower and "split the ciphertext string by" in lower:
+        return _solve_element_separator(question, direction, payload)
+    if "operation sequence: ['matrix_substitution', 'conditional_shift', 'reverse']" in lower:
+        return _solve_substitution_conditional_reverse(question, direction, payload)
     if "cipher_type: grid_cipher" in lower and "grids:" in lower and "grid4" in lower:
         return _solve_four_grid_pairs(question, direction, payload)
     if "operations:" in lower and "suffix_insert" in lower and "xor_cipher" in lower:

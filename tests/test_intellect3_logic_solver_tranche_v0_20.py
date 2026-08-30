@@ -1623,3 +1623,53 @@ NON ENCRYPTED DATA
 WDVQSYGNZTI
 """
     assert solve_cipher(question) == "```python\n[['DWQVYSNGTZI']]\n```"
+
+
+def test_cipher_composes_adjacent_swap_and_caesar_in_directional_order() -> None:
+    rule = """
+Encryption Steps:
+- Swap adjacent characters.
+- Map each letter to another letter by shifting it forward by 3 positions in the alphabet.
+Decryption Steps:
+- Reverse map each letter by shifting it backward by 3 positions in the alphabet.
+- Swap adjacent characters.
+"""
+    encrypt_question = rule + '\n### Question:\nPlaintext: "SYGBOBNMSVHZKLAP"'
+    decrypt_question = rule + '\n### Question:\nCiphertext: "BVEJERPQYVCKONSD"'
+    assert solve_cipher(encrypt_question) == "```python\n[['BVEJERPQYVCKONSD']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['SYGBOBNMSVHZKLAP']]\n```"
+
+
+def test_cipher_separates_and_rejoins_plaintext_elements() -> None:
+    rule = """
+Preparation:
+- Separator: '-'
+Encryption Steps:
+- Decompose elements of the plaintext string.
+- Use '-' to separate each element.
+Decryption Steps:
+- Split the ciphertext string by '-'.
+- Combine the elements to get the plaintext string.
+"""
+    encrypt_question = rule + '\n### Question:\nPlaintext: "HMVPSG"'
+    decrypt_question = rule + '\n### Question:\nCiphertext: "H-M-V-P-S-G"'
+    assert solve_cipher(encrypt_question) == "```python\n[['H-M-V-P-S-G']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['HMVPSG']]\n```"
+
+
+def test_cipher_reverses_substitution_conditional_shift_pipeline() -> None:
+    rule = """
+Cipher Type: combined_cipher
+Substitution Map:
+- substitution_map: {'A': 'P', 'B': 'Z', 'C': 'E', 'D': 'M', 'E': 'K', 'F': 'W', 'G': 'D', 'H': 'B', 'I': 'R', 'J': 'G', 'K': 'T', 'L': 'Y', 'M': 'H', 'N': 'L', 'O': 'J', 'P': 'F', 'Q': 'N', 'R': 'I', 'S': 'Q', 'T': 'S', 'U': 'X', 'V': 'O', 'W': 'V', 'X': 'A', 'Y': 'C', 'Z': 'U'}
+Inverse Substitution Map:
+- inverse_substitution_map: {'P': 'A', 'Z': 'B', 'E': 'C', 'M': 'D', 'K': 'E', 'W': 'F', 'D': 'G', 'B': 'H', 'R': 'I', 'G': 'J', 'T': 'K', 'Y': 'L', 'H': 'M', 'L': 'N', 'J': 'O', 'F': 'P', 'N': 'Q', 'I': 'R', 'Q': 'S', 'S': 'T', 'X': 'U', 'O': 'V', 'V': 'W', 'A': 'X', 'C': 'Y', 'U': 'Z'}
+Shift Values:
+- shift_even: -5
+- shift_odd: 5
+Operation Sequence: ['matrix_substitution', 'conditional_shift', 'reverse']
+"""
+    encrypt_question = rule + '\n### Question:\nPlaintext: "NYEZOGTFLPXCX"'
+    decrypt_question = rule + '\n### Question:\nCiphertext: "VJVKTBNIEZFHG"'
+    assert solve_cipher(encrypt_question) == "```python\n[['VJVKTBNIEZFHG']]\n```"
+    assert solve_cipher(decrypt_question) == "```python\n[['NYEZOGTFLPXCX']]\n```"
