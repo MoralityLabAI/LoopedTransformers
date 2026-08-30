@@ -3869,6 +3869,31 @@ def _compact_each_column_downward(grid: Grid) -> Grid:
     return result
 
 
+def _remove_eight_neighbor_isolated_cells(grid: Grid) -> Grid:
+    colors = {value for row in grid for value in row}
+    if 0 not in colors or len(colors) != 2:
+        raise SolverError("ARC isolated-cell filter requires one foreground color")
+    foreground_color = next(value for value in colors if value != 0)
+    height, width = len(grid), len(grid[0])
+    foreground = {(row, col) for row in range(height) for col in range(width) if grid[row][col] == foreground_color}
+    retained = {
+        (row, col)
+        for row, col in foreground
+        if any(
+            (row + dr, col + dc) in foreground
+            for dr in (-1, 0, 1)
+            for dc in (-1, 0, 1)
+            if dr or dc
+        )
+    }
+    if not retained or retained == foreground:
+        raise SolverError("ARC isolated-cell filter requires both signal and isolated noise")
+    return [
+        [foreground_color if (row, col) in retained else 0 for col in range(width)]
+        for row in range(height)
+    ]
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -5380,6 +5405,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _propagate_glyph_annotations_from_unique_exemplar)
     bases.insert(0, _recolor_threes_by_nearest_opposite_edge_rails)
     bases.insert(0, _compact_each_column_downward)
+    bases.insert(0, _remove_eight_neighbor_isolated_cells)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:

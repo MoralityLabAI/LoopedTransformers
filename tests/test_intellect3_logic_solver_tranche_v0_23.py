@@ -1858,3 +1858,17 @@ def test_arc_compacts_each_column_downward_preserving_color_order() -> None:
  transfer=[[0,2,0,4,3],[5,0,0,0,0],[0,0,6,0,0],[5,2,0,4,0],[5,0,0,0,0]]
  wanted=[[0,0,0,0,0],[0,0,0,0,0],[5,0,0,0,0],[5,2,0,4,0],[5,2,6,4,3]]
  assert program(transfer)==wanted
+
+def test_arc_removes_eight_neighbor_isolated_foreground_cells() -> None:
+ source=[[0]*11 for _ in range(12)]
+ for row,col in [(0,1),(1,0),(2,4),(3,4),(4,2),(4,3),(5,3),(6,2),(8,5),(9,5),(9,6),(10,4),(2,7),(5,8),(11,1)]: source[row][col]=8
+ expected=[row[:] for row in source]
+ for row,col in [(2,7),(5,8),(11,1)]: expected[row][col]=0
+ program=synthesize_arc([(source,expected)])
+ transfer=[[0]*14 for _ in range(13)]
+ signal={(0,1),(1,0),(1,7),(1,8),(2,8),(3,3),(4,4),(5,5),(7,10),(8,10),(8,11),(11,1),(11,2)}
+ noise={(0,4),(3,12),(6,1),(10,8),(12,13)}
+ for row,col in signal|noise: transfer[row][col]=3
+ wanted=[row[:] for row in transfer]
+ for row,col in noise: wanted[row][col]=0
+ assert program(transfer)==wanted
