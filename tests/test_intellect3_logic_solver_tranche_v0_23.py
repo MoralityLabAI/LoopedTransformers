@@ -7,3 +7,18 @@ def test_arc_balanced_parser() -> None:
 def test_arc_synthesizes_horizontal_flip() -> None:
  pairs=[([[1,2,3]],[[3,2,1]]),([[4,0,5]],[[5,0,4]])]
  assert synthesize_arc(pairs)([[6,7,8]])==[[8,7,6]]
+
+def test_arc_selects_different_center_of_three_by_three_frame() -> None:
+ pairs=[([[4,4,4],[4,2,4],[4,4,4]],[[2]]),([[3,3,3],[3,8,3],[3,3,3]],[[8]])]
+ assert synthesize_arc(pairs)([[1,1,1],[1,6,1],[1,1,1]])==[[6]]
+
+def test_arc_selects_region_with_most_sparse_markers() -> None:
+ pairs=[(
+  [[4,4,0,0],[4,6,0,6],[8,6,1,1],[8,6,1,1]],
+  [[8]],
+ ),(
+  [[3,3,2,2],[3,1,2,1],[8,8,2,1],[8,8,2,1]],
+  [[2]],
+ )]
+ test=[[3,4,2,2],[3,3,2,4],[1,1,2,4],[1,1,2,4]]
+ assert synthesize_arc(pairs)(test)==[[2]]

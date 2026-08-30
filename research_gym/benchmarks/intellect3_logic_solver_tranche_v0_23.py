@@ -90,6 +90,48 @@ def _component_crop(grid: Grid, selector: str) -> Grid:
     return out
 
 
+def _framed_center(grid: Grid) -> Grid:
+    for row in range(len(grid) - 2):
+        for col in range(len(grid[0]) - 2):
+            border = [
+                grid[row + dr][col + dc]
+                for dr in range(3)
+                for dc in range(3)
+                if dr in (0, 2) or dc in (0, 2)
+            ]
+            center = grid[row + 1][col + 1]
+            if len(set(border)) == 1 and border[0] != center:
+                return [[center]]
+    raise SolverError("ARC framed center not found")
+
+
+def _region_with_most_markers(grid: Grid) -> Grid:
+    counts = Counter(cell for row in grid for cell in row)
+    best: tuple[int, int, int] | None = None
+    for marker, marker_count in counts.items():
+        for base, base_count in counts.items():
+            if marker == base or base_count <= marker_count:
+                continue
+            cells = [
+                (row, col)
+                for row, values in enumerate(grid)
+                for col, value in enumerate(values)
+                if value == base
+            ]
+            rows, cols = zip(*cells)
+            contained = sum(
+                grid[row][col] == marker
+                for row in range(min(rows), max(rows) + 1)
+                for col in range(min(cols), max(cols) + 1)
+            )
+            candidate = (contained, -marker_count, base)
+            if contained and (best is None or candidate > best):
+                best = candidate
+    if best is None or best[0] < 2:
+        raise SolverError("ARC marked region not found")
+    return [[best[2]]]
+
+
 def _scale(grid: Grid, row_factor: int, col_factor: int) -> Grid:
     return [[cell for cell in row for _ in range(col_factor)] for row in grid for _ in range(row_factor)]
 
@@ -108,7 +150,7 @@ def _concat_v(grid: Grid, other: Callable[[Grid], Grid]) -> Grid:
 
 def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     source, target = pair; hi, wi, ho, wo = len(source), len(source[0]), len(target), len(target[0])
-    bases: list[Callable[[Grid], Grid]] = [_copy, _rot90, lambda g: _rot90(_rot90(g)), lambda g: _rot90(_rot90(_rot90(g))), _flip_h, _flip_v, _transpose,
+    bases: list[Callable[[Grid], Grid]] = [_framed_center, _region_with_most_markers, _copy, _rot90, lambda g: _rot90(_rot90(g)), lambda g: _rot90(_rot90(_rot90(g))), _flip_h, _flip_v, _transpose,
         lambda g: _crop(g), lambda g: _crop(g, 0), lambda g: _component_crop(g, "largest"), lambda g: _component_crop(g, "smallest"),
         lambda g: _concat_h(g, _flip_h), lambda g: _concat_h(_flip_h(g), _copy), lambda g: _concat_v(g, _flip_v), lambda g: _concat_v(_flip_v(g), _copy)]
     if ho % hi == 0 and wo % wi == 0:
