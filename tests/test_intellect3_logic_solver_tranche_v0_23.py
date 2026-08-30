@@ -510,3 +510,9 @@ def test_arc_recolors_components_by_three_size_ranks() -> None:
  for row,col in ((1,7),(1,8),(2,7)):expected[row][col]=2
  expected[6][5]=3
  assert program(test)==expected
+
+def test_arc_unions_different_color_separator_panels() -> None:
+ source=[[6,0,6],[0,6,0],[7,7,7],[0,2,2],[2,2,0]]
+ program=synthesize_arc([(source,[[3,3,3],[3,3,0]])])
+ test=[[5,0,8,4,4],[0,5,8,0,4],[5,0,8,4,0]]
+ assert program(test)==[[3,3],[0,3],[3,0]]
