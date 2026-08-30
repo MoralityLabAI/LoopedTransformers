@@ -305,12 +305,12 @@ def test_arc_grows_opposed_triangles_from_left_bar() -> None:
  assert program(test)==expected
 
 def test_arc_recolors_solid_rectangles_by_local_depth() -> None:
- source=[[0]*8 for _ in range(7)]
+ source=[[0]*6 for _ in range(6)]
  for row in range(1,5):
-  for col in range(2,7):source[row][col]=5
+  for col in range(5):source[row][col]=5
  target=[row[:] for row in source]
  for row in range(1,5):
-  for col in range(2,7):target[row][col]=1 if row in (1,4) and col in (2,6) else 4 if row in (1,4) or col in (2,6) else 2
+  for col in range(5):target[row][col]=1 if row in (1,4) and col in (0,4) else 4 if row in (1,4) or col in (0,4) else 2
  program=synthesize_arc([(source,target)])
  test=[[0]*10 for _ in range(9)]
  for top,bottom,left,right in ((0,3,0,3),(5,8,5,9)):

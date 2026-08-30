@@ -1189,8 +1189,31 @@ def _recolor_solid_rectangles_by_depth(
 ) -> Grid:
     if len({corner, edge, interior}) != 3:
         raise SolverError("ARC rectangle depth colors are not distinct")
-    background = _background(grid)
-    components = _components(grid)
+    values = {value for row in grid for value in row}
+    background = 0 if 0 in values else _background(grid)
+    seen: set[tuple[int, int]] = set()
+    components: list[tuple[int, list[tuple[int, int]]]] = []
+    for start_row, row_values in enumerate(grid):
+        for start_col, source_color in enumerate(row_values):
+            if source_color == background or (start_row, start_col) in seen:
+                continue
+            queue = deque([(start_row, start_col)])
+            seen.add((start_row, start_col))
+            cells: list[tuple[int, int]] = []
+            while queue:
+                row, col = queue.popleft()
+                cells.append((row, col))
+                for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    nr, nc = row + dr, col + dc
+                    if (
+                        0 <= nr < len(grid)
+                        and 0 <= nc < len(grid[0])
+                        and grid[nr][nc] == source_color
+                        and (nr, nc) not in seen
+                    ):
+                        seen.add((nr, nc))
+                        queue.append((nr, nc))
+            components.append((source_color, cells))
     if not components:
         raise SolverError("ARC solid rectangles not found")
     result = _copy(grid)
