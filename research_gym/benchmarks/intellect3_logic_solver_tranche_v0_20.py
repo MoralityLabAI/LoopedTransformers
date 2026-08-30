@@ -2206,6 +2206,21 @@ def _solve_repetition_mapping(question: str, direction: str, payload: str) -> st
     return restored[::factor]
 
 
+def _solve_list_substitution_reverse(question: str, direction: str, payload: str) -> str:
+    values = ast.literal_eval(payload)
+    if not isinstance(values, list) or not all(isinstance(value, str) for value in values):
+        raise SolverError("Cipher list-of-strings payload is invalid")
+    mapping = {
+        str(key): str(value)
+        for key, value in _literal_after(question, ("substitution_key", "Substitution Key")).items()
+    }
+    if direction == "encrypt":
+        result = [_substitute(value, mapping, False) for value in reversed(values)]
+    else:
+        result = [_substitute(value, mapping, True) for value in reversed(values)]
+    return repr(result)[1:-1]
+
+
 def _solve_matrix_reverse(question: str, direction: str, payload: str) -> str:
     context = dict(_literal_after(question, ("Context", "context")))
     matrix = [ast.literal_eval(row) if isinstance(row, str) else row for row in context["matrix"]]
@@ -2390,6 +2405,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _substitute(payload, _mapping(question), direction == "decrypt")
     if "vowel map" in lower and "consonant map" in lower and "reverse flag" in lower and "salt" in lower:
         return _solve_salted_maps(question, direction, payload)
+    if "data_type: list_of_strings" in lower and "sorting_type: reverse_order" in lower and "substitution_key" in lower:
+        return _solve_list_substitution_reverse(question, direction, payload)
     if "repetition_factor" in lower and "mapping" in lower and "inverse_mapping" in lower:
         return _solve_repetition_mapping(question, direction, payload)
     if "original_indices" in lower and "sort the letters" in lower:
@@ -2724,6 +2741,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         "transposed_sequence_list" in lower or "transposed_sequence:" in lower
         or "transposition sequence" in lower and "rearrange the columns" in lower
         or "cipher_type: transposition" in lower and "transposition_sequence" in lower
+        or "transposition sequence" in lower and "character at position 0 moves to position 1" in lower
     ):
         return _solve_row_transposition(question, direction, payload)
     if "keyword permutation" in lower and "shift cipher" in lower:
@@ -2826,7 +2844,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_morse(question, direction, payload)
     if "ascii" in lower and any(key in lower for key in ("matrix_key", "k_q_x")) and ("multiply" in lower or "x * k_q_x" in lower):
         return _solve_ascii_multiply(question, direction, payload)
-    if "combined_cipher" in lower and "operation_type" in lower and "reverse_lines" in lower:
+    if "operation_type" in lower and "reverse_lines" in lower and "matrix_cols" in lower:
         return _solve_combined_add_reverse(question, direction, payload)
     if "permutation" in lower and any(name in lower for name in ("permutation_order", "permutation order", "permutation_key", "permutation key", "inverse_permutation")):
         return _solve_permutation(question, direction, payload)

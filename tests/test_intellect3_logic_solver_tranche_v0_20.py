@@ -2419,3 +2419,31 @@ Write characters left to right for odd lines, and right to left for even lines. 
     ciphertext = "LWO#IOR#DLL#ALD#HE"
     assert solve_cipher(rule + f'\n### Question:\nPlaintext: "{plaintext}"') == f"```python\n[['{ciphertext}']]\n```"
     assert solve_cipher(rule + f'\n### Question:\nCiphertext: "{ciphertext}"') == f"```python\n[['{plaintext}']]\n```"
+
+
+def test_cipher_dispatches_target_transposition_from_prose_alone() -> None:
+    rule = "Transposition sequence: ['1', '4', '0', '6', '5', '2', '3']\nThe character at position 0 moves to position 1, the character at position 1 moves to position 4, and so on."
+    plaintext = "GMMCADAHJVVVBQHCM"
+    ciphertext = "MGDAMACVHBQJVVMH$$C$$"
+    assert solve_cipher(rule + f'\n### Question:\nPlaintext: "{plaintext}"') == f"```python\n[['{ciphertext}']]\n```"
+    assert solve_cipher(rule + f'\n### Question:\nCiphertext: "{ciphertext}"') == f"```python\n[['{plaintext}']]\n```"
+
+
+def test_cipher_substitutes_and_reverses_list_of_strings() -> None:
+    rule = """
+substitution_key: {'A': 'D', 'B': 'E', 'C': 'F', 'D': 'G', 'E': 'H', 'F': 'I', 'G': 'J', 'H': 'K', 'I': 'L', 'J': 'M', 'K': 'N', 'L': 'O', 'M': 'P', 'N': 'Q', 'O': 'R', 'P': 'S', 'Q': 'T', 'R': 'U', 'S': 'V', 'T': 'W', 'U': 'X', 'V': 'Y', 'W': 'Z', 'X': 'A', 'Y': 'B', 'Z': 'C', ' ': ' '}
+sorting_type: reverse_order
+data_type: list_of_strings
+"""
+    plaintext = "['CIPHER EXAMPLE', 'TEST CASE', 'DATA LIST']"
+    ciphertext = "['GDWD OLVW', 'WHVW FDVH', 'FLSKHU HADPSOH']"
+    assert solve_cipher(rule + f'\n### Question:\nPlaintext: {plaintext}') == "```python\n" + repr([[ciphertext[1:-1]]]) + "\n```"
+    assert solve_cipher(rule + f'\n### Question:\nCiphertext: {ciphertext}') == "```python\n" + repr([[plaintext[1:-1]]]) + "\n```"
+
+
+def test_cipher_dispatches_numeric_matrix_multiply_without_cipher_type() -> None:
+    rule = "operation_type: multiply\nkey: 5\nreverse_lines: False\nmatrix_cols: 3"
+    plaintext = "UIXRWLSI"
+    ciphertext = "425,365,440,410,435,380,415,365"
+    assert solve_cipher(rule + f'\n### Question:\nPlaintext: "{plaintext}"') == f"```python\n[['{ciphertext}']]\n```"
+    assert solve_cipher(rule + f'\n### Question:\nCiphertext: "{ciphertext}"') == f"```python\n[['{plaintext}']]\n```"
