@@ -837,6 +837,43 @@ def _solve_lookup_indices(question: str, direction: str, payload: str) -> str:
     return "".join(table[int(value)] for value in payload.split(separator))
 
 
+def _solve_adfgvx_fractionation(question: str, direction: str, payload: str) -> str:
+    grid = _matrix(question)
+    labels = _text_value(question, "Encrypted characters", "encrypted_characters")
+    if direction == "encrypt":
+        coordinates = {
+            cell: (row, col)
+            for row, values in enumerate(grid)
+            for col, cell in enumerate(values)
+        }
+        pairs = [coordinates[char] for char in payload]
+        return "".join(labels[row] for row, _ in pairs) + "".join(labels[col] for _, col in pairs)
+    half = len(payload) // 2
+    return "".join(grid[labels.index(row)][labels.index(col)] for row, col in zip(payload[:half], payload[half:]))
+
+
+def _solve_search_pattern(question: str, direction: str, payload: str) -> str:
+    pattern = _text_value(question, "Pattern", "pattern")
+    replacement = _text_value(question, "Replacement", "replacement")
+    return payload.replace(pattern, replacement) if direction == "encrypt" else payload.replace(replacement, pattern)
+
+
+def _solve_substitution_xor_reverse(question: str, direction: str, payload: str) -> str:
+    mapping = _mapping(question)
+    try:
+        key = _number(question, "XOR Key", "xor_key")
+    except SolverError:
+        match = re.search(r"(?im)XOR Key\s*:\s*\r?\n\s*-\s*(\d+)", question)
+        if not match:
+            raise
+        key = int(match.group(1))
+    if direction == "encrypt":
+        substituted = _substitute(payload, mapping, False)
+        return "".join(chr(ord(char) ^ key) for char in substituted)[::-1]
+    unxored = "".join(chr(ord(char) ^ key) for char in payload[::-1])
+    return _substitute(unxored, mapping, True)
+
+
 def _solve_substitution_conditional_reverse(question: str, direction: str, payload: str) -> str:
     shift_even = _number(question, "shift_even")
     shift_odd = _number(question, "shift_odd")
@@ -2053,6 +2090,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_substitution_alphabet(question, direction, payload)
     if "string of indices separated by the separator" in lower and "find the index of the character in the lookup_table" in lower:
         return _solve_lookup_indices(question, direction, payload)
+    if "concatenate all row encrypted characters and then all column encrypted characters" in lower:
+        return _solve_adfgvx_fractionation(question, direction, payload)
     if re.search(r"(?im)^\s*-?\s*lookup[_ ]table\s*:\s*['\"]?[A-Za-z]{26}", question):
         return _solve_substitution_alphabet(question, direction, payload)
     if "standard_alphabet" in lower and "reversed_alphabet" in lower and "substitution_alphabet" in lower and "shift" in lower:
@@ -2081,6 +2120,10 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_ascii_integer_list(payload)
     if "method: adjacent_swap" in lower:
         return "".join(payload[index:index + 2][::-1] for index in range(0, len(payload), 2))
+    if "method: search_pattern" in lower or "replace all occurrences of the pattern with the replacement" in lower:
+        return _solve_search_pattern(question, direction, payload)
+    if "substitute each character in the plaintext using the substitution table" in lower and "bitwise xor operation on the ascii value of each substituted character" in lower:
+        return _solve_substitution_xor_reverse(question, direction, payload)
     if "swap adjacent characters" in lower and "shifting it forward by" in lower and "reverse map each letter" in lower:
         return _solve_adjacent_caesar(question, direction, payload)
     if "decompose elements of the plaintext string" in lower and "split the ciphertext string by" in lower:

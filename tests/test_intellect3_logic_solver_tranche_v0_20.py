@@ -1710,3 +1710,41 @@ def test_cipher_recognizes_key_length_modulo_wording() -> None:
     decrypt_question = rule + context + '\n### Question:\nCiphertext: "UNUWMENZMJEIPUME"\nKey: ESGESK'
     assert solve_cipher(encrypt_question) == "```python\n[['UNUWMENZMJEIPUME']]\n```"
     assert solve_cipher(decrypt_question) == "```python\n[['OHOQGYHTGDYCJOGY']]\n```"
+
+
+def test_cipher_fractionates_adfgvx_rows_then_columns() -> None:
+    rule = """
+Matrix (6x6):
+['R', 'U', 'A', '0', 'Q', 'B']
+['D', '2', 'W', 'K', 'S', '1']
+['H', '4', '5', 'F', 'T', 'Z']
+['Y', 'C', 'G', 'X', '7', 'L']
+['9', '8', 'I', '3', 'P', 'N']
+['6', 'J', 'V', 'O', 'E', 'M']
+Encrypted characters: ADFGVX
+Concatenate all row encrypted characters and then all column encrypted characters.
+"""
+    ciphertext = "FXVDFFXAFGXAVFVGVGGAVAFV"
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "TVPKTFORTYVQ"') == f"```python\n[['{ciphertext}']]\n```"
+    assert solve_cipher(rule + f'\n### Question:\nCiphertext: "{ciphertext}"') == "```python\n[['TVPKTFORTYVQ']]\n```"
+
+
+def test_cipher_search_pattern_replacement_is_directional() -> None:
+    rule = 'Pattern: "ov"\nReplacement: "VO"\nReplace all occurrences of the Pattern with the Replacement.\nContext: method: search_pattern'
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "moveov"') == "```python\n[['mVOeVO']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "mVOeVO"') == "```python\n[['moveov']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "QguxEofmqh"') == "```python\n[['QguxEofmqh']]\n```"
+
+
+def test_cipher_composes_substitution_xor_and_reverse() -> None:
+    rule = """
+Substitution Table: {'A': "'", 'D': '!', 'E': '_', 'G': ';', 'H': '#', 'I': '[', 'Q': '\\\\', 'T': '4', 'X': ',', 'Y': '-', 'Z': ')'}
+XOR Key:
+- 19
+Substitute each character in the plaintext using the substitution table.
+Perform a bitwise XOR operation on the ASCII value of each substituted character with the XOR Key.
+Reverse the resulting XORed string.
+"""
+    ciphertext = "H?(L:0O''4L2>"
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "YDEATTQHZEGXI"') == f"```python\n[[{ciphertext!r}]]\n```"
+    assert solve_cipher(rule + f'\n### Question:\nCiphertext: "{ciphertext}"') == "```python\n[['YDEATTQHZEGXI']]\n```"
