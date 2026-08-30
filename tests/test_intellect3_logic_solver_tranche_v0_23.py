@@ -2015,3 +2015,24 @@ def test_arc_broadcasts_one_populated_panel_across_a_divider_lattice() -> None:
   for left in (0,5,10):
    for row in range(4): wanted[top+row][left:left+4]=panel[row]
  assert program(transfer)==wanted
+
+def test_arc_expands_rectangle_markers_using_an_external_glyph() -> None:
+ source=[[8]*18 for _ in range(16)]
+ for top,bottom,left,right,markers in [(1,7,1,8,[(3,3)]),(9,14,7,16,[(10,13),(13,9)])]:
+  for row in range(top,bottom+1):
+   for col in range(left,right+1): source[row][col]=1
+  for row,col in markers: source[row][col]=3
+ for row,col,color in [(3,12,2),(3,13,2),(3,14,3),(3,15,2),(3,16,2),(1,14,4),(2,14,4),(4,14,4),(5,14,4),(2,13,3),(2,15,3),(4,13,3),(4,15,3)]: source[row][col]=color
+ expected=[row[:] for row in source]
+ for row,col,color in [(3,12,8),(3,13,8),(3,14,8),(3,15,8),(3,16,8),(1,14,8),(2,14,8),(4,14,8),(5,14,8),(2,13,8),(2,15,8),(4,13,8),(4,15,8)]: expected[row][col]=color
+ for top,bottom,left,right,markers in [(1,7,1,8,[(3,3)]),(9,14,7,16,[(10,13),(13,9)])]:
+  for row,col in markers:
+   for target_col in range(left,right+1): expected[row][target_col]=2
+  for row,col in markers:
+   for target_row in range(top,bottom+1): expected[target_row][col]=4
+  for row,col in markers:
+   for dr in (-1,1):
+    for dc in (-1,1): expected[row+dr][col+dc]=3
+  for row,col in markers: expected[row][col]=3
+ program=synthesize_arc([(source,expected)])
+ assert program(source)==expected

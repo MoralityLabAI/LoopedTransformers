@@ -4164,6 +4164,129 @@ def _broadcast_populated_panel_across_divider_lattice(grid: Grid) -> Grid:
 _broadcast_populated_panel_across_divider_lattice._preserve_colors = True  # type: ignore[attr-defined]
 
 
+def _expand_rectangle_markers_from_external_glyph(grid: Grid) -> Grid:
+    height, width = len(grid), len(grid[0])
+    background = _background(grid)
+    unseen = {
+        (row, col)
+        for row in range(height)
+        for col in range(width)
+        if grid[row][col] != background
+    }
+    components: list[set[tuple[int, int]]] = []
+    while unseen:
+        start = next(iter(unseen))
+        unseen.remove(start)
+        component = {start}
+        queue = deque([start])
+        while queue:
+            row, col = queue.popleft()
+            for neighbor in ((row - 1, col), (row + 1, col), (row, col - 1), (row, col + 1)):
+                if neighbor in unseen:
+                    unseen.remove(neighbor)
+                    component.add(neighbor)
+                    queue.append(neighbor)
+        components.append(component)
+
+    rectangles: list[tuple[int, int, int, int, int, list[tuple[int, int]]]] = []
+    rectangle_cells: set[tuple[int, int]] = set()
+    marker_color: int | None = None
+    for component in components:
+        rows, cols = zip(*component)
+        top, bottom, left, right = min(rows), max(rows), min(cols), max(cols)
+        area = (bottom - top + 1) * (right - left + 1)
+        if area < 25 or len(component) != area:
+            continue
+        counts = Counter(grid[row][col] for row, col in component)
+        base_color, base_count = counts.most_common(1)[0]
+        anomalies = [(row, col) for row, col in component if grid[row][col] != base_color]
+        anomaly_colors = {grid[row][col] for row, col in anomalies}
+        if not anomalies or len(anomaly_colors) != 1 or base_count * 5 < area * 4:
+            continue
+        current_marker = next(iter(anomaly_colors))
+        if marker_color is not None and current_marker != marker_color:
+            raise SolverError("ARC glyph rectangles use inconsistent marker colors")
+        marker_color = current_marker
+        rectangles.append((top, bottom, left, right, base_color, anomalies))
+        rectangle_cells.update(component)
+    if marker_color is None or len(rectangles) < 2:
+        raise SolverError("ARC external-glyph expansion requires multiple marked rectangles")
+
+    glyphs = [
+        component
+        for component in components
+        if component.isdisjoint(rectangle_cells)
+        and marker_color in {grid[row][col] for row, col in component}
+        and len({grid[row][col] for row, col in component}) >= 2
+    ]
+    if len(glyphs) != 1:
+        raise SolverError("ARC external marker glyph is missing or ambiguous")
+    glyph = glyphs[0]
+    glyph_rows, glyph_cols = zip(*glyph)
+    glyph_top, glyph_bottom = min(glyph_rows), max(glyph_rows)
+    glyph_left, glyph_right = min(glyph_cols), max(glyph_cols)
+    if (glyph_bottom - glyph_top) % 2 or (glyph_right - glyph_left) % 2:
+        raise SolverError("ARC external marker glyph must have an odd bounding box")
+    center = ((glyph_top + glyph_bottom) // 2, (glyph_left + glyph_right) // 2)
+    if center not in glyph or grid[center[0]][center[1]] != marker_color:
+        raise SolverError("ARC external glyph center does not match rectangle markers")
+    offsets = {
+        (row - center[0], col - center[1]): grid[row][col]
+        for row, col in glyph
+        if (row, col) != center
+    }
+    direction_colors: dict[str, int] = {}
+    for name, selected in (
+        ("up", [(-dr, color) for (dr, dc), color in offsets.items() if dr < 0 and dc == 0]),
+        ("down", [(dr, color) for (dr, dc), color in offsets.items() if dr > 0 and dc == 0]),
+        ("left", [(-dc, color) for (dr, dc), color in offsets.items() if dr == 0 and dc < 0]),
+        ("right", [(dc, color) for (dr, dc), color in offsets.items() if dr == 0 and dc > 0]),
+    ):
+        if selected and max(distance for distance, _ in selected) >= 2:
+            colors = {color for _, color in selected}
+            if len(colors) != 1:
+                raise SolverError("ARC external glyph axis changes color")
+            direction_colors[name] = next(iter(colors))
+    if not direction_colors:
+        raise SolverError("ARC external glyph has no axial drawing instruction")
+
+    result = [row[:] for row in grid]
+    for row, col in glyph:
+        result[row][col] = background
+    for top, bottom, left, right, _, markers in rectangles:
+        for row, col in markers:
+            if "left" in direction_colors:
+                for target_col in range(left, col):
+                    result[row][target_col] = direction_colors["left"]
+            if "right" in direction_colors:
+                for target_col in range(col + 1, right + 1):
+                    result[row][target_col] = direction_colors["right"]
+        for row, col in markers:
+            if "up" in direction_colors:
+                for target_row in range(top, row):
+                    result[target_row][col] = direction_colors["up"]
+            if "down" in direction_colors:
+                for target_row in range(row + 1, bottom + 1):
+                    result[target_row][col] = direction_colors["down"]
+        for row, col in markers:
+            for (dr, dc), color in offsets.items():
+                direction = (
+                    "up" if dr < 0 and dc == 0 else
+                    "down" if dr > 0 and dc == 0 else
+                    "left" if dr == 0 and dc < 0 else
+                    "right" if dr == 0 and dc > 0 else
+                    None
+                )
+                if direction in direction_colors:
+                    continue
+                target_row, target_col = row + dr, col + dc
+                if top <= target_row <= bottom and left <= target_col <= right:
+                    result[target_row][target_col] = color
+        for row, col in markers:
+            result[row][col] = marker_color
+    return result
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -5684,6 +5807,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _recolor_five_rectangles_by_nearest_top_legend)
     bases.insert(0, _fill_five_frame_holes_from_matching_colored_shapes)
     bases.insert(0, _broadcast_populated_panel_across_divider_lattice)
+    bases.insert(0, _expand_rectangle_markers_from_external_glyph)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:
