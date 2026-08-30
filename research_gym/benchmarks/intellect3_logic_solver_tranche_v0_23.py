@@ -2053,6 +2053,37 @@ def _label_eight_mask_by_outer_corner_quadrants(grid: Grid) -> Grid:
 _label_eight_mask_by_outer_corner_quadrants._preserve_colors = True  # type: ignore[attr-defined]
 
 
+def _recover_color_four_mask_from_reflection_orbits(grid: Grid) -> Grid:
+    height, width = len(grid), len(grid[0])
+    if not any(value == 4 for row in grid for value in row):
+        raise SolverError("ARC reflection recovery has no color-four damage")
+    result = _copy(grid)
+    seen: set[frozenset[tuple[int, int]]] = set()
+    for row in range(height):
+        for col in range(width):
+            orbit = frozenset(
+                {
+                    (row, col),
+                    (height - 1 - row, col),
+                    (row, width - 1 - col),
+                    (height - 1 - row, width - 1 - col),
+                }
+            )
+            if orbit in seen:
+                continue
+            seen.add(orbit)
+            surviving = {grid[r][c] for r, c in orbit if grid[r][c] != 4}
+            if len(surviving) != 1:
+                raise SolverError("ARC reflection orbit lacks one consistent survivor")
+            value = next(iter(surviving))
+            for r, c in orbit:
+                result[r][c] = value
+    return result
+
+
+_recover_color_four_mask_from_reflection_orbits._preserve_colors = True  # type: ignore[attr-defined]
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -3453,6 +3484,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _slide_stemmed_rectangle_to_reference)
     bases.insert(0, _frame_color_two_dominoes_with_three)
     bases.insert(0, _label_eight_mask_by_outer_corner_quadrants)
+    bases.insert(0, _recover_color_four_mask_from_reflection_orbits)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:

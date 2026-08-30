@@ -975,3 +975,13 @@ def test_arc_labels_eight_mask_cells_by_outer_corner_quadrants() -> None:
  labels=((3,4),(7,5))
  expected=[[labels[row>=3][col>=3] if (row,col) in mask else 0 for col in range(6)] for row in range(6)]
  assert program(transfer)==expected
+
+def test_arc_recovers_color_four_damage_from_reflection_orbits() -> None:
+ target=[[1+(min(row,9-row)*3+min(col,11-col))%3 for col in range(12)] for row in range(10)]
+ source=[row[:] for row in target]
+ for row,col in ((1,2),(8,2),(1,9),(4,5),(4,6)):source[row][col]=4
+ program=synthesize_arc([(source,target)])
+ expected=[[5+(min(row,11-row)+min(col,13-col)*2)%4 for col in range(14)] for row in range(12)]
+ transfer=[row[:] for row in expected]
+ for row,col in ((0,3),(11,3),(2,10),(9,10),(5,6),(6,7)):transfer[row][col]=4
+ assert program(transfer)==expected
