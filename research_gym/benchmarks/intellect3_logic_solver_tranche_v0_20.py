@@ -755,7 +755,11 @@ def _solve_alternating_columnar(question: str, direction: str, payload: str) -> 
                 row.reverse()
         columns = ["".join(row[col] for row in rows if col < len(row)) for col in range(width)]
         result = "#".join(columns)
-        return result + "#" if "after each column" in question.lower() else result
+        lower = question.lower()
+        trailing_separator = "after each column" in lower or (
+            "fixed columns" in lower and "separate each column in the ciphertext" in lower
+        )
+        return result + "#" if trailing_separator else result
     serialized = payload[:-1] if payload.endswith("#") and payload.count("#") == width else payload
     if serialized.count("#") == width - 1:
         columns = serialized.split("#")
@@ -828,6 +832,14 @@ def _solve_adjacent_caesar(question: str, direction: str, payload: str) -> str:
 def _solve_element_separator(question: str, direction: str, payload: str) -> str:
     separator = _text_value(question, "Separator", "separator")
     return separator.join(payload) if direction == "encrypt" else "".join(payload.split(separator))
+
+
+def _solve_partition_delimiter(question: str, direction: str, payload: str) -> str:
+    size = _number(question, "Partition Size", "partition_size")
+    delimiter = _text_value(question, "Delimiter", "delimiter")
+    if direction == "encrypt":
+        return delimiter.join(payload[index:index + size] for index in range(0, len(payload), size))
+    return "".join(payload.split(delimiter))
 
 
 def _solve_lookup_indices(question: str, direction: str, payload: str) -> str:
@@ -2186,6 +2198,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_rotation_swap(question, direction, payload)
     if "for every even line" in lower and "read the grid column by column" in lower and "after each column" in lower:
         return _solve_alternating_columnar(question, direction, payload)
+    if "for odd rows, fill from left to right" in lower and "for even rows, fill from right to left" in lower and "read the matrix column by column" in lower:
+        return _solve_alternating_columnar(question, direction, payload)
     if "method: elements_swap" in lower and "swap_indices" in lower:
         return _solve_elements_swap(question, direction, payload)
     if "method: elements_counting" in lower and "shift this position forward by i positions" in lower:
@@ -2224,6 +2238,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_adjacent_caesar(question, direction, payload)
     if "decompose elements of the plaintext string" in lower and "split the ciphertext string by" in lower:
         return _solve_element_separator(question, direction, payload)
+    if "method: elements_partition" in lower and "divide the plaintext into segments" in lower:
+        return _solve_partition_delimiter(question, direction, payload)
     if "operation sequence: ['matrix_substitution', 'conditional_shift', 'reverse']" in lower:
         return _solve_substitution_conditional_reverse(question, direction, payload)
     if "cipher_type: grid_cipher" in lower and "grids:" in lower and "grid4" in lower:
@@ -2343,7 +2359,11 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_reverse_shift_substitution(question, direction, payload)
     if "substitution_shift" in lower:
         return _solve_substitution_shift(question, direction, payload)
-    if "keyword" in lower and ("unique keyword characters" in lower or "generate a substitution key" in lower and "remaining letters" in lower):
+    if "keyword" in lower and (
+        "unique keyword characters" in lower
+        or "unique characters of the keyword" in lower
+        or "generate a substitution key" in lower and "remaining letters" in lower
+    ):
         return _solve_keyword_alphabet(question, direction, payload)
     if "row_shift" in lower and "col_shift" in lower and "substitution_matrix" in lower:
         return _solve_matrix_shift(question, direction, payload)

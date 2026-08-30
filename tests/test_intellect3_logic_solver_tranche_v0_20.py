@@ -1902,3 +1902,32 @@ shift: 2
 """
     assert solve_cipher(rule + '\n### Question:\nCiphertext: "PPGLLKFRJDO"') == "```python\n[['PPLCCNKQMJD']]\n```"
     assert solve_cipher(rule + '\n### Question:\nPlaintext: "PPLCCNKQMJD"') == "```python\n[['PPGLLKFRJDO']]\n```"
+
+
+def test_cipher_partitions_and_rejoins_by_delimiter() -> None:
+    rule = "Method: elements_partition\nPartition Size: 4\nDelimiter: -\nDivide the plaintext into segments and join them with the delimiter."
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "ABCDEFGHIJKL"') == "```python\n[['ABCD-EFGH-IJKL']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "ABCD-EFGH-IJKL"') == "```python\n[['ABCDEFGHIJKL']]\n```"
+
+
+def test_cipher_dispatches_odd_even_row_columnar_wording() -> None:
+    rule = """
+Fixed columns: 5
+Maximum characters per line: 5
+For odd rows, fill from left to right. For even rows, fill from right to left.
+Read the matrix column by column. Separate each column in the ciphertext with a '#'.
+"""
+    plaintext = "IFKJJCRVLFOQZFBLZLFVSWXYROYCF"
+    ciphertext = "IFOVSF#FLQFWC#KVZLXY#JRFZYO#JCBLR#"
+    assert solve_cipher(rule + f'\n### Question:\nCiphertext: "{ciphertext}"') == f"```python\n[['{plaintext}']]\n```"
+    assert solve_cipher(rule + f'\n### Question:\nPlaintext: "{plaintext}"') == f"```python\n[['{ciphertext}']]\n```"
+
+
+def test_cipher_recognizes_unique_characters_of_keyword_wording() -> None:
+    rule = """
+Keyword: IJIURTZ
+Alphabet: ABCDEFGHIJKLMNOPQRSTUVWXYZ
+Generate a substitution key by first including the unique characters of the keyword, followed by remaining alphabet characters.
+"""
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "JCCRXJLHXTTHQS"') == "```python\n[['BIIDYBPNYEENUV']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "BIIDYBPNYEENUV"') == "```python\n[['JCCRXJLHXTTHQS']]\n```"
