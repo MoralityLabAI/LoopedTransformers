@@ -19,7 +19,9 @@ from research_gym.benchmarks.intellect3_logic_solver_tranche_v0_1 import (
 
 def _question_payload(question: str) -> tuple[str, str]:
     tail = question.rsplit("### Question:", 1)[-1]
-    match = re.search(r'(?m)^(?:Question:\s*)?(Plaintext|Ciphertext|Non[- ]Encrypted Data|Encrypted Data):\s*"((?:[^"\\]|\\.)*)"', tail, re.I)
+    match = re.search(r'(?m)^(?:Question:\s*)?(Plaintext|Ciphertext|Non[- ]Encrypted Data|Encrypted Data):\s*"(.*)"\s*$', tail, re.I)
+    if not match:
+        match = re.search(r'(?m)^(?:Question:\s*)?(Plaintext|Ciphertext|Non[- ]Encrypted Data|Encrypted Data):\s*"((?:[^"\\]|\\.)*)"', tail, re.I)
     if not match:
         match = re.search(r"(?m)^(?:Question:\s*)?(Plaintext|Ciphertext|Non[- ]Encrypted Data|Encrypted Data):\s*'((?:[^'\\]|\\.)*)'", tail, re.I)
     if not match:
@@ -41,7 +43,7 @@ def _question_payload(question: str) -> tuple[str, str]:
         if not isinstance(value, str):
             value = match.group(2)
     except Exception:
-        value = match.group(2)
+        value = re.sub(r"\\([\"'\\])", r"\1", match.group(2))
     label = match.group(1).lower()
     return ("decrypt" if label.startswith("cipher") or label == "encrypted data" else "encrypt", str(value))
 
@@ -2423,6 +2425,31 @@ def _solve_ascii_shift_rearrangement(question: str, direction: str, payload: str
     return "".join(chr(ord(char) - shift) for char in shifted)
 
 
+def _solve_uppercase_shift(question: str, direction: str, payload: str) -> str:
+    shift = _number(question, "Shift value", "Shift Value", "shift_value")
+    if direction == "decrypt":
+        shift = -shift
+    return "".join(
+        chr((ord(char) - ord("A") + shift) % 26 + ord("A")) if "A" <= char <= "Z" else char
+        for char in payload
+    )
+
+
+def _solve_alphanumeric_rotation(question: str, direction: str, payload: str) -> str:
+    shift = _number(question, "rotation_shift", "Rotation Shift", "Shift value", "Shift Value")
+    if direction == "decrypt":
+        shift = -shift
+    out = []
+    for char in payload:
+        if "A" <= char <= "Z":
+            out.append(chr((ord(char) - ord("A") + shift) % 26 + ord("A")))
+        elif "0" <= char <= "9":
+            out.append(chr((ord(char) - ord("0") + shift) % 10 + ord("0")))
+        else:
+            out.append(char)
+    return "".join(out)
+
+
 def _solve_coordinate_fractionation(question: str, direction: str, payload: str) -> str:
     grid = _matrix(question)
     coordinates = {
@@ -2930,6 +2957,10 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return payload[:start] + payload[start:end + 1][::-1] + payload[end + 1:]
     if "queue data structure" in lower and "pop each letter" in lower:
         return payload
+    if "if `p` is an uppercase letter" in lower and "otherwise" in lower and "keep `p` as it is" in lower:
+        return _solve_uppercase_shift(question, direction, payload)
+    if "cipher_methods: ['rotation']" in lower and "rotation_shift" in lower and "if the character is a digit" in lower:
+        return _solve_alphanumeric_rotation(question, direction, payload)
     if "simple_cipher_v2" in lower and "rearrangement" in lower and "shift value" in lower:
         return _solve_ascii_shift_rearrangement(question, direction, payload)
     simple_caesar = (
@@ -3005,7 +3036,7 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _caesar(payload, 1 if encrypt else -1)
     if "morse" in lower and ("table" in lower or "morse_code_dict" in lower or "morse code dictionary" in lower):
         return _solve_morse(question, direction, payload)
-    if "ascii" in lower and any(key in lower for key in ("matrix_key", "k_q_x")) and ("multiply" in lower or "x * k_q_x" in lower):
+    if "ascii" in lower and any(key in lower for key in ("matrix_key", "k_q_x")) and ("multiply" in lower or "x * k_q_x" in lower or "x * matrix_key" in lower):
         return _solve_ascii_multiply(question, direction, payload)
     if "operation_type" in lower and "reverse_lines" in lower and "matrix_cols" in lower:
         return _solve_combined_add_reverse(question, direction, payload)

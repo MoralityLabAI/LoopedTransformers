@@ -2615,3 +2615,20 @@ Vowel Table: {'A': '!', 'E': '@'}
 Consonant Table: {'B': '1', 'C': '2'}"""
     assert solve_cipher(rule + '\n### Question:\nPlaintext: "ABCEZ"') == "```python\n[['!12@Z']]\n```"
     assert solve_cipher(rule + '\n### Question:\nCiphertext: "!12@Z"') == "```python\n[['ABCEZ']]\n```"
+
+
+def test_cipher_uses_final_quote_for_malformed_quoted_payload() -> None:
+    rule = "Shift value = 2\nIf `p` is an uppercase letter, shift it by 2. Otherwise, keep `p` as it is."
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "C\"d\\\\E"') == "```python\n" + repr([['A"d\\C']]) + "\n```"
+
+
+def test_cipher_rotates_uppercase_letters_and_digits_separately() -> None:
+    rule = "cipher_methods: ['rotation']\nrotation_shift: 1\nIf the character is a digit, wrap from 9 to 0; uppercase letters wrap from Z to A."
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "AZ09x"') == "```python\n[['BA10x']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "BA10x"') == "```python\n[['AZ09x']]\n```"
+
+
+def test_cipher_recognizes_x_times_matrix_key_wording() -> None:
+    rule = "matrix_key: 3\nGet the ascii code x and calculate x * matrix_key."
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "AB"') == "```python\n[['195,198']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "195,198"') == "```python\n[['AB']]\n```"
