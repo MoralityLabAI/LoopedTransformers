@@ -2104,6 +2104,15 @@ def _mark_bottom_centers_of_pi_glyphs(grid: Grid) -> Grid:
     return result
 
 
+def _emit_nonzero_count_as_colored_row(grid: Grid) -> Grid:
+    colors = {cell for row in grid for cell in row if cell != 0}
+    if len(colors) != 1 or not any(cell == 0 for row in grid for cell in row):
+        raise SolverError("ARC count row requires zero background and one foreground color")
+    color = next(iter(colors))
+    count = sum(cell != 0 for row in grid for cell in row)
+    return [[color] * count]
+
+
 def _propagate_reflected_shape_tiles(grid: Grid) -> Grid:
     background = _background(grid)
     height, width = len(grid), len(grid[0])
@@ -3506,6 +3515,7 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     bases.insert(0, _label_eight_mask_by_outer_corner_quadrants)
     bases.insert(0, _recover_color_four_mask_from_reflection_orbits)
     bases.insert(0, _mark_bottom_centers_of_pi_glyphs)
+    bases.insert(0, _emit_nonzero_count_as_colored_row)
     try:
         bases.insert(0, _learn_marker_column_encoder(source, target))
     except SolverError:

@@ -997,3 +997,10 @@ def test_arc_marks_bottom_centers_of_pi_glyphs() -> None:
  expected=[row[:] for row in transfer]
  for col in (1,6,11):expected[-1][col]=4
  assert program(transfer)==expected
+
+def test_arc_emits_nonzero_count_as_a_colored_row() -> None:
+ source=[[0,2,0],[2,0,0],[0,2,0]]
+ program=synthesize_arc([(source,[[2,2,2]])])
+ transfer=[[0]*6 for _ in range(4)]
+ for row,col in ((0,0),(0,4),(1,2),(2,1),(2,5),(3,3),(3,4)):transfer[row][col]=7
+ assert program(transfer)==[[7]*7]
