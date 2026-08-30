@@ -1,0 +1,13 @@
+{
+  "schema": "intellect3-logic-solver-tranche-infrastructure-failure-v0.22",
+  "split": "training",
+  "iteration": 1,
+  "registration": "configs/intellect3_logic_solver_tranche_v0_22.json",
+  "failure_stage": "official_verifier_import",
+  "error": "ModuleNotFoundError: No module named 'pandas'",
+  "cause": "Importing the Buggy Tables verifier through its package executes scripts/__init__.py, which imports the generator and pandas-dependent query handler.",
+  "training_rows_scored": 0,
+  "evaluation_rows_inspected": 0,
+  "evaluation_target_leakage": false,
+  "next_action": "Load the pinned standalone verifier source directly without executing the pandas-dependent package initializer."
+}
