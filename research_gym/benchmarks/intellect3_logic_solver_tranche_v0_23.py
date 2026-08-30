@@ -1113,6 +1113,44 @@ def _extend_framed_rectangle_to_marker(grid: Grid) -> Grid:
     return result
 
 
+def _alternate_diagonal_runs(grid: Grid, fill: int) -> Grid:
+    background = _background(grid)
+    foreground = {
+        (row, col)
+        for row, values in enumerate(grid)
+        for col, value in enumerate(values)
+        if value != background
+    }
+    colors = {grid[row][col] for row, col in foreground}
+    if len(colors) != 1 or fill in colors or len(foreground) < 2:
+        raise SolverError("ARC alternating diagonal palette mismatch")
+    candidates: list[list[list[tuple[int, int]]]] = []
+    for dc in (-1, 1):
+        starts = sorted(
+            cell for cell in foreground if (cell[0] - 1, cell[1] - dc) not in foreground
+        )
+        runs: list[list[tuple[int, int]]] = []
+        covered: set[tuple[int, int]] = set()
+        for start_row, start_col in starts:
+            run: list[tuple[int, int]] = []
+            row, col = start_row, start_col
+            while (row, col) in foreground:
+                run.append((row, col))
+                covered.add((row, col))
+                row += 1
+                col += dc
+            runs.append(run)
+        if covered == foreground and runs and all(len(run) >= 2 for run in runs):
+            candidates.append(runs)
+    if len(candidates) != 1:
+        raise SolverError("ARC alternating diagonal direction is missing or ambiguous")
+    result = _copy(grid)
+    for run in candidates[0]:
+        for row, col in run[1::2]:
+            result[row][col] = fill
+    return result
+
+
 def _fill_rectangle_interiors(grid: Grid) -> Grid:
     result = _copy(grid)
     changed = False
@@ -1181,6 +1219,10 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     ]
     bases += [
         lambda g, f=fill: _intersect_separator_panels(g, f)
+        for fill in added_colors
+    ]
+    bases += [
+        lambda g, f=fill: _alternate_diagonal_runs(g, f)
         for fill in added_colors
     ]
     bases += [

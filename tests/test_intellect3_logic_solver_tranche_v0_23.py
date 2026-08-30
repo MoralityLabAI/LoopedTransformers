@@ -277,3 +277,15 @@ def test_arc_extends_framed_rectangle_to_detached_marker() -> None:
  for row in range(1,9):
   for col in range(2,6):expected[row][col]=6 if row in (1,8) or col in (2,5) else 4
  assert program(test)==expected
+
+def test_arc_recolors_alternating_cells_on_diagonal_runs() -> None:
+ source=[[0]*7 for _ in range(6)]
+ for row,col in ((0,1),(1,2),(2,3),(3,4),(3,0),(4,1),(5,2)):source[row][col]=3
+ target=[row[:] for row in source]
+ for row,col in ((1,2),(3,4),(4,1)):target[row][col]=4
+ program=synthesize_arc([(source,target)])
+ test=[[0]*7 for _ in range(6)]
+ for row,col in ((0,5),(1,4),(2,3),(3,2),(4,1),(2,6),(3,5),(4,4),(5,3)):test[row][col]=6
+ expected=[row[:] for row in test]
+ for row,col in ((1,4),(3,2),(3,5),(5,3)):expected[row][col]=4
+ assert program(test)==expected
