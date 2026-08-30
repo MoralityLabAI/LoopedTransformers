@@ -1,0 +1,38 @@
+{
+  "schema": "intellect3-logic-cipher-remediation-registration-v0.1",
+  "parent_registration": "configs/intellect3_logic_solver_tranche_v0_20.json",
+  "parent_freeze": "configs/intellect3_logic_solver_tranche_v0_20_freeze.json",
+  "first_evaluation_receipt": "data/benchmarks/intellect3_logic_solver_tranche_v0_20_evaluation_frozen_e959cf7.json",
+  "first_evaluation_commit": "4248c308a7d40c439b9905eb317df3dfe8c9168e",
+  "contaminated_source_indices_excluded": [1821],
+  "split": {
+    "source_population": "The 62 clean failures in the first frozen evaluation receipt.",
+    "assignment": "sha256('cipher-remediation-v0.1:' + decimal_source_index), first 8 hex digits interpreted as an integer, modulo 5; bucket 0 is validation and buckets 1-4 are development.",
+    "development_source_indices": [1419, 1443, 1521, 1530, 1531, 1532, 1538, 1559, 1564, 1567, 1591, 1649, 1651, 1658, 1690, 1718, 1756, 1764, 1789, 1829, 1830, 1866, 1869, 1874, 1879, 1880, 1881, 1946, 1961, 1980, 2012, 2025, 2042, 2045, 2046, 2048, 2054, 2060, 2062, 2076, 2079, 2130, 2132, 2142, 2165, 2174, 2179, 2188, 2207, 2223, 2226],
+    "development_rows": 51,
+    "development_source_indices_sha256": "a982b9f7d54a831a257b89722bc1a2c6802938061073455dda8537c0506b345b",
+    "validation_source_indices": [1539, 1612, 1614, 1618, 1625, 1748, 1923, 2075, 2086, 2101, 2140],
+    "validation_rows": 11,
+    "validation_source_indices_sha256": "2fb3debbb4f3d4f5d7c0162177dc18c4f3ab6447c7c0b39f1a2839e6d21a3ec5"
+  },
+  "data_policy": {
+    "development_questions_targets_and_verifier_feedback_allowed_after_this_registration_commit": true,
+    "validation_questions_targets_and_row_level_verifier_feedback_sealed_until_remediation_freeze": true,
+    "initially_correct_clean_evaluation_targets_remain_sealed": true,
+    "training_anomaly_target_exceptions_forbidden": true
+  },
+  "promotion_gate": {
+    "anomaly_adjusted_training_reward": 1.0,
+    "development_failure_remediation_reward": 1.0,
+    "validation_failure_generalization_reward": 1.0,
+    "validation_unsafe_or_unparseable_output_rate": 0.0,
+    "initially_correct_clean_rows_regressions": 0,
+    "router_accuracy": 1.0
+  },
+  "claim_boundary": [
+    "The original frozen heldout promotion gate failed and is not retroactively changed.",
+    "Validation is target-sealed but selected from rows known to fail the original frozen compiler.",
+    "Passing this remediation gate demonstrates generalization across failed Cipher rule instances, not a pristine replacement heldout result.",
+    "Full 29-task environment mastery remains open until every task has its required evidence."
+  ]
+}
