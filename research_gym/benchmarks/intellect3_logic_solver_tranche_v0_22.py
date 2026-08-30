@@ -64,21 +64,21 @@ def _table_extent(question: str) -> tuple[str, int, int]:
     return question[row_major:end + 1], row_major, end + 2
 
 
-def _bug_kind(question: str, suffix: str) -> str:
+def _bug_kind(table: str, suffix: str) -> str:
     lower = suffix.lower()
-    if "error" in lower or '"error"' in lower:
+    if "ERROR" in table:
         return "error"
     if re.search(r"\(\d+\s*,\s*\d+\)", suffix) and ("null" in lower or "空值" in suffix or "空数据" in suffix):
         return "null"
-    if " && " in question or "merged every two rows" in lower or "pairs of rows" in lower or "成对" in suffix:
+    if " && " in table or "merged every two rows" in lower or "pairs of rows" in lower or "成对" in suffix:
         return "merge_rows"
     if ("column" in lower and ("rotated down" in lower or "shifted downward" in lower or "rotate" in lower)) or ("列" in suffix and ("旋转" in suffix or "向下" in suffix)):
         return "rotate_columns"
     if ("row" in lower and ("rotated right" in lower or "shift horizontally" in lower or "circularly shifted" in lower)) or ("行" in suffix and ("旋转" in suffix or "右" in suffix)):
         return "rotate_rows"
-    if ("end of" in lower or "endings" in lower or "末尾" in suffix or "底部" in suffix) and ("column" in lower or "列" in suffix):
+    if ("random values" in lower or "spurious values" in lower or "随机值" in suffix) and ("column" in lower or "列" in suffix):
         return "add_end_column"
-    if ("end of" in lower or "endings" in lower or "末尾" in suffix) and ("row" in lower or "行" in suffix):
+    if ("random values" in lower or "spurious values" in lower or "随机值" in suffix) and ("row" in lower or "行" in suffix):
         return "add_end_row"
     return "clean"
 
@@ -126,7 +126,8 @@ def _parse_row_major(table: str, rows: int, kind: str, suffix: str) -> list[list
                     cursor += 1
             result.append(row)
         return result
-    expected = rows * len(COLUMNS)
+    parsed_rows = (rows + 1) // 2 if kind == "merge_rows" else rows
+    expected = parsed_rows * len(COLUMNS)
     if len(tokens) < expected:
         raise SolverError(f"Buggy Tables row-major cells missing: {len(tokens)} < {expected}")
     return [[_value(token) for token in tokens[i:i + len(COLUMNS)]] for i in range(0, expected, len(COLUMNS))]
@@ -169,7 +170,7 @@ def _repair_grid(question: str) -> list[dict[str, object]]:
     rows = _row_count(question)
     table, _, end = _table_extent(question)
     suffix = question[end:]
-    kind = _bug_kind(question, suffix)
+    kind = _bug_kind(table, suffix)
     grid = _parse_markdown(table) if table.startswith("|") else _parse_row_major(table, rows, kind, suffix)
     if kind == "add_end_column" or kind == "add_end_row":
         grid = grid[:rows]
