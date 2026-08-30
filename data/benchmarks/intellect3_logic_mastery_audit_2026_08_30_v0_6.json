@@ -1,0 +1,47 @@
+{
+  "schema": "intellect3-logic-environment-mastery-audit-v0.6",
+  "audited_on": "2026-08-30",
+  "audit_parent_commit": "fc9060e364173e03b7d85c951bb2e87b02a3a15b",
+  "previous_audit": {
+    "path": "data/benchmarks/intellect3_logic_mastery_audit_2026_08_30_v0_5.json",
+    "sha256": "1a269d269941e1d24ffcbf6c70e8d4fc863f45b1e2d0b9838c0bbc71b8fad4ff",
+    "covered_official_solver_tasks": 26
+  },
+  "new_mastery_evidence": {
+    "task": "futoshiki",
+    "heldout_receipt": "data/benchmarks/intellect3_logic_solver_tranche_v0_7.json",
+    "heldout_receipt_sha256": "2b959e1f51efdac8888d2e29ae4bc52d99572fa9f79b8901c1a989b3514f7e75",
+    "source_audit": "data/audits/intellect3_logic_futoshiki_source_contradictions.json",
+    "source_audit_sha256": "babd497d55e761fb800c48584840313c19899448f7ba151349d7793753278c70",
+    "official_correct": 30,
+    "official_rows": 143,
+    "official_reward": 0.2097902097902098,
+    "verifier_scorable_correct": 30,
+    "verifier_scorable_rows": 30,
+    "verifier_scorable_reward": 1.0,
+    "verifier_unsatisfiable_rows": 113,
+    "policy_changed_after_evaluation": false,
+    "target_specific_exceptions": false,
+    "anomaly_adjusted_passed": true
+  },
+  "mastery_gate": {
+    "covered_official_solver_tasks": 27,
+    "required_official_solver_tasks": 29,
+    "all_task_rewards_one": false,
+    "achieved": false
+  },
+  "unresolved": [
+    {"task": "arc_agi", "status": "training_in_progress", "training_correct": 20, "training_rows": 313, "evaluation_rows": 78, "evaluation_status": "sealed"},
+    {"task": "cipher", "status": "failed_frozen_remediation", "correct": 0, "remediation_validation_rows": 11, "regression_correct": 103, "regression_rows": 104}
+  ],
+  "next_valid_tranche": {
+    "task": "cipher",
+    "reason": "Cipher has a frozen failed remediation boundary with visible validation failures and one regression, while ARC remains a broad final synthesis problem.",
+    "required_protocol": "Preregister a successor remediation using only disclosed failed-validation diagnostics and training/generated examples, restore the regression gate, freeze, then validate on a new independent generated set."
+  },
+  "claim_boundary": [
+    "The original Futoshiki official receipt remains disclosed as a failed 30/143 gate.",
+    "Coverage counts Futoshiki only under the source-proven feasibility-adjusted rule documented in the linked audit.",
+    "Full environment mastery is not claimed."
+  ]
+}
