@@ -2851,3 +2851,22 @@ def test_cipher_polybius_literal_matrix_preserves_o_as_66() -> None:
     rule = "Polybius Square: [['A', 'B'], ['C', 'D']]\nUse 1-indexed row and column numbers. If the character is 'O', replace it with '66'."
     assert solve_cipher(rule + '\n### Question:\nPlaintext: "ABO"') == "```python\n[['111266']]\n```"
     assert solve_cipher(rule + '\n### Question:\nCiphertext: "111266"') == "```python\n[['ABO']]\n```"
+
+
+def test_cipher_applies_diagonal_matrix_ascii_by_partition() -> None:
+    rule = "partition_size: 2\nkey_matrix: ['[2, 9]', '[8, 1]']\nUse key_matrix[j % partition_size][j % partition_size], add its value modulo 256."
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "ABCD"') == "```python\n[['CCEE']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "CCEE"') == "```python\n[['ABCD']]\n```"
+
+
+def test_cipher_parses_prose_conditional_shift_labels() -> None:
+    rule = "Substitution Map: {'A': 'B', 'B': 'A'}\nInverse Substitution Map: {'A': 'B', 'B': 'A'}\nShift for even indexed letters: -1\nShift for odd indexed letters: 1\nOperation Sequence: ['matrix_substitution', 'conditional_shift', 'reverse']"
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "AB"') == "```python\n[['BA']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "BA"') == "```python\n[['AB']]\n```"
+
+
+def test_cipher_routes_inline_grids_with_block_index_wording() -> None:
+    grid = "[['A', 'B'], ['C', 'D']]"
+    rule = f"grids: [{grid}]\nSelect a grid based on the block index (modulo 8). Shift position: new_row = (row + 1) % 5, new_col = (col + 1) % 5."
+    assert solve_cipher(rule + '\n### Question:\nPlaintext: "AB"') == "```python\n[['DC']]\n```"
+    assert solve_cipher(rule + '\n### Question:\nCiphertext: "DC"') == "```python\n[['AB']]\n```"

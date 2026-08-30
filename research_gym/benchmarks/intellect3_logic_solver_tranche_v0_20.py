@@ -1132,8 +1132,8 @@ def _solve_rotation_morse(question: str, direction: str, payload: str) -> str:
 
 
 def _solve_substitution_conditional_reverse(question: str, direction: str, payload: str) -> str:
-    shift_even = _number(question, "shift_even")
-    shift_odd = _number(question, "shift_odd")
+    shift_even = _number(question, "shift_even", "Shift for even indexed letters")
+    shift_odd = _number(question, "shift_odd", "Shift for odd indexed letters")
     if direction == "encrypt":
         mapping = _literal_after(question, ("substitution_map", "Substitution Map"))
         substituted = "".join(mapping.get(char, char) for char in payload)
@@ -1525,6 +1525,19 @@ def _solve_ascii_shift(question: str, direction: str, payload: str) -> str:
     sign = 1 if direction == "encrypt" else -1
     modulo = 256 if "modulo 256" in question.lower() else None
     return "".join(chr((ord(char) + sign * amount) % modulo if modulo else ord(char) + sign * amount) for char in payload)
+
+
+def _solve_diagonal_matrix_ascii(question: str, direction: str, payload: str) -> str:
+    size = _number(question, "partition_size", "Partition Size")
+    raw_matrix = _literal_after(question, ("key_matrix", "Key Matrix"))
+    matrix = [ast.literal_eval(row) if isinstance(row, str) else row for row in raw_matrix]
+    diagonal = [int(matrix[index][index]) for index in range(size)]
+    sign = 1 if direction == "encrypt" else -1
+    return "".join(
+        chr((ord(char) + sign * diagonal[index % size]) % 256)
+        for block_start in range(0, len(payload), size)
+        for index, char in enumerate(payload[block_start:block_start + size])
+    )
 
 
 def _solve_index_shift(question: str, direction: str, payload: str) -> str:
@@ -2988,6 +3001,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         or "one row below and one column to the right" in lower
     ):
         return _solve_grids(question, direction, payload)
+    if "grids:" in lower and "new_row = (row + 1) % 5" in lower and "block index (modulo 8)" in lower:
+        return _solve_grids(question, direction, payload)
     if "grid 1:" in lower and "shifted by one row and one column" in lower:
         return _solve_grid_pattern(question, direction, payload)
     if "5x5 matrix grids" in lower and "one row down and one column to the right" in lower:
@@ -3038,6 +3053,8 @@ def _generic_string_rule(question: str, direction: str, payload: str) -> str:
         return _solve_ascii_shift(question, direction, payload)
     if "ascii value" in lower and "modulo 256" in lower and "resulting ascii value back" in lower:
         return _solve_ascii_shift(question, direction, payload)
+    if "key_matrix" in lower and "j % partition_size" in lower and "modulo 256" in lower:
+        return _solve_diagonal_matrix_ascii(question, direction, payload)
     if "condition: even_index" in lower or "condition: odd_index" in lower:
         return _solve_index_shift(question, direction, payload)
     if "block_size" in lower and "shift_even" in lower and "shift_odd" in lower:
