@@ -1,0 +1,66 @@
+{
+  "schema": "intellect3-reasoning-shaper-registration-v0.1",
+  "lineage": {
+    "experiment_plan": "docs/intellect3_reasoning_shaper_terra_experiment_plan_v0_1.md",
+    "teacher_registration": "configs/intellect3_logic_solver_tranche_v0_23.json",
+    "teacher_receipt": "data/benchmarks/intellect3_logic_solver_tranche_v0_23_training_iteration_153.json",
+    "required_ancestor_commit": "8b46f8f"
+  },
+  "claim": "A RAM-trained tied-looped Transformer can rank stable symbolic ARC program identifiers from visible demonstrations while a native exact gate prevents unsupported execution.",
+  "claim_boundary": [
+    "The frozen symbolic teacher, not a neural model, currently scores 182 of 313 training rows.",
+    "The neural model ranks symbolic program identifiers and REFUSE; it does not generate output grids.",
+    "Official held-output grids are forbidden as neural training targets.",
+    "The protected evaluation split remains sealed until the broader Intellect-3 mastery and freeze gate permits access.",
+    "Passing the training audit would show approximate recovery of the symbolic teacher, not evaluation generalization or full Intellect-3 mastery."
+  ],
+  "data": {
+    "allowed_split": "training",
+    "evaluation_split_forbidden": true,
+    "official_held_outputs_in_training_forbidden": true,
+    "fit_fraction": 0.7,
+    "calibration_fraction": 0.15,
+    "grouped_holdout_fraction": 0.15,
+    "group_key": "source_index",
+    "maximum_accepted_augmentations_per_source": 64,
+    "maximum_examples": 20000,
+    "deduplication": "canonical-sha256"
+  },
+  "model": {
+    "d_model": 96,
+    "nhead": 4,
+    "dim_feedforward": 192,
+    "grid_encoder_layers": 1,
+    "physical_reasoning_blocks": 1,
+    "loop_visits": 6,
+    "dropout": 0.0,
+    "maximum_parameters": 1500000
+  },
+  "training": {
+    "device": "cpu",
+    "cpu_threads": 2,
+    "seeds": [211, 223, 239],
+    "optimizer": "AdamW",
+    "learning_rate": 0.0003,
+    "weight_decay": 0.0001,
+    "gradient_clip": 1.0,
+    "maximum_peak_rss_bytes": 4294967296,
+    "target_peak_rss_bytes": 2147483648
+  },
+  "policies": [
+    "tied_looped",
+    "single_visit",
+    "demo_output_ablated"
+  ],
+  "promotion_gate": {
+    "minimum_teacher_correct_recovered": 173,
+    "minimum_full_training_reward": 0.55,
+    "maximum_wrong_non_refusals": 0,
+    "maximum_unsafe_execution_rate": 0.0,
+    "minimum_grouped_holdout_top5_program_recall": 0.6,
+    "require_equal_parameter_counts": true,
+    "require_group_disjoint_splits": true,
+    "require_byte_deterministic_dataset": true,
+    "require_no_evaluation_target_leakage": true
+  }
+}
