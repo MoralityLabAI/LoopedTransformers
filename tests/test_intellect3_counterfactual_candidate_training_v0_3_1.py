@@ -56,16 +56,19 @@ class CounterfactualCandidateTrainingV031Tests(unittest.TestCase):
         batch = tensorize_counterfactual_pairs(
             [pair], self.corpus, output_ablated=True
         )
-        torch.testing.assert_close(batch.colors[0], batch.colors[1], rtol=0.0, atol=0.0)
-        torch.testing.assert_close(
-            batch.grid_shapes[0], batch.grid_shapes[1], rtol=0.0, atol=0.0
-        )
-        self.assertEqual(batch.shared_input_task_index.tolist(), [0, 0])
+        self.assertEqual(batch.colors.shape[0], 1)
+        self.assertEqual(batch.grid_shapes.shape[0], 1)
+        self.assertEqual(batch.shared_input_task_index.tolist(), [0])
         count = len(batch.factual_member_candidate_indices[0])
         factual_reuse = batch.candidate_reuse_index[:count]
-        counterfactual_reuse = batch.candidate_reuse_index[count : 2 * count]
-        torch.testing.assert_close(factual_reuse, counterfactual_reuse, rtol=0.0, atol=0.0)
+        self.assertEqual(len(factual_reuse), count)
         self.assertEqual(len(batch.candidate_tokens), count)
+        torch.testing.assert_close(
+            batch.score_reuse_index[:count],
+            batch.score_reuse_index[count : 2 * count],
+            rtol=0.0,
+            atol=0.0,
+        )
         self.assertFalse(torch.equal(batch.labels[:count], batch.labels[count : 2 * count]))
 
     def test_registered_margin_rewards_both_ranking_directions(self):
@@ -73,11 +76,11 @@ class CounterfactualCandidateTrainingV031Tests(unittest.TestCase):
         batch = tensorize_counterfactual_pairs(
             [pair], self.corpus, output_ablated=False
         )
-        good = torch.zeros(len(batch.labels))
-        good[batch.factual_target_indices] = 2.0
-        good[batch.factual_alternate_indices] = 0.0
-        good[batch.counterfactual_target_indices] = 2.0
-        good[batch.counterfactual_alternate_indices] = 0.0
+        good = torch.zeros(int(batch.score_reuse_index.max()) + 1)
+        good[batch.score_reuse_index[batch.factual_target_indices]] = 2.0
+        good[batch.score_reuse_index[batch.factual_alternate_indices]] = 0.0
+        good[batch.score_reuse_index[batch.counterfactual_target_indices]] = 2.0
+        good[batch.score_reuse_index[batch.counterfactual_alternate_indices]] = 0.0
         bad = -good
         confidence = torch.zeros_like(good)
         good_loss = counterfactual_training_loss(
@@ -135,16 +138,17 @@ class CounterfactualCandidateTrainingV031Tests(unittest.TestCase):
         ).eval()
         with torch.no_grad():
             output = model(
-               *batch.model_inputs(),
-               candidate_task_index=batch.candidate_task_index,
+                *batch.model_inputs(),
+                candidate_task_index=batch.candidate_task_index,
                 candidate_reuse_index=batch.candidate_reuse_index,
-               shared_input_task_index=batch.shared_input_task_index,
+                shared_input_task_index=batch.shared_input_task_index,
             )
         factual = batch.factual_member_candidate_indices[0]
         counterfactual = batch.counterfactual_member_candidate_indices[0]
+        logical_logits = output.logits.index_select(0, batch.score_reuse_index)
         torch.testing.assert_close(
-            output.logits[list(factual)],
-            output.logits[list(counterfactual)],
+            logical_logits[list(factual)],
+            logical_logits[list(counterfactual)],
             rtol=0.0,
             atol=0.0,
         )
@@ -161,17 +165,18 @@ class CounterfactualCandidateTrainingV031Tests(unittest.TestCase):
             config=small_config(),
         )
         output = model(
-           *batch.model_inputs(),
-           candidate_task_index=batch.candidate_task_index,
+            *batch.model_inputs(),
+            candidate_task_index=batch.candidate_task_index,
             candidate_reuse_index=batch.candidate_reuse_index,
-           shared_input_task_index=batch.shared_input_task_index,
+            shared_input_task_index=batch.shared_input_task_index,
         )
         factual = batch.factual_member_candidate_indices[0]
         counterfactual = batch.counterfactual_member_candidate_indices[0]
+        logical_logits = output.logits.index_select(0, batch.score_reuse_index)
         self.assertFalse(
             torch.allclose(
-                output.logits[list(factual)],
-                output.logits[list(counterfactual)],
+                logical_logits[list(factual)],
+                logical_logits[list(counterfactual)],
                 rtol=0.0,
                 atol=1e-7,
             )
@@ -210,24 +215,25 @@ class CounterfactualCandidateTrainingV031Tests(unittest.TestCase):
         ).eval()
         with torch.no_grad():
             first_output = model(
-               *first.model_inputs(),
-               candidate_task_index=first.candidate_task_index,
+                *first.model_inputs(),
+                candidate_task_index=first.candidate_task_index,
                 candidate_reuse_index=first.candidate_reuse_index,
-               shared_input_task_index=first.shared_input_task_index,
+                shared_input_task_index=first.shared_input_task_index,
             )
             second_output = model(
-               *second.model_inputs(),
-               candidate_task_index=second.candidate_task_index,
+                *second.model_inputs(),
+                candidate_task_index=second.candidate_task_index,
                 candidate_reuse_index=second.candidate_reuse_index,
-               shared_input_task_index=second.shared_input_task_index,
+                shared_input_task_index=second.shared_input_task_index,
             )
         def keyed(batch, logits):
+            logical_logits = logits.index_select(0, batch.score_reuse_index)
             return {
                 (
                     row["pair_id"],
                     row["member"],
                     row["candidate_base_program_id"],
-                ): logits[index]
+                ): logical_logits[index]
                 for index, row in enumerate(batch.candidate_rows)
             }
         first_keyed = keyed(first, first_output.logits)
@@ -253,10 +259,10 @@ class CounterfactualCandidateTrainingV031Tests(unittest.TestCase):
         padded_mask = torch.nn.functional.pad(batch.cell_mask, (0, 3, 0, 2))
         with torch.no_grad():
             compact = model(
-               *batch.model_inputs(),
-               candidate_task_index=batch.candidate_task_index,
+                *batch.model_inputs(),
+                candidate_task_index=batch.candidate_task_index,
                 candidate_reuse_index=batch.candidate_reuse_index,
-               shared_input_task_index=batch.shared_input_task_index,
+                shared_input_task_index=batch.shared_input_task_index,
             ).logits
             padded = model(
                 padded_colors,
@@ -265,10 +271,10 @@ class CounterfactualCandidateTrainingV031Tests(unittest.TestCase):
                 batch.pair_mask,
                 batch.candidate_tokens,
                 batch.candidate_token_mask,
-               batch.candidate_flags,
-               candidate_task_index=batch.candidate_task_index,
+                batch.candidate_flags,
+                candidate_task_index=batch.candidate_task_index,
                 candidate_reuse_index=batch.candidate_reuse_index,
-               shared_input_task_index=batch.shared_input_task_index,
+                shared_input_task_index=batch.shared_input_task_index,
             ).logits
         torch.testing.assert_close(compact, padded, rtol=0.0, atol=1e-6)
 
@@ -302,6 +308,16 @@ class CounterfactualCandidateTrainingV031Tests(unittest.TestCase):
         holdout = run.metrics["deterministic"]["grouped_holdout"]
         self.assertEqual(holdout["pairs"], 1.0)
         self.assertTrue(torch.isfinite(torch.tensor(holdout["binary_cross_entropy"])))
+
+    def test_repeated_factual_scores_are_reused_without_dropping_loss_rows(self):
+        selected = self.corpus.split_pairs("fit")[:8]
+        batch = tensorize_counterfactual_pairs(
+            selected, self.corpus, output_ablated=False
+        )
+        self.assertEqual(len(batch.labels), 320)
+        self.assertLess(len(batch.candidate_task_index), len(batch.labels))
+        self.assertEqual(len(batch.score_reuse_index), len(batch.labels))
+        self.assertEqual(len(set(batch.shared_input_task_index.tolist())), 1)
 
 
 if __name__ == "__main__":

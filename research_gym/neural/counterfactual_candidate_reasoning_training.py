@@ -97,6 +97,7 @@ class CounterfactualBatch:
     candidate_flags: Tensor
     candidate_task_index: Tensor
     candidate_reuse_index: Tensor
+    score_reuse_index: Tensor
     shared_input_task_index: Tensor
     labels: Tensor
     factual_target_indices: Tensor
@@ -286,8 +287,8 @@ def tensorize_counterfactual_pairs(
     flags: list[list[float]] = []
     candidate_reuse_indices: list[int] = []
     candidate_encoding_index: dict[tuple[tuple[int, ...], tuple[float, ...]], int] = {}
-    shared_input_group: dict[str, int] = {}
-    shared_input_task_indices: list[int] = []
+    member_keys: list[tuple[str, str]] = []
+    member_source_hashes: list[str] = []
     for pair_index, pair in enumerate(pairs):
         record = pair.record
         variant = pair.variant
@@ -302,10 +303,19 @@ def tensorize_counterfactual_pairs(
             )
         )
         source_task_sha256 = str(record["source_task_sha256"])
-        group = shared_input_group.setdefault(
-            source_task_sha256, len(shared_input_group)
+        factual_trace = str(record["factual_output_trace_sha256"])
+        counterfactual_trace = (
+            factual_trace
+            if output_ablated
+            else str(variant["counterfactual_output_trace_sha256"])
         )
-        shared_input_task_indices.extend((group, group))
+        member_keys.extend(
+            (
+                (source_task_sha256, factual_trace),
+                (source_task_sha256, counterfactual_trace),
+            )
+        )
+        member_source_hashes.extend((source_task_sha256, source_task_sha256))
         factual_compatible = set(
             str(value)
             for value in record["factual_compatible_candidate_base_program_ids"]
@@ -360,7 +370,33 @@ def tensorize_counterfactual_pairs(
         counterfactual_alternate_indices.append(family_indices[(1, factual_family)])
         factual_member_candidate_indices.append(member_candidate_indices[0])
         counterfactual_member_candidate_indices.append(member_candidate_indices[1])
-    task_batch = tensorize_examples(member_tasks, {"member": 0})
+    logical_task_batch = tensorize_examples(member_tasks, {"member": 0})
+    unique_member_index: dict[tuple[str, str], int] = {}
+    member_to_unique: list[int] = []
+    representatives: list[int] = []
+    for logical_index, key in enumerate(member_keys):
+        if key not in unique_member_index:
+            unique_member_index[key] = len(representatives)
+            representatives.append(logical_index)
+        member_to_unique.append(unique_member_index[key])
+    representative_index = torch.tensor(representatives, dtype=torch.long)
+    colors = logical_task_batch.colors.index_select(0, representative_index)
+    cell_mask = logical_task_batch.cell_mask.index_select(0, representative_index)
+    grid_shapes = logical_task_batch.grid_shapes.index_select(0, representative_index)
+    pair_mask = logical_task_batch.pair_mask.index_select(0, representative_index)
+    model_score_index: dict[tuple[int, int], int] = {}
+    model_candidate_task_indices: list[int] = []
+    model_candidate_reuse_indices: list[int] = []
+    score_reuse_indices: list[int] = []
+    for logical_task_index, encoding_index in zip(
+        candidate_task_indices, candidate_reuse_indices
+    ):
+        key = (member_to_unique[logical_task_index], encoding_index)
+        if key not in model_score_index:
+            model_score_index[key] = len(model_candidate_task_indices)
+            model_candidate_task_indices.append(key[0])
+            model_candidate_reuse_indices.append(key[1])
+        score_reuse_indices.append(model_score_index[key])
     maximum_tokens = max(len(row) for row in encoded_token_rows)
     candidate_tokens = torch.zeros(
         len(encoded_token_rows), maximum_tokens, dtype=torch.long
@@ -369,34 +405,54 @@ def tensorize_counterfactual_pairs(
     for index, encoded in enumerate(encoded_token_rows):
         candidate_tokens[index, : len(encoded)] = torch.tensor(encoded)
         candidate_token_mask[index, : len(encoded)] = True
+    shared_input_group: dict[str, int] = {}
+    shared_input_task_indices: list[int] = []
+    for representative in representatives:
+        source_task_sha256 = member_source_hashes[representative]
+        shared_input_task_indices.append(
+            shared_input_group.setdefault(
+                source_task_sha256, len(shared_input_group)
+            )
+        )
     shared_input_task_index = torch.tensor(shared_input_task_indices, dtype=torch.long)
     if output_ablated:
         for pair_index in range(len(pairs)):
             factual = 2 * pair_index
             counterfactual = factual + 1
             if not (
-                torch.equal(task_batch.colors[factual], task_batch.colors[counterfactual])
-                and torch.equal(
-                    task_batch.cell_mask[factual], task_batch.cell_mask[counterfactual]
+                torch.equal(
+                    logical_task_batch.colors[factual],
+                    logical_task_batch.colors[counterfactual],
                 )
                 and torch.equal(
-                    task_batch.grid_shapes[factual], task_batch.grid_shapes[counterfactual]
+                    logical_task_batch.cell_mask[factual],
+                    logical_task_batch.cell_mask[counterfactual],
                 )
                 and torch.equal(
-                    task_batch.pair_mask[factual], task_batch.pair_mask[counterfactual]
+                    logical_task_batch.grid_shapes[factual],
+                    logical_task_batch.grid_shapes[counterfactual],
+                )
+                and torch.equal(
+                    logical_task_batch.pair_mask[factual],
+                    logical_task_batch.pair_mask[counterfactual],
                 )
             ):
                 raise AssertionError("output-ablated pair members are not tensor-identical")
     return CounterfactualBatch(
-        colors=task_batch.colors,
-        cell_mask=task_batch.cell_mask,
-        grid_shapes=task_batch.grid_shapes,
-        pair_mask=task_batch.pair_mask,
+        colors=colors,
+        cell_mask=cell_mask,
+        grid_shapes=grid_shapes,
+        pair_mask=pair_mask,
         candidate_tokens=candidate_tokens,
         candidate_token_mask=candidate_token_mask,
        candidate_flags=torch.tensor(flags, dtype=torch.float32),
-        candidate_task_index=torch.tensor(candidate_task_indices, dtype=torch.long),
-        candidate_reuse_index=torch.tensor(candidate_reuse_indices, dtype=torch.long),
+        candidate_task_index=torch.tensor(
+            model_candidate_task_indices, dtype=torch.long
+        ),
+        candidate_reuse_index=torch.tensor(
+            model_candidate_reuse_indices, dtype=torch.long
+        ),
+        score_reuse_index=torch.tensor(score_reuse_indices, dtype=torch.long),
         shared_input_task_index=shared_input_task_index,
         labels=torch.tensor(labels, dtype=torch.float32),
         factual_target_indices=torch.tensor(factual_target_indices, dtype=torch.long),
@@ -424,25 +480,26 @@ def counterfactual_training_loss(
     margin: float = 1.0,
     binary_cross_entropy_weight: float = 0.25,
 ) -> CounterfactualLoss:
+    logical_logits = output.logits.index_select(0, batch.score_reuse_index)
     factual_delta = (
-        output.logits.index_select(0, batch.factual_target_indices)
-        - output.logits.index_select(0, batch.factual_alternate_indices)
+        logical_logits.index_select(0, batch.factual_target_indices)
+        - logical_logits.index_select(0, batch.factual_alternate_indices)
     )
     counterfactual_delta = (
-        output.logits.index_select(0, batch.counterfactual_target_indices)
-        - output.logits.index_select(0, batch.counterfactual_alternate_indices)
+        logical_logits.index_select(0, batch.counterfactual_target_indices)
+        - logical_logits.index_select(0, batch.counterfactual_alternate_indices)
     )
     pairwise = torch.cat(
         (
-            F.relu(torch.as_tensor(margin, dtype=output.logits.dtype) - factual_delta),
+            F.relu(torch.as_tensor(margin, dtype=logical_logits.dtype) - factual_delta),
             F.relu(
-                torch.as_tensor(margin, dtype=output.logits.dtype)
+                torch.as_tensor(margin, dtype=logical_logits.dtype)
                 - counterfactual_delta
             ),
         )
     ).mean()
     binary_cross_entropy = F.binary_cross_entropy_with_logits(
-        output.logits, batch.labels
+        logical_logits, batch.labels
     )
     return CounterfactualLoss(
         total=pairwise + binary_cross_entropy_weight * binary_cross_entropy,
@@ -495,13 +552,14 @@ def evaluate_counterfactual_model(
                 candidate_reuse_index=batch.candidate_reuse_index,
                 shared_input_task_index=batch.shared_input_task_index,
             )
+            logical_logits = output.logits.index_select(0, batch.score_reuse_index)
             loss_sum += float(
                 F.binary_cross_entropy_with_logits(
-                    output.logits, batch.labels, reduction="sum"
+                    logical_logits, batch.labels, reduction="sum"
                 )
             )
             candidate_count += len(batch.labels)
-            scores = output.logits.tolist()
+            scores = logical_logits.tolist()
             labels = [bool(value) for value in batch.labels.tolist()]
             all_scores.extend(float(value) for value in scores)
             all_labels.extend(labels)
