@@ -1,0 +1,52 @@
+{
+  "authorization": {
+    "acknowledgment": "I_AUTHORIZED_ONE_TIME_MONOLITHIC_READ",
+    "date": "2026-09-01",
+    "message": "authorized",
+    "source": "explicit user message"
+  },
+  "boundary": {
+    "evaluation_neighbor_arrow_buffers_decoded_due_single_row_group": true,
+    "evaluation_rows_converted_to_python_objects": false,
+    "evaluation_rows_logged": false,
+    "evaluation_rows_parsed_or_inspected": false,
+    "evaluation_rows_persisted": false,
+    "official_held_outputs_used": false,
+    "selection_before_python_conversion": true
+  },
+  "extractor": {
+    "one_time_output_guard": true,
+    "path": "C:/projects/LoopedTransformers/research_gym/scripts/extract_intellect3_arc_training_questions_v0_1.py",
+    "sha256": "003f75e82c12b42e0164611825be872fdee4e6a2c06df399d998a1e51318b6e4"
+  },
+  "input": {
+    "allowlisted_source_indices": 313,
+    "allowlisted_source_indices_sha256": "44e29e1ed21ee95ee2efe62a84e35c375b3819ed5ebf426a990fa92faea2029a",
+    "decoded_columns": [
+      "question",
+      "info"
+    ],
+    "parquet_bytes": 16506139,
+    "parquet_path": ".venv/intellect3-cache/logic-train.parquet",
+    "parquet_row_groups": 1,
+    "parquet_rows": 11647,
+    "parquet_sha256": "91be0da16cec15ef67c6ec7e4de1371811344507df15d8a412077ce95dc39f41",
+    "training_profile_bytes": 99533,
+    "training_profile_path": "data/benchmarks/intellect3_logic_arc_agi_training_profile_v0_1.json",
+    "training_profile_sha256": "0fa5e10c7f1020019671bb45a12aa50ed3a62c158d05499e376b52e1acbedde5"
+  },
+  "output": {
+    "bytes": 1119368,
+    "fields": [
+      "source_index",
+      "task_name",
+      "question",
+      "question_hash"
+    ],
+    "format": "canonical-jsonl",
+    "path": ".venv/intellect3-cache/arc-agi-training-questions-v0_1.jsonl",
+    "rows": 313,
+    "sha256": "0d9d2865a476c6187e71d5a1dd34602cecff13c1c6d8558246f7298a61ac8262"
+  },
+  "schema": "intellect3-arc-training-question-extraction-receipt-v0.1"
+}
