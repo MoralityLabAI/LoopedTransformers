@@ -1,0 +1,118 @@
+{
+  "schema": "intellect3-reasoning-shaper-v0.3.1-phase2-counterfactual-dataset-receipt",
+  "phase": 2,
+  "status": "passed",
+  "generated_at_git_head": "51894b8da70cb613b8aee96598a61e9cccb238d2",
+  "registration": {
+    "path": "configs/intellect3_reasoning_shaper_v0_3_1.json",
+    "sha256": "2c9c2e02a2a364bdc7fc30e2bfb9a8d5d28a916772fbee0fb91cc8d7fceaa399"
+  },
+  "implementation": {
+    "builder": {
+      "path": "research_gym/benchmarks/intellect3_reasoning_shaper_counterfactual_dataset_v0_3.py",
+      "sha256": "0a6bc0ff9226e2939c59f4b572df0f8ce0e73ca810cb40ca1496e3eac30b24cd"
+    },
+    "cli": {
+      "path": "research_gym/scripts/build_intellect3_reasoning_shaper_counterfactual_dataset_v0_3.py",
+      "sha256": "dccfd99e74b6207eeaf992d0cf3323d184fbcc5ff7c9d28076bee3846d6f3129"
+    },
+    "tests": {
+      "path": "tests/test_intellect3_reasoning_shaper_counterfactual_dataset_v0_3.py",
+      "sha256": "886c9bff155b4b93e4cba513976e2aaeb37424852cdd6dad341578463a991b73",
+      "passed": 8,
+      "failed": 0
+    }
+  },
+  "artifacts": {
+    "dataset": {
+      "path": "data/datasets/intellect3_reasoning_shaper_counterfactual_pairs_v0_3_1.jsonl",
+      "sha256": "be28fb751d66af7ce7751297bd139b8f670ef584160dc4df984472ba9cb98e56",
+      "bytes": 21079243
+    },
+    "manifest": {
+      "path": "data/manifests/intellect3_reasoning_shaper_counterfactual_pairs_v0_3_1.json",
+      "sha256": "5ec4842b86b0823c59c7cc7ac76979d180f0e12c08ab125795bbda8e1b80504e"
+    },
+    "audit_sample": {
+      "path": "experiments/intellect3_reasoning_shaper_v0_3_1/phase2_counterfactual_audit_sample.json",
+      "sha256": "95d41107082fb1a5f94d4d58e48d83dbe497bc3a0324d80e9ac7c9a2c3fa394f",
+      "pairs": 5
+    }
+  },
+  "determinism": {
+    "identical_path_rebuilds": 2,
+    "dataset_byte_identical": true,
+    "manifest_byte_identical": true,
+    "audit_sample_byte_identical": true
+  },
+  "dataset": {
+    "task_records": 825,
+    "task_records_by_split": {
+      "fit": 813,
+      "calibration": 6,
+      "grouped_holdout": 6
+    },
+    "provisional_pairs_before_partition": 9584,
+    "pairs_removed_by_split_owner_partition": 1302,
+    "pairs": 8282,
+    "pairs_by_split": {
+      "fit": 7828,
+      "calibration": 84,
+      "grouped_holdout": 370
+    },
+    "dimension_matched_pairs_by_split": {
+      "fit": 5905,
+      "calibration": 34,
+      "grouped_holdout": 265
+    },
+    "candidate_family_pair_owner_counts": {
+      "fit": 1915,
+      "calibration": 42,
+      "grouped_holdout": 98
+    },
+    "fit_target_families": 164,
+    "grouped_holdout_target_families": 23,
+    "unsupported_grouped_holdout_target_families": []
+  },
+  "dataset_gate": {
+    "failed_checks": [],
+    "checks": {
+      "minimum_fit_pairs": true,
+      "minimum_calibration_pairs": true,
+      "minimum_grouped_holdout_pairs": true,
+      "minimum_distinct_fit_family_pairs": true,
+      "every_grouped_holdout_target_family_fit_supported": true,
+      "pair_id_disjoint_splits": true,
+      "task_sha256_disjoint_splits": true,
+      "canonical_sha256_disjoint_splits": true,
+      "source_index_disjoint_splits": true,
+      "candidate_family_pair_disjoint_splits": true,
+      "exact_symbolic_replay": true,
+      "counterfactual_trace_differs_from_factual": true,
+      "same_inputs_and_candidate_order_within_pair": true,
+      "zero_evaluation_rows": true,
+      "zero_official_held_inputs": true,
+      "zero_official_held_outputs": true,
+      "all_passed": true
+    }
+  },
+  "split_and_leakage_audit": {
+    "cross_split_candidate_family_pair_ids_partitioned": 117,
+    "candidate_family_pair_overlaps_after_partition": [],
+    "canonical_sha256_overlaps": [],
+    "source_index_overlaps": [],
+    "task_sha256_overlaps": [],
+    "protected_parquet_accessed": false,
+    "evaluation_rows_present": false,
+    "official_held_inputs_present": false,
+    "official_held_outputs_present": false,
+    "source_splits_preserved": true
+  },
+  "decision": {
+    "training_authorized": true,
+    "phase3_authorized": true,
+    "official_313_row_audit_authorized": false,
+    "protected_evaluation_access_authorized": false,
+    "interpretation": "The preregistered split-owner partition yields a large deterministic, replay-exact, supported, group-disjoint, and leakage-free causal-pair corpus. Every frozen v0.3.1 data gate passes, so paired neural implementation and smoke testing are authorized."
+  }
+}
