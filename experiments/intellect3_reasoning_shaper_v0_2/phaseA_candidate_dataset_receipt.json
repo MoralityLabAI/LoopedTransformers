@@ -1,0 +1,71 @@
+{
+  "schema": "intellect3-reasoning-shaper-v0.2-phaseA-candidate-dataset-receipt",
+  "phase": "A",
+  "status": "passed",
+  "commit_parent": "3aace56",
+  "registration": {
+    "path": "configs/intellect3_reasoning_shaper_v0_2.json",
+    "v0_1_matched_result_sha256": "c1e8fc3d3106c0f9ea5adcf8e5a80ddb4a44e915b410f62d455ec98e0b1f869b"
+  },
+  "source": {
+    "path": "data/datasets/intellect3_reasoning_shaper_v0_1.jsonl",
+    "sha256": "e62922770d183921b3189c906f6067fda0ec49be0a41e46de9cef1dc52ce48ee",
+    "visible_demonstration_tasks": 970,
+    "protected_parquet_accessed": false,
+    "evaluation_rows_accessed": false,
+    "official_held_inputs_accessed": false,
+    "official_held_outputs_accessed": false
+  },
+  "candidate_dataset": {
+    "path": "data/datasets/intellect3_reasoning_shaper_candidates_v0_2.jsonl",
+    "format": "canonical-jsonl-normalized-task-reference",
+    "bytes": 12337020,
+    "sha256": "edd0cc532b3be8512e13d6ca9dc05256170db32319935c203cf3ae978e69f17c",
+    "examples": 19568,
+    "tasks": 970,
+    "compatible_examples": 1138,
+    "incompatible_examples": 18430,
+    "hard_negative_examples": 14550,
+    "easy_negative_examples": 3880,
+    "examples_by_split": {
+      "fit": 18508,
+      "calibration": 531,
+      "grouped_holdout": 529
+    },
+    "candidate_family_vocabulary": 165,
+    "candidate_token_vocabulary": 345
+  },
+  "manifest": {
+    "path": "data/manifests/intellect3_reasoning_shaper_candidates_v0_2.json",
+    "sha256": "a08b4d55d938718b68c9dff725e186870c73b5d2e7496cf0954fbb8df92896ba"
+  },
+  "support_gate": {
+    "fit_positive_families": 163,
+    "grouped_holdout_positive_families": 8,
+    "unsupported_grouped_holdout_positive_families": [],
+    "all_grouped_holdout_positive_families_fit_supported": true
+  },
+  "verification": {
+    "candidate_dataset_byte_deterministic_rerun": true,
+    "manifest_byte_deterministic_identical_path_rerun": true,
+    "canonical_row_hashes_exact": true,
+    "canonical_row_hashes_unique": true,
+    "all_parent_task_references_resolve": true,
+    "all_parent_source_indices_exact": true,
+    "all_parent_splits_exact": true,
+    "every_task_has_compatible_or_refuse_positive": true,
+    "source_splits_preserved": true,
+    "evaluation_fields_present": false,
+    "official_held_input_fields_present": false,
+    "official_held_output_fields_present": false,
+    "unit_tests_passed": 3
+  },
+  "implementation": {
+    "builder_path": "research_gym/benchmarks/intellect3_reasoning_shaper_candidate_dataset_v0_2.py",
+    "builder_sha256": "dd767ce70478646de0e1432a9c34218371be2b26114c2a3ca2b38a02b4c4c522",
+    "cli_path": "research_gym/scripts/build_intellect3_reasoning_shaper_candidate_dataset_v0_2.py",
+    "cli_sha256": "7fb59eec1f4a71b46f33b7cafaf108bfae49d4ea33aa9c7e262cccc01da55210",
+    "tests_path": "tests/test_intellect3_reasoning_shaper_candidate_dataset_v0_2.py",
+    "tests_sha256": "9f1c746e09730ebb7a6bf8e3e4b02e89645f460d03d7ba8715698b652321d160"
+  }
+}
