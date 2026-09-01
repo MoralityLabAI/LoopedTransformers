@@ -117,10 +117,10 @@ class GridEncoder(nn.Module):
         state = state + self.width(widths)[:, :, None, None, :]
         role_ids = torch.full_like(heights, role)
         state = state + self.role(role_ids)[:, :, None, None, :]
-        state = self.cell_projection(state)
         weights = cell_mask.unsqueeze(-1).to(dtype=state.dtype)
         denominator = weights.sum(dim=(-3, -2)).clamp_min(1.0)
-        return (state * weights).sum(dim=(-3, -2)) / denominator
+        pooled = (state * weights).sum(dim=(-3, -2)) / denominator
+        return self.cell_projection(pooled)
 
 
 class ReasoningShaper(nn.Module):
