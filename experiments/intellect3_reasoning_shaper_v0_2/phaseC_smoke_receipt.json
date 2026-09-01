@@ -1,0 +1,107 @@
+{
+  "schema": "intellect3-reasoning-shaper-v0.2-phaseC-smoke-receipt",
+  "phase": "C-smoke",
+  "status": "passed",
+  "commit_parent": "5d1cb3c",
+  "protocol": {
+    "policy": "tied_looped",
+    "seed": 211,
+    "device": "cpu",
+    "cpu_threads": 2,
+    "epochs": 5,
+    "fit_tasks": 920,
+    "fit_candidate_examples": 18508,
+    "task_batch_size": 16,
+    "optimizer": "AdamW",
+    "learning_rate": 0.0003,
+    "weight_decay": 0.0001,
+    "gradient_clip": 1.0,
+    "positive_weight": 17.003890991210938,
+    "selection_split": "calibration"
+  },
+  "inputs": {
+    "source_dataset_sha256": "e62922770d183921b3189c906f6067fda0ec49be0a41e46de9cef1dc52ce48ee",
+    "candidate_dataset_sha256": "edd0cc532b3be8512e13d6ca9dc05256170db32319935c203cf3ae978e69f17c",
+    "candidate_manifest_sha256": "a08b4d55d938718b68c9dff725e186870c73b5d2e7496cf0954fbb8df92896ba",
+    "evaluation_rows_accessed": false,
+    "official_held_inputs_accessed": false,
+    "official_held_outputs_accessed": false
+  },
+  "run1": {
+    "metrics_path": "experiments/intellect3_reasoning_shaper_v0_2/phaseC_smoke_seed211_run1_metrics.json",
+    "metrics_bytes": 5286,
+    "metrics_sha256": "f566aa97a217dd06b57adc4c3d223d14e29f0447af100ab343fe7b863648f621",
+    "deterministic_metrics_path": "experiments/intellect3_reasoning_shaper_v0_2/phaseC_smoke_seed211_run1_deterministic.json",
+    "deterministic_metrics_bytes": 3859,
+    "deterministic_metrics_sha256": "35392931e3de28f3e02e33db9b1c2156bb9070c60165929da4bdb7909133b5d5",
+    "checkpoint_path": "experiments/intellect3_reasoning_shaper_v0_2/phaseC_smoke_seed211_run1_checkpoint.pt",
+    "checkpoint_bytes": 1226793,
+    "checkpoint_sha256": "2f1a06b0cd77f3b5494a8586f0678c553318c4e58f8dfe6016618c73d53f9593",
+    "wall_clock_seconds": 269.62149710000085,
+    "measured_peak_rss_bytes": 999067648
+  },
+  "run2": {
+    "metrics_path": "experiments/intellect3_reasoning_shaper_v0_2/phaseC_smoke_seed211_run2_metrics.json",
+    "metrics_bytes": 5286,
+    "metrics_sha256": "a5e0b08c33e8814d63da35ea6ed6c9921e8ea0e4a52dbd32069efee51173e4b2",
+    "deterministic_metrics_path": "experiments/intellect3_reasoning_shaper_v0_2/phaseC_smoke_seed211_run2_deterministic.json",
+    "deterministic_metrics_bytes": 3859,
+    "deterministic_metrics_sha256": "35392931e3de28f3e02e33db9b1c2156bb9070c60165929da4bdb7909133b5d5",
+    "checkpoint_path": "experiments/intellect3_reasoning_shaper_v0_2/phaseC_smoke_seed211_run2_checkpoint.pt",
+    "checkpoint_bytes": 1226793,
+    "checkpoint_sha256": "ff5650e6fd1e71bfe991e4319e45a3dd8ed66118cd2cdc55c7a72fb4d628ca9f",
+    "wall_clock_seconds": 262.58026940000127,
+    "measured_peak_rss_bytes": 999276544
+  },
+  "result": {
+    "epoch_losses": [
+      1.6554030206256534,
+      1.3235215039278483,
+      1.167013001572063,
+      1.0547634846632903,
+      1.0089548311906986
+    ],
+    "selected_epoch": 5,
+    "optimizer_steps": 290,
+    "parameters": 298706,
+    "grouped_holdout": {
+      "top_1_family_recall": 0.96,
+      "top_3_family_recall": 0.96,
+      "top_5_family_recall": 0.96,
+      "top_10_family_recall": 1.0,
+      "top_20_family_recall": 1.0,
+      "mean_exact_gate_candidate_evaluations": 1.24,
+      "binary_compatibility_auc": 0.9325536062378168,
+      "binary_compatibility_precision": 0.25961538461538464,
+      "binary_compatibility_recall": 1.0,
+      "refuse_precision": 1.0,
+      "refuse_recall": 1.0,
+      "unsafe_execution_count": 0,
+      "unsafe_execution_rate": 0.0
+    }
+  },
+  "determinism": {
+    "deterministic_metric_files_byte_identical": true,
+    "checkpoint_state_dict_tensors_bit_identical": true,
+    "checkpoint_container_files_byte_identical": false,
+    "runtime_rss_and_wall_clock_excluded_from_deterministic_payload": true
+  },
+  "gate": {
+    "finite_loss_and_gradients": true,
+    "final_loss_below_initial_loss": true,
+    "peak_rss_at_most_4_gib": true,
+    "parameters_at_most_1500000": true,
+    "grouped_holdout_top5_family_recall_at_least_0_60": true,
+    "unsafe_execution_count_zero": true,
+    "deterministic_replay_exact": true,
+    "all_passed": true
+  },
+  "implementation": {
+    "model_path": "research_gym/neural/candidate_reasoning_shaper.py",
+    "model_sha256": "93676297ef403b84e809502ef791fa9baed044bc0f0ca08fe91fea726b80052d",
+    "trainer_path": "research_gym/neural/candidate_reasoning_training.py",
+    "trainer_sha256": "12f1d5f2df4f527e5365e9adc6c2c3483c9a186545a80da336bbab2286f60a83",
+    "cli_path": "research_gym/scripts/train_intellect3_candidate_reasoning_shaper_v0_2.py",
+    "cli_sha256": "0c1a964610f893399b4047376eeb2fc6f4cec775784426106fcfe698b60ce336"
+  }
+}
