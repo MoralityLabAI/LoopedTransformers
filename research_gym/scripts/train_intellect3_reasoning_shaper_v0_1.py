@@ -28,6 +28,8 @@ def main() -> None:
     parser.add_argument("--epochs", type=int, required=True)
     parser.add_argument("--maximum-fit-examples", type=int, required=True)
     parser.add_argument("--batch-size", type=int, choices=(8, 16, 32))
+    parser.add_argument("--class-balanced-loss", action="store_true")
+    parser.add_argument("--calibration-selection", action="store_true")
     parser.add_argument("--metrics-output", type=Path, required=True)
     parser.add_argument("--deterministic-metrics-output", type=Path, required=True)
     parser.add_argument("--checkpoint-output", type=Path, required=True)
@@ -41,6 +43,8 @@ def main() -> None:
         epochs=arguments.epochs,
         maximum_fit_examples=arguments.maximum_fit_examples,
         batch_size=arguments.batch_size,
+        class_balanced_loss=arguments.class_balanced_loss,
+        calibration_selection=arguments.calibration_selection,
     )
     for path in (
         arguments.metrics_output,

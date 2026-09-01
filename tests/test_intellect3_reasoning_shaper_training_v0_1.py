@@ -3,6 +3,7 @@ import torch
 from research_gym.neural.reasoning_shaper import ReasoningShaperConfig
 from research_gym.neural.reasoning_shaper_training import (
     ReasoningShaperCorpus,
+    class_balanced_loss_weights,
     deterministic_metric_payload,
     evaluate_program_recall,
     peak_rss_bytes,
@@ -50,6 +51,13 @@ def test_batch_preflight_selects_registered_size() -> None:
     assert select_batch_size(ReasoningShaperConfig()) in (8, 16, 32)
 
 
+def test_class_balancing_upweights_rare_present_labels() -> None:
+    examples = [_example("a") for _ in range(4)] + [_example("b")]
+    weights = class_balanced_loss_weights(examples, {"a": 0, "b": 1, "c": 2})
+    assert weights[1] > weights[0] > weights[2]
+    torch.testing.assert_close(weights[:2].mean(), torch.tensor(1.0))
+
+
 def test_os_peak_rss_is_measured() -> None:
     assert peak_rss_bytes() > 0
 
@@ -82,4 +90,7 @@ def test_program_recall_counts_top_k() -> None:
     )
     assert metrics["top_1_recall"] == 0.0
     assert metrics["top_3_recall"] == 1.0
-
+    assert metrics["mean_label_rank"] == 2.0
+    assert metrics["top20_gated_label_coverage_proxy"] == 1.0
+    assert "top1_expected_calibration_error_10_bin" in metrics
+    assert metrics["by_program_bucket"]["direct"]["top_5_recall"] == 1.0

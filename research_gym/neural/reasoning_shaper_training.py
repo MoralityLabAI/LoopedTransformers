@@ -238,11 +238,72 @@ def _batches(
         )
 
 
-def _loss(output, labels: Tensor) -> Tensor:
-    total = F.cross_entropy(output.logits, labels)
+def class_balanced_loss_weights(
+    examples: Sequence[Mapping[str, object]], label_to_index: Mapping[str, int]
+) -> Tensor:
+    """Return square-root inverse-frequency weights with unit present-class mean."""
+
+    counts = torch.zeros(len(label_to_index), dtype=torch.float32)
+    for example in examples:
+        counts[label_to_index[str(example["label"])]] += 1
+    present = counts > 0
+    weights = torch.zeros_like(counts)
+    weights[present] = counts[present].rsqrt()
+    weights[present] /= weights[present].mean()
+    return weights
+
+
+def _loss(output, labels: Tensor, *, class_weights: Tensor | None = None) -> Tensor:
+    total = F.cross_entropy(output.logits, labels, weight=class_weights)
     for auxiliary in output.auxiliary_logits:
-        total = total + 0.2 * F.cross_entropy(auxiliary, labels)
+        total = total + 0.2 * F.cross_entropy(
+            auxiliary, labels, weight=class_weights
+        )
     return total
+
+
+def _expected_calibration_error(
+    confidence: Sequence[float], correct: Sequence[bool], *, bins: int = 10
+) -> float:
+    if len(confidence) != len(correct) or not confidence:
+        raise ValueError("calibration inputs must be non-empty and aligned")
+    total = len(confidence)
+    error = 0.0
+    for bin_index in range(bins):
+        lower = bin_index / bins
+        upper = (bin_index + 1) / bins
+        members = [
+            index
+            for index, value in enumerate(confidence)
+            if (value >= lower if bin_index == 0 else value > lower) and value <= upper
+        ]
+        if not members:
+            continue
+        average_confidence = sum(confidence[index] for index in members) / len(members)
+        average_accuracy = sum(float(correct[index]) for index in members) / len(members)
+        error += len(members) / total * abs(average_confidence - average_accuracy)
+    return error
+
+
+def _program_bucket(label: str) -> str:
+    if label == "REFUSE":
+        return "REFUSE"
+    if "@" in label or "|" in label:
+        return "parameterized"
+    return "direct"
+
+
+def _grid_size_bucket(example: Mapping[str, object]) -> str:
+    maximum = max(
+        max(int(pair[role]["height"]), int(pair[role]["width"]))
+        for pair in example["pairs"]  # type: ignore[union-attr]
+        for role in ("input", "output")
+    )
+    if maximum <= 10:
+        return "small_le_10"
+    if maximum <= 20:
+        return "medium_11_20"
+    return "large_21_32"
 
 
 def evaluate_program_recall(
@@ -251,13 +312,18 @@ def evaluate_program_recall(
     *,
     label_to_index: Mapping[str, int],
     batch_size: int,
-) -> dict[str, float]:
+) -> dict[str, object]:
     if not examples:
         raise ValueError("evaluation split is empty")
     model.eval()
     hits = {top_k: 0 for top_k in TOP_K_VALUES}
     losses = 0.0
     count = 0
+    all_labels: list[int] = []
+    all_orders: list[list[int]] = []
+    all_confidence: list[float] = []
+    all_refuse_probability: list[float] = []
+    refuse_index = label_to_index.get("REFUSE")
     with torch.no_grad():
         indices = list(range(len(examples)))
         for batch in _batches(
@@ -267,13 +333,61 @@ def evaluate_program_recall(
             losses += float(F.cross_entropy(output.logits, batch.labels, reduction="sum"))
             count += len(batch.labels)
             order = output.logits.argsort(dim=-1, descending=True)
+            probabilities = output.logits.softmax(dim=-1)
+            all_labels.extend(int(value) for value in batch.labels.tolist())
+            all_orders.extend([list(map(int, row)) for row in order.tolist()])
+            all_confidence.extend(float(value) for value in probabilities.max(dim=-1).values)
+            if refuse_index is not None:
+                all_refuse_probability.extend(
+                    float(value) for value in probabilities[:, refuse_index]
+                )
             for top_k in TOP_K_VALUES:
                 width = min(top_k, order.shape[1])
                 hits[top_k] += int(
                     (order[:, :width] == batch.labels.unsqueeze(1)).any(dim=1).sum()
                 )
-    metrics = {f"top_{top_k}_recall": hits[top_k] / count for top_k in TOP_K_VALUES}
+    metrics: dict[str, object] = {
+        f"top_{top_k}_recall": hits[top_k] / count for top_k in TOP_K_VALUES
+    }
     metrics["cross_entropy"] = losses / count
+    top_predictions = [order[0] for order in all_orders]
+    top_correct = [prediction == label for prediction, label in zip(top_predictions, all_labels)]
+    metrics["top1_expected_calibration_error_10_bin"] = _expected_calibration_error(
+        all_confidence, top_correct
+    )
+    ranks = [order.index(label) + 1 for order, label in zip(all_orders, all_labels)]
+    metrics["mean_label_rank"] = sum(ranks) / count
+    metrics["mean_top20_candidate_evaluations_proxy"] = (
+        sum(min(rank, 20) for rank in ranks) / count
+    )
+    metrics["top20_gated_label_coverage_proxy"] = hits[20] / count
+    if refuse_index is not None:
+        actual_refuse = [label == refuse_index for label in all_labels]
+        predicted_refuse = [prediction == refuse_index for prediction in top_predictions]
+        true_positive = sum(a and p for a, p in zip(actual_refuse, predicted_refuse))
+        metrics["refuse_precision"] = (
+            true_positive / sum(predicted_refuse) if any(predicted_refuse) else 0.0
+        )
+        metrics["refuse_recall"] = (
+            true_positive / sum(actual_refuse) if any(actual_refuse) else 0.0
+        )
+        metrics["refuse_expected_calibration_error_10_bin"] = (
+            _expected_calibration_error(all_refuse_probability, actual_refuse)
+        )
+    for dimension, bucket_function in (
+        ("program_bucket", lambda example: _program_bucket(str(example["label"]))),
+        ("grid_size_bucket", _grid_size_bucket),
+    ):
+        grouped: dict[str, dict[str, float | int]] = {}
+        for index, example in enumerate(examples):
+            bucket = bucket_function(example)
+            entry = grouped.setdefault(bucket, {"examples": 0, "top_5_recall": 0.0})
+            entry["examples"] = int(entry["examples"]) + 1
+            if all_labels[index] in all_orders[index][: min(5, len(all_orders[index]))]:
+                entry["top_5_recall"] = float(entry["top_5_recall"]) + 1.0
+        for entry in grouped.values():
+            entry["top_5_recall"] = float(entry["top_5_recall"]) / int(entry["examples"])
+        metrics[f"by_{dimension}"] = grouped
     return metrics
 
 
@@ -289,6 +403,8 @@ def run_training(
     gradient_clip: float = 1.0,
     batch_size: int | None = None,
     config: ReasoningShaperConfig | None = None,
+    class_balanced_loss: bool = False,
+    calibration_selection: bool = False,
 ) -> TrainingRun:
     if epochs <= 0 or maximum_fit_examples <= 0:
         raise ValueError("epochs and maximum_fit_examples must be positive")
@@ -304,6 +420,7 @@ def run_training(
     torch.manual_seed(seed)
 
     fit = list(corpus.split("fit"))[:maximum_fit_examples]
+    calibration = list(corpus.split("calibration"))
     grouped_holdout = list(corpus.split("grouped_holdout"))
     label_to_index = corpus.label_to_index
     model = ReasoningShaper(
@@ -317,7 +434,16 @@ def run_training(
         model.parameters(), lr=learning_rate, weight_decay=weight_decay
     )
     generator = torch.Generator().manual_seed(seed)
+    class_weights = (
+        class_balanced_loss_weights(fit, label_to_index)
+        if class_balanced_loss
+        else None
+    )
     epoch_losses: list[float] = []
+    calibration_history: list[dict[str, object]] = []
+    best_calibration_key = (-1.0, float("-inf"))
+    best_state: dict[str, Tensor] | None = None
+    selected_epoch = epochs
     finite_gradients = True
     optimizer_steps = 0
     started = time.perf_counter()
@@ -335,7 +461,7 @@ def run_training(
         ):
             optimizer.zero_grad(set_to_none=True)
             output = model(*batch.model_inputs())
-            loss = _loss(output, batch.labels)
+            loss = _loss(output, batch.labels, class_weights=class_weights)
             if not torch.isfinite(loss):
                 raise RuntimeError("non-finite training loss")
             loss.backward()
@@ -351,6 +477,31 @@ def run_training(
             example_count += batch_count
             measured_peak = max(measured_peak, peak_rss_bytes())
         epoch_losses.append(loss_sum / example_count)
+        if calibration_selection:
+            calibration_metrics = evaluate_program_recall(
+                model,
+                calibration,
+                label_to_index=label_to_index,
+                batch_size=selected_batch_size,
+            )
+            calibration_history.append(
+                {"epoch": _epoch + 1, **calibration_metrics}
+            )
+            selection_key = (
+                float(calibration_metrics["top_5_recall"]),
+                -float(calibration_metrics["cross_entropy"]),
+            )
+            if selection_key > best_calibration_key:
+                best_calibration_key = selection_key
+                selected_epoch = _epoch + 1
+                best_state = {
+                    name: value.detach().clone()
+                    for name, value in model.state_dict().items()
+                }
+    if calibration_selection:
+        if best_state is None:
+            raise AssertionError("calibration selection failed to retain a checkpoint")
+        model.load_state_dict(best_state)
     holdout = evaluate_program_recall(
         model,
         grouped_holdout,
@@ -360,6 +511,8 @@ def run_training(
     measured_peak = max(measured_peak, peak_rss_bytes())
     deterministic_metrics = {
         "epoch_losses": epoch_losses,
+        "calibration_history": calibration_history,
+        "selected_epoch": selected_epoch,
         "grouped_holdout": holdout,
         "finite_gradients": finite_gradients,
         "optimizer_steps": optimizer_steps,
@@ -371,7 +524,10 @@ def run_training(
         "epochs": epochs,
         "fit_examples": len(fit),
         "grouped_holdout_examples": len(grouped_holdout),
+        "calibration_examples": len(calibration),
         "batch_size": selected_batch_size,
+        "class_balanced_loss": class_balanced_loss,
+        "calibration_selection": calibration_selection,
         "parameters": model.unique_parameter_count(),
         "dataset_sha256": corpus.dataset_sha256,
         "manifest_sha256": corpus.manifest_sha256,
@@ -399,6 +555,7 @@ __all__ = [
     "ReasoningShaperCorpus",
     "TensorBatch",
     "TrainingRun",
+    "class_balanced_loss_weights",
     "deterministic_metric_payload",
     "evaluate_program_recall",
     "load_reasoning_shaper_corpus",
