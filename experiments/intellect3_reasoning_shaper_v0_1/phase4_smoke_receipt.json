@@ -1,0 +1,103 @@
+{
+  "schema": "intellect3-reasoning-shaper-phase4-smoke-receipt-v0.1",
+  "phase": 4,
+  "status": "passed",
+  "commit_parent": "c3ee9ed",
+  "protocol": {
+    "policy": "tied_looped",
+    "device": "cpu",
+    "cpu_threads": 2,
+    "seed": 211,
+    "fit_examples": 920,
+    "maximum_fit_examples": 2000,
+    "epochs": 5,
+    "batch_size": 16,
+    "optimizer": "AdamW",
+    "learning_rate": 0.0003,
+    "weight_decay": 0.0001,
+    "gradient_clip": 1.0
+  },
+  "inputs": {
+    "dataset_sha256": "e62922770d183921b3189c906f6067fda0ec49be0a41e46de9cef1dc52ce48ee",
+    "manifest_sha256": "4d1b6eff8b16852471c03fdfe6c629877327b049ecb8793c436ef90f432bce19",
+    "fit_examples": 920,
+    "grouped_holdout_examples": 25,
+    "evaluation_rows_accessed": false,
+    "official_held_outputs_accessed": false
+  },
+  "run1": {
+    "metrics_path": "experiments/intellect3_reasoning_shaper_v0_1/phase4_smoke_seed211_run1_metrics.json",
+    "metrics_bytes": 1034,
+    "metrics_sha256": "58f3d7b8051218be991402686e8084d09b51479466b1b3f87883e356e5a29f5f",
+    "deterministic_metrics_path": "experiments/intellect3_reasoning_shaper_v0_1/phase4_smoke_seed211_run1_deterministic.json",
+    "deterministic_metrics_bytes": 743,
+    "deterministic_metrics_sha256": "d2c168be6ccbe6edb261f51097d207cdf5e401048947775384cd394b9b664956",
+    "checkpoint_path": "experiments/intellect3_reasoning_shaper_v0_1/phase4_smoke_seed211_run1_checkpoint.pt",
+    "checkpoint_bytes": 626477,
+    "checkpoint_sha256": "5b52add5a1042a783910ff1dbd0ad09442ef704c6d4a2f195d1a12ac6ae01dae",
+    "wall_clock_seconds": 50.97116630000528,
+    "measured_peak_rss_bytes": 414400512
+  },
+  "run2": {
+    "metrics_path": "experiments/intellect3_reasoning_shaper_v0_1/phase4_smoke_seed211_run2_metrics.json",
+    "metrics_bytes": 1034,
+    "metrics_sha256": "805bd357bff698dac8aba435bbe8c854c6246ec65ee5cf4eb3a9853ec1eb10aa",
+    "deterministic_metrics_path": "experiments/intellect3_reasoning_shaper_v0_1/phase4_smoke_seed211_run2_deterministic.json",
+    "deterministic_metrics_bytes": 743,
+    "deterministic_metrics_sha256": "d2c168be6ccbe6edb261f51097d207cdf5e401048947775384cd394b9b664956",
+    "checkpoint_path": "experiments/intellect3_reasoning_shaper_v0_1/phase4_smoke_seed211_run2_checkpoint.pt",
+    "checkpoint_bytes": 626477,
+    "checkpoint_sha256": "09af0cf4f1441eb29bf25c75b59117a53738cd50cc6260969926bb4a6cfdaef4",
+    "wall_clock_seconds": 52.08127080000122,
+    "measured_peak_rss_bytes": 414101504
+  },
+  "result": {
+    "epoch_losses": [
+      7.22204938142196,
+      6.217278211013131,
+      5.4538168409596315,
+      4.763345681066099,
+      4.179257210441258
+    ],
+    "grouped_holdout": {
+      "top_1_recall": 0.24,
+      "top_3_recall": 0.52,
+      "top_5_recall": 0.6,
+      "top_10_recall": 0.64,
+      "top_20_recall": 0.68,
+      "cross_entropy": 4.176543960571289
+    },
+    "optimizer_steps": 290,
+    "finite_gradients": true,
+    "parameters": 148635,
+    "maximum_measured_peak_rss_bytes": 414400512,
+    "unsafe_execution_count": 0,
+    "unsafe_execution_rate": 0.0
+  },
+  "determinism": {
+    "metric_tolerance": 0.000001,
+    "deterministic_metric_files_byte_identical": true,
+    "checkpoint_state_dict_tensors_bit_identical": true,
+    "checkpoint_container_files_byte_identical": false,
+    "checkpoint_container_difference_note": "PyTorch archive container bytes differ across output filenames; every named state_dict tensor was independently compared with torch.equal and matched exactly.",
+    "runtime_rss_and_wall_clock_excluded_from_deterministic_payload": true
+  },
+  "gate": {
+    "finite_loss_and_gradients": true,
+    "final_loss_below_initial_loss": true,
+    "peak_rss_at_most_4_gib": true,
+    "parameters_at_most_1500000": true,
+    "grouped_holdout_top5_recall_at_least_0_60": true,
+    "exact_gate_unsafe_execution_count_zero": true,
+    "deterministic_replay_within_1e_6": true,
+    "all_passed": true
+  },
+  "implementation": {
+    "model_path": "research_gym/neural/reasoning_shaper.py",
+    "model_sha256": "7e6a64663270a55f896b39eab4ad5ddff7652a4ade9411a4f84fc8121bfe4c45",
+    "trainer_path": "research_gym/neural/reasoning_shaper_training.py",
+    "trainer_sha256": "b5417c5021abae159702dbd24492e36f62bd17a53a67a324fcc8bfccfecd2123",
+    "cli_path": "research_gym/scripts/train_intellect3_reasoning_shaper_v0_1.py",
+    "cli_sha256": "b4fd515b6925d7c13b096845d2dfd4614a169897facad2d5e50c330475b85b6e"
+  }
+}
