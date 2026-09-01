@@ -1,0 +1,65 @@
+{
+  "schema": "intellect3-reasoning-shaper-v0.2-phaseB-model-receipt",
+  "phase": "B",
+  "status": "passed",
+  "commit_parent": "46a3ef2",
+  "inputs": {
+    "candidate_manifest_path": "data/manifests/intellect3_reasoning_shaper_candidates_v0_2.json",
+    "candidate_manifest_sha256": "a08b4d55d938718b68c9dff725e186870c73b5d2e7496cf0954fbb8df92896ba",
+    "candidate_token_vocabulary_with_padding": 346,
+    "maximum_pairs": 10,
+    "maximum_height": 32,
+    "maximum_width": 32,
+    "maximum_candidate_tokens": 16
+  },
+  "architecture": {
+    "d_model": 96,
+    "nhead": 4,
+    "dim_feedforward": 192,
+    "spatial_convolution_layers": 3,
+    "spatial_pooling": ["masked_mean", "masked_max"],
+    "candidate_encoder_layers": 1,
+    "physical_reasoning_blocks": 1,
+    "loop_visits": 6,
+    "auxiliary_visits": [2, 4],
+    "dropout": 0.0,
+    "unique_parameters": 298706,
+    "maximum_parameters": 1500000
+  },
+  "controls": {
+    "tied_looped": {
+      "visits": 6,
+      "unique_parameters": 298706
+    },
+    "single_visit": {
+      "visits": 1,
+      "unique_parameters": 298706
+    },
+    "demo_output_ablated": {
+      "visits": 6,
+      "unique_parameters": 298706
+    },
+    "exact_equal_parameter_counts": true
+  },
+  "verification": {
+    "model_tests_passed": 8,
+    "forward_shapes_passed": true,
+    "spatial_arrangement_sensitivity_passed": true,
+    "candidate_token_sensitivity_passed": true,
+    "padding_invariance_passed": true,
+    "one_physical_block_reused_six_times": true,
+    "auxiliary_gradients_reach_spatial_encoder": true,
+    "auxiliary_gradients_reach_candidate_encoder": true,
+    "auxiliary_gradients_reach_reasoning_block": true,
+    "output_ablation_independence_passed": true,
+    "evaluation_rows_accessed": false,
+    "official_held_inputs_accessed": false,
+    "official_held_outputs_accessed": false
+  },
+  "implementation": {
+    "model_path": "research_gym/neural/candidate_reasoning_shaper.py",
+    "model_sha256": "4e9bdac36e7bdc8ccbb85a9d51fa7c7c87d40efb06e2583bc4d8a4dc7bfe7750",
+    "tests_path": "tests/test_intellect3_candidate_reasoning_shaper_model_v0_2.py",
+    "tests_sha256": "98c5d8d2aeb40d4a19d1c0a96d4d01db08b3de3e28dfe5f9e5cd8c2e53a2513e"
+  }
+}
