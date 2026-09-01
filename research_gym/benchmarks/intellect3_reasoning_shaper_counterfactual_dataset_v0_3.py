@@ -87,27 +87,30 @@ def _normalise_grid(
     maximum_width: int,
     allowed_cells: frozenset[int],
 ) -> Grid | None:
-    if not isinstance(value, (list, tuple)) or not value or len(value) > maximum_height:
+    result = _coerce_grid(value)
+    if result is None or len(result) > maximum_height or len(result[0]) > maximum_width:
+        return None
+    return result if all(cell in allowed_cells for row in result for cell in row) else None
+
+
+def _coerce_grid(value: object) -> Grid | None:
+    """Validate grid structure without applying v0.3 generation eligibility caps."""
+
+    if not isinstance(value, (list, tuple)) or not value:
         return None
     width = None
     result: Grid = []
     for raw_row in value:
         if not isinstance(raw_row, (list, tuple)) or not raw_row:
             return None
-        if width is None:
-            width = len(raw_row)
-            if width > maximum_width:
-                return None
+        width = len(raw_row) if width is None else width
         if len(raw_row) != width:
             return None
         row: list[int] = []
         for raw_cell in raw_row:
             if isinstance(raw_cell, bool) or not isinstance(raw_cell, int):
                 return None
-            cell = int(raw_cell)
-            if cell not in allowed_cells:
-                return None
-            row.append(cell)
+            row.append(int(raw_cell))
         result.append(row)
     return result
 
@@ -195,7 +198,8 @@ def freeze_selected_candidate_families(
         similarity = 0.0
         try:
             raw_outputs = [candidate(source) for source, _ in pairs]
-            normalised = [
+            replay_outputs = [_coerce_grid(output) for output in raw_outputs]
+            eligible_outputs = [
                 _normalise_grid(
                     output,
                     maximum_height=maximum_height,
@@ -204,11 +208,15 @@ def freeze_selected_candidate_families(
                 )
                 for output in raw_outputs
             ]
-            if all(output is not None for output in normalised):
-                outputs = tuple(output for output in normalised if output is not None)
+            if all(output is not None for output in replay_outputs):
+                replay = tuple(output for output in replay_outputs if output is not None)
                 compatible, mode, similarity = _compatibility(
-                    outputs, targets, preserve_colors=entry.preserve_colors
+                    replay, targets, preserve_colors=entry.preserve_colors
                 )
+                if all(output is not None for output in eligible_outputs):
+                    outputs = tuple(
+                        output for output in eligible_outputs if output is not None
+                    )
         except Exception:
             pass
         by_family[entry.base_program_id].append(
@@ -253,7 +261,11 @@ def freeze_selected_candidate_families(
         ):
             raise ValueError("frozen candidate compatibility mode differs from v0.2 row")
         if abs(best.visible_similarity - float(row["visible_similarity"])) > 1e-12:
-            raise ValueError("frozen candidate visible similarity differs from v0.2 row")
+            raise ValueError(
+                "frozen candidate visible similarity differs from v0.2 row: "
+                f"{base_program_id} recomputed={best.visible_similarity!r} "
+                f"registered={float(row['visible_similarity'])!r}"
+            )
         frozen[base_program_id] = best
     return frozen
 

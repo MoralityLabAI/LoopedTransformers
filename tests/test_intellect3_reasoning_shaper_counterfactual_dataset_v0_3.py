@@ -9,6 +9,7 @@ from research_gym.benchmarks.intellect3_reasoning_shaper_counterfactual_dataset_
     build_task_counterfactual_record,
     family_pair_id,
     filter_cross_split_family_pairs,
+    freeze_selected_candidate_families,
     output_trace_sha256,
     pair_id,
 )
@@ -159,6 +160,27 @@ class CounterfactualDatasetV03Tests(unittest.TestCase):
             "arc.v023/flip_h", preserve_colors=False, learned=False
         )
         self.assertFalse(any("@" in token for token in tokens))
+
+    def test_frozen_similarity_precedes_generation_size_cap(self):
+        colors = [[1] for _ in range(31)]
+        pairs = [(colors, colors)]
+        copy_family = next(
+            family
+            for family in evaluate_candidate_families(pairs)
+            if family["base_program_id"] == "arc.v023/copy"
+        )
+        row = candidate_row(copy_family)
+        row["task_sha256"] = "oversize-copy"
+        frozen = freeze_selected_candidate_families(
+            pairs,
+            [row],
+            maximum_height=30,
+            maximum_width=30,
+            allowed_cells=frozenset(range(10)),
+        )["arc.v023/copy"]
+        self.assertTrue(frozen.factual_compatible)
+        self.assertEqual(frozen.visible_similarity, 1.0)
+        self.assertIsNone(frozen.outputs)
 
 
 if __name__ == "__main__":
