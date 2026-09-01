@@ -447,6 +447,45 @@ def filter_cross_split_family_pairs(
     return filtered, removed, overlapping
 
 
+def partition_family_pairs_by_owner(
+    records: Sequence[Mapping[str, object]],
+    owner_precedence: Sequence[str],
+) -> tuple[list[dict[str, object]], int, tuple[str, ...], dict[str, int]]:
+    """Retain each family pair only in its registered highest-precedence split."""
+
+    if tuple(sorted(owner_precedence)) != tuple(sorted(SPLITS)) or len(
+        set(owner_precedence)
+    ) != len(SPLITS):
+        raise ValueError("family-pair owner precedence must contain every split once")
+    pair_splits: dict[str, set[str]] = defaultdict(set)
+    for record in records:
+        for variant in record["counterfactuals"]:  # type: ignore[index]
+            pair_splits[str(variant["candidate_family_pair_id"])].add(  # type: ignore[index]
+                str(record["split"])
+            )
+    owners = {
+        pair_key: next(split for split in owner_precedence if split in splits)
+        for pair_key, splits in pair_splits.items()
+    }
+    overlapping = tuple(
+        sorted(pair_key for pair_key, splits in pair_splits.items() if len(splits) > 1)
+    )
+    removed = 0
+    filtered: list[dict[str, object]] = []
+    for record in records:
+        split = str(record["split"])
+        variants = [
+            dict(variant)
+            for variant in record["counterfactuals"]  # type: ignore[index]
+            if owners[str(variant["candidate_family_pair_id"])] == split  # type: ignore[index]
+        ]
+        removed += len(record["counterfactuals"]) - len(variants)  # type: ignore[arg-type]
+        if variants:
+            filtered.append(_seal_task_record({**record, "counterfactuals": variants}))
+    owner_counts = dict(sorted(Counter(owners.values()).items()))
+    return filtered, removed, overlapping, owner_counts
+
+
 def _cross_split_overlaps(
     records: Sequence[Mapping[str, object]], key: str
 ) -> list[str]:
@@ -506,6 +545,33 @@ def _write_audit_sample(
     return sample
 
 
+def _load_effective_registration(
+    config_path: Path,
+) -> tuple[dict[str, object], dict[str, object]]:
+    registration = json.loads(config_path.read_text(encoding="utf-8"))
+    schema = registration.get("schema")
+    if schema == "intellect3-reasoning-shaper-registration-v0.3":
+        return registration, registration
+    if schema != "intellect3-reasoning-shaper-registration-v0.3.1":
+        raise ValueError("unexpected counterfactual dataset registration schema")
+    base_reference = registration["lineage"]["base_registration"]
+    base_path = Path(str(base_reference["path"]))
+    if sha256_file(base_path) != str(base_reference["sha256"]):
+        raise ValueError("v0.3.1 base registration hash mismatch")
+    base = json.loads(base_path.read_text(encoding="utf-8"))
+    if base.get("schema") != "intellect3-reasoning-shaper-registration-v0.3":
+        raise ValueError("v0.3.1 base registration schema mismatch")
+    if registration["dataset_gate"] != base["dataset_gate"]:
+        raise ValueError("v0.3.1 changed the inherited dataset gate")
+    if registration["stop_policy"] != base["stop_policy"]:
+        raise ValueError("v0.3.1 changed the inherited stop policy")
+    effective = json.loads(json.dumps(base))
+    effective["data"].update(registration["data_output_overrides"])
+    effective["dataset_gate"] = registration["dataset_gate"]
+    effective["stop_policy"] = registration["stop_policy"]
+    return registration, effective
+
+
 def build_counterfactual_dataset(
     *,
     config_path: Path,
@@ -516,9 +582,8 @@ def build_counterfactual_dataset(
     manifest_path: Path,
     audit_sample_path: Path,
 ) -> dict[str, object]:
-    config = json.loads(config_path.read_text(encoding="utf-8"))
-    if config["schema"] != "intellect3-reasoning-shaper-registration-v0.3":
-        raise ValueError("unexpected counterfactual dataset registration schema")
+    registration, config = _load_effective_registration(config_path)
+    registration_schema = str(registration["schema"])
     expected_inputs = {
         "source_dataset": source_dataset_path,
         "candidate_dataset": candidate_dataset_path,
@@ -527,6 +592,14 @@ def build_counterfactual_dataset(
     for key, path in expected_inputs.items():
         if sha256_file(path) != str(config["data"][key]["sha256"]):
             raise ValueError(f"{key} hash differs from frozen v0.3 registration")
+    output_expectations = {
+        "output_dataset_path": output_path,
+        "output_manifest_path": manifest_path,
+        "output_audit_sample_path": audit_sample_path,
+    }
+    for key, path in output_expectations.items():
+        if path.as_posix() != str(config["data"][key]):
+            raise ValueError(f"{key} differs from frozen registration")
     source_examples = [
         json.loads(line)
         for line in source_dataset_path.read_text(encoding="utf-8").splitlines()
@@ -564,9 +637,19 @@ def build_counterfactual_dataset(
         if record is not None:
             records.append(record)
     provisional_pairs = len(_flatten_pairs(records))
-    records, removed_pairs, overlapping_family_pairs = filter_cross_split_family_pairs(
-        records
-    )
+    owner_counts: dict[str, int] = {}
+    if registration_schema == "intellect3-reasoning-shaper-registration-v0.3.1":
+        partition = registration["candidate_family_pair_partition"]
+        owner_precedence = tuple(str(value) for value in partition["owner_precedence"])
+        records, removed_pairs, overlapping_family_pairs, owner_counts = (
+            partition_family_pairs_by_owner(records, owner_precedence)
+        )
+        partition_strategy = "registered-split-owner-precedence"
+    else:
+        records, removed_pairs, overlapping_family_pairs = (
+            filter_cross_split_family_pairs(records)
+        )
+        partition_strategy = "remove-all-cross-split-family-pairs"
     pair_rows = _flatten_pairs(records)
     pair_ids = [str(variant["pair_id"]) for _, variant in pair_rows]
     if len(pair_ids) != len(set(pair_ids)):
@@ -617,7 +700,7 @@ def build_counterfactual_dataset(
         for key in ("factual_target_family", "counterfactual_target_family")
     }
     unsupported_held = sorted(held_target_families - fit_target_families)
-    gate = config["dataset_gate"]
+    gate = registration["dataset_gate"]
     checks = {
         "minimum_fit_pairs": pairs_by_split["fit"] >= int(gate["minimum_fit_pairs"]),
         "minimum_calibration_pairs": pairs_by_split["calibration"]
@@ -648,7 +731,11 @@ def build_counterfactual_dataset(
         key for key, passed in checks.items() if key != "all_passed" and not passed
     )
     manifest: dict[str, object] = {
-        "schema": "intellect3-reasoning-shaper-counterfactual-dataset-manifest-v0.3",
+        "schema": (
+            "intellect3-reasoning-shaper-counterfactual-dataset-manifest-v0.3.1"
+            if registration_schema.endswith("v0.3.1")
+            else "intellect3-reasoning-shaper-counterfactual-dataset-manifest-v0.3"
+        ),
         "status": "passed" if checks["all_passed"] else "failed_dataset_gate",
         "registration": {
             "path": config_path.as_posix(),
@@ -671,6 +758,7 @@ def build_counterfactual_dataset(
             ),
             "provisional_pairs_before_cross_split_filter": provisional_pairs,
             "pairs_removed_by_cross_split_family_filter": removed_pairs,
+            "cross_split_family_pair_partition": partition_strategy,
         },
         "audit_sample": {
             "path": audit_sample_path.as_posix(),
@@ -691,6 +779,7 @@ def build_counterfactual_dataset(
             "cross_split_candidate_family_pair_ids_filtered": len(
                 overlapping_family_pairs
             ),
+            "candidate_family_pair_owner_counts": owner_counts,
             "distinct_fit_candidate_family_pairs": len(fit_family_pairs),
         },
         "leakage_checks": {
@@ -712,6 +801,7 @@ def build_counterfactual_dataset(
                 "candidate_execution_authority"
             ],
             "pair_id_serialization": construction["pair_id_serialization"],
+            "cross_split_family_pair_partition": partition_strategy,
         },
     }
     manifest_path.parent.mkdir(parents=True, exist_ok=True)
@@ -727,6 +817,7 @@ __all__ = [
     "build_task_counterfactual_record",
     "family_pair_id",
     "filter_cross_split_family_pairs",
+    "partition_family_pairs_by_owner",
     "freeze_selected_candidate_families",
     "output_trace_sha256",
     "pair_id",

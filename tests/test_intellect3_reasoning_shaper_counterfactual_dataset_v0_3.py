@@ -7,12 +7,14 @@ from research_gym.benchmarks.intellect3_reasoning_shaper_candidate_dataset_v0_2 
 )
 from research_gym.benchmarks.intellect3_reasoning_shaper_counterfactual_dataset_v0_3 import (
     _compatibility,
+    _load_effective_registration,
     build_task_counterfactual_record,
     family_pair_id,
     filter_cross_split_family_pairs,
     freeze_selected_candidate_families,
     output_trace_sha256,
     pair_id,
+    partition_family_pairs_by_owner,
 )
 
 
@@ -161,6 +163,58 @@ class CounterfactualDatasetV03Tests(unittest.TestCase):
             "arc.v023/flip_h", preserve_colors=False, learned=False
         )
         self.assertFalse(any("@" in token for token in tokens))
+
+    def test_split_owner_partition_retains_highest_precedence_occurrence(self):
+        fit = {
+            "schema": "row",
+            "source_task_sha256": "fit-task",
+            "source_task_index": 0,
+            "split": "fit",
+            "source_index": 1,
+            "source_indices": [1],
+            "inputs": [[[1]]],
+            "factual_outputs": [[[1]]],
+            "factual_output_trace_sha256": "factual",
+            "factual_compatible_candidate_base_program_ids": ["a"],
+            "candidates": [],
+            "counterfactuals": [
+                {"pair_id": "fit-shared", "candidate_family_pair_id": "shared"},
+                {"pair_id": "fit-only", "candidate_family_pair_id": "fit-only"},
+            ],
+            "canonical_sha256": "old-fit",
+        }
+        held = copy.deepcopy(fit)
+        held["source_task_sha256"] = "held-task"
+        held["split"] = "grouped_holdout"
+        held["source_index"] = 2
+        held["source_indices"] = [2]
+        held["counterfactuals"] = [
+            {"pair_id": "held-shared", "candidate_family_pair_id": "shared"}
+        ]
+        records, removed, overlapping, owner_counts = partition_family_pairs_by_owner(
+            [fit, held], ["grouped_holdout", "calibration", "fit"]
+        )
+        self.assertEqual(removed, 1)
+        self.assertEqual(overlapping, ("shared",))
+        self.assertEqual(owner_counts, {"fit": 1, "grouped_holdout": 1})
+        kept = {
+            variant["pair_id"]
+            for record in records
+            for variant in record["counterfactuals"]
+        }
+        self.assertEqual(kept, {"fit-only", "held-shared"})
+
+    def test_v031_effective_registration_inherits_training_and_gates(self):
+        registration, effective = _load_effective_registration(
+            __import__("pathlib").Path("configs/intellect3_reasoning_shaper_v0_3_1.json")
+        )
+        self.assertEqual(registration["dataset_gate"], effective["dataset_gate"])
+        self.assertEqual(effective["training"]["seeds"], [251, 263, 277])
+        self.assertEqual(effective["model"]["loop_visits"], 6)
+        self.assertEqual(
+            effective["data"]["output_dataset_path"],
+            "data/datasets/intellect3_reasoning_shaper_counterfactual_pairs_v0_3_1.jsonl",
+        )
 
     def test_frozen_similarity_precedes_generation_size_cap(self):
         colors = [[1] for _ in range(31)]
