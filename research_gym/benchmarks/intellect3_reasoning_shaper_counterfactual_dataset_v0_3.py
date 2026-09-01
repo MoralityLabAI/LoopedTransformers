@@ -644,7 +644,9 @@ def build_counterfactual_dataset(
         "zero_official_held_outputs": True,
     }
     checks["all_passed"] = all(checks.values())
-    failed_checks = sorted(key for key, passed in checks.items() if not passed)
+    failed_checks = sorted(
+        key for key, passed in checks.items() if key != "all_passed" and not passed
+    )
     manifest: dict[str, object] = {
         "schema": "intellect3-reasoning-shaper-counterfactual-dataset-manifest-v0.3",
         "status": "passed" if checks["all_passed"] else "failed_dataset_gate",
