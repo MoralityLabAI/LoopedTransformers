@@ -132,6 +132,7 @@ class SpatialGridEncoder(nn.Module):
         ).permute(0, 1, 4, 2, 3)
         state = state.reshape(batch * pairs, state.shape[2], padded_height, padded_width)
         flat_mask = cell_mask.reshape(batch * pairs, 1, padded_height, padded_width)
+        state = state * flat_mask.to(dtype=state.dtype)
         for convolution in self.convolutions:
             state = torch.nn.functional.gelu(convolution(state))
             state = state * flat_mask.to(dtype=state.dtype)
@@ -257,6 +258,7 @@ class CandidateReasoningShaper(nn.Module):
         *,
         candidate_task_index: Tensor | None = None,
         pair_positions: Tensor | None = None,
+        shared_input_task_index: Tensor | None = None,
     ) -> CandidateReasoningOutput:
         if colors.ndim != 5 or colors.shape[2] != 2:
             raise ValueError("colors must have shape [batch, pairs, roles, height, width]")
@@ -290,14 +292,58 @@ class CandidateReasoningShaper(nn.Module):
         if pair_positions.shape != pair_mask.shape:
             raise ValueError("pair_positions must match pair_mask")
 
-        inputs = self.grid_encoder(
-            colors[:, :, 0], cell_mask[:, :, 0], grid_shapes[:, :, 0], role=0
-        )
-        outputs = self.grid_encoder(
-            colors[:, :, 1], cell_mask[:, :, 1], grid_shapes[:, :, 1], role=1
-        )
+        if shared_input_task_index is None:
+            inputs = self.grid_encoder(
+                colors[:, :, 0], cell_mask[:, :, 0], grid_shapes[:, :, 0], role=0
+            )
+        else:
+            if shared_input_task_index.shape != (task_batch,):
+                raise ValueError("shared_input_task_index must have one entry per task")
+            if shared_input_task_index.numel() and shared_input_task_index.min().item() < 0:
+                raise ValueError("shared input index cannot be negative")
+            group_count = (
+                int(shared_input_task_index.max().item()) + 1
+                if shared_input_task_index.numel()
+                else 0
+            )
+            if set(shared_input_task_index.tolist()) != set(range(group_count)):
+                raise ValueError("shared input groups must be contiguous")
+            representatives = []
+            for group in range(group_count):
+                members = torch.nonzero(
+                    shared_input_task_index == group, as_tuple=False
+                ).flatten()
+                representative = int(members[0].item())
+                representatives.append(representative)
+                for member in members[1:].tolist():
+                    if not (
+                        torch.equal(colors[representative, :, 0], colors[member, :, 0])
+                        and torch.equal(
+                            cell_mask[representative, :, 0], cell_mask[member, :, 0]
+                        )
+                        and torch.equal(
+                            grid_shapes[representative, :, 0],
+                            grid_shapes[member, :, 0],
+                        )
+                        and torch.equal(pair_mask[representative], pair_mask[member])
+                    ):
+                        raise ValueError("shared input group contains different inputs")
+            representative_index = torch.tensor(
+                representatives, dtype=torch.long, device=colors.device
+            )
+            shared_inputs = self.grid_encoder(
+                colors.index_select(0, representative_index)[:, :, 0],
+                cell_mask.index_select(0, representative_index)[:, :, 0],
+                grid_shapes.index_select(0, representative_index)[:, :, 0],
+                role=0,
+            )
+            inputs = shared_inputs.index_select(0, shared_input_task_index)
         if self.policy == "demo_output_ablated":
-            outputs = torch.zeros_like(outputs)
+            outputs = torch.zeros_like(inputs)
+        else:
+            outputs = self.grid_encoder(
+                colors[:, :, 1], cell_mask[:, :, 1], grid_shapes[:, :, 1], role=1
+            )
         pair_state = self.pair_projection(torch.cat((inputs, outputs), dim=-1))
         pair_state = pair_state + self.pair_position(pair_positions)
         pair_state = pair_state * pair_mask.unsqueeze(-1).to(dtype=pair_state.dtype)
