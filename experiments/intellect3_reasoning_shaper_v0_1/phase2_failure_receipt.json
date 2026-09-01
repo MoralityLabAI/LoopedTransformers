@@ -1,0 +1,66 @@
+{
+  "schema": "intellect3-reasoning-shaper-phase2-failure-v0.1",
+  "phase": 2,
+  "status": "stopped_before_dataset_write",
+  "commit_parent": "a1ccee8",
+  "protected_evaluation_split_remains_closed_for_future_runs": true,
+  "failure": {
+    "code": "training_questions_not_independently_addressable",
+    "message": "The only question store is a monolithic parquet row group. A Phase 2 compiler cannot decode the 313 allowlisted training questions without also materializing protected neighboring rows.",
+    "required_resolution": "Provide a sanitized training-only ARC question JSONL artifact containing exactly the 313 source indices pinned by the training profile, or explicitly authorize a one-time extraction from the monolithic parquet.",
+    "dataset_artifact_written": false,
+    "dataset_manifest_overwritten": false
+  },
+  "safe_training_allowlist": {
+    "path": "data/benchmarks/intellect3_logic_arc_agi_training_profile_v0_1.json",
+    "bytes": 99533,
+    "sha256": "0fa5e10c7f1020019671bb45a12aa50ed3a62c158d05499e376b52e1acbedde5",
+    "schema": "intellect3-logic-arc-agi-training-profile-v0.1",
+    "split": "training",
+    "source_indices": 313,
+    "supported_indices": 22,
+    "unsupported_indices": 291,
+    "evaluation_rows_inspected": 0,
+    "checks_passed": true
+  },
+  "storage_evidence": {
+    "path": ".venv/intellect3-cache/logic-train.parquet",
+    "bytes": 16506139,
+    "sha256": "91be0da16cec15ef67c6ec7e4de1371811344507df15d8a412077ce95dc39f41",
+    "total_rows": 11647,
+    "parquet_row_groups": 1,
+    "rows_in_only_row_group": 11647,
+    "independent_authorized_row_reads_possible": false
+  },
+  "aborted_prototype_boundary_event": {
+    "legacy_loader_used_before_stop": true,
+    "columns_materialized_by_legacy_loader": [
+      "question",
+      "info"
+    ],
+    "all_parquet_rows_materialized_in_memory": true,
+    "evaluation_content_deliberately_inspected_or_reported": false,
+    "evaluation_data_persisted_by_phase2": false,
+    "official_held_outputs_used_as_neural_targets": false,
+    "corrective_action": "The legacy parquet loader and splitter were removed from the Phase 2 compiler before commit. The compiler now accepts only an allowlist-validated training-only JSONL artifact."
+  },
+  "additional_design_findings": {
+    "duplicate_visible_demonstration_classes_detected": true,
+    "minimum_duplicate_classes_detected": 1,
+    "build_stopped_at_first_duplicate": true,
+    "canonical_deduplication_required_before_source_split": true,
+    "iteration_153_synthesis_refusals": 129,
+    "iteration_153_held_input_execution_failures": 2,
+    "refuse_label_requires_revision": "The two execution failures are not demonstration-synthesis refusals. Treating every unsafe row as REFUSE can create contradictory labels for identical visible demonstrations."
+  },
+  "corrected_compiler_contract": {
+    "training_questions_schema": "canonical JSONL with exactly source_index, task_name, question, question_hash",
+    "allowlist_source": "safe_training_allowlist",
+    "unexpected_source_index_rejected": true,
+    "non_arc_task_rejected": true,
+    "question_hash_revalidated": true,
+    "missing_training_artifact_fails_closed": true,
+    "monolithic_parquet_fallback_forbidden": true,
+    "evaluation_split_argument_rejected_before_io": true
+  }
+}
