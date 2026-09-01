@@ -96,6 +96,7 @@ class CounterfactualBatch:
     candidate_token_mask: Tensor
     candidate_flags: Tensor
     candidate_task_index: Tensor
+    candidate_reuse_index: Tensor
     shared_input_task_index: Tensor
     labels: Tensor
     factual_target_indices: Tensor
@@ -283,6 +284,10 @@ def tensorize_counterfactual_pairs(
     token_to_index = corpus.token_to_index
     encoded_token_rows: list[list[int]] = []
     flags: list[list[float]] = []
+    candidate_reuse_indices: list[int] = []
+    candidate_encoding_index: dict[tuple[tuple[int, ...], tuple[float, ...]], int] = {}
+    shared_input_group: dict[str, int] = {}
+    shared_input_task_indices: list[int] = []
     for pair_index, pair in enumerate(pairs):
         record = pair.record
         variant = pair.variant
@@ -296,6 +301,11 @@ def tensorize_counterfactual_pairs(
                 _member_task(record, counter_outputs),  # type: ignore[arg-type]
             )
         )
+        source_task_sha256 = str(record["source_task_sha256"])
+        group = shared_input_group.setdefault(
+            source_task_sha256, len(shared_input_group)
+        )
+        shared_input_task_indices.extend((group, group))
         factual_compatible = set(
             str(value)
             for value in record["factual_compatible_candidate_base_program_ids"]
@@ -328,15 +338,19 @@ def tensorize_counterfactual_pairs(
                 )
                 candidate_task_indices.append(task_index)
                 labels.append(float(family in compatible))
-                encoded_token_rows.append(
-                    [token_to_index[str(token)] for token in candidate["candidate_tokens"]]
+                encoded = tuple(
+                    token_to_index[str(token)] for token in candidate["candidate_tokens"]
                 )
-                flags.append(
-                    [
-                        float(bool(candidate["preserve_colors"])),
-                        float(bool(candidate["catalog_parameterized"])),
-                    ]
+                candidate_flags = (
+                    float(bool(candidate["preserve_colors"])),
+                    float(bool(candidate["catalog_parameterized"])),
                 )
+                encoding_key = (encoded, candidate_flags)
+                if encoding_key not in candidate_encoding_index:
+                    candidate_encoding_index[encoding_key] = len(encoded_token_rows)
+                    encoded_token_rows.append(list(encoded))
+                    flags.append(list(candidate_flags))
+                candidate_reuse_indices.append(candidate_encoding_index[encoding_key])
             member_candidate_indices.append(tuple(indices))
         factual_family = str(variant["factual_target_family"])
         counter_family = str(variant["counterfactual_target_family"])
@@ -355,7 +369,7 @@ def tensorize_counterfactual_pairs(
     for index, encoded in enumerate(encoded_token_rows):
         candidate_tokens[index, : len(encoded)] = torch.tensor(encoded)
         candidate_token_mask[index, : len(encoded)] = True
-    shared_input_task_index = torch.arange(len(pairs), dtype=torch.long).repeat_interleave(2)
+    shared_input_task_index = torch.tensor(shared_input_task_indices, dtype=torch.long)
     if output_ablated:
         for pair_index in range(len(pairs)):
             factual = 2 * pair_index
@@ -380,8 +394,9 @@ def tensorize_counterfactual_pairs(
         pair_mask=task_batch.pair_mask,
         candidate_tokens=candidate_tokens,
         candidate_token_mask=candidate_token_mask,
-        candidate_flags=torch.tensor(flags, dtype=torch.float32),
+       candidate_flags=torch.tensor(flags, dtype=torch.float32),
         candidate_task_index=torch.tensor(candidate_task_indices, dtype=torch.long),
+        candidate_reuse_index=torch.tensor(candidate_reuse_indices, dtype=torch.long),
         shared_input_task_index=shared_input_task_index,
         labels=torch.tensor(labels, dtype=torch.float32),
         factual_target_indices=torch.tensor(factual_target_indices, dtype=torch.long),
@@ -477,6 +492,7 @@ def evaluate_counterfactual_model(
             output = model(
                 *batch.model_inputs(),
                 candidate_task_index=batch.candidate_task_index,
+                candidate_reuse_index=batch.candidate_reuse_index,
                 shared_input_task_index=batch.shared_input_task_index,
             )
             loss_sum += float(
@@ -634,7 +650,16 @@ def run_counterfactual_training(
     started = time.perf_counter()
     for epoch in range(epochs):
         model.train()
-        ordering = torch.randperm(len(fit_pairs), generator=generator).tolist()
+        indices_by_source: dict[str, list[int]] = defaultdict(list)
+        for index, pair in enumerate(fit_pairs):
+            indices_by_source[str(pair.record["source_task_sha256"])].append(index)
+        source_groups = sorted(indices_by_source)
+        source_order = torch.randperm(len(source_groups), generator=generator).tolist()
+        ordering = []
+        for source_index in source_order:
+            group = indices_by_source[source_groups[source_index]]
+            within_group = torch.randperm(len(group), generator=generator).tolist()
+            ordering.extend(group[index] for index in within_group)
         total_sum = pairwise_sum = bce_sum = 0.0
         pair_count = 0
         for start in range(0, len(ordering), pair_batch_size):
@@ -648,8 +673,9 @@ def run_counterfactual_training(
             )
             optimizer.zero_grad(set_to_none=True)
             output = model(
-                *batch.model_inputs(),
+               *batch.model_inputs(),
                 candidate_task_index=batch.candidate_task_index,
+                candidate_reuse_index=batch.candidate_reuse_index,
                 shared_input_task_index=batch.shared_input_task_index,
             )
             losses = counterfactual_training_loss(

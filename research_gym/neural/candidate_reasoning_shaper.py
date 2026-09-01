@@ -257,6 +257,7 @@ class CandidateReasoningShaper(nn.Module):
         candidate_flags: Tensor,
         *,
         candidate_task_index: Tensor | None = None,
+        candidate_reuse_index: Tensor | None = None,
         pair_positions: Tensor | None = None,
         shared_input_task_index: Tensor | None = None,
     ) -> CandidateReasoningOutput:
@@ -271,15 +272,29 @@ class CandidateReasoningShaper(nn.Module):
         task_batch, pairs = pair_mask.shape
         if pairs > self.config.maximum_pairs:
             raise ValueError("demonstration count exceeds configured bound")
-        candidate_batch = candidate_tokens.shape[0]
+        encoded_candidate_batch = candidate_tokens.shape[0]
         if candidate_task_index is None:
-            if candidate_batch != task_batch:
+            if encoded_candidate_batch != task_batch:
                 raise ValueError(
                     "candidate batch must match task batch when candidate_task_index is absent"
                 )
             candidate_task_index = torch.arange(task_batch, device=colors.device)
+        candidate_batch = candidate_task_index.shape[0]
         if candidate_task_index.shape != (candidate_batch,):
             raise ValueError("candidate_task_index must have one entry per candidate")
+        if candidate_reuse_index is None:
+            if encoded_candidate_batch != candidate_batch:
+                raise ValueError(
+                    "encoded candidate batch must match scored candidates without reuse"
+                )
+            candidate_reuse_index = torch.arange(candidate_batch, device=colors.device)
+        if candidate_reuse_index.shape != (candidate_batch,):
+            raise ValueError("candidate_reuse_index must have one entry per candidate")
+        if candidate_reuse_index.numel() and (
+            candidate_reuse_index.min().item() < 0
+            or candidate_reuse_index.max().item() >= encoded_candidate_batch
+        ):
+            raise ValueError("candidate reuse index references an unknown encoding")
         if candidate_task_index.numel() and (
             candidate_task_index.min().item() < 0
             or candidate_task_index.max().item() >= task_batch
@@ -351,7 +366,7 @@ class CandidateReasoningShaper(nn.Module):
         candidate_pair_mask = pair_mask.index_select(0, candidate_task_index)
         candidate_state = self.candidate_encoder(
             candidate_tokens, candidate_token_mask, candidate_flags
-        ).unsqueeze(1)
+        ).index_select(0, candidate_reuse_index).unsqueeze(1)
         state = torch.cat(
             (
                 self.task_state.expand(candidate_batch, -1, -1),

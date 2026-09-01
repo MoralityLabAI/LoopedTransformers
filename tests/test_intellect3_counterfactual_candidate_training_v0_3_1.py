@@ -62,12 +62,10 @@ class CounterfactualCandidateTrainingV031Tests(unittest.TestCase):
         )
         self.assertEqual(batch.shared_input_task_index.tolist(), [0, 0])
         count = len(batch.factual_member_candidate_indices[0])
-        torch.testing.assert_close(
-            batch.candidate_tokens[:count],
-            batch.candidate_tokens[count : 2 * count],
-            rtol=0.0,
-            atol=0.0,
-        )
+        factual_reuse = batch.candidate_reuse_index[:count]
+        counterfactual_reuse = batch.candidate_reuse_index[count : 2 * count]
+        torch.testing.assert_close(factual_reuse, counterfactual_reuse, rtol=0.0, atol=0.0)
+        self.assertEqual(len(batch.candidate_tokens), count)
         self.assertFalse(torch.equal(batch.labels[:count], batch.labels[count : 2 * count]))
 
     def test_registered_margin_rewards_both_ranking_directions(self):
@@ -113,9 +111,10 @@ class CounterfactualCandidateTrainingV031Tests(unittest.TestCase):
         try:
             with torch.no_grad():
                 model(
-                    *batch.model_inputs(),
-                    candidate_task_index=batch.candidate_task_index,
-                    shared_input_task_index=batch.shared_input_task_index,
+                   *batch.model_inputs(),
+                   candidate_task_index=batch.candidate_task_index,
+                    candidate_reuse_index=batch.candidate_reuse_index,
+                   shared_input_task_index=batch.shared_input_task_index,
                 )
         finally:
             grid_hook.remove()
@@ -136,9 +135,10 @@ class CounterfactualCandidateTrainingV031Tests(unittest.TestCase):
         ).eval()
         with torch.no_grad():
             output = model(
-                *batch.model_inputs(),
-                candidate_task_index=batch.candidate_task_index,
-                shared_input_task_index=batch.shared_input_task_index,
+               *batch.model_inputs(),
+               candidate_task_index=batch.candidate_task_index,
+                candidate_reuse_index=batch.candidate_reuse_index,
+               shared_input_task_index=batch.shared_input_task_index,
             )
         factual = batch.factual_member_candidate_indices[0]
         counterfactual = batch.counterfactual_member_candidate_indices[0]
@@ -161,9 +161,10 @@ class CounterfactualCandidateTrainingV031Tests(unittest.TestCase):
             config=small_config(),
         )
         output = model(
-            *batch.model_inputs(),
-            candidate_task_index=batch.candidate_task_index,
-            shared_input_task_index=batch.shared_input_task_index,
+           *batch.model_inputs(),
+           candidate_task_index=batch.candidate_task_index,
+            candidate_reuse_index=batch.candidate_reuse_index,
+           shared_input_task_index=batch.shared_input_task_index,
         )
         factual = batch.factual_member_candidate_indices[0]
         counterfactual = batch.counterfactual_member_candidate_indices[0]
@@ -209,14 +210,16 @@ class CounterfactualCandidateTrainingV031Tests(unittest.TestCase):
         ).eval()
         with torch.no_grad():
             first_output = model(
-                *first.model_inputs(),
-                candidate_task_index=first.candidate_task_index,
-                shared_input_task_index=first.shared_input_task_index,
+               *first.model_inputs(),
+               candidate_task_index=first.candidate_task_index,
+                candidate_reuse_index=first.candidate_reuse_index,
+               shared_input_task_index=first.shared_input_task_index,
             )
             second_output = model(
-                *second.model_inputs(),
-                candidate_task_index=second.candidate_task_index,
-                shared_input_task_index=second.shared_input_task_index,
+               *second.model_inputs(),
+               candidate_task_index=second.candidate_task_index,
+                candidate_reuse_index=second.candidate_reuse_index,
+               shared_input_task_index=second.shared_input_task_index,
             )
         def keyed(batch, logits):
             return {
@@ -250,9 +253,10 @@ class CounterfactualCandidateTrainingV031Tests(unittest.TestCase):
         padded_mask = torch.nn.functional.pad(batch.cell_mask, (0, 3, 0, 2))
         with torch.no_grad():
             compact = model(
-                *batch.model_inputs(),
-                candidate_task_index=batch.candidate_task_index,
-                shared_input_task_index=batch.shared_input_task_index,
+               *batch.model_inputs(),
+               candidate_task_index=batch.candidate_task_index,
+                candidate_reuse_index=batch.candidate_reuse_index,
+               shared_input_task_index=batch.shared_input_task_index,
             ).logits
             padded = model(
                 padded_colors,
@@ -261,9 +265,10 @@ class CounterfactualCandidateTrainingV031Tests(unittest.TestCase):
                 batch.pair_mask,
                 batch.candidate_tokens,
                 batch.candidate_token_mask,
-                batch.candidate_flags,
-                candidate_task_index=batch.candidate_task_index,
-                shared_input_task_index=batch.shared_input_task_index,
+               batch.candidate_flags,
+               candidate_task_index=batch.candidate_task_index,
+                candidate_reuse_index=batch.candidate_reuse_index,
+               shared_input_task_index=batch.shared_input_task_index,
             ).logits
         torch.testing.assert_close(compact, padded, rtol=0.0, atol=1e-6)
 
