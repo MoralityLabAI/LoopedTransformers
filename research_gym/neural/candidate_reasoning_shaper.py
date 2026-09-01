@@ -255,6 +255,7 @@ class CandidateReasoningShaper(nn.Module):
         candidate_token_mask: Tensor,
         candidate_flags: Tensor,
         *,
+        candidate_task_index: Tensor | None = None,
         pair_positions: Tensor | None = None,
     ) -> CandidateReasoningOutput:
         if colors.ndim != 5 or colors.shape[2] != 2:
@@ -265,13 +266,27 @@ class CandidateReasoningShaper(nn.Module):
             raise ValueError("grid_shapes must have shape [batch, pairs, roles, 2]")
         if pair_mask.shape != colors.shape[:2]:
             raise ValueError("pair_mask must have shape [batch, pairs]")
-        batch, pairs = pair_mask.shape
+        task_batch, pairs = pair_mask.shape
         if pairs > self.config.maximum_pairs:
             raise ValueError("demonstration count exceeds configured bound")
-        if candidate_tokens.shape[0] != batch:
-            raise ValueError("candidate batch does not match task batch")
+        candidate_batch = candidate_tokens.shape[0]
+        if candidate_task_index is None:
+            if candidate_batch != task_batch:
+                raise ValueError(
+                    "candidate batch must match task batch when candidate_task_index is absent"
+                )
+            candidate_task_index = torch.arange(task_batch, device=colors.device)
+        if candidate_task_index.shape != (candidate_batch,):
+            raise ValueError("candidate_task_index must have one entry per candidate")
+        if candidate_task_index.numel() and (
+            candidate_task_index.min().item() < 0
+            or candidate_task_index.max().item() >= task_batch
+        ):
+            raise ValueError("candidate_task_index references an unknown task")
         if pair_positions is None:
-            pair_positions = torch.arange(pairs, device=colors.device).expand(batch, pairs)
+            pair_positions = torch.arange(pairs, device=colors.device).expand(
+                task_batch, pairs
+            )
         if pair_positions.shape != pair_mask.shape:
             raise ValueError("pair_positions must match pair_mask")
 
@@ -286,16 +301,25 @@ class CandidateReasoningShaper(nn.Module):
         pair_state = self.pair_projection(torch.cat((inputs, outputs), dim=-1))
         pair_state = pair_state + self.pair_position(pair_positions)
         pair_state = pair_state * pair_mask.unsqueeze(-1).to(dtype=pair_state.dtype)
+        pair_state = pair_state.index_select(0, candidate_task_index)
+        candidate_pair_mask = pair_mask.index_select(0, candidate_task_index)
         candidate_state = self.candidate_encoder(
             candidate_tokens, candidate_token_mask, candidate_flags
         ).unsqueeze(1)
         state = torch.cat(
-            (self.task_state.expand(batch, -1, -1), candidate_state, pair_state), dim=1
+            (
+                self.task_state.expand(candidate_batch, -1, -1),
+                candidate_state,
+                pair_state,
+            ),
+            dim=1,
         )
         padding_mask = torch.cat(
             (
-                torch.zeros(batch, 2, dtype=torch.bool, device=pair_mask.device),
-                ~pair_mask,
+                torch.zeros(
+                    candidate_batch, 2, dtype=torch.bool, device=pair_mask.device
+                ),
+                ~candidate_pair_mask,
             ),
             dim=1,
         )

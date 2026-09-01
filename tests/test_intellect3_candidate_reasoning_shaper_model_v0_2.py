@@ -113,6 +113,24 @@ def test_candidate_tokens_change_compatibility_logit() -> None:
     assert not torch.allclose(first[0], second[0], rtol=0.0, atol=1e-7)
 
 
+def test_shared_task_candidate_batch_matches_repeated_task_encoding() -> None:
+    torch.manual_seed(227)
+    model = CandidateReasoningShaper(
+        candidate_token_vocabulary_size=32, config=_config()
+    ).eval()
+    batch = _batch()
+    repeated = tuple(
+        value[:1].expand((2,) + value.shape[1:]).clone() for value in batch[:4]
+    ) + batch[4:]
+    shared = tuple(value[:1] for value in batch[:4]) + batch[4:]
+    with torch.no_grad():
+        repeated_logits = model(*repeated).logits
+        shared_logits = model(
+            *shared, candidate_task_index=torch.tensor([0, 0])
+        ).logits
+    torch.testing.assert_close(repeated_logits, shared_logits, rtol=0.0, atol=1e-6)
+
+
 def test_padding_is_invariant() -> None:
     torch.manual_seed(239)
     model = CandidateReasoningShaper(
@@ -161,4 +179,3 @@ def test_auxiliary_loss_reaches_spatial_and_reasoning_parameters() -> None:
         assert parameter.grad is not None
         assert torch.isfinite(parameter.grad).all()
         assert parameter.grad.abs().sum().item() > 0
-

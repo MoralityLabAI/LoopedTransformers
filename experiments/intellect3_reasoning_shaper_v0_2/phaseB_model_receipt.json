@@ -42,7 +42,7 @@
     "exact_equal_parameter_counts": true
   },
   "verification": {
-    "model_tests_passed": 8,
+    "model_tests_passed": 9,
     "forward_shapes_passed": true,
     "spatial_arrangement_sensitivity_passed": true,
     "candidate_token_sensitivity_passed": true,
@@ -52,14 +52,15 @@
     "auxiliary_gradients_reach_candidate_encoder": true,
     "auxiliary_gradients_reach_reasoning_block": true,
     "output_ablation_independence_passed": true,
+    "shared_task_candidate_batch_matches_repeated_encoding": true,
     "evaluation_rows_accessed": false,
     "official_held_inputs_accessed": false,
     "official_held_outputs_accessed": false
   },
   "implementation": {
     "model_path": "research_gym/neural/candidate_reasoning_shaper.py",
-    "model_sha256": "4e9bdac36e7bdc8ccbb85a9d51fa7c7c87d40efb06e2583bc4d8a4dc7bfe7750",
+    "model_sha256": "93676297ef403b84e809502ef791fa9baed044bc0f0ca08fe91fea726b80052d",
     "tests_path": "tests/test_intellect3_candidate_reasoning_shaper_model_v0_2.py",
-    "tests_sha256": "98c5d8d2aeb40d4a19d1c0a96d4d01db08b3de3e28dfe5f9e5cd8c2e53a2513e"
+    "tests_sha256": "60852211b4b4501d2a12bf3ffc32b387a69a349713e50643b3cd803c59b1e807"
   }
 }
