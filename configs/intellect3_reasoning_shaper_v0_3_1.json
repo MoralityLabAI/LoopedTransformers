@@ -1,0 +1,99 @@
+{
+  "schema": "intellect3-reasoning-shaper-registration-v0.3.1",
+  "registration_status": "frozen_before_v0.3.1_data_construction",
+  "lineage": {
+    "base_registration": {
+      "path": "configs/intellect3_reasoning_shaper_v0_3.json",
+      "sha256": "0e6d5fb06605d9d0562fc55e327a1f5ebabde63acd4486d1b7621189eb95dc51"
+    },
+    "v0_3_dataset_manifest": {
+      "path": "data/manifests/intellect3_reasoning_shaper_counterfactual_pairs_v0_3.json",
+      "sha256": "ed953a4ebf5abd11261c1b5527fdda718be97c44686c62dd5576275749b8c3a1",
+      "status": "failed_dataset_gate"
+    },
+    "v0_3_dataset_receipt": {
+      "path": "experiments/intellect3_reasoning_shaper_v0_3/phase2_counterfactual_dataset_receipt.json",
+      "sha256": "30e314d5dd822de57c93621b4c1f283d8e09cbe9466b417a85749875661215e2",
+      "status": "failed_registered_dataset_gate",
+      "failed_checks": [
+        "minimum_grouped_holdout_pairs"
+      ]
+    }
+  },
+  "claim": "The registered output-causal pair construction has sufficient group-disjoint coverage when every unordered candidate-family pair is assigned to one deterministic owner split and all occurrences outside that owner split are discarded.",
+  "change_from_v0_3": {
+    "only_algorithmic_change": "cross-split-candidate-family-pair-partition",
+    "observed_v0_3_grouped_holdout_pairs": 11,
+    "registered_minimum_grouped_holdout_pairs_unchanged": 15,
+    "candidate_pool_expanded": false,
+    "threshold_lowered": false,
+    "model_changed": false,
+    "objective_changed": false,
+    "training_schedule_changed": false
+  },
+  "inherit_exactly_from_base_registration": [
+    "claim_boundary",
+    "data.source_dataset",
+    "data.candidate_dataset",
+    "data.candidate_manifest",
+    "data.preserve_source_splits",
+    "data.pair_members_same_split",
+    "data.evaluation_split_forbidden",
+    "data.protected_parquet_forbidden",
+    "data.official_held_inputs_forbidden",
+    "data.official_held_outputs_forbidden",
+    "counterfactual_construction",
+    "dataset_gate",
+    "model",
+    "objective",
+    "training",
+    "policies",
+    "registered_metrics",
+    "promotion_gate",
+    "stop_policy"
+  ],
+  "data_output_overrides": {
+    "output_dataset_path": "data/datasets/intellect3_reasoning_shaper_counterfactual_pairs_v0_3_1.jsonl",
+    "output_manifest_path": "data/manifests/intellect3_reasoning_shaper_counterfactual_pairs_v0_3_1.json",
+    "output_audit_sample_path": "experiments/intellect3_reasoning_shaper_v0_3_1/phase2_counterfactual_audit_sample.json"
+  },
+  "candidate_family_pair_partition": {
+    "key": "sha256(canonical-json(sorted([factual_candidate_base_program_id,counterfactual_candidate_base_program_id])))",
+    "owner_precedence": [
+      "grouped_holdout",
+      "calibration",
+      "fit"
+    ],
+    "owner_rule": "For each candidate_family_pair_id, choose the first split in owner_precedence that contains at least one provisional pair.",
+    "retention_rule": "Retain every provisional pair in its candidate-family-pair owner split and discard every occurrence in the other splits.",
+    "source_split_mutation_allowed": false,
+    "pair_split_mutation_allowed": false,
+    "require_candidate_family_pair_disjoint_splits_after_partition": true,
+    "partition_uses_outputs_or_metrics": false
+  },
+  "dataset_gate": {
+    "minimum_fit_pairs": 200,
+    "minimum_calibration_pairs": 15,
+    "minimum_grouped_holdout_pairs": 15,
+    "minimum_distinct_fit_family_pairs": 40,
+    "require_every_grouped_holdout_target_family_fit_supported": true,
+    "require_pair_id_disjoint_splits": true,
+    "require_task_sha256_disjoint_splits": true,
+    "require_canonical_sha256_disjoint_splits": true,
+    "require_source_index_disjoint_splits": true,
+    "require_candidate_family_pair_disjoint_splits": true,
+    "require_exact_symbolic_replay": true,
+    "require_counterfactual_trace_differs_from_factual": true,
+    "require_same_inputs_and_candidate_order_within_pair": true,
+    "require_zero_evaluation_rows": true,
+    "require_zero_official_held_inputs": true,
+    "require_zero_official_held_outputs": true
+  },
+  "stop_policy": {
+    "stop_without_training_if_any_dataset_gate_fails": true,
+    "stop_without_integration_if_any_promotion_gate_fails": true,
+    "training_split_exact_gate_audit_requires_all_promotion_gates": true,
+    "official_313_row_audit_authorized": false,
+    "protected_evaluation_access_authorized": false
+  }
+}
