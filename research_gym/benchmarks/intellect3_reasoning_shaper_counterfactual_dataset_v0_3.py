@@ -116,6 +116,8 @@ def _coerce_grid(value: object) -> Grid | None:
 
 
 def _grid_similarity(candidate: Grid, target: Grid) -> float:
+    if not candidate or not target:
+        return float(candidate == target)
     if len(candidate) != len(target) or len(candidate[0]) != len(target[0]):
         return 0.0
     cells = sum(len(row) for row in target)
@@ -144,7 +146,10 @@ def _compatibility(
     if list(outputs) == list(targets):
         return True, "direct", similarity
     if not preserve_colors:
-        mapping = solver._learn_color_map(list(outputs), list(targets))
+        try:
+            mapping = solver._learn_color_map(list(outputs), list(targets))
+        except (IndexError, TypeError):
+            mapping = None
         if mapping is not None:
             mapped = _map_grids(outputs, mapping)
             mapped_similarity = sum(
@@ -198,7 +203,6 @@ def freeze_selected_candidate_families(
         similarity = 0.0
         try:
             raw_outputs = [candidate(source) for source, _ in pairs]
-            replay_outputs = [_coerce_grid(output) for output in raw_outputs]
             eligible_outputs = [
                 _normalise_grid(
                     output,
@@ -208,15 +212,13 @@ def freeze_selected_candidate_families(
                 )
                 for output in raw_outputs
             ]
-            if all(output is not None for output in replay_outputs):
-                replay = tuple(output for output in replay_outputs if output is not None)
-                compatible, mode, similarity = _compatibility(
-                    replay, targets, preserve_colors=entry.preserve_colors
+            compatible, mode, similarity = _compatibility(
+                raw_outputs, targets, preserve_colors=entry.preserve_colors
+            )
+            if all(output is not None for output in eligible_outputs):
+                outputs = tuple(
+                    output for output in eligible_outputs if output is not None
                 )
-                if all(output is not None for output in eligible_outputs):
-                    outputs = tuple(
-                        output for output in eligible_outputs if output is not None
-                    )
         except Exception:
             pass
         by_family[entry.base_program_id].append(

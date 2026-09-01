@@ -6,6 +6,7 @@ from research_gym.benchmarks.intellect3_reasoning_shaper_candidate_dataset_v0_2 
     evaluate_candidate_families,
 )
 from research_gym.benchmarks.intellect3_reasoning_shaper_counterfactual_dataset_v0_3 import (
+    _compatibility,
     build_task_counterfactual_record,
     family_pair_id,
     filter_cross_split_family_pairs,
@@ -181,6 +182,16 @@ class CounterfactualDatasetV03Tests(unittest.TestCase):
         self.assertTrue(frozen.factual_compatible)
         self.assertEqual(frozen.visible_similarity, 1.0)
         self.assertIsNone(frozen.outputs)
+
+    def test_partial_similarity_survives_one_empty_candidate_output(self):
+        compatible, mode, similarity = _compatibility(
+            [[], [[1]]],
+            [[[0]], [[1]]],
+            preserve_colors=False,
+        )
+        self.assertFalse(compatible)
+        self.assertEqual(mode, "none")
+        self.assertEqual(similarity, 0.5)
 
 
 if __name__ == "__main__":
