@@ -1,0 +1,120 @@
+{
+  "audit_sample": {
+    "pairs": 5,
+    "path": "experiments/intellect3_reasoning_shaper_v0_3/phase2_counterfactual_audit_sample.json",
+    "sha256": "95d41107082fb1a5f94d4d58e48d83dbe497bc3a0324d80e9ac7c9a2c3fa394f"
+  },
+  "dataset": {
+    "bytes": 20762457,
+    "dimension_matched_pairs_by_split": {
+      "calibration": 25,
+      "fit": 5905,
+      "grouped_holdout": 5
+    },
+    "pairs": 7873,
+    "pairs_by_split": {
+      "calibration": 34,
+      "fit": 7828,
+      "grouped_holdout": 11
+    },
+    "pairs_removed_by_cross_split_family_filter": 1711,
+    "path": "data/datasets/intellect3_reasoning_shaper_counterfactual_pairs_v0_3.jsonl",
+    "provisional_pairs_before_cross_split_filter": 9584,
+    "sha256": "c35f1f87baf50062d8586abcf69c921c7e2d0df2664055d509dfccf59109f1bd",
+    "task_records": 825,
+    "task_records_by_split": {
+      "calibration": 6,
+      "fit": 813,
+      "grouped_holdout": 6
+    }
+  },
+  "dataset_gate": {
+    "checks": {
+      "all_passed": false,
+      "candidate_family_pair_disjoint_splits": true,
+      "canonical_sha256_disjoint_splits": true,
+      "counterfactual_trace_differs_from_factual": true,
+      "every_grouped_holdout_target_family_fit_supported": true,
+      "exact_symbolic_replay": true,
+      "minimum_calibration_pairs": true,
+      "minimum_distinct_fit_family_pairs": true,
+      "minimum_fit_pairs": true,
+      "minimum_grouped_holdout_pairs": false,
+      "pair_id_disjoint_splits": true,
+      "same_inputs_and_candidate_order_within_pair": true,
+      "source_index_disjoint_splits": true,
+      "task_sha256_disjoint_splits": true,
+      "zero_evaluation_rows": true,
+      "zero_official_held_inputs": true,
+      "zero_official_held_outputs": true
+    },
+    "failed_checks": [
+      "minimum_grouped_holdout_pairs"
+    ],
+    "thresholds": {
+      "minimum_calibration_pairs": 15,
+      "minimum_distinct_fit_family_pairs": 40,
+      "minimum_fit_pairs": 200,
+      "minimum_grouped_holdout_pairs": 15,
+      "require_candidate_family_pair_disjoint_splits": true,
+      "require_canonical_sha256_disjoint_splits": true,
+      "require_counterfactual_trace_differs_from_factual": true,
+      "require_every_grouped_holdout_target_family_fit_supported": true,
+      "require_exact_symbolic_replay": true,
+      "require_pair_id_disjoint_splits": true,
+      "require_same_inputs_and_candidate_order_within_pair": true,
+      "require_source_index_disjoint_splits": true,
+      "require_task_sha256_disjoint_splits": true,
+      "require_zero_evaluation_rows": true,
+      "require_zero_official_held_inputs": true,
+      "require_zero_official_held_outputs": true
+    }
+  },
+  "generation": {
+    "builder_path": "research_gym/benchmarks/intellect3_reasoning_shaper_counterfactual_dataset_v0_3.py",
+    "builder_sha256": "cb1b1eb106bbb4ec014a5707b151c0fdc9e5683386cc806a36b5307efb87ebb7",
+    "candidate_execution_authority": "frozen-v0.23-symbolic-catalog-only",
+    "pair_id_serialization": "canonical-json-utf8-sort-keys-compact"
+  },
+  "inputs": {
+    "candidate_dataset": {
+      "path": "data/datasets/intellect3_reasoning_shaper_candidates_v0_2.jsonl",
+      "sha256": "edd0cc532b3be8512e13d6ca9dc05256170db32319935c203cf3ae978e69f17c"
+    },
+    "candidate_manifest": {
+      "path": "data/manifests/intellect3_reasoning_shaper_candidates_v0_2.json",
+      "sha256": "a08b4d55d938718b68c9dff725e186870c73b5d2e7496cf0954fbb8df92896ba"
+    },
+    "source_dataset": {
+      "path": "data/datasets/intellect3_reasoning_shaper_v0_1.jsonl",
+      "sha256": "e62922770d183921b3189c906f6067fda0ec49be0a41e46de9cef1dc52ce48ee"
+    }
+  },
+  "leakage_checks": {
+    "evaluation_rows_present": false,
+    "official_held_inputs_present": false,
+    "official_held_outputs_present": false,
+    "protected_parquet_accessed": false,
+    "source_splits_preserved": true
+  },
+  "registration": {
+    "path": "configs/intellect3_reasoning_shaper_v0_3.json",
+    "sha256": "0e6d5fb06605d9d0562fc55e327a1f5ebabde63acd4486d1b7621189eb95dc51"
+  },
+  "schema": "intellect3-reasoning-shaper-counterfactual-dataset-manifest-v0.3",
+  "split_audit": {
+    "candidate_family_pair_overlaps_after_filter": [],
+    "canonical_sha256_overlaps": [],
+    "cross_split_candidate_family_pair_ids_filtered": 117,
+    "distinct_fit_candidate_family_pairs": 1915,
+    "source_index_overlaps": [],
+    "task_sha256_overlaps": []
+  },
+  "status": "failed_dataset_gate",
+  "support_gate": {
+    "every_grouped_holdout_target_family_fit_supported": true,
+    "fit_target_families": 164,
+    "grouped_holdout_target_families": 9,
+    "unsupported_grouped_holdout_target_families": []
+  }
+}

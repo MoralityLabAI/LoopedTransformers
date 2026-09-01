@@ -1,0 +1,119 @@
+{
+  "schema": "intellect3-reasoning-shaper-v0.3-phase2-counterfactual-dataset-receipt",
+  "phase": 2,
+  "status": "failed_registered_dataset_gate",
+  "generated_at_git_head": "f251d83f9db0606d736d64477c0246d9b3393e5a",
+  "registration": {
+    "path": "configs/intellect3_reasoning_shaper_v0_3.json",
+    "sha256": "0e6d5fb06605d9d0562fc55e327a1f5ebabde63acd4486d1b7621189eb95dc51"
+  },
+  "implementation": {
+    "builder": {
+      "path": "research_gym/benchmarks/intellect3_reasoning_shaper_counterfactual_dataset_v0_3.py",
+      "sha256": "cb1b1eb106bbb4ec014a5707b151c0fdc9e5683386cc806a36b5307efb87ebb7"
+    },
+    "cli": {
+      "path": "research_gym/scripts/build_intellect3_reasoning_shaper_counterfactual_dataset_v0_3.py",
+      "sha256": "dccfd99e74b6207eeaf992d0cf3323d184fbcc5ff7c9d28076bee3846d6f3129"
+    },
+    "tests": {
+      "path": "tests/test_intellect3_reasoning_shaper_counterfactual_dataset_v0_3.py",
+      "sha256": "bc1582eda249795402aba93ed6f50c9794a524f376b0bab7786c3b89ca08f653",
+      "passed": 6,
+      "failed": 0
+    }
+  },
+  "artifacts": {
+    "dataset": {
+      "path": "data/datasets/intellect3_reasoning_shaper_counterfactual_pairs_v0_3.jsonl",
+      "sha256": "c35f1f87baf50062d8586abcf69c921c7e2d0df2664055d509dfccf59109f1bd",
+      "bytes": 20762457
+    },
+    "manifest": {
+      "path": "data/manifests/intellect3_reasoning_shaper_counterfactual_pairs_v0_3.json",
+      "sha256": "ed953a4ebf5abd11261c1b5527fdda718be97c44686c62dd5576275749b8c3a1"
+    },
+    "audit_sample": {
+      "path": "experiments/intellect3_reasoning_shaper_v0_3/phase2_counterfactual_audit_sample.json",
+      "sha256": "95d41107082fb1a5f94d4d58e48d83dbe497bc3a0324d80e9ac7c9a2c3fa394f",
+      "pairs": 5
+    }
+  },
+  "determinism": {
+    "identical_path_rebuilds": 2,
+    "dataset_byte_identical": true,
+    "manifest_byte_identical": true,
+    "audit_sample_byte_identical": true
+  },
+  "dataset": {
+    "task_records": 825,
+    "task_records_by_split": {
+      "fit": 813,
+      "calibration": 6,
+      "grouped_holdout": 6
+    },
+    "provisional_pairs_before_cross_split_filter": 9584,
+    "pairs_removed_by_cross_split_family_filter": 1711,
+    "pairs": 7873,
+    "pairs_by_split": {
+      "fit": 7828,
+      "calibration": 34,
+      "grouped_holdout": 11
+    },
+    "dimension_matched_pairs_by_split": {
+      "fit": 5905,
+      "calibration": 25,
+      "grouped_holdout": 5
+    },
+    "distinct_fit_candidate_family_pairs": 1915,
+    "fit_target_families": 164,
+    "grouped_holdout_target_families": 9,
+    "unsupported_grouped_holdout_target_families": []
+  },
+  "dataset_gate": {
+    "failed_checks": [
+      "minimum_grouped_holdout_pairs"
+    ],
+    "observed_grouped_holdout_pairs": 11,
+    "required_grouped_holdout_pairs": 15,
+    "checks": {
+      "minimum_fit_pairs": true,
+      "minimum_calibration_pairs": true,
+      "minimum_grouped_holdout_pairs": false,
+      "minimum_distinct_fit_family_pairs": true,
+      "every_grouped_holdout_target_family_fit_supported": true,
+      "pair_id_disjoint_splits": true,
+      "task_sha256_disjoint_splits": true,
+      "canonical_sha256_disjoint_splits": true,
+      "source_index_disjoint_splits": true,
+      "candidate_family_pair_disjoint_splits": true,
+      "exact_symbolic_replay": true,
+      "counterfactual_trace_differs_from_factual": true,
+      "same_inputs_and_candidate_order_within_pair": true,
+      "zero_evaluation_rows": true,
+      "zero_official_held_inputs": true,
+      "zero_official_held_outputs": true,
+      "all_passed": false
+    }
+  },
+  "split_and_leakage_audit": {
+    "cross_split_candidate_family_pair_ids_filtered": 117,
+    "candidate_family_pair_overlaps_after_filter": [],
+    "canonical_sha256_overlaps": [],
+    "source_index_overlaps": [],
+    "task_sha256_overlaps": [],
+    "protected_parquet_accessed": false,
+    "evaluation_rows_present": false,
+    "official_held_inputs_present": false,
+    "official_held_outputs_present": false,
+    "source_splits_preserved": true
+  },
+  "decision": {
+    "training_authorized": false,
+    "phase3_authorized": false,
+    "official_313_row_audit_authorized": false,
+    "protected_evaluation_access_authorized": false,
+    "interpretation": "The registered causal-pair corpus is large, deterministic, replay-exact, supported, and leakage-free, but only 11 grouped-holdout pairs survive the frozen cross-split family-pair isolation rule. The registered minimum is 15, so v0.3 must stop before neural training.",
+    "next_action": "Register a new data-coverage instance before construction, expanding the frozen candidate pool or grouping design without lowering the observed-after-the-fact v0.3 threshold."
+  }
+}
