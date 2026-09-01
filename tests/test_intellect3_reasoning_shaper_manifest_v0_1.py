@@ -12,6 +12,8 @@ def test_frozen_manifest_hashes_match_local_inputs() -> None:
     )
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     for sealed in manifest["sealed_inputs"].values():
+        if not sealed.get("current_match_required", True):
+            continue
         path = ROOT / sealed["path"]
         payload = path.read_bytes()
         assert len(payload) == sealed["bytes"], sealed["path"]

@@ -1,0 +1,57 @@
+{
+  "schema": "intellect3-reasoning-shaper-trace-receipt-v0.1",
+  "phase": 1,
+  "split": "training",
+  "evaluation_split_accessed": false,
+  "baseline": {
+    "commit": "9be5954",
+    "teacher_solver_sha256": "3d3614f8ac74d1bdbc1fe14ca2f837147d80085ef99bef230c7839a340d2eb40",
+    "iteration_153_receipt_sha256": "c43fd6a87d3073eaf04b422c0ae3bffcad3fb83e865ac3aa57a92e931f127ccd"
+  },
+  "derived_trace_source": {
+    "path": "research_gym/benchmarks/intellect3_logic_solver_tranche_v0_23.py",
+    "bytes": 281147,
+    "sha256": "65931e30a09c03c5305be69337c16aa8ee2032755692042ff6c757a052651e77",
+    "trace_type": "ArcSynthesisTrace",
+    "trace_entrypoint": "synthesize_arc_with_trace",
+    "compatibility_entrypoint": "synthesize_arc",
+    "catalog_type": "ArcProgramCatalogEntry",
+    "catalog_entrypoint": "arc_candidate_catalog"
+  },
+  "catalog_fields": [
+    "program_id",
+    "base_program_id",
+    "source_function",
+    "preserve_colors",
+    "learned_from_demonstrations",
+    "parameters_sha256"
+  ],
+  "identifier_policy": {
+    "namespace": "arc.v023",
+    "canonical_parameter_hash": "sha256",
+    "memory_addresses_forbidden": true,
+    "color_map_extends_base_program_id": true,
+    "candidate_ids_unique_within_every_training_candidate_list": true,
+    "deterministic_across_process_hash_seeds": true
+  },
+  "compatibility_replay": {
+    "path": "experiments/intellect3_reasoning_shaper_v0_1/phase1_training_replay.json",
+    "bytes": 17575,
+    "sha256": "c43fd6a87d3073eaf04b422c0ae3bffcad3fb83e865ac3aa57a92e931f127ccd",
+    "byte_equal_to_iteration_153": true,
+    "rows": 313,
+    "correct": 182,
+    "safe_refusals": 131,
+    "wrong_non_refusals": 0,
+    "reward": 0.5814696485623003,
+    "evaluation_target_leakage": false
+  },
+  "verification": {
+    "focused_teacher_regressions_passed": 151,
+    "trace_tests_passed": 5,
+    "trace_test_path": "tests/test_intellect3_logic_solver_traces_v0_23.py",
+    "trace_test_sha256": "6df3a82f3d9ee3587eafeaae5d96a6a76b4401576118a64435c46f39ccce382d",
+    "pytest_available_in_recovered_virtualenv": false,
+    "direct_test_execution_used": true
+  }
+}

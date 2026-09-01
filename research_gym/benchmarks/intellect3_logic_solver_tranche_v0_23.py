@@ -1,8 +1,10 @@
 """Bounded demonstration-driven ARC-AGI grid program synthesizer."""
 from __future__ import annotations
 
+import hashlib
 import json
 from collections import Counter, deque
+from dataclasses import dataclass
 from math import isqrt
 from pathlib import Path
 from typing import Callable
@@ -11,6 +13,25 @@ from research_gym.benchmarks.intellect3_logic_router_v0_1 import load_official_r
 from research_gym.benchmarks.intellect3_logic_solver_tranche_v0_1 import FrozenQuestionRouter, SolverError, load_raw_info, official_verifiers
 
 Grid = list[list[int]]
+
+
+@dataclass(frozen=True)
+class ArcSynthesisTrace:
+    program_id: str
+    base_program_id: str
+    used_color_map: bool
+    candidate_rank: int
+    demonstrations_exact: bool
+
+
+@dataclass(frozen=True)
+class ArcProgramCatalogEntry:
+    program_id: str
+    base_program_id: str
+    source_function: str
+    preserve_colors: bool
+    learned_from_demonstrations: bool
+    parameters_sha256: str | None
 
 
 def _grid_after(text: str, marker: str, start: int = 0) -> tuple[Grid, int]:
@@ -5878,11 +5899,58 @@ def _concat_v(grid: Grid, other: Callable[[Grid], Grid]) -> Grid:
     return _copy(grid) + other(grid)
 
 
+def _rot180(grid: Grid) -> Grid:
+    return _rot90(_rot90(grid))
+
+
+def _rot270(grid: Grid) -> Grid:
+    return _rot90(_rot90(_rot90(grid)))
+
+
+def _crop_inferred_background(grid: Grid) -> Grid:
+    return _crop(grid)
+
+
+def _crop_zero_background(grid: Grid) -> Grid:
+    return _crop(grid, 0)
+
+
+def _crop_largest_component(grid: Grid) -> Grid:
+    return _component_crop(grid, "largest")
+
+
+def _crop_smallest_component(grid: Grid) -> Grid:
+    return _component_crop(grid, "smallest")
+
+
+def _append_horizontal_reflection(grid: Grid) -> Grid:
+    return _concat_h(grid, _flip_h)
+
+
+def _prepend_horizontal_reflection(grid: Grid) -> Grid:
+    return [left + right for left, right in zip(_flip_h(grid), grid)]
+
+
+def _append_vertical_reflection(grid: Grid) -> Grid:
+    return _concat_v(grid, _flip_v)
+
+
+def _prepend_vertical_reflection(grid: Grid) -> Grid:
+    return _flip_v(grid) + _copy(grid)
+
+
+def _downsample_stride(grid: Grid, row_factor: int, col_factor: int) -> Grid:
+    return [
+        [grid[row * row_factor][col * col_factor] for col in range(len(grid[0]) // col_factor)]
+        for row in range(len(grid) // row_factor)
+    ]
+
+
 def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
     source, target = pair; hi, wi, ho, wo = len(source), len(source[0]), len(target), len(target[0])
-    bases: list[Callable[[Grid], Grid]] = [_repair_large_grid_from_vertical_periodicity, _fill_tapered_outline_spans, _mirror_upper_left_motif_across_removed_cross, _replace_gray_diagonal_wedges_with_parallel_lines, _fill_open_containers_from_seed, _grow_prefix_downward_staircase, _fill_blank_panels_with_clockwise_rotations, _overlay_halves_across_vertical_divider, _advance_framed_marker_on_dotted_line, _substitute_enlarged_motif_into_itself, _propagate_reflected_shape_tiles, _extend_unique_center_to_diagonals, _shift_bottom_rectangles_up_by_height, _project_markers_to_solid_bar_edges, _complete_sampled_concentric_square_lattice, _bounce_corner_singleton_upward, _extract_cross_completed_dense_rectangle, _stamp_template_objects_at_marker_patterns, _denoise_axis_aligned_color_bands, _complete_rotational_checkerboard_tile, _recover_zero_mask_from_symmetry, _fill_rectangle_interiors, _crop_unique_monochrome_frame, _frame_interior, _overlay_separator_quadrants, _summarize_mirrored_uniform_panels, _summarize_zero_separated_panels, _columns_for_largest_components, _extend_l_triomino_missing_corners, _recolor_shape_matching_framed_exemplar, _connect_aligned_markers_to_two_by_two_hub, _extract_recolored_corner_box, _project_inner_markers_to_opposite_outer_corners, _emit_upward_signal_diagonals, _mirror_uniform_top_prefix_to_bottom, _expand_rows_from_two_color_template, _stamp_reference_at_marker_pairs, _complete_learned_three_cell_lines, _tile_colored_pattern_with_mask, _project_two_by_two_seed_outward, _shift_objects_right_with_anchors, _repeat_foreground_band_vertically, _extend_framed_rectangle_to_marker, _extend_marked_rectangle_beams, _framed_center, _region_with_most_markers, _symmetric_component_crop, _copy, _rot90, lambda g: _rot90(_rot90(g)), lambda g: _rot90(_rot90(_rot90(g))), _flip_h, _flip_v, _transpose,
-        lambda g: _crop(g), lambda g: _crop(g, 0), lambda g: _component_crop(g, "largest"), lambda g: _component_crop(g, "smallest"),
-        lambda g: _concat_h(g, _flip_h), lambda g: [left + right for left, right in zip(_flip_h(g), g)], lambda g: _concat_v(g, _flip_v), lambda g: _flip_v(g) + _copy(g)]
+    bases: list[Callable[[Grid], Grid]] = [_repair_large_grid_from_vertical_periodicity, _fill_tapered_outline_spans, _mirror_upper_left_motif_across_removed_cross, _replace_gray_diagonal_wedges_with_parallel_lines, _fill_open_containers_from_seed, _grow_prefix_downward_staircase, _fill_blank_panels_with_clockwise_rotations, _overlay_halves_across_vertical_divider, _advance_framed_marker_on_dotted_line, _substitute_enlarged_motif_into_itself, _propagate_reflected_shape_tiles, _extend_unique_center_to_diagonals, _shift_bottom_rectangles_up_by_height, _project_markers_to_solid_bar_edges, _complete_sampled_concentric_square_lattice, _bounce_corner_singleton_upward, _extract_cross_completed_dense_rectangle, _stamp_template_objects_at_marker_patterns, _denoise_axis_aligned_color_bands, _complete_rotational_checkerboard_tile, _recover_zero_mask_from_symmetry, _fill_rectangle_interiors, _crop_unique_monochrome_frame, _frame_interior, _overlay_separator_quadrants, _summarize_mirrored_uniform_panels, _summarize_zero_separated_panels, _columns_for_largest_components, _extend_l_triomino_missing_corners, _recolor_shape_matching_framed_exemplar, _connect_aligned_markers_to_two_by_two_hub, _extract_recolored_corner_box, _project_inner_markers_to_opposite_outer_corners, _emit_upward_signal_diagonals, _mirror_uniform_top_prefix_to_bottom, _expand_rows_from_two_color_template, _stamp_reference_at_marker_pairs, _complete_learned_three_cell_lines, _tile_colored_pattern_with_mask, _project_two_by_two_seed_outward, _shift_objects_right_with_anchors, _repeat_foreground_band_vertically, _extend_framed_rectangle_to_marker, _extend_marked_rectangle_beams, _framed_center, _region_with_most_markers, _symmetric_component_crop, _copy, _rot90, _rot180, _rot270, _flip_h, _flip_v, _transpose,
+        _crop_inferred_background, _crop_zero_background, _crop_largest_component, _crop_smallest_component,
+        _append_horizontal_reflection, _prepend_horizontal_reflection, _append_vertical_reflection, _prepend_vertical_reflection]
     bases.insert(0, _crop_guided_rectangle_and_project_markers_to_matching_edge)
     bases.insert(0, _recolor_every_third_checker_column)
     bases.insert(0, _slide_stemmed_rectangle_to_reference)
@@ -6069,8 +6137,99 @@ def _candidate_bases(pair: tuple[Grid, Grid]) -> list[Callable[[Grid], Grid]]:
         bases += [lambda g, r=rf, c=cf: _scale(g, r, c), lambda g, r=rf, c=cf: _tile(g, r, c)]
     if hi % ho == 0 and wi % wo == 0:
         rf, cf = hi // ho, wi // wo
-        bases += [lambda g, r=rf, c=cf: [[g[y * r][x * c] for x in range(len(g[0]) // c)] for y in range(len(g) // r)]]
+        bases += [lambda g, r=rf, c=cf: _downsample_stride(g, r, c)]
     return bases
+
+
+def _canonical_program_value(value: object) -> object:
+    if value is None or isinstance(value, (bool, int, float, str)):
+        return value
+    if isinstance(value, dict):
+        items = [
+            [_canonical_program_value(key), _canonical_program_value(item)]
+            for key, item in value.items()
+        ]
+        return {"dict": sorted(items, key=lambda item: json.dumps(item[0], sort_keys=True))}
+    if isinstance(value, (list, tuple)):
+        return [_canonical_program_value(item) for item in value]
+    if isinstance(value, (set, frozenset)):
+        items = [_canonical_program_value(item) for item in value]
+        return {"set": sorted(items, key=lambda item: json.dumps(item, sort_keys=True))}
+    if callable(value):
+        closure = getattr(value, "__closure__", None) or ()
+        return {
+            "callable": _candidate_source_function(value),
+            "defaults": _canonical_program_value(getattr(value, "__defaults__", None)),
+            "closure": _canonical_program_value(tuple(cell.cell_contents for cell in closure)),
+        }
+    value_type = type(value)
+    return {"type": f"{value_type.__module__}.{value_type.__qualname__}"}
+
+
+def _candidate_source_function(candidate: Callable[[Grid], Grid]) -> str:
+    name = getattr(candidate, "__name__", type(candidate).__name__)
+    if name == "<lambda>":
+        private_names = [item for item in candidate.__code__.co_names if item.startswith("_")]
+        if private_names:
+            name = private_names[0]
+        else:
+            fingerprint = hashlib.sha256(candidate.__code__.co_code).hexdigest()
+            name = f"anonymous_{fingerprint}"
+    else:
+        name = getattr(candidate, "__qualname__", name)
+        name = name.replace(".<locals>.program", "").replace(".<locals>.", ".")
+    return name.strip("_").replace("._", ".")
+
+
+def _candidate_parameters(candidate: Callable[[Grid], Grid]) -> object | None:
+    name = getattr(candidate, "__name__", "")
+    qualname = getattr(candidate, "__qualname__", "")
+    if name != "<lambda>" and "<locals>" not in qualname:
+        return None
+    closure = getattr(candidate, "__closure__", None) or ()
+    payload = {
+        "defaults": _canonical_program_value(getattr(candidate, "__defaults__", None)),
+        "kwdefaults": _canonical_program_value(getattr(candidate, "__kwdefaults__", None)),
+        "closure": _canonical_program_value(tuple(cell.cell_contents for cell in closure)),
+    }
+    return payload
+
+
+def _candidate_catalog_entry(candidate: Callable[[Grid], Grid]) -> ArcProgramCatalogEntry:
+    source_function = _candidate_source_function(candidate)
+    base_program_id = f"arc.v023/{source_function}"
+    parameters = _candidate_parameters(candidate)
+    parameters_sha256 = None
+    program_id = base_program_id
+    if parameters is not None:
+        encoded = json.dumps(parameters, sort_keys=True, separators=(",", ":")).encode("utf-8")
+        parameters_sha256 = hashlib.sha256(encoded).hexdigest()
+        program_id = f"{base_program_id}@{parameters_sha256}"
+    return ArcProgramCatalogEntry(
+        program_id=program_id,
+        base_program_id=base_program_id,
+        source_function=source_function,
+        preserve_colors=bool(getattr(candidate, "_preserve_colors", False)),
+        learned_from_demonstrations=parameters is not None,
+        parameters_sha256=parameters_sha256,
+    )
+
+
+def _catalog_candidates(
+    candidates: list[Callable[[Grid], Grid]],
+) -> list[ArcProgramCatalogEntry]:
+    entries = [_candidate_catalog_entry(candidate) for candidate in candidates]
+    ids = [entry.program_id for entry in entries]
+    if len(ids) != len(set(ids)):
+        duplicates = sorted({program_id for program_id in ids if ids.count(program_id) > 1})
+        raise SolverError(f"ARC candidate program IDs are not unique: {duplicates}")
+    return entries
+
+
+def arc_candidate_catalog(pair: tuple[Grid, Grid]) -> tuple[ArcProgramCatalogEntry, ...]:
+    """Return the deterministic program catalog available for one demonstration pair."""
+
+    return tuple(_catalog_candidates(_candidate_bases(pair)))
 
 
 def _learn_color_map(inputs: list[Grid], outputs: list[Grid]) -> dict[int, int] | None:
@@ -6084,23 +6243,48 @@ def _learn_color_map(inputs: list[Grid], outputs: list[Grid]) -> dict[int, int] 
     return mapping
 
 
-def synthesize_arc(pairs: list[tuple[Grid, Grid]]) -> Callable[[Grid], Grid]:
-    viable: list[tuple[Callable[[Grid], Grid], list[Grid]]] = []
+def synthesize_arc_with_trace(
+    pairs: list[tuple[Grid, Grid]],
+) -> tuple[Callable[[Grid], Grid], ArcSynthesisTrace]:
+    candidates = _candidate_bases(pairs[0])
+    catalog = _catalog_candidates(candidates)
+    viable: list[tuple[Callable[[Grid], Grid], list[Grid], ArcProgramCatalogEntry, int]] = []
     targets = [target for _, target in pairs]
-    for base in _candidate_bases(pairs[0]):
+    for candidate_rank, (base, entry) in enumerate(zip(candidates, catalog)):
         try: transformed = [base(source) for source, _ in pairs]
         except Exception: continue
-        if transformed == targets: return base
-        viable.append((base, transformed))
-    for base, transformed in viable:
+        if transformed == targets:
+            return base, ArcSynthesisTrace(
+                program_id=entry.program_id,
+                base_program_id=entry.base_program_id,
+                used_color_map=False,
+                candidate_rank=candidate_rank,
+                demonstrations_exact=True,
+            )
+        viable.append((base, transformed, entry, candidate_rank))
+    for base, transformed, entry, candidate_rank in viable:
         if getattr(base, "_preserve_colors", False):
             continue
         mapping = _learn_color_map(transformed, targets)
         if mapping is not None:
             def program(grid: Grid, fn=base, colors=mapping) -> Grid:
                 return [[colors.get(cell, cell) for cell in row] for row in fn(grid)]
-            if all(program(source) == target for source, target in pairs): return program
+            if all(program(source) == target for source, target in pairs):
+                encoded = json.dumps(sorted(mapping.items()), separators=(",", ":")).encode("utf-8")
+                mapping_sha256 = hashlib.sha256(encoded).hexdigest()
+                return program, ArcSynthesisTrace(
+                    program_id=f"{entry.program_id}|color_map@{mapping_sha256}",
+                    base_program_id=entry.base_program_id,
+                    used_color_map=True,
+                    candidate_rank=candidate_rank,
+                    demonstrations_exact=True,
+                )
     raise SolverError("ARC visible demonstrations are outside the current DSL")
+
+
+def synthesize_arc(pairs: list[tuple[Grid, Grid]]) -> Callable[[Grid], Grid]:
+    program, _ = synthesize_arc_with_trace(pairs)
+    return program
 
 
 def solve_arc_agi(question: str) -> str:
