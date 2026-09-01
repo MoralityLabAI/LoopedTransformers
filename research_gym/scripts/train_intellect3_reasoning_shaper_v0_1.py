@@ -33,6 +33,7 @@ def main() -> None:
     parser.add_argument("--metrics-output", type=Path, required=True)
     parser.add_argument("--deterministic-metrics-output", type=Path, required=True)
     parser.add_argument("--checkpoint-output", type=Path, required=True)
+    parser.add_argument("--quiet", action="store_true")
     arguments = parser.parse_args()
 
     corpus = load_reasoning_shaper_corpus(arguments.dataset, arguments.manifest)
@@ -68,7 +69,23 @@ def main() -> None:
         },
         arguments.checkpoint_output,
     )
-    print(json.dumps(run.metrics, indent=2, sort_keys=True))
+    if not arguments.quiet:
+        print(json.dumps(run.metrics, indent=2, sort_keys=True))
+    else:
+        print(
+            json.dumps(
+                {
+                    "policy": run.metrics["policy"],
+                    "seed": run.metrics["seed"],
+                    "selected_epoch": run.metrics["deterministic"]["selected_epoch"],
+                    "grouped_holdout_top5": run.metrics["deterministic"][
+                        "grouped_holdout"
+                    ]["top_5_recall"],
+                    "measured_peak_rss_bytes": run.metrics["measured_peak_rss_bytes"],
+                },
+                sort_keys=True,
+            )
+        )
 
 
 if __name__ == "__main__":
