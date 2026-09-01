@@ -362,6 +362,37 @@ def _source_records(
     return records
 
 
+def collapse_duplicate_records(
+    records: Sequence[Mapping[str, object]],
+) -> list[dict[str, object]]:
+    """Collapse observationally identical demonstrations before source splitting."""
+
+    by_canonical: dict[str, list[Mapping[str, object]]] = defaultdict(list)
+    for record in records:
+        pairs = record["pairs"]
+        by_canonical[canonical_pairs_sha256(pairs)].append(record)  # type: ignore[arg-type]
+
+    collapsed: list[dict[str, object]] = []
+    for canonical_sha256, group in sorted(by_canonical.items()):
+        labels = {str(record["label"]) for record in group}
+        base_program_ids = {str(record["base_program_id"]) for record in group}
+        if len(labels) != 1 or len(base_program_ids) != 1:
+            raise ReasoningShaperSealError(
+                "identical visible demonstrations have contradictory teacher labels"
+            )
+        ordered = sorted(group, key=lambda record: int(record["source_index"]))
+        representative = dict(ordered[0])
+        representative["source_indices"] = [
+            int(record["source_index"]) for record in ordered
+        ]
+        representative["question_hashes"] = [
+            str(record["question_hash"]) for record in ordered
+        ]
+        representative["canonical_sha256"] = canonical_sha256
+        collapsed.append(representative)
+    return sorted(collapsed, key=lambda record: int(record["source_index"]))
+
+
 def _make_example(
     record: Mapping[str, object],
     pairs: Sequence[tuple[Grid, Grid]],
@@ -376,7 +407,10 @@ def _make_example(
     return {
         "canonical_sha256": canonical_sha256,
         "source_index": record["source_index"],
-        "source_question_hash": record["question_hash"],
+        "source_indices": record.get("source_indices", [record["source_index"]]),
+        "source_question_hashes": record.get(
+            "question_hashes", [record["question_hash"]]
+        ),
         "split": split_name,
         "is_augmented": augmentation_family != "original",
         "augmentation": {
@@ -427,16 +461,22 @@ def build_reasoning_shaper_dataset(
     if len(refusal_indices) != receipt["unsafe_or_unparseable_outputs"]:
         raise ReasoningShaperSealError("frozen refusal source indices are incomplete")
 
-    records = _source_records(selected_rows, refusal_indices)
+    source_records = _source_records(selected_rows, refusal_indices)
+    records = collapse_duplicate_records(source_records)
     split_seed = int(config["training"]["seeds"][0])
     augmentation_seed = int(config["training"]["seeds"][1])
-    assignments, rare_fit_only = assign_source_splits(
+    representative_assignments, rare_fit_only = assign_source_splits(
         {
             int(record["source_index"]): str(record["base_program_id"])
             for record in records
         },
         seed=split_seed,
     )
+    assignments = {
+        int(member): representative_assignments[int(record["source_index"])]
+        for record in records
+        for member in record["source_indices"]  # type: ignore[union-attr]
+    }
 
     maximum_examples = int(config["data"]["maximum_examples"])
     maximum_accepted = int(config["data"]["maximum_accepted_augmentations_per_source"])
@@ -446,7 +486,7 @@ def build_reasoning_shaper_dataset(
 
     for record in sorted(records, key=lambda item: int(item["source_index"])):
         source_index = int(record["source_index"])
-        source_split = assignments[source_index]
+        source_split = representative_assignments[source_index]
         pairs = record["pairs"]
         if not isinstance(pairs, Sequence):
             raise ReasoningShaperSealError("source record pairs are invalid")
@@ -624,8 +664,21 @@ def build_reasoning_shaper_dataset(
             "maximum_examples": maximum_examples,
             "original_examples": original_count,
             "augmented_examples": augmented_count,
-            "teacher_correct_originals": int(receipt["correct"]),
-            "refuse_originals": int(receipt["unsafe_or_unparseable_outputs"]),
+            "teacher_correct_source_rows": int(receipt["correct"]),
+            "refuse_source_rows": int(receipt["unsafe_or_unparseable_outputs"]),
+            "unique_original_examples": original_count,
+            "teacher_correct_unique_originals": sum(
+                not bool(example["is_augmented"]) and example["label"] != "REFUSE"
+                for example in examples
+            ),
+            "refuse_unique_originals": sum(
+                not bool(example["is_augmented"]) and example["label"] == "REFUSE"
+                for example in examples
+            ),
+            "duplicate_source_rows_collapsed": len(source_records) - len(records),
+            "duplicate_equivalence_classes": sum(
+                len(record["source_indices"]) > 1 for record in records  # type: ignore[arg-type]
+            ),
             "examples_by_split": dict(sorted(by_split.items())),
             "examples_by_split_and_program": {
                 split: dict(sorted(counts.items()))

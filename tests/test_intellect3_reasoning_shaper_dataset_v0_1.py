@@ -73,6 +73,25 @@ def test_pair_encoding_contains_every_model_coordinate_field() -> None:
         assert grid["column_indices"] == [0, 1]
 
 
+def test_duplicate_demonstrations_collapse_before_splitting() -> None:
+    pairs = [([[1, 2]], [[2, 1]])]
+    records = [
+        {
+            "source_index": source_index,
+            "question_hash": f"hash-{source_index}",
+            "pairs": pairs,
+            "label": "arc.v023/flip_h",
+            "base_program_id": "arc.v023/flip_h",
+        }
+        for source_index in (11, 19)
+    ]
+    collapsed = dataset.collapse_duplicate_records(records)
+    assert len(collapsed) == 1
+    assert collapsed[0]["source_index"] == 11
+    assert collapsed[0]["source_indices"] == [11, 19]
+    assert collapsed[0]["question_hashes"] == ["hash-11", "hash-19"]
+
+
 def test_augmentation_candidates_are_bounded_and_byte_deterministic() -> None:
     pairs = [
         ([[1, 2, 3]], [[3, 2, 1]]),

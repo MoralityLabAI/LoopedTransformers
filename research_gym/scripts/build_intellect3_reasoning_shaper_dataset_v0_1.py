@@ -37,7 +37,7 @@ def main() -> None:
     parser.add_argument(
         "--input-seal",
         type=Path,
-        default=Path("data/manifests/intellect3_reasoning_shaper_v0_1.json"),
+        default=Path("data/manifests/intellect3_reasoning_shaper_input_seal_v0_1.json"),
     )
     parser.add_argument(
         "--dataset-out",

@@ -1,0 +1,65 @@
+{
+  "schema": "intellect3-reasoning-shaper-phase2-dataset-receipt-v0.1",
+  "phase": 2,
+  "status": "passed",
+  "commit_parent": "3f21225",
+  "inputs": {
+    "sanitized_training_questions_sha256": "0d9d2865a476c6187e71d5a1dd34602cecff13c1c6d8558246f7298a61ac8262",
+    "sanitized_training_rows": 313,
+    "input_seal_path": "data/manifests/intellect3_reasoning_shaper_input_seal_v0_1.json",
+    "evaluation_rows_present": false,
+    "official_held_outputs_present": false,
+    "held_test_inputs_present": false
+  },
+  "dataset": {
+    "path": "data/datasets/intellect3_reasoning_shaper_v0_1.jsonl",
+    "format": "canonical-jsonl",
+    "bytes": 3287805,
+    "sha256": "e62922770d183921b3189c906f6067fda0ec49be0a41e46de9cef1dc52ce48ee",
+    "examples": 970,
+    "original_examples": 303,
+    "augmented_examples": 667,
+    "source_rows": 313,
+    "teacher_correct_source_rows": 182,
+    "refuse_source_rows": 131,
+    "teacher_correct_unique_originals": 175,
+    "refuse_unique_originals": 128,
+    "duplicate_source_rows_collapsed": 10,
+    "duplicate_equivalence_classes": 9,
+    "program_vocabulary": 218,
+    "examples_by_split": {
+      "fit": 920,
+      "calibration": 25,
+      "grouped_holdout": 25
+    }
+  },
+  "manifest": {
+    "path": "data/manifests/intellect3_reasoning_shaper_v0_1.json",
+    "bytes": 55327,
+    "sha256": "4d1b6eff8b16852471c03fdfe6c629877327b049ecb8793c436ef90f432bce19"
+  },
+  "implementation": {
+    "compiler_path": "research_gym/benchmarks/intellect3_reasoning_shaper_dataset_v0_1.py",
+    "compiler_sha256": "e670c6c61fb326177b308e1b9098a3308e6aad159a1d0cd10e93a8acdf765c36",
+    "cli_path": "research_gym/scripts/build_intellect3_reasoning_shaper_dataset_v0_1.py",
+    "cli_sha256": "6c33310a433433a6af7c39df5366344c8e1175ca443d23cd690bd19486aa6434",
+    "tests_path": "tests/test_intellect3_reasoning_shaper_dataset_v0_1.py",
+    "tests_sha256": "0912fbcb1168132b61bad0a72247ee8caa237b672b557d3e58107582144f9696"
+  },
+  "verification": {
+    "sealed_dataset_tests_passed": 6,
+    "byte_deterministic_rerun": true,
+    "manifest_byte_deterministic_rerun": true,
+    "non_refuse_examples_replayed": 842,
+    "refuse_examples": 128,
+    "all_replayed_program_ids_exact": true,
+    "all_replayed_base_program_ids_exact": true,
+    "all_visible_demonstrations_replayed_exactly": true,
+    "source_groups_disjoint": true,
+    "canonical_hashes_unique": true,
+    "canonical_hashes_cross_split": false,
+    "evaluation_rows_present": false,
+    "official_held_outputs_present": false,
+    "held_test_inputs_present": false
+  }
+}
