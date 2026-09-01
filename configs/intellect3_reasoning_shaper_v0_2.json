@@ -1,0 +1,72 @@
+{
+  "schema": "intellect3-reasoning-shaper-registration-v0.2",
+  "lineage": {
+    "v0_1_registration": "configs/intellect3_reasoning_shaper_v0_1.json",
+    "v0_1_matched_result": "experiments/intellect3_reasoning_shaper_v0_1/phase5_matched_result.json",
+    "v0_1_matched_result_sha256": "c1e8fc3d3106c0f9ea5adcf8e5a80ddb4a44e915b410f62d455ec98e0b1f869b",
+    "teacher_registration": "configs/intellect3_logic_solver_tranche_v0_23.json"
+  },
+  "claim": "A candidate-conditioned tied-looped verifier with spatial grid features can rank fit-supported ARC program families from visible demonstrations while exact symbolic replay remains the sole execution authority.",
+  "claim_boundary": [
+    "The neural model scores candidate-family compatibility; it does not generate grids or source-specific program hashes.",
+    "Candidate parameters such as color maps are derived only from visible demonstrations by the frozen symbolic synthesizer.",
+    "Official held outputs are forbidden from neural training and selection.",
+    "The protected evaluation split remains sealed until the broader Intellect-3 mastery and freeze gate permits access.",
+    "A passing ARC-family experiment is evidence toward, but not proof of, mastery of all 29 Intellect-3 tasks."
+  ],
+  "data": {
+    "source_dataset": "data/datasets/intellect3_reasoning_shaper_v0_1.jsonl",
+    "source_dataset_sha256": "e62922770d183921b3189c906f6067fda0ec49be0a41e46de9cef1dc52ce48ee",
+    "preserve_source_splits": true,
+    "candidate_conditioned_examples": true,
+    "positive_definition": "candidate family replays every visible demonstration exactly, optionally after a visible-demo-derived color map",
+    "refuse_definition": "no registered candidate family replays every visible demonstration exactly",
+    "maximum_hard_negatives_per_task": 15,
+    "maximum_easy_negatives_per_task": 4,
+    "maximum_candidate_examples": 20000,
+    "evaluation_split_forbidden": true,
+    "official_held_outputs_forbidden": true
+  },
+  "model": {
+    "d_model": 96,
+    "nhead": 4,
+    "dim_feedforward": 192,
+    "spatial_grid_encoder": "three-layer-masked-convolution",
+    "candidate_token_encoder": "shared-token-transformer",
+    "physical_reasoning_blocks": 1,
+    "loop_visits": 6,
+    "dropout": 0.0,
+    "maximum_parameters": 1500000
+  },
+  "training": {
+    "device": "cpu",
+    "cpu_threads": 2,
+    "seeds": [211, 223, 239],
+    "optimizer": "AdamW",
+    "learning_rate": 0.0003,
+    "weight_decay": 0.0001,
+    "gradient_clip": 1.0,
+    "smoke_epochs": 5,
+    "matched_epochs": 40,
+    "batch_size": 16,
+    "selection_split": "calibration",
+    "maximum_peak_rss_bytes": 4294967296
+  },
+  "policies": [
+    "tied_looped",
+    "single_visit",
+    "demo_output_ablated"
+  ],
+  "promotion_gate": {
+    "minimum_tied_mean_grouped_holdout_top5_family_recall": 0.8,
+    "minimum_tied_per_seed_grouped_holdout_top5_family_recall": 0.75,
+    "minimum_tied_advantage_over_best_control": 0.05,
+    "minimum_demo_output_ablation_drop": 0.1,
+    "maximum_unsafe_execution_rate": 0.0,
+    "require_every_holdout_non_refuse_family_fit_supported": true,
+    "require_equal_parameter_counts": true,
+    "require_equal_optimizer_steps": true,
+    "require_group_disjoint_splits": true,
+    "require_no_evaluation_target_leakage": true
+  }
+}
