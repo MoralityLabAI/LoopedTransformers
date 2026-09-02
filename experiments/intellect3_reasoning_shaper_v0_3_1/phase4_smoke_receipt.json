@@ -1,0 +1,139 @@
+{
+  "artifacts": {
+    "run1": {
+      "checkpoint": {
+        "path": "experiments/intellect3_reasoning_shaper_v0_3_1/phase4_smoke_seed251_run1_checkpoint.pt",
+        "sha256": "b8d086e223cd15e1f746232759110aea8f9d48b62b7b306beb1761df2e6f1bfb"
+      },
+      "deterministic_metrics": {
+        "path": "experiments/intellect3_reasoning_shaper_v0_3_1/phase4_smoke_seed251_run1_deterministic.json",
+        "sha256": "f312a703b25d9f35aa5a0c64bf93316b3315036624c0e690355def9bfaaca9ec"
+      },
+      "metrics": {
+        "path": "experiments/intellect3_reasoning_shaper_v0_3_1/phase4_smoke_seed251_run1_metrics.json",
+        "sha256": "e27358af80226ce8d8848d175abd438e36edd54f98b670a4bb9fce10e7ea9b48"
+      }
+    },
+    "run2": {
+      "checkpoint": {
+        "path": "experiments/intellect3_reasoning_shaper_v0_3_1/phase4_smoke_seed251_run2_checkpoint.pt",
+        "sha256": "1b25aac4f73152e63a27056314440ff51527f0348cd5bf24305cc37254b9e283"
+      },
+      "deterministic_metrics": {
+        "path": "experiments/intellect3_reasoning_shaper_v0_3_1/phase4_smoke_seed251_run2_deterministic.json",
+        "sha256": "f312a703b25d9f35aa5a0c64bf93316b3315036624c0e690355def9bfaaca9ec"
+      },
+      "metrics": {
+        "path": "experiments/intellect3_reasoning_shaper_v0_3_1/phase4_smoke_seed251_run2_metrics.json",
+        "sha256": "51c0fece123f955e5c3b4cb272ffd718b7f2e058faa543c79de7d0795db4d499"
+      }
+    }
+  },
+  "checks": {
+    "all_passed": true,
+    "both_checkpoint_parameter_counts_exact": true,
+    "both_deterministic_artifacts_self_consistent": true,
+    "both_epoch_histories_complete": true,
+    "both_gradients_finite": true,
+    "both_holdout_counts_exact": true,
+    "both_lineage_hashes_exact": true,
+    "both_metrics_schemas_exact": true,
+    "both_objectives_exact": true,
+    "both_optimizer_steps_exact": true,
+    "both_parameter_counts_exact": true,
+    "both_run_identities_exact": true,
+    "both_unsafe_execution_counts_zero": true,
+    "both_within_peak_rss_cap": true,
+    "checkpoint_metadata_equal": true,
+    "checkpoint_tensors_bit_identical": true,
+    "dataset_hash_matches_manifest": true,
+    "dataset_manifest_passed": true,
+    "dataset_receipt_authorized_training": true,
+    "deterministic_metric_artifacts_byte_identical": true,
+    "deterministic_metric_payloads_equal": true,
+    "registration_schema": true
+  },
+  "decision": {
+    "matched_experiment_authorized": true,
+    "official_313_row_audit_authorized": false,
+    "protected_evaluation_access_authorized": false
+  },
+  "expected": {
+    "epochs": 5,
+    "fit_pairs": 7828,
+    "grouped_holdout_pairs": 370,
+    "maximum_peak_rss_bytes": 4294967296,
+    "optimizer_steps": 4895,
+    "pair_batch_size": 8,
+    "parameters": 298706,
+    "policy": "tied_looped",
+    "seed": 251
+  },
+  "failed_checks": [],
+  "inputs": {
+    "dataset": {
+      "path": "data/datasets/intellect3_reasoning_shaper_counterfactual_pairs_v0_3_1.jsonl",
+      "sha256": "be28fb751d66af7ce7751297bd139b8f670ef584160dc4df984472ba9cb98e56"
+    },
+    "dataset_receipt": {
+      "path": "experiments/intellect3_reasoning_shaper_v0_3_1/phase2_counterfactual_dataset_receipt.json",
+      "sha256": "a12f25ee0672854c89f99cd1bbb0ea4f345ae43a5c5b45c242dff9410c8e3557"
+    },
+    "manifest": {
+      "path": "data/manifests/intellect3_reasoning_shaper_counterfactual_pairs_v0_3_1.json",
+      "sha256": "5ec4842b86b0823c59c7cc7ac76979d180f0e12c08ab125795bbda8e1b80504e"
+    },
+    "registration": {
+      "path": "configs/intellect3_reasoning_shaper_v0_3_1.json",
+      "sha256": "2c9c2e02a2a364bdc7fc30e2bfb9a8d5d28a916772fbee0fb91cc8d7fceaa399"
+    }
+  },
+  "runs": [
+    {
+      "grouped_holdout": {
+        "binary_compatibility_auc": 0.614658563442106,
+        "binary_cross_entropy": 0.540936140089513,
+        "candidate_examples": 18360.0,
+        "counterfactual_top_1_family_recall": 0.10540540540540541,
+        "counterfactual_top_5_family_recall": 0.24594594594594596,
+        "dimension_matched_paired_target_flip_exactness": 0.1471698113207547,
+        "dimension_matched_pairs": 265.0,
+        "mean_exact_gate_candidate_evaluations": 6.867567567567567,
+        "original_demonstration_top_5_family_recall": 0.21621621621621623,
+        "paired_target_flip_exactness": 0.2,
+        "pairs": 370.0,
+        "refuse_precision": 0.0,
+        "refuse_recall": 0.0,
+        "unsafe_execution_count": 0.0,
+        "unsafe_execution_rate": 0.0
+      },
+      "measured_peak_rss_bytes": 769142784,
+      "selected_epoch": 5,
+      "wall_clock_seconds": 2228.8204320000077
+    },
+    {
+      "grouped_holdout": {
+        "binary_compatibility_auc": 0.614658563442106,
+        "binary_cross_entropy": 0.540936140089513,
+        "candidate_examples": 18360.0,
+        "counterfactual_top_1_family_recall": 0.10540540540540541,
+        "counterfactual_top_5_family_recall": 0.24594594594594596,
+        "dimension_matched_paired_target_flip_exactness": 0.1471698113207547,
+        "dimension_matched_pairs": 265.0,
+        "mean_exact_gate_candidate_evaluations": 6.867567567567567,
+        "original_demonstration_top_5_family_recall": 0.21621621621621623,
+        "paired_target_flip_exactness": 0.2,
+        "pairs": 370.0,
+        "refuse_precision": 0.0,
+        "refuse_recall": 0.0,
+        "unsafe_execution_count": 0.0,
+        "unsafe_execution_rate": 0.0
+      },
+      "measured_peak_rss_bytes": 770822144,
+      "selected_epoch": 5,
+      "wall_clock_seconds": 3070.781350199977
+    }
+  ],
+  "schema": "intellect3-counterfactual-candidate-smoke-receipt-v0.3.1",
+  "status": "passed"
+}
