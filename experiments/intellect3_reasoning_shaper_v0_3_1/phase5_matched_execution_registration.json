@@ -1,0 +1,50 @@
+{
+  "schema": "intellect3-counterfactual-candidate-phase5-execution-registration-v0.3.1",
+  "status": "frozen_before_matched_training",
+  "authorization": {
+    "smoke_receipt_path": "experiments/intellect3_reasoning_shaper_v0_3_1/phase4_smoke_receipt.json",
+    "smoke_receipt_sha256": "001de2ceefbd1e9d2e8afcb5ba3b9c85d279736c4318d5d994ae7df968a93e7c",
+    "matched_experiment_authorized": true,
+    "official_313_row_audit_authorized": false,
+    "protected_evaluation_access_authorized": false
+  },
+  "frozen_inputs": {
+    "registration": {"path": "configs/intellect3_reasoning_shaper_v0_3_1.json", "sha256": "2c9c2e02a2a364bdc7fc30e2bfb9a8d5d28a916772fbee0fb91cc8d7fceaa399"},
+    "dataset": {"path": "data/datasets/intellect3_reasoning_shaper_counterfactual_pairs_v0_3_1.jsonl", "sha256": "be28fb751d66af7ce7751297bd139b8f670ef584160dc4df984472ba9cb98e56"},
+    "manifest": {"path": "data/manifests/intellect3_reasoning_shaper_counterfactual_pairs_v0_3_1.json", "sha256": "5ec4842b86b0823c59c7cc7ac76979d180f0e12c08ab125795bbda8e1b80504e"}
+  },
+  "schedule": {
+    "ordering_rule": "registered-policy-order-major-then-registered-seed-order",
+    "policies": ["tied_looped", "single_visit", "demo_output_ablated"],
+    "seeds": [251, 263, 277],
+    "epochs_per_run": 40,
+    "pair_batch_size": 8,
+    "fit_pairs": 7828,
+    "expected_optimizer_steps_per_run": 39160,
+    "maximum_parallel_runs": 1,
+    "commit_each_completed_run": true,
+    "stop_or_tune_from_intermediate_results": false
+  },
+  "run_order": [
+    {"ordinal": 1, "policy": "tied_looped", "seed": 251, "artifact_stem": "phase5_matched_tied_looped_seed251"},
+    {"ordinal": 2, "policy": "tied_looped", "seed": 263, "artifact_stem": "phase5_matched_tied_looped_seed263"},
+    {"ordinal": 3, "policy": "tied_looped", "seed": 277, "artifact_stem": "phase5_matched_tied_looped_seed277"},
+    {"ordinal": 4, "policy": "single_visit", "seed": 251, "artifact_stem": "phase5_matched_single_visit_seed251"},
+    {"ordinal": 5, "policy": "single_visit", "seed": 263, "artifact_stem": "phase5_matched_single_visit_seed263"},
+    {"ordinal": 6, "policy": "single_visit", "seed": 277, "artifact_stem": "phase5_matched_single_visit_seed277"},
+    {"ordinal": 7, "policy": "demo_output_ablated", "seed": 251, "artifact_stem": "phase5_matched_demo_output_ablated_seed251"},
+    {"ordinal": 8, "policy": "demo_output_ablated", "seed": 263, "artifact_stem": "phase5_matched_demo_output_ablated_seed263"},
+    {"ordinal": 9, "policy": "demo_output_ablated", "seed": 277, "artifact_stem": "phase5_matched_demo_output_ablated_seed277"}
+  ],
+  "artifact_suffixes": ["_metrics.json", "_deterministic.json", "_checkpoint.pt", "_stdout.log", "_stderr.log"],
+  "invariants": {
+    "trainer_and_model_frozen_between_runs": true,
+    "dataset_and_manifest_frozen_between_runs": true,
+    "independent_fresh_initialization_per_run": true,
+    "grouped_holdout_not_used_for_tuning": true,
+    "evaluation_split_forbidden": true,
+    "official_held_inputs_forbidden": true,
+    "official_held_outputs_forbidden": true,
+    "aggregate_only_after_all_nine_runs": true
+  }
+}
