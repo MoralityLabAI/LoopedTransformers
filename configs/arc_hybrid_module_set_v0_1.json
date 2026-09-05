@@ -1,0 +1,43 @@
+{
+  "schema": "arc-hybrid-module-set-v0.1",
+  "status": "registered_before_integration_evaluation",
+  "components": {
+    "neural_config": {
+      "path": "configs/learned_periodic_cell_v0_1.json",
+      "sha256": "8756a3f779766b24a19cb626ee9abfb5d975cba13c2f0b7218a6d33efd91198f"
+    },
+    "neural_source": {
+      "path": "research_gym/scripts/learned_periodic_cell_v0_1.py",
+      "sha256": "25c86032709763502352409f61e27fb6ccea5d39f446600aacff93260c021d01"
+    },
+    "neural_checkpoint": {
+      "path": "experiments/learned_periodic_cell_v0_1/tied_transformer_seed401.pt",
+      "sha256": "6357b3403f27821d1cba5e95cd72aed0b9975d1498c9a9081055774a168e494a"
+    },
+    "marker_config": {
+      "path": "configs/arc_marker_projection_v0_1.json",
+      "sha256": "a0bda7f80914d997fa6ac729f0319bbf594a326afb29f7a97116dc7ebd60a9e7"
+    },
+    "marker_source": {
+      "path": "research_gym/scripts/arc_marker_projection_v0_1.py",
+      "sha256": "8cbf70f0b5120d3a2f6afdddd210ab65d639adaa45df35b503073d7fb5f92e5d"
+    }
+  },
+  "neural_policy": "tied_transformer",
+  "neural_seed": 401,
+  "neural_table_sha256": "fe30a01077dc37b8cec58980911246ec54ce72ef8d9704a8b543112bf0000fd6",
+  "selection": "Same 90 permitted original fit REFUSE tasks from the frozen component configuration. No official question inputs/answers.",
+  "fit": "Retain every periodic mask color whose literal neural-table execution fits all supplied demonstrations; also fit the complete marker program version space. Retain both families when consistent.",
+  "predict": "Every retained family and mask/program hypothesis must produce a grid and agree on it. Any refusal or disagreement causes overall refusal. Target-free cache keys contain only original input cells and mask color.",
+  "evaluation": "Full-demo fits and all omitted-demo folds, with fitting receiving only the remaining pairs. Preserve predictions, hypotheses and refusals for every task.",
+  "checkpoint_choice": "Use first preregistered Transformer seed 401 without selecting by observed performance. Reload weights and reproduce the verified neural table before evaluation.",
+  "outputs": {
+    "result": "experiments/arc_hybrid_module_set_v0_1/result.json"
+  },
+  "boundaries": [
+    "Hybrid system: neural periodic group decisions, symbolic program induction and execution for marker projections.",
+    "No additional neural training or changed component parameters.",
+    "Previously inspected ARC fit demonstrations are not pristine held-out evidence.",
+    "No official score or all-29 mastery claim."
+  ]
+}
