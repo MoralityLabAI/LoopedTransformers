@@ -1,0 +1,48 @@
+{
+  "schema": "arc-hybrid-module-set-v0.4",
+  "status": "registered_before_integration_evaluation",
+  "components": {
+    "base_config": {
+      "path": "configs/arc_hybrid_module_set_v0_3.json",
+      "sha256": "2679e9ef6420fd41806df7171bc636f3f09cd565d13e92ce75bbf1915db3f79a"
+    },
+    "base_source": {
+      "path": "research_gym/scripts/arc_hybrid_module_set_v0_3.py",
+      "sha256": "b969e465d5892e2e9768e75c0c575f264fcda3e0c052df6049f0ced281d87064"
+    },
+    "base_result": {
+      "path": "experiments/arc_hybrid_module_set_v0_3/result.json",
+      "sha256": "305433c4cea4a3e9e146cdbc03f24827f72419b8086d80e097a9681427f5ed30"
+    },
+    "multiplicity_config": {
+      "path": "configs/arc_shape_multiplicity_v0_1.json",
+      "sha256": "af95969ef5ff42ae084f1733ffa1e2324376b17675ddcc968980cd250ea6a054"
+    },
+    "multiplicity_source": {
+      "path": "research_gym/scripts/arc_shape_multiplicity_v0_1.py",
+      "sha256": "eb924fb60c44effbc75686881a3302bb905a9ac445e3a6e42c14a688ed24dffc"
+    },
+    "multiplicity_result": {
+      "path": "experiments/arc_shape_multiplicity_v0_1/result.json",
+      "sha256": "3935f3c0e921c01b6ad9c299ff8de0a546bda683a18df6e5d2b55e1531c4decb"
+    }
+  },
+  "selection": "Same 90 original fit REFUSE tasks; preserve denominator and sealed-evaluation boundaries.",
+  "fit": "Use unchanged v0.3 fitting and add all exact shape-multiplicity programs learned from the supplied demonstration pairs.",
+  "predict": "Every retained old-family and multiplicity hypothesis must produce a grid and agree; refuse any family refusal, disagreement or unknown family. Never select by a query target.",
+  "evaluation": "Use inherited full-demo and omitted-demo evaluator. Compare accepted source identities with frozen v0.3 results and report additions and losses without tuning.",
+  "gates": [
+    "Preserve all v0.3 accepted fits.",
+    "Isolate omitted targets from fitting and inference.",
+    "Preserve frozen source artifacts and the periodic neural checkpoint."
+  ],
+  "outputs": {
+    "result": "experiments/arc_hybrid_module_set_v0_4/result.json"
+  },
+  "boundaries": [
+    "No new neural optimization; multiplicity is symbolic relational program induction.",
+    "Adaptively inspected fit data is not pristine held-out evidence.",
+    "No official question inputs or held answers accessed.",
+    "Not an official score or all-29-task mastery claim."
+  ]
+}
