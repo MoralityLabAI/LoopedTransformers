@@ -1,0 +1,113 @@
+{
+  "schema": "arc-affine-periodic-v0.1",
+  "status": "registered_before_implementation_and_execution",
+  "prior_registration": "configs/arc_visible_composition_v0_1.json",
+  "prior_registration_sha256": "b299eda8edc324f2b61dfd94dfa177077c40e9c43728c3317c4c3cb17b12b818",
+  "source_root": "C:/projects/LoopedTransformers",
+  "selection": "Same 90 original non-augmented fit REFUSE tasks intersected with frozen baseline failures; unsupported tasks remain in denominator.",
+  "training_exposure": "Adaptive fit-only development after inspecting visible source 2453, which has sparse diagonal color bands, and source 2441. Not pristine held-out evidence.",
+  "components": {
+    "base_source": {
+      "path": "research_gym/scripts/arc_object_count_bar_v0_1.py",
+      "sha256": "ca0e5fabe790bb07f6736021f5e2682ae4576e6f93cddf82c1e34490b9a120b8"
+    },
+    "transfer_config": {
+      "path": "configs/arc_neural_multiplicity_transfer_v0_1.json",
+      "sha256": "11dc09b5b46f93637859b952973d127830d2fde2549580bf176c78615cb2e490"
+    },
+    "transfer_source": {
+      "path": "research_gym/scripts/arc_neural_multiplicity_transfer_v0_1.py",
+      "sha256": "e4ccd71129b7848a32988822f52845684f19711fe523437953cd57548d0c2c42"
+    }
+  },
+  "grammar": {
+    "mask_colors": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "directions": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        -1
+      ]
+    ],
+    "maximum_period": 15,
+    "minimum_total_known_cells": 2,
+    "minimum_known_support_per_phase": 1,
+    "maximum_program_attempts": 40,
+    "maximum_logical_semantic_steps_per_inference": 400000
+  },
+  "program": "Learn only mask color and coefficient pair (a,b). For each new input enumerate periods 1..15; group nonmask observations by (a*row+b*column) modulo period. Require at least one masked cell, at least two known cells total, and every phase observed at least once. Every group's colors must be unanimous. Fill masked cells with the literal first observed color of their phase and preserve known cells. Retain all supported periods and require their completed grids to agree; absence or disagreement refuses. No saved period, cycle colors, source ID or target grid in learned programs.",
+  "learning": "Retain all 40 mask/direction policies whose input-only consensus matches all provided training demonstrations. On a query every retained program must produce and agree. Partial program or inference-budget searches refuse, never select a partial result.",
+  "implementations": {
+    "oracle": "Independent exact all(color == first_color) group predicate, providing a symbolic teacher baseline.",
+    "neural": "Use frozen stateful checkpoints via the prior transfer loader. For every group, compare the first color to each later color using four-bit vectors and the existing literal prediction-driven equality compiler. Initialize left=1,right=0,mode=AND; for each predicted equality bit execute write_right then combine. Final left decides group consistency. No symbolic agreement correction. A one-observation group needs no comparison and is accepted structurally.",
+    "ownership": "Phase arithmetic, support counting, operand/color bit extraction, loop order, first-observation routing, and grid writes are exact. Neural equality and AND accumulation decide whether multiple observations agree. Reuse cached literal model predictions, not oracle truth-table entries.",
+    "caches": "Input-only group and grid/program caches within fixed parameters are allowed; semantic budgets apply to logical unrolled steps and cannot be bypassed by caching."
+  },
+  "runs": {
+    "oracle_seeds": [
+      0
+    ],
+    "neural_policies": [
+      "typed_cell",
+      "state_masked",
+      "instruction_masked"
+    ],
+    "neural_seeds": [
+      307,
+      331,
+      353
+    ],
+    "order": "Oracle first, then policy-major and seed-major neural runs; no optimizer, checkpoint selection, intermediate tuning or early stopping."
+  },
+  "primitive_evaluation": {
+    "exhaustive_color_sequence_lengths": [
+      1,
+      2,
+      3
+    ],
+    "long_length": 900,
+    "long_cases": "Ten constant-color sequences and ten corresponding last-color-flipped sequences; colors 0..9.",
+    "intervention": "For a repeated-color group of length three, flip the first AND-fold write_right prediction; record literal state entry and changed final agreement."
+  },
+  "evaluation": "Full-demo fit and every omitted-demo fold on all 90 tasks. Conditional current-catalog baseline on full fits. Save all valid period identities and the first valid period's phase-support and prediction traces. All input/checkpoint/code hashes are frozen and checked.",
+  "gates": [
+    "Oracle provides at least one all-omitted-demo teacher candidate.",
+    "Each typed checkpoint has perfect primitive agreement and retains all oracle accepted sources.",
+    "Every typed forced error enters state and changes final agreement.",
+    "Each typed run exceeds the best masked control by at least one accepted task."
+  ],
+  "outputs": {
+    "directory": "experiments/arc_affine_periodic_v0_1",
+    "aggregate": "experiments/arc_affine_periodic_v0_1/matched_result.json"
+  },
+  "boundaries": [
+    "No official question inputs or held answers; no calibration/grouped-holdout fitting or tuning.",
+    "Adaptively inspected fit data is not pristine held-out evidence.",
+    "Minimum support of one is a new registered assumption for this restricted phase grammar; previous two-dimensional periodic experiments are unchanged.",
+    "No new neural training; all local state transitions were exhaustively supervised previously.",
+    "Not program discovery, backend superiority, an official score or all-29-task mastery.",
+    "Keep existing modules and the active frozen comparison unchanged."
+  ]
+}
