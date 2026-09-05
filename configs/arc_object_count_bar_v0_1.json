@@ -1,0 +1,43 @@
+{
+  "schema": "arc-object-count-bar-v0.1",
+  "status": "registered_before_execution",
+  "prior_registration": "configs/arc_visible_composition_v0_1.json",
+  "prior_registration_sha256": "b299eda8edc324f2b61dfd94dfa177077c40e9c43728c3317c4c3cb17b12b818",
+  "source_root": "C:/projects/LoopedTransformers",
+  "selection": "Same 90 original non-augmented fit REFUSE tasks intersected with frozen baseline failures. Unsupported tasks remain in denominator.",
+  "training_exposure": "Adaptive fit-only development informed by previously inspected source 2444, whose visible outputs are bars encoding counts of colored blocks. Not pristine unseen-task evaluation.",
+  "grammar": {
+    "background": 0,
+    "connectivity": 4,
+    "selectors": [
+      "all",
+      "non_singleton",
+      "area_four",
+      "solid_rectangle",
+      "solid_square",
+      "two_by_two"
+    ],
+    "orientations": [
+      "row",
+      "column"
+    ],
+    "maximum_group_colors": 4,
+    "maximum_output_symbols": 3,
+    "maximum_output_length": 30,
+    "maximum_program_attempts": 32768
+  },
+  "programs": "Select monochrome input components by one registered property. Uniform mode emits one learned symbol per selected component regardless of color. By-color mode counts selected components by input color, orders color groups by a learned permutation, and emits one mapped output symbol per component. Enumerate every mapping to observed training output symbols except all-equal mappings (represented by uniform mode). Emit a row or column. No learned dimensions, counts, coordinates or task identifiers.",
+  "learning": "Enumerate in fixed selector, orientation, output-symbol, sorted-color permutation and mapping-product order. Retain every exact demonstration-consistent program. A by-color program refuses previously unseen selected colors; a uniform program does not depend on input color identity. Refuse zero selected objects, outputs longer than 30, and program-budget exhaustion.",
+  "evaluation": "Full-demo fit and every omitted-demonstration fold. Fit only remaining pairs; execute every retained program on omitted input; refuse any unsupported retained hypothesis or disagreement before comparing with omitted target.",
+  "baseline": "For full-fit tasks only, run the current frozen catalog's synthesize_arc_with_trace on the same visible pairs and record existing exact fits versus refusals.",
+  "outputs": {
+    "result": "experiments/arc_object_count_bar_v0_1/result.json"
+  },
+  "decision": "Teacher candidate requires all omitted-demo folds exact. Preserve all competing selectors and programs; no first-fit guessing at prediction time.",
+  "boundaries": [
+    "No official/protected question input or answer access.",
+    "No calibration/grouped-holdout fitting or tuning.",
+    "Symbolic supervised program induction, no new neural weights in this experiment.",
+    "No post-result changes to grammar, budgets or selection."
+  ]
+}
