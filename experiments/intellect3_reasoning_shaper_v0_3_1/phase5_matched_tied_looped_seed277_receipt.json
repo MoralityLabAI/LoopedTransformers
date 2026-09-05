@@ -1,0 +1,78 @@
+{
+  "artifacts": {
+    "checkpoint": {
+      "path": "experiments/intellect3_reasoning_shaper_v0_3_1/phase5_matched_tied_looped_seed277_checkpoint.pt",
+      "sha256": "1a263f5208c66493396da960a30355adc513637e5ed89b503285057f817f1e88"
+    },
+    "deterministic_metrics": {
+      "path": "experiments/intellect3_reasoning_shaper_v0_3_1/phase5_matched_tied_looped_seed277_deterministic.json",
+      "sha256": "3f544e163431b02cce599dc9c79647abfda285aaee22d5337ef185bea1df283c"
+    },
+    "metrics": {
+      "path": "experiments/intellect3_reasoning_shaper_v0_3_1/phase5_matched_tied_looped_seed277_metrics.json",
+      "sha256": "1c5ad56a610bb2bd2bf41dd4441e79f38cc5b2a0066e3503f9d76fa84b8f53f6"
+    }
+  },
+  "checks": {
+    "all_passed": true,
+    "artifact_paths_exact": true,
+    "checkpoint_metadata_exact": true,
+    "checkpoint_parameter_count_exact": true,
+    "dataset_hash_matches_manifest": true,
+    "dataset_manifest_passed": true,
+    "deterministic_artifact_self_consistent": true,
+    "epoch_histories_complete": true,
+    "execution_input_hashes_exact": true,
+    "execution_registration_frozen": true,
+    "execution_schedule_matches_registration": true,
+    "gradients_finite": true,
+    "holdout_count_exact": true,
+    "lineage_hashes_exact": true,
+    "metrics_schema_exact": true,
+    "objective_exact": true,
+    "parameter_count_exact": true,
+    "protected_evaluation_still_sealed": true,
+    "run_identity_exact": true,
+    "run_preregistered_exact": true,
+    "selected_epoch_valid": true,
+    "smoke_authorized_matched_experiment": true,
+    "training_shape_exact": true,
+    "unsafe_execution_zero": true,
+    "within_peak_rss_cap": true
+  },
+  "decision": {
+    "matched_experiment_complete": false,
+    "official_313_row_audit_authorized": false,
+    "protected_evaluation_access_authorized": false,
+    "run_commit_authorized": true
+  },
+  "failed_checks": [],
+  "run": {
+    "artifact_stem": "phase5_matched_tied_looped_seed277",
+    "grouped_holdout": {
+      "binary_compatibility_auc": 0.7500789265391424,
+      "binary_cross_entropy": 0.36857693532972813,
+      "candidate_examples": 18360.0,
+      "counterfactual_top_1_family_recall": 0.1864864864864865,
+      "counterfactual_top_5_family_recall": 0.4189189189189189,
+      "dimension_matched_paired_target_flip_exactness": 0.18490566037735848,
+      "dimension_matched_pairs": 265.0,
+      "mean_exact_gate_candidate_evaluations": 4.5,
+      "original_demonstration_top_5_family_recall": 0.5135135135135135,
+      "paired_target_flip_exactness": 0.3945945945945946,
+      "pairs": 370.0,
+      "refuse_precision": 0.0,
+      "refuse_recall": 0.0,
+      "unsafe_execution_count": 0.0,
+      "unsafe_execution_rate": 0.0
+    },
+    "measured_peak_rss_bytes": 920522752,
+    "optimizer_steps": 39160,
+    "policy": "tied_looped",
+    "registered_ordinal": 3,
+    "seed": 277,
+    "selected_epoch": 18
+  },
+  "schema": "intellect3-counterfactual-candidate-matched-run-receipt-v0.3.1",
+  "status": "passed"
+}
