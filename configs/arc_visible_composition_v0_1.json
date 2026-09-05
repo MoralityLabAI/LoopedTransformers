@@ -1,0 +1,58 @@
+{
+  "schema": "arc-visible-composition-diagnostic-v0.1",
+  "status": "frozen_before_search",
+  "source": {
+    "path": "data/datasets/intellect3_reasoning_shaper_v0_1.jsonl",
+    "sha256": "e62922770d183921b3189c906f6067fda0ec49be0a41e46de9cef1dc52ce48ee"
+  },
+  "baseline": {
+    "path": "data/benchmarks/intellect3_logic_solver_tranche_v0_23_training_iteration_153.json",
+    "sha256": "c43fd6a87d3073eaf04b422c0ae3bffcad3fb83e865ac3aa57a92e931f127ccd"
+  },
+  "catalog": {
+    "path": "research_gym/benchmarks/intellect3_logic_solver_tranche_v0_23.py",
+    "sha256": "65931e30a09c03c5305be69337c16aa8ee2032755692042ff6c757a052651e77"
+  },
+  "selection": "Only split=fit, is_augmented=false, label=REFUSE, at least one source_indices member in the frozen baseline failure list; deduplicate canonical_sha256.",
+  "operators": [
+    "_rot90",
+    "_rot180",
+    "_rot270",
+    "_flip_h",
+    "_flip_v",
+    "_transpose",
+    "_crop_zero_background",
+    "_crop_inferred_background",
+    "_crop_largest_component",
+    "_crop_smallest_component",
+    "_append_horizontal_reflection",
+    "_append_vertical_reflection",
+    "_prepend_horizontal_reflection",
+    "_prepend_vertical_reflection",
+    "_frame_interior",
+    "_framed_center",
+    "_region_with_most_markers",
+    "_symmetric_component_crop",
+    "_fill_rectangle_interiors",
+    "_hollow_solid_monochrome_rectangles"
+  ],
+  "search": {
+    "algorithm": "deterministic breadth-first search over tuples of visible demonstration grids; deduplicate complete intermediate-state tuples",
+    "maximum_depth": 3,
+    "maximum_operator_attempts_per_task": 4096,
+    "maximum_retained_states": 512,
+    "maximum_grid_height": 30,
+    "maximum_grid_width": 30,
+    "first_exact_match_only": true
+  },
+  "outputs": {
+    "result": "experiments/arc_visible_composition_v0_1/result.json"
+  },
+  "decision": "If any previously refused fit task has a multi-step exact visible replay, retain traces as potential supervised instruction-choice data. No official held-question prediction or verification is authorized by this diagnostic. No numerical neural training on these traces yet.",
+  "boundaries": [
+    "No calibration/grouped-holdout rows are used for search or tuning.",
+    "No official parquet, held input or held answer is read.",
+    "REFUSE describes bounded catalog failure; new demonstration consistency alone does not prove correct test-time generalization.",
+    "This grammar/budget is a feasibility diagnostic, not exhaustive ARC program search."
+  ]
+}
