@@ -140,7 +140,8 @@ def evaluate(pairs, config):
             "all_omitted_demonstrations_exact": len(pairs) >= 2 and all(fold["exact"] for fold in folds)}
 
 
-def run(config_path):
+def run(config_path, evaluator=None):
+    evaluator = evaluator or evaluate
     config = json.loads(config_path.read_text())
     prior_path = Path(config["prior_registration"])
     if sha(prior_path) != config["prior_registration_sha256"]:
@@ -159,7 +160,7 @@ def run(config_path):
                            {row["source_index"] for row in baseline["failures"]})
     results = []
     for row in rows:
-        result = evaluate(row["pairs"], config)
+        result = evaluator(row["pairs"], config)
         result.update(canonical_sha256=row["canonical_sha256"], source_indices=row["source_indices"])
         results.append(result)
     for key, path in paths.items():
@@ -167,7 +168,7 @@ def run(config_path):
             raise RuntimeError("Input changed during evaluation")
     full = [r for r in results if r["full_fit_exact"]]
     robust = [r for r in full if r["all_omitted_demonstrations_exact"]]
-    nonconstant = [r for r in robust if r["rule"]["kind"] == "stump"]
+    nonconstant = [r for r in robust if r["rule"]["kind"] != "constant"]
     return {"schema": config["schema"], "status": "complete", "registration_sha256": sha(config_path),
             "inputs": {key: {"path": str(path), "sha256": sha(path)} for key,path in paths.items()},
             "selected_tasks": len(rows), "full_fit_exact_tasks": len(full),
