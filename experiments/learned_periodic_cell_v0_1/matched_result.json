@@ -1,0 +1,138 @@
+{
+  "all_exhaustive_local_tables_exact": true,
+  "all_registered_gates_passed": true,
+  "architecture_superiority_established": false,
+  "boundaries": [
+    "No official or protected evaluation access.",
+    "No neural target correction at execution.",
+    "Exhaustive local checking establishes only this finite primitive's semantics, not general reasoning.",
+    "Complete all six runs without changing the frozen specification; preserve every failure."
+  ],
+  "checkpoint_receipts": [
+    {
+      "all_registered_gates_passed": true,
+      "checkpoint_sha256": "6357b3403f27821d1cba5e95cd72aed0b9975d1498c9a9081055774a168e494a",
+      "exhaustive_semantics_exact": true,
+      "metrics_sha256": "6ee32bf840616259ec214e70706befdeeae48ca34a0eb6915bf188967b8e5333",
+      "policy": "tied_transformer",
+      "seed": 401,
+      "status": "checkpoint_replay_exact",
+      "table_sha256": "fe30a01077dc37b8cec58980911246ec54ce72ef8d9704a8b543112bf0000fd6"
+    },
+    {
+      "all_registered_gates_passed": true,
+      "checkpoint_sha256": "9dd5d15eb9b4a83532f3cf9a48e4c7952fd7b03f66b983ab79039c35fab811d2",
+      "exhaustive_semantics_exact": true,
+      "metrics_sha256": "807afca21949d838a5e0d1bc7cf34b65e2a930822aee8df97ebc6449eae4867a",
+      "policy": "tied_transformer",
+      "seed": 419,
+      "status": "checkpoint_replay_exact",
+      "table_sha256": "fe30a01077dc37b8cec58980911246ec54ce72ef8d9704a8b543112bf0000fd6"
+    },
+    {
+      "all_registered_gates_passed": true,
+      "checkpoint_sha256": "dac03ad6c60953d88d972f6ce21c4e5927cca2f36bfd36a4dcc45f452634bb2a",
+      "exhaustive_semantics_exact": true,
+      "metrics_sha256": "91f0f6789a5a09b828bcdb414070eebb69e44b73c5f2d9afeb4239b6ae2dcf67",
+      "policy": "tied_transformer",
+      "seed": 431,
+      "status": "checkpoint_replay_exact",
+      "table_sha256": "fe30a01077dc37b8cec58980911246ec54ce72ef8d9704a8b543112bf0000fd6"
+    },
+    {
+      "all_registered_gates_passed": true,
+      "checkpoint_sha256": "f586498cad073a58f694529c286a8ef3be00f40810f115d22163b998a5da8469",
+      "exhaustive_semantics_exact": true,
+      "metrics_sha256": "7943f433b58b0d73af282847bccb01336f7755c2795cc19e467f90801bbcd480",
+      "policy": "mlp",
+      "seed": 401,
+      "status": "checkpoint_replay_exact",
+      "table_sha256": "fe30a01077dc37b8cec58980911246ec54ce72ef8d9704a8b543112bf0000fd6"
+    },
+    {
+      "all_registered_gates_passed": true,
+      "checkpoint_sha256": "3f3215bafab6511e0e430d098da1ada91454b9cee2a9d4380e6c4866b8cbccf8",
+      "exhaustive_semantics_exact": true,
+      "metrics_sha256": "e2f9c4838522f20b675c1076b104167ac7ef39e57d2bd194d3159e0184abb698",
+      "policy": "mlp",
+      "seed": 419,
+      "status": "checkpoint_replay_exact",
+      "table_sha256": "fe30a01077dc37b8cec58980911246ec54ce72ef8d9704a8b543112bf0000fd6"
+    },
+    {
+      "all_registered_gates_passed": true,
+      "checkpoint_sha256": "fc9659a1a746b349a70be9390b5590bef54eb1880fe4d8c6314a91c88508ad75",
+      "exhaustive_semantics_exact": true,
+      "metrics_sha256": "0877b48ec591c29b81795e96b2ebd017e17eaeca9590154825841816f953212c",
+      "policy": "mlp",
+      "seed": 431,
+      "status": "checkpoint_replay_exact",
+      "table_sha256": "fe30a01077dc37b8cec58980911246ec54ce72ef8d9704a8b543112bf0000fd6"
+    }
+  ],
+  "corpus_sha256": "1539ce6ccef5db9bab83108eee16cae135ca0334f643d01b95c08311d9d2f0fd",
+  "exact_baseline_sha256": "420c9b76efc7a14eb67feaa0ee88a05b4253b28c91ebc37db291b86d71262b71",
+  "official_rows_evaluated": 0,
+  "policies": {
+    "mlp": {
+      "arc_all_demo_exact_tasks": [
+        2,
+        2,
+        2
+      ],
+      "exhaustive_exact_counts": [
+        59049,
+        59049,
+        59049
+      ],
+      "maximum_peak_rss_bytes": 289992704,
+      "parameters": 4427,
+      "seeds": [
+        401,
+        419,
+        431
+      ],
+      "supported_color_accuracy_mean": 1.0,
+      "synthetic_complete_grid_accuracy_mean": 1.0,
+      "synthetic_refusal_accuracy_mean": 1.0,
+      "training_seconds_total": 3.0564050000011775,
+      "unseen_dense_false_accepts": [
+        0,
+        0,
+        0
+      ]
+    },
+    "tied_transformer": {
+      "arc_all_demo_exact_tasks": [
+        2,
+        2,
+        2
+      ],
+      "exhaustive_exact_counts": [
+        59049,
+        59049,
+        59049
+      ],
+      "maximum_peak_rss_bytes": 296693760,
+      "parameters": 4203,
+      "seeds": [
+        401,
+        419,
+        431
+      ],
+      "supported_color_accuracy_mean": 1.0,
+      "synthetic_complete_grid_accuracy_mean": 1.0,
+      "synthetic_refusal_accuracy_mean": 1.0,
+      "training_seconds_total": 14.74302809999972,
+      "unseen_dense_false_accepts": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "protected_evaluation_accessed": false,
+  "registration_sha256": "8756a3f779766b24a19cb626ee9abfb5d975cba13c2f0b7218a6d33efd91198f",
+  "schema": "learned-periodic-cell-v0.1",
+  "status": "all_six_runs_verified"
+}
