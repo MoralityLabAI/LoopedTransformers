@@ -1,0 +1,48 @@
+{
+  "schema": "arc-shape-multiplicity-v0.1",
+  "status": "registered_before_execution",
+  "prior_registration": "configs/arc_visible_composition_v0_1.json",
+  "prior_registration_sha256": "b299eda8edc324f2b61dfd94dfa177077c40e9c43728c3317c4c3cb17b12b818",
+  "source_root": "C:/projects/LoopedTransformers",
+  "selection": "Same 90 original non-augmented fit REFUSE tasks intersected with frozen failures. Unsupported tasks remain in denominator.",
+  "training_exposure": "Adaptive fit-only development. Reinspected all three visible pairs of source 2442 after unary object trees had full-fit but failed omission checks. Repeated shapes share one target color and the unique shape another. Not pristine held-out evidence.",
+  "grammar": {
+    "background": 0,
+    "connectivity": 4,
+    "maximum_objects": 64,
+    "shape_equivalences": [
+      "translation",
+      "dihedral"
+    ],
+    "color_sensitive": [
+      false,
+      true
+    ],
+    "classes": [
+      "unique",
+      "repeated"
+    ],
+    "require_both_classes_observed": true,
+    "require_distinct_target_colors": true,
+    "maximum_program_attempts": 4
+  },
+  "representation": "Use inherited fixed-zero-background four-connected monochrome components. Normalize component coordinate masks to their bounding-box origin. Translation equivalence compares those exact masks. Dihedral equivalence chooses the lexicographically minimum normalized mask over eight rotations/reflections. Optionally include input color in the signature. Count equal signatures within the current input; multiplicity one is unique and multiplicity at least two is repeated.",
+  "programs": "Learn shape equivalence, whether color is part of equivalence, and one nonzero output color per multiplicity class. Require both classes observed across training pairs and different learned output colors. Store no example shape, task identity, location or observed count. Preserve dimensions and every background cell; recolor each input component uniformly.",
+  "learning": "Enumerate all four registered equivalence/color policies. Derive each two-class output map from supplied demonstration component targets; refuse nonuniform object targets, changed background, shape changes, zero foreground output, class-label conflicts or incomplete class evidence. Retain every exact program.",
+  "prediction": "Compute components, normalized shape signatures and multiplicities from query input only; execute every retained program and require agreement. Refuse unsupported grids, more than 64 objects, missing class mapping, disagreement or incomplete search. Never consult a query target.",
+  "evaluation": "Full-demo fits and all omitted-demo folds using the frozen reusable evaluator; score all 90 tasks. On full fits conditionally evaluate the current frozen catalog. Save component cells, shape signatures, matching-object indices, multiplicities, classes and colors as replay traces.",
+  "implementation_reuse": {
+    "path": "research_gym/scripts/arc_object_count_bar_v0_1.py",
+    "sha256": "ca0e5fabe790bb07f6736021f5e2682ae4576e6f93cddf82c1e34490b9a120b8"
+  },
+  "outputs": {
+    "result": "experiments/arc_shape_multiplicity_v0_1/result.json"
+  },
+  "decision": "Retain as teacher candidates only tasks passing every omitted-demo fold. Preserve all results and require new registration for grammar changes.",
+  "boundaries": [
+    "No official/protected question inputs or answers accessed.",
+    "No calibration/grouped-holdout fitting or tuning.",
+    "Symbolic relational teacher induction; no new neural optimization in this step.",
+    "No post-result tuning or changes to frozen existing modules or the running comparison."
+  ]
+}
