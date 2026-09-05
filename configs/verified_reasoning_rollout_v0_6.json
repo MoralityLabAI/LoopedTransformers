@@ -1,0 +1,117 @@
+{
+  "schema": "candidate-c-autoregressive-register-v0.6",
+  "status": "frozen_before_implementation_and_training",
+  "predecessor_result_sha256": "b7f0540c441a90691d15a9acd19cd32ae8b7e80b1862aaa9f6913c9deb6bd326",
+  "claim": "A shared Transformer learns finite semantic outputs whose literal execution carries state through unseen programs without teacher correction.",
+  "boundaries": [
+    "Synthetic finite-state mechanism only; no official Intellect-3 data.",
+    "Instruction order, destination addressing and legal output alphabets are supplied by the runtime.",
+    "Every local state/instruction/operand combination is supervised; sequence generalization is composition of known local cases.",
+    "Not a complete GCPT compiler, program discovery, 256-bit codec implementation, or evidence of architectural novelty."
+  ],
+  "state": {
+    "left": [
+      0,
+      1
+    ],
+    "right": [
+      0,
+      1
+    ],
+    "mode": [
+      0,
+      1,
+      2
+    ]
+  },
+  "instructions": [
+    "write_left",
+    "write_right",
+    "set_mode",
+    "combine",
+    "route_left",
+    "route_right",
+    "swap",
+    "invert_left"
+  ],
+  "semantics": {
+    "mode": "0=AND,1=OR,2=XOR",
+    "write_left": "predicted bit -> left",
+    "write_right": "predicted bit -> right",
+    "set_mode": "predicted trit -> mode",
+    "combine": "predicted Boolean combination -> left",
+    "route_left": "predicted left XOR operand bit -> right",
+    "route_right": "predicted right XOR operand bit -> left",
+    "swap": "predicted pair code (new left * 2 + new right) -> left,right",
+    "invert_left": "predicted NOT left -> left"
+  },
+  "teacher_targets": {
+    "write_left": "operand bit",
+    "write_right": "operand bit",
+    "set_mode": "operand mode",
+    "combine": "mode(left,right)",
+    "route_left": "left XOR operand bit",
+    "route_right": "right XOR operand bit",
+    "swap": "2*right+left",
+    "invert_left": "1-left"
+  },
+  "runtime": "Apply model symbol literally to declared destination. Out-of-type symbol leaves state unchanged and marks failure. No target lookup, correction, or teacher state injection in the rollout path.",
+  "training": {
+    "dataset": "exhaustive product of 12 register states,8 instructions,2 operand bits,3 operand modes = 576 examples",
+    "seeds": [
+      307,
+      331,
+      353
+    ],
+    "epochs": 160,
+    "batch_size": 96,
+    "learning_rate": 0.003,
+    "weight_decay": 0.0001,
+    "gradient_clip": 1,
+    "cpu_threads": 1,
+    "checkpoint_selection": "final epoch only",
+    "maximum_parallel_v06_runs": 1
+  },
+  "model": {
+    "d_model": 32,
+    "nhead": 4,
+    "layers": 1,
+    "dim_feedforward": 64,
+    "dropout": 0,
+    "maximum_parameters": 100000,
+    "output_symbols": 4
+  },
+  "policies": [
+    "typed_cell",
+    "state_masked",
+    "instruction_masked"
+  ],
+  "evaluation": {
+    "lengths": [
+      6,
+      9,
+      13,
+      25,
+      50
+    ],
+    "episodes_per_length": 64,
+    "seed": 61061,
+    "source": "synthetic instructions and operands only",
+    "reject_duplicate_programs": true,
+    "forced_error": "on each typed-cell program flip the first predicted symbol to a different legal symbol; feed changed state forward; score propagation and compare to unperturbed trace",
+    "counterfactual": "toggle the initial left register; replay model and oracle independently from this changed initial state",
+    "oracle": "separate reference evaluation; never consulted by neural rollout"
+  },
+  "gate": {
+    "each_typed_local_exactness": 1,
+    "each_typed_whole_trace_exactness": 0.95,
+    "each_typed_counterfactual_trace_exactness": 0.95,
+    "minimum_typed_trace_advantage_over_best_control": 0.1,
+    "maximum_invalid_outputs": 0,
+    "require_equal_parameter_counts": true,
+    "require_equal_optimizer_steps": true,
+    "require_forced_error_enters_state": true,
+    "maximum_peak_rss_bytes": 1073741824
+  },
+  "stop": "Execute all three policies and all seeds without intermediate tuning. Report failed gates as negative result. Commit registration, implementation/tests, each run and aggregate separately."
+}
