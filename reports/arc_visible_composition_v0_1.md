@@ -93,8 +93,13 @@ is unchanged and is not a neural score. The separate nine-cell v0.3.1 neural
 comparison remains incomplete and must finish without tuning or selective
 early stopping before its aggregate can support a conclusion.
 
-Operational observation during closeout: the main trainer was still active,
-but unrelated uncommitted semantic-repair files had appeared in the main tree.
-They were not modified or committed here. If they remain, the supervisor's
-clean-tree guard can pause subsequent progression; completing the queue then
-requires coordination with the owner of those changes.
+Operational update at closeout: main run 4/9 (`single_visit`, seed 251) completed,
+passed all integrity checks and was committed as 6d0c39a. Its paired target-flip
+exactness was 0.3054054054 and dimension-matched exactness was 0.1962264151;
+these are partial results, not a completed policy comparison. The supervisor
+then stopped at its post-commit clean-tree guard because of unrelated untracked
+`experiments/semantic_repair_v1/`, `research_gym/benchmarks/semantic_repair_v1/`
+and `tests/test_semantic_repair_v1.py`. Those files were not moved, modified or
+committed here. Five registered runs remain. Resume the unchanged supervisor
+only after the owner has safely resolved those pending changes; do not rerun
+the four already committed cells or bypass the clean-tree guard.
