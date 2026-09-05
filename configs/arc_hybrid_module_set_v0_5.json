@@ -1,0 +1,58 @@
+{
+  "schema": "arc-hybrid-module-set-v0.5",
+  "status": "registered_before_neural_replacement_evaluation",
+  "components": {
+    "base_config": {
+      "path": "configs/arc_hybrid_module_set_v0_4.json",
+      "sha256": "7a5b6d56e551a2e2b3f54d5d8124dda8caf06633b54defff50830c20c86287b9"
+    },
+    "base_source": {
+      "path": "research_gym/scripts/arc_hybrid_module_set_v0_4.py",
+      "sha256": "0d7d834d19353e3d78e8290ba545df62b1563f5abb04688084f541638196e9cd"
+    },
+    "base_result": {
+      "path": "experiments/arc_hybrid_module_set_v0_4/result.json",
+      "sha256": "0a5dbfbbad278941bfba6f0637b3108348b17358be1ebc1d0a7b5485df1e3367"
+    },
+    "transfer_config": {
+      "path": "configs/arc_neural_multiplicity_transfer_v0_1.json",
+      "sha256": "11dc09b5b46f93637859b952973d127830d2fde2549580bf176c78615cb2e490"
+    },
+    "transfer_source": {
+      "path": "research_gym/scripts/arc_neural_multiplicity_transfer_v0_1.py",
+      "sha256": "e4ccd71129b7848a32988822f52845684f19711fe523437953cd57548d0c2c42"
+    },
+    "transfer_result": {
+      "path": "experiments/arc_neural_multiplicity_transfer_v0_1/typed_cell_seed307.json",
+      "sha256": "bcefa17dd431f9d3fcf089bc0903d66cd5a1ad23bb8f4feb8c7dbcad210e42ac"
+    },
+    "transfer_aggregate": {
+      "path": "experiments/arc_neural_multiplicity_transfer_v0_1/matched_result.json",
+      "sha256": "e321ab7678d03cb9689d1aac881fa848ec27b9ab590dc9556436ee57d6705128"
+    }
+  },
+  "neural_policy": "typed_cell",
+  "neural_seed": 307,
+  "neural_selection": "First preregistered typed seed, not best-performance selection. All three typed seeds passed the same transfer gates.",
+  "multiplicity_prediction_table_sha256": "a2790d7f270ebd547628014e0d1003295b85963c281a6d2a3c6977fa6ed846f1",
+  "selection": "Same 90 original fit REFUSE tasks with all omitted-demo folds; preserve protected-evaluation boundaries.",
+  "fit": "Load frozen v0.4 for artifact validation, retain only its v0.3 predecessor as the old family set, and replace symbolic multiplicity fitting with the frozen neural transfer module. No symbolic multiplicity fallback.",
+  "predict": "Keep unchanged periodic, marker, counting and reflection predictions. Multiplicity uses only the learned transition executor. Require every retained family to produce and agree; refuse unknown families, any refusal or disagreement.",
+  "evaluation": "Compare all accepted source identities against v0.4, including losses; require no loss without altering any source, checkpoint or grammar after results.",
+  "gates": [
+    "Preserve all six v0.4 accepted fit tasks.",
+    "Use neural-predicted classes in multiplicity fitting and query execution.",
+    "Never call symbolic multiplicity execution as fallback.",
+    "Preserve the prior periodic checkpoint and new stateful checkpoint exactly."
+  ],
+  "outputs": {
+    "result": "experiments/arc_hybrid_module_set_v0_5/result.json"
+  },
+  "boundaries": [
+    "Two frozen learned semantic cells in a hybrid system, not end-to-end learned program discovery.",
+    "No new optimizer steps in this integration.",
+    "Fit demonstrations were adaptively inspected; no pristine held-out or official score claim.",
+    "No official question inputs or held answers accessed.",
+    "Full environment mastery remains unverified."
+  ]
+}
