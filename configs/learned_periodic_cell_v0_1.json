@@ -1,0 +1,100 @@
+{
+  "schema": "learned-periodic-cell-v0.1",
+  "status": "registered_before_generation_and_training",
+  "prior_config": "configs/arc_periodic_repair_v0_1.json",
+  "prior_config_sha256": "ec197c00b748bd07b8bb129d945cb50fc8f31cab696d4b7c034db338f1d7ed1b",
+  "source_root": "C:/projects/LoopedTransformers",
+  "policies": [
+    "tied_transformer",
+    "mlp"
+  ],
+  "seeds": [
+    401,
+    419,
+    431
+  ],
+  "representation": "Ten color-count tokens, each clipped to 0/1/2 (2 means at least two observations). Color position is explicit. Runtime groups original unmasked input cells by a candidate period; this grouping is not learned.",
+  "labels": "Color c iff exactly one color is observed and its clipped count is two; otherwise class 10 REFUSE. Only training and the separately reported exact baseline use this teacher rule.",
+  "training": {
+    "unique_histograms": "All 201 ternary histograms with at most two active colors.",
+    "positive_repetitions": 20,
+    "negative_repetitions": 1,
+    "epochs": 100,
+    "batch_size": 64,
+    "optimizer": "AdamW",
+    "learning_rate": 0.003,
+    "weight_decay": 0,
+    "torch_threads": 1,
+    "final_epoch_only": true,
+    "no_early_stopping": true
+  },
+  "architectures": {
+    "tied_transformer": {
+      "d_model": 16,
+      "nhead": 2,
+      "dim_feedforward": 32,
+      "shared_loops": 2,
+      "dropout": 0,
+      "head": "Flatten all ten token states, linear to 11 classes."
+    },
+    "mlp": {
+      "input": "Flatten one-hot encodings of ten ternary counts (30 values).",
+      "hidden_sizes": [
+        64,
+        32
+      ],
+      "activation": "GELU",
+      "classes": 11
+    }
+  },
+  "local_evaluation": "All 59049 ternary histograms. Separately report trained 201, ten supported singleton-color states, and 58848 unseen states with at least three active colors. No training on the latter.",
+  "synthetic": {
+    "seed": 20260904,
+    "positive_count": 100,
+    "families": [
+      "random_tile",
+      "modular_product_tile"
+    ],
+    "negative_count": 30,
+    "negative_families": [
+      "ambiguous_checker",
+      "all_masked",
+      "insufficient_support"
+    ],
+    "periods": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "grid_size_min": 12,
+    "grid_size_max": 30,
+    "mask_fraction": 0.2,
+    "minimum_remaining_observations_per_true_residue": 2,
+    "selection": "Generate once without filtering on either model or exact-search results. Split positives equally across families; negatives equally across families."
+  },
+  "execution": "Mask color zero is supplied to both neural and exact executors. Enumerate the same periods as the prior config. Every residue group's emitted class comes from the learned module; any REFUSE rejects that period. Accepted periods write predicted colors into masked cells. Do not compare predicted colors to observed colors to repair or veto model semantics. Reject identity completion and disagreement between full-grid predictions. Compiling all neural outputs to a cached 59049-entry lookup is allowed, with its hash and checkpoint reproduction recorded.",
+  "arc_evaluation": "Apply the conditioned mask-zero repair module to every visible demonstration of the same 90 original fit REFUSE tasks. Score task-level all-demo exactness and per-grid exactness against visible fit targets. These records were used in previous design work and are not pristine holdout evidence. Do not access official questions/answers.",
+  "comparison": "Same local data, optimizer updates, seeds and exact execution wrapper for both architectures. Report parameter counts and timings; this is not an equal-parameter or equal-FLOP comparison.",
+  "gates": {
+    "supported_color_accuracy": 1,
+    "unseen_dense_false_accepts": 0,
+    "synthetic_complete_grid_accuracy": 1,
+    "synthetic_refusal_accuracy": 1,
+    "arc_not_worse_than_exact_periodic_baseline": true,
+    "checkpoint_replay_exact": true
+  },
+  "outputs": {
+    "directory": "experiments/learned_periodic_cell_v0_1",
+    "corpus": "experiments/learned_periodic_cell_v0_1/synthetic_cases.jsonl"
+  },
+  "boundaries": [
+    "No official or protected evaluation access.",
+    "No neural target correction at execution.",
+    "Exhaustive local checking establishes only this finite primitive's semantics, not general reasoning.",
+    "Complete all six runs without changing the frozen specification; preserve every failure."
+  ]
+}
