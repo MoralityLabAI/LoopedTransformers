@@ -1,0 +1,129 @@
+{
+  "artifacts": {
+    "instruction_masked_seed307.json": "7cb8cd2615539a8d7ae5800fbe3403e97ea91ff49b90e98099ac602d5d988f96",
+    "instruction_masked_seed331.json": "d4661736d26bb58b02d9a3f18c365adecdd1152e803666e6a3a5f21536f03296",
+    "instruction_masked_seed353.json": "712ec6e36a437fe1c404182b554adb98b006abec342a592e44b2d7fa64ce29ab",
+    "state_masked_seed307.json": "ae7cbd960b8e8d04337a5bdfebb321ca6ccc7ed909e5bd0ef52b9134d4af97e9",
+    "state_masked_seed331.json": "0f97bf4dbfb7d31c6cb1e29518c2a02e3366eca7b95b2574d4968786e8026b03",
+    "state_masked_seed353.json": "546bdad21c1e7c5ab49fa9b7b5691c117ae861c94a5bb8429b4ca460849706f7",
+    "typed_cell_seed307.json": "bcefa17dd431f9d3fcf089bc0903d66cd5a1ad23bb8f4feb8c7dbcad210e42ac",
+    "typed_cell_seed331.json": "75fb75728aa72b60d87b8bb320857d7bce7a33c71321d5a3a9bb1d63b0f4c104",
+    "typed_cell_seed353.json": "418272a41e8073533b35496b5b3b370244eda9e65c8e1dfe07d0e82a547eb9c4"
+  },
+  "boundaries": [
+    "No new neural optimization; reuse all frozen typed/control checkpoints without selection.",
+    "No official/protected question input or answer, calibration or grouped-holdout access.",
+    "Fit data was adaptively inspected; not pristine held-out evidence.",
+    "All local transition cases were exhaustively supervised previously; transfer here is composition of known local cases into compiled programs.",
+    "No claims of end-to-end program discovery, architectural advantage, official score or full environment mastery.",
+    "Preserve frozen comparison and existing module sources; no post-result compiler or budget tuning."
+  ],
+  "decision": "frozen_cell_transfer_supported",
+  "gates": {
+    "typed_advantage_over_best_control": true,
+    "typed_error_propagation": true,
+    "typed_local_exact": true,
+    "typed_symbolic_coverage_preserved": true,
+    "typed_synthetic_equality_exact": true,
+    "typed_synthetic_relation_exact": true
+  },
+  "registration_sha256": "11dc09b5b46f93637859b952973d127830d2fde2549580bf176c78615cb2e490",
+  "runs": 9,
+  "schema": "arc-neural-multiplicity-transfer-v0.1",
+  "status": "complete",
+  "summary": [
+    {
+      "accepted_source_indices": [
+        [
+          2442
+        ]
+      ],
+      "equality_exactness": 1.0,
+      "local_exactness": 1.0,
+      "peak_rss_bytes": 220307456,
+      "policy": "typed_cell",
+      "relation_exactness": 1.0,
+      "seed": 307
+    },
+    {
+      "accepted_source_indices": [
+        [
+          2442
+        ]
+      ],
+      "equality_exactness": 1.0,
+      "local_exactness": 1.0,
+      "peak_rss_bytes": 220958720,
+      "policy": "typed_cell",
+      "relation_exactness": 1.0,
+      "seed": 331
+    },
+    {
+      "accepted_source_indices": [
+        [
+          2442
+        ]
+      ],
+      "equality_exactness": 1.0,
+      "local_exactness": 1.0,
+      "peak_rss_bytes": 220725248,
+      "policy": "typed_cell",
+      "relation_exactness": 1.0,
+      "seed": 353
+    },
+    {
+      "accepted_source_indices": [],
+      "equality_exactness": 0.5,
+      "local_exactness": 0.65625,
+      "peak_rss_bytes": 220532736,
+      "policy": "state_masked",
+      "relation_exactness": 0.4,
+      "seed": 307
+    },
+    {
+      "accepted_source_indices": [],
+      "equality_exactness": 0.5,
+      "local_exactness": 0.65625,
+      "peak_rss_bytes": 221351936,
+      "policy": "state_masked",
+      "relation_exactness": 0.35,
+      "seed": 331
+    },
+    {
+      "accepted_source_indices": [],
+      "equality_exactness": 0.5,
+      "local_exactness": 0.65625,
+      "peak_rss_bytes": 220078080,
+      "policy": "state_masked",
+      "relation_exactness": 0.35,
+      "seed": 353
+    },
+    {
+      "accepted_source_indices": [],
+      "equality_exactness": 0.5,
+      "local_exactness": 0.6736111111111112,
+      "peak_rss_bytes": 220508160,
+      "policy": "instruction_masked",
+      "relation_exactness": 0.4,
+      "seed": 307
+    },
+    {
+      "accepted_source_indices": [],
+      "equality_exactness": 0.5,
+      "local_exactness": 0.6736111111111112,
+      "peak_rss_bytes": 220925952,
+      "policy": "instruction_masked",
+      "relation_exactness": 0.4,
+      "seed": 331
+    },
+    {
+      "accepted_source_indices": [],
+      "equality_exactness": 0.5,
+      "local_exactness": 0.6736111111111112,
+      "peak_rss_bytes": 220930048,
+      "policy": "instruction_masked",
+      "relation_exactness": 0.4,
+      "seed": 353
+    }
+  ]
+}
