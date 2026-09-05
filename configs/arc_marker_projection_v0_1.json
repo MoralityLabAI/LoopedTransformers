@@ -1,0 +1,38 @@
+{
+  "schema": "arc-marker-projection-learning-v0.1",
+  "status": "registered_before_execution",
+  "prior_registration": "configs/arc_visible_composition_v0_1.json",
+  "prior_registration_sha256": "b299eda8edc324f2b61dfd94dfa177077c40e9c43728c3317c4c3cb17b12b818",
+  "source_root": "C:/projects/LoopedTransformers",
+  "selection": "Same 90 original, non-augmented fit REFUSE tasks intersected with the frozen audit failure indices. All remain in denominator.",
+  "training_exposure": "Adaptive fit-only development after inspecting visible task 2446 and earlier diagnostics. The omitted-demo procedure is isolated in code but is not a pristine research holdout.",
+  "grammar": {
+    "background": 0,
+    "maximum_input_markers": 12,
+    "maximum_colors": 4,
+    "maximum_program_attempts": 6144,
+    "modes": [
+      "keep",
+      "row",
+      "column",
+      "both"
+    ],
+    "markers": "Nonzero input cells, with no orthogonally adjacent nonzero input cell.",
+    "program": "Map each observed training color to a mode; enumerate each permutation of non-keep colors as execution priority. Start from the input grid. For each color in priority order, paint its original marker rows/columns in that color according to the mode. Later writes win. Original marker addresses are frozen before execution; generated pixels do not become new markers.",
+    "exclude_all_keep": true
+  },
+  "learning": "Enumerate all registered mode assignments and active-color orders in deterministic mode/color/permutation order. Retain every program whose literal execution matches every training demonstration. Reject shape changes, new output colors, unsupported markers, more than four union colors, or no consistent program. No task IDs, dimensions, coordinates or target grids in saved programs.",
+  "inference": "Execute every retained program on the new input. Refuse unknown colors, out-of-scope inputs, or disagreement among predicted grids. Never select a program using the new input's target.",
+  "evaluation": "Full-demo fit plus leave-one-demonstration-out: fit only remaining pairs, execute all surviving hypotheses on omitted input, then compare consensus to its target. Require all folds exact for teacher acceptance.",
+  "baseline": "For tasks with a full-fit program, run the frozen catalog's synthesize_arc_with_trace on the same permitted visible pairs. Record whether an existing catalog program already reproduces them. Do not evaluate held questions, and do not interpret this conditional baseline as coverage of all 90 tasks.",
+  "outputs": {
+    "result": "experiments/arc_marker_projection_v0_1/result.json"
+  },
+  "decision": "Accept teacher candidates only when all omitted-demo folds pass. Keep all alternative programs and raw failures. Distinguish fits already available in the current catalog from new visible-pattern coverage.",
+  "boundaries": [
+    "No official/protected question input or answer access.",
+    "No calibration/grouped-holdout fitting or tuning.",
+    "No neural optimization in this symbolic instruction-induction experiment.",
+    "No post-result changes to grammar, budgets or selection."
+  ]
+}
