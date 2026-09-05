@@ -153,16 +153,17 @@ def execute(grid,rule,config):
     return consensus,None
 
 
-def evaluate(pairs,config,baseline_synthesizer=None):
-    rule,reason,attempts=fit(pairs,config)
+def evaluate(pairs,config,baseline_synthesizer=None,learner=None,executor=None,tracer=None):
+    learner,executor,tracer=learner or fit,executor or execute,tracer or draw
+    rule,reason,attempts=learner(pairs,config)
     traces=[]
     baseline={"status":"not_run_unaccepted"}
     if rule is not None:
         for pair in pairs:
-            output,error=execute(pair["input"],rule,config)
+            output,error=executor(pair["input"],rule,config)
             if output!=pair["output"]:
                 raise RuntimeError("Full-fit consensus failed:"+str(error))
-            replay,trace=draw(pair["input"],rule["programs"][0],config,True)
+            replay,trace=tracer(pair["input"],rule["programs"][0],config,True)
             if replay!=output:
                 raise RuntimeError("Trace replay mismatch")
             traces.append({"output":output,"events":trace})
@@ -176,8 +177,8 @@ def evaluate(pairs,config,baseline_synthesizer=None):
                 baseline={"status":"refused","error":str(exc)}
     folds=[]
     for omitted in range(len(pairs)):
-        learned,fit_reason,fold_attempts=fit(pairs[:omitted]+pairs[omitted+1:],config)
-        output,error=execute(pairs[omitted]["input"],learned,config) if learned else (None,None)
+        learned,fit_reason,fold_attempts=learner(pairs[:omitted]+pairs[omitted+1:],config)
+        output,error=executor(pairs[omitted]["input"],learned,config) if learned else (None,None)
         folds.append({"omitted_pair_index":omitted,"rule":learned,"fit_refusal_reason":fit_reason,
                       "inference_refusal_reason":error,"program_attempts":fold_attempts,"prediction":output,
                       "exact":output is not None and output==pairs[omitted]["output"]})
@@ -187,7 +188,8 @@ def evaluate(pairs,config,baseline_synthesizer=None):
             "current_catalog_baseline":baseline}
 
 
-def run(config_path):
+def run(config_path,evaluator=None):
+    evaluator=evaluator or evaluate
     config=json.loads(config_path.read_text())
     prior_path=Path(config["prior_registration"])
     if sha(prior_path)!=config["prior_registration_sha256"]:
@@ -209,7 +211,7 @@ def run(config_path):
     spec.loader.exec_module(catalog)
     results=[]
     for row in rows:
-        result=evaluate(row["pairs"],config,catalog.synthesize_arc_with_trace)
+        result=evaluator(row["pairs"],config,catalog.synthesize_arc_with_trace)
         result.update(source_indices=row["source_indices"],canonical_sha256=row["canonical_sha256"])
         results.append(result)
     for key,path in paths.items():
