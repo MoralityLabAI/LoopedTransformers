@@ -1,0 +1,40 @@
+{
+  "schema": "arc-periodic-repair-learning-v0.1",
+  "status": "registered_before_execution",
+  "prior_registration": "configs/arc_visible_composition_v0_1.json",
+  "prior_registration_sha256": "b299eda8edc324f2b61dfd94dfa177077c40e9c43728c3317c4c3cb17b12b818",
+  "source_root": "C:/projects/LoopedTransformers",
+  "selection": "Same 90 original fit REFUSE tasks, deduplicated and intersected with frozen baseline failures. Unsupported tasks remain in denominator.",
+  "training_exposure": "Designed after object-rule failures, reading the existing >=20-grid vertical repair operator, and inspecting fit demonstrations 2443,2444,2446,2452. This is adaptive fit-only development, not unseen-task research evaluation.",
+  "hypotheses": {
+    "mask_colors": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "minimum_repetitions_per_axis": 2,
+    "minimum_known_support_per_residue": 2,
+    "maximum_period": 15
+  },
+  "inference": "For each candidate mask color, enumerate row period 1..min(15,H//2), column period 1..min(15,W//2). Nonmask observations in every residue class must agree on one color and have at least two supporting cells. Fill all mask cells from those observations, preserving all nonmask cells. Require at least one changed mask cell. Reject that mask if no period qualifies or if qualifying periods disagree on any predicted cell. Equivalent predictions across different periods are allowed and all witness periods are recorded.",
+  "learning": "Retain all mask colors whose input-only inference matches every provided training demonstration exactly. Saved rule contains mask colors and a fixed algorithm name, not periods, source IDs or target grids.",
+  "evaluation": "Fit on all demonstrations for feasibility. Separately omit each demonstration, fit mask choices on remaining pairs only, then infer from the omitted input before comparing with its target. If no mask remains refuse; if surviving masks disagree on prediction refuse. All folds must pass for a crossvalidated teacher candidate.",
+  "baseline": "Replay frozen canonical _repair_large_grid_from_vertical_periodicity on each input. Its output is compared only afterwards. Record task-level all-demo exactness; do not modify the original catalog.",
+  "outputs": {
+    "result": "experiments/arc_periodic_repair_v0_1/result.json"
+  },
+  "decision": "Retain nonidentity full-fit programs only if all omitted-demo folds are exact. Preserve failures and baseline results. Accepted candidates are still fit-data evidence, not official benchmark or neural mastery.",
+  "boundaries": [
+    "No calibration/grouped-holdout rows used for fitting or tuning.",
+    "No official parquet or held question input/answer access.",
+    "No neural optimizer in this experiment.",
+    "Do not change parameters after examining result."
+  ]
+}
