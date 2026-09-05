@@ -1,0 +1,124 @@
+{
+  "schema": "arc-neural-multiplicity-transfer-v0.1",
+  "status": "registered_before_compiler_implementation_and_execution",
+  "prior_registration": "configs/arc_visible_composition_v0_1.json",
+  "prior_registration_sha256": "b299eda8edc324f2b61dfd94dfa177077c40e9c43728c3317c4c3cb17b12b818",
+  "source_root": "C:/projects/LoopedTransformers",
+  "components": {
+    "cell_config": {
+      "path": "configs/verified_reasoning_rollout_v0_6.json",
+      "sha256": "2d50c20cb66106eacd0986ea565349ecccff33783d7f5db4ca602bd599992be2"
+    },
+    "cell_source": {
+      "path": "research_gym/benchmarks/verified_reasoning_rollout_v0_6.py",
+      "sha256": "29398a6c63c677f0621e9770f35f0bd240d378c53358337275adca34887512c6"
+    },
+    "teacher_config": {
+      "path": "configs/arc_shape_multiplicity_v0_1.json",
+      "sha256": "af95969ef5ff42ae084f1733ffa1e2324376b17675ddcc968980cd250ea6a054"
+    },
+    "teacher_source": {
+      "path": "research_gym/scripts/arc_shape_multiplicity_v0_1.py",
+      "sha256": "eb924fb60c44effbc75686881a3302bb905a9ac445e3a6e42c14a688ed24dffc"
+    },
+    "teacher_result": {
+      "path": "experiments/arc_shape_multiplicity_v0_1/result.json",
+      "sha256": "3935f3c0e921c01b6ad9c299ff8de0a546bda683a18df6e5d2b55e1531c4decb"
+    },
+    "base_source": {
+      "path": "research_gym/scripts/arc_object_count_bar_v0_1.py",
+      "sha256": "ca0e5fabe790bb07f6736021f5e2682ae4576e6f93cddf82c1e34490b9a120b8"
+    }
+  },
+  "policies": [
+    "typed_cell",
+    "state_masked",
+    "instruction_masked"
+  ],
+  "seeds": [
+    307,
+    331,
+    353
+  ],
+  "checkpoints": {
+    "typed_cell": {
+      "307": "f1755df01572d28b0b6787728303e1ec6a1a10e7e0ed661aa8f510fb40a8f03b",
+      "331": "8abf8edba0b2fdb3de602c99b7d4aac0d34b832fc3437231be1cf323ed2e2329",
+      "353": "2745c7b34ff51c60239e73665bc01c2d8685dd27e80a1674c3244e818b2294b9"
+    },
+    "state_masked": {
+      "307": "317efd1dc91213d143e454c1801d09c2a3eff9c7469dfd349754107ed6cfd078",
+      "331": "b4a9ecf3ee74bb90f633ca7b2be57526a07f6487583890099bfa7971daabbacf",
+      "353": "5e80ec570fc726824ec6a8fb49bb31990b49b1be7cabb59e1918f04a43cacf8a"
+    },
+    "instruction_masked": {
+      "307": "77edd8b5ca788c8346dad63fe5f5fafaf64e058aa4383d1fab315d613d757c6a",
+      "331": "6d1dbb128190de2c9accf1a19bf37deba91d614a4ee8e8327fafa7e2296230ec",
+      "353": "8bc2c44fc3009b1388186284164d0c4876bdef61fca3c8dbd44c845734bea95d"
+    }
+  },
+  "checkpoint_directory": "experiments/verified_reasoning_rollout_v0_6",
+  "claim": "Frozen trained semantic transitions compose into long shape-equality and repeated-match programs on fit-only ARC demonstrations; program discovery and backend superiority are not claimed.",
+  "runtime": {
+    "cpu_threads": 1,
+    "maximum_parallel_runs": 1,
+    "maximum_semantic_steps_per_features": 20000000,
+    "maximum_objects": 64,
+    "materialization": "Reuse exact component extraction and shape canonicalization from the frozen teacher. Materialize every canonical mask as 900 row-major bits on a fixed 30x30 plane; append four little-endian input-color bits only for color-sensitive policies.",
+    "prediction_table": "Load each checkpoint and predict all 576 local states/instructions/operands once. Cache those literal model outputs; never fill or repair from the semantic teacher. Execute exact declared destination writes using the predicted symbol.",
+    "equality": "Initialize left=1,right=0,mode=AND. For each paired bit, save the actual left accumulator, write right from the second operand, route_right with first operand (predicted XOR into left), invert_left, write right from saved accumulator, combine (predicted AND). Execute all five steps per bit, without early exit.",
+    "repeated_match": "Compare every ordered pair of distinct objects. For each object initialize left=0,right=0,mode=OR; for each other object's predicted equality bit, write_right then combine. The final predicted left bit selects unique/repeated. No exact equality grouping, Boolean reduction, or class correction is permitted in this path.",
+    "ownership": "Shape canonicalization, operand extraction, iteration order, register initialization, saved accumulator routing, class-to-color lookup and output writes are exact. Equality bits, accumulation and repeated-class decisions are predicted transitions.",
+    "caches": "Input-only comparison and feature memoization is allowed, keyed by immutable operands and policy within one fixed prediction table. Record logical unrolled steps even for cached comparisons; budget checks must not be bypassed by caches.",
+    "trace": "Save per-comparison state-sequence SHA-256, instruction count, final bit, and per-object repeated-accumulator states in accepted canonical traces. Local 576-symbol prediction table and checkpoint identities are saved per run."
+  },
+  "fit": "Use unchanged teacher structural checks and four equivalence/color policies; derive class-color mapping using neural-predicted classes, not symbolic classes. Retain every consistent map and require both classes with distinct colors. Use the neural executor for every full fit and omitted-input prediction; retain ambiguity refusal.",
+  "synthetic": {
+    "seed": 81061,
+    "equality_lengths": [
+      1,
+      2,
+      8,
+      64,
+      900,
+      904
+    ],
+    "equality_cases_per_length": 20,
+    "equality_cases": "Ten identical random pairs and ten pairs with one random bit flipped at each length.",
+    "group_sizes": [
+      1,
+      2,
+      3,
+      5,
+      8
+    ],
+    "group_bit_widths": [
+      8,
+      900
+    ],
+    "group_cases_per_size_width": 4,
+    "group_cases": "Random bit vectors; for case indexes 1,2,3, replace each odd-index vector with its preceding vector. Compare predicted classes and pair equalities against independent Python reference only after execution.",
+    "interventions": "On identical 900-bit all-zero vectors, flip the second instruction's legal predicted bit and verify literal state entry and changed final equality. On three zero match bits, flip the first write_right prediction and verify state entry and changed final repeated flag."
+  },
+  "evaluation": "All nine checkpoint cells, policy-major then seed-major, without training, selection or early stop. Evaluate synthetic equality/relation cases and all 90 selected ARC fit tasks with full-demo and every omitted-demo fold; compare accepted source identities with the frozen symbolic teacher.",
+  "gates": {
+    "all_typed_local_exact": 1,
+    "all_typed_synthetic_equality_exact": 1,
+    "all_typed_synthetic_relation_exact": 1,
+    "each_typed_preserves_teacher_accepted_sources": true,
+    "minimum_typed_accepted_task_advantage_over_best_masked_control": 1,
+    "require_typed_forced_errors_enter_state_and_change_final": true
+  },
+  "outputs": {
+    "directory": "experiments/arc_neural_multiplicity_transfer_v0_1",
+    "aggregate": "experiments/arc_neural_multiplicity_transfer_v0_1/matched_result.json"
+  },
+  "boundaries": [
+    "No new neural optimization; reuse all frozen typed/control checkpoints without selection.",
+    "No official/protected question input or answer, calibration or grouped-holdout access.",
+    "Fit data was adaptively inspected; not pristine held-out evidence.",
+    "All local transition cases were exhaustively supervised previously; transfer here is composition of known local cases into compiled programs.",
+    "No claims of end-to-end program discovery, architectural advantage, official score or full environment mastery.",
+    "Preserve frozen comparison and existing module sources; no post-result compiler or budget tuning."
+  ]
+}
