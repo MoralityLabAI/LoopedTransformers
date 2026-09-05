@@ -1,0 +1,48 @@
+{
+  "schema": "arc-hybrid-module-set-v0.3",
+  "status": "registered_before_integration_evaluation",
+  "components": {
+    "base_config": {
+      "path": "configs/arc_hybrid_module_set_v0_2.json",
+      "sha256": "21a10449b729723d5ecebc0357aa179fce4448ad7a3c5a2472d814c44f32f936"
+    },
+    "base_source": {
+      "path": "research_gym/scripts/arc_hybrid_module_set_v0_2.py",
+      "sha256": "ecfd498916ca26a3028cf7dfc6e04f551c51fad4c4533e0ba750518dea03250d"
+    },
+    "base_result": {
+      "path": "experiments/arc_hybrid_module_set_v0_2/result.json",
+      "sha256": "d136bdd66cdd1830abbe3021c971d467ed5f7d64befde15dc305e15bcea2b65c"
+    },
+    "reflection_config": {
+      "path": "configs/arc_masked_reflection_v0_1.json",
+      "sha256": "d5d185e0d3233d780837f8dfacc9171e216bad47864e261273336b612bc8b2c4"
+    },
+    "reflection_source": {
+      "path": "research_gym/scripts/arc_masked_reflection_v0_1.py",
+      "sha256": "ab1f7c6bd5539ebf7c00efe381d7a04242e72744f75b9a01449c487661ffe02c"
+    },
+    "reflection_result": {
+      "path": "experiments/arc_masked_reflection_v0_1/result.json",
+      "sha256": "a26d2c7b9a4296abf5f001dc0db9fb4a22636f4cb6047ce19c48af29d9a2808b"
+    }
+  },
+  "selection": "Same 90 original fit REFUSE tasks; preserve sealed-evaluation boundaries and denominator.",
+  "fit": "Use unchanged v0.2 module fitting; add all retained reflection orientations when they fit the supplied demonstrations.",
+  "predict": "Every retained old-family and reflection hypothesis must produce a grid and agree. Refuse any family refusal, disagreement, or unknown family. Do not select using new input targets.",
+  "evaluation": "Full-demo fit and every omitted-demo fold using the inherited evaluator. Compare accepted source identities with frozen v0.2; report losses and additions without post-result tuning.",
+  "gates": [
+    "Preserve every v0.2 accepted fit.",
+    "Isolate omitted demonstration targets from fitting and inference.",
+    "Preserve frozen components and neural checkpoint."
+  ],
+  "outputs": {
+    "result": "experiments/arc_hybrid_module_set_v0_3/result.json"
+  },
+  "boundaries": [
+    "No new neural optimization; reflection is a symbolic teacher in a hybrid system.",
+    "Adaptively inspected fit data, not pristine held-out evidence.",
+    "No official question inputs or held answers accessed.",
+    "Not an official score or all-29-task mastery claim."
+  ]
+}
