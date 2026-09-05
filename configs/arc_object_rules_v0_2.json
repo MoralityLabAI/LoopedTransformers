@@ -1,0 +1,87 @@
+{
+  "schema": "arc-object-rule-learning-v0.2",
+  "status": "registered_before_execution",
+  "prior_registration": "configs/arc_visible_composition_v0_1.json",
+  "prior_registration_sha256": "b299eda8edc324f2b61dfd94dfa177077c40e9c43728c3317c4c3cb17b12b818",
+  "source_root": "C:/projects/LoopedTransformers",
+  "selection": "Identical 90 original fit REFUSE tasks intersecting the frozen baseline failures; all selected tasks scored, including unsupported tasks.",
+  "training_exposure": "Designed after reading the negative composition result and inspecting the first six fit records in canonical source order. This is exploratory fit-data research, not unseen-task evaluation. Additionally inspected component feature/label examples from the four representable v0.1 failures (2442,2557,2561,2615).",
+  "representation": "Four-connected same-color components excluding the modal input color; ties select lowest color. Require unchanged dimensions/background and a uniform output color for every input component.",
+  "predicates": {
+    "boolean_order": [
+      "square",
+      "tall",
+      "solid",
+      "touches_border"
+    ],
+    "threshold_feature_order": [
+      "height",
+      "width",
+      "area"
+    ],
+    "dimension_thresholds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30
+    ],
+    "extra_area_thresholds": [
+      36,
+      49,
+      64,
+      81,
+      100,
+      144,
+      196,
+      225,
+      256,
+      400,
+      625,
+      900
+    ]
+  },
+  "learning": "Iterative deepening over binary decision trees, depth zero through three; fixed predicate order inherited from v0.1, false branch first, require both branches observed. A uniform-label subset yields a leaf. Memoize subset/depth states and deduplicate equivalent partitions within each state. First consistent tree wins. Contradictory labels on identical complete feature vectors are rejected. Cap 10000 unique recursive states per fit, including all iterative depths. No source IDs, coordinates or targets in the learned tree.",
+  "evaluation": "Fit each task on all demonstrations for teacher feasibility. Separately, for each omitted demonstration, choose the first consistent rule from the remaining demonstrations only and execute it on the omitted input. Score exact full-grid output; never use omitted output for fitting or candidate selection. All folds must pass for task-level leave-one-demonstration-out exactness.",
+  "deployment": "Rule execution consumes only input grid and learned rule. No teacher correction. No official held input or answer access.",
+  "outputs": {
+    "result": "experiments/arc_object_rules_v0_2/result.json"
+  },
+  "decision": "If any nonconstant full-fit rule also passes every omitted-demonstration fold, retain it as an exploratory teacher-trace candidate. Neither full-fit nor within-task cross-validation changes the official benchmark score or establishes neural mastery.",
+  "no_tuning": true,
+  "predecessor": {
+    "registration": "configs/arc_object_rules_v0_1.json",
+    "sha256": "56e677236fba8979a968afa862fd5d15884c9b8811b1256f0c8515b8268d1060",
+    "result_commit": "027767b",
+    "full_fit_exact_tasks": 0
+  },
+  "tree_search": {
+    "maximum_depth": 3,
+    "maximum_recursive_states": 10000
+  }
+}
