@@ -1,0 +1,49 @@
+{
+  "schema": "arc-masked-reflection-v0.1",
+  "status": "registered_before_execution",
+  "prior_registration": "configs/arc_visible_composition_v0_1.json",
+  "prior_registration_sha256": "b299eda8edc324f2b61dfd94dfa177077c40e9c43728c3317c4c3cb17b12b818",
+  "source_root": "C:/projects/LoopedTransformers",
+  "selection": "Same 90 original non-augmented fit REFUSE tasks intersected with frozen baseline failures; all unsupported tasks remain in denominator.",
+  "training_exposure": "Adaptive fit-only development informed by previously inspected source 2443: rectangular colored occluders and off-center reflection. The current catalog helper repairs a zero rectangle using canvas-centered transforms and returns a patch. This experiment is not pristine unseen-task evaluation.",
+  "grammar": {
+    "background": 0,
+    "maximum_grid_height": 30,
+    "maximum_grid_width": 30,
+    "minimum_mask_area": 2,
+    "orientations": [
+      "reflect_columns",
+      "reflect_rows"
+    ],
+    "mask_colors": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "maximum_axis_mask_attempts": 1080
+  },
+  "programs": "Learn only an orientation from supplied demonstrations. For each input independently, enumerate nonzero colors whose entire occurrence set is one filled rectangle of area at least two, with some other nonzero foreground remaining. Enumerate integer and half-cell reflection axes inside the canvas (axis2 from zero through twice extent minus two). Treat coordinates outside the canvas as known background zero. All known-known mirrored values must agree. Every masked cell must have a known, nonmasked mirror partner; copy its literal value. Preserve all unmasked cells. No stored source IDs, target grids, mask colors, axes or coordinates in the learned program.",
+  "ambiguity": "Within each orientation retain every valid mask/axis reconstruction; require all completed grids to agree. No candidates or any disagreement refuses. Retain every orientation whose consensus exactly fits all supplied demonstrations. At query time every retained orientation must produce a grid and agree. An exhausted attempt budget refuses the whole orientation search, never selects a partial result.",
+  "evaluation": "Full-demo fit and all omitted-demo folds. Fit only remaining pairs, infer from omitted input without its target, then score exactness. For full fits conditionally compare the frozen catalog on the same visible pairs. Save per-write mirror certificates for every valid axis/mask of the first retained orientation.",
+  "implementation_reuse": {
+    "path": "research_gym/scripts/arc_object_count_bar_v0_1.py",
+    "sha256": "ca0e5fabe790bb07f6736021f5e2682ae4576e6f93cddf82c1e34490b9a120b8"
+  },
+  "outputs": {
+    "result": "experiments/arc_masked_reflection_v0_1/result.json"
+  },
+  "decision": "Retain as a teacher candidate only if every omitted-demonstration fold passes. Preserve negative or ambiguous outcomes; any grammar revision requires a new registration.",
+  "boundaries": [
+    "No official/protected question input or answer access.",
+    "No calibration/grouped-holdout fitting or tuning.",
+    "Symbolic supervised program induction; no new neural weights in this experiment.",
+    "No post-result changes to grammar, budgets or selection.",
+    "Frozen training comparison and existing module sources remain unchanged."
+  ]
+}
