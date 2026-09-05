@@ -1,0 +1,48 @@
+{
+  "schema": "arc-hybrid-module-set-v0.2",
+  "status": "registered_before_integration_evaluation",
+  "components": {
+    "base_config": {
+      "path": "configs/arc_hybrid_module_set_v0_1.json",
+      "sha256": "ea13f04454f2e84129688abcabb03e2098488ebdb4f7a6ed5b3568fa0ee507e0"
+    },
+    "base_source": {
+      "path": "research_gym/scripts/arc_hybrid_module_set_v0_1.py",
+      "sha256": "6909ecb5db576f4fc4b2ac709c4d67ec0918c0e9379157f2d2e653b65b4cc12f"
+    },
+    "count_config": {
+      "path": "configs/arc_object_count_bar_v0_2.json",
+      "sha256": "9eca39319c9764761ac11f8904b24e4d356ab441e29f8ab7db42b116c943759f"
+    },
+    "count_base_source": {
+      "path": "research_gym/scripts/arc_object_count_bar_v0_1.py",
+      "sha256": "ca0e5fabe790bb07f6736021f5e2682ae4576e6f93cddf82c1e34490b9a120b8"
+    },
+    "count_source": {
+      "path": "research_gym/scripts/arc_object_count_bar_v0_2.py",
+      "sha256": "37d8add80f821b577d033835c92cd4ec9a327e50a1bf723cc7805bb28fbab3fe"
+    },
+    "base_result": {
+      "path": "experiments/arc_hybrid_module_set_v0_1/result.json",
+      "sha256": "284d8c1a10375d140d4656cee9ca8c1468003e28edee4c265ba8c42abdb67f73"
+    }
+  },
+  "selection": "Same 90 original fit REFUSE tasks and sealed-evaluation boundaries inherited from v0.1.",
+  "fit": "Use unchanged v0.1 periodic and marker fitting, then also retain the fixed-capacity counting version space whenever it matches all supplied demonstrations.",
+  "predict": "Require all retained old-family and counting hypotheses to produce a grid and agree. Any refusal or disagreement causes overall refusal. Never select using a new input target.",
+  "evaluation": "Run full-demo fits and all omitted-demo folds using the inherited evaluator. Compare accepted source identities with frozen v0.1 results; report losses as well as additions.",
+  "gates": [
+    "No loss of any v0.1 crossvalidated fit.",
+    "All omitted-demo fitting remains isolated.",
+    "Frozen components and checkpoint unchanged."
+  ],
+  "outputs": {
+    "result": "experiments/arc_hybrid_module_set_v0_2/result.json"
+  },
+  "boundaries": [
+    "Hybrid neural/symbolic system, no new neural optimization in this integration.",
+    "Adaptively inspected fit data is not pristine held-out evidence.",
+    "No official question inputs or held answers accessed.",
+    "Not an official score or all-29-task mastery claim."
+  ]
+}
