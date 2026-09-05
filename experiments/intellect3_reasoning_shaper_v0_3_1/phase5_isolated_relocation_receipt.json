@@ -1,0 +1,67 @@
+{
+  "schema": "intellect3-phase5-isolated-relocation-v0.1",
+  "status": "preflight_passed_before_launch",
+  "verified_at_utc": "2026-09-05 03:06:08 UTC",
+  "source_worktree": "C:/projects/LoopedTransformers",
+  "source_commit": "6d0c39a3e5f23fa7139d9874db15e861c9b5ce19",
+  "isolated_worktree": "C:/projects/LoopedTransformers/tmp/phase5-frozen-closeout",
+  "isolated_branch": "codex/phase5-frozen-closeout",
+  "reason": "The original supervisor committed run 4, then stopped at its clean-tree guard because unrelated untracked semantic-repair work appeared in the main repository. That work was not moved, edited or staged.",
+  "sparse_scope": [
+    "research_gym/",
+    "configs/",
+    "tests/",
+    "experiments/intellect3_reasoning_shaper_v0_3_1/",
+    "data/datasets/intellect3_reasoning_shaper_counterfactual_pairs_v0_3_1.jsonl",
+    "data/manifests/intellect3_reasoning_shaper_counterfactual_pairs_v0_3_1.json",
+    "data/manifests/intellect3_reasoning_shaper_candidates_v0_2.json",
+    ".gitignore",
+    ".gitattributes"
+  ],
+  "byte_matching": "Populated tracked files were compared to the source working files by SHA-256 and copied only into the new isolated checkout where bytes differed. Existing main files were read-only. Windows checkout line endings were preserved byte-for-byte.",
+  "index_handling": "Initial post-copy status reported 306 modified paths despite an empty normalized content diff. The new index was refreshed/renormalized; staged content diff remained empty and final Git status was clean. No assume-unchanged flags, guard bypass, source edits or training changes were used.",
+  "frozen_snapshot": {
+    "entries": 378,
+    "all_source_and_destination_bytes_equal": true,
+    "sha256": "ca172646109da93720453f12833140eaf8d9db774ca4e80d5224f6ab6f81b695",
+    "encoding": "SHA-256 of UTF-8 json.dumps(snapshot,sort_keys=True,separators=(',',':')); snapshot uses the unchanged supervisor source_snapshot()."
+  },
+  "completed_ordinals_validated": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "pending_ordinals": [
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "supervisor_tests": {
+    "passed": 7,
+    "failed": 0
+  },
+  "corpus_preflight": {
+    "validated_pairs": 8282,
+    "fit_pairs": 7828
+  },
+  "existing_phase5_trainer_at_preflight": false,
+  "launch_interpreter": "C:/projects/LoopedTransformers/.venv/Scripts/python.exe",
+  "launch_module": "research_gym.scripts.finish_intellect3_counterfactual_phase5_v0_3_1",
+  "execution_arguments": [
+    "--execute"
+  ],
+  "invariants": [
+    "Use the unchanged registered trainer, validator, aggregator and supervisor.",
+    "Do not repeat the four completed runs.",
+    "Run the remaining five in registered order, maximum one phase-five trainer.",
+    "Keep all epochs, optimizer settings, seeds, objective, data, source and validation rules unchanged.",
+    "Commit each completed six-file run atomically on the isolated branch.",
+    "Aggregate only after all nine runs validate.",
+    "No official or protected evaluation access."
+  ],
+  "integration_policy": "Keep the isolated result branch separate until its queue is complete and main-worktree ownership issues are resolved. Do not overwrite or merge unrelated main work automatically.",
+  "launch_status": "This receipt records readiness, not process liveness. Confirm subsequent execution with actual process handles and logs."
+}
