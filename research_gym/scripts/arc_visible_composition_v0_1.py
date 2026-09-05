@@ -26,6 +26,17 @@ def freeze(grids, config):
 def thaw(states):
     return [[list(row) for row in grid] for grid in states]
 
+def decode_grid(value):
+    if isinstance(value, dict):
+        grid = value["colors"]
+        height, width = value["height"], value["width"]
+        if len(grid) != height or any(len(row) != width for row in grid):
+            raise ValueError("Grid metadata disagrees with colors")
+        if value["row_indices"] != list(range(height)) or value["column_indices"] != list(range(width)):
+            raise ValueError("Unsupported grid coordinate ordering")
+        return [list(row) for row in grid]
+    return value
+
 def select_rows(records, failure_indices):
     selected, seen = [], set()
     for row in records:
@@ -38,7 +49,8 @@ def select_rows(records, failure_indices):
         seen.add(key)
         # Only public demonstration pairs are handed to search.
         selected.append({"canonical_sha256": key, "source_indices": sources,
-                         "pairs": [{"input": p["input"], "output": p["output"]} for p in row["pairs"]]})
+                         "pairs": [{"input": decode_grid(p["input"]), "output": decode_grid(p["output"])}
+                                   for p in row["pairs"]]})
     return sorted(selected, key=lambda r: (min(r["source_indices"]), r["canonical_sha256"]))
 
 def search(pairs, operators, config):

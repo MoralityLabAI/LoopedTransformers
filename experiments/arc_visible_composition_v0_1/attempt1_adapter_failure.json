@@ -1,0 +1,11 @@
+{
+  "schema": "arc-composition-attempt-receipt",
+  "status": "failed_before_search",
+  "implementation_commit": "f69ff74",
+  "error": "ValueError: Invalid height",
+  "cause": "The original dataset stores input/output as grid metadata dictionaries with a colors field; the reader incorrectly passed these wrappers as nested grid arrays.",
+  "operator_attempts": 0,
+  "completed_task_results": 0,
+  "registration_changed": false,
+  "recovery": "Decode and validate metadata-wrapped visible grids, add a regression test, rerun the same grammar, task filter and limits."
+}

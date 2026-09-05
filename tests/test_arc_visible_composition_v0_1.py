@@ -1,9 +1,17 @@
 import unittest
-from research_gym.scripts.arc_visible_composition_v0_1 import search, replay, select_rows
+from research_gym.scripts.arc_visible_composition_v0_1 import search, replay, select_rows, decode_grid
 
 LIMITS = dict(maximum_grid_height=30, maximum_grid_width=30, maximum_depth=3,
               maximum_operator_attempts_per_task=100, maximum_retained_states=50)
 class CompositionTests(unittest.TestCase):
+    def test_metadata_wrapped_grid_is_decoded_and_checked(self):
+        wrapped = {"colors": [[1,2]], "height":1,"width":2,
+                   "row_indices":[0],"column_indices":[0,1]}
+        self.assertEqual(decode_grid(wrapped), [[1,2]])
+        with self.assertRaises(ValueError):
+            decode_grid(dict(wrapped, height=2))
+        with self.assertRaises(ValueError):
+            decode_grid(dict(wrapped, column_indices=[1,0]))
     def test_two_step_solution_replays_intermediate_state(self):
         operators = [("increment", lambda g: [[c+1 for c in r] for r in g])]
         pairs = [{"input":[[1]], "output":[[3]]}]
