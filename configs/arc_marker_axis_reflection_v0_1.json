@@ -1,0 +1,55 @@
+{
+  "schema": "arc-marker-axis-reflection-v0.1",
+  "status": "registered_before_implementation_and_execution",
+  "prior_registration": "configs/arc_visible_composition_v0_1.json",
+  "prior_registration_sha256": "b299eda8edc324f2b61dfd94dfa177077c40e9c43728c3317c4c3cb17b12b818",
+  "source_root": "C:/projects/LoopedTransformers",
+  "selection": "Same 90 original non-augmented fit REFUSE tasks intersected with frozen failures; every unsupported task remains in denominator.",
+  "training_exposure": "Adaptive fit-only development after inspecting sources 2454 and 2455. Source 2455 suggests a marker line bordering a mirrored foreground shape and a changed background. This is not pristine held-out evaluation.",
+  "grammar": {
+    "background": 0,
+    "marker_colors": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "fill_colors": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "maximum_program_attempts": 90
+  },
+  "programs": "Learn only marker color and output background/fill color. In each input all occurrences of the marker color must form one nonempty contiguous straight horizontal or vertical line. A singleton allows either orientation provisionally. Foreground is every other nonzero cell, preserving its original color. It must be nonempty and strictly on one side of the marker line.",
+  "geometry": "Reflect foreground across the half-cell boundary between the marker line and its foreground side: doubled axis = 2*marker-coordinate + side, where side is -1 for foreground above/left and +1 for below/right. Require every reflected cell in bounds and every marker cell covered by reflected foreground. No clipping. The output starts filled with the learned fill color, then writes original and reflected foreground. Source coordinates, axis, orientation and foreground colors are inferred from each input, not saved in learned parameters.",
+  "ambiguity": "Enumerate both feasible line orientations using input-only checks. All valid reconstructions must agree; no geometry or any disagreement refuses. Retain all marker/fill programs matching supplied demonstrations. Every retained program must produce and agree on a new input. Incomplete enumeration refuses rather than accepting a partial search.",
+  "evaluation": "Full-demo fits and every omitted-demo fold on all 90 tasks, using the frozen reusable evaluator. Omitted targets are not supplied to fitting or inference. For full fits, conditionally compare the current frozen catalog on the same visible pairs. Save axis/side/marker coordinates and literal original-to-reflected color writes for every valid reconstruction.",
+  "implementation_reuse": {
+    "path": "research_gym/scripts/arc_object_count_bar_v0_1.py",
+    "sha256": "ca0e5fabe790bb07f6736021f5e2682ae4576e6f93cddf82c1e34490b9a120b8"
+  },
+  "outputs": {
+    "result": "experiments/arc_marker_axis_reflection_v0_1/result.json"
+  },
+  "decision": "Retain teacher candidates only when all omitted-demo folds pass. Preserve negative results and require a new registration for changes.",
+  "boundaries": [
+    "No official question inputs or held answers; no calibration/grouped-holdout fitting or tuning.",
+    "Symbolic operator induction and execution; no new neural optimizer or claim of learned spatial program discovery.",
+    "Do not alter frozen existing modules or the active nine-run training comparison.",
+    "No post-result changes to grammar, budgets or selection.",
+    "Not an official score or all-29-task mastery claim."
+  ]
+}
