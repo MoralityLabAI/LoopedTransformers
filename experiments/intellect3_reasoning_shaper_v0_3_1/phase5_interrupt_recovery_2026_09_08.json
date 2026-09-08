@@ -1,0 +1,50 @@
+{
+  "schema": "intellect3-phase5-interruption-recovery-v0.1",
+  "status": "validated_before_relaunch",
+  "verification_date": "2026-09-08",
+  "worktree": "C:/projects/LoopedTransformers/tmp/phase5-frozen-closeout",
+  "interrupted_run": {
+    "ordinal": 5,
+    "policy": "single_visit",
+    "seed": 263,
+    "completed_metrics": false,
+    "deterministic_metrics": false,
+    "checkpoint": false,
+    "receipt": false
+  },
+  "evidence": "Previous supervisor/trainer PIDs are absent; elevated Win32_Process inspection found no matching supervisor, affine process or counterfactual trainer. The previous unified affine process handle is also unavailable. Cause of interruption is unknown; no reboot or failure cause is inferred.",
+  "preserved_logs": [
+    {
+      "original": "experiments/intellect3_reasoning_shaper_v0_3_1/phase5_matched_single_visit_seed263_stdout.log",
+      "archived": "experiments/intellect3_reasoning_shaper_v0_3_1/interrupted_attempts/single_visit_seed263_attempt1_20260908/stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original": "experiments/intellect3_reasoning_shaper_v0_3_1/phase5_matched_single_visit_seed263_stderr.log",
+      "archived": "experiments/intellect3_reasoning_shaper_v0_3_1/interrupted_attempts/single_visit_seed263_attempt1_20260908/stderr.log",
+      "bytes": 334,
+      "sha256": "5e1ba61a13f149bfb01da54f4fb45cda80c580e2d40117543cd94a545c3a64d7"
+    }
+  ],
+  "validated_completed_ordinals": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "pending_ordinals": [
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "frozen_snapshot": {
+    "entries": 378,
+    "sha256": "ca172646109da93720453f12833140eaf8d9db774ca4e80d5224f6ab6f81b695",
+    "unchanged": true
+  },
+  "resume_policy": "Preserve both interrupted logs by moving them to the recorded archive, commit this evidence, validate the unchanged supervisor preflight and tests, then relaunch the same supervisor. Run 5 has no resumable checkpoint, so its incomplete attempt must start again from its registered seed. Never rerun the four completed runs. No source, config, data, seed, epoch, optimizer or validation changes.",
+  "launch_status": "This receipt records evidence and planned relaunch, not liveness. Confirm the new process and logs separately."
+}
