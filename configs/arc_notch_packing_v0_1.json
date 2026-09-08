@@ -1,0 +1,44 @@
+{
+  "schema": "arc-notch-packing-v0.1",
+  "status": "registered_before_implementation_and_execution",
+  "prior_registration": "configs/arc_visible_composition_v0_1.json",
+  "prior_registration_sha256": "b299eda8edc324f2b61dfd94dfa177077c40e9c43728c3317c4c3cb17b12b818",
+  "source_root": "C:/projects/LoopedTransformers",
+  "selection": "Same 90 original non-augmented fit REFUSE tasks intersected with frozen failures; all selected tasks stay in denominator.",
+  "training_exposure": "Adaptive fit-only development informed by both visible source-2454 demonstrations inspected before registration. Not pristine held-out evidence.",
+  "grammar": {
+    "background": 0,
+    "maximum_pieces": 8,
+    "maximum_piece_area": 64,
+    "maximum_holes": 128,
+    "maximum_placement_attempts_per_piece": 900,
+    "maximum_search_nodes": 100000,
+    "maximum_program_attempts": 648,
+    "transformations": [
+      "translation_only"
+    ]
+  },
+  "representation": "Each program specifies distinct nonzero host and piece colors and one nonzero placed-ink color. Input nonzero colors must be exactly host and piece. All host-colored cells must be one four-connected component covering at least one complete canvas edge. Its tight bounding box defines holes: all zero cells inside that box, at least one. Piece-colored four-connected components must lie entirely outside the host box and obey the registered size/count bounds.",
+  "placements": "Enumerate every in-canvas translation of each piece's original oriented mask, in row-major top-left order. A candidate must avoid host cells and cover at least one host-box hole. All original pieces are removed before placement; their original cells are not obstacles. Pieces may extend outside the host bounding box but not outside the canvas. No rotations, reflections, scaling or clipping.",
+  "search": "Deterministic DFS over remaining piece identities, occupied destination cells and covered holes. Choose the piece with fewest currently collision-free candidates, ties by original component order. Prune if any remaining piece has no legal candidate or if the union of remaining candidate hole coverage cannot cover uncovered holes. Use every piece exactly once with disjoint destinations; cover all host holes. Count every entered DFS node against the frozen budget.",
+  "consensus": "Enumerate complete assignments until search finishes or two distinct output footprints prove ambiguity. Different assignments with the same occupied footprint may agree and remain valid. A search/candidate budget exhausted after finding a solution still refuses; no partial result is accepted. All complete output footprints must agree before inference succeeds.",
+  "program_learning": "Host/piece roles come from the sorted intersection of nonzero input palettes of supplied training pairs; placed-ink candidates come from their sorted union of nonzero output palettes. Enumerate distinct ordered role pairs and ink colors, retaining all exact programs. No host positions, holes, piece shapes, translations or target grids in learned parameters. Any unresolved search/candidate budget encountered during fitting refuses the whole family rather than discarding that interpretation.",
+  "output": "Start a zero canvas, copy host cells unchanged, then render every placed piece in the learned placed-ink color. Retain all fitting programs; every retained program must produce and agree at query time.",
+  "evaluation": "Full-demo fits and all omitted-demo folds on all 90 tasks. Fit remaining pairs, infer from omitted input, then score. Conditionally compare the frozen current catalog on full fits. Record input-only geometry/search diagnostics for full and omitted fits, including negative and budget outcomes.",
+  "certificates": "Save canonical original-piece identities, translations, destination cells, hole coverage, search counters and observed solution counts. An independent placement-certificate replay checks shapes, bounds, no overlap, use-once and hole coverage without rerunning search. It verifies one placement, not exhaustiveness; deterministic full rerun separately checks the search result.",
+  "implementation_reuse": {
+    "path": "research_gym/scripts/arc_object_count_bar_v0_1.py",
+    "sha256": "ca0e5fabe790bb07f6736021f5e2682ae4576e6f93cddf82c1e34490b9a120b8"
+  },
+  "outputs": {
+    "result": "experiments/arc_notch_packing_v0_1/result.json"
+  },
+  "decision": "Retain teacher candidates only when all omitted-demo folds pass. Preserve negative results, ambiguous witnesses and budget failures. Changes require new registration.",
+  "boundaries": [
+    "No official question inputs or held answers; no calibration/grouped-holdout fitting or tuning.",
+    "Symbolic placement search and teacher traces, not new neural training or learned program discovery.",
+    "All prior modules and the active frozen training comparison remain unchanged.",
+    "No post-result changes to grammar, caps or selection.",
+    "Not an official score or all-29-task mastery claim."
+  ]
+}
