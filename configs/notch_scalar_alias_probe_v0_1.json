@@ -1,0 +1,69 @@
+{
+  "schema": "notch-scalar-alias-probe-v0.1",
+  "status": "registered_before_implementation_extraction_and_evaluation",
+  "components": {
+    "controller_config": {
+      "path": "configs/relational_notch_controller_v0_1.json",
+      "sha256": "2daf6fba1a4b77aa326df6e8e2a36f43ad121804fc35004f15151c9c81290a9a"
+    },
+    "controller_source": {
+      "path": "research_gym/scripts/relational_notch_controller_v0_1.py",
+      "sha256": "5b96f4ca9093d3c30e00bfd75565bae2bd02a762fdf7f1985e509a389d9d727e"
+    },
+    "graph_source": {
+      "path": "research_gym/scripts/relational_notch_graph_v0_1.py",
+      "sha256": "4e144a6f115ba25b6a285a3b559833da6864b41db5a9d9d51ddaf7f02fba7b32"
+    },
+    "controller_result": {
+      "path": "experiments/relational_notch_controller_v0_1/matched_result.json",
+      "sha256": "50448f7a3dbe4658d7e58320ca4483619bb444ec7023ab08dce66b6470bf91f7"
+    },
+    "parent_corpus": {
+      "path": "experiments/learned_notch_controller_v0_2/corpus.json",
+      "sha256": "296e5575ffe3d6b4e8dd29d40fa1c305958787622d465849c0b9aed9f1edaf93"
+    }
+  },
+  "policies": [
+    "tied_graph",
+    "single_visit_graph",
+    "relation_masked_graph"
+  ],
+  "seeds": [
+    457,
+    463,
+    479
+  ],
+  "scope": "Use only the frozen72 synthetic problems and428 residual states (190 train,142 test,96 extrapolation). This is an action-discrimination diagnostic on existing residual states, not new independent puzzles or additional task coverage. No new grid generation or optimizer steps.",
+  "selection": "For each state encode the unchanged graph, group candidates of its current MRV piece by exact equality of all eight float32 node features, and inspect the frozen labels. For each group containing both feasible and infeasible actions, retain one pair: smallest original positive candidate index and smallest original negative candidate index. Keep all conflicting groups up to a global4096-pair safety cap; if exceeded fail preparation rather than truncate. Selection never uses checkpoint scores.",
+  "references": {
+    "original_oracle_budget_per_case": 100000,
+    "independent_fixed_order_budget_per_case": 100000,
+    "maximum_pairs": 4096,
+    "method": "Recompute every frozen action label with the original Oracle and an independent memoized depth-first enumerator that always takes the first remaining piece, directly scans candidate masks, and never calls the original legal-state/Oracle helper. Both must agree with every frozen label. Budget exhaustion is not unsatisfiability and fails preparation.",
+    "certificates": "For each selected positive action save a complete residual assignment starting with that action. Independently verify exactly one candidate for each remaining piece, no overlap with occupied cells or other destinations, and coverage of every hole. Recompute the negative's exhaustive infeasibility in preparation replay. These are residual-CSP certificates, not claims of a new complete-grid task."
+  },
+  "proof": "Swap the paired candidate nodes while consistently permuting rows and columns of the graph. The full feature tensor must be bit-identical under the swap, while the typed-edge matrix must differ. This proves the coordinate-free edge-masked neural input cannot identify which paired action is feasible. It does not exclude usefulness of executor candidate-order tie breaking.",
+  "evaluation": {
+    "tolerance": 0.0001,
+    "method": "For every frozen checkpoint compute scores on each selected state graph without Oracle calls during scoring. Report positive-minus-negative margin for every certified pair: correct if>tolerance, tied if absolute margin<=tolerance, wrong otherwise. Separately report whether both endpoint threshold labels are correct under the unchanged zero-logit threshold.",
+    "decision_probe": "Also score each unique selected residual state using the original MRV candidate set and zero-logit refusal. Record feasibility of the literal max-logit action with forward versus reversed candidate-list tie order, reusing identical frozen logits for both. This is a local decoder tie-order diagnostic, not an altered runtime or whole-case rollout. Score feasibility only from the precomputed certified labels.",
+    "report": "Report every seed, split and state count, all margins and ties, checkpoint hashes, and forward/reverse chosen actions. Evaluate all nine models regardless of intermediate results; no threshold tuning, seed selection or training.",
+    "interpretation": "Pair ranking and local action choice do not imply complete-puzzle or environment mastery. Existing ARC/promotion gates remain unchanged. Comparisons are descriptive on reused adaptive states."
+  },
+  "preparation_gates": {
+    "at_least_one_certified_pair": true,
+    "all_frozen_labels_match_both_references": true,
+    "all_selected_pairs_feature_identical_edge_distinct": true,
+    "no_budget_failures": true,
+    "exact_state_and_case_counts": true
+  },
+  "outputs": {
+    "directory": "experiments/notch_scalar_alias_probe_v0_1"
+  },
+  "boundaries": [
+    "No official questions, held answers, protected evaluation, calibration or grouped-holdout fitting.",
+    "Do not edit parent models, corpus, graph encoding, thresholds, hybrid modules, or the active frozen v0.3.1 worktree.",
+    "Freeze source and extracted corpus before model evaluation. Preserve construction or reference failures without revising this protocol after outcomes.",
+    "No claim of implementing the unavailable256-bit codec or mastering Intellect-3."
+  ]
+}
