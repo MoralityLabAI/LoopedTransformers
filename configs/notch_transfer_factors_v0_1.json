@@ -1,0 +1,87 @@
+{
+  "schema": "notch-transfer-factors-v0.1",
+  "status": "registered_before_generation_implementation_and_evaluation",
+  "components": {
+    "controller_config": {
+      "path": "configs/learned_notch_controller_v0_2.json",
+      "sha256": "c32c7cfa4db50ef9f38f5ed2ac22b3f0b438b87c2235cb85685a982b674fdab5"
+    },
+    "controller_source": {
+      "path": "research_gym/scripts/learned_notch_controller_v0_2.py",
+      "sha256": "c02ca4168b40a1cd0bc78fca0d378def4fb310a32b847b712265904752c84cff"
+    },
+    "controller_corpus": {
+      "path": "experiments/learned_notch_controller_v0_2/corpus.json",
+      "sha256": "296e5575ffe3d6b4e8dd29d40fa1c305958787622d465849c0b9aed9f1edaf93"
+    },
+    "controller_result": {
+      "path": "experiments/learned_notch_controller_v0_2/matched_result.json",
+      "sha256": "b240fd7806425861a9558d0130d246cf43c8a16e7f3c99da4ef64127894d2029"
+    }
+  },
+  "policies": [
+    "tied_transformer",
+    "single_visit",
+    "pooled_mlp"
+  ],
+  "seeds": [
+    457,
+    463,
+    479
+  ],
+  "native_orientation": {
+    "cases": 288,
+    "rule": "For each of the72 frozen synthetic cases, undo its recorded quarter turns, then emit all four absolute clockwise orientations0/1/2/3. Preserve all colors, shapes and geometry up to rigid rotation. Record original orientation as paired reference. Recomputed row-major piece identities and exact MRV order remain consequences of the unchanged parser."
+  },
+  "native_depth": {
+    "cases": 216,
+    "depths": [
+      3,
+      4,
+      5
+    ],
+    "rule": "For each frozen case undo its recorded rotation. Preserve source-piece cells and target placed-piece cells. Rebuild a top host of depth3/4/5 spanning the unchanged canvas width, making holes wherever target ink intersects the host; put original source pieces back unchanged. Target is host plus original placed ink. Reapply original rotation. Depth4 must reproduce frozen input and target exactly."
+  },
+  "shape_count": {
+    "cases": 96,
+    "seed": 20261008,
+    "replicates": 8,
+    "shape_pools": [
+      "train",
+      "test",
+      "extrapolation"
+    ],
+    "piece_counts": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "canvas": [
+      18,
+      26
+    ],
+    "host_depth": 4,
+    "orientation": 0,
+    "rule": "Use frozen skyline library. For each of five positions choose(width,height) from sorted intersection of dimensions present in all three pools, then sample one shape per pool with those same dimensions. One replicate shares dimensions, colors and a source-slot permutation across pools/counts. Destination piece i has top-left(1,1+5*i); its source top-left is(10,1+5*source_slot[i]). Include prefix pieces0..count-1 without moving existing pieces or changing the canvas. Slots need not be contiguous. Colors are three distinct1..9 values. No solver/model filtering.",
+    "limits": "Shape-pool is a canonical hash assignment, not a claim every train-pool shape was previously sampled. Record membership in actually observed training shape groups. This new fixed layout differs from parent layouts; native probes anchor interpretation. Shape comparisons match bounding dimensions, not area or skyline detail."
+  },
+  "preparation": {
+    "expected_cases": 600,
+    "reference_solver_node_budget": 100000,
+    "rule": "Verify each generated target via an independently replayed use-once placement certificate before model evaluation. Run unchanged MRV feasibility search as a separate reference and preserve budgets/failures. No case may be filtered from denominators; generation/certificate inconsistency blocks evaluation with a saved failure receipt. Save compact JSONL corpus and preparation provenance."
+  },
+  "runtime": "Load all nine frozen v0.2 checkpoints and replay their saved results. Reuse exact input encoding, role inputs, candidate caps, MRV selection, own-state neural rollout and zero-logit refusal. No normalization wrapper, new features, retraining, teacher correction, search fallback or oracle-based selection at runtime.",
+  "evaluation": "Evaluate every checkpoint on all600 probes. Save literal predictions, refusal reasons and decisions. Native orientation at original pose and native depth4 must exactly reproduce saved parent rollout predictions/reasons/decisions/certificates. Report valid-placement and exact-target accuracy separately. Group summaries by native split/orientation, native split/depth, and shape-pool/count. Pair each orientation with original pose, depth3/5 with depth4, each count with count2 within replicate/pool, and test/extrapolation pool with train pool within replicate/count. Report both losses and gains. Deterministic cell and aggregate replay required.",
+  "decision": "Descriptive failure localization only. No promotion, threshold tuning, new official score or causal attribution to a single factor from unconditional marginal summaries. Compare paired controlled variants and retain denominator/identity checks.",
+  "boundaries": [
+    "Synthetic diagnostics only; no new official ARC inputs/answers or protected evaluation access.",
+    "Prior train/test/extrapolation groups are adaptively reused; no fresh holdout claim.",
+    "Keep all controllers, training data, hybrid modules and active frozen v0.3.1 worktree unchanged.",
+    "Zero optimizer steps. Full environment mastery remains unverified."
+  ],
+  "outputs": {
+    "directory": "experiments/notch_transfer_factors_v0_1"
+  }
+}
+
