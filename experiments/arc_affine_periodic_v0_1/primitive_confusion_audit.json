@@ -1,0 +1,86 @@
+{
+  "schema": "arc-affine-consensus-confusion-audit-v0.1",
+  "status": "complete",
+  "purpose": "Post-hoc diagnostic of class imbalance; does not change registered gates, models, grammar or selection.",
+  "affine_config_sha256": "41ac880628b8822fbaabd1e66d572057776eb305ddf1e12d2001f63f7e7bc58b",
+  "affine_source_sha256": "6db1041b0c7f62967573b2d035dad27fdb95aa0e69eb84726d3d62b05fa9cb6b",
+  "neural_table_aggregate_sha256": "e321ab7678d03cb9689d1aac881fa848ec27b9ab590dc9556436ee57d6705128",
+  "cases": 1130,
+  "positive_cases": 40,
+  "negative_cases": 1090,
+  "method": "All color sequences of lengths 1,2,3 over 0..9; ten constant length-900 sequences and ten with the last color advanced modulo 10. Predict with each frozen neural table before exact reference comparison.",
+  "confusion": [
+    {
+      "policy": "typed_cell",
+      "seed": 307,
+      "true_positive": 40,
+      "true_negative": 1090,
+      "false_positive": 0,
+      "false_negative": 0
+    },
+    {
+      "policy": "typed_cell",
+      "seed": 331,
+      "true_positive": 40,
+      "true_negative": 1090,
+      "false_positive": 0,
+      "false_negative": 0
+    },
+    {
+      "policy": "typed_cell",
+      "seed": 353,
+      "true_positive": 40,
+      "true_negative": 1090,
+      "false_positive": 0,
+      "false_negative": 0
+    },
+    {
+      "policy": "state_masked",
+      "seed": 307,
+      "true_positive": 10,
+      "true_negative": 1090,
+      "false_positive": 0,
+      "false_negative": 30
+    },
+    {
+      "policy": "state_masked",
+      "seed": 331,
+      "true_positive": 40,
+      "true_negative": 0,
+      "false_positive": 1090,
+      "false_negative": 0
+    },
+    {
+      "policy": "state_masked",
+      "seed": 353,
+      "true_positive": 40,
+      "true_negative": 0,
+      "false_positive": 1090,
+      "false_negative": 0
+    },
+    {
+      "policy": "instruction_masked",
+      "seed": 307,
+      "true_positive": 10,
+      "true_negative": 1090,
+      "false_positive": 0,
+      "false_negative": 30
+    },
+    {
+      "policy": "instruction_masked",
+      "seed": 331,
+      "true_positive": 10,
+      "true_negative": 1090,
+      "false_positive": 0,
+      "false_negative": 30
+    },
+    {
+      "policy": "instruction_masked",
+      "seed": 353,
+      "true_positive": 10,
+      "true_negative": 1090,
+      "false_positive": 0,
+      "false_negative": 30
+    }
+  ]
+}
