@@ -1,0 +1,54 @@
+{
+  "schema": "arc-hybrid-module-set-v0.8",
+  "status": "registered_before_integration_evaluation",
+  "components": {
+    "base_config": {
+      "path": "configs/arc_hybrid_module_set_v0_7.json",
+      "sha256": "63a503b8fa604c5e377aa28c73524dc3fedbf6458168ee11570f7c38de810ae0"
+    },
+    "base_source": {
+      "path": "research_gym/scripts/arc_hybrid_module_set_v0_7.py",
+      "sha256": "ad9f40ea2836ce525963aa074e88e94196e61b61fc180c34ddb22fbe08b2e850"
+    },
+    "base_result": {
+      "path": "experiments/arc_hybrid_module_set_v0_7/result.json",
+      "sha256": "85e76ac80733a0140996be6d6f7b3a8795fb96d442f0fe9f3a9ea810a1ab346d"
+    },
+    "operator_config": {
+      "path": "configs/arc_notch_packing_v0_1.json",
+      "sha256": "9eb5e29ffc5836eb8aa16d9cf2b9778019ea9fe7a2f6c8349eaef8767c6af468"
+    },
+    "operator_source": {
+      "path": "research_gym/scripts/arc_notch_packing_v0_1.py",
+      "sha256": "d24154c00ce0041e77614fd4da5a6b843652b5a420271d19a75b6fb64bc8a0af"
+    },
+    "operator_result": {
+      "path": "experiments/arc_notch_packing_v0_1/result.json",
+      "sha256": "f16e5c134f7e997fa71aadbdfb7fe63142800aed7842e74c66d922e0fff376c6"
+    },
+    "operator_base_source": {
+      "path": "research_gym/scripts/arc_object_count_bar_v0_1.py",
+      "sha256": "ca0e5fabe790bb07f6736021f5e2682ae4576e6f93cddf82c1e34490b9a120b8"
+    }
+  },
+  "selection": "Same 90 original fit REFUSE tasks and sealed-evaluation boundaries.",
+  "fit": "Use unchanged v0.7 fitting, then add all exact notch-packing programs from supplied demonstrations. Any incomplete placement search refuses the new family; do not keep a partial rule.",
+  "predict": "Every retained old and new family must produce and agree. Any refusal, disagreement or unknown family refuses the joint result. Never choose using a query target.",
+  "evaluation": "Run full-demo and all omitted-demo folds with the inherited evaluator. Compare all accepted source identities with frozen v0.7 and report additions and losses.",
+  "gates": [
+    "Preserve all eight v0.7 accepted fits.",
+    "Keep both trained cells, prediction tables and existing module sources unchanged.",
+    "Keep omitted targets isolated from fitting and inference."
+  ],
+  "outputs": {
+    "result": "experiments/arc_hybrid_module_set_v0_8/result.json"
+  },
+  "boundaries": [
+    "Notch packing is a symbolic placement teacher, not neural optimization or learned search.",
+    "The hybrid mixes learned semantic cells, exact control and symbolic families.",
+    "Adaptively inspected fit data, not pristine held-out evidence.",
+    "No official question inputs or held answers accessed.",
+    "Not an official score or all-29-task mastery claim."
+  ]
+}
+
