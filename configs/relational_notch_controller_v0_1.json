@@ -1,0 +1,116 @@
+{
+  "schema": "relational-notch-controller-v0.1",
+  "status": "registered_before_implementation_preparation_and_training",
+  "components": {
+    "parent_config": {
+      "path": "configs/learned_notch_controller_v0_2.json",
+      "sha256": "c32c7cfa4db50ef9f38f5ed2ac22b3f0b438b87c2235cb85685a982b674fdab5"
+    },
+    "parent_source": {
+      "path": "research_gym/scripts/learned_notch_controller_v0_2.py",
+      "sha256": "c02ca4168b40a1cd0bc78fca0d378def4fb310a32b847b712265904752c84cff"
+    },
+    "parent_corpus": {
+      "path": "experiments/learned_notch_controller_v0_2/corpus.json",
+      "sha256": "296e5575ffe3d6b4e8dd29d40fa1c305958787622d465849c0b9aed9f1edaf93"
+    },
+    "parent_result": {
+      "path": "experiments/learned_notch_controller_v0_2/matched_result.json",
+      "sha256": "b240fd7806425861a9558d0130d246cf43c8a16e7f3c99da4ef64127894d2029"
+    },
+    "probe_config": {
+      "path": "configs/notch_transfer_factors_v0_1.json",
+      "sha256": "482a315bc30c8e88ffe820c56f1f3ec091672e1af158863a0ec34f2bba6e94da"
+    },
+    "probe_source": {
+      "path": "research_gym/scripts/notch_transfer_factors_v0_1.py",
+      "sha256": "1ff2031698e438250fee7ba7e125671de4b1feabb5b700b0bd0c6b4bbb88e4ff"
+    },
+    "probe_corpus": {
+      "path": "experiments/notch_transfer_factors_v0_1/corpus.jsonl",
+      "sha256": "cb845ce23968ec8ed7cce7b3dead1a30d358eecb7cccd8634ab7ec511a80ff90"
+    },
+    "probe_result": {
+      "path": "experiments/notch_transfer_factors_v0_1/matched_result.json",
+      "sha256": "c5489708534ade7326955276e5b46fbf3091ad81549d4c532d30cab9c5f41280"
+    }
+  },
+  "policies": [
+    "tied_graph",
+    "single_visit_graph",
+    "relation_masked_graph"
+  ],
+  "seeds": [
+    457,
+    463,
+    479
+  ],
+  "data": "Reuse all72 parent problems and all428 sampled states without replacing or adding labels:190 train,142 test,96 extrapolation. Train only the original97 positive/1151 negative labels for current-MRV-piece candidates. No new feasible-state labels, targets, augmentation or test fitting.",
+  "graph": {
+    "maximum_candidates": 256,
+    "maximum_pieces": 8,
+    "maximum_holes": 128,
+    "maximum_nodes": 392,
+    "nodes": "All currently collision-free candidates of every remaining piece, then remaining pieces, then uncovered holes. Executor metadata retains original coordinates/indices for literal execution; no coordinates, colors, ordinal IDs, positional encodings or selected-piece flag enter the network.",
+    "features": "Eight floats: one-hot candidate/piece/hole type (3); area/64 for candidate or piece (0 for hole); own-piece candidate count/256 for candidate/piece or support-candidate count/256 for hole; newly covered holes/128 for candidate (0 otherwise); remaining piece count/8; uncovered hole count/128.",
+    "relations": {
+      "0": "none",
+      "1": "self",
+      "2": "candidate-own-piece membership, symmetric",
+      "3": "candidate-uncovered-hole coverage, symmetric",
+      "4": "distinct candidates for the same piece, regardless of overlap",
+      "5": "distinct candidates from different pieces whose destination footprints overlap"
+    },
+    "semantics": "Choose exactly one candidate per piece, cover every uncovered hole, and avoid conflicts. Candidate generation and legality remain exact. Independent graph-assignment tests compare these conditions with literal footprint constraints; they are not used to correct inference."
+  },
+  "architecture": {
+    "input_features": 8,
+    "d_model": 60,
+    "nhead": 4,
+    "dim_feedforward": 130,
+    "shared_loops": 2,
+    "dropout": 0,
+    "relation_types": 6,
+    "block": "Post-normalized residual attention and GELU feed-forward. QKV/out linear projections; add learned per-head relation bias to scaled attention logits, mask only padded keys. No positional information. Share one block across visits; linear scalar head per node.",
+    "controls": "single_visit_graph uses one visit with identical parameters. relation_masked_graph uses two visits but replaces every relation ID with0; all parameter tensors remain present. Scalar input features, legality and runtime are identical.",
+    "expected_parameters": 31295
+  },
+  "training": {
+    "epochs": 60,
+    "batch_size": 16,
+    "optimizer_updates": 720,
+    "learning_rate": 0.002,
+    "weight_decay": 0,
+    "positive_weight": 27.906976744186046,
+    "torch_threads": 1,
+    "optimizer": "AdamW",
+    "shuffle": "same seeded row permutation as v0.2",
+    "final_epoch_only": true,
+    "no_early_stopping": true
+  },
+  "runtime": "Compute logits for all graph nodes but select only candidates of the exact current MRV piece. Refuse when maximum logit<0; otherwise commit literal argmax placement, first candidate on ties, and rebuild from own state. Preserve old no-legal-piece and final-certificate refusal. No search, teacher correction, new semantic veto or backtracking at inference.",
+  "preparation": "Freeze encoder/model source and graph manifest. Require unchanged case/state/label hashes and caps. For all72 root problems compare graph features and relations under explicit node bijections for all three nonidentity rotations; test permuted and partial-state graphs as well. Metadata maps must preserve piece identity and literal coordinates without exposing them as inputs. Save failure receipt and do not train if preparation gates fail.",
+  "evaluation": "All nine final checkpoints: same synthetic raw confusion and own-state complete problems; trained graph-score rotation/permutation equivariance (FP32 tolerance1e-4); same600 frozen factor probes with paired summaries; same90-task fit-only ARC color-role fitting and omitted-input neural execution. Report valid versus exact outcomes separately. Reproduce all checkpoint outputs. Do not train on probes or ARC data.",
+  "comparison": "Compare paired outcomes against frozen v0.2 raw tied/single models and its factor results. Parameters approximately matched (graph31295 vs raw31249), training states/labels/updates fixed, not FLOPs or architecture internals. Within-graph policies are parameter-identical. All reused development/test/probe outcomes are adaptive, not fresh holdout evidence.",
+  "gates": {
+    "unchanged_training_states": 190,
+    "unchanged_positive_labels": 97,
+    "unchanged_negative_labels": 1151,
+    "root_rotation_graph_isomorphisms": 216,
+    "trained_score_equivariance_max_error": 0.0001,
+    "promotion": "Retain inherited requirements: every tied seed>=95% test,>=90% extrapolation, source2454 exact full fit/all folds, checkpoint replay exact. Passing these only nominates a module for separate ambiguity/compatibility audit, not automatic integration or environment mastery.",
+    "representation_effect": "Report tied graph versus tied raw on paired synthetic and factor outcomes.",
+    "relation_effect": "Require tied_graph combined test/extrapolation mean at least5 percentage points above relation_masked_graph to claim this registered relational benefit.",
+    "loop_effect": "Require tied_graph combined test/extrapolation mean at least5 percentage points above single_visit_graph to claim this registered loop benefit."
+  },
+  "outputs": {
+    "directory": "experiments/relational_notch_controller_v0_1"
+  },
+  "boundaries": [
+    "No official question inputs, held answers, protected evaluation or calibration/grouped-holdout fitting/tuning.",
+    "Preserve all parent models/data/protocols and active frozen v0.3.1 worktree.",
+    "Complete all nine runs unchanged after preparation passes; preserve failures and do not tune thresholds or choose a seed.",
+    "No claim of implementing the unavailable256-bit codec or full Intellect-3 mastery."
+  ]
+}
+
