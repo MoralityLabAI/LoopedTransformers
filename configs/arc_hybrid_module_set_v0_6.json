@@ -1,0 +1,55 @@
+{
+  "schema": "arc-hybrid-module-set-v0.6",
+  "status": "registered_before_integration_evaluation",
+  "components": {
+    "base_config": {
+      "path": "configs/arc_hybrid_module_set_v0_5.json",
+      "sha256": "f56ece3959309007fe8c9cb173362307ba2b33db3b5122e92d227e113e45a112"
+    },
+    "base_source": {
+      "path": "research_gym/scripts/arc_hybrid_module_set_v0_5.py",
+      "sha256": "0565053ab85cdde9f21f64ea89348a884476e610a395221c1179ac4d8a2a0d54"
+    },
+    "base_result": {
+      "path": "experiments/arc_hybrid_module_set_v0_5/result.json",
+      "sha256": "10701cea6fb0ec798be4c98ea5932b1ed0a09430553686a60b206f33b1d11b17"
+    },
+    "affine_config": {
+      "path": "configs/arc_affine_periodic_v0_1.json",
+      "sha256": "41ac880628b8822fbaabd1e66d572057776eb305ddf1e12d2001f63f7e7bc58b"
+    },
+    "affine_source": {
+      "path": "research_gym/scripts/arc_affine_periodic_v0_1.py",
+      "sha256": "6db1041b0c7f62967573b2d035dad27fdb95aa0e69eb84726d3d62b05fa9cb6b"
+    },
+    "affine_typed_result": {
+      "path": "experiments/arc_affine_periodic_v0_1/typed_cell_seed307.json",
+      "sha256": "c424a169ec697108b8e475e87a88d0503ab19ac10ccb5b758b6115ec35885210"
+    },
+    "affine_aggregate": {
+      "path": "experiments/arc_affine_periodic_v0_1/matched_result.json",
+      "sha256": "ef5b967d508a46f26df5aed16ce341fd2676753d122af0353b278ed9099ca93e"
+    }
+  },
+  "shared_stateful_table_sha256": "a2790d7f270ebd547628014e0d1003295b85963c281a6d2a3c6977fa6ed846f1",
+  "ownership": "Use the existing v0.5 typed-cell seed307 runtime object for both relational and affine consistency execution. No additional trained model, new optimizer steps, or symbolic affine fallback.",
+  "selection": "Same 90 original fit REFUSE tasks, full-demo and all omitted-demo folds; preserve denominator and protected-evaluation boundaries.",
+  "fit": "Keep unchanged v0.5 fitting, then add every affine mask/direction rule learned with neural group-consistency predictions.",
+  "predict": "Every retained family must produce a grid and agree; any refusal, disagreement or unknown family refuses the combined result.",
+  "evaluation": "Run the inherited evaluator and compare all accepted source identities against frozen v0.5. Report losses and additions without changing the grammar or relaxing refusal policies.",
+  "gates": [
+    "All ten affine runs passed their registered aggregate gates.",
+    "Preserve all six v0.5 accepted fit tasks.",
+    "Affine and relational modules share the same frozen learned runtime.",
+    "No symbolic affine correction or fallback; no new optimizer steps."
+  ],
+  "outputs": {
+    "result": "experiments/arc_hybrid_module_set_v0_6/result.json"
+  },
+  "boundaries": [
+    "Two learned semantic cells with exact control and remaining symbolic families; not end-to-end program discovery.",
+    "Adaptively inspected fit data, not pristine held-out evidence.",
+    "No official question inputs or held answers accessed.",
+    "Neither an official score nor full environment mastery is established."
+  ]
+}
