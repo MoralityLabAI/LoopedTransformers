@@ -159,7 +159,26 @@ class ScalarAliasTests(unittest.TestCase):
                 subject.evaluate(subject.graph.Controller(self.cfg,"tied_graph"),self.cfg,
                                  self.probs,extracted,0.0001)
 
+    def test_preserved_empty_extraction_replays_and_blocks_model_evaluation(self):
+        reg,cfg,tc,corpus,probs = subject.context()
+        root = Path(reg["outputs"]["directory"])
+        receipt = json.loads((root/"preparation.json").read_text())
+        saved = json.loads((root/"corpus.json").read_text())
+        actual,audit = subject.extract(reg,cfg,corpus,probs)
+        self.assertEqual(actual,saved)
+        for key,value in json.loads(json.dumps(audit)).items():
+            self.assertEqual(receipt[key],value)
+        self.assertEqual(receipt["registration_sha256"],subject.teacher.base.sha(subject.CONFIG))
+        self.assertEqual(receipt["source_sha256"],subject.teacher.base.sha(Path(subject.__file__)))
+        self.assertEqual(receipt["corpus_sha256"],subject.teacher.base.sha(root/"corpus.json"))
+        self.assertEqual(receipt["status"],"failed")
+        self.assertEqual(receipt["pair_count"],0)
+        self.assertFalse(receipt["failures"])
+        self.assertEqual(sum(r["actions"] for r in receipt["statistics"].values()),3329)
+        with patch.object(subject.graph,"Controller",side_effect=AssertionError("Failed gate must block model")):
+            with self.assertRaisesRegex(RuntimeError,"Preparation/source/corpus gate"):
+                subject.run("tied_graph",457)
+
 
 if __name__=="__main__":
     unittest.main()
-
