@@ -127,7 +127,19 @@ class FactorTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError,"Frozen controller"):
                 subject.context()
 
+    def test_saved_corpus_and_target_certificates_replay(self):
+        reg,config,tc,parent,cases,receipt = subject.prepared()
+        self.assertEqual(cases,self.cases)
+        references = {r["id"]:r for r in receipt["references"]}
+        self.assertEqual(len(references),600)
+        self.assertEqual(receipt["identity_controls"],144)
+        self.assertEqual(receipt["reference_budget_failures"],0)
+        for case in cases:
+            prob = subject.base.problem(case["input"],case["program"],tc)
+            self.assertEqual(subject.target_certificate(case,prob,tc),
+                             references[case["id"]]["target_certificate"])
+            self.assertEqual(references[case["id"]]["reference"]["status"],"valid")
+
 
 if __name__=="__main__":
     unittest.main()
-
