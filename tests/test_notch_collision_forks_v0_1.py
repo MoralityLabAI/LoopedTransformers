@@ -109,7 +109,55 @@ class CollisionForkTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError,"Frozen component"):
                 subject.context()
 
+    def test_saved_corpus_and_receipt_replay_from_fixed_generator(self):
+        reg,cfg,tc,corpus,receipt = subject.prepared()
+        generated,audit = subject.preparation_data(reg,cfg,tc,self.old)
+        self.assertEqual(generated,corpus)
+        for key,value in audit.items():
+            self.assertEqual(receipt[key],value)
+        self.assertEqual(receipt["status"],"passed")
+        self.assertEqual(receipt["opposing_pairs"],92)
+        self.assertEqual(receipt["parent_shape_group_overlap"],[])
+
+    def test_all_saved_model_outcomes_have_valid_accounting_and_certificates(self):
+        reg,cfg,tc,corpus,receipt = subject.prepared()
+        cases = {c["id"]:c for c in corpus["cases"]}
+        roots = {r["id"]:r for r in corpus["roots"]}
+        frozen = json.loads(Path(reg["components"]["controller_result"]["path"]).read_text())
+        checkpoints = {(r["policy"],r["seed"]):r["replay"]["checkpoint_sha256"] for r in frozen["results"]}
+        for policy in reg["policies"]:
+            for seed in reg["seeds"]:
+                path,_ = subject.base.artifact_paths(reg,policy,seed)
+                saved = json.loads(path.read_text())
+                self.assertEqual(saved["optimizer_steps"],0)
+                self.assertEqual(saved["official_rows_evaluated"],0)
+                self.assertFalse(saved["protected_evaluation_accessed"])
+                self.assertEqual(saved["checkpoint_sha256"],checkpoints[policy,seed])
+                self.assertEqual(saved["corpus_sha256"],receipt["corpus_sha256"])
+                self.assertEqual(saved["registration_sha256"],subject.teacher.base.sha(subject.CONFIG))
+                rows = saved["result"]["records"]
+                self.assertEqual(len(rows),92)
+                self.assertEqual({r["id"] for r in rows},set(cases))
+                for row in rows:
+                    case = cases[row["id"]]
+                    self.assertEqual(row["valid"],row["prediction"] is not None)
+                    self.assertEqual(row["exact"],row["prediction"]==case["target"])
+                    if row["valid"]:
+                        self.assertTrue(subject.teacher.verify_certificate(
+                            case["input"],case["program"],row["prediction"],row["certificate"],tc))
+                    for pair in row["pair_scores"]:
+                        self.assertEqual(pair["margin"],pair["positive_logit"]-pair["negative_logit"])
+                        expected = ("correct" if pair["margin"]>0.0001 else
+                                    "wrong" if pair["margin"] < -0.0001 else "tied")
+                        self.assertEqual(pair["ranking"],expected)
+                        self.assertEqual(pair["both_endpoint_labels_correct"],
+                                         pair["positive_logit"]>=0 and pair["negative_logit"]<0)
+                    labels = dict(roots[row["id"]]["labels"])
+                    for direction in ("forward","reverse"):
+                        choice = row[direction]
+                        self.assertEqual(choice["feasible"],not choice["refused"] and bool(labels[choice["candidate"]]))
+                self.assertEqual(saved["result"]["summary"],subject.summary(rows))
+
 
 if __name__=="__main__":
     unittest.main()
-
