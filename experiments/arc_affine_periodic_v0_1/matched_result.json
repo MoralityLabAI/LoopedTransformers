@@ -1,0 +1,122 @@
+{
+  "artifacts": {
+    "instruction_masked_seed307.json": "aee1b214d9e0d7b164a7b8a0cf5f633e535bf28577534371c439329acef06ca5",
+    "instruction_masked_seed331.json": "6db3357a189c497c1012052fe6bc7611029df29caa3ef7301ba04c64dbd7c408",
+    "instruction_masked_seed353.json": "33b7119858b676638bd622adbd1c0757e3db77a5273dd759de6d902c593ca659",
+    "oracle_seed0.json": "fcd193a3e437870c623d47e7929797af83ebbd123487f5fe254609419201831e",
+    "state_masked_seed307.json": "84a343bccc667fd6ef710a7dfbc37f06b89dac2eb210bbade033ebde532acd6c",
+    "state_masked_seed331.json": "fd0d103ae47b54db2843eab013ccee906d0b6d5752ffe4f34373d98fb0d55ede",
+    "state_masked_seed353.json": "101e544433987b65267eb5deb5e45c5ca00762cfaee00931808e51494e1554f8",
+    "typed_cell_seed307.json": "c424a169ec697108b8e475e87a88d0503ab19ac10ccb5b758b6115ec35885210",
+    "typed_cell_seed331.json": "5824d68881a0524aa3eb72df4494ca8aa7232ccecab170e3109b79c90650064e",
+    "typed_cell_seed353.json": "43ef89408912399add735bb0c161d7db0fce5e9f3dec90bbeb0bbcbc3fce3cfd"
+  },
+  "boundaries": [
+    "No official question inputs or held answers; no calibration/grouped-holdout fitting or tuning.",
+    "Adaptively inspected fit data is not pristine held-out evidence.",
+    "Minimum support of one is a new registered assumption for this restricted phase grammar; previous two-dimensional periodic experiments are unchanged.",
+    "No new neural training; all local state transitions were exhaustively supervised previously.",
+    "Not program discovery, backend superiority, an official score or all-29-task mastery.",
+    "Keep existing modules and the active frozen comparison unchanged."
+  ],
+  "decision": "affine_periodic_transfer_supported",
+  "gates": {
+    "oracle_teacher_available": true,
+    "typed_advantage_over_best_control": true,
+    "typed_forced_error_propagates": true,
+    "typed_preserves_oracle": true,
+    "typed_primitive_exact": true
+  },
+  "registration_sha256": "41ac880628b8822fbaabd1e66d572057776eb305ddf1e12d2001f63f7e7bc58b",
+  "runs": 10,
+  "schema": "arc-affine-periodic-v0.1",
+  "status": "complete",
+  "summary": [
+    {
+      "accepted_source_indices": [
+        [
+          2453
+        ]
+      ],
+      "peak_rss_bytes": 217341952,
+      "policy": "oracle",
+      "primitive_exactness": 1.0,
+      "seed": 0
+    },
+    {
+      "accepted_source_indices": [
+        [
+          2453
+        ]
+      ],
+      "peak_rss_bytes": 302596096,
+      "policy": "typed_cell",
+      "primitive_exactness": 1.0,
+      "seed": 307
+    },
+    {
+      "accepted_source_indices": [
+        [
+          2453
+        ]
+      ],
+      "peak_rss_bytes": 302243840,
+      "policy": "typed_cell",
+      "primitive_exactness": 1.0,
+      "seed": 331
+    },
+    {
+      "accepted_source_indices": [
+        [
+          2453
+        ]
+      ],
+      "peak_rss_bytes": 303337472,
+      "policy": "typed_cell",
+      "primitive_exactness": 1.0,
+      "seed": 353
+    },
+    {
+      "accepted_source_indices": [],
+      "peak_rss_bytes": 296722432,
+      "policy": "state_masked",
+      "primitive_exactness": 0.9734513274336283,
+      "seed": 307
+    },
+    {
+      "accepted_source_indices": [],
+      "peak_rss_bytes": 319143936,
+      "policy": "state_masked",
+      "primitive_exactness": 0.035398230088495575,
+      "seed": 331
+    },
+    {
+      "accepted_source_indices": [],
+      "peak_rss_bytes": 317853696,
+      "policy": "state_masked",
+      "primitive_exactness": 0.035398230088495575,
+      "seed": 353
+    },
+    {
+      "accepted_source_indices": [],
+      "peak_rss_bytes": 295858176,
+      "policy": "instruction_masked",
+      "primitive_exactness": 0.9734513274336283,
+      "seed": 307
+    },
+    {
+      "accepted_source_indices": [],
+      "peak_rss_bytes": 296402944,
+      "policy": "instruction_masked",
+      "primitive_exactness": 0.9734513274336283,
+      "seed": 331
+    },
+    {
+      "accepted_source_indices": [],
+      "peak_rss_bytes": 294481920,
+      "policy": "instruction_masked",
+      "primitive_exactness": 0.9734513274336283,
+      "seed": 353
+    }
+  ]
+}
