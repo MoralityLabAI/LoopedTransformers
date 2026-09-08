@@ -1,0 +1,104 @@
+{
+  "schema": "notch-collision-forks-v0.1",
+  "status": "registered_before_generation_implementation_and_evaluation",
+  "components": {
+    "controller_config": {
+      "path": "configs/relational_notch_controller_v0_1.json",
+      "sha256": "2daf6fba1a4b77aa326df6e8e2a36f43ad121804fc35004f15151c9c81290a9a"
+    },
+    "controller_source": {
+      "path": "research_gym/scripts/relational_notch_controller_v0_1.py",
+      "sha256": "5b96f4ca9093d3c30e00bfd75565bae2bd02a762fdf7f1985e509a389d9d727e"
+    },
+    "graph_source": {
+      "path": "research_gym/scripts/relational_notch_graph_v0_1.py",
+      "sha256": "4e144a6f115ba25b6a285a3b559833da6864b41db5a9d9d51ddaf7f02fba7b32"
+    },
+    "controller_result": {
+      "path": "experiments/relational_notch_controller_v0_1/matched_result.json",
+      "sha256": "50448f7a3dbe4658d7e58320ca4483619bb444ec7023ab08dce66b6470bf91f7"
+    },
+    "parent_corpus": {
+      "path": "experiments/learned_notch_controller_v0_2/corpus.json",
+      "sha256": "296e5575ffe3d6b4e8dd29d40fa1c305958787622d465849c0b9aed9f1edaf93"
+    },
+    "alias_reference_source": {
+      "path": "research_gym/scripts/notch_scalar_alias_probe_v0_1.py",
+      "sha256": "3ee51b642496fb5066775be77e70b41b16bba7210cf307e6ffada539d58a592a"
+    },
+    "empty_alias_receipt": {
+      "path": "experiments/notch_scalar_alias_probe_v0_1/preparation.json",
+      "sha256": "4f773b47f4ed95a7ba01af37fefec006194fe6b7228eeed7b0f952a577cb3961"
+    }
+  },
+  "policies": [
+    "tied_graph",
+    "single_visit_graph",
+    "relation_masked_graph"
+  ],
+  "seeds": [
+    457,
+    463,
+    479
+  ],
+  "generator": {
+    "height": 18,
+    "width": 16,
+    "host_depth": 3,
+    "left_slot": 5,
+    "slot_spacings": [
+      2,
+      3,
+      4
+    ],
+    "tail_extensions": [
+      1,
+      2,
+      3
+    ],
+    "rotations": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "host_color": 2,
+    "piece_color": 5,
+    "placed_color": 1,
+    "shape": "Each piece has a three-cell vertical stem (r0,1,2;c0). A adds a rightward horizontal extension of a cells on row2; B adds a leftward extension of b cells on row2. The upper two stem cells fill a two-cell vertical notch, while the extensions lie below the host.",
+    "selection": "Enumerate a,b in1..3 and d in2..4, retaining exactly a+b>=d, before any model evaluation. This gives23 geometries, each rotated0/90/180/270 degrees:92 cases. No cases are discarded or adapted from model/reference outcomes.",
+    "input": "Fill rows0..2 with host2, remove cells rows1,2 at columns5 and5+d. Put A at source stem origin(10,2), B at(10,12), both piece5. Rotate the complete input grid for each pose.",
+    "target": "Remove source pieces; retain the host. Translate B to stem origin(1,5) and A to(1,5+d), paint them1. Their extensions point outward and do not collide. The swapped inward arrangement is designed to collide because a+b>=d.",
+    "scope": "One adaptively designed synthetic counterexample family, not92 independent reasoning domains or an official benchmark. No training/selection on these probes. Report any canonical-shape overlap with the parent corpus rather than claiming a new holdout."
+  },
+  "reference": {
+    "oracle_budget_per_case": 100000,
+    "fixed_order_budget_per_case": 100000,
+    "cartesian_assignment_budget_per_case": 100000,
+    "method": "Use original Oracle, independent fixed-order reference, and bounded exhaustive Cartesian enumeration of all root candidate assignments. Independently verify each valid full placement certificate and require all valid output footprints equal the constructed target. Budget exhaustion fails preparation.",
+    "aliases": "Recompute every root-MRV candidate label with both references and exhaustive valid assignments. Group chosen-piece candidates by identical eight scalar features. For each mixed-label group retain smallest feasible and smallest infeasible candidate index, with a positive witness and exact feature-identical/edge-distinct node-swap proof."
+  },
+  "gates": {
+    "expected_cases": 92,
+    "expected_geometries": 23,
+    "all_constructed_targets_certified": true,
+    "all_cases_unique_valid_footprint": true,
+    "at_least_one_opposing_feature_alias_per_case": true,
+    "no_reference_disagreements_or_budget_failures": true
+  },
+  "evaluation": {
+    "tolerance": 0.0001,
+    "scope": "All nine frozen graph controllers; zero optimizer steps. Score every alias pair (positive-minus-negative margin with fixed1e-4 correct/tied/wrong boundary, plus original zero-logit endpoint labels). Run unchanged full own-state literal graph rollout from each grid with the supplied color-role program. Independently check final certificates and exact target equality. Report all seeds and per-pose counts.",
+    "order_probe": "At the root, additionally reuse identical logits to select the max action with forward versus reversed candidate-list tie order. Score these local choices against precomputed labels; this is a diagnostic, not a changed runtime.",
+    "replay": "Freeze source and corpus before scoring. Replay all nine cells and the aggregate; retain every failure. No model, threshold, seed, input, target, or case selection changes after preparation."
+  },
+  "outputs": {
+    "directory": "experiments/notch_collision_forks_v0_1"
+  },
+  "boundaries": [
+    "Keep the failed scalar-alias extraction immutable; this is a separately registered construction.",
+    "No official questions, held answers, protected evaluation, calibration or grouped-holdout fitting.",
+    "No changes to the parent training corpus/models, verified hybrid, current promotion gates or active frozen v0.3.1 comparison.",
+    "These are diagnostic-only probes, not fitting data. No benchmark-mastery or loop-depth claim from this construction."
+  ]
+}
