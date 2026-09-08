@@ -1,0 +1,136 @@
+{
+  "schema": "relational_notch_interaction_training_v0.1",
+  "status": "registered_before_generation_implementation_preparation_or_training",
+  "components": {
+    "parent_config": {
+      "path": "configs/relational_notch_controller_v0_1.json",
+      "sha256": "2daf6fba1a4b77aa326df6e8e2a36f43ad121804fc35004f15151c9c81290a9a"
+    },
+    "parent_source": {
+      "path": "research_gym/scripts/relational_notch_controller_v0_1.py",
+      "sha256": "5b96f4ca9093d3c30e00bfd75565bae2bd02a762fdf7f1985e509a389d9d727e"
+    },
+    "graph_source": {
+      "path": "research_gym/scripts/relational_notch_graph_v0_1.py",
+      "sha256": "4e144a6f115ba25b6a285a3b559833da6864b41db5a9d9d51ddaf7f02fba7b32"
+    },
+    "parent_result": {
+      "path": "experiments/relational_notch_controller_v0_1/matched_result.json",
+      "sha256": "50448f7a3dbe4658d7e58320ca4483619bb444ec7023ab08dce66b6470bf91f7"
+    },
+    "collision_config": {
+      "path": "configs/notch_collision_forks_v0_1.json",
+      "sha256": "539a6aaabfc811cb22ce2f9eb28797e83f8f3c9d8889342f4356206ae3224931"
+    },
+    "collision_source": {
+      "path": "research_gym/scripts/notch_collision_forks_v0_1.py",
+      "sha256": "e4b44ded157d53567dfa2f779336c2311844b5196bb197c1d7e889689ae595bb"
+    },
+    "collision_corpus": {
+      "path": "experiments/notch_collision_forks_v0_1/corpus.json",
+      "sha256": "531b42f24d12173ffa24b17139269d77d5213eb0c86bc0a2dac4723b3745eb0f"
+    },
+    "collision_result": {
+      "path": "experiments/notch_collision_forks_v0_1/matched_result.json",
+      "sha256": "0833fe024da4548cea266994f4b7ffc5b6cb70a865d3062b0e6f545c77b536d5"
+    },
+    "alias_reference_source": {
+      "path": "research_gym/scripts/notch_scalar_alias_probe_v0_1.py",
+      "sha256": "3ee51b642496fb5066775be77e70b41b16bba7210cf307e6ffada539d58a592a"
+    }
+  },
+  "policies": [
+    "tied_graph",
+    "single_visit_graph",
+    "relation_masked_graph"
+  ],
+  "seeds": [
+    457,
+    463,
+    479
+  ],
+  "generator": {
+    "height": 20,
+    "width": 20,
+    "stem_heights": [
+      4,
+      5,
+      6
+    ],
+    "tail_extensions": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "slot_spacings": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "left_slot": 6,
+    "source_a": [
+      12,
+      2
+    ],
+    "source_b": [
+      12,
+      16
+    ],
+    "host_color": 2,
+    "piece_color": 5,
+    "placed_color": 1,
+    "construction": "Host fills rows0..h-1; identical vertical notches occupy rows1..h-1 at columns6 and6+d. Each piece has a stem of height h and a horizontal tail on its last row. A extends right by a cells, B left by b. Sources use the specified stem origins. Target puts B at(1,6), A at(1,6+d), pointing outward.",
+    "filter": "Enumerate h,a,b,d in the registered lists and keep max(a,b)<d<=a+b. Exclude any geometry whose A or B canonical shape group appears in the frozen92-grid collision diagnostic. This input-only shape exclusion must leave exactly50 geometries; fail rather than revise if it does not.",
+    "selection": "For each surviving geometry compute base.digest of the JSON object with keys stem_height,tail_a,tail_b,spacing. Pose is int(geometry_hash,16)%4 clockwise rotations. Sort by geometry_hash and take the first31 distinct geometries. Do not discard or replace any selected case based on reference outcomes or model predictions.",
+    "selected_cases": 31,
+    "expected_pool": 50,
+    "certification": "Use frozen collision certification helpers, original Oracle, independent fixed-order reference and exhaustive root Cartesian assignment enumeration. Require unique constructed target, an opposing root scalar-alias pair, and no reference/budget failures.",
+    "reference": {
+      "oracle_budget_per_case": 100000,
+      "fixed_order_budget_per_case": 100000,
+      "cartesian_assignment_budget_per_case": 100000
+    }
+  },
+  "training_data": {
+    "legacy": "Reproduce the96 canonical successful-path states on the32 original training cases from their frozen reference certificates. Retain those exact rows/labels at their original global training-row slots, plus the earliest non-path row. All97 retained rows must be byte-equivalent in JSON value.",
+    "replacement": "Replace the remaining93 original row slots, in ascending slot order, with the selected new cases in geometry-hash order. Each new case contributes three rows in order: root; after the canonical positive action in its first opposing alias pair; after that pair's canonical negative action. Compute every legal-action label with both original and independent references, and check against the exhaustive root assignment set. The positive successor must have a feasible action; the negative successor must still encode legally but have no feasible action.",
+    "budgets": "Exactly190 training rows:97 retained legacy and93 new (31 root,31 good-successor,31 bad-successor). Keep full successful paths for all32 legacy and31 new fitting cases. Report changed label counts and class balance.",
+    "exclusion": "No new fitting input may equal a frozen collision-probe input, and no new piece's canonical shape group may appear in that diagnostic. Original test/extrapolation states, all600 factor probes, all92 collision probes and all90 ARC diagnostic tasks are evaluation-only. Existing reused development outcomes are adaptive, not fresh heldout evidence."
+  },
+  "training": {
+    "epochs": 60,
+    "batch_size": 16,
+    "optimizer_updates": 720,
+    "learning_rate": 0.002,
+    "weight_decay": 0,
+    "positive_weight": 27.906976744186046,
+    "torch_threads": 1,
+    "optimizer": "AdamW",
+    "initialization": "Train all nine policies from scratch with the same seeds and frozen graph implementation, not by fine-tuning selected successful checkpoints.",
+    "matching": "Same parameter tensors/architecture, loss, initialization procedure, row-permutation RNG, update count, final-epoch-only selection and zero-logit runtime as graph v0.1. Only training-row contents change. Label exposure/class proportions change and are reported; no claim of matching FLOPs or label counts."
+  },
+  "preparation": "Freeze source, mixed training rows, all new grids, certificates, and a graph-input/label manifest. Require original retained rows unchanged, counts exact, disjoint diagnostic inputs/shapes, successful-path coverage and both references agreeing on all new labels. Check explicit root rotation graph bijections for each new fitting grid (93 checks), plus inherited graph caps. Save failures and do not train if any gate fails.",
+  "evaluation": "All nine final checkpoints: actual mixed-fit raw confusion; new31 fitting grids and their93 states; unchanged original72 grids and428 state-label diagnostics; original trained-score rotation/permutation checks; all600 frozen factors; all92 collision probes with pair-ranking/refusal/whole-grid metrics; all90 original fit-only ARC REFUSE tasks. Replay every saved checkpoint output. Compare paired outcomes against the frozen graph v0.1 checkpoints and collision results. Never score official questions/held answers.",
+  "gates": {
+    "training_rows": 190,
+    "retained_legacy_rows": 97,
+    "new_rows": 93,
+    "new_cases": 31,
+    "legacy_successful_path_states": 96,
+    "new_successful_path_states": 62,
+    "new_root_rotation_isomorphisms": 93,
+    "promotion": "Keep inherited all-tied-seed requirements:>=95% original synthetic test validity,>=90% original extrapolation validity, source2454 exact full/all folds, trained score equivariance <=1e-4 and exact checkpoint replay. Additionally require every tied seed>=95% exact on the92 collision diagnostics before nomination for a separate compatibility/ambiguity audit. No automatic integration or mastery claim.",
+    "data_effect": "Report paired changes in collision exactness, pair ranking, refusals and old task retention, including negatives and regressions. No favorable seed selection.",
+    "mechanism": "Retain the registered +5 percentage point margins for tied versus single-visit and edge-masked controls on the original combined test/extrapolation measure. Report collision results separately; do not redefine that earlier metric after outcomes."
+  },
+  "outputs": {
+    "directory": "experiments/relational_notch_interaction_training_v0_1"
+  },
+  "boundaries": [
+    "Finish all nine runs unchanged if preparation passes. No early stopping, hyperparameter/threshold changes, cherry-picking or post-preparation implementation edits.",
+    "Preserve all parent models/data, the failed scalar-alias extraction, frozen collision probes, verified hybrid and active frozen v0.3.1 worktree.",
+    "These diagnostics do not replace the full Intellect-3 environment objective or its verification requirements."
+  ]
+}
