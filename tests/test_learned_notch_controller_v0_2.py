@@ -101,6 +101,30 @@ class FullPathTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError,"Frozen parent"):
                 subject.registration()
 
+    def test_prepared_corpus_replays_from_frozen_parent(self):
+        reg,config,tc,parent,probs,parent_receipt = subject.inherited()
+        _,_,actual,_,receipt = subject.prepared()
+        certificates = {r["id"]:r["certificate"] for r in parent_receipt["baselines"]}
+        audits = []
+        total = 0
+        for case in parent["cases"]:
+            key = case["id"]
+            if case["split"] == "train":
+                states,audit = subject.replace_states(
+                    probs[key],certificates[key],parent["states"][key],
+                    config["generator"]["teacher_node_budget_per_case"],
+                    config["generator"]["candidate_limit"])
+                audits.append(dict(audit,id=key))
+                total += len(states)
+            else:
+                states = parent["states"][key]
+            self.assertEqual(actual["states"][key],states)
+        self.assertEqual(actual["cases"],parent["cases"])
+        self.assertEqual(receipt["case_audits"],audits)
+        self.assertEqual(total,190)
+        self.assertEqual(sum(len(a["replaced_slots"]) for a in audits),54)
+        self.assertEqual(sum(a["covered_after"] for a in audits),96)
+
 
 if __name__=="__main__":
     unittest.main()
