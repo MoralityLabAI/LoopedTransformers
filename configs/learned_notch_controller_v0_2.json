@@ -1,0 +1,65 @@
+{
+  "schema": "learned-notch-controller-v0.2",
+  "status": "registered_before_preparation_implementation_and_training",
+  "parent_config": {
+    "path": "configs/learned_notch_controller_v0_1.json",
+    "sha256": "d84fa5ee0a57f2af6574da4c54378d543ab5ba4728d12daf7a5f4e95a8321027"
+  },
+  "components": {
+    "parent_training_source": {
+      "path": "research_gym/scripts/learned_notch_controller_v0_1.py",
+      "sha256": "91b30d33ea863f228f7f9836ea1abeb3ef59c2a3388a8b661b14a31b86dfc3e3"
+    },
+    "parent_transfer_source": {
+      "path": "research_gym/scripts/evaluate_learned_notch_controller_v0_1.py",
+      "sha256": "7cef4c87aef19fc9ee925c2e3cf3a87f953912402395755207bc668bd0a3cee1"
+    },
+    "path_audit_source": {
+      "path": "research_gym/scripts/audit_learned_notch_controller_v0_1.py",
+      "sha256": "f9dc93218a3dbf7716615c1d0ce7d42b265e3e0528f1801b15cbeb4c1684ec73"
+    },
+    "parent_corpus": {
+      "path": "experiments/learned_notch_controller_v0_1/corpus.json",
+      "sha256": "83b0d15309f50bbbb8d23ea1513869ba8d32f34043b8f084a613d092e9b62a8d"
+    },
+    "parent_preparation": {
+      "path": "experiments/learned_notch_controller_v0_1/preparation.json",
+      "sha256": "97e37705f12ea6a846c195a87d1d4d9effa290780d619472a873fdcd68a16b95"
+    },
+    "parent_result": {
+      "path": "experiments/learned_notch_controller_v0_1/matched_result.json",
+      "sha256": "85e5b43c6ad9085694cde84f7083fecb0ae53bcb13f848eb3f4618a2e1830077"
+    }
+  },
+  "intervention": "Only replace training partial states to cover every pre-action state on each saved exact-baseline successful path. Replay certificate using input-only MRV order. Keep all already-sampled canonical path states in their original slots. In path order, replace the earliest old slot not belonging to that canonical path with each missing path state. Recompute feasibility labels with unchanged bounded Oracle. No target, model score or test outcome selects a state.",
+  "matching": "Keep all72 cases, all test/extrapolation sampled states, per-case training-state counts and ordering of unreplaced states byte-equivalent in JSON value. Total training states190, epochs60, batches16, optimizer updates720, initialization seeds457/463/479 and all three architectures unchanged. Candidate-label counts may differ; report them rather than claiming equal label exposure or equal FLOPs.",
+  "training": {
+    "positive_weight": 27.906976744186046,
+    "positive_weight_note": "Freeze the v0.1 training weight1200/43 instead of recomputing it from amended labels. All other hyperparameters inherited unchanged.",
+    "runs": 9,
+    "final_epoch_only": true,
+    "no_early_stopping": true
+  },
+  "runtime": "Reuse exact v0.1 encoding, model, own-state greedy selection and zero-logit refusal threshold. No search fallback, correction, new features, altered cap or new geometry at inference.",
+  "comparison": "Use all nine verified frozen v0.1 random-state runs as controls; train nine new full-path runs. Reproduce parent checkpoints as part of the final comparison. Report per-seed paired changes on whole-problem train/test/extrapolation and ARC fit transfer.",
+  "evaluation": "Reuse exact synthetic evaluator and 90-task fit-only ARC evaluation. Existing test/extrapolation outcomes already informed this data-coverage hypothesis, so these are adaptive development comparisons, not fresh held-out evidence.",
+  "gates": {
+    "preparation_training_states": 190,
+    "preparation_successful_path_states_covered": 96,
+    "preparation_no_budget_failures": true,
+    "unchanged_eval_cases_and_states": true,
+    "hypothesis": "Training successful-path coverage intervention supported operationally if every tied seed improves training complete-placement success and tied mean improves by at least25 percentage points over its same-seed v0.1 control. This does not establish generalization.",
+    "promotion": "Preserve inherited v0.1 requirements: each tied seed at least95% test,90% extrapolation, source2454 full/all-fold exact, checkpoint replay exact. No weaker replacement gate.",
+    "loop_advantage": "Same inherited 5-percentage-point margin over both architecture controls on combined test/extrapolation complete-case success. Report separately from path-coverage effect."
+  },
+  "outputs": {
+    "directory": "experiments/learned_notch_controller_v0_2"
+  },
+  "boundaries": [
+    "No official questions, held answers, or protected evaluation access.",
+    "No edits to parent protocols, hybrid modules or active frozen v0.3.1 comparison.",
+    "Finish all nine runs unchanged if preparation passes; preserve negatives and gate failures.",
+    "No environment-mastery claim from this conditioned placement experiment."
+  ]
+}
+
