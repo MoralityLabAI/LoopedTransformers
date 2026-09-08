@@ -1,0 +1,53 @@
+{
+  "schema": "arc-hybrid-module-set-v0.7",
+  "status": "registered_before_integration_evaluation",
+  "components": {
+    "base_config": {
+      "path": "configs/arc_hybrid_module_set_v0_6.json",
+      "sha256": "d06e804140d345fe31b99ceede48f8a968290680598f1f1dc525a2bffa01638c"
+    },
+    "base_source": {
+      "path": "research_gym/scripts/arc_hybrid_module_set_v0_6.py",
+      "sha256": "1d3bdc93627f1e5a8e67fe1eab61a1b4c71c0bae46686b4fd2a5f8f828df154f"
+    },
+    "base_result": {
+      "path": "experiments/arc_hybrid_module_set_v0_6/result.json",
+      "sha256": "3e80f8a1814c7e1f8053f481594e17103bdd19c9844227736a93997c9e64e672"
+    },
+    "operator_config": {
+      "path": "configs/arc_marker_axis_reflection_v0_1.json",
+      "sha256": "cc2f1a8cb57b0070692b94e6e8367d042267178cfede07e4c3dfef6aa4e215a8"
+    },
+    "operator_source": {
+      "path": "research_gym/scripts/arc_marker_axis_reflection_v0_1.py",
+      "sha256": "df9cd9d973876edbab69e266a777bc2fdd204c9b53cf6c74be046819a725a6e9"
+    },
+    "operator_result": {
+      "path": "experiments/arc_marker_axis_reflection_v0_1/result.json",
+      "sha256": "b33d8e864411e602687d823075e47435a6386d524ef4e666f499319006359c15"
+    },
+    "operator_base_source": {
+      "path": "research_gym/scripts/arc_object_count_bar_v0_1.py",
+      "sha256": "ca0e5fabe790bb07f6736021f5e2682ae4576e6f93cddf82c1e34490b9a120b8"
+    }
+  },
+  "selection": "Same 90 original fit REFUSE tasks and sealed-evaluation boundaries.",
+  "fit": "Use unchanged v0.6 fitting, then add every exact marker-boundary reflection program derived from the supplied demonstrations.",
+  "predict": "Every retained old and new family must produce and agree. Any refusal, disagreement or unknown family refuses the joint result. Never choose using a query target.",
+  "evaluation": "Run full-demo and all omitted-demo folds with the inherited evaluator. Compare all accepted source identities with frozen v0.6 and report both additions and losses.",
+  "gates": [
+    "Preserve all seven v0.6 accepted fits.",
+    "Keep both trained cells, prediction tables and existing module sources unchanged.",
+    "Keep omitted targets isolated from fitting and inference."
+  ],
+  "outputs": {
+    "result": "experiments/arc_hybrid_module_set_v0_7/result.json"
+  },
+  "boundaries": [
+    "Marker-boundary reflection is a new symbolic teacher; no neural optimization in this integration.",
+    "The system still mixes learned semantic cells with exact control and symbolic families.",
+    "Adaptively inspected fit data, not pristine held-out evidence.",
+    "No official question inputs or held answers accessed.",
+    "Not an official score or all-29-task mastery claim."
+  ]
+}
