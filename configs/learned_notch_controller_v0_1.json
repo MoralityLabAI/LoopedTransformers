@@ -1,0 +1,101 @@
+{
+  "schema": "learned-notch-controller-v0.1",
+  "status": "registered_before_generation_implementation_and_training",
+  "components": {
+    "teacher_config": {
+      "path": "configs/arc_notch_packing_v0_1.json",
+      "sha256": "9eb5e29ffc5836eb8aa16d9cf2b9778019ea9fe7a2f6c8349eaef8767c6af468"
+    },
+    "teacher_source": {
+      "path": "research_gym/scripts/arc_notch_packing_v0_1.py",
+      "sha256": "d24154c00ce0041e77614fd4da5a6b843652b5a420271d19a75b6fb64bc8a0af"
+    },
+    "teacher_result": {
+      "path": "experiments/arc_notch_packing_v0_1/result.json",
+      "sha256": "f16e5c134f7e997fa71aadbdfb7fe63142800aed7842e74c66d922e0fff376c6"
+    }
+  },
+  "policies": [
+    "tied_transformer",
+    "single_visit",
+    "pooled_mlp"
+  ],
+  "seeds": [
+    457,
+    463,
+    479
+  ],
+  "generator": {
+    "seed": 20260908,
+    "train_cases": 32,
+    "test_cases": 24,
+    "extrapolation_cases": 16,
+    "train_piece_counts": [
+      2,
+      3,
+      4
+    ],
+    "test_piece_counts": [
+      2,
+      3,
+      4
+    ],
+    "extrapolation_piece_counts": [
+      5
+    ],
+    "shape": "All width-1..4 skyline masks with top offsets in 0..2, minimum offset zero and common bottom row 3 or 4. Canonicalize each shape across all eight dihedral transforms. SHA256 of compact JSON canonical cells modulo 5 assigns groups: 0,1,2 train, 3 test, 4 extrapolation. No canonical shape group crosses splits.",
+    "layout": "Top-anchored connected host fills rows 0..3. Place each skyline piece with top origin row 1 and separated horizontal lanes (one zero-free host column between pieces); remove its destination cells inside rows1..3 to make holes. Input source pieces occupy row10 onward with shuffled lane order. Canvas height18, width max(10,sum(piece widths)+piece count+1). Piece lower extensions may exceed host box. Rotate whole train/test grids by 0 or 90 degrees; extrapolation by 180 or 270 degrees. Distinct host/piece/placed colors sampled from1..9. No filtering by model or solver result.",
+    "states_per_training_case": 6,
+    "state_sampling": "Start at root; choose MRV piece with row-major tie and a seeded uniformly random currently collision-free placement. Record that state, then continue from the chosen placement; reset to root on terminal or dead end. Deduplicate sampled states within each case; retain at most six visited states, at most24 sampling attempts. Wrong partial states are retained. Labels only for legal candidates of current MRV piece.",
+    "candidate_limit": 256,
+    "teacher_node_budget_per_case": 100000
+  },
+  "representation": "One token per collision-free candidate of every remaining piece. 900 row-major bits for its footprint and 900 bits for currently uncovered holes, each embedded in top-left of30x30 canvas, followed by12 features: selected-piece flag, piece index/8, area/64, height/30, width/30, top/30, left/30, newly covered hole count/128, uncovered count/128, remaining count/8, this-piece legal candidate count/900, canvas area/900. Exact role/colors, components, candidate enumeration, MRV piece selection and legality are supplied, not learned. No search labels or solution features in model inputs.",
+  "labels": "Candidate is positive iff a collision-free completion exists after committing it, using each remaining piece once and covering every hole. Independently memoized bounded DFS supplies labels during preparation only. Record all budget and representation failures; do not silently drop cases.",
+  "training": {
+    "epochs": 60,
+    "batch_size": 16,
+    "learning_rate": 0.002,
+    "weight_decay": 0,
+    "optimizer": "AdamW",
+    "torch_threads": 1,
+    "positive_weight": "training negative labels / positive labels",
+    "shuffle_seed": "run seed",
+    "final_epoch_only": true,
+    "no_early_stopping": true
+  },
+  "architecture": {
+    "input_features": 1812,
+    "d_model": 16,
+    "nhead": 2,
+    "dim_feedforward": 32,
+    "shared_loops": 2,
+    "dropout": 0,
+    "mlp_hidden": 44,
+    "mlp": "Same linear token encoder; concatenate each encoded token with masked mean of all encoded tokens, then32->44->16->1 GELU MLP. Parameters within1% of Transformer; updates/data matched, not FLOPs."
+  },
+  "runtime": "Encode input-only legal candidates, pick the current MRV piece. Choose its largest logit (first candidate on ties). If maximum logit is below zero, refuse. Commit its literal translation and recompute state from own chosen placement. No backtracking, label lookup, oracle correction or search fallback. At terminal use an independent placement certificate checker only to accept/refuse the literal output.",
+  "evaluation": "Report raw candidate confusion on sampled disjoint test/extrapolation states and whole-problem valid-placement success on every generated case, plus exact generated-target accuracy separately. Any valid complete placement counts for synthetic constraint satisfaction, not necessarily unique ARC output. Compare row-major greedy MRV and exact MRV DFS baseline (first complete solution); report nodes/decisions and representation failures. Train states only; no test-driven selection. Register all nine final checkpoints and reproduce outputs.",
+  "arc_transfer": "After all nine runs, apply each frozen controller to the same90 original fit tasks using unchanged symbolic teacher fitting to learn color roles from supplied demonstrations. The omitted input is then executed without placement search; omitted target is scored afterward. Report full and all-fold exactness, no standalone generalization or official-score claim. Do not access official questions/answers.",
+  "gates": {
+    "preparation_no_budget_failures": true,
+    "canonical_groups_disjoint": true,
+    "training_both_label_classes": true,
+    "all_three_tied_seeds_test_valid_placement_rate": 0.95,
+    "all_three_tied_seeds_extrapolation_valid_placement_rate": 0.9,
+    "arc_source2454_all_folds_exact": true,
+    "checkpoint_replay_exact": true,
+    "loop_advantage": "Report only if tied average test+extrapolation whole-case success exceeds both controls by at least5 percentage points. Even a passing controller is only one placement subproblem, not full environment mastery."
+  },
+  "outputs": {
+    "directory": "experiments/learned_notch_controller_v0_1"
+  },
+  "boundaries": [
+    "All nine runs unchanged once preparation gates pass; preserve all failures.",
+    "If preparation fails, save a failure receipt and do not train; any amended protocol needs new registration.",
+    "Synthetic and previously exposed fit-only diagnostics; protected evaluation remains sealed.",
+    "Do not change frozen hybrid modules or active v0.3.1 comparison.",
+    "Teacher role fitting and exact spatial legality remain supplied; no complete program discovery claim."
+  ]
+}
+
