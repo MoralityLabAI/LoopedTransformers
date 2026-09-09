@@ -1,0 +1,178 @@
+[
+  {
+    "anchor": "P3",
+    "anchor_value": 1,
+    "edges": [
+      [
+        "P3",
+        "P0",
+        true
+      ],
+      [
+        "P3",
+        "P4",
+        true
+      ],
+      [
+        "P0",
+        "P2",
+        false
+      ],
+      [
+        "P3",
+        "P1",
+        true
+      ]
+    ],
+    "family": "web",
+    "id": "web_in_range_0",
+    "label": 0,
+    "nodes": [
+      "P3",
+      "P4",
+      "P0",
+      "P1",
+      "P2"
+    ],
+    "query": "P2",
+    "question": "Each person always tells the truth or always lies. P3 tells the truth. P3 says P0 tells the truth. P3 says P4 tells the truth. P0 says P2 lies. P3 says P1 tells the truth. Does P2 tell the truth?",
+    "question_sha256": "f0757f731986a0ef24ac2d356cad5a5f37502a6224c0e7079379c2c56664dd10",
+    "stratum": "in_range",
+    "x": "P3=1;P3=P0;P3=P4;P0!P2;P3=P1;?P2"
+  },
+  {
+    "anchor": "P4",
+    "anchor_value": 0,
+    "edges": [
+      [
+        "P6",
+        "P5",
+        false
+      ],
+      [
+        "P4",
+        "P3",
+        false
+      ],
+      [
+        "P6",
+        "P1",
+        false
+      ],
+      [
+        "P4",
+        "P6",
+        true
+      ],
+      [
+        "P3",
+        "P2",
+        false
+      ],
+      [
+        "P3",
+        "P0",
+        false
+      ]
+    ],
+    "family": "web",
+    "id": "web_in_range_1",
+    "label": 1,
+    "nodes": [
+      "P4",
+      "P6",
+      "P3",
+      "P0",
+      "P1",
+      "P2",
+      "P5"
+    ],
+    "query": "P5",
+    "question": "Each person always tells the truth or always lies. P4 lies. P6 says P5 lies. P4 says P3 lies. P6 says P1 lies. P4 says P6 tells the truth. P3 says P2 lies. P3 says P0 lies. Does P5 tell the truth?",
+    "question_sha256": "cd479418dc217472f8622f15cb66b2467bac15da95261b9a53e79628ee766988",
+    "stratum": "in_range",
+    "x": "P4=0;P6!P5;P4!P3;P6!P1;P4=P6;P3!P2;P3!P0;?P5"
+  },
+  {
+    "anchor": "P3",
+    "anchor_value": 1,
+    "edges": [
+      [
+        "P2",
+        "P4",
+        true
+      ],
+      [
+        "P3",
+        "P0",
+        true
+      ],
+      [
+        "P3",
+        "P2",
+        true
+      ],
+      [
+        "P2",
+        "P1",
+        false
+      ]
+    ],
+    "family": "web",
+    "id": "web_in_range_2",
+    "label": 0,
+    "nodes": [
+      "P3",
+      "P0",
+      "P2",
+      "P4",
+      "P1"
+    ],
+    "query": "P1",
+    "question": "Each person always tells the truth or always lies. P3 tells the truth. P2 says P4 tells the truth. P3 says P0 tells the truth. P3 says P2 tells the truth. P2 says P1 lies. Does P1 tell the truth?",
+    "question_sha256": "b97827dd04b507bf45a8bde1e4440a07b75bc44f4085defe8c932523f75ce8c7",
+    "stratum": "in_range",
+    "x": "P3=1;P2=P4;P3=P0;P3=P2;P2!P1;?P1"
+  },
+  {
+    "anchor": "P2",
+    "anchor_value": 1,
+    "edges": [
+      [
+        "P3",
+        "P1",
+        true
+      ],
+      [
+        "P0",
+        "P3",
+        false
+      ],
+      [
+        "P2",
+        "P4",
+        true
+      ],
+      [
+        "P2",
+        "P0",
+        false
+      ]
+    ],
+    "family": "web",
+    "id": "web_in_range_3",
+    "label": 1,
+    "nodes": [
+      "P2",
+      "P0",
+      "P4",
+      "P3",
+      "P1"
+    ],
+    "query": "P1",
+    "question": "Each person always tells the truth or always lies. P2 tells the truth. P3 says P1 tells the truth. P0 says P3 lies. P2 says P4 tells the truth. P2 says P0 lies. Does P1 tell the truth?",
+    "question_sha256": "d581f621f5a3f5d76b0c60371f264557170cc91a4f1dc587f0fd345c09113966",
+    "stratum": "in_range",
+    "x": "P2=1;P3=P1;P0!P3;P2=P4;P2!P0;?P1"
+  }
+]

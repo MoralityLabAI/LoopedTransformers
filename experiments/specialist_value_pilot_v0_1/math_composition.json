@@ -1,0 +1,66 @@
+[
+  {
+    "family": "math",
+    "id": "math_composition_0",
+    "label": 1,
+    "numbers": [
+      12,
+      12,
+      14
+    ],
+    "question": "Use each of [12, 12, 14] exactly once with binary + - * / and parentheses to make 14.",
+    "question_sha256": "35b8efbb9b60e6b0c0d9f9c16d5801ef33b1d37588054dd75b95292c107b505e",
+    "stratum": "composition",
+    "target": 14,
+    "witness": "((12*14)/12)",
+    "x": "values=12,12,14;target=14;action=0/1"
+  },
+  {
+    "family": "math",
+    "id": "math_composition_1",
+    "label": 0,
+    "numbers": [
+      15,
+      10,
+      12
+    ],
+    "question": "Use each of [15, 10, 12] exactly once with binary + - * / and parentheses to make 7.",
+    "question_sha256": "d71c30140b287a30526262e94726b3cd9a011993e98a0a765b1d9fec70ff5a47",
+    "stratum": "composition",
+    "target": 7,
+    "witness": "(10+(12-15))",
+    "x": "values=15,10,12;target=7;action=2/1"
+  },
+  {
+    "family": "math",
+    "id": "math_composition_2",
+    "label": 0,
+    "numbers": [
+      14,
+      13,
+      15
+    ],
+    "question": "Use each of [14, 13, 15] exactly once with binary + - * / and parentheses to make 12.",
+    "question_sha256": "941d9eafc853045ef2b8b8d8e952419632dfc5c75949b6604afa9575dfefbb3e",
+    "stratum": "composition",
+    "target": 12,
+    "witness": "((14+13)-15)",
+    "x": "values=14,13,15;target=12;action=1-0"
+  },
+  {
+    "family": "math",
+    "id": "math_composition_3",
+    "label": 1,
+    "numbers": [
+      10,
+      14,
+      10
+    ],
+    "question": "Use each of [10, 14, 10] exactly once with binary + - * / and parentheses to make 14.",
+    "question_sha256": "95190c196b8e0c19c55420f2d4ce4140444275d91012de93d399d747d9424bca",
+    "stratum": "composition",
+    "target": 14,
+    "witness": "(14*(10/10))",
+    "x": "values=10,14,10;target=14;action=0/2"
+  }
+]

@@ -1,0 +1,66 @@
+[
+  {
+    "family": "math",
+    "id": "math_in_range_0",
+    "label": 1,
+    "numbers": [
+      2,
+      8,
+      1
+    ],
+    "question": "Use each of [2, 8, 1] exactly once with binary + - * / and parentheses to make 4.",
+    "question_sha256": "3f88169cf6df51fa6b482588a1dc9133edf86637c66c69916c1f50bc74f85720",
+    "stratum": "in_range",
+    "target": 4,
+    "witness": "(8*(1/2))",
+    "x": "values=2,8,1;target=4;action=0/1"
+  },
+  {
+    "family": "math",
+    "id": "math_in_range_1",
+    "label": 1,
+    "numbers": [
+      7,
+      4,
+      7
+    ],
+    "question": "Use each of [7, 4, 7] exactly once with binary + - * / and parentheses to make 4.",
+    "question_sha256": "700074da2f0436387dfa14b7e122fae71ef3912562ddefd46a173c61cbd187b7",
+    "stratum": "in_range",
+    "target": 4,
+    "witness": "(4/(7/7))",
+    "x": "values=7,4,7;target=4;action=0*1"
+  },
+  {
+    "family": "math",
+    "id": "math_in_range_2",
+    "label": 0,
+    "numbers": [
+      7,
+      9,
+      9
+    ],
+    "question": "Use each of [7, 9, 9] exactly once with binary + - * / and parentheses to make 25.",
+    "question_sha256": "715400b1daedf74f56dc0faeac270a52cbce0cebb99129a308adda1935460581",
+    "stratum": "in_range",
+    "target": 25,
+    "witness": "(7+(9+9))",
+    "x": "values=7,9,9;target=25;action=1-2"
+  },
+  {
+    "family": "math",
+    "id": "math_in_range_3",
+    "label": 0,
+    "numbers": [
+      9,
+      3,
+      4
+    ],
+    "question": "Use each of [9, 3, 4] exactly once with binary + - * / and parentheses to make 10.",
+    "question_sha256": "53eb66bb17737fa1d9ad2518872b73579c3f7339dd2388c2c40c49b867c3ef47",
+    "stratum": "in_range",
+    "target": 10,
+    "witness": "(4-(3-9))",
+    "x": "values=9,3,4;target=10;action=2-0"
+  }
+]
