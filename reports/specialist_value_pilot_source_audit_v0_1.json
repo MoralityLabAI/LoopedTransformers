@@ -1,0 +1,178 @@
+{
+  "all_expected_observations_reproduced": true,
+  "boundary": "Constructed source-contract fixtures only; not official task/model evaluation.",
+  "checks": [
+    {
+      "classification": "contract",
+      "expected": true,
+      "name": "boolean_case_order_duplicates",
+      "observed": true,
+      "reproduced": true
+    },
+    {
+      "classification": "contract",
+      "expected": false,
+      "name": "boolean_missing_box",
+      "observed": false,
+      "reproduced": true
+    },
+    {
+      "classification": "contract",
+      "expected": false,
+      "name": "boolean_unbalanced_box",
+      "observed": false,
+      "reproduced": true
+    },
+    {
+      "classification": "contract",
+      "expected": true,
+      "name": "boolean_final_box_only",
+      "observed": true,
+      "reproduced": true
+    },
+    {
+      "classification": "contract",
+      "expected": true,
+      "name": "boolean_arithmetic_truthiness",
+      "observed": true,
+      "reproduced": true
+    },
+    {
+      "classification": "contract",
+      "expected": true,
+      "name": "boolean_short_circuit",
+      "observed": true,
+      "reproduced": true
+    },
+    {
+      "classification": "contract",
+      "expected": null,
+      "name": "boolean_undefined_expression",
+      "observed": null,
+      "reproduced": true
+    },
+    {
+      "classification": "contract",
+      "expected": [],
+      "name": "web_simple_truth_conditions",
+      "observed": [],
+      "reproduced": true
+    },
+    {
+      "classification": "demonstrated_source_discrepancy",
+      "expected": 2,
+      "name": "web_quantified_wording_mismatch_count",
+      "observed": 2,
+      "reproduced": true
+    },
+    {
+      "classification": "contract",
+      "expected": true,
+      "name": "web_answer_order",
+      "observed": true,
+      "reproduced": true
+    },
+    {
+      "classification": "contract",
+      "expected": false,
+      "name": "web_wrong_answer_length",
+      "observed": false,
+      "reproduced": true
+    },
+    {
+      "classification": "contract",
+      "expected": false,
+      "name": "web_missing_answer",
+      "observed": false,
+      "reproduced": true
+    },
+    {
+      "classification": "contract",
+      "expected": false,
+      "name": "mathador_number_multiset",
+      "observed": false,
+      "reproduced": true
+    },
+    {
+      "classification": "contract",
+      "expected": false,
+      "name": "mathador_division_zero",
+      "observed": false,
+      "reproduced": true
+    },
+    {
+      "classification": "contract",
+      "expected": false,
+      "name": "mathador_undeclared_operator",
+      "observed": false,
+      "reproduced": true
+    },
+    {
+      "classification": "contract",
+      "expected": true,
+      "name": "mathador_grouped_solution",
+      "observed": true,
+      "reproduced": true
+    },
+    {
+      "classification": "demonstrated_source_discrepancy",
+      "expected": 0,
+      "name": "mathador_generator_misses_grouped_solution",
+      "observed": 0,
+      "reproduced": true
+    },
+    {
+      "classification": "demonstrated_source_discrepancy",
+      "expected": true,
+      "name": "mathador_exponent_accepted_as_multiply_characters",
+      "observed": true,
+      "reproduced": true
+    },
+    {
+      "classification": "demonstrated_source_discrepancy",
+      "expected": true,
+      "name": "mathador_floor_division_accepted_as_divide_characters",
+      "observed": true,
+      "reproduced": true
+    }
+  ],
+  "config_sha256": "82cddbfa82d233e986b7749976eec9bc125f2cd2ba433460a71fed66d2766b45",
+  "quantified_wording_counterexamples": [
+    {
+      "bits": [
+        false,
+        false,
+        true
+      ],
+      "sentence": "P0 says at least one of P1 and P2 always tells the lies."
+    },
+    {
+      "bits": [
+        false,
+        true,
+        false
+      ],
+      "sentence": "P0 says at least one of P1 and P2 always tells the lies."
+    }
+  ],
+  "resources": {
+    "cpu_seconds": 0.0625,
+    "generated_corpus_rows": 0,
+    "model_calls": 0,
+    "paid_api_spend_usd": 0,
+    "training_cpu_seconds": 0,
+    "wall_seconds": 0.046000000000276486
+  },
+  "runner_sha256": "44f4a86b5175907adf5f24216a0ca41cedad6e17480a122ad4913dc25a646dff",
+  "schema": "specialist-value-pilot-source-audit-result-v0.1",
+  "source_hashes": {
+    "boolean_expressions_generator": "1138c33d0f5122480b00580b79e2e6d6bb5a16d11e860fd6e521ddf5ebe6b8e0",
+    "boolean_expressions_verifier": "bff3efab1554e26eeec5be44e8c3875209122a6fb5ccb3d1d676e333a2e1b282",
+    "mathador_generator": "59f13f01092687532cdb2f636018bad479fbe4a298e73ae7ebbb0ad83ee156eb",
+    "mathador_verifier": "5e5af5f9f641c92d76e72d0d1c2ee5c27b0dcc5673bb4751581225fdff0db8f9",
+    "web_of_lies_generator": "b5fce1fbff1b0729ce12d0936428cc873e20b34f2504312d9a4f51bd8827b618",
+    "web_of_lies_verifier": "69107d38282abb4756c22c6770120fbf4e327d5fa7001a6c99f08197820b00b2"
+  },
+  "status": "STOP_UNCHANGED_PROTOCOL_SOURCE_DISCREPANCIES",
+  "unchanged_protocol_semantics_gate": false
+}
