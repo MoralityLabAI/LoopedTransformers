@@ -1,0 +1,180 @@
+{
+  "schema": "arc-neural-panel-fold-v0.1",
+  "status": "registered_before_compiler_implementation_generation_execution_or_model_scoring",
+  "prior_registration": "configs/arc_visible_composition_v0_1.json",
+  "prior_registration_sha256": "b299eda8edc324f2b61dfd94dfa177077c40e9c43728c3317c4c3cb17b12b818",
+  "source_root": "C:/projects/LoopedTransformers",
+  "components": {
+    "transfer_config": {
+      "path": "configs/arc_neural_multiplicity_transfer_v0_1.json",
+      "sha256": "11dc09b5b46f93637859b952973d127830d2fde2549580bf176c78615cb2e490"
+    },
+    "transfer_source": {
+      "path": "research_gym/scripts/arc_neural_multiplicity_transfer_v0_1.py",
+      "sha256": "e4ccd71129b7848a32988822f52845684f19711fe523437953cd57548d0c2c42"
+    },
+    "transfer_result": {
+      "path": "experiments/arc_neural_multiplicity_transfer_v0_1/matched_result.json",
+      "sha256": "e321ab7678d03cb9689d1aac881fa848ec27b9ab590dc9556436ee57d6705128"
+    },
+    "hybrid_config": {
+      "path": "configs/arc_hybrid_module_set_v0_9.json",
+      "sha256": "71ad302bc6bcd1049e76bc4a4cc26f41bff2752ae3dd2c80f5eef43a8c92c6f9"
+    },
+    "hybrid_source": {
+      "path": "research_gym/scripts/arc_hybrid_module_set_v0_9.py",
+      "sha256": "02e86535ba954b832bcb4decddf2bd5e7c0fc231e5e03db300149b9a6234dce4"
+    },
+    "hybrid_result": {
+      "path": "experiments/arc_hybrid_module_set_v0_9/result.json",
+      "sha256": "0664663c92f24c1d70c1ebda7bb56ca45fb4ba565b4b6434e234671f18f97481"
+    },
+    "hybrid_replay": {
+      "path": "experiments/arc_hybrid_module_set_v0_9/replay.json",
+      "sha256": "97363887f1d7e8e1f729fe9cc51473512ae9a686fae3d8033d54a5d798fcfaa4"
+    },
+    "hybrid_report": {
+      "path": "reports/arc_hybrid_module_set_v0_9.md",
+      "sha256": "d48cbbbad3f1fe6eb13c11dd93229fd81c0a67b081d09ac89ebed88f0f0563d5"
+    },
+    "orientation_source": {
+      "path": "research_gym/scripts/arc_neural_cyclic_broadcast_v0_1.py",
+      "sha256": "2be5785d95c4aa04f7228bc9e5c8b57e8745acb16c03cba338efccabd3d37f9a"
+    },
+    "base_source": {
+      "path": "research_gym/scripts/arc_object_count_bar_v0_1.py",
+      "sha256": "ca0e5fabe790bb07f6736021f5e2682ae4576e6f93cddf82c1e34490b9a120b8"
+    },
+    "inspection": {
+      "path": "docs/arc_panel_fit_inspection_2026_09_08.md",
+      "sha256": "68a2bce6508b45d16beefa55a55cf4f1a99d88cb87fdda71767e7260a8e278d4"
+    }
+  },
+  "claim": "Frozen learned finite-cell transitions can accumulate Boolean occupancy across supplied panels and support a size-changing ARC program family. This is compiled semantic reuse, not learned high-level program discovery.",
+  "training_exposure": "Five visible demonstrations of the single canonical task with aliases2487/2524 motivated the panel hypothesis. Source2469 expansion demonstrations were also inspected but no padding implementation is included. Only two-panel union is suggested by the ARC examples; more-panel folds are constructed generalization diagnostics.",
+  "policies": [
+    "typed_cell",
+    "state_masked",
+    "instruction_masked"
+  ],
+  "seeds": [
+    307,
+    331,
+    353
+  ],
+  "models": "Use all nine 9,796-parameter frozen checkpoints pinned by transfer_config through its unchanged load function, materializing576 predicted symbols. No optimizer steps, fine-tuning, seed choice or model selection.",
+  "grammar": {
+    "mask_color": 0,
+    "orientations": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "panel_counts": [
+      2,
+      3,
+      4,
+      5,
+      8
+    ],
+    "operators": [
+      "AND",
+      "OR",
+      "XOR"
+    ],
+    "maximum_grid_height": 30,
+    "maximum_grid_width": 30,
+    "maximum_program_candidates": 120,
+    "orientation_definition": "Reuse the frozen cyclic clockwise-rotation-then-horizontal-reflection convention and inverse.",
+    "input": "Any valid nonempty integer0..9 grid within30x30. Transform to canonical frame; width must be divisible by panel_count and each side-by-side panel has equal positive width. Each pixel bit is its input color!=0; do not require a specific foreground color or filter based on outputs.",
+    "program": "Only orientation, panel_count, operator, and mapping. Mapping has exactly string keys0 and1 with distinct integer0..9 output colors. No dimensions, source identities, panel colors or target grids stored.",
+    "output": "Fold the N occupancy bits at each corresponding pixel, render its predicted class using the fitted mapping, then invert orientation. Output canonical height equals input height and width equals input width/N. No separators, cropping heuristics, fallback rules or resizing outside this exact split."
+  },
+  "runtime": {
+    "cpu_threads": 1,
+    "maximum_parallel_runs": 1,
+    "maximum_semantic_steps_per_program": 1800,
+    "maximum_semantic_steps_per_inference": 216000,
+    "steps": "For each output pixel initialize state_code0 (left0,right0,modeAND). Step0: Runtime.step op2 with operand_mode requested AND0/OR1/XOR2. Step1: op0 with first panel bit. For each subsequent panel execute op1 with that bit, then op3. Route each literal predicted symbol through the unchanged Runtime and use its ACTUAL resulting state for the next transition. Final class is actual_state//6. Exactly2N logical steps per pixel.",
+    "ownership": "Parsing, occupancy-bit extraction, orientation, panel addressing, loop scheduling, initial-state routing and output-color lookup are supplied exact machinery. Learned writes, mode and accumulation may be wrong and must never be repaired with exact Boolean operators or semantic_target.",
+    "cache": "Input-only fold caching for (operator,ordered_bit_tuple) under an immutable prediction table is permitted. Count all2N logical steps even on cache hits. Forced paths bypass caches.",
+    "trace": "Record ordered operand bits, requested operator, actual encoded state sequence (compact hex permitted), final predicted class, state hash and logical transition count for each output pixel. Invalid symbols refuse the whole program; retain diagnostic partial state without returning partial output.",
+    "intervention": "Optional force_step flips the selected predicted symbol with Runtime's existing alternate-bit mechanism. Use only the specified legal flips for typed checkpoints; do not reinterpret an invalid symbol as legal."
+  },
+  "fit": "Enumerate orientation-major, panel-count-major, then operator order (120 candidates). Execute the NEURAL fold on supplied input demonstrations, orient only their supplied targets for fitting, and infer class-to-color mapping from actual predicted classes. Conflicting mappings, wrong target shape, unsupported input, or either class never observed refuse that candidate. Require two distinct output colors. Retain every consistent complete candidate; never fit using teacher classes then swap neural execution. Empty fits refuse. At query, any retained-program refusal or disagreement refuses the entire family.",
+  "local_evaluation": {
+    "expected_cases": 948,
+    "description": "For each registered N in order, enumerate all2^N ordered bit tuples in lexicographic order and all three operators. Compare final prediction and entire state trace against an independent exact reference after neural execution. Initial state is fixed0 as in actual inference; no training on these probes."
+  },
+  "synthetic": {
+    "seed": 20260908,
+    "panel_shapes": [
+      [
+        1,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        5,
+        3
+      ],
+      [
+        15,
+        1
+      ],
+      [
+        30,
+        3
+      ]
+    ],
+    "variants": [
+      "balanced",
+      "random"
+    ],
+    "positive_cases": 1200,
+    "canonical_input_bases": 50,
+    "expected_multi_panel_cases": 960,
+    "generation": "Iterate registered panel_count, panel_shape(height,width), variant in order. For each base shuffle colors1..9 using one random.Random(seed); panelj foreground is colors[j], output foreground is colors[N], background0. balanced assigns each row-major output-pixel index i the N bits of i modulo2^N, least-significant bit in panel0; random draws rng.randrange(2) for each pixel then panel in that order. Build the base once. Emit operator-major then orientation-major cases for all3 operators and8 poses. Input and target grids are inverse-oriented to their declared canonical frame.",
+    "reference": "Independent target uses all(bits), any(bits), or sum(bits)%2, not the tested stateful controller. Target mapping is0->0 and1->colors[N]. Condition positive execution on its declared program, not inferred program discovery. No filtering or regeneration based on reference/model performance.",
+    "negatives": "For each registered N build a canonical3x(N+1) zero grid with[0,0]=1, which is nondivisible for that N. Emit all8 inverse orientations, conditioned on that N, OR, and mapping0->0,1->6. All40 must refuse before learned execution. This is conditioned structural refusal, not a claim that every alternate family/program refuses.",
+    "negative_cases": 40,
+    "correlation": "The1200 positives share50 canonical inputs across3 operations and8 poses; report distinct input and input-program counts without deduplication. These are adaptive constructed diagnostics, not independent heldout ARC tasks."
+  },
+  "ambiguity_probes": "Fit two canonical2x6 inputs: first left[[1,0,0],[0,0,0]],right[[0,2,0],[0,0,0]],target[[6,6,0],[0,0,0]]; second left[[0,3,0],[0,0,0]],right[[0,0,4],[0,0,0]],target[[0,6,6],[0,0,0]]. Require both OR and XOR interpretations retained. Query left[[1,0,0],[0,0,0]],right[[2,0,0],[0,0,0]] must refuse by prediction disagreement, without using a query target. Preserve equivalent orientations rather than deduplicating by fit outputs.",
+  "interventions": [
+    "One-pixel three-panel OR input[[0,0,0]],orientation0,mapping0->0,1->6. Flip first write_left at step1. Require changed actual left state to enter the later write_right/combine operands, persist across both accumulations, and change rendered output0 to6 without repair.",
+    "One-pixel two-panel AND input[[1,0]],orientation0,same mapping. Flip set_mode at step0 fromAND0 toOR1. Require actual mode1 in subsequent steps and combine, and output6 instead of0. No exact requested-mode correction."
+  ],
+  "preparation": "After registration implement/test/commit, then freeze compiler/generator/evaluator sources, full corpus, references, fixtures and all nine checkpoint identities before checkpoint scoring. Validate completed v0.9 replay gates and all pinned components. Preserve any failures and forbid regeneration or source changes after preparation.",
+  "evaluation": "Exact teacher with identical grammar once, then all nine checkpoints in policy-major/seed-major order without skipping or early stopping. Evaluate948 local folds,1200 conditioned positive grids,40 conditioned negatives, ambiguity and forced-state probes, and all90 original fit REFUSE ARC tasks with full fitting and every omitted fold. Omitted targets may score only after prediction. Save/freshly replay every checkpoint table and complete outcome; independently audit counts and actual state traces; commit each step.",
+  "gates": {
+    "each_typed_local_final_and_trace_exact": true,
+    "each_typed_positive_grid_exact": true,
+    "each_typed_conditioned_negative_refusal": true,
+    "each_typed_preserves_or_xor_ambiguity": true,
+    "each_typed_forced_state_and_mode_changes_propagate": true,
+    "each_typed_matches_exact_teacher_arc_accepts": true,
+    "each_typed_adds_canonical_2487_2524_beyond_hybrid": true,
+    "minimum_typed_multi_panel_grid_advantage_over_best_masked_control": 0.05,
+    "all_checkpoint_replays_exact": true
+  },
+  "promotion": "Only nominate if every gate passes. Integration needs a separate preregistered compatibility audit preserving all ten v0.9 accepts, learned tables and conservative refusal. The aliases2487/2524 represent one canonical task, not two independent task successes.",
+  "outputs": {
+    "directory": "experiments/arc_neural_panel_fold_v0_1"
+  },
+  "boundaries": [
+    "No official query inputs, held answers, calibration or grouped-holdout fitting/tuning.",
+    "Keep sealed evaluation and independent frozen v0.3.1 queue unchanged; preserve unrelated semantic_repair_v1 work.",
+    "No new optimizer steps or 256-bit codec claim.",
+    "No post-preparation grammar/source changes, result filtering or control replacement.",
+    "Size-changing compiled Boolean execution is only incremental progress, not strict all-29-task mastery."
+  ]
+}
