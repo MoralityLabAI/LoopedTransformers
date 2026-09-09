@@ -16,6 +16,25 @@ class Fake:
         self.deleted.append(path)
 
 class OwnershipTests(unittest.TestCase):
+    def test_wall_clock_is_not_deadline_clock(self):
+        state = {'deadline_epoch': -1000000, 'deadline_monotonic': 120}
+        self.assertEqual(c.remaining(state, now=100), 20)
+        self.assertEqual(c.remaining(state, now=130), -10)
+        with self.assertRaises(KeyError):
+            c.remaining({'deadline_epoch': 99999999999}, now=0)
+    def test_every_http_method_has_explicit_timeout(self):
+        class Capture:
+            def __init__(self):
+                self.calls = []
+            def request(self, *args, **kwargs):
+                self.calls.append((args, kwargs))
+        raw = Capture()
+        client = c.BoundedClient(raw)
+        client.get('/pods')
+        client.request('POST', '/pods', json={'pod': {}})
+        client.delete('/pods/new')
+        self.assertEqual(len(raw.calls), 3)
+        self.assertTrue(all(kwargs['timeout'] == 15 for _, kwargs in raw.calls))
     def test_exact_owner_only(self):
         p = {'id': 'new', 'name': 'ours', 'status': 'ACTIVE'}
         self.assertTrue(c.owned(p, 'ours', ['other'], 'new'))

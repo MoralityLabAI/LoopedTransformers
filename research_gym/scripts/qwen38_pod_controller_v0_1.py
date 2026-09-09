@@ -13,6 +13,21 @@ ROOT = Path(__file__).resolve().parents[2]
 CONFIG = ROOT / 'configs/specialist_qwen38_pod_v0_1.json'
 TERMINAL = {'TERMINATED', 'DELETED', 'STOPPED'}
 
+class BoundedClient:
+    """Prime request(timeout=None) disables httpx's default: always override it."""
+    def __init__(self, client):
+        self.client = client
+    def request(self, method, endpoint, **kwargs):
+        return self.client.request(method, endpoint, timeout=15, **kwargs)
+    def get(self, endpoint):
+        return self.request('GET', endpoint)
+    def delete(self, endpoint):
+        return self.request('DELETE', endpoint)
+
+def remaining(state, now=None):
+    # A missing monotonic deadline must fail closed, never silently gain time.
+    return state['deadline_monotonic'] - (time.monotonic() if now is None else now)
+
 def write(path, data):
     tmp = path.with_suffix('.partial')
     tmp.write_text(json.dumps(data, indent=2) + '\n')
@@ -48,7 +63,7 @@ def cleanup(client, run, name, excluded, ident):
 
 def daemon(run):
     from prime_cli.client import APIClient
-    client = APIClient()
+    client = BoundedClient(APIClient())
     cfg = json.loads((run / 'config.json').read_text())
     state = json.loads((run / 'state.json').read_text())
     name, deadline = state['name'], state['deadline_epoch']
@@ -59,7 +74,7 @@ def daemon(run):
     signal.signal(signal.SIGTERM, stop)
     signal.signal(signal.SIGINT, stop)
     try:
-        if time.time() >= deadline:
+        if remaining(state) <= 0:
             raise RuntimeError('Deadline elapsed before allocation')
         # Intent is durable before POST. Never retry a potentially successful POST.
         payload = {'pod': dict(cfg['pod'], name=name), 'provider': cfg['provider'], 'disks': []}
@@ -84,7 +99,7 @@ def daemon(run):
             raise RuntimeError('Allocation not found after one POST; no automatic retry')
         state.update(id=ident, controller_pid=os.getpid(), phase='monitoring')
         write(run / 'state.json', state)
-        while time.time() < deadline - cfg['budget']['shutdown_grace_seconds'] and not (run / 'STOP').exists():
+        while remaining(state) > cfg['budget']['shutdown_grace_seconds'] and not (run / 'STOP').exists():
             p = unwrap(client.get('/pods/' + ident))
             if not owned(p, name, excluded, ident):
                 raise RuntimeError('Live ownership mismatch')
@@ -138,6 +153,8 @@ def main():
     run.mkdir(parents=True, exist_ok=False)
     write(run / 'config.json', cfg)
     state = {'name': 'qwen38-specialist-' + stamp, 'started_epoch': time.time(), 'deadline_epoch': time.time() + cfg['budget']['max_lifetime_seconds'], 'phase': 'starting', 'controller_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
+    write(run / 'state.json', state)
+    state['deadline_monotonic'] = time.monotonic() + cfg['budget']['max_lifetime_seconds']
     write(run / 'state.json', state)
     with (run / 'controller.log').open('ab') as log:
         proc = subprocess.Popen([sys.executable, '-B', str(Path(__file__).resolve()), 'daemon', '--run', str(run)], stdin=subprocess.DEVNULL, stdout=log, stderr=log, start_new_session=True)
