@@ -1,0 +1,117 @@
+{
+  "arm": "alone",
+  "events": [
+    {
+      "thread_id": "01a08464-5521-76e1-a252-6331bc66e209",
+      "type": "thread.started"
+    },
+    {
+      "type": "turn.started"
+    },
+    {
+      "item": {
+        "id": "item_0",
+        "text": "{\"boolean_in_range_0\":\"true\",\"boolean_in_range_1\":\"false\",\"boolean_in_range_2\":\"false\",\"boolean_in_range_3\":\"false\",\"boolean_longer_0\":\"false\",\"boolean_longer_1\":\"true\",\"boolean_longer_2\":\"true\",\"boolean_longer_3\":\"false\",\"boolean_composition_0\":\"false\",\"boolean_composition_1\":\"true\",\"boolean_composition_2\":\"true\",\"boolean_composition_3\":\"false\"}",
+        "type": "agent_message"
+      },
+      "type": "item.completed"
+    },
+    {
+      "type": "turn.completed",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 13671,
+        "output_tokens": 299,
+        "reasoning_output_tokens": 196
+      }
+    }
+  ],
+  "family": "boolean",
+  "forbidden_tool_event": false,
+  "prompt_sha256": "4f773abcc0bf58c9486b137120d3dcd7594de20843de74876e42d7677b20e49b",
+  "returncode": 0,
+  "rows": [
+    {
+      "answer": "true",
+      "correct": true,
+      "id": "boolean_in_range_0",
+      "stratum": "in_range"
+    },
+    {
+      "answer": "false",
+      "correct": true,
+      "id": "boolean_in_range_1",
+      "stratum": "in_range"
+    },
+    {
+      "answer": "false",
+      "correct": true,
+      "id": "boolean_in_range_2",
+      "stratum": "in_range"
+    },
+    {
+      "answer": "false",
+      "correct": true,
+      "id": "boolean_in_range_3",
+      "stratum": "in_range"
+    },
+    {
+      "answer": "false",
+      "correct": true,
+      "id": "boolean_longer_0",
+      "stratum": "longer"
+    },
+    {
+      "answer": "true",
+      "correct": true,
+      "id": "boolean_longer_1",
+      "stratum": "longer"
+    },
+    {
+      "answer": "true",
+      "correct": true,
+      "id": "boolean_longer_2",
+      "stratum": "longer"
+    },
+    {
+      "answer": "false",
+      "correct": true,
+      "id": "boolean_longer_3",
+      "stratum": "longer"
+    },
+    {
+      "answer": "false",
+      "correct": true,
+      "id": "boolean_composition_0",
+      "stratum": "composition"
+    },
+    {
+      "answer": "true",
+      "correct": true,
+      "id": "boolean_composition_1",
+      "stratum": "composition"
+    },
+    {
+      "answer": "true",
+      "correct": true,
+      "id": "boolean_composition_2",
+      "stratum": "composition"
+    },
+    {
+      "answer": "false",
+      "correct": true,
+      "id": "boolean_composition_3",
+      "stratum": "composition"
+    }
+  ],
+  "stderr": "Reading additional input from stdin...\n2026-09-09T04:19:23.043426Z  WARN codex_core::shell_snapshot: Failed to create shell snapshot for powershell: Shell snapshot not supported yet for PowerShell\n",
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 0,
+    "input_tokens": 13671,
+    "output_tokens": 299,
+    "reasoning_output_tokens": 196
+  },
+  "wall_seconds": 10.842999999999847
+}
