@@ -2,14 +2,14 @@
 
 Date: 2026-09-08.
 Worktree: C:/projects/LoopedTransformers/tmp/candidate-c-v06-rollout.
-Status: **2 of 9 runs trained, fully replayed and committed**. The third run
-(tied_graph, seed 479) is running. This is not the final matched result.
+Status: **3 of 9 runs trained, fully replayed and committed**. All tied runs are
+complete; the first single-visit control is running. This is not the final matched result.
 
 ## Outcome so far
 
-Adding collision-dependent fitting examples makes the first two tied models
+Adding collision-dependent fitting examples makes all three tied models
 exact on all 92 collision diagnostics. It does not establish better general
-reasoning: both fail ARC transfer, and seed 463 regresses on original synthetic
+reasoning: all fail ARC transfer, and seed 463 regresses on original synthetic
 extrapolation and the 600 factor probes. The registered promotion gates already
 fail; all remaining controls must nevertheless finish unchanged.
 
@@ -59,24 +59,27 @@ separately from actual mixed-fit confusion.
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | 457 | 31/31 | 52/92 -> 92/92 | 23/24 -> 23/24 | 16/16 -> 16/16 | 16/16 -> 15/16 | 1/90 -> 0/90 |
 | 463 | 31/31 | 92/92 -> 92/92 | 24/24 -> 23/24 | 16/16 -> 13/16 | 15/16 -> 13/16 | 0/90 -> 0/90 |
+| 479 | 31/31 | 0/92 -> 92/92 | 20/24 -> 23/24 | 16/16 -> 16/16 | 15/16 -> 15/16 | 0/90 -> 0/90 |
 
-Both have correct ranking and correct zero-threshold endpoint labels on all
+All three have correct ranking and correct zero-threshold endpoint labels on all
 92 diagnostic action pairs. Seed 457 has two false-positive mixed-fit action
-labels; seed 463 fits all 1,193 mixed-fit labels correctly. Perfect fitting
+labels; seeds 463 and 479 fit all 1,193 mixed-fit labels correctly. Perfect fitting
 labels therefore do not imply transfer.
 
 On the 600 unchanged factor probes, seed 457 gains 3 and loses 4 valid
 solutions (5 exact gains, 7 exact losses). Seed 463 gains none and loses 53 valid
-solutions (48 exact losses). These are paired outcomes against hash-pinned
+solutions (48 exact losses). Seed 479 gains 76 and loses 8 valid solutions,
+with the same exact gains/losses. These are paired outcomes against hash-pinned
 parent checkpoint results, not comparisons against a newly tuned baseline.
 
 Seed 457 passes the 0.0001 trained-score equivariance tolerance with maximum
 error 0.00008553266525268555. Seed 463 fails it with error
-0.00015926361083984375. Each check includes 216 rotations and 72 permutations.
+0.00015926361083984375; seed 479 also fails, at 0.00012928247451782227.
+Each check includes 216 rotations and 72 permutations.
 Observed peak process memory is about 402 MiB. This is a small CPU/RAM
 experiment, not evidence of training a broadly capable reasoning model.
 
-Run commits: 225cda7 (457), 8466123 (463). Both saved checkpoints were loaded
+Run commits: 225cda7 (457), 8466123 (463), 12116ce (479). All saved checkpoints were loaded
 fresh and every evaluation output replayed exactly before their commits.
 The full regression suite passed 314 tests.
 
