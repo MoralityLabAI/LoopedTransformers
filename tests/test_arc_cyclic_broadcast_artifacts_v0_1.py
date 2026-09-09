@@ -177,5 +177,46 @@ class CyclicArtifactTests(unittest.TestCase):
             self.assertEqual(interventions["boundary"]["trace"]["advances"][-1]["next_phase"], 3)
 
 
+
+    def test_aggregate_gates_recomputed_from_case_level_records(self):
+        matched = runner.read_json(self.directory / "matched_result.json")
+        primary = [r for r in self.runs if r["policy"] == "typed_cell"]
+        controls = [r for r in self.runs if r["policy"] != "typed_cell"]
+        def accepted(result):
+            return sorted(i for row in result["arc"]["results"]
+                          if row["full_fit_exact"] and all(f["exact"] for f in row["omitted_demo_folds"])
+                          for i in row["source_indices"])
+        def wrap_accuracy(result):
+            rows = [r for r in result["positives"] if r["wrap_required"]]
+            self.assertEqual(len(rows), 352)
+            return sum(r["exact"] for r in rows) / len(rows)
+        advantage = min(map(wrap_accuracy, primary)) - max(map(wrap_accuracy, controls))
+        old = runner.read_json(self.config["components"]["hybrid_result"]["path"])
+        old_sources = {i for ids in old["accepted_source_indices"] for i in ids}
+        gates = {
+            "each_typed_equality_exact": all(all(c["exact"] for c in r["local"]["equalities"]) for r in primary),
+            "each_typed_phase_exact": all(all(c["exact"] for c in r["local"]["phases"]) for r in primary),
+            "each_typed_positive_grid_exact": all(all(c["exact"] for c in r["positives"]) for r in primary),
+            "each_typed_structural_negative_refusal": all(all(c["exact"] for c in r["negatives"]) for r in primary),
+            "each_typed_preserves_both_ambiguities":
+                all(all(p["passed"] for p in r["probes"]["ambiguity"].values()) for r in primary),
+            "each_typed_forced_error_changes_actual_state_and_output_or_refusal":
+                all(r["probes"]["interventions"]["early_passed"] and
+                    r["probes"]["interventions"]["boundary_passed"] for r in primary),
+            "each_typed_matches_exact_teacher_arc_sources": all(accepted(r) == accepted(self.teacher) for r in primary),
+            "each_typed_adds_source2457_beyond_frozen_hybrid":
+                2457 not in old_sources and all(2457 in accepted(r) for r in primary),
+            "minimum_typed_wrap_required_grid_advantage_over_best_masked_control":
+                advantage >= self.config["gates"]["minimum_typed_wrap_required_grid_advantage_over_best_masked_control"],
+            "all_checkpoint_replays_exact": all(
+                runner.read_json(self.directory / f'{r["policy"]}_seed{r["seed"]}_replay.json')["status"]
+                == "fresh_checkpoint_replay_exact" for r in self.runs)}
+        self.assertEqual(matched["gates"], gates)
+        self.assertEqual(matched["wrap_required_advantage"], advantage)
+        self.assertEqual(matched["nominate_for_separate_compatibility_audit"], all(gates.values()))
+        self.assertFalse(matched["integrated"])
+        self.assertFalse(matched["environment_mastery_established"])
+
+
 if __name__ == "__main__":
     unittest.main()
