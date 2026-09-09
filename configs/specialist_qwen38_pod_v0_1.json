@@ -1,0 +1,52 @@
+{
+  "schema": "qwen38-dedicated-pod-v0.1",
+  "authorization": "User: just do a new one for this",
+  "model": {
+    "id": "Qwen/Qwen3.8-27B",
+    "revision": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+    "precision": "bfloat16"
+  },
+  "budget": {
+    "max_hourly_usd": 3.29,
+    "max_lifetime_seconds": 7200,
+    "max_compute_usd": 6.58,
+    "shutdown_grace_seconds": 120,
+    "allocation_attempts": 1,
+    "notes": "Compute ceiling excludes separately billed storage or provider delays. Local detached deadline controller terminates the exact owned pod; not a provider-enforced spending cap."
+  },
+  "pod": {
+    "cloudId": "gpu_1x_h100_pcie",
+    "gpuType": "H100_80GB",
+    "socket": "PCIe",
+    "gpuCount": 1,
+    "diskSize": 1024,
+    "vcpus": 26,
+    "memory": 200,
+    "image": "cuda_12_6_pytorch_2_7",
+    "dataCenterId": "us-west-3",
+    "country": "US",
+    "maxPrice": 3.29,
+    "sshKeyId": "814c50a0ef6943c5a3628b449d2b8476",
+    "autoRestart": false
+  },
+  "provider": {
+    "type": "lambdalabs"
+  },
+  "safety": {
+    "ssh_key": "/home/duganist/.ssh/id_rsa",
+    "other_pods_must_not_be_modified": [
+      "2969c22a8d1e414ba328ae69c0ec0634",
+      "2bf3b09bb42643b08c093944aadb6d09"
+    ],
+    "listen": "127.0.0.1",
+    "no_persistent_disks": true,
+    "upload_scope": "Public model-serving bootstrap only; no account credentials, original datasets, protected answers or unrelated project files.",
+    "remote_artifacts": "Public model weights may be removed when the task-owned pod is terminated; all experiment evidence must be copied locally first."
+  },
+  "evaluation": "No new training. Freeze runtime and successor inference registration before scoring. Existing six specialists and previous results remain immutable.",
+  "sources": [
+    "https://docs.primeintellect.ai/api-reference/pods/create-pod",
+    "https://huggingface.co/Qwen/Qwen3.8-27B",
+    "https://recipes.vllm.ai/Qwen/Qwen3.8-27B"
+  ]
+}
