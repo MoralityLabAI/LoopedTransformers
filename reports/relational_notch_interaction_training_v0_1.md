@@ -2,9 +2,9 @@
 
 Date: 2026-09-08.
 Worktree: C:/projects/LoopedTransformers/tmp/candidate-c-v06-rollout.
-Status: **6 of 9 runs trained, fully replayed and committed**. All tied and
-single-visit runs are complete; the edge-masked controls are running.
-This is not the final matched result.
+Status: **9 of 9 runs trained, fully replayed and committed**.
+All 322 regression/artifact tests pass. Matched-aggregate construction and its
+separate replay are running; this report is not yet the final closeout receipt.
 
 ## Outcome so far
 
@@ -12,7 +12,7 @@ Adding collision-dependent fitting examples makes all three tied models
 exact on all 92 collision diagnostics. It does not establish better general
 reasoning: all fail ARC transfer, and seed 463 regresses on original synthetic
 extrapolation and the 600 factor probes. The registered promotion gates already
-fail; all remaining controls must nevertheless finish unchanged.
+fail. All controls finished unchanged; neither registered mechanism margin passes.
 
 The verified hybrid stays at 9/90 original fit REFUSE ARC tasks. No new model is
 integrated. No official question input, held answer, calibration or grouped-holdout
@@ -122,14 +122,65 @@ budgets, all new/legacy/factor/collision output certificates, confusion
 denominators, identity probes, numerical tolerance and ARC acceptance accounting.
 Its seven available-result tests pass on all six saved cells. Its separate
 complete-matrix test correctly rejects incomplete availability and must pass
-on all nine cells at final closeout. No training or inference source changed.
+on all nine cells at final closeout. It has now passed on all nine cells, along
+with the full 322-test suite. No training or inference source changed.
+
+## Replay-verified edge-masked controls
+
+| Seed | New fitting exact | Original train exact | Original test exact | Original extrapolation valid / exact | Collision exact | ARC full-and-all-fold tasks |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 457 | 0/31 | 32/32 | 24/24 | 16/16 / 15/16 | 0/92 | 0/90 |
+| 463 | 0/31 | 32/32 | 24/24 | 16/16 / 15/16 | 0/92 | 0/90 |
+| 479 | 0/31 | 32/32 | 24/24 | 16/16 / 15/16 | 0/92 | 0/90 |
+
+Every collision root pair is tied for every masked seed. The unchanged forward
+tie order chooses no feasible first action on these probes. The separate
+reverse-order diagnostic yields 92, 60 and 80 feasible first choices; it is not
+a changed rollout policy or a count of complete solutions. No tie-order or
+refusal-threshold repair is applied.
+
+These controls are intentionally information-limited on the constructed family:
+the certified opposing candidates have identical scalar input features, and the
+edge-mask removes their relational distinction. Their failure is not evidence
+that more training could separate those identical inputs. Conversely, their
+perfect old test/extrapolation validity shows that the older corpus does not
+require that distinction in the same way.
+
+All three pass numerical equivariance (maximum errors 0.000026702880859375,
+0.00005078315734863281 and 0.00003123283386230469). Mixed-fit false positives
+are 57, 61 and 57, with no false negatives.
+
+Edge-masked run commits: 37d8aa2 (457), 21f21cc (463), b209e09 (479).
+
+## Fixed-denominator mechanism comparison
+
+| Policy | Original combined test/extrapolation validity | Separate collision exactness |
+| --- | ---: | ---: |
+| Tied | 114/120 = 95.0% | 276/276 = 100% |
+| Single visit | 112/120 = 93.3333% | 184/276 = 66.6667% |
+| Edge masked | 120/120 = 100% | 0/276 = 0% |
+
+The registered primary loop difference is +1.6667 percentage points, and the
+registered primary relation difference is -5 points. Both fail their required
++5-point margins. The separate collision results are informative but are not
+substituted for those primary metrics.
+
+Promotion also fails independently: one tied seed falls below the 90%
+extrapolation-validity gate, every tied seed fails ARC source 2454 transfer,
+and two tied seeds exceed the numerical tolerance. Collision exactness and
+individual checkpoint replay pass. No seed is nominated or integrated.
+
+Across all nine runs, measured training-plus-evaluation wall time sums to
+1,413.0 seconds (about 23.6 minutes), excluding setup, later full replays and
+Git operations. Maximum observed process RSS is 402.715 MiB. These measurements
+were made while other project work was running, not as a hardware benchmark.
 
 ## Interpretation and full-goal boundary
 
 The result so far shows acquisition/retention of this constructed collision
 family alongside regressions elsewhere. It does not establish why the
-regressions occur or a general edge benefit. The registered loop margin fails;
-the relation comparison still requires the remaining frozen controls. Do not adjust
+regressions occur or a general edge benefit. Both registered mechanism margins
+fail. Do not adjust
 the refusal threshold, fitting data, architecture or loss after these outcomes.
 
 The imported markdown is the GCPT design memo, not the unavailable June 2025
@@ -149,9 +200,9 @@ scores or the 9/90 hybrid diagnostic for the user's full environment goal.
 
 ## Required closeout
 
-Finish all nine registered cells and commit each replay-verified result.
-Then generate and independently replay the matched aggregate, report all seeds
-and controls, and update this interim report. Keep the independent frozen
+All nine registered cells and their individual commits are complete. Finish
+the running matched-aggregate construction and independent replay, commit the
+verified aggregate, then finalize this report. Keep the independent frozen
 v0.3.1 closeout worktree untouched. Do not nominate or integrate this candidate
 under failed gates. The full environment goal remains active.
 
