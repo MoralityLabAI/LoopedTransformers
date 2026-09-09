@@ -1,0 +1,44 @@
+{
+  "schema": "specialist-value-pilot-preflight-v0.1",
+  "status": "preflight-only-not-experiment-registration",
+  "date": "2026-09-09",
+  "authorization": {
+    "user": "4 hrs, just try to get it done efficiently before 30% weekly becomes 0",
+    "cpu_training_seconds_total_cap": 14400,
+    "paid_api_spend_authorized_usd": 0,
+    "notes": [
+      "Four hours is a ceiling, not a target.",
+      "No model training until semantic audit and matched-arm endpoint requirements pass.",
+      "No automatic sweeps, retries of failed experiments, or follow-up campaigns."
+    ]
+  },
+  "sources": {
+    "root": "C:/projects/LoopedTransformers/.venv/intellect3-cache/logic-env-36de2d0/logic_env/games/tasks",
+    "registrations": [
+      "configs/intellect3_logic_solver_tranche_v0_1.json",
+      "configs/intellect3_logic_solver_tranche_v0_2.json"
+    ],
+    "integrity_receipt": "reports/specialist_value_pilot_source_integrity_v0_1.md"
+  },
+  "audit": {
+    "inputs": "Only pinned public source and hand-constructed unit fixtures. No dataset rows or model checkpoints.",
+    "checks": [
+      "Verify six SHA-256 source receipts before fixture execution.",
+      "Boolean: final-box parsing, case/order/duplicates, missing/unbalanced box, non-Boolean arithmetic truthiness and short-circuit behavior.",
+      "Web: simple statement truth conditions exhaustively for two persons; at-least-one truth/lie wording exhaustively for three persons; verifier answer length and format.",
+      "Mathador: exact number multiset and operator checks, division-zero rejection, grouped-expression verifier acceptance versus generator left-fold enumeration, repeated operator character acceptance."
+    ],
+    "limits": {
+      "wall_seconds": 60,
+      "generated_corpus_rows": 0,
+      "model_inference_calls": 0,
+      "optimizer_steps": 0
+    },
+    "report_rule": "Record discrepancies without patching pinned sources. A demonstrated semantics mismatch blocks unchanged experiment launch; propose remediation before a new registration."
+  },
+  "launch_unresolved": [
+    "A permitted frozen orchestration LLM endpoint. Existing API credentials do not authorize charges.",
+    "Semantic discrepancy disposition, complete generation contract and structural splits.",
+    "Architecture, seeds, sample sizes, tools/prompts, evaluation resource cap, numerical stop/go margins."
+  ]
+}
