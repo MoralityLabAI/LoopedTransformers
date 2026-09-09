@@ -1,8 +1,9 @@
 # Remaining ARC fit evidence after the interaction experiment
 
 Date: 2026-09-08. Read-only inspection, not an experiment registration.
-No new program was executed, fitted or trained for this note. The frozen
-interaction aggregate/replay is still running.
+No new program was executed, fitted or trained for this note. It was recorded
+while the frozen interaction aggregate/replay was running; that prerequisite
+has since completed exactly in aggregate commit 9cbde06.
 
 ## Verified scope
 
@@ -81,9 +82,10 @@ not be neural discovery of the high-level program, proof that recurrence is
 necessary, or implementation of the unavailable 256-bit codec. Broader
 environment mastery remains a separate unmet requirement.
 
-## Current prerequisite
+## Prerequisite completed; successor still untested
 
-Finish session 11833's registered aggregate and verify-aggregate commands,
-commit the verified matched result, and finalize the interaction report before
-starting this or another successor experiment. Preserve all failed gates and
-leave official/protected evaluation sealed.
+The registered aggregate and verify-aggregate commands completed exactly;
+the matched result is committed as 9cbde06 and the interaction report is
+finalized. A new registration must precede successor implementation, generation
+or execution. Preserve all failed gates and leave official/protected evaluation
+sealed.

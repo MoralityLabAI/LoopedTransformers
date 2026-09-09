@@ -1,13 +1,13 @@
-# Relational notch interaction training v0.1 — interim evidence
+# Relational notch interaction training v0.1 — verified comparison
 
 Date: 2026-09-08.
 Worktree: C:/projects/LoopedTransformers/tmp/candidate-c-v06-rollout.
 Status: **9 of 9 runs trained, fully replayed and committed**.
 All 325 regression/artifact/aggregate tests pass. The matched aggregate is
-constructed and independently accounting-audited. Its separate full checkpoint
-replay is running; this report is not yet the final closeout receipt.
+constructed, independently accounting-audited, and fully replayed exactly.
+Verified aggregate commit: 9cbde06. This experiment is closed without promotion.
 
-## Outcome so far
+## Outcome
 
 Adding collision-dependent fitting examples makes all three tied models
 exact on all 92 collision diagnostics. It does not establish better general
@@ -177,7 +177,7 @@ Across all nine runs, measured training-plus-evaluation wall time sums to
 Git operations. Maximum observed process RSS is 402.715 MiB. These measurements
 were made while other project work was running, not as a hardware benchmark.
 
-## Constructed aggregate and independent accounting
+## Aggregate verification and independent accounting
 
 The matched aggregate has been written after another complete nine-checkpoint
 replay. Its SHA-256 is:
@@ -191,13 +191,13 @@ gains and losses from saved run records and pinned predecessors.
 They pass; the full suite passes 325 tests. Audit commit: 15e1eab.
 
 These tests do not replace neural checkpoint replay or establish new
-generalization. The separate verify-aggregate command is still reconstructing
-all nine checkpoints and will compare the entire result with the saved JSON.
-The running closeout command commits the aggregate only after that succeeds.
+generalization. The separate verify-aggregate command reconstructed all nine
+checkpoints and reproduced the entire saved JSON exactly at the same hash.
+The verified aggregate was then committed as 9cbde06.
 
 ## Interpretation and full-goal boundary
 
-The result so far shows acquisition/retention of this constructed collision
+The result shows acquisition/retention of this constructed collision
 family alongside regressions elsewhere. It does not establish why the
 regressions occur or a general edge benefit. Both registered mechanism margins
 fail. Do not adjust
@@ -218,13 +218,17 @@ Neither historical count establishes a current integrated, question-only,
 all-29-task reward-1.0 result. Do not substitute adjusted counts, synthetic
 scores or the 9/90 hybrid diagnostic for the user's full environment goal.
 
-## Required closeout
+## Disposition and next scope
 
-All nine registered cells and their individual commits are complete. Finish
-the running independent aggregate replay, commit the
-verified aggregate, then finalize this report. Keep the independent frozen
-v0.3.1 closeout worktree untouched. Do not nominate or integrate this candidate
-under failed gates. The full environment goal remains active.
+All nine registered cells, individual replays, aggregate construction, separate
+aggregate replay and independent accounting checks are complete. Preserve this
+failed instance without threshold, data or architecture retuning.
+
+The independent frozen v0.3.1 closeout worktree remains untouched and continues
+separately. No candidate from this experiment is nominated or integrated.
+The full environment goal remains active. The separately recorded fit-only
+inspection identifies an untested cyclic-broadcast family for a new registration;
+it is not a solved task or a promotion result.
 
 ## Artifacts
 
