@@ -3,8 +3,9 @@
 Date: 2026-09-08.
 Worktree: C:/projects/LoopedTransformers/tmp/candidate-c-v06-rollout.
 Status: **9 of 9 runs trained, fully replayed and committed**.
-All 322 regression/artifact tests pass. Matched-aggregate construction and its
-separate replay are running; this report is not yet the final closeout receipt.
+All 325 regression/artifact/aggregate tests pass. The matched aggregate is
+constructed and independently accounting-audited. Its separate full checkpoint
+replay is running; this report is not yet the final closeout receipt.
 
 ## Outcome so far
 
@@ -123,7 +124,8 @@ denominators, identity probes, numerical tolerance and ARC acceptance accounting
 Its seven available-result tests pass on all six saved cells. Its separate
 complete-matrix test correctly rejects incomplete availability and must pass
 on all nine cells at final closeout. It has now passed on all nine cells, along
-with the full 322-test suite. No training or inference source changed.
+with the full 325-test suite including the aggregate checks below.
+No training or inference source changed.
 
 ## Replay-verified edge-masked controls
 
@@ -175,6 +177,24 @@ Across all nine runs, measured training-plus-evaluation wall time sums to
 Git operations. Maximum observed process RSS is 402.715 MiB. These measurements
 were made while other project work was running, not as a hardware benchmark.
 
+## Constructed aggregate and independent accounting
+
+The matched aggregate has been written after another complete nine-checkpoint
+replay. Its SHA-256 is:
+
+    a9f786d16ebe962b7570c829af450434e56e0d3dd6f6ae5c4efab876c74a0755
+
+Three independent accounting tests recompute the complete matrix identities,
+hash provenance, field mappings, policy means, fixed denominators, both
+five-point margins, all promotion gates, and paired legacy/factor/collision
+gains and losses from saved run records and pinned predecessors.
+They pass; the full suite passes 325 tests. Audit commit: 15e1eab.
+
+These tests do not replace neural checkpoint replay or establish new
+generalization. The separate verify-aggregate command is still reconstructing
+all nine checkpoints and will compare the entire result with the saved JSON.
+The running closeout command commits the aggregate only after that succeeds.
+
 ## Interpretation and full-goal boundary
 
 The result so far shows acquisition/retention of this constructed collision
@@ -201,7 +221,7 @@ scores or the 9/90 hybrid diagnostic for the user's full environment goal.
 ## Required closeout
 
 All nine registered cells and their individual commits are complete. Finish
-the running matched-aggregate construction and independent replay, commit the
+the running independent aggregate replay, commit the
 verified aggregate, then finalize this report. Keep the independent frozen
 v0.3.1 closeout worktree untouched. Do not nominate or integrate this candidate
 under failed gates. The full environment goal remains active.
@@ -214,4 +234,6 @@ under failed gates. The full environment goal remains active.
 - [Runner](C:/projects/LoopedTransformers/tmp/candidate-c-v06-rollout/research_gym/scripts/relational_notch_interaction_training_v0_1.py)
 - [Tests](C:/projects/LoopedTransformers/tmp/candidate-c-v06-rollout/tests/test_relational_notch_interaction_training_v0_1.py)
 - [Independent artifact tests](C:/projects/LoopedTransformers/tmp/candidate-c-v06-rollout/tests/test_relational_notch_interaction_artifacts_v0_1.py)
+- [Matched aggregate](C:/projects/LoopedTransformers/tmp/candidate-c-v06-rollout/experiments/relational_notch_interaction_training_v0_1/matched_result.json)
+- [Independent aggregate tests](C:/projects/LoopedTransformers/tmp/candidate-c-v06-rollout/tests/test_relational_notch_interaction_aggregate_v0_1.py)
 - [Latest historical full-scope audit](C:/projects/LoopedTransformers/tmp/candidate-c-v06-rollout/data/benchmarks/intellect3_logic_mastery_audit_2026_08_30_v0_7.json)
