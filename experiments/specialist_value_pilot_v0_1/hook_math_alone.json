@@ -1,0 +1,117 @@
+{
+  "arm": "alone",
+  "events": [
+    {
+      "thread_id": "01a08469-f93b-7331-8054-12f3c0d3d8e7",
+      "type": "thread.started"
+    },
+    {
+      "type": "turn.started"
+    },
+    {
+      "item": {
+        "id": "item_0",
+        "text": "{\"math_in_range_0\":\"(8/2)*1\",\"math_in_range_1\":\"7-(7-4)\",\"math_in_range_2\":\"7+9+9\",\"math_in_range_3\":\"9+4-3\",\"math_longer_0\":\"(4-2)*(2/2)\",\"math_longer_1\":\"(8*3)/(8-4)\",\"math_longer_2\":\"(8*2)+(4/2)\",\"math_longer_3\":\"(7-5)/(9-7)\",\"math_composition_0\":\"14+(12-12)\",\"math_composition_1\":\"10-(15-12)\",\"math_composition_2\":\"14-(15-13)\",\"math_composition_3\":\"14+(10-10)\"}",
+        "type": "agent_message"
+      },
+      "type": "item.completed"
+    },
+    {
+      "type": "turn.completed",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 9984,
+        "input_tokens": 13783,
+        "output_tokens": 664,
+        "reasoning_output_tokens": 491
+      }
+    }
+  ],
+  "family": "math",
+  "forbidden_tool_event": false,
+  "prompt_sha256": "f9ad16396eb4a91e69aebb9730a056dcc743501c34b042f222392e0aee60243b",
+  "returncode": 0,
+  "rows": [
+    {
+      "answer": "(8/2)*1",
+      "correct": true,
+      "id": "math_in_range_0",
+      "stratum": "in_range"
+    },
+    {
+      "answer": "7-(7-4)",
+      "correct": true,
+      "id": "math_in_range_1",
+      "stratum": "in_range"
+    },
+    {
+      "answer": "7+9+9",
+      "correct": true,
+      "id": "math_in_range_2",
+      "stratum": "in_range"
+    },
+    {
+      "answer": "9+4-3",
+      "correct": true,
+      "id": "math_in_range_3",
+      "stratum": "in_range"
+    },
+    {
+      "answer": "(4-2)*(2/2)",
+      "correct": true,
+      "id": "math_longer_0",
+      "stratum": "longer"
+    },
+    {
+      "answer": "(8*3)/(8-4)",
+      "correct": true,
+      "id": "math_longer_1",
+      "stratum": "longer"
+    },
+    {
+      "answer": "(8*2)+(4/2)",
+      "correct": true,
+      "id": "math_longer_2",
+      "stratum": "longer"
+    },
+    {
+      "answer": "(7-5)/(9-7)",
+      "correct": true,
+      "id": "math_longer_3",
+      "stratum": "longer"
+    },
+    {
+      "answer": "14+(12-12)",
+      "correct": true,
+      "id": "math_composition_0",
+      "stratum": "composition"
+    },
+    {
+      "answer": "10-(15-12)",
+      "correct": true,
+      "id": "math_composition_1",
+      "stratum": "composition"
+    },
+    {
+      "answer": "14-(15-13)",
+      "correct": true,
+      "id": "math_composition_2",
+      "stratum": "composition"
+    },
+    {
+      "answer": "14+(10-10)",
+      "correct": true,
+      "id": "math_composition_3",
+      "stratum": "composition"
+    }
+  ],
+  "stderr": "Reading additional input from stdin...\n2026-09-09T04:25:32.734069Z  WARN codex_core::shell_snapshot: Failed to create shell snapshot for powershell: Shell snapshot not supported yet for PowerShell\n",
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 9984,
+    "input_tokens": 13783,
+    "output_tokens": 664,
+    "reasoning_output_tokens": 491
+  },
+  "wall_seconds": 17.20300000000043
+}
