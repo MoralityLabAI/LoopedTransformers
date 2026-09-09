@@ -1,0 +1,193 @@
+{
+  "schema": "arc-neural-cyclic-broadcast-v0.1",
+  "status": "registered_before_compiler_implementation_generation_execution_or_model_scoring",
+  "prior_registration": "configs/arc_visible_composition_v0_1.json",
+  "prior_registration_sha256": "b299eda8edc324f2b61dfd94dfa177077c40e9c43728c3317c4c3cb17b12b818",
+  "source_root": "C:/projects/LoopedTransformers",
+  "components": {
+    "transfer_config": {
+      "path": "configs/arc_neural_multiplicity_transfer_v0_1.json",
+      "sha256": "11dc09b5b46f93637859b952973d127830d2fde2549580bf176c78615cb2e490"
+    },
+    "transfer_source": {
+      "path": "research_gym/scripts/arc_neural_multiplicity_transfer_v0_1.py",
+      "sha256": "e4ccd71129b7848a32988822f52845684f19711fe523437953cd57548d0c2c42"
+    },
+    "transfer_result": {
+      "path": "experiments/arc_neural_multiplicity_transfer_v0_1/matched_result.json",
+      "sha256": "e321ab7678d03cb9689d1aac881fa848ec27b9ab590dc9556436ee57d6705128"
+    },
+    "hybrid_config": {
+      "path": "configs/arc_hybrid_module_set_v0_8.json",
+      "sha256": "601786b07410578e6721ee8bc460c69803f0dabe13a300945aaf5f229dbb8bb6"
+    },
+    "hybrid_source": {
+      "path": "research_gym/scripts/arc_hybrid_module_set_v0_8.py",
+      "sha256": "ab8b45005b0157bda0a9edb1dfbf89fdd79899779317e8bfa1266b6d1b55e4d6"
+    },
+    "hybrid_result": {
+      "path": "experiments/arc_hybrid_module_set_v0_8/result.json",
+      "sha256": "fbf7b85734b9f8c41f114f40184ad3b883bf7be6119a9b770f6adb88cd211f20"
+    },
+    "base_source": {
+      "path": "research_gym/scripts/arc_object_count_bar_v0_1.py",
+      "sha256": "ca0e5fabe790bb07f6736021f5e2682ae4576e6f93cddf82c1e34490b9a120b8"
+    },
+    "closed_interaction_result": {
+      "path": "experiments/relational_notch_interaction_training_v0_1/matched_result.json",
+      "sha256": "a9f786d16ebe962b7570c829af450434e56e0d3dd6f6ae5c4efab876c74a0755"
+    },
+    "closed_interaction_report": {
+      "path": "reports/relational_notch_interaction_training_v0_1.md",
+      "sha256": "ea32b30f0c868ba57e0cc920b83d9d59555c95101b4608286f18bf7dd0ef60e9"
+    },
+    "inspection_note": {
+      "path": "docs/arc_remaining_fit_inspection_2026_09_08.md",
+      "sha256": "5e09c79ccb0affd8fb816067af837b302d0137c644b0efcaa72cd618a61ccd93"
+    }
+  },
+  "claim": "Previously trained finite semantic cells can control a literal cyclic-address state and support a new fit-only ARC program family under a fixed structural grammar. This is compiled reuse of known gates, not neural discovery of the high-level program.",
+  "training_exposure": "Read-only adaptive inspection of source2457's three visible demonstrations motivated this family; source2441 was also inspected but no rule for it is implemented here. All2457 suffixes contain exactly two cycles, so arbitrary-length task semantics are not established by those demonstrations.",
+  "policies": [
+    "typed_cell",
+    "state_masked",
+    "instruction_masked"
+  ],
+  "seeds": [
+    307,
+    331,
+    353
+  ],
+  "models": "Use every frozen checkpoint pinned by transfer_config, through its unchanged load function. Materialize its576 literal predicted symbols; retain table/checkpoint hashes and9,796-parameter identity. Do not use the failed31,295-parameter notch controllers. No new neural optimization, fine-tuning or seed selection.",
+  "grammar": {
+    "mask_color": 0,
+    "minimum_canonical_height": 4,
+    "minimum_canonical_width": 2,
+    "maximum_grid_height": 30,
+    "maximum_grid_width": 30,
+    "minimum_distinct_code_colors": 2,
+    "orientations": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "orientation_definition": "Transform to canonical frame by clockwise rotation id%4, then horizontal reflection when id>=4. Invert by horizontal reflection first, then inverse rotation.",
+    "extent_modes": [
+      "fill_available",
+      "two_cycles_only"
+    ],
+    "maximum_program_candidates": 16,
+    "input": "In canonical frame, row0 is a nonzero code strip with at least2 distinct colors. Row1 is uniform nonzero separator color absent from the code. Every cell in rows2..H-1 is zero. Input colors are integers0..9. Infer header values, width and separator from each input; store no colors, shapes, dimensions, source identities or target grids in the program.",
+    "program": "Only orientation and extent_mode. fill_available fills the existing suffix without resizing. two_cycles_only additionally requires H=2+2W; on any other input extent it refuses. This second interpretation preserves the observed two-cycle ambiguity rather than silently discarding it.",
+    "render": "Preserve header/separator, initialize phase0, and fill each suffix row with the input code color at the actual current phase. Advance only between rows whose colors will be written; do not perform an unused final advance. Transform the completed grid back to its original frame. The reference teacher may use scalar modular indexing; the neural path must use the registered predicted wrap decision."
+  },
+  "runtime": {
+    "phase_bit_width": 5,
+    "cpu_threads": 1,
+    "maximum_parallel_runs": 1,
+    "maximum_semantic_steps_per_program": 675,
+    "maximum_semantic_steps_per_inference": 10800,
+    "neural_advance": "For actual phase in0..W-1, compare five little-endian bits of phase+1 and W using unchanged Runtime.compare. Its final predicted equality bit selects next phase0 when1 or phase+1 when0. Each comparison executes25 predicted semantic transitions. Do not calculate exact wrap equality/modulo, read reference phases, or correct predicted semantics in this path.",
+    "ownership": "Input parsing, orientation, bit extraction, integer increment, input-width bounds, row scheduling, phase assignment routing, input-code lookup and color writes remain exact supplied machinery. The wrap bit comes exclusively from predicted finite-cell transitions and changes the actual next comparison operands and written colors.",
+    "refusal": "Invalid predicted symbols or out-of-range phase cause refusal without correction, clamping, modulo recovery, alternate-program fallback or partial output. Any retained program refusing or disagreeing at query time refuses the whole family.",
+    "caches": "Input-only comparison caching under a fixed prediction table is permitted. Count all25 logical transitions per advance even on cache hits. Preserve phase trajectories, comparison operands, model-derived decision, comparison state hash and logical step counts.",
+    "prohibition": "No teacher or semantic_target calls from neural inference. Structural parser/bounds checks may reject invalid inputs/states; they must never replace a neural wrap decision."
+  },
+  "fit": "Enumerate all16 orientation/extent programs in orientation-major then declared-extent order. Retain every program whose neural executor exactly reproduces all supplied demonstrations. Empty/incomplete/unsupported fits refuse. Do not fit with teacher-generated classes and swap in neural execution afterward.",
+  "local_evaluation": {
+    "equality": "All1024 ordered pairs of five-bit integers0..31, compared against an independent integer-equality reference only after model execution.",
+    "phases": "All464 valid (width,phase) pairs for width2..30 and phase0..width-1, against independent modular-successor reference after execution.",
+    "expected_equality_cases": 1024,
+    "expected_phase_cases": 464
+  },
+  "synthetic": {
+    "seed": 20260908,
+    "widths": [
+      2,
+      3,
+      4,
+      5,
+      7,
+      10,
+      17,
+      30
+    ],
+    "heights": [
+      4,
+      7,
+      12,
+      20,
+      30
+    ],
+    "code_variants": [
+      "cycle",
+      "random"
+    ],
+    "positive_cases": 640,
+    "positive_generation": "Iterate width, height, code_variant in declared order. For each canonical base, shuffle colors1..9 with random.Random(seed); first color is separator and the remaining8 form the palette. cycle uses palette[i%8]. random forces the first two distinct palette entries at positions0,1 and samples remaining positions from the palette. Build once, then emit all8 orientations. The independent target renderer copies code[(r-2)%W] across suffix row r; it must not invoke the tested phase controller. No result-based selection or filtering.",
+    "positive_execution": "Condition the executor on its declared orientation and fill_available instruction. This tests execution of a supplied program, not neural program discovery. Record wrap-required and no-wrap subsets separately, where H-2>W is wrap-required.",
+    "expected_wrap_required_cases": 352,
+    "expected_no_wrap_cases": 288,
+    "negative_shapes": [
+      [
+        12,
+        5
+      ],
+      [
+        7,
+        3
+      ]
+    ],
+    "negative_kinds": [
+      "all_masked",
+      "zero_in_header",
+      "uniform_header",
+      "nonuniform_separator",
+      "zero_separator",
+      "separator_shares_code_color",
+      "nonzero_suffix"
+    ],
+    "negative_cases": 112,
+    "negative_generation": "For each declared shape use separator5 and a cyclic code from [1,2,3,4,6,7,8,9]. Apply each single corruption, then emit all8 orientations. all_masked zeros everything; zero_in_header sets[0,0]=0; uniform_header fills row0 with1; nonuniform_separator changes[1,0] to9; zero_separator zeros row1; separator_shares_code_color fills row1 with1; nonzero_suffix sets[2,0]=9. Every registered program must structurally refuse. No model-based selection.",
+    "correlation": "640 positives are80 canonical bases times8 poses;112 negatives are14 bases times8 poses, with possible duplicate grids. Record distinct input counts without deduplicating or changing denominators. These are constructed adaptive diagnostics, not independent fresh heldout tasks."
+  },
+  "ambiguity_probes": [
+    "Extent ambiguity: fit canonical width3/height8 code[1,2,4] and width2/height6 code[3,7], separator5, both exactly two cycles. Require both extent modes remain for every typed model. A width4/height7 query with code[1,2,4,7] and separator5 must refuse because the two_cycles_only interpretation is unsupported; no query target may select a mode.",
+    "Orientation ambiguity: fit width3/height9 code[1,2,1], separator5, and a second same-size code[3,4,3], separator5. Preserve both opposite code directions. Query the same size with nonpalindromic code[1,4,2], separator5, and require disagreement refusal. Do not collapse programs merely because they agree on fitting inputs."
+  ],
+  "interventions": [
+    "Canonical height7,width3,code[1,2,4],separator5. Force the last predicted symbol in the first25-step comparison (force_step24) to its alternate legal bit. Require the first next phase to change, its value to feed subsequent comparison operands, and the rendered grid to differ without teacher correction.",
+    "On the same fixture, flip the final predicted symbol in the third between-row advance, where true phase2 wraps. Require the actual predicted next phase3 and an out-of-bounds refusal, not a reset or repair."
+  ],
+  "preparation": "After this registration commit, implement and test, then freeze compiler source, generator source (if separate), corpus, exact teacher outputs, counts, phase/equality reference manifest and ambiguity/intervention fixtures. Confirm the closed predecessor hash/gates, all frozen components/checkpoints, all counts/bounds and reference construction. Preserve failures; do not discard/regenerate cases based on teacher or model outcomes.",
+  "evaluation": "Run the exact teacher once under the same grammar, then all9 frozen typed/masked checkpoint cells in policy-major/seed-major order, without optimization, skipping or early stopping. Evaluate exhaustive local equality/phases,640 positive conditioned grids,112 structural negatives, ambiguity/intervention probes, and all90 original fit REFUSE ARC tasks with full demonstrations and every omitted-demo fold. Omitted targets are used only for scoring after prediction. Replay every saved checkpoint table and outcome, independently audit accounting, and commit each completed step.",
+  "gates": {
+    "each_typed_equality_exact": 1,
+    "each_typed_phase_exact": 1,
+    "each_typed_positive_grid_exact": 1,
+    "each_typed_structural_negative_refusal": 1,
+    "each_typed_preserves_both_ambiguities": true,
+    "each_typed_forced_error_changes_actual_state_and_output_or_refusal": true,
+    "each_typed_matches_exact_teacher_arc_sources": true,
+    "each_typed_adds_source2457_beyond_frozen_hybrid": true,
+    "minimum_typed_wrap_required_grid_advantage_over_best_masked_control": 0.05,
+    "all_checkpoint_replays_exact": true
+  },
+  "promotion": "Only nominate after all gates pass. Integration is a separate preregistered compatibility/ambiguity audit that must preserve all9 hybrid accepts and existing learned tables, with no target-dependent fallback. No automatic integration or official evaluation.",
+  "outputs": {
+    "directory": "experiments/arc_neural_cyclic_broadcast_v0_1"
+  },
+  "boundaries": [
+    "Keep the closed interaction experiment and all failures unchanged.",
+    "Keep the separately running frozen v0.3.1 worktree untouched.",
+    "No official parquet, official question/test input, held answer, calibration or grouped-holdout fitting/tuning.",
+    "Same90 original nonaugmented fit REFUSE tasks; unsupported tasks remain in denominator.",
+    "No claim of high-level program discovery, new neural training, recurrence advantage over another backend, or implementation of the unavailable256-bit codec.",
+    "Do not substitute this family, synthetic accuracy or adjusted historical28/29 coverage for strict full-environment mastery."
+  ]
+}
