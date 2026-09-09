@@ -1,0 +1,101 @@
+{
+  "schema": "specialist-value-pilot-registration-v0.1",
+  "status": "frozen-before-implementation-and-data",
+  "date": "2026-09-09",
+  "scope": "Small constructed-diagnostic screen, not official INT-3 scoring, ARC-2 scoring, full mastery or a recurrence-advantage test.",
+  "source_disposition": {
+    "boolean_expressions": "Explicit True/False leaves and fully parenthesized not/and/or only. No world-knowledge leaves or arithmetic. Record this restricted diagnostic domain.",
+    "web_of_lies": "Simple truth/parity statements only on rooted trees with a known anchor; no quantified statements. One queried value; graph/name order shuffled.",
+    "mathador": "Positive integer input multiset; binary +,-,*,/ and parentheses only; exact rational arithmetic; every input used once. Solvable by construction; safe AST checker and complete bounded reference search; no upstream character-filter scoring."
+  },
+  "arms": [
+    "LLM-only",
+    "LLM+new learned specialist (seed401)",
+    "LLM+new learned specialist (seed409)",
+    "LLM+exact-coded specialist"
+  ],
+  "interface": "Question plus one automatically invoked structured specialist result for assisted arms, identical tool-result schema. This tests forced specialist assistance, not learned tool selection. Orchestration LLM may accept or correct a result. Mathador both backends use identical search mechanics and 32 expanded-state limit; only action ranking differs.",
+  "model": {
+    "architecture": "Existing research_gym.neural.looped_decoder.DecoderBlock reused, hidden32 heads2 pre-norm alpha1 beta1; shared block repeated4, char embedding128, learned positions192, final last-token binary head; three separately trained specialists",
+    "max_parameters": 50000,
+    "seeds": [
+      401,
+      409
+    ],
+    "train_steps": 1500,
+    "batch_size": 32,
+    "optimizer": "AdamW lr0.001 weight_decay0.01 clip_norm1",
+    "threads": 1,
+    "per_run_cpu_seconds_cap": 1200,
+    "per_run_ram_bytes_cap": 4294967296,
+    "selection": "Final step only; no validation-based checkpoint choice or retuning."
+  },
+  "data": {
+    "seed": 20260909,
+    "train_per_family": 1200,
+    "validation_per_family": 120,
+    "test_per_family_per_stratum": 4,
+    "strata": [
+      "in_range",
+      "longer",
+      "composition"
+    ],
+    "question_hash_disjoint": true,
+    "boolean_expressions": {
+      "train": "random trees maximum depth2..3",
+      "in_range": "random trees depth2..3",
+      "longer": "random trees depth4..5",
+      "composition": "depth4 alternating skewed chains"
+    },
+    "web_of_lies": {
+      "train": "random parent trees nodes4..7 query last node",
+      "in_range": "random parent trees nodes4..7",
+      "longer": "random parent trees nodes9..12",
+      "composition": "chain nodes8..10 (training explicitly excludes full chains)"
+    },
+    "mathador": {
+      "train": "3 numbers in1..9 target1..64; action-completability classifier on one uniformly sampled first action",
+      "in_range": "3 numbers1..9",
+      "longer": "4 numbers1..9",
+      "composition": "3 numbers10..15"
+    },
+    "math_labels": "Complete exact depth-first satisfiability of successor states, memoized by rational multiset and target; diagnostic labels generated separately from trained forward pass.",
+    "length": "Reject generation inputs over190 chars, fixed maximum100000attempts; stop rather than reduce counts.",
+    "freeze": "Freeze source/config hashes before generation; freeze corpus hashes before any optimizer or evaluation; all failures retained."
+  },
+  "llm": {
+    "transport": "Authenticated codex exec --ignore-user-config --ephemeral --sandbox read-only --skip-git-repo-check; features.shell_tool=false; clean prompt-only temporary working directory; no paid API; no tools allowed; reject any non-message tool event",
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "batches": 12,
+    "batch_cases": 12,
+    "calls_per_batch": 1,
+    "retries": 0,
+    "per_call_wall_seconds": 120,
+    "max_total_wall_seconds": 1800,
+    "stop_if_weekly_remaining_below_percent": 15,
+    "output": "JSON object mapping case IDs to answer strings; missing/unparseable/timeout entries remain failures.",
+    "prompt": "Answer each supplied problem independently. Do not use tools, files, web, or code execution. Any specialist result is fallible assistance, not a reference answer; you may correct it. Return only a JSON object mapping each id to its final answer string. Boolean and truth questions require exactly true or false. Arithmetic questions require a single expression using each given number once, only binary + - * / and parentheses; no powers, floor division or unary operators.",
+    "batch_order": "For each family boolean,web,math, evaluate 12cases in stratum order; arms order LLM-only,learned401,learned409,exact. Same questions and prompt; no feedback to any arm."
+  },
+  "budget": {
+    "user_training_cpu_seconds_total": 14400,
+    "planned_training_cpu_ceiling": 7200,
+    "paid_api_usd": 0,
+    "pod_launches": 0,
+    "model_training_runs_max": 6,
+    "endpoint_smoke_calls_already_used": 1,
+    "additional_endpoint_smoke_calls_max": 1,
+    "no_sweeps": true
+  },
+  "decision": {
+    "screen_positive_requires": "Both learned seeds >=11/12 in every family; learned-assisted macro correctness at least0.10 above LLM-only; no family loses more than1case versus LLM-only; learned-assisted correctness >= exact-assisted, and at least2x backend latency improvement over exact at equal correctness. Otherwise NO-GO for this frozen recipe; infrastructure incompletion => INCONCLUSIVE.",
+    "caveat": "36 questions is a screening set, not statistical confirmation. Report counts, Wilson intervals, all resources and failures. Cannot claim general research direction disproved, broad benchmark score or novel architecture superiority.",
+    "stop": "Stop unchanged on hash/semantic/split error, CPU/RAM cap or unavailable permitted endpoint. No implicit further experiments."
+  },
+  "source_files": [
+    "research_gym/scripts/specialist_value_pilot_v0_1.py",
+    "research_gym/neural/looped_decoder.py",
+    "research_gym/neural/schedule_executor.py"
+  ]
+}
