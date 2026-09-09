@@ -2,8 +2,9 @@
 
 Date: 2026-09-08.
 Worktree: C:/projects/LoopedTransformers/tmp/candidate-c-v06-rollout.
-Status: **3 of 9 runs trained, fully replayed and committed**. All tied runs are
-complete; the first single-visit control is running. This is not the final matched result.
+Status: **6 of 9 runs trained, fully replayed and committed**. All tied and
+single-visit runs are complete; the edge-masked controls are running.
+This is not the final matched result.
 
 ## Outcome so far
 
@@ -81,14 +82,54 @@ experiment, not evidence of training a broadly capable reasoning model.
 
 Run commits: 225cda7 (457), 8466123 (463), 12116ce (479). All saved checkpoints were loaded
 fresh and every evaluation output replayed exactly before their commits.
-The full regression suite passed 314 tests.
+The full pre-artifact regression suite passed 314 tests.
+
+## Replay-verified single-visit controls
+
+| Seed | New fitting exact | Original train exact | Original test exact | Original extrapolation valid / exact | Collision exact | ARC full-and-all-fold tasks |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 457 | 31/31 | 32/32 | 23/24 | 16/16 / 15/16 | 92/92 | 1/90 |
+| 463 | 31/31 | 32/32 | 23/24 | 16/16 / 15/16 | 0/92 | 0/90 |
+| 479 | 6/31 | 29/32 | 24/24 | 10/16 / 10/16 | 92/92 | 1/90 |
+
+The two ARC successes are both source 2454, already covered by the verified
+hybrid. They do not expand its coverage. All three single-visit models pass
+trained-score equivariance, with maximum errors 0.000030517578125,
+0.000025510787963867188 and 0.00007975101470947266 respectively.
+
+All three correctly rank all 92 collision root pairs. Seed 463 commits the
+correct first action in every grid, then refuses the second step in all 92.
+This is a continuation failure, unlike the original graph v0.1 seed-479 root
+refusal. Successful ranking alone is insufficient. Seed 479 completes all
+collision grids despite correctly classifying both root endpoints in only
+28/92 pairs; literal argmax can succeed while both candidate logits are positive.
+
+Mixed-fit false positives are 11, 1 and 172, with no false negatives for these
+seeds. Seed 479 therefore fails to fit most of the 31 new complete fitting
+problems within the fixed budget, despite learning all positive action labels.
+This result is retained, not retrained or replaced.
+
+For the unchanged primary combined test/extrapolation validity measure, tied
+runs total 114/120 (95.0%); single-visit runs total 112/120 (93.3333%).
+The difference is 1.6667 percentage points, below the registered five-point
+loop-effect requirement. The separate collision measure favors tied runs
+(276/276 versus 184/276), but does not replace the registered primary measure.
+These repeated, adaptive cases are not independent fresh heldout samples.
+
+Single-visit run commits: 1b578cf (457), 0bb3f52 (463), 307391e (479).
+Artifact-audit commit 93d4aed independently checks saved provenance, training
+budgets, all new/legacy/factor/collision output certificates, confusion
+denominators, identity probes, numerical tolerance and ARC acceptance accounting.
+Its seven available-result tests pass on all six saved cells. Its separate
+complete-matrix test correctly rejects incomplete availability and must pass
+on all nine cells at final closeout. No training or inference source changed.
 
 ## Interpretation and full-goal boundary
 
 The result so far shows acquisition/retention of this constructed collision
 family alongside regressions elsewhere. It does not establish why the
-regressions occur, a benefit from recurrent visits, or a general edge benefit.
-Those comparisons require the complete frozen nine-run matrix. Do not adjust
+regressions occur or a general edge benefit. The registered loop margin fails;
+the relation comparison still requires the remaining frozen controls. Do not adjust
 the refusal threshold, fitting data, architecture or loss after these outcomes.
 
 The imported markdown is the GCPT design memo, not the unavailable June 2025
@@ -121,4 +162,5 @@ under failed gates. The full environment goal remains active.
 - [Fitting corpus](C:/projects/LoopedTransformers/tmp/candidate-c-v06-rollout/experiments/relational_notch_interaction_training_v0_1/training_corpus.json)
 - [Runner](C:/projects/LoopedTransformers/tmp/candidate-c-v06-rollout/research_gym/scripts/relational_notch_interaction_training_v0_1.py)
 - [Tests](C:/projects/LoopedTransformers/tmp/candidate-c-v06-rollout/tests/test_relational_notch_interaction_training_v0_1.py)
+- [Independent artifact tests](C:/projects/LoopedTransformers/tmp/candidate-c-v06-rollout/tests/test_relational_notch_interaction_artifacts_v0_1.py)
 - [Latest historical full-scope audit](C:/projects/LoopedTransformers/tmp/candidate-c-v06-rollout/data/benchmarks/intellect3_logic_mastery_audit_2026_08_30_v0_7.json)
