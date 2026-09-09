@@ -1,0 +1,98 @@
+{
+  "schema": "arc-hybrid-module-set-v0.9",
+  "status": "registered_before_integration_implementation_or_evaluation",
+  "components": {
+    "base_config": {
+      "path": "configs/arc_hybrid_module_set_v0_8.json",
+      "sha256": "601786b07410578e6721ee8bc460c69803f0dabe13a300945aaf5f229dbb8bb6"
+    },
+    "base_source": {
+      "path": "research_gym/scripts/arc_hybrid_module_set_v0_8.py",
+      "sha256": "ab8b45005b0157bda0a9edb1dfbf89fdd79899779317e8bfa1266b6d1b55e4d6"
+    },
+    "base_result": {
+      "path": "experiments/arc_hybrid_module_set_v0_8/result.json",
+      "sha256": "fbf7b85734b9f8c41f114f40184ad3b883bf7be6119a9b770f6adb88cd211f20"
+    },
+    "operator_config": {
+      "path": "configs/arc_neural_cyclic_broadcast_v0_1.json",
+      "sha256": "b6eeb64009d159fe30a07d3baea16965b70c74c2518e39c349d0d1e01179219b"
+    },
+    "operator_source": {
+      "path": "research_gym/scripts/arc_neural_cyclic_broadcast_v0_1.py",
+      "sha256": "2be5785d95c4aa04f7228bc9e5c8b57e8745acb16c03cba338efccabd3d37f9a"
+    },
+    "operator_manifest": {
+      "path": "experiments/arc_neural_cyclic_broadcast_v0_1/manifest.json",
+      "sha256": "df0844767c70c9db206252d0991a752d069e2894a4ade83a6b6ac03895e44b27"
+    },
+    "operator_corpus": {
+      "path": "experiments/arc_neural_cyclic_broadcast_v0_1/corpus.json",
+      "sha256": "2b02fa906879049b0cf8f1595e4e3230543de52fbdcd762fcb0b9e1e6d58bc41"
+    },
+    "operator_result": {
+      "path": "experiments/arc_neural_cyclic_broadcast_v0_1/matched_result.json",
+      "sha256": "13e4fd6d57b430454136f8df178cf9bd367758c8e48b61fa7f07ea8dc829299a"
+    },
+    "operator_report": {
+      "path": "reports/arc_neural_cyclic_broadcast_v0_1.md",
+      "sha256": "b4a1aa51ed82296bfafabd8d7f4f7ecca0b6833ba4fd34e4570b06af6f292d72"
+    },
+    "operator_typed307": {
+      "path": "experiments/arc_neural_cyclic_broadcast_v0_1/typed_cell_seed307.json",
+      "sha256": "8df2b548db6af50f1490c897122c7e0cf389c0167fb20cb7f923fcf3013a8e64"
+    },
+    "operator_typed307_replay": {
+      "path": "experiments/arc_neural_cyclic_broadcast_v0_1/typed_cell_seed307_replay.json",
+      "sha256": "dde6893f5cd61f73df85fd9ad76c55896cfcbdd49d536df21c84c6b5d1d4a39b"
+    },
+    "evaluator_source": {
+      "path": "research_gym/scripts/arc_hybrid_module_set_v0_1.py",
+      "sha256": "6909ecb5db576f4fc4b2ac709c4d67ec0918c0e9379157f2d2e653b65b4cc12f"
+    }
+  },
+  "selection": "Exactly the inherited 90 original nonaugmented fit REFUSE ARC tasks. Use the unchanged inherited full-demo/all-omitted-demo evaluator. No new task filtering.",
+  "old_accepted_sources": [
+    2442,
+    2443,
+    2444,
+    2446,
+    2452,
+    2453,
+    2454,
+    2455,
+    2526
+  ],
+  "runtime": "Load unchanged v0.8. Reuse its v0.5 learned multiplicity Runtime object for cyclic execution; affine, multiplicity and cyclic must share object identity. The inherited v0.5 choice is typed_cell seed307, predating cyclic outcomes, not new best-seed selection. Verify actual current periodic and relational table hashes against v0.8 and the actual relational table/checkpoint against the frozen cyclic typed307 result. Do not load another inference model, optimize, retrain, or copy reference decisions.",
+  "fit": "Call unchanged v0.8 fitting on only supplied demonstrations, then call the frozen LearnedCyclicBroadcast.fit using the shared runtime. Add cyclic_broadcast only for a complete nonempty fit. Preserve all old bundle entries without mutation. No symbolic cyclic teacher/fallback.",
+  "predict": "For every retained old or cyclic family require a prediction and consensus. Old refusal is never overridden by cyclic success; cyclic refusal is never dropped after old success; differing outputs refuse. Unknown families and empty bundles refuse. No query target is passed to fitting or prediction.",
+  "evaluation": "Run inherited evaluator on all90 tasks, preserve its per-task full predictions, bundles and every omitted fold. Independently rerun the old v0.8 module on the same rows and require its complete records to exactly match the frozen v0.8 records. For every new full and omitted bundle, remove only cyclic_broadcast and require equality with its frozen old bundle. Record newly accepted/lost source identities without discarding failures.",
+  "compatibility_probes": "Use only the frozen cyclic corpus fixtures. Joint fitting must retain both extent modes and both opposite orientations on their respective ambiguity fixtures; both cyclic-only and joint prediction must refuse the registered query. Preserve the frozen compiler forced-error phase/output and out-of-bounds behavior using the shared runtime. Unit tests must inject old/new refusals and disagreements; mutate omitted targets to confirm identical fitted omitted bundles and predictions. Preserve the eight existing family fixtures and add cyclic as the ninth.",
+  "preparation": "After registration commit implement and test, then commit source/tests before evaluation. Freeze integration source SHA in a separate preparation manifest before producing an evaluation result. Keep all registered components and compiler sources unchanged. Refuse artifact overwrite, preserve any failures, and replay the complete integrated result from freshly loaded inherited checkpoints.",
+  "gates": [
+    "all_nine_prior_accepts_preserved",
+    "source2457_newly_accepted",
+    "inherited_records_replay_exact",
+    "all_inherited_bundle_entries_unchanged",
+    "both_actual_neural_tables_preserved",
+    "cyclic_shares_existing_relational_runtime",
+    "cyclic_matches_frozen_typed307_table_and_checkpoint",
+    "both_joint_ambiguity_probes_refuse_with_hypotheses_retained",
+    "shared_runtime_forced_error_probes_pass",
+    "full_integrated_checkpoint_replay_exact"
+  ],
+  "promotion": "Only a fully replayed result passing every registered gate is a verified v0.9 hybrid candidate. Failures stay frozen and require a new registration for changes. This does not install a new official solver, access official queries, or establish strict environment mastery.",
+  "outputs": {
+    "manifest": "experiments/arc_hybrid_module_set_v0_9/manifest.json",
+    "result": "experiments/arc_hybrid_module_set_v0_9/result.json",
+    "replay": "experiments/arc_hybrid_module_set_v0_9/replay.json"
+  },
+  "boundaries": [
+    "No official question inputs, held answers, calibration or grouped-holdout fitting/tuning.",
+    "Keep the independent frozen v0.3.1 comparison and untracked semantic_repair_v1 work untouched.",
+    "Adaptively inspected fit data, not an official benchmark score or pristine held-out evidence.",
+    "Two existing learned semantic cells plus supplied control and symbolic families; no new high-level neural program discovery or 256-bit codec claim.",
+    "No new neural optimizer steps or seed selection.",
+    "Preserve the strict full-environment objective; this compatibility audit is only one incremental step."
+  ]
+}
