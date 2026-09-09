@@ -28,6 +28,7 @@ def main():
         "both_assisted_seeds_at_least_10pp_above_llm":all((total[a]-total["alone"])/36>=.10 for a in ("learned401","learned409")),
         "no_family_loses_more_than_one_to_llm":all(sum(r["correct"] for r in hooks[f][a]["rows"])>=sum(r["correct"] for r in hooks[f]["alone"]["rows"])-1 for f in p.FAMILIES for a in ("learned401","learned409")),
         "both_assisted_seeds_match_or_exceed_exact":all(total[a]>=total["exact"] for a in ("learned401","learned409")),
+        "backend_latency_comparison_has_equal_or_better_correctness":all(raw[f][a]>=raw[f]["exact"] for f in p.FAMILIES for a in ("learned401","learned409")),
         "both_backends_twice_as_fast_as_exact":all(latency[a]<=latency["exact"]/2 for a in ("learned401","learned409")),
     }
     status="INCONCLUSIVE_INFRASTRUCTURE" if not infra else "SCREEN_POSITIVE_REQUIRES_CONFIRMATION" if all(gates.values()) else "NO_GO_FOR_FROZEN_RECIPE"
