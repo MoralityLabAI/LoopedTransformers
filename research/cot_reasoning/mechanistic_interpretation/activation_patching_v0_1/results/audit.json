@@ -1,0 +1,181 @@
+{
+  "status": "PASS",
+  "interventions_checked": 1440,
+  "neural_forward_calls": 0,
+  "checks": "Frozen sources, completeness, raw activation edits, matched norms, readout recomputation, literal trace replay, control gates, metrics.",
+  "limits": "Reuses the existing symbolic parser/executor. Does not independently rerun transformer internals or establish a unique circuit.",
+  "aggregated": {
+    "post_attention/sham": {
+      "n": 48,
+      "first_transfer": 0,
+      "final_transfer": 0
+    },
+    "post_attention/full": {
+      "n": 48,
+      "first_transfer": 48,
+      "final_transfer": 48
+    },
+    "post_attention/slot_0": {
+      "n": 48,
+      "first_transfer": 16,
+      "final_transfer": 16
+    },
+    "post_attention/slot_1": {
+      "n": 48,
+      "first_transfer": 6,
+      "final_transfer": 6
+    },
+    "post_attention/slot_2": {
+      "n": 48,
+      "first_transfer": 0,
+      "final_transfer": 0
+    },
+    "post_attention/slot_3": {
+      "n": 48,
+      "first_transfer": 16,
+      "final_transfer": 16
+    },
+    "post_attention/slot_4": {
+      "n": 48,
+      "first_transfer": 0,
+      "final_transfer": 0
+    },
+    "post_attention/slot_5": {
+      "n": 48,
+      "first_transfer": 0,
+      "final_transfer": 0
+    },
+    "post_attention/random_0": {
+      "n": 48,
+      "first_transfer": 2,
+      "final_transfer": 2
+    },
+    "post_attention/random_1": {
+      "n": 48,
+      "first_transfer": 0,
+      "final_transfer": 0
+    },
+    "post_attention/random_2": {
+      "n": 48,
+      "first_transfer": 0,
+      "final_transfer": 0
+    },
+    "post_attention/random_3": {
+      "n": 48,
+      "first_transfer": 0,
+      "final_transfer": 0
+    },
+    "post_attention/random_4": {
+      "n": 48,
+      "first_transfer": 0,
+      "final_transfer": 0
+    },
+    "post_attention/random_5": {
+      "n": 48,
+      "first_transfer": 0,
+      "final_transfer": 0
+    },
+    "post_attention/late_full": {
+      "n": 48,
+      "first_transfer": 0,
+      "final_transfer": 48
+    },
+    "encoder_output/sham": {
+      "n": 48,
+      "first_transfer": 0,
+      "final_transfer": 0
+    },
+    "encoder_output/full": {
+      "n": 48,
+      "first_transfer": 48,
+      "final_transfer": 48
+    },
+    "encoder_output/slot_0": {
+      "n": 48,
+      "first_transfer": 16,
+      "final_transfer": 16
+    },
+    "encoder_output/slot_1": {
+      "n": 48,
+      "first_transfer": 6,
+      "final_transfer": 6
+    },
+    "encoder_output/slot_2": {
+      "n": 48,
+      "first_transfer": 0,
+      "final_transfer": 0
+    },
+    "encoder_output/slot_3": {
+      "n": 48,
+      "first_transfer": 16,
+      "final_transfer": 16
+    },
+    "encoder_output/slot_4": {
+      "n": 48,
+      "first_transfer": 0,
+      "final_transfer": 0
+    },
+    "encoder_output/slot_5": {
+      "n": 48,
+      "first_transfer": 0,
+      "final_transfer": 0
+    },
+    "encoder_output/random_0": {
+      "n": 48,
+      "first_transfer": 0,
+      "final_transfer": 0
+    },
+    "encoder_output/random_1": {
+      "n": 48,
+      "first_transfer": 0,
+      "final_transfer": 0
+    },
+    "encoder_output/random_2": {
+      "n": 48,
+      "first_transfer": 0,
+      "final_transfer": 0
+    },
+    "encoder_output/random_3": {
+      "n": 48,
+      "first_transfer": 0,
+      "final_transfer": 0
+    },
+    "encoder_output/random_4": {
+      "n": 48,
+      "first_transfer": 0,
+      "final_transfer": 0
+    },
+    "encoder_output/random_5": {
+      "n": 48,
+      "first_transfer": 0,
+      "final_transfer": 0
+    },
+    "encoder_output/late_full": {
+      "n": 48,
+      "first_transfer": 0,
+      "final_transfer": 48
+    }
+  },
+  "artifact_sha256": {
+    "activations_seed307.pt": "6b5788c1ff5fefb290f502aed15ae479006eae2697a691a659c31939f8c37a2b",
+    "activations_seed331.pt": "b7384256e38b554b40cacedfa8426c0210429c9390822eba01dedc0026ecf1cb",
+    "activations_seed353.pt": "c94b39a35cbe28045e84e087d38e41a5421316f574e6bb315b2fb96e0dd2b935",
+    "baseline_seed307.json": "b70b2a400548d75df8a63618173fd5d505516f65a79c6171d08c58b555867e06",
+    "baseline_seed331.json": "bb41aafb9a34e11834a5c55e8df5f72e6ae31c3dda85627e1c8a0a2c247a884b",
+    "baseline_seed353.json": "7e17542378b5e728d82865475c9117a8523931e6e1e746c9eeb0fce48d4793bb",
+    "launch.json": "1d5fdfb64a38865f92fdc0dcdf68d57eda20ebe6a086282faa270ba46ccdb04c",
+    "process.json": "a742e86ab9eec0c7bdec3fe2f4b702c06c6ef32dc299643d0aa294b732d4d512",
+    "questions.json": "e5285659110c7d00c25bd4f1288b1efdab5d2bb027f7360cc494a27a21deb2ad",
+    "receipt_seed307.json": "1bb9bbe9180d1500ec9df5e8c51b1a9f648fa6363be4e85e87db236244e9478a",
+    "receipt_seed331.json": "c5c6a6fc069249eb4211642445276265753a6b61cd163c79190b4ae654af6582",
+    "receipt_seed353.json": "96bf2416bf75534e25968c04fb76180821ea00da528c9bfb8ae091cc5f27ae64",
+    "source_freeze.json": "6363de5b7373b4555ab0b01f0ff6e731e59e8de0f328a704c439cfda7e286309",
+    "stderr.log": "5e1ba61a13f149bfb01da54f4fb45cda80c580e2d40117543cd94a545c3a64d7",
+    "stdout.log": "6cadb16c1e05be6c3dcbff279abb29be3a77da5fc3efdf69616498d0ef31e1d4",
+    "summary.json": "5723042ca1b2dda3ba848cb8fb037ccf7bbe6cd151170aaaf1e80923072218e3",
+    "trials_seed307.jsonl": "3374873e08e4ec51ef4f4bc028cb5c1d0c8f04fb3d72f159067e1287c400e4ec",
+    "trials_seed331.jsonl": "3abc694431fb07c706a818865d3428972410df6ac210241356287b6aa0bb3116",
+    "trials_seed353.jsonl": "714f22c46530e2b5567db00e80d1b2645890f7de7455ae9297d543bf05ef00e9",
+    "worker_started.json": "146fcd85512dcdb026c80c180199bbcb8a0b1fe99b3f71c065b995fe4f71b3df"
+  }
+}
