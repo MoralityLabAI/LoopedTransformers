@@ -7,7 +7,7 @@ Navigation and development root inside the existing repository. CoT is the resea
 - [Candidate ranking](candidate_ranking/README.md): reasoning shaper 0.1 through 0.3.1.
 - [Specialist assistance](specialist_assistance/README.md): negative pilot and paper.
 - [Evaluation to skill](eval_to_skill/v0_1/README.md): current contract compiler prototype.
-- [Mechanistic interpretation](mechanistic_interpretation/README.md): reserved follow-up.
+- [Mechanistic interpretation](mechanistic_interpretation/README.md): completed frozen-cell activation patching and audit.
 
 Frozen sources, registrations and checkpoints retain their original paths: moving them would break loaders and provenance hashes. The grouped indexes organize existing evidence without duplicating checkpoints. New experiment artifacts live here.
 
