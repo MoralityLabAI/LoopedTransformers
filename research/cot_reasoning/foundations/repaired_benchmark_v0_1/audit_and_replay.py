@@ -52,12 +52,12 @@ def main():
                     'audit_source_sha256': sha(__file__), 'model_forward_calls': 0,
                     'artifact_sha256': {p.name: sha(p) for p in out.iterdir() if p.is_file()},
                     'limits': 'Validates frozen builder provenance and saved proof arithmetic. Does not certify validity of all retained rows or independently rerun official models/verifiers.'}
-    save(out / 'audit.json', audit_record)
+    save(out / 'audit_v0_2.json', audit_record)
     records = {
         'futoshiki': ('data/audits/intellect3_logic_futoshiki_source_contradictions.json', 'heldout_receipt'),
         'dyck_language_errors': ('data/audits/intellect3_logic_dyck_language_errors_source_contradiction.json', 'heldout_receipt'),
         'word_sorting_mistake': ('data/audits/intellect3_logic_word_sorting_mistake_source_contradictions.json', 'heldout_receipt')}
-    outcomes, lineage = {}, {}
+    outcomes, lineage, aggregate_only = {}, {}, {}
     for task, (audit_path, receipt_field) in records.items():
         original = read(ROOT / audit_path)[receipt_field]
         path = ROOT / original['path']
@@ -68,21 +68,39 @@ def main():
         ids = {r['source_index'] for r in selected}
         failures = [f['source_index'] for f in receipt['failures'] if f.get('task_name', task) == task]
         assert len(failures) == len(set(failures)) and set(failures) <= ids
-        assert len(ids) == task_stats['rows'] and len(ids) - len(failures) == task_stats['correct']
+        assert len(ids) == task_stats['rows']
+        if len(ids) - len(failures) != task_stats['correct']:
+            # Never infer unlisted rows passed when the archived failure list was truncated.
+            quarantined = [r for r in selected if r['status'] == 'quarantined']
+            assert task == 'futoshiki' and all(proofs[r['proof_id']]['defect'] == 'verifier_unsatisfiable' for r in quarantined)
+            assert len(failures) < len(ids) - task_stats['correct']
+            retained = len(ids) - len(quarantined)
+            aggregate_only[task] = {'raw_correct': task_stats['correct'], 'raw_rows': len(ids),
+                                   'raw_reward': task_stats['correct']/len(ids),
+                                   'repaired_correct': task_stats['correct'], 'repaired_rows': retained,
+                                   'repaired_reward': task_stats['correct']/retained,
+                                   'recorded_failure_rows': len(failures),
+                                   'implied_total_failures': len(ids)-task_stats['correct'],
+                                   'row_outcomes_reconstructed': False,
+                                   'inference': 'Raw accepted count unchanged because every quarantined row is independently certified unacceptably constrained under the same pinned verifier. No identities assigned to unlisted historical outcomes.'}
+            lineage[task] = {'receipt': original['path'], 'sha256': original['sha256'],
+                             'method': 'Aggregate-only arithmetic from immutable raw total and independently verified impossibility certificates.'}
+            continue
         for index in ids: outcomes[index] = int(index not in failures)
         lineage[task] = {'receipt': original['path'], 'sha256': original['sha256'],
                          'method': 'Reconstruct binary outcomes from exhaustive failure list and corroborated task totals, not prediction-text replay.'}
     paired = dual_score(partitions['evaluation'], outcomes)
     assert paired['raw']['reward'] is None and paired['repaired']['reward'] is None
-    for task in records:
+    for task in set(records) - set(aggregate_only):
         assert paired['by_task'][task]['raw']['complete'] and paired['by_task'][task]['repaired']['complete']
     save(out / 'historical_dual_scores.json', {'evidence_type': 'post_hoc_historical_receipt_accounting',
                                             'model_forward_calls': 0, 'fresh_evaluation': False,
-                                            'independent_validation': False, 'tasks_with_outcomes': list(records),
-                                            'lineage': lineage, 'scores': paired,
+                                            'independent_validation': False, 'tasks_with_row_outcomes': sorted(set(records)-set(aggregate_only)),
+                                            'lineage': lineage, 'scores': paired, 'aggregate_only': aggregate_only,
                                             'claim_boundary': 'Same historical outcomes, two denominators. No model improvement and no all-29-task score.'})
     print({'audit': 'PASS', 'quarantines': checked,
-           'historical_scores': {task: paired['by_task'][task] for task in records}})
+           'historical_scores': {task: paired['by_task'][task] for task in set(records)-set(aggregate_only)},
+           'aggregate_only': aggregate_only})
 
 
 if __name__ == '__main__': main()

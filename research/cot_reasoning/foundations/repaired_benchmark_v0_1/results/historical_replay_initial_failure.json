@@ -1,0 +1,11 @@
+{
+  "status": "stopped_by_completeness_assertion",
+  "source_commit": "e29c38b",
+  "manifest_proof_audit": "PASS; audit.json preserved",
+  "historical_replay": "Not emitted by the initial attempt",
+  "cause": "Futoshiki historical receipt has 143 rows, 30 successes and a failure list truncated to 50 entries. The initial replay correctly rejected reconstruction of 113 failed-row identities from only 50 listed failures.",
+  "correction": "Preserve partial receipt; use aggregate-only arithmetic for Futoshiki with explicit impossibility-certificate justification. Reconstruct row outcomes only where failure membership is complete. Rerun artifact audit into audit_v0_2.json without overwriting audit.json.",
+  "new_model_forward_calls": 0,
+  "repair_rules_changed": false,
+  "manifest_changed": false
+}
