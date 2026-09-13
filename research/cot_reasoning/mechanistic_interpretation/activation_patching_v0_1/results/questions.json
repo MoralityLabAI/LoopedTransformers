@@ -1,0 +1,82 @@
+[
+  {
+    "template": "double_not",
+    "bit": 0,
+    "question": "Evaluate: not (not (False))"
+  },
+  {
+    "template": "double_not",
+    "bit": 1,
+    "question": "Evaluate: not (not (True))"
+  },
+  {
+    "template": "four_not",
+    "bit": 0,
+    "question": "Evaluate: not (not (not (not (False))))"
+  },
+  {
+    "template": "four_not",
+    "bit": 1,
+    "question": "Evaluate: not (not (not (not (True))))"
+  },
+  {
+    "template": "and_then_not",
+    "bit": 0,
+    "question": "Evaluate: not (False and True)"
+  },
+  {
+    "template": "and_then_not",
+    "bit": 1,
+    "question": "Evaluate: not (True and True)"
+  },
+  {
+    "template": "or_then_not",
+    "bit": 0,
+    "question": "Evaluate: not (False or False)"
+  },
+  {
+    "template": "or_then_not",
+    "bit": 1,
+    "question": "Evaluate: not (True or False)"
+  },
+  {
+    "template": "parity_00",
+    "bit": 0,
+    "question": "Anchor P0 = false\nP0 = P1\nP1 = P2\nQuery P2"
+  },
+  {
+    "template": "parity_00",
+    "bit": 1,
+    "question": "Anchor P0 = true\nP0 = P1\nP1 = P2\nQuery P2"
+  },
+  {
+    "template": "parity_10",
+    "bit": 0,
+    "question": "Anchor P0 = false\nP0 != P1\nP1 = P2\nQuery P2"
+  },
+  {
+    "template": "parity_10",
+    "bit": 1,
+    "question": "Anchor P0 = true\nP0 != P1\nP1 = P2\nQuery P2"
+  },
+  {
+    "template": "parity_0101",
+    "bit": 0,
+    "question": "Anchor P0 = false\nP0 = P1\nP1 != P2\nP2 = P3\nP3 != P4\nQuery P4"
+  },
+  {
+    "template": "parity_0101",
+    "bit": 1,
+    "question": "Anchor P0 = true\nP0 = P1\nP1 != P2\nP2 = P3\nP3 != P4\nQuery P4"
+  },
+  {
+    "template": "parity_1101",
+    "bit": 0,
+    "question": "Anchor P0 = false\nP0 != P1\nP1 != P2\nP2 = P3\nP3 != P4\nQuery P4"
+  },
+  {
+    "template": "parity_1101",
+    "bit": 1,
+    "question": "Anchor P0 = true\nP0 != P1\nP1 != P2\nP2 = P3\nP3 != P4\nQuery P4"
+  }
+]
