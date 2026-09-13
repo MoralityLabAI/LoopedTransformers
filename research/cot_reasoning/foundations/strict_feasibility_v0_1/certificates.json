@@ -1,0 +1,9951 @@
+{
+  "schema": "strict-feasibility-certificates-v0.1",
+  "date": "2026-09-12",
+  "dataset_sha256": "91be0da16cec15ef67c6ec7e4de1371811344507df15d8a412077ce95dc39f41",
+  "verifier_sha256": "bce9bbc67cbdbc085c6d05eb6c7d555d334d618a5ec3ce590d77fdf20a9b2f77",
+  "audit_source_sha256": "532ca2999ce76fe267f714a1920a9b24f95f5c4e8823b359ef6d9707590ead6e",
+  "protocol_sha256": "9db1c60bfe89565afa9d1f06f3a8f61793b7b5415dc855f001343efe89e5321b",
+  "heldout_futoshiki_rows": 143,
+  "certified_impossible_rows": 77,
+  "rows_without_this_certificate": [
+    6532,
+    6552,
+    6571,
+    6572,
+    6598,
+    6609,
+    6625,
+    6633,
+    6639,
+    6648,
+    6669,
+    6676,
+    6684,
+    6685,
+    6707,
+    6718,
+    6733,
+    6772,
+    6783,
+    6788,
+    6790,
+    6794,
+    6799,
+    6836,
+    6841,
+    6864,
+    6865,
+    6871,
+    6872,
+    6881,
+    6883,
+    6886,
+    6888,
+    6894,
+    6895,
+    6898,
+    6902,
+    6908,
+    6914,
+    6922,
+    6933,
+    6941,
+    6943,
+    6971,
+    6982,
+    6989,
+    6991,
+    7010,
+    7044,
+    7050,
+    7053,
+    7076,
+    7080,
+    7082,
+    7090,
+    7092,
+    7097,
+    7107,
+    7116,
+    7117,
+    7119,
+    7148,
+    7164,
+    7172,
+    7176,
+    7206
+  ],
+  "remaining_rows_status": "Unclassified by this incomplete certificate method, not necessarily satisfiable.",
+  "strict_all_rows_reward_one_possible": false,
+  "futoshiki_reward_upper_bound_from_certificates": 0.46153846153846156,
+  "certificates": [
+    {
+      "source_index": 6531,
+      "question_sha256": "28f525610c83756ad48048df89e8d3e65647c8653c7244d01381caa864083690",
+      "grid_size": 4,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      "path_minimum_start": 4,
+      "path_maximum_end": 4,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            1,
+            3
+          ],
+          "value": 4
+        },
+        {
+          "coord": [
+            2,
+            0
+          ],
+          "value": 4
+        },
+        {
+          "coord": [
+            2,
+            2
+          ],
+          "value": 2
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          ">"
+        ],
+        [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ],
+          "<"
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          "<"
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          ">"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 6541,
+      "question_sha256": "07c9efffd049265d718eacdf4f04cf454a0a0dbf6a687c3b5bd7032e90174e51",
+      "grid_size": 4,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ]
+        ]
+      },
+      "path_minimum_start": 1,
+      "path_maximum_end": 1,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            0,
+            3
+          ],
+          "value": 1
+        },
+        {
+          "coord": [
+            3,
+            1
+          ],
+          "value": 4
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          "<"
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          ">"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 6542,
+      "question_sha256": "112296e95cc80d63b9ee067a8824443244b4fe3deec8a05e210ac3e9df9968ab",
+      "grid_size": 4,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      },
+      "path_minimum_start": 4,
+      "path_maximum_end": 4,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            0,
+            3
+          ],
+          "value": 4
+        },
+        {
+          "coord": [
+            2,
+            1
+          ],
+          "value": 1
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          ">"
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          ">"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 6545,
+      "question_sha256": "03dc9118c3f524eda7b96b866e4b681a99107d46e5c502ee829b5724e8a9497d",
+      "grid_size": 4,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "path_minimum_start": 1,
+      "path_maximum_end": 1,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            0,
+            1
+          ],
+          "value": 1
+        },
+        {
+          "coord": [
+            1,
+            0
+          ],
+          "value": 1
+        },
+        {
+          "coord": [
+            3,
+            2
+          ],
+          "value": 4
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          ">"
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          ">"
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          ">"
+        ],
+        [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ],
+          ">"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 6555,
+      "question_sha256": "0710a4d93ce8c8372cfe819234b52c1ab04fd0503042d8c984a3a98ce5daec56",
+      "grid_size": 4,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            2
+          ]
+        ]
+      },
+      "path_minimum_start": 1,
+      "path_maximum_end": 1,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            2,
+            1
+          ],
+          "value": 3
+        },
+        {
+          "coord": [
+            3,
+            2
+          ],
+          "value": 1
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ],
+          ">"
+        ],
+        [
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          ">"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 6557,
+      "question_sha256": "2e5b3487e07b06c2d370e81eb08bfdcd2e23fc7308b57f8e82ca58508554e67a",
+      "grid_size": 5,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ]
+        ]
+      },
+      "path_minimum_start": 1,
+      "path_maximum_end": 1,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            0,
+            0
+          ],
+          "value": 4
+        },
+        {
+          "coord": [
+            0,
+            3
+          ],
+          "value": 1
+        },
+        {
+          "coord": [
+            1,
+            4
+          ],
+          "value": 2
+        },
+        {
+          "coord": [
+            2,
+            1
+          ],
+          "value": 4
+        },
+        {
+          "coord": [
+            2,
+            3
+          ],
+          "value": 2
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          "<"
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          ">"
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          "<"
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          ">"
+        ],
+        [
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          ">"
+        ],
+        [
+          [
+            4,
+            1
+          ],
+          [
+            4,
+            2
+          ],
+          ">"
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          "<"
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          ">"
+        ],
+        [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ],
+          ">"
+        ],
+        [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          "<"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 6558,
+      "question_sha256": "04955e1c6566188925703bc485cc814c62983f16293819e256cf9c0c5b2fd9f5",
+      "grid_size": 4,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "path_minimum_start": 4,
+      "path_maximum_end": 2,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            2,
+            0
+          ],
+          "value": 4
+        },
+        {
+          "coord": [
+            2,
+            1
+          ],
+          "value": 2
+        },
+        {
+          "coord": [
+            3,
+            3
+          ],
+          "value": 3
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          "<"
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          ">"
+        ],
+        [
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            1
+          ],
+          ">"
+        ],
+        [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          "<"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 6560,
+      "question_sha256": "0ad32bf7b3513062a393285c119b1740b9c2de51589b93c1b4d8ac1c6c521119",
+      "grid_size": 5,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      },
+      "path_minimum_start": 4,
+      "path_maximum_end": 5,
+      "strict_edges": 2,
+      "enforced_givens": [
+        {
+          "coord": [
+            1,
+            0
+          ],
+          "value": 1
+        },
+        {
+          "coord": [
+            1,
+            1
+          ],
+          "value": 4
+        },
+        {
+          "coord": [
+            1,
+            2
+          ],
+          "value": 3
+        },
+        {
+          "coord": [
+            2,
+            0
+          ],
+          "value": 3
+        },
+        {
+          "coord": [
+            3,
+            4
+          ],
+          "value": 2
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          "<"
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          ">"
+        ],
+        [
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            1
+          ],
+          "<"
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          "<"
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          "<"
+        ],
+        [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          "<"
+        ],
+        [
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ],
+          ">"
+        ],
+        [
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            1
+          ],
+          "<"
+        ],
+        [
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          "<"
+        ],
+        [
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          "<"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 6562,
+      "question_sha256": "0989a4cef0a962cefa5dd2509a917b822dad75e1cbbc17f55bf8ff6556557abb",
+      "grid_size": 4,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "path_minimum_start": 4,
+      "path_maximum_end": 4,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            0,
+            3
+          ],
+          "value": 3
+        },
+        {
+          "coord": [
+            1,
+            0
+          ],
+          "value": 4
+        },
+        {
+          "coord": [
+            2,
+            2
+          ],
+          "value": 2
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          ">"
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          "<"
+        ],
+        [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          ">"
+        ],
+        [
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          ">"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 6569,
+      "question_sha256": "12f9fa735f154a3240153d8065bf23bdbdfe17300e4f6a3edcc1b51aa13d07d9",
+      "grid_size": 5,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ]
+        ]
+      },
+      "path_minimum_start": 5,
+      "path_maximum_end": 5,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            0,
+            0
+          ],
+          "value": 4
+        },
+        {
+          "coord": [
+            0,
+            4
+          ],
+          "value": 2
+        },
+        {
+          "coord": [
+            1,
+            4
+          ],
+          "value": 3
+        },
+        {
+          "coord": [
+            2,
+            1
+          ],
+          "value": 3
+        },
+        {
+          "coord": [
+            3,
+            1
+          ],
+          "value": 5
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          "<"
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          "<"
+        ],
+        [
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            3
+          ],
+          ">"
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          ">"
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          ">"
+        ],
+        [
+          [
+            4,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          ">"
+        ],
+        [
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            4
+          ],
+          ">"
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          ">"
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          "<"
+        ],
+        [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          "<"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 6573,
+      "question_sha256": "2de729225b1f3b19825335e08fa6d36784badb80301c5594e4c7e3c31d30365a",
+      "grid_size": 5,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            0
+          ]
+        ]
+      },
+      "path_minimum_start": 5,
+      "path_maximum_end": 4,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            1,
+            4
+          ],
+          "value": 5
+        },
+        {
+          "coord": [
+            2,
+            1
+          ],
+          "value": 1
+        },
+        {
+          "coord": [
+            3,
+            0
+          ],
+          "value": 5
+        },
+        {
+          "coord": [
+            4,
+            0
+          ],
+          "value": 4
+        },
+        {
+          "coord": [
+            4,
+            3
+          ],
+          "value": 3
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          ">"
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          ">"
+        ],
+        [
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          "<"
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          ">"
+        ],
+        [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          ">"
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          ">"
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          "<"
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          "<"
+        ],
+        [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          "<"
+        ],
+        [
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          "<"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 6574,
+      "question_sha256": "2a25bb4a81b4cc2eb97f4d3816f6869feeebd0af66311af0629c09c911416c27",
+      "grid_size": 5,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            3,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      },
+      "path_minimum_start": 1,
+      "path_maximum_end": 1,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            0,
+            2
+          ],
+          "value": 4
+        },
+        {
+          "coord": [
+            0,
+            3
+          ],
+          "value": 2
+        },
+        {
+          "coord": [
+            1,
+            2
+          ],
+          "value": 3
+        },
+        {
+          "coord": [
+            2,
+            0
+          ],
+          "value": 1
+        },
+        {
+          "coord": [
+            2,
+            4
+          ],
+          "value": 4
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          ">"
+        ],
+        [
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          ">"
+        ],
+        [
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          "<"
+        ],
+        [
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          "<"
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          "<"
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          ">"
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          "<"
+        ],
+        [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ],
+          "<"
+        ],
+        [
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            3
+          ],
+          "<"
+        ],
+        [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          ">"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 6578,
+      "question_sha256": "232060697b0baf37da14bc897d00ab347899dd36a1cb7775061b4b9382f328e6",
+      "grid_size": 5,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "path_minimum_start": 5,
+      "path_maximum_end": 5,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            1,
+            0
+          ],
+          "value": 5
+        },
+        {
+          "coord": [
+            1,
+            2
+          ],
+          "value": 3
+        },
+        {
+          "coord": [
+            1,
+            3
+          ],
+          "value": 4
+        },
+        {
+          "coord": [
+            3,
+            0
+          ],
+          "value": 1
+        },
+        {
+          "coord": [
+            4,
+            3
+          ],
+          "value": 1
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          ">"
+        ],
+        [
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          "<"
+        ],
+        [
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ],
+          "<"
+        ],
+        [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          ">"
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          ">"
+        ],
+        [
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            4
+          ],
+          "<"
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          ">"
+        ],
+        [
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            1
+          ],
+          "<"
+        ],
+        [
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          ">"
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          "<"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 6584,
+      "question_sha256": "0702119cae47a1e345f4dc58c3deb17ce39a036f717cdc35f3137c1bbffc93be",
+      "grid_size": 5,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            4,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "path_minimum_start": 5,
+      "path_maximum_end": 5,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            2,
+            1
+          ],
+          "value": 4
+        },
+        {
+          "coord": [
+            2,
+            2
+          ],
+          "value": 5
+        },
+        {
+          "coord": [
+            4,
+            0
+          ],
+          "value": 5
+        },
+        {
+          "coord": [
+            4,
+            3
+          ],
+          "value": 4
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          ">"
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          ">"
+        ],
+        [
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            1
+          ],
+          ">"
+        ],
+        [
+          [
+            4,
+            1
+          ],
+          [
+            4,
+            2
+          ],
+          "<"
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          "<"
+        ],
+        [
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          ">"
+        ],
+        [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ],
+          "<"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 6592,
+      "question_sha256": "060e5d2b01fad7224adee92ae8b729818f2208473cd6b2ea467c5cca4ab7bb2b",
+      "grid_size": 5,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      },
+      "path_minimum_start": 1,
+      "path_maximum_end": 2,
+      "strict_edges": 2,
+      "enforced_givens": [
+        {
+          "coord": [
+            1,
+            1
+          ],
+          "value": 5
+        },
+        {
+          "coord": [
+            2,
+            1
+          ],
+          "value": 4
+        },
+        {
+          "coord": [
+            3,
+            0
+          ],
+          "value": 4
+        },
+        {
+          "coord": [
+            4,
+            4
+          ],
+          "value": 2
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            4
+          ],
+          ">"
+        ],
+        [
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            4
+          ],
+          "<"
+        ],
+        [
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            3
+          ],
+          "<"
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          "<"
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          ">"
+        ],
+        [
+          [
+            4,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          "<"
+        ],
+        [
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          ">"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 6601,
+      "question_sha256": "10d0fcc960779eb473cc11112cee3a4f01d844101ce2d33ce39b799ab74027ac",
+      "grid_size": 5,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            4,
+            3
+          ],
+          [
+            4,
+            2
+          ]
+        ]
+      },
+      "path_minimum_start": 5,
+      "path_maximum_end": 5,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            0,
+            3
+          ],
+          "value": 1
+        },
+        {
+          "coord": [
+            1,
+            4
+          ],
+          "value": 1
+        },
+        {
+          "coord": [
+            2,
+            3
+          ],
+          "value": 2
+        },
+        {
+          "coord": [
+            4,
+            3
+          ],
+          "value": 5
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            3
+          ],
+          "<"
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          ">"
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          ">"
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          "<"
+        ],
+        [
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            3
+          ],
+          ">"
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          "<"
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          "<"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 6616,
+      "question_sha256": "01d2d611dbd2d383328d06b43c8643a7a6c7f7f086f4ef2a24ef257243b6868c",
+      "grid_size": 4,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "path_minimum_start": 4,
+      "path_maximum_end": 4,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            2,
+            0
+          ],
+          "value": 4
+        },
+        {
+          "coord": [
+            2,
+            2
+          ],
+          "value": 3
+        },
+        {
+          "coord": [
+            2,
+            3
+          ],
+          "value": 2
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ],
+          "<"
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          "<"
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          ">"
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          "<"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 6629,
+      "question_sha256": "2d8aa64ffc109d53a4005acb685b46236e8cbce70b1bd60d94f9956319c3425f",
+      "grid_size": 4,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ]
+        ]
+      },
+      "path_minimum_start": 1,
+      "path_maximum_end": 1,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            2,
+            0
+          ],
+          "value": 1
+        },
+        {
+          "coord": [
+            3,
+            2
+          ],
+          "value": 1
+        },
+        {
+          "coord": [
+            3,
+            3
+          ],
+          "value": 2
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          ">"
+        ],
+        [
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          "<"
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          "<"
+        ],
+        [
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            1
+          ],
+          "<"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 6653,
+      "question_sha256": "234b858d03dcfa3288a2ca38d9b3f61ad9c578421de2e1e4466effcd2a155454",
+      "grid_size": 4,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "path_minimum_start": 1,
+      "path_maximum_end": 1,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            0,
+            0
+          ],
+          "value": 1
+        },
+        {
+          "coord": [
+            2,
+            2
+          ],
+          "value": 1
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          "<"
+        ],
+        [
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          ">"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 6656,
+      "question_sha256": "0cecfe03bc39d475ea9129fc7669537df17be091f12e44e23eb327593a7cdfab",
+      "grid_size": 5,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            4,
+            4
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      },
+      "path_minimum_start": 1,
+      "path_maximum_end": 1,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            1,
+            3
+          ],
+          "value": 5
+        },
+        {
+          "coord": [
+            3,
+            0
+          ],
+          "value": 5
+        },
+        {
+          "coord": [
+            3,
+            4
+          ],
+          "value": 1
+        },
+        {
+          "coord": [
+            4,
+            0
+          ],
+          "value": 2
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          "<"
+        ],
+        [
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            1
+          ],
+          ">"
+        ],
+        [
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            4
+          ],
+          ">"
+        ],
+        [
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          "<"
+        ],
+        [
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            3
+          ],
+          ">"
+        ],
+        [
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            1
+          ],
+          ">"
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          ">"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 6688,
+      "question_sha256": "2f2190128d850ab32fbc1e947420d00fe0667d7175fa0cfba938f6b50661091b",
+      "grid_size": 5,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "path_minimum_start": 5,
+      "path_maximum_end": 1,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            0,
+            3
+          ],
+          "value": 3
+        },
+        {
+          "coord": [
+            1,
+            2
+          ],
+          "value": 5
+        },
+        {
+          "coord": [
+            1,
+            3
+          ],
+          "value": 2
+        },
+        {
+          "coord": [
+            2,
+            2
+          ],
+          "value": 1
+        },
+        {
+          "coord": [
+            4,
+            1
+          ],
+          "value": 5
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          ">"
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          ">"
+        ],
+        [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            4
+          ],
+          ">"
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          "<"
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          ">"
+        ],
+        [
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          ">"
+        ],
+        [
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            4
+          ],
+          "<"
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          "<"
+        ],
+        [
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ],
+          ">"
+        ],
+        [
+          [
+            3,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          ">"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 6719,
+      "question_sha256": "172868170605aea134ca99f8dc013b810fb5ecf6a1692a9a6d3f0cecdcf8db76",
+      "grid_size": 5,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            3,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "path_minimum_start": 5,
+      "path_maximum_end": 5,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            0,
+            0
+          ],
+          "value": 1
+        },
+        {
+          "coord": [
+            0,
+            2
+          ],
+          "value": 4
+        },
+        {
+          "coord": [
+            1,
+            1
+          ],
+          "value": 4
+        },
+        {
+          "coord": [
+            1,
+            2
+          ],
+          "value": 2
+        },
+        {
+          "coord": [
+            3,
+            1
+          ],
+          "value": 5
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            3
+          ],
+          "<"
+        ],
+        [
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            1
+          ],
+          "<"
+        ],
+        [
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            3
+          ],
+          "<"
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          ">"
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          ">"
+        ],
+        [
+          [
+            4,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          ">"
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          ">"
+        ],
+        [
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          ">"
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          "<"
+        ],
+        [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            4
+          ],
+          ">"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 6729,
+      "question_sha256": "2bc1ca4f59e32474eb8069f76bb5c429a2c3025f072810b1f297f668810a3503",
+      "grid_size": 5,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            1
+          ]
+        ]
+      },
+      "path_minimum_start": 2,
+      "path_maximum_end": 1,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            0,
+            0
+          ],
+          "value": 3
+        },
+        {
+          "coord": [
+            1,
+            3
+          ],
+          "value": 4
+        },
+        {
+          "coord": [
+            3,
+            1
+          ],
+          "value": 3
+        },
+        {
+          "coord": [
+            4,
+            1
+          ],
+          "value": 1
+        },
+        {
+          "coord": [
+            4,
+            2
+          ],
+          "value": 2
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          ">"
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          ">"
+        ],
+        [
+          [
+            4,
+            1
+          ],
+          [
+            4,
+            2
+          ],
+          ">"
+        ],
+        [
+          [
+            4,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          ">"
+        ],
+        [
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          ">"
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          "<"
+        ],
+        [
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            3
+          ],
+          ">"
+        ],
+        [
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            1
+          ],
+          ">"
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          "<"
+        ],
+        [
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            1
+          ],
+          ">"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 6742,
+      "question_sha256": "175e6e5d32f59c72fe9196ad49a176a245bf92c2c3b943d3521784e8b68fa756",
+      "grid_size": 5,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "path_minimum_start": 1,
+      "path_maximum_end": 1,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            0,
+            3
+          ],
+          "value": 3
+        },
+        {
+          "coord": [
+            2,
+            2
+          ],
+          "value": 1
+        },
+        {
+          "coord": [
+            3,
+            1
+          ],
+          "value": 4
+        },
+        {
+          "coord": [
+            3,
+            2
+          ],
+          "value": 2
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            3
+          ],
+          ">"
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          "<"
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          "<"
+        ],
+        [
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ],
+          ">"
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          "<"
+        ],
+        [
+          [
+            4,
+            1
+          ],
+          [
+            4,
+            2
+          ],
+          "<"
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          ">"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 6752,
+      "question_sha256": "1433956bb1c0045129a964b43cdaae056cb299d660829941a35281bc3485a65c",
+      "grid_size": 5,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ]
+        ]
+      },
+      "path_minimum_start": 1,
+      "path_maximum_end": 1,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            0,
+            4
+          ],
+          "value": 1
+        },
+        {
+          "coord": [
+            2,
+            1
+          ],
+          "value": 5
+        },
+        {
+          "coord": [
+            2,
+            2
+          ],
+          "value": 1
+        },
+        {
+          "coord": [
+            2,
+            4
+          ],
+          "value": 3
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            1
+          ],
+          "<"
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          ">"
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          "<"
+        ],
+        [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          "<"
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          "<"
+        ],
+        [
+          [
+            3,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          "<"
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          ">"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 6753,
+      "question_sha256": "067956fdda2eefc7451c145c95a6e2085827b8262e05128ccc36f0dd09c33887",
+      "grid_size": 5,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ]
+        ]
+      },
+      "path_minimum_start": 5,
+      "path_maximum_end": 3,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            0,
+            3
+          ],
+          "value": 5
+        },
+        {
+          "coord": [
+            0,
+            4
+          ],
+          "value": 3
+        },
+        {
+          "coord": [
+            1,
+            1
+          ],
+          "value": 2
+        },
+        {
+          "coord": [
+            2,
+            0
+          ],
+          "value": 5
+        },
+        {
+          "coord": [
+            4,
+            4
+          ],
+          "value": 2
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          ">"
+        ],
+        [
+          [
+            3,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          "<"
+        ],
+        [
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            1
+          ],
+          "<"
+        ],
+        [
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          ">"
+        ],
+        [
+          [
+            4,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          "<"
+        ],
+        [
+          [
+            4,
+            1
+          ],
+          [
+            4,
+            2
+          ],
+          "<"
+        ],
+        [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          ">"
+        ],
+        [
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          "<"
+        ],
+        [
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          "<"
+        ],
+        [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          "<"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 6755,
+      "question_sha256": "3032c366144e5f012922cdbb0ddae79aed4a7d7f804e5cd2eddf00aa1ff6006d",
+      "grid_size": 5,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            1
+          ]
+        ]
+      },
+      "path_minimum_start": 1,
+      "path_maximum_end": 2,
+      "strict_edges": 2,
+      "enforced_givens": [
+        {
+          "coord": [
+            0,
+            0
+          ],
+          "value": 4
+        },
+        {
+          "coord": [
+            0,
+            1
+          ],
+          "value": 1
+        },
+        {
+          "coord": [
+            2,
+            3
+          ],
+          "value": 2
+        },
+        {
+          "coord": [
+            3,
+            1
+          ],
+          "value": 2
+        },
+        {
+          "coord": [
+            3,
+            3
+          ],
+          "value": 4
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            4,
+            1
+          ],
+          [
+            4,
+            2
+          ],
+          ">"
+        ],
+        [
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            4
+          ],
+          "<"
+        ],
+        [
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          ">"
+        ],
+        [
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          "<"
+        ],
+        [
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ],
+          ">"
+        ],
+        [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          "<"
+        ],
+        [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          "<"
+        ],
+        [
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            4
+          ],
+          "<"
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          "<"
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          "<"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 6770,
+      "question_sha256": "038752ce87b634a4fe5fc6b0adfd69bd3e48747371d948be08297d1e851bc1e2",
+      "grid_size": 5,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            3,
+            4
+          ],
+          [
+            2,
+            4
+          ]
+        ]
+      },
+      "path_minimum_start": 1,
+      "path_maximum_end": 1,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            0,
+            4
+          ],
+          "value": 3
+        },
+        {
+          "coord": [
+            2,
+            1
+          ],
+          "value": 5
+        },
+        {
+          "coord": [
+            2,
+            3
+          ],
+          "value": 3
+        },
+        {
+          "coord": [
+            2,
+            4
+          ],
+          "value": 1
+        },
+        {
+          "coord": [
+            4,
+            2
+          ],
+          "value": 3
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          "<"
+        ],
+        [
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          ">"
+        ],
+        [
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ],
+          ">"
+        ],
+        [
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            1
+          ],
+          ">"
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          ">"
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          "<"
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          "<"
+        ],
+        [
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            3
+          ],
+          ">"
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          ">"
+        ],
+        [
+          [
+            4,
+            1
+          ],
+          [
+            4,
+            2
+          ],
+          ">"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 6784,
+      "question_sha256": "0d78505004278f54baac4a94b65d8b04f1db52f674bb1aeb67c003440a01f811",
+      "grid_size": 5,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            4,
+            3
+          ],
+          [
+            4,
+            2
+          ]
+        ]
+      },
+      "path_minimum_start": 5,
+      "path_maximum_end": 5,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            1,
+            2
+          ],
+          "value": 2
+        },
+        {
+          "coord": [
+            1,
+            4
+          ],
+          "value": 5
+        },
+        {
+          "coord": [
+            4,
+            3
+          ],
+          "value": 5
+        },
+        {
+          "coord": [
+            4,
+            4
+          ],
+          "value": 3
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          ">"
+        ],
+        [
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          "<"
+        ],
+        [
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            1
+          ],
+          "<"
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          ">"
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          ">"
+        ],
+        [
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            3
+          ],
+          ">"
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          "<"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 6802,
+      "question_sha256": "2f14a4695b0d07aa285b8c3190b48dd360a9775cc5e48ca6acb493c279768849",
+      "grid_size": 4,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "path_minimum_start": 4,
+      "path_maximum_end": 4,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            0,
+            2
+          ],
+          "value": 4
+        },
+        {
+          "coord": [
+            2,
+            1
+          ],
+          "value": 1
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          ">"
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          ">"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 6810,
+      "question_sha256": "274a85b585b147873d9b671f0b718968ad4feeec56efcac02c818ab8d9b2ba50",
+      "grid_size": 4,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            3,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "path_minimum_start": 4,
+      "path_maximum_end": 4,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            1,
+            2
+          ],
+          "value": 3
+        },
+        {
+          "coord": [
+            3,
+            1
+          ],
+          "value": 4
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          ">"
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          ">"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 6811,
+      "question_sha256": "2bb187e55a8ed19f787ded95dac3a3058a4b2955a5304cee2177a037774e6715",
+      "grid_size": 4,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ]
+      },
+      "path_minimum_start": 4,
+      "path_maximum_end": 4,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            0,
+            0
+          ],
+          "value": 1
+        },
+        {
+          "coord": [
+            2,
+            1
+          ],
+          "value": 4
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          "<"
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          "<"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 6814,
+      "question_sha256": "234d0c9c51e729d4db77ffc5d90af57259a736efa6f229f6ec9b3fd28ec6ed73",
+      "grid_size": 5,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ]
+        ]
+      },
+      "path_minimum_start": 5,
+      "path_maximum_end": 5,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            1,
+            1
+          ],
+          "value": 2
+        },
+        {
+          "coord": [
+            3,
+            1
+          ],
+          "value": 5
+        },
+        {
+          "coord": [
+            4,
+            2
+          ],
+          "value": 2
+        },
+        {
+          "coord": [
+            4,
+            3
+          ],
+          "value": 4
+        },
+        {
+          "coord": [
+            4,
+            4
+          ],
+          "value": 3
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          ">"
+        ],
+        [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            4
+          ],
+          "<"
+        ],
+        [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          "<"
+        ],
+        [
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          "<"
+        ],
+        [
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            3
+          ],
+          "<"
+        ],
+        [
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            4
+          ],
+          ">"
+        ],
+        [
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          ">"
+        ],
+        [
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          ">"
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          ">"
+        ],
+        [
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          "<"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 6816,
+      "question_sha256": "157ba18c0b61955c99384a881806842c38bafeca765605f887ea196a825e67bf",
+      "grid_size": 4,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      },
+      "path_minimum_start": 4,
+      "path_maximum_end": 4,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            0,
+            1
+          ],
+          "value": 4
+        },
+        {
+          "coord": [
+            1,
+            3
+          ],
+          "value": 3
+        },
+        {
+          "coord": [
+            3,
+            0
+          ],
+          "value": 3
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          "<"
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          ">"
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          "<"
+        ],
+        [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ],
+          ">"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 6825,
+      "question_sha256": "138cce998a430602ed40d99722c68ae862126d78d2f656c08f6f77680172f4dc",
+      "grid_size": 5,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            3
+          ]
+        ]
+      },
+      "path_minimum_start": 4,
+      "path_maximum_end": 5,
+      "strict_edges": 2,
+      "enforced_givens": [
+        {
+          "coord": [
+            1,
+            3
+          ],
+          "value": 3
+        },
+        {
+          "coord": [
+            1,
+            4
+          ],
+          "value": 5
+        },
+        {
+          "coord": [
+            2,
+            2
+          ],
+          "value": 3
+        },
+        {
+          "coord": [
+            2,
+            4
+          ],
+          "value": 4
+        },
+        {
+          "coord": [
+            4,
+            1
+          ],
+          "value": 1
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          "<"
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          "<"
+        ],
+        [
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ],
+          "<"
+        ],
+        [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          "<"
+        ],
+        [
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          "<"
+        ],
+        [
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          ">"
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          "<"
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          ">"
+        ],
+        [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          ">"
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          "<"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 6827,
+      "question_sha256": "2a4772fb4da8d3ccf954650b6e5f7d5adecd60349ae402d75ad2881f1d80326c",
+      "grid_size": 4,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ]
+      },
+      "path_minimum_start": 1,
+      "path_maximum_end": 1,
+      "strict_edges": 2,
+      "enforced_givens": [
+        {
+          "coord": [
+            2,
+            0
+          ],
+          "value": 1
+        },
+        {
+          "coord": [
+            3,
+            1
+          ],
+          "value": 1
+        },
+        {
+          "coord": [
+            3,
+            3
+          ],
+          "value": 4
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          ">"
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          ">"
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          "<"
+        ],
+        [
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          "<"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 6837,
+      "question_sha256": "03c3c8f36b555c7727494958f1b4b4ce9ed044807269b6c803a36f0869ae691a",
+      "grid_size": 5,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ]
+        ]
+      },
+      "path_minimum_start": 1,
+      "path_maximum_end": 1,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            0,
+            0
+          ],
+          "value": 4
+        },
+        {
+          "coord": [
+            0,
+            1
+          ],
+          "value": 3
+        },
+        {
+          "coord": [
+            0,
+            4
+          ],
+          "value": 1
+        },
+        {
+          "coord": [
+            4,
+            0
+          ],
+          "value": 5
+        },
+        {
+          "coord": [
+            4,
+            3
+          ],
+          "value": 4
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          "<"
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          "<"
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          "<"
+        ],
+        [
+          [
+            3,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          "<"
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          ">"
+        ],
+        [
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            4
+          ],
+          "<"
+        ],
+        [
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            3
+          ],
+          ">"
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          ">"
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          ">"
+        ],
+        [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          "<"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 6838,
+      "question_sha256": "1f435306fb57494cd3ad03146c91ded57d75b996f2431ac5c94ebfd952e10913",
+      "grid_size": 5,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      "path_minimum_start": 1,
+      "path_maximum_end": 1,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            0,
+            4
+          ],
+          "value": 4
+        },
+        {
+          "coord": [
+            2,
+            1
+          ],
+          "value": 2
+        },
+        {
+          "coord": [
+            2,
+            3
+          ],
+          "value": 1
+        },
+        {
+          "coord": [
+            4,
+            3
+          ],
+          "value": 4
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          "<"
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          "<"
+        ],
+        [
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          ">"
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          "<"
+        ],
+        [
+          [
+            4,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          "<"
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          "<"
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          ">"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 6847,
+      "question_sha256": "083a71af70665bf9aac4cec5515d040c9c3650a00613865c1870cef832498fbb",
+      "grid_size": 5,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            3
+          ]
+        ]
+      },
+      "path_minimum_start": 1,
+      "path_maximum_end": 1,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            2,
+            4
+          ],
+          "value": 3
+        },
+        {
+          "coord": [
+            3,
+            0
+          ],
+          "value": 3
+        },
+        {
+          "coord": [
+            4,
+            1
+          ],
+          "value": 3
+        },
+        {
+          "coord": [
+            4,
+            3
+          ],
+          "value": 1
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          ">"
+        ],
+        [
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            3
+          ],
+          "<"
+        ],
+        [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          "<"
+        ],
+        [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          "<"
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          "<"
+        ],
+        [
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          "<"
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          ">"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 6866,
+      "question_sha256": "2ceaee3d91ffdd5962d3aa073398c540fa2be6210599dc0482f5cb9f5807c335",
+      "grid_size": 4,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "path_minimum_start": 1,
+      "path_maximum_end": 1,
+      "strict_edges": 2,
+      "enforced_givens": [
+        {
+          "coord": [
+            2,
+            1
+          ],
+          "value": 1
+        },
+        {
+          "coord": [
+            3,
+            3
+          ],
+          "value": 4
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          "<"
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          "<"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 6876,
+      "question_sha256": "1fb8a7cee2f80042f9352cbc60367728c8fc42e50e9a6708694a82eb3c36d97e",
+      "grid_size": 5,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            3,
+            2
+          ],
+          [
+            4,
+            2
+          ]
+        ]
+      },
+      "path_minimum_start": 5,
+      "path_maximum_end": 5,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            1,
+            1
+          ],
+          "value": 5
+        },
+        {
+          "coord": [
+            2,
+            0
+          ],
+          "value": 3
+        },
+        {
+          "coord": [
+            2,
+            2
+          ],
+          "value": 4
+        },
+        {
+          "coord": [
+            3,
+            2
+          ],
+          "value": 5
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          ">"
+        ],
+        [
+          [
+            3,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          "<"
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          "<"
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          "<"
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          "<"
+        ],
+        [
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ],
+          ">"
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          ">"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 6884,
+      "question_sha256": "2c2fb60b65b7030ddaca4017b7a48e308cf17a2ee52d7c4718c994dad0afc424",
+      "grid_size": 5,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "path_minimum_start": 1,
+      "path_maximum_end": 1,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            1,
+            1
+          ],
+          "value": 1
+        },
+        {
+          "coord": [
+            3,
+            3
+          ],
+          "value": 3
+        },
+        {
+          "coord": [
+            4,
+            0
+          ],
+          "value": 1
+        },
+        {
+          "coord": [
+            4,
+            1
+          ],
+          "value": 5
+        },
+        {
+          "coord": [
+            4,
+            4
+          ],
+          "value": 3
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          "<"
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          ">"
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          "<"
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          ">"
+        ],
+        [
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          ">"
+        ],
+        [
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            3
+          ],
+          ">"
+        ],
+        [
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          ">"
+        ],
+        [
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          ">"
+        ],
+        [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          ">"
+        ],
+        [
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          ">"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 6889,
+      "question_sha256": "281df8ce7f3a29c54ee6f804f385c05dfbc66f233f2b7c535f1732854804209b",
+      "grid_size": 5,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "path_minimum_start": 1,
+      "path_maximum_end": 1,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            1,
+            1
+          ],
+          "value": 1
+        },
+        {
+          "coord": [
+            2,
+            1
+          ],
+          "value": 2
+        },
+        {
+          "coord": [
+            4,
+            0
+          ],
+          "value": 3
+        },
+        {
+          "coord": [
+            4,
+            1
+          ],
+          "value": 4
+        },
+        {
+          "coord": [
+            4,
+            2
+          ],
+          "value": 2
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          ">"
+        ],
+        [
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            3
+          ],
+          ">"
+        ],
+        [
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          "<"
+        ],
+        [
+          [
+            4,
+            1
+          ],
+          [
+            4,
+            2
+          ],
+          "<"
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          "<"
+        ],
+        [
+          [
+            4,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          "<"
+        ],
+        [
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            1
+          ],
+          ">"
+        ],
+        [
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            4
+          ],
+          "<"
+        ],
+        [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          ">"
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          ">"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 6897,
+      "question_sha256": "18cdc4be61bed09310fa9f0e609ba578e98bdedfacc6be52c4a20354e5a35570",
+      "grid_size": 5,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            3
+          ]
+        ]
+      },
+      "path_minimum_start": 5,
+      "path_maximum_end": 5,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            1,
+            0
+          ],
+          "value": 3
+        },
+        {
+          "coord": [
+            1,
+            4
+          ],
+          "value": 5
+        },
+        {
+          "coord": [
+            2,
+            4
+          ],
+          "value": 3
+        },
+        {
+          "coord": [
+            3,
+            2
+          ],
+          "value": 1
+        },
+        {
+          "coord": [
+            4,
+            4
+          ],
+          "value": 1
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          "<"
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          ">"
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          "<"
+        ],
+        [
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            3
+          ],
+          "<"
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          ">"
+        ],
+        [
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          "<"
+        ],
+        [
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          "<"
+        ],
+        [
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          ">"
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          "<"
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          "<"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 6915,
+      "question_sha256": "0b4a29c7d0e99ce0fceba9597e10188270acff7e1da09790c88ca41d9bb33e4e",
+      "grid_size": 5,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            4
+          ]
+        ]
+      },
+      "path_minimum_start": 5,
+      "path_maximum_end": 5,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            0,
+            0
+          ],
+          "value": 1
+        },
+        {
+          "coord": [
+            1,
+            3
+          ],
+          "value": 2
+        },
+        {
+          "coord": [
+            1,
+            4
+          ],
+          "value": 5
+        },
+        {
+          "coord": [
+            3,
+            2
+          ],
+          "value": 2
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ],
+          "<"
+        ],
+        [
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          "<"
+        ],
+        [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            4
+          ],
+          "<"
+        ],
+        [
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            3
+          ],
+          ">"
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          ">"
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          ">"
+        ],
+        [
+          [
+            4,
+            1
+          ],
+          [
+            4,
+            2
+          ],
+          "<"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 6917,
+      "question_sha256": "1b0948bf58df76c63e82354861f2b145256b14e7bcc262ac486a6edb3fe212ee",
+      "grid_size": 4,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "path_minimum_start": 1,
+      "path_maximum_end": 1,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            1,
+            1
+          ],
+          "value": 1
+        },
+        {
+          "coord": [
+            1,
+            2
+          ],
+          "value": 2
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          ">"
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          "<"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 6918,
+      "question_sha256": "18ea4265fbb5090e40e8e74c5e3201da1a56cec664d9e07cd7467acaf0c345eb",
+      "grid_size": 5,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            3,
+            2
+          ],
+          [
+            4,
+            2
+          ]
+        ]
+      },
+      "path_minimum_start": 3,
+      "path_maximum_end": 2,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            0,
+            2
+          ],
+          "value": 1
+        },
+        {
+          "coord": [
+            1,
+            0
+          ],
+          "value": 1
+        },
+        {
+          "coord": [
+            2,
+            4
+          ],
+          "value": 1
+        },
+        {
+          "coord": [
+            3,
+            2
+          ],
+          "value": 3
+        },
+        {
+          "coord": [
+            4,
+            2
+          ],
+          "value": 2
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          ">"
+        ],
+        [
+          [
+            3,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          "<"
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          "<"
+        ],
+        [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          "<"
+        ],
+        [
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ],
+          ">"
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          "<"
+        ],
+        [
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          "<"
+        ],
+        [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          ">"
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          ">"
+        ],
+        [
+          [
+            4,
+            1
+          ],
+          [
+            4,
+            2
+          ],
+          ">"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 6920,
+      "question_sha256": "298b1cb4fce759fa30f17924b230cedd5d38c19df575d9513922a275e5013fbf",
+      "grid_size": 5,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ]
+        ]
+      },
+      "path_minimum_start": 5,
+      "path_maximum_end": 3,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            1,
+            3
+          ],
+          "value": 5
+        },
+        {
+          "coord": [
+            1,
+            4
+          ],
+          "value": 3
+        },
+        {
+          "coord": [
+            2,
+            4
+          ],
+          "value": 4
+        },
+        {
+          "coord": [
+            3,
+            0
+          ],
+          "value": 3
+        },
+        {
+          "coord": [
+            3,
+            3
+          ],
+          "value": 4
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            3
+          ],
+          "<"
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          ">"
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          ">"
+        ],
+        [
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            1
+          ],
+          ">"
+        ],
+        [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            4
+          ],
+          "<"
+        ],
+        [
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ],
+          ">"
+        ],
+        [
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          "<"
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          "<"
+        ],
+        [
+          [
+            4,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          ">"
+        ],
+        [
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          ">"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 6937,
+      "question_sha256": "146dc1f311dbb270e4e56da30f2537f3bbc78e885631ea64d39af5ae1e11742d",
+      "grid_size": 5,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "path_minimum_start": 4,
+      "path_maximum_end": 5,
+      "strict_edges": 2,
+      "enforced_givens": [
+        {
+          "coord": [
+            0,
+            0
+          ],
+          "value": 1
+        },
+        {
+          "coord": [
+            1,
+            0
+          ],
+          "value": 4
+        },
+        {
+          "coord": [
+            2,
+            4
+          ],
+          "value": 4
+        },
+        {
+          "coord": [
+            4,
+            0
+          ],
+          "value": 3
+        },
+        {
+          "coord": [
+            4,
+            1
+          ],
+          "value": 1
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          ">"
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          "<"
+        ],
+        [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          ">"
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          ">"
+        ],
+        [
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          "<"
+        ],
+        [
+          [
+            4,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          "<"
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          ">"
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          ">"
+        ],
+        [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          "<"
+        ],
+        [
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            3
+          ],
+          "<"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 6954,
+      "question_sha256": "05ccb259c28550534da543bedab40e6ba5a478ec62b58d8d017918481a495fef",
+      "grid_size": 4,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "path_minimum_start": 4,
+      "path_maximum_end": 2,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            0,
+            1
+          ],
+          "value": 4
+        },
+        {
+          "coord": [
+            1,
+            1
+          ],
+          "value": 2
+        },
+        {
+          "coord": [
+            3,
+            3
+          ],
+          "value": 3
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          "<"
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          "<"
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          "<"
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          "<"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 6964,
+      "question_sha256": "0d108daf506d3d38bb716da60153255d2a1271c42c4fe7b389ce35ea023d1130",
+      "grid_size": 4,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      "path_minimum_start": 4,
+      "path_maximum_end": 4,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            1,
+            3
+          ],
+          "value": 4
+        },
+        {
+          "coord": [
+            2,
+            2
+          ],
+          "value": 3
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ],
+          "<"
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          ">"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 6973,
+      "question_sha256": "09a33d01772ce95703da6ea910e2663a703ad9774d82bb3098b64d41975d72a2",
+      "grid_size": 5,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            3,
+            3
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            1,
+            3
+          ]
+        ]
+      },
+      "path_minimum_start": 4,
+      "path_maximum_end": 5,
+      "strict_edges": 2,
+      "enforced_givens": [
+        {
+          "coord": [
+            2,
+            0
+          ],
+          "value": 4
+        },
+        {
+          "coord": [
+            3,
+            2
+          ],
+          "value": 2
+        },
+        {
+          "coord": [
+            3,
+            3
+          ],
+          "value": 4
+        },
+        {
+          "coord": [
+            3,
+            4
+          ],
+          "value": 1
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          ">"
+        ],
+        [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          ">"
+        ],
+        [
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            3
+          ],
+          ">"
+        ],
+        [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          "<"
+        ],
+        [
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          ">"
+        ],
+        [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ],
+          ">"
+        ],
+        [
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          "<"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 7011,
+      "question_sha256": "0b0138c6ae3a92ff0f83953c89f2a809c3208e1d444819ca82b24d38a331d874",
+      "grid_size": 4,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      },
+      "path_minimum_start": 1,
+      "path_maximum_end": 1,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            0,
+            2
+          ],
+          "value": 1
+        },
+        {
+          "coord": [
+            2,
+            3
+          ],
+          "value": 2
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          ">"
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          "<"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 7027,
+      "question_sha256": "10d60904d4940957dfda025777c06636430ea4c45e9dad44745eeb363ebc1173",
+      "grid_size": 5,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ]
+        ]
+      },
+      "path_minimum_start": 5,
+      "path_maximum_end": 5,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            0,
+            0
+          ],
+          "value": 3
+        },
+        {
+          "coord": [
+            1,
+            3
+          ],
+          "value": 5
+        },
+        {
+          "coord": [
+            3,
+            1
+          ],
+          "value": 4
+        },
+        {
+          "coord": [
+            3,
+            2
+          ],
+          "value": 5
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          "<"
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          "<"
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          ">"
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          ">"
+        ],
+        [
+          [
+            3,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          ">"
+        ],
+        [
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            4
+          ],
+          "<"
+        ],
+        [
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          "<"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 7030,
+      "question_sha256": "160639c2100dff084aec88f7f5d56f6453459eda75da6e6569820f4f317b2769",
+      "grid_size": 5,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "path_minimum_start": 1,
+      "path_maximum_end": 2,
+      "strict_edges": 2,
+      "enforced_givens": [
+        {
+          "coord": [
+            0,
+            1
+          ],
+          "value": 3
+        },
+        {
+          "coord": [
+            0,
+            4
+          ],
+          "value": 2
+        },
+        {
+          "coord": [
+            2,
+            2
+          ],
+          "value": 2
+        },
+        {
+          "coord": [
+            3,
+            4
+          ],
+          "value": 4
+        },
+        {
+          "coord": [
+            4,
+            1
+          ],
+          "value": 2
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          "<"
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          "<"
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          ">"
+        ],
+        [
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            1
+          ],
+          "<"
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          "<"
+        ],
+        [
+          [
+            3,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          "<"
+        ],
+        [
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          "<"
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          ">"
+        ],
+        [
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          "<"
+        ],
+        [
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            3
+          ],
+          "<"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 7058,
+      "question_sha256": "2ccc0a164efc4f8b155c4cc9a8bb24fcad58551ad4ff7b907fabad50789c4e19",
+      "grid_size": 5,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            1
+          ]
+        ]
+      },
+      "path_minimum_start": 1,
+      "path_maximum_end": 1,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            1,
+            4
+          ],
+          "value": 2
+        },
+        {
+          "coord": [
+            3,
+            1
+          ],
+          "value": 5
+        },
+        {
+          "coord": [
+            3,
+            4
+          ],
+          "value": 3
+        },
+        {
+          "coord": [
+            4,
+            1
+          ],
+          "value": 1
+        },
+        {
+          "coord": [
+            4,
+            4
+          ],
+          "value": 5
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            1
+          ],
+          "<"
+        ],
+        [
+          [
+            4,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          "<"
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          ">"
+        ],
+        [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          ">"
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          "<"
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          "<"
+        ],
+        [
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          ">"
+        ],
+        [
+          [
+            3,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          "<"
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          ">"
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          "<"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 7069,
+      "question_sha256": "19107c2900a174947072d0e3fb8ca323bcc8bcc826a017bc08d7eaaae75e5759",
+      "grid_size": 5,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "path_minimum_start": 4,
+      "path_maximum_end": 3,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            0,
+            0
+          ],
+          "value": 3
+        },
+        {
+          "coord": [
+            1,
+            0
+          ],
+          "value": 4
+        },
+        {
+          "coord": [
+            1,
+            2
+          ],
+          "value": 2
+        },
+        {
+          "coord": [
+            1,
+            3
+          ],
+          "value": 1
+        },
+        {
+          "coord": [
+            3,
+            4
+          ],
+          "value": 1
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          ">"
+        ],
+        [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          "<"
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          ">"
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          "<"
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          "<"
+        ],
+        [
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            1
+          ],
+          ">"
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          ">"
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          ">"
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          ">"
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          ">"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 7074,
+      "question_sha256": "2821f8abe1a633c5dce3d7990a5aaae945cbb434464d9457e69c515d12fe3a41",
+      "grid_size": 4,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "path_minimum_start": 4,
+      "path_maximum_end": 4,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            1,
+            2
+          ],
+          "value": 1
+        },
+        {
+          "coord": [
+            2,
+            1
+          ],
+          "value": 4
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          "<"
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          "<"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 7079,
+      "question_sha256": "13f085576ccbb5de2cb0d87482f5566c5849a8881b901351bd041ff74c5a01e9",
+      "grid_size": 5,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      },
+      "path_minimum_start": 1,
+      "path_maximum_end": 1,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            0,
+            0
+          ],
+          "value": 4
+        },
+        {
+          "coord": [
+            2,
+            0
+          ],
+          "value": 1
+        },
+        {
+          "coord": [
+            3,
+            0
+          ],
+          "value": 5
+        },
+        {
+          "coord": [
+            4,
+            4
+          ],
+          "value": 1
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ],
+          "<"
+        ],
+        [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          ">"
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          "<"
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          ">"
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          ">"
+        ],
+        [
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            1
+          ],
+          "<"
+        ],
+        [
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            3
+          ],
+          "<"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 7093,
+      "question_sha256": "0bee3f47db5d338243ff30f2de88c66acdf0b0fc007033416941d45130c4cbfd",
+      "grid_size": 5,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            3,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      "path_minimum_start": 5,
+      "path_maximum_end": 5,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            2,
+            0
+          ],
+          "value": 1
+        },
+        {
+          "coord": [
+            3,
+            3
+          ],
+          "value": 5
+        },
+        {
+          "coord": [
+            4,
+            2
+          ],
+          "value": 3
+        },
+        {
+          "coord": [
+            4,
+            4
+          ],
+          "value": 5
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          ">"
+        ],
+        [
+          [
+            4,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          ">"
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          "<"
+        ],
+        [
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          ">"
+        ],
+        [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ],
+          ">"
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          "<"
+        ],
+        [
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            4
+          ],
+          "<"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 7104,
+      "question_sha256": "1215e5eae52a2a9d77a1e6ecc444a8f1cfbde2f75d624e99739c9a4c73752c81",
+      "grid_size": 5,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "path_minimum_start": 5,
+      "path_maximum_end": 5,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            0,
+            2
+          ],
+          "value": 5
+        },
+        {
+          "coord": [
+            1,
+            3
+          ],
+          "value": 4
+        },
+        {
+          "coord": [
+            1,
+            4
+          ],
+          "value": 1
+        },
+        {
+          "coord": [
+            4,
+            1
+          ],
+          "value": 5
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          "<"
+        ],
+        [
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          ">"
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          ">"
+        ],
+        [
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            1
+          ],
+          ">"
+        ],
+        [
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            3
+          ],
+          ">"
+        ],
+        [
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            1
+          ],
+          ">"
+        ],
+        [
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          "<"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 7105,
+      "question_sha256": "14d14e935cca7cecc776795b92b1aca316b310325ef1b0749b9524c819a7d07b",
+      "grid_size": 5,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            4,
+            3
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      },
+      "path_minimum_start": 3,
+      "path_maximum_end": 2,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            0,
+            1
+          ],
+          "value": 1
+        },
+        {
+          "coord": [
+            3,
+            4
+          ],
+          "value": 1
+        },
+        {
+          "coord": [
+            4,
+            2
+          ],
+          "value": 1
+        },
+        {
+          "coord": [
+            4,
+            3
+          ],
+          "value": 3
+        },
+        {
+          "coord": [
+            4,
+            4
+          ],
+          "value": 2
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            4,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          "<"
+        ],
+        [
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          "<"
+        ],
+        [
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          ">"
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          "<"
+        ],
+        [
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            3
+          ],
+          ">"
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          ">"
+        ],
+        [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          ">"
+        ],
+        [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          ">"
+        ],
+        [
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          "<"
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          ">"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 7111,
+      "question_sha256": "2ae5b24e4bbd4f3c292af7aa66322550552b0399c14e5ac2adf9a3d38f728199",
+      "grid_size": 5,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            2,
+            4
+          ],
+          [
+            1,
+            4
+          ]
+        ]
+      },
+      "path_minimum_start": 5,
+      "path_maximum_end": 5,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            0,
+            2
+          ],
+          "value": 5
+        },
+        {
+          "coord": [
+            1,
+            1
+          ],
+          "value": 4
+        },
+        {
+          "coord": [
+            2,
+            4
+          ],
+          "value": 5
+        },
+        {
+          "coord": [
+            3,
+            4
+          ],
+          "value": 4
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          ">"
+        ],
+        [
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            3
+          ],
+          ">"
+        ],
+        [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            4
+          ],
+          ">"
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          "<"
+        ],
+        [
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            1
+          ],
+          "<"
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          ">"
+        ],
+        [
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          ">"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 7136,
+      "question_sha256": "04de935408dba575b5d84028e36cf0f7397ccead300306a1d062eb847b7fb14e",
+      "grid_size": 5,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            4,
+            3
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      },
+      "path_minimum_start": 1,
+      "path_maximum_end": 1,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            1,
+            1
+          ],
+          "value": 4
+        },
+        {
+          "coord": [
+            3,
+            3
+          ],
+          "value": 4
+        },
+        {
+          "coord": [
+            3,
+            4
+          ],
+          "value": 5
+        },
+        {
+          "coord": [
+            4,
+            4
+          ],
+          "value": 1
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          "<"
+        ],
+        [
+          [
+            4,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          "<"
+        ],
+        [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ],
+          ">"
+        ],
+        [
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          ">"
+        ],
+        [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          ">"
+        ],
+        [
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          ">"
+        ],
+        [
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            1
+          ],
+          "<"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 7139,
+      "question_sha256": "20a24f3d002c11fd4f8592ced606e8f658af1350bf0bb7ac2c1129a227b0280c",
+      "grid_size": 4,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ]
+        ]
+      },
+      "path_minimum_start": 1,
+      "path_maximum_end": 1,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            0,
+            0
+          ],
+          "value": 2
+        },
+        {
+          "coord": [
+            0,
+            2
+          ],
+          "value": 4
+        },
+        {
+          "coord": [
+            3,
+            2
+          ],
+          "value": 1
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          ">"
+        ],
+        [
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          "<"
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          "<"
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          "<"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 7140,
+      "question_sha256": "0d70004648c7d5a7a25df83285f3f9b405da653c86bf9d46ae9eaade2d2d1eab",
+      "grid_size": 5,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ]
+        ]
+      },
+      "path_minimum_start": 4,
+      "path_maximum_end": 2,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            0,
+            2
+          ],
+          "value": 4
+        },
+        {
+          "coord": [
+            0,
+            3
+          ],
+          "value": 2
+        },
+        {
+          "coord": [
+            0,
+            4
+          ],
+          "value": 3
+        },
+        {
+          "coord": [
+            4,
+            0
+          ],
+          "value": 5
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          ">"
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          "<"
+        ],
+        [
+          [
+            3,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          ">"
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          "<"
+        ],
+        [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          ">"
+        ],
+        [
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            3
+          ],
+          ">"
+        ],
+        [
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ],
+          ">"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 7146,
+      "question_sha256": "2bd296dc86a44d12cf48d9f0651bcef1c8949149959c7437766db37fc215493a",
+      "grid_size": 5,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "path_minimum_start": 1,
+      "path_maximum_end": 1,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            0,
+            4
+          ],
+          "value": 2
+        },
+        {
+          "coord": [
+            1,
+            0
+          ],
+          "value": 1
+        },
+        {
+          "coord": [
+            3,
+            3
+          ],
+          "value": 5
+        },
+        {
+          "coord": [
+            4,
+            0
+          ],
+          "value": 4
+        },
+        {
+          "coord": [
+            4,
+            3
+          ],
+          "value": 1
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          "<"
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          "<"
+        ],
+        [
+          [
+            4,
+            1
+          ],
+          [
+            4,
+            2
+          ],
+          ">"
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          "<"
+        ],
+        [
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            3
+          ],
+          ">"
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          ">"
+        ],
+        [
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          ">"
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          ">"
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          ">"
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          "<"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 7152,
+      "question_sha256": "151ec8f5ada015b45a430876dd4e18a329795a51fd0ba455fdd6afdcda381179",
+      "grid_size": 5,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      "path_minimum_start": 1,
+      "path_maximum_end": 1,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            1,
+            2
+          ],
+          "value": 1
+        },
+        {
+          "coord": [
+            3,
+            0
+          ],
+          "value": 3
+        },
+        {
+          "coord": [
+            3,
+            1
+          ],
+          "value": 2
+        },
+        {
+          "coord": [
+            4,
+            1
+          ],
+          "value": 3
+        },
+        {
+          "coord": [
+            4,
+            4
+          ],
+          "value": 4
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          "<"
+        ],
+        [
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            4
+          ],
+          ">"
+        ],
+        [
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          "<"
+        ],
+        [
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            1
+          ],
+          ">"
+        ],
+        [
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            1
+          ],
+          "<"
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          "<"
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          "<"
+        ],
+        [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            4
+          ],
+          ">"
+        ],
+        [
+          [
+            4,
+            1
+          ],
+          [
+            4,
+            2
+          ],
+          ">"
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          ">"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 7165,
+      "question_sha256": "2cb00258b28558a3bd68d885c8f48403285accad120dbb96b26bfd8c02091f80",
+      "grid_size": 5,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            0
+          ]
+        ]
+      },
+      "path_minimum_start": 2,
+      "path_maximum_end": 1,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            0,
+            0
+          ],
+          "value": 5
+        },
+        {
+          "coord": [
+            1,
+            3
+          ],
+          "value": 5
+        },
+        {
+          "coord": [
+            2,
+            2
+          ],
+          "value": 5
+        },
+        {
+          "coord": [
+            3,
+            0
+          ],
+          "value": 2
+        },
+        {
+          "coord": [
+            4,
+            0
+          ],
+          "value": 1
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          ">"
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          ">"
+        ],
+        [
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          "<"
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          "<"
+        ],
+        [
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            1
+          ],
+          "<"
+        ],
+        [
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          ">"
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          ">"
+        ],
+        [
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            4
+          ],
+          ">"
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          "<"
+        ],
+        [
+          [
+            4,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          "<"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 7170,
+      "question_sha256": "1c63a95fd99a1ae29aa043ceec720f00d54ee11af50de6559fb1206025aa254a",
+      "grid_size": 4,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "path_minimum_start": 4,
+      "path_maximum_end": 4,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            0,
+            0
+          ],
+          "value": 4
+        },
+        {
+          "coord": [
+            3,
+            0
+          ],
+          "value": 2
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          "<"
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          ">"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 7178,
+      "question_sha256": "1321fc8540af2e56e761d99482281a30c205786d51f5c98836eedc242929e524",
+      "grid_size": 4,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            3
+          ]
+        ]
+      },
+      "path_minimum_start": 4,
+      "path_maximum_end": 4,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            0,
+            3
+          ],
+          "value": 4
+        },
+        {
+          "coord": [
+            1,
+            0
+          ],
+          "value": 4
+        },
+        {
+          "coord": [
+            2,
+            2
+          ],
+          "value": 1
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          ">"
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          ">"
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          ">"
+        ],
+        [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          "<"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 7182,
+      "question_sha256": "04a78f27b78aac4940bc51d80b9a25f097bfd7e3684b5cef5224c3719bddbcb8",
+      "grid_size": 5,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            4,
+            4
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      },
+      "path_minimum_start": 5,
+      "path_maximum_end": 5,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            0,
+            1
+          ],
+          "value": 4
+        },
+        {
+          "coord": [
+            1,
+            2
+          ],
+          "value": 2
+        },
+        {
+          "coord": [
+            2,
+            3
+          ],
+          "value": 5
+        },
+        {
+          "coord": [
+            4,
+            4
+          ],
+          "value": 5
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          "<"
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          ">"
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          "<"
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          "<"
+        ],
+        [
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            4
+          ],
+          ">"
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          "<"
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          "<"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 7189,
+      "question_sha256": "19816f299f5c7de5f415dbdcaf6498a8f59d28e425327b842a5ab78e29d845f6",
+      "grid_size": 4,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            3
+          ]
+        ]
+      },
+      "path_minimum_start": 1,
+      "path_maximum_end": 1,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            0,
+            3
+          ],
+          "value": 3
+        },
+        {
+          "coord": [
+            2,
+            3
+          ],
+          "value": 4
+        },
+        {
+          "coord": [
+            3,
+            3
+          ],
+          "value": 1
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          "<"
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          ">"
+        ],
+        [
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          "<"
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          ">"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 7199,
+      "question_sha256": "27b5ddbd537737e93e83a7e2cda5747905dd9cb3ef3d389c6410785ef912ecbd",
+      "grid_size": 5,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            1
+          ]
+        ]
+      },
+      "path_minimum_start": 1,
+      "path_maximum_end": 1,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            0,
+            1
+          ],
+          "value": 3
+        },
+        {
+          "coord": [
+            0,
+            2
+          ],
+          "value": 1
+        },
+        {
+          "coord": [
+            0,
+            4
+          ],
+          "value": 2
+        },
+        {
+          "coord": [
+            3,
+            1
+          ],
+          "value": 1
+        },
+        {
+          "coord": [
+            4,
+            4
+          ],
+          "value": 1
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            4
+          ],
+          ">"
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          "<"
+        ],
+        [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            4
+          ],
+          "<"
+        ],
+        [
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            3
+          ],
+          ">"
+        ],
+        [
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            1
+          ],
+          "<"
+        ],
+        [
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            3
+          ],
+          ">"
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          ">"
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          "<"
+        ],
+        [
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          ">"
+        ],
+        [
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          "<"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 7225,
+      "question_sha256": "210158bbc67a3a91a601dc58a97032fdfd7749498a6d1a1b2f65a21471cde9d4",
+      "grid_size": 4,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "path_minimum_start": 4,
+      "path_maximum_end": 4,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            0,
+            3
+          ],
+          "value": 4
+        },
+        {
+          "coord": [
+            1,
+            0
+          ],
+          "value": 3
+        },
+        {
+          "coord": [
+            1,
+            2
+          ],
+          "value": 4
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          "<"
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          ">"
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          ">"
+        ],
+        [
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          "<"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 7230,
+      "question_sha256": "0b86e9a66e172558bd789f2f7293b7c922298ccbace18ae012cf1230ccb53815",
+      "grid_size": 4,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            3,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "path_minimum_start": 4,
+      "path_maximum_end": 4,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            1,
+            1
+          ],
+          "value": 2
+        },
+        {
+          "coord": [
+            3,
+            0
+          ],
+          "value": 3
+        },
+        {
+          "coord": [
+            3,
+            1
+          ],
+          "value": 4
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          ">"
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          ">"
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          "<"
+        ],
+        [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ],
+          "<"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    },
+    {
+      "source_index": 7234,
+      "question_sha256": "1981bffb2466c83eb6e6f59170119a8a239b4a7bc9049cfc929bc4b55b46a8a6",
+      "grid_size": 4,
+      "witness": {
+        "kind": "strict_path_exceeds_bounds",
+        "path": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "path_minimum_start": 4,
+      "path_maximum_end": 4,
+      "strict_edges": 1,
+      "enforced_givens": [
+        {
+          "coord": [
+            0,
+            1
+          ],
+          "value": 4
+        },
+        {
+          "coord": [
+            2,
+            0
+          ],
+          "value": 4
+        },
+        {
+          "coord": [
+            3,
+            1
+          ],
+          "value": 1
+        }
+      ],
+      "scoring_constraints": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          ">"
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          "<"
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          "<"
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          ">"
+        ]
+      ],
+      "public_constraints_match_scoring_constraints": true,
+      "certificate_checked": true
+    }
+  ],
+  "optimizer_steps": 0,
+  "policy_evaluations": 0,
+  "arc_questions_selected": 0,
+  "official_gate_modified": false,
+  "elapsed_seconds": 0.8440000000045984
+}
