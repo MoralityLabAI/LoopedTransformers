@@ -1,0 +1,31 @@
+{
+  "schema": "intellect3-logic-repair-registration-v0.1",
+  "authorization": "User 'do' in response to authorization request for an explicitly repaired benchmark with raw official scores preserved separately.",
+  "date": "2026-09-12",
+  "goal": "Pursue a trained module or module set mastering all 29 logic families on an explicitly repaired and independently validated track; retain original official scores without claiming unchanged-benchmark mastery.",
+  "original_contract": "configs/intellect3_logic_curriculum_v0_1.json",
+  "repair_mode": "Certificate-based quarantine; do not rewrite questions, official labels, verifiers, original partitions or old receipts.",
+  "rules": {
+    "futoshiki": "Reuse hash-frozen independent bound/path/cycle certificate checker against pinned verifier constraints and actually enforced givens. Apply to every row in both partitions; no solver failure or reward is used to select rows.",
+    "dyck_language_errors": "Quarantine when metadata is_valid is false and first_error_pos is null: pinned verifier converts null to None then compares integers, making acceptance impossible.",
+    "word_sorting_mistake": "Quarantine when the pinned official numeric label refers beyond the last visible contiguous numbered Thought/思考. Require metadata thoughts to be a literal substring of the public question. This proves a label/prompt contradiction, not verifier impossibility.",
+    "other_tasks": "No automatic exclusions. Incomplete proofs remain in the repaired denominator. In particular cipher anomalies require a later independently checked rule."
+  },
+  "row_selection": "Rules receive only task, public question, environment-side metadata and required official label, never policy outputs, rewards or source-index exception lists. Policy inputs remain public-question-only.",
+  "scope": "All 11647 rows and 29 tasks retain original source identities and question-hash splits. ARC content is used only inside the builder for original split hashing, never printed, exported or supplied to a policy.",
+  "dual_reporting": "Raw score includes every original evaluation row. Repaired score uses the same frozen outcomes minus certified quarantines. Missing outcomes produce null aggregate scores, not implicit successes or selective averages. Report coverage, raw and retained denominators, exclusions and per-task scores together.",
+  "historical_demo": "Optionally reconstruct failed-versus-passed membership for Futoshiki, Dyck errors and Word Sorting from hash-pinned complete historical receipts. Label it historical post-hoc replay, not fresh model inference or independent validation.",
+  "mastery_gate": {
+    "all_29_tasks_scored": true,
+    "all_29_repaired_task_rewards": 1.0,
+    "no_empty_task_denominators": true,
+    "question_only_policy": true,
+    "frozen_model_and_policy_provenance": true,
+    "independent_validation_for_exposed_families": true,
+    "raw_scores_also_reported": true,
+    "repair_rule_revision_frozen_before_new_model_evaluation": true
+  },
+  "independent_validation": "The existing repaired partition is a diagnostic set, not pristine held-out evidence. Before a mastery claim, register fresh corrected-generator validation for exposed families, freeze generator/rules and model before generating hidden validation cases, deduplicate against all development questions, check semantic validity independently, prohibit feedback-driven retuning, and preserve the unexposed ARC boundary.",
+  "limits": "The v0.1 repair rules are incomplete and do not establish every retained row is valid. No task mastery is promoted by this maintenance step.",
+  "budgets": {"cloud_usd": 0, "paid_calls": 0, "optimizer_steps": 0, "model_forward_calls": 0}
+}
