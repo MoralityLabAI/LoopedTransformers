@@ -12,3 +12,5 @@ Navigation and development root inside the existing repository. CoT is the resea
 Frozen sources, registrations and checkpoints retain their original paths: moving them would break loaders and provenance hashes. The grouped indexes organize existing evidence without duplicating checkpoints. New experiment artifacts live here.
 
 User resumed this research on 2026-09-12. Earlier closeouts remain historical. No cloud rentals or paid inference are authorized. Commit each completed step. Full 29-task INTELLECT-3 mastery remains unachieved.
+
+After verification that the unchanged official perfect-score contract is infeasible, the user authorized a [separate repaired-benchmark track](foundations/repaired_benchmark_v0_1/README.md), preserving raw official scores. All 29 families remain in scope; repaired-track mastery is also unachieved and requires fresh independent validation for exposed families.
