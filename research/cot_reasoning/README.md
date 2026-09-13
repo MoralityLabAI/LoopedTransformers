@@ -1,0 +1,14 @@
+# CoT oriented looped transformer research
+
+Navigation and development root inside the existing repository. CoT is the research motivation; most experiments use explicit working state, not natural-language reasoning traces.
+
+- [Foundations](foundations/README.md): evaluation calculus and mastery contract.
+- [Finite state execution](finite_state/README.md): Candidate C 0.1 through 0.6.
+- [Candidate ranking](candidate_ranking/README.md): reasoning shaper 0.1 through 0.3.1.
+- [Specialist assistance](specialist_assistance/README.md): negative pilot and paper.
+- [Evaluation to skill](eval_to_skill/v0_1/README.md): current contract compiler prototype.
+- [Mechanistic interpretation](mechanistic_interpretation/README.md): reserved follow-up.
+
+Frozen sources, registrations and checkpoints retain their original paths: moving them would break loaders and provenance hashes. The grouped indexes organize existing evidence without duplicating checkpoints. New experiment artifacts live here.
+
+User resumed this research on 2026-09-12. Earlier closeouts remain historical. No cloud rentals or paid inference are authorized. Commit each completed step. Full 29-task INTELLECT-3 mastery remains unachieved.

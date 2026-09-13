@@ -1,0 +1,44 @@
+{
+  "schema": "eval-to-skill-registration-v0.1",
+  "date": "2026-09-12",
+  "status": "frozen_before_implementation_and_generation",
+  "claim": "Compose supplied public-question parsers and schedules with an existing trained semantic cell into answer-producing skills without hidden answers or teacher repair.",
+  "not_claimed": ["arbitrary evaluation compiler", "learned planning", "new neural training", "CoT distillation", "256-bit codec", "INTELLECT-3 mastery", "speed advantage", "mechanistic circuits"],
+  "cards": ["boolean_expression", "anchored_parity_tree"],
+  "arms": ["typed_cell_seed307", "typed_cell_seed331", "typed_cell_seed353", "state_masked_seed307", "instruction_masked_seed307", "exact"],
+  "predecessor": {
+    "config": "configs/verified_reasoning_rollout_v0_6.json",
+    "config_sha256": "2d50c20cb66106eacd0986ea565349ecccff33783d7f5db4ca602bd599992be2",
+    "source": "research_gym/benchmarks/verified_reasoning_rollout_v0_6.py",
+    "source_sha256": "29398a6c63c677f0621e9770f35f0bd240d378c53358337275adca34887512c6",
+    "checkpoints": "experiments/verified_reasoning_rollout_v0_6",
+    "selection": "All typed seeds; lowest registered seed of each masked policy, selected before successor results."
+  },
+  "sampling": {
+    "seed": 912061, "per_family_per_stratum": 32,
+    "strata": ["in_range", "longer", "composition"],
+    "boolean_depths": {"in_range": [2,3], "longer": [4,5], "composition": [6,8]},
+    "parity_nodes": {"in_range": [4,7], "longer": [9,12], "composition": [13,18]},
+    "composition": "Boolean skewed chains and parity chains; other strata use random trees.",
+    "unique_question_hashes": true, "official_or_previous_pilot_data_reads": false,
+    "inference": "Synthetic mechanism screen; paired questions across arms, only three reused training seeds; descriptive counts, no independent-population inference."
+  },
+  "budgets": {"cloud_usd": 0, "paid_inference_calls": 0, "optimizer_steps": 0, "cpu_threads": 1, "max_wall_seconds": 120, "max_primitive_calls_per_question": 512, "max_question_characters": 8192, "max_generation_attempts": 100000},
+  "gates": {
+    "compiler_and_privacy_regressions_pass": true,
+    "all_exact_answers_correct": true,
+    "every_typed_seed_answer_and_primitive_trace_exactness": 1.0,
+    "forced_wrong_symbol_enters_downstream_state": true,
+    "masked_controls": "Descriptive only; no degradation threshold chosen from results.",
+    "failure": "Preserve failure and stop. No tuning, retraining or paid fallback."
+  },
+  "calculus_mapping": {
+    "G": "Boolean or parity public question, typed actions, bounded execution, lowercase true/false termination.",
+    "Pi": "Compiled supplied parser/schedule and frozen checkpoint or exact primitive backend; question only, no tools or cross-question memory.",
+    "D": "Frozen synthetic generator and same questions in all arms.",
+    "Z": "Record stages, actual model inputs, proposed/applied symbols, working values, output, timing; evaluator labels never feed the policy.",
+    "J": "Independent generation labels plus post-execution primitive truth-table audit.",
+    "A": "Counts by family, stratum and arm; reused seeds not treated as independent question populations.",
+    "C": "Supplied decomposition with reused learned primitives, not discovered reasoning algorithms."
+  }
+}
