@@ -26,7 +26,7 @@ class SkillTests(unittest.TestCase):
                 compile_skill(CARDS[0], tuple(r for r in LIBRARY if r.name != missing))
 
     def test_unknown_goal_and_fake_input_answer_rejected(self):
-        for c in (replace(CARDS[0], output_type='arithmetic_answer'), replace(CARDS[0], input_type='boolean_answer')):
+        for c in (replace(CARDS[0], output_type='arithmetic_answer'), replace(CARDS[0], input_type='boolean_answer'), replace(CARDS[0], input_type='boolean_value')):
             with self.assertRaises(ContractError):
                 compile_skill(c)
 

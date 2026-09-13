@@ -32,6 +32,8 @@ class Card:
             raise ContractError('Unknown or missing card fields')
         if value['visible_fields'] != ['question']:
             raise ContractError('Only the public question may enter the skill')
+        if value['input_type'] not in ('boolean_question', 'parity_question') or value['output_type'] not in ('boolean_answer', 'parity_answer'):
+            raise ContractError('Unsupported public input or terminal output type')
         for name, upper in [('max_calls', 512), ('max_characters', 8192)]:
             if type(value[name]) is not int or not 1 <= value[name] <= upper:
                 raise ContractError('Invalid resource bound')

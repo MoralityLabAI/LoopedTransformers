@@ -83,7 +83,7 @@ def make_questions(reg):
     return rows, labels
 
 def tests():
-    suite = unittest.defaultTestLoader.discover(str(HERE), pattern='test_*.py', top_level_dir=str(ROOT))
+    suite = unittest.defaultTestLoader.discover(str(HERE), pattern='test_*.py')
     return unittest.TextTestRunner(verbosity=1).run(suite)
 
 def prepare():
@@ -130,7 +130,7 @@ def worker(arm):
     index = reg['arms'].index(arm)
     if any(not (OUT / (a + '.json')).exists() for a in reg['arms'][:index]):
         raise ValueError('Registered arm order')
-    if (OUT / (arm + '.json')).exists() or (OUT / (arm + '_failure.json')).exists():
+    if (OUT / (arm + '.json')).exists() or list(OUT.glob('*_failure.json')) or list(OUT.glob('*_timeout.json')):
         raise FileExistsError('Arm already attempted')
     deadline = started + max(0, reg['budgets']['max_wall_seconds'] - elapsed())
     records = []
@@ -195,6 +195,8 @@ def main():
     elif args.stage == '_worker': worker(args.arm)
     else:
         verify()
+        if args.arm not in read(REG)['arms']:
+            raise ValueError('Unregistered arm')
         remaining = read(REG)['budgets']['max_wall_seconds'] - elapsed()
         if remaining <= 0: raise RuntimeError('Experiment execution budget exhausted')
         with (OUT / (args.arm + '_stdout.log')).open('x') as out, (OUT / (args.arm + '_stderr.log')).open('x') as err:
