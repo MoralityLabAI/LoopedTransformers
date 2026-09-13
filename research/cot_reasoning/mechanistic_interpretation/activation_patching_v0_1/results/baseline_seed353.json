@@ -1,0 +1,694 @@
+{
+  "double_not:0": {
+    "answer": "false",
+    "trace": [
+      {
+        "op": "not",
+        "left": 0,
+        "right": 0,
+        "proposed": 1,
+        "applied": 1
+      },
+      {
+        "op": "not",
+        "left": 1,
+        "right": 0,
+        "proposed": 0,
+        "applied": 0
+      }
+    ],
+    "stages": [
+      "bind_primitives",
+      "parse_boolean",
+      "reduce_boolean",
+      "format_boolean"
+    ],
+    "logits": [
+      [
+        -4.218002796173096,
+        4.608109474182129
+      ],
+      [
+        8.739411354064941,
+        -7.005309104919434
+      ]
+    ]
+  },
+  "double_not:1": {
+    "answer": "true",
+    "trace": [
+      {
+        "op": "not",
+        "left": 1,
+        "right": 0,
+        "proposed": 0,
+        "applied": 0
+      },
+      {
+        "op": "not",
+        "left": 0,
+        "right": 0,
+        "proposed": 1,
+        "applied": 1
+      }
+    ],
+    "stages": [
+      "bind_primitives",
+      "parse_boolean",
+      "reduce_boolean",
+      "format_boolean"
+    ],
+    "logits": [
+      [
+        8.739411354064941,
+        -7.005309104919434
+      ],
+      [
+        -4.218002796173096,
+        4.608109474182129
+      ]
+    ]
+  },
+  "four_not:0": {
+    "answer": "false",
+    "trace": [
+      {
+        "op": "not",
+        "left": 0,
+        "right": 0,
+        "proposed": 1,
+        "applied": 1
+      },
+      {
+        "op": "not",
+        "left": 1,
+        "right": 0,
+        "proposed": 0,
+        "applied": 0
+      },
+      {
+        "op": "not",
+        "left": 0,
+        "right": 0,
+        "proposed": 1,
+        "applied": 1
+      },
+      {
+        "op": "not",
+        "left": 1,
+        "right": 0,
+        "proposed": 0,
+        "applied": 0
+      }
+    ],
+    "stages": [
+      "bind_primitives",
+      "parse_boolean",
+      "reduce_boolean",
+      "format_boolean"
+    ],
+    "logits": [
+      [
+        -4.218002796173096,
+        4.608109474182129
+      ],
+      [
+        8.739411354064941,
+        -7.005309104919434
+      ],
+      [
+        -4.218002796173096,
+        4.608109474182129
+      ],
+      [
+        8.739411354064941,
+        -7.005309104919434
+      ]
+    ]
+  },
+  "four_not:1": {
+    "answer": "true",
+    "trace": [
+      {
+        "op": "not",
+        "left": 1,
+        "right": 0,
+        "proposed": 0,
+        "applied": 0
+      },
+      {
+        "op": "not",
+        "left": 0,
+        "right": 0,
+        "proposed": 1,
+        "applied": 1
+      },
+      {
+        "op": "not",
+        "left": 1,
+        "right": 0,
+        "proposed": 0,
+        "applied": 0
+      },
+      {
+        "op": "not",
+        "left": 0,
+        "right": 0,
+        "proposed": 1,
+        "applied": 1
+      }
+    ],
+    "stages": [
+      "bind_primitives",
+      "parse_boolean",
+      "reduce_boolean",
+      "format_boolean"
+    ],
+    "logits": [
+      [
+        8.739411354064941,
+        -7.005309104919434
+      ],
+      [
+        -4.218002796173096,
+        4.608109474182129
+      ],
+      [
+        8.739411354064941,
+        -7.005309104919434
+      ],
+      [
+        -4.218002796173096,
+        4.608109474182129
+      ]
+    ]
+  },
+  "and_then_not:0": {
+    "answer": "true",
+    "trace": [
+      {
+        "op": "and",
+        "left": 0,
+        "right": 1,
+        "proposed": 0,
+        "applied": 0
+      },
+      {
+        "op": "not",
+        "left": 0,
+        "right": 0,
+        "proposed": 1,
+        "applied": 1
+      }
+    ],
+    "stages": [
+      "bind_primitives",
+      "parse_boolean",
+      "reduce_boolean",
+      "format_boolean"
+    ],
+    "logits": [
+      [
+        4.1817450523376465,
+        -3.1720821857452393
+      ],
+      [
+        -4.218002796173096,
+        4.608109474182129
+      ]
+    ]
+  },
+  "and_then_not:1": {
+    "answer": "false",
+    "trace": [
+      {
+        "op": "and",
+        "left": 1,
+        "right": 1,
+        "proposed": 1,
+        "applied": 1
+      },
+      {
+        "op": "not",
+        "left": 1,
+        "right": 0,
+        "proposed": 0,
+        "applied": 0
+      }
+    ],
+    "stages": [
+      "bind_primitives",
+      "parse_boolean",
+      "reduce_boolean",
+      "format_boolean"
+    ],
+    "logits": [
+      [
+        -3.8329508304595947,
+        3.634779930114746
+      ],
+      [
+        8.739411354064941,
+        -7.005309104919434
+      ]
+    ]
+  },
+  "or_then_not:0": {
+    "answer": "true",
+    "trace": [
+      {
+        "op": "or",
+        "left": 0,
+        "right": 0,
+        "proposed": 0,
+        "applied": 0
+      },
+      {
+        "op": "not",
+        "left": 0,
+        "right": 0,
+        "proposed": 1,
+        "applied": 1
+      }
+    ],
+    "stages": [
+      "bind_primitives",
+      "parse_boolean",
+      "reduce_boolean",
+      "format_boolean"
+    ],
+    "logits": [
+      [
+        7.7051191329956055,
+        -2.5378611087799072
+      ],
+      [
+        -4.218002796173096,
+        4.608109474182129
+      ]
+    ]
+  },
+  "or_then_not:1": {
+    "answer": "false",
+    "trace": [
+      {
+        "op": "or",
+        "left": 1,
+        "right": 0,
+        "proposed": 1,
+        "applied": 1
+      },
+      {
+        "op": "not",
+        "left": 1,
+        "right": 0,
+        "proposed": 0,
+        "applied": 0
+      }
+    ],
+    "stages": [
+      "bind_primitives",
+      "parse_boolean",
+      "reduce_boolean",
+      "format_boolean"
+    ],
+    "logits": [
+      [
+        -2.0618276596069336,
+        8.327536582946777
+      ],
+      [
+        8.739411354064941,
+        -7.005309104919434
+      ]
+    ]
+  },
+  "parity_00:0": {
+    "answer": "false",
+    "trace": [
+      {
+        "op": "xor",
+        "left": 0,
+        "right": 0,
+        "proposed": 0,
+        "applied": 0
+      },
+      {
+        "op": "xor",
+        "left": 0,
+        "right": 0,
+        "proposed": 0,
+        "applied": 0
+      }
+    ],
+    "stages": [
+      "bind_primitives",
+      "parse_parity",
+      "propagate_parity",
+      "format_parity"
+    ],
+    "logits": [
+      [
+        6.297610282897949,
+        -2.097031593322754
+      ],
+      [
+        6.297610282897949,
+        -2.097031593322754
+      ]
+    ]
+  },
+  "parity_00:1": {
+    "answer": "true",
+    "trace": [
+      {
+        "op": "xor",
+        "left": 1,
+        "right": 0,
+        "proposed": 1,
+        "applied": 1
+      },
+      {
+        "op": "xor",
+        "left": 1,
+        "right": 0,
+        "proposed": 1,
+        "applied": 1
+      }
+    ],
+    "stages": [
+      "bind_primitives",
+      "parse_parity",
+      "propagate_parity",
+      "format_parity"
+    ],
+    "logits": [
+      [
+        -0.7181137800216675,
+        7.2690019607543945
+      ],
+      [
+        -0.7181137800216675,
+        7.2690019607543945
+      ]
+    ]
+  },
+  "parity_10:0": {
+    "answer": "true",
+    "trace": [
+      {
+        "op": "xor",
+        "left": 0,
+        "right": 1,
+        "proposed": 1,
+        "applied": 1
+      },
+      {
+        "op": "xor",
+        "left": 1,
+        "right": 0,
+        "proposed": 1,
+        "applied": 1
+      }
+    ],
+    "stages": [
+      "bind_primitives",
+      "parse_parity",
+      "propagate_parity",
+      "format_parity"
+    ],
+    "logits": [
+      [
+        -3.767627477645874,
+        3.553433418273926
+      ],
+      [
+        -0.7181137800216675,
+        7.2690019607543945
+      ]
+    ]
+  },
+  "parity_10:1": {
+    "answer": "false",
+    "trace": [
+      {
+        "op": "xor",
+        "left": 1,
+        "right": 1,
+        "proposed": 0,
+        "applied": 0
+      },
+      {
+        "op": "xor",
+        "left": 0,
+        "right": 0,
+        "proposed": 0,
+        "applied": 0
+      }
+    ],
+    "stages": [
+      "bind_primitives",
+      "parse_parity",
+      "propagate_parity",
+      "format_parity"
+    ],
+    "logits": [
+      [
+        3.441282272338867,
+        -3.119086503982544
+      ],
+      [
+        6.297610282897949,
+        -2.097031593322754
+      ]
+    ]
+  },
+  "parity_0101:0": {
+    "answer": "false",
+    "trace": [
+      {
+        "op": "xor",
+        "left": 0,
+        "right": 0,
+        "proposed": 0,
+        "applied": 0
+      },
+      {
+        "op": "xor",
+        "left": 0,
+        "right": 1,
+        "proposed": 1,
+        "applied": 1
+      },
+      {
+        "op": "xor",
+        "left": 1,
+        "right": 0,
+        "proposed": 1,
+        "applied": 1
+      },
+      {
+        "op": "xor",
+        "left": 1,
+        "right": 1,
+        "proposed": 0,
+        "applied": 0
+      }
+    ],
+    "stages": [
+      "bind_primitives",
+      "parse_parity",
+      "propagate_parity",
+      "format_parity"
+    ],
+    "logits": [
+      [
+        6.297610282897949,
+        -2.097031593322754
+      ],
+      [
+        -3.767627477645874,
+        3.553433418273926
+      ],
+      [
+        -0.7181137800216675,
+        7.2690019607543945
+      ],
+      [
+        3.441282272338867,
+        -3.119086503982544
+      ]
+    ]
+  },
+  "parity_0101:1": {
+    "answer": "true",
+    "trace": [
+      {
+        "op": "xor",
+        "left": 1,
+        "right": 0,
+        "proposed": 1,
+        "applied": 1
+      },
+      {
+        "op": "xor",
+        "left": 1,
+        "right": 1,
+        "proposed": 0,
+        "applied": 0
+      },
+      {
+        "op": "xor",
+        "left": 0,
+        "right": 0,
+        "proposed": 0,
+        "applied": 0
+      },
+      {
+        "op": "xor",
+        "left": 0,
+        "right": 1,
+        "proposed": 1,
+        "applied": 1
+      }
+    ],
+    "stages": [
+      "bind_primitives",
+      "parse_parity",
+      "propagate_parity",
+      "format_parity"
+    ],
+    "logits": [
+      [
+        -0.7181137800216675,
+        7.2690019607543945
+      ],
+      [
+        3.441282272338867,
+        -3.119086503982544
+      ],
+      [
+        6.297610282897949,
+        -2.097031593322754
+      ],
+      [
+        -3.767627477645874,
+        3.553433418273926
+      ]
+    ]
+  },
+  "parity_1101:0": {
+    "answer": "true",
+    "trace": [
+      {
+        "op": "xor",
+        "left": 0,
+        "right": 1,
+        "proposed": 1,
+        "applied": 1
+      },
+      {
+        "op": "xor",
+        "left": 1,
+        "right": 1,
+        "proposed": 0,
+        "applied": 0
+      },
+      {
+        "op": "xor",
+        "left": 0,
+        "right": 0,
+        "proposed": 0,
+        "applied": 0
+      },
+      {
+        "op": "xor",
+        "left": 0,
+        "right": 1,
+        "proposed": 1,
+        "applied": 1
+      }
+    ],
+    "stages": [
+      "bind_primitives",
+      "parse_parity",
+      "propagate_parity",
+      "format_parity"
+    ],
+    "logits": [
+      [
+        -3.767627477645874,
+        3.553433418273926
+      ],
+      [
+        3.441282272338867,
+        -3.119086503982544
+      ],
+      [
+        6.297610282897949,
+        -2.097031593322754
+      ],
+      [
+        -3.767627477645874,
+        3.553433418273926
+      ]
+    ]
+  },
+  "parity_1101:1": {
+    "answer": "false",
+    "trace": [
+      {
+        "op": "xor",
+        "left": 1,
+        "right": 1,
+        "proposed": 0,
+        "applied": 0
+      },
+      {
+        "op": "xor",
+        "left": 0,
+        "right": 1,
+        "proposed": 1,
+        "applied": 1
+      },
+      {
+        "op": "xor",
+        "left": 1,
+        "right": 0,
+        "proposed": 1,
+        "applied": 1
+      },
+      {
+        "op": "xor",
+        "left": 1,
+        "right": 1,
+        "proposed": 0,
+        "applied": 0
+      }
+    ],
+    "stages": [
+      "bind_primitives",
+      "parse_parity",
+      "propagate_parity",
+      "format_parity"
+    ],
+    "logits": [
+      [
+        3.441282272338867,
+        -3.119086503982544
+      ],
+      [
+        -3.767627477645874,
+        3.553433418273926
+      ],
+      [
+        -0.7181137800216675,
+        7.2690019607543945
+      ],
+      [
+        3.441282272338867,
+        -3.119086503982544
+      ]
+    ]
+  }
+}
