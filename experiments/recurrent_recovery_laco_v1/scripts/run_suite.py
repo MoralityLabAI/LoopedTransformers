@@ -35,6 +35,8 @@ ap.add_argument("--rank", type=int, default=16)
 ap.add_argument("--min-free-mb", type=int, default=4500)
 ap.add_argument("--quick", action="store_true", help="tiny smoke configuration")
 ap.add_argument("--list", action="store_true")
+ap.add_argument("--runs-dir", default="runs")
+ap.add_argument("--lab-main-only", action="store_true", help="main phase only, FLOPs-matched baselines derived from the recipe's first group, + seed-1 repeats of C and D")
 ap.add_argument("--only", default=None, help="comma list of run names")
 ap.add_argument("--max-retries", type=int, default=40)
 a = ap.parse_args()
@@ -62,11 +64,11 @@ def d_params(loops, rank, norm="loop", gate=True, adapter="loop"):
 def run(name, argv, need_gpu=True):
     if a.only and name not in a.only.split(","):
         return
-    out = os.path.join("runs", name, "results.json")
+    out = os.path.join(a.runs_dir, name, "results.json")
     if os.path.exists(out):
         print(f"[skip] {name}")
         return
-    cmd = [PY, "-u", "scripts/train_student.py", "--name", name] + argv
+    cmd = [PY, "-u", "scripts/train_student.py", "--name", name, "--out-root", a.runs_dir] + argv
     if a.list:
         print(name, " ".join(argv))
         return
@@ -76,11 +78,11 @@ def run(name, argv, need_gpu=True):
             time.sleep(60)
         print(f"[run] {name} (attempt {attempt+1})  {' '.join(argv)}", flush=True)
         os.makedirs("reports/logs", exist_ok=True)
-        with open(f"reports/logs/{name}.log", "a") as lf:
+        with open(f"reports/logs/{a.runs_dir}__{name}.log", "a") as lf:
             rc = subprocess.call(cmd, stdout=lf, stderr=subprocess.STDOUT)
         if rc == 0:
             return
-        tail = open(f"reports/logs/{name}.log", errors="ignore").read()[-3000:]
+        tail = open(f"reports/logs/{a.runs_dir}__{name}.log", errors="ignore").read()[-3000:]
         if "CUDA" in tail or "out of memory" in tail or "CUBLAS" in tail or rc in (3221225477, -1073741819) or not tail.strip():
             print(f"  CUDA failure for {name}; backing off 90 s", flush=True)
             time.sleep(90)
@@ -126,10 +128,27 @@ if a.phase in ("laco", "all", "main", "ablate"):
         from_recipe = False
     # FLOPs-matched baselines: keep T-1 extra real layers  (m' = m - T + 1)
     L_m = {}
-    for T in (2, 4):
-        mm = a.n_remove - T + 1
-        if mm > 0 and not from_recipe:
-            L_m[T] = laco(f"laco_r{mm}", mm)
+    if from_recipe:
+        # derive shorter collapses from the SAME anchor/group of the supplied recipe (no other recipe source is mixed in)
+        sys.path.insert(0, ROOT)
+        from looprec.laco import load_laco_manifest
+        man = load_laco_manifest(L7)
+        big = max(man["merges"], key=lambda m: len(m["absorbed"]))
+        m_full = len(big["absorbed"])
+        a.n_remove = m_full
+        for T in (2, 3):
+            mm = m_full - T + 1
+            if mm > 0:
+                pth = f"manifests/{os.path.basename(L7).replace('.json','')}_m{mm}.json"
+                json.dump({**man, "merges": [{"anchor": big["anchor"], "absorbed": big["absorbed"][:mm]}],
+                           "removed_layers": big["absorbed"][:mm], "kept_layer_count": man["num_layers"] - mm, "derived_from": L7},
+                          open(pth, "w"), indent=1)
+                L_m[T] = pth
+    else:
+        for T in (2, 4):
+            mm = a.n_remove - T + 1
+            if mm > 0:
+                L_m[T] = laco(f"laco_r{mm}", mm)
 
 if a.phase in ("main", "all"):
     P = d_params(a.loops, a.rank)
@@ -142,11 +161,15 @@ if a.phase in ("main", "all"):
     run("D_main", ["--cond", "D", "--laco", L7, "--rank", str(a.rank), "--loops", str(a.loops),
                    "--eval-loops", "1,2,4,8,16"] + base_args + common_eval_main)
     # FLOPs-matched: LaCo-prune fewer layers (T-1 extra real layers instead of T-1 extra loops) + LoRA recovery
+    if a.lab_main_only:
+        for nm, ex in (("D_main_seed1", ["--cond", "D", "--laco", L7, "--rank", str(a.rank), "--loops", str(a.loops), "--eval-loops", "1,2,4,8,16"]),
+                       ("C_lora_matched_seed1", ["--cond", "C", "--laco", L7, "--match-params", str(P)])):
+            run(nm, ex + ["--seed", "1"] + base_args + common_eval_main)
     for T, path in L_m.items():
         run(f"B_pruned_f{T}", ["--cond", "B", "--laco", path, "--teacher", TEACHER, "--steps", "0"] + common_eval_main)
         run(f"C_lora_f{T}", ["--cond", "C", "--laco", path, "--match-params", str(P)] + base_args + common_eval_main)
 
-if a.phase in ("ablate", "all"):
+if a.phase in ("ablate", "all") and not a.lab_main_only:
     ab = ["--teacher", TEACHER, "--steps", str(a.steps_ablate), "--grad-ckpt"] + common_eval_abl
     D = lambda extra: ["--cond", "D", "--laco", L7, "--rank", str(a.rank), "--loops", str(a.loops)] + ab + extra
     # reference run at ablation scale

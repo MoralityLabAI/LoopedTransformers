@@ -94,8 +94,8 @@ if "D_main" in R:
 
 # ---------------------------------------------------------------- fig 2 ----
 fam = [("teacher_tuned", None, "A teacher", "*", OI["A"]), ("B_pruned", None, "B (m=7)", "s", OI["B"]),
-       ("B_pruned_f2", None, "B (m=6)", "s", OI["B"]), ("B_pruned_f4", None, "B (m=4)", "s", OI["B"]),
-       ("C_lora_matched", None, "C (m=7)", "^", OI["C"]), ("C_lora_f2", None, "C (m=6)", "^", OI["C"]),
+       ("B_pruned_f2", None, "B (m=6)", "s", OI["B"]), ("B_pruned_f3", None, "B (FLOPs of T=3)", "s", OI["B"]), ("B_pruned_f4", None, "B (m=4)", "s", OI["B"]),
+       ("C_lora_matched", None, "C (m=7)", "^", OI["C"]), ("C_lora_f2", None, "C (m=6)", "^", OI["C"]), ("C_lora_f3", None, "C (FLOPs of T=3)", "^", OI["C"]),
        ("C_lora_f4", None, "C (m=4)", "^", OI["C"])]
 if "D_main" in R:
     fig, axs = plt.subplots(1, 4, figsize=(18, 3.8))
@@ -111,8 +111,8 @@ if "D_main" in R:
                 ax.annotate(f"T={T}", (f, y), fontsize=7, xytext=(3, 3), textcoords="offset points")
         ax.plot(xs, ys, "-o", color=OI["D"], ms=4, label="D recurrent, T=1..16")
         cx = [COST(r, None, "flops_per_token_256") / 1e9 for r in ("B_pruned", "B_pruned_f2", "B_pruned_f4", "teacher_tuned") if r in R]
-        cy = [S(r, None, key) for r in ("C_lora_matched", "C_lora_f2", "C_lora_f4", "teacher_tuned") if r in R]
-        cx = [COST(r, None, "flops_per_token_256") / 1e9 for r in ("C_lora_matched", "C_lora_f2", "C_lora_f4", "teacher_tuned") if r in R]
+        cy = [S(r, None, key) for r in ("C_lora_matched", "C_lora_f2", "C_lora_f3", "C_lora_f4", "teacher_tuned") if r in R]
+        cx = [COST(r, None, "flops_per_token_256") / 1e9 for r in ("C_lora_matched", "C_lora_f2", "C_lora_f3", "C_lora_f4", "teacher_tuned") if r in R]
         if len(cx) > 1:
             o = np.argsort(cx)
             ax.plot(np.array(cx)[o], np.array(cy)[o], "-^", color=OI["C"], ms=4, label="C: keep more real layers (m=7,6,4,0) + LoRA")
@@ -293,12 +293,16 @@ if "teacher_tuned" in R and "base_vs_tuned" in R["teacher_tuned"]:
                  fmt(b["algo_id_direct"]), fmt(b["algo_ood_direct"]), fmt(b["algo_id_scratch"]), fmt(b["algo_ood_scratch"]), "–", "–"])
 for run, lab in (("B_pruned", "B LaCo-pruned (m=7)"), ("C_lora_matched", "C LoRA, params-matched to D"), ("C_lora_r32", "C LoRA r=32"),
                  ("B_pruned_f2", "B LaCo m=6 (FLOPs of D T=2)"), ("C_lora_f2", "C LoRA m=6 (FLOPs of D T=2)"),
-                 ("B_pruned_f4", "B LaCo m=4 (FLOPs of D T=4)"), ("C_lora_f4", "C LoRA m=4 (FLOPs of D T=4)")):
+                 ("B_pruned_f3", "B (FLOPs of D T=3)"), ("C_lora_f3", "C LoRA (FLOPs of D T=3)"),
+                 ("B_pruned_f4", "B LaCo m=4 (FLOPs of D T=4)"), ("C_lora_f4", "C LoRA m=4 (FLOPs of D T=4)"),
+                 ("C_lora_matched_seed1", "C LoRA matched, seed 1")):
     add(run, None, lab)
 for T in Ts:
     add("E_naive_repeat", T, f"E naive repeat T={T} (no training)")
 for T in Ts:
     add("D_main", T, f"D recurrent T={T}" + (" (extrapolated)" if T > 8 else ""))
+for T in Ts:
+    add("D_main_seed1", T, f"D recurrent seed 1, T={T}" + (" (extrapolated)" if T > 8 else ""))
 hdr = ["condition", "trainable (M)", "GFLOPs/tok@256", "layer evals", "text KL", "text KL@1024", "MC acc_norm", "algo ID direct",
        "algo LONG direct", "algo ID scratch", "algo LONG scratch", "latency ms", "act MB"]
 md = ["| " + " | ".join(hdr) + " |", "|" + "---|" * len(hdr)] + ["| " + " | ".join(r) + " |" for r in rows]

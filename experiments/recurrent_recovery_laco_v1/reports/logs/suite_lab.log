@@ -1,0 +1,12 @@
+[run] B_pruned (attempt 1)  --cond B --laco manifests/laco_lab_c06_pe.json --teacher checkpoints/teacher_tuned --steps 0 --grad-ckpt --n-task 64 --n-mc 400
+[run] E_naive_repeat (attempt 1)  --cond D --laco manifests/laco_lab_c06_pe.json --teacher checkpoints/teacher_tuned --steps 0 --loops 8 --eval-loops 1,2,4,8,16 --n-task 64 --n-mc 400
+[run] C_lora_matched (attempt 1)  --cond C --laco manifests/laco_lab_c06_pe.json --match-params 2902024 --teacher checkpoints/teacher_tuned --steps 800 --grad-ckpt --n-task 64 --n-mc 400
+[run] C_lora_r32 (attempt 1)  --cond C --laco manifests/laco_lab_c06_pe.json --rank 32 --teacher checkpoints/teacher_tuned --steps 800 --grad-ckpt --n-task 64 --n-mc 400
+[run] D_main (attempt 1)  --cond D --laco manifests/laco_lab_c06_pe.json --rank 16 --loops 8 --eval-loops 1,2,4,8,16 --teacher checkpoints/teacher_tuned --steps 800 --grad-ckpt --n-task 64 --n-mc 400
+[run] D_main_seed1 (attempt 1)  --cond D --laco manifests/laco_lab_c06_pe.json --rank 16 --loops 8 --eval-loops 1,2,4,8,16 --seed 1 --teacher checkpoints/teacher_tuned --steps 800 --grad-ckpt --n-task 64 --n-mc 400
+[run] C_lora_matched_seed1 (attempt 1)  --cond C --laco manifests/laco_lab_c06_pe.json --match-params 2902024 --seed 1 --teacher checkpoints/teacher_tuned --steps 800 --grad-ckpt --n-task 64 --n-mc 400
+[run] B_pruned_f2 (attempt 1)  --cond B --laco manifests/laco_lab_c06_pe_m3.json --teacher checkpoints/teacher_tuned --steps 0 --n-task 64 --n-mc 400
+[run] C_lora_f2 (attempt 1)  --cond C --laco manifests/laco_lab_c06_pe_m3.json --match-params 2902024 --teacher checkpoints/teacher_tuned --steps 800 --grad-ckpt --n-task 64 --n-mc 400
+[run] B_pruned_f3 (attempt 1)  --cond B --laco manifests/laco_lab_c06_pe_m2.json --teacher checkpoints/teacher_tuned --steps 0 --n-task 64 --n-mc 400
+[run] C_lora_f3 (attempt 1)  --cond C --laco manifests/laco_lab_c06_pe_m2.json --match-params 2902024 --teacher checkpoints/teacher_tuned --steps 800 --grad-ckpt --n-task 64 --n-mc 400
+suite done

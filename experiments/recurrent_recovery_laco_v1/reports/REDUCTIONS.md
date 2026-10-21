@@ -10,3 +10,5 @@
 | MC benchmarks | - | ARC-E, ARC-C, PIQA subsets (400 main / 150 ablations) from the local HF cache | s.e. ~ 2.5 points |
 | trained loops | 1,2,4,8,16 | adapters trained for up to 8 loops, T sampled from {1,2,4,8} per step (`--t-sched pow2`); T=16 is **extrapolated** (last adapter reused) and marked as such | memory/time |
 | quantisation | 4-bit | implemented (`--quant 4bit|8bit`, bitsandbytes 0.50 in `vendor/`), verified end-to-end (quantised student blocks + LoRA + grad-ckpt, tiny-model GPU test); **main runs are bf16** because the 0.6B model fits | 0.6B bf16 teacher+student ~2.5 GB |
+
+**Update:** the LaCo reproduction later finished. `reports_lab/` re-runs the main comparison (B, C, D, E, FLOPs-matched baselines, plus a second seed of C and D) with its Qwen3-0.6B collapse recipe (`runs/c06/pe`: layers 15-19 -> 1, `last`/`base`/`base`), applied to the same task-tuned teacher; FLOPs-matched baselines there are shorter collapses of the same group (derived here, not from the lab). The 20 ablations were not repeated with that recipe.

@@ -57,18 +57,8 @@ All conditions and 20 ablations have been run on Qwen3-0.6B-Base (single seed). 
 `reports/tables.md`, `reports/figs/`, `reports/checkpoint_manifest.json` (per-run manifests with sha256 in `runs/*/manifest.json`)
 and `reports/REDUCTIONS.md`. Tests: `pytest tests -q` and `scripts/test_pipeline_cpu.sh`.
 
-## Provenance and what is not in git
-
-- **Checkpoints are not committed.** The tuned teacher (`checkpoints/teacher_tuned/model.safetensors`, 1.2 GB) and each run's
-  `trainable.pt` / `resume.pt` stayed in the Claude session folder that produced them; they are identified by hash in
-  `reports/checkpoint_manifest.json` and `runs/<run>/manifest.json` (`teacher_sha256`, `checkpoint_files[].sha256`). Every run can be
-  regenerated with `scripts/run_suite.py` (teacher tuning ~25 min, whole suite a few hours on a free 16 GB GPU).
-  Per-run `results.json` and `train_log.jsonl` are committed, so `scripts/make_report.py` reproduces the tables and figures.
-- **LaCo recipe source: our own search** (`scripts/run_laco.py`, single collapsed range of 7 layers, `last` merge, calibration on
-  pile-10k train chunks; `manifests/laco_r{7,6,4}.json`). The separate LaCo reproduction ("laco-lab") was not finished when these runs were made;
-  its recipe lives in the jev-qwen repo on branch `add/laco-lab-layer-compression`. `scripts/train_student.py --laco` /
-  `run_suite.py --laco-recipe` accept a laco-lab `laco_recipe.json` directly, so the study can be re-run against it.
-- Dependencies: torch >= 2.5, safetensors, tokenizers, pandas, matplotlib (transformers only for `scripts/verify_core.py`);
-  optional bitsandbytes in `vendor/` for `--quant`. Tests: `python -m pytest tests -q` from this directory.
-- Headline: extra recurrent steps did not recover knowledge or algorithmic ability beyond ordinary adaptation; real layers beat loops at
-  matched FLOPs (see `reports/RESULTS.md`).
+### Re-run with the LaCo reproduction's recipe
+`reports_lab/RESULTS_lab_recipe.md`, `reports_lab/tables.md`, `reports_lab/figs/`, per-run files in `runs_lab/` (recipe: `manifests/laco_lab_c06_pe.json`,
+copied from jev-qwen `add/laco-lab-layer-compression`, commit in `manifests/laco_lab_c06_pe.source_commit.txt`). Command:
+`python scripts/run_suite.py --phase main --laco-recipe manifests/laco_lab_c06_pe.json --runs-dir runs_lab --lab-main-only --steps 800`,
+then `python scripts/make_report.py --runs runs_lab --out reports_lab`. Same conclusions as the first study; seeds 0/1 agree closely.
