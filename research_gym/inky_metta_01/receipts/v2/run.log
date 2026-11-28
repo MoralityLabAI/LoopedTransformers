@@ -1,0 +1,201 @@
+﻿== bench base
+wsl.exe : /mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/ink_fp_audit_03/adapte
+r_pilot.py:88: FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, 
+to get the SamplingClient first
+At line:1 char:584
++ ... R_API_KEY'; wsl.exe -e systemd-run --user --scope --quiet -p MemoryMa ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (/mnt/c/Users/pa...ingClient first:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  if sc.get_base_model() != MODEL:
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/inky_metta_01/train_metta.py:69:
+ FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get the 
+SamplingClient first
+  res = sc.sample(prompt=p, num_samples=n, sampling_params=self.nat.types.SamplingParams(
+{"checkpoint": "base", "correct": 32, "n": 48, "by_family": {"define2": "2/12", "eval2": "12/12", "repair": "12/12", "sw_sim": "6/12"}, "completion_tokens": 80063, "requests": 48}
+== train
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/ink_fp_audit_03/adapter_pilot.py
+:88: FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get 
+the SamplingClient first
+  if sc.get_base_model() != MODEL:
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/inky_metta_01/train_metta.py:69:
+ FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get the 
+SamplingClient first
+  res = sc.sample(prompt=p, num_samples=n, sampling_params=self.nat.types.SamplingParams(
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/ink_fp_audit_03/adapter_pilot.py
+:83: FutureWarning: Reading `.sample` from the future returned by a client-creation method is deprecated and will stop 
+working in a future tinker SDK version. Call .result() on the future, or await it, to get the client first.
+  return x.result() if hasattr(x, "result") and not hasattr(x, "sample") and not hasattr(x, "forward_backward") else x
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/ink_fp_audit_03/adapter_pilot.py
+:95: FutureWarning: Using the future as the TrainingClient is deprecated; call .result() on it, or await it, to get 
+the TrainingClient first
+  if tc.get_info().model_data.model_name != MODEL:
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/inky_metta_01/train_metta.py:148
+: FutureWarning: Using the future as the TrainingClient is deprecated; call .result() on it, or await it, to get the 
+TrainingClient first
+  fb = tc.forward_backward(items, "gspo", None).result()
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/inky_metta_01/train_metta.py:149
+: FutureWarning: Using the future as the TrainingClient is deprecated; call .result() on it, or await it, to get the 
+TrainingClient first
+  tc.optim_step(nat.types.AdamParams(learning_rate=LR)).result()
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/inky_metta_01/train_metta.py:152
+: FutureWarning: Using the future as the TrainingClient is deprecated; call .result() on it, or await it, to get the 
+TrainingClient first
+  st, sw = tc.save_state(tag).result(), tc.save_weights_for_sampler(tag + "-s").result()
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/ink_fp_audit_03/adapter_pilot.py
+:88: FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get 
+the SamplingClient first
+  if sc.get_base_model() != MODEL:
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/inky_metta_01/train_metta.py:69:
+ FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get the 
+SamplingClient first
+  res = sc.sample(prompt=p, num_samples=n, sampling_params=self.nat.types.SamplingParams(
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/ink_fp_audit_03/adapter_pilot.py
+:88: FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get 
+the SamplingClient first
+  if sc.get_base_model() != MODEL:
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/inky_metta_01/train_metta.py:69:
+ FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get the 
+SamplingClient first
+  res = sc.sample(prompt=p, num_samples=n, sampling_params=self.nat.types.SamplingParams(
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/ink_fp_audit_03/adapter_pilot.py
+:83: FutureWarning: Reading `.sample` from the future returned by a client-creation method is deprecated and will stop 
+working in a future tinker SDK version. Call .result() on the future, or await it, to get the client first.
+  return x.result() if hasattr(x, "result") and not hasattr(x, "sample") and not hasattr(x, "forward_backward") else x
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/ink_fp_audit_03/adapter_pilot.py
+:95: FutureWarning: Using the future as the TrainingClient is deprecated; call .result() on it, or await it, to get 
+the TrainingClient first
+  if tc.get_info().model_data.model_name != MODEL:
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/inky_metta_01/train_metta.py:148
+: FutureWarning: Using the future as the TrainingClient is deprecated; call .result() on it, or await it, to get the 
+TrainingClient first
+  fb = tc.forward_backward(items, "gspo", None).result()
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/inky_metta_01/train_metta.py:149
+: FutureWarning: Using the future as the TrainingClient is deprecated; call .result() on it, or await it, to get the 
+TrainingClient first
+  tc.optim_step(nat.types.AdamParams(learning_rate=LR)).result()
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/inky_metta_01/train_metta.py:152
+: FutureWarning: Using the future as the TrainingClient is deprecated; call .result() on it, or await it, to get the 
+TrainingClient first
+  st, sw = tc.save_state(tag).result(), tc.save_weights_for_sampler(tag + "-s").result()
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/ink_fp_audit_03/adapter_pilot.py
+:88: FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get 
+the SamplingClient first
+  if sc.get_base_model() != MODEL:
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/inky_metta_01/train_metta.py:69:
+ FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get the 
+SamplingClient first
+  res = sc.sample(prompt=p, num_samples=n, sampling_params=self.nat.types.SamplingParams(
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/ink_fp_audit_03/adapter_pilot.py
+:88: FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get 
+the SamplingClient first
+  if sc.get_base_model() != MODEL:
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/inky_metta_01/train_metta.py:69:
+ FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get the 
+SamplingClient first
+  res = sc.sample(prompt=p, num_samples=n, sampling_params=self.nat.types.SamplingParams(
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/ink_fp_audit_03/adapter_pilot.py
+:83: FutureWarning: Reading `.sample` from the future returned by a client-creation method is deprecated and will stop 
+working in a future tinker SDK version. Call .result() on the future, or await it, to get the client first.
+  return x.result() if hasattr(x, "result") and not hasattr(x, "sample") and not hasattr(x, "forward_backward") else x
+Model creation for ff022ff4-9b90-5212-9c33-5ec565cfee46:train:2 is paused. Reason: concurrent training clients rate 
+limit hit.
+Model creation for ff022ff4-9b90-5212-9c33-5ec565cfee46:train:2 is paused. Reason: concurrent training clients rate 
+limit hit.
+Model creation for ff022ff4-9b90-5212-9c33-5ec565cfee46:train:2 is paused. Reason: concurrent training clients rate 
+limit hit.
+Model creation for ff022ff4-9b90-5212-9c33-5ec565cfee46:train:2 is paused. Reason: concurrent training clients rate 
+limit hit.
+Model creation for ff022ff4-9b90-5212-9c33-5ec565cfee46:train:2 is paused. Reason: concurrent training clients rate 
+limit hit.
+Model creation for ff022ff4-9b90-5212-9c33-5ec565cfee46:train:2 is paused. Reason: concurrent training clients rate 
+limit hit.
+Model creation for ff022ff4-9b90-5212-9c33-5ec565cfee46:train:2 is paused. Reason: concurrent training clients rate 
+limit hit.
+Model creation for ff022ff4-9b90-5212-9c33-5ec565cfee46:train:2 is paused. Reason: concurrent training clients rate 
+limit hit.
+Model creation for ff022ff4-9b90-5212-9c33-5ec565cfee46:train:2 is paused. Reason: concurrent training clients rate 
+limit hit.
+Model creation for ff022ff4-9b90-5212-9c33-5ec565cfee46:train:2 is paused. Reason: concurrent training clients rate 
+limit hit.
+Model creation for ff022ff4-9b90-5212-9c33-5ec565cfee46:train:2 is paused. Reason: concurrent training clients rate 
+limit hit.
+Model creation for ff022ff4-9b90-5212-9c33-5ec565cfee46:train:2 is paused. Reason: concurrent training clients rate 
+limit hit.
+Model creation for ff022ff4-9b90-5212-9c33-5ec565cfee46:train:2 is paused. Reason: concurrent training clients rate 
+limit hit.
+Model creation for ff022ff4-9b90-5212-9c33-5ec565cfee46:train:2 is paused. Reason: concurrent training clients rate 
+limit hit.
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/ink_fp_audit_03/adapter_pilot.py
+:95: FutureWarning: Using the future as the TrainingClient is deprecated; call .result() on it, or await it, to get 
+the TrainingClient first
+  if tc.get_info().model_data.model_name != MODEL:
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/inky_metta_01/train_metta.py:148
+: FutureWarning: Using the future as the TrainingClient is deprecated; call .result() on it, or await it, to get the 
+TrainingClient first
+  fb = tc.forward_backward(items, "gspo", None).result()
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/inky_metta_01/train_metta.py:149
+: FutureWarning: Using the future as the TrainingClient is deprecated; call .result() on it, or await it, to get the 
+TrainingClient first
+  tc.optim_step(nat.types.AdamParams(learning_rate=LR)).result()
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/inky_metta_01/train_metta.py:152
+: FutureWarning: Using the future as the TrainingClient is deprecated; call .result() on it, or await it, to get the 
+TrainingClient first
+  st, sw = tc.save_state(tag).result(), tc.save_weights_for_sampler(tag + "-s").result()
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/ink_fp_audit_03/adapter_pilot.py
+:88: FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get 
+the SamplingClient first
+  if sc.get_base_model() != MODEL:
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/inky_metta_01/train_metta.py:69:
+ FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get the 
+SamplingClient first
+  res = sc.sample(prompt=p, num_samples=n, sampling_params=self.nat.types.SamplingParams(
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/ink_fp_audit_03/adapter_pilot.py
+:88: FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get 
+the SamplingClient first
+  if sc.get_base_model() != MODEL:
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/inky_metta_01/train_metta.py:69:
+ FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get the 
+SamplingClient first
+  res = sc.sample(prompt=p, num_samples=n, sampling_params=self.nat.types.SamplingParams(
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/ink_fp_audit_03/adapter_pilot.py
+:83: FutureWarning: Reading `.sample` from the future returned by a client-creation method is deprecated and will stop 
+working in a future tinker SDK version. Call .result() on the future, or await it, to get the client first.
+  return x.result() if hasattr(x, "result") and not hasattr(x, "sample") and not hasattr(x, "forward_backward") else x
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/ink_fp_audit_03/adapter_pilot.py
+:95: FutureWarning: Using the future as the TrainingClient is deprecated; call .result() on it, or await it, to get 
+the TrainingClient first
+  if tc.get_info().model_data.model_name != MODEL:
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/inky_metta_01/train_metta.py:148
+: FutureWarning: Using the future as the TrainingClient is deprecated; call .result() on it, or await it, to get the 
+TrainingClient first
+  fb = tc.forward_backward(items, "gspo", None).result()
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/inky_metta_01/train_metta.py:149
+: FutureWarning: Using the future as the TrainingClient is deprecated; call .result() on it, or await it, to get the 
+TrainingClient first
+  tc.optim_step(nat.types.AdamParams(learning_rate=LR)).result()
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/inky_metta_01/train_metta.py:152
+: FutureWarning: Using the future as the TrainingClient is deprecated; call .result() on it, or await it, to get the 
+TrainingClient first
+  st, sw = tc.save_state(tag).result(), tc.save_weights_for_sampler(tag + "-s").result()
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/ink_fp_audit_03/adapter_pilot.py
+:88: FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get 
+the SamplingClient first
+  if sc.get_base_model() != MODEL:
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/inky_metta_01/train_metta.py:69:
+ FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get the 
+SamplingClient first
+  res = sc.sample(prompt=p, num_samples=n, sampling_params=self.nat.types.SamplingParams(
+{"head": "inky-metta-g0-1795875642", "head_paths": {"state_path": "tinker://ff022ff4-9b90-5212-9c33-5ec565cfee46:train:0/weights/inky-metta-g0-1795875642", "sampler_path": "tinker://ff022ff4-9b90-5212-9c33-5ec565cfee46:train:0/sampler_weights/inky-metta-g0-1795875642-s"}, "replay_mismatches": 0, "usage": {"requests": 152, "sample_tokens": 391233}}
+== bench head tinker://ff022ff4-9b90-5212-9c33-5ec565cfee46:train:0/sampler_weights/inky-metta-g0-1795875642-s
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/ink_fp_audit_03/adapter_pilot.py
+:88: FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get 
+the SamplingClient first
+  if sc.get_base_model() != MODEL:
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/inky_metta_01/train_metta.py:69:
+ FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get the 
+SamplingClient first
+  res = sc.sample(prompt=p, num_samples=n, sampling_params=self.nat.types.SamplingParams(
+{"checkpoint": "tinker://ff022ff4-9b90-5212-9c33-5ec565cfee46:train:0/sampler_weights/inky-metta-g0-1795875642-s", "correct": 33, "n": 48, "by_family": {"define2": "2/12", "eval2": "12/12", "repair": "12/12", "sw_sim": "7/12"}, "completion_tokens": 69829, "requests": 48}
+== done
