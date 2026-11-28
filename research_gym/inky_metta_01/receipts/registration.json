@@ -1,0 +1,33 @@
+{
+  "schema": "inky-metta-01.registration.v1",
+  "tasks": {
+    "train": "eaa7ba0ecfadbb186981591702117674d3ab5eb1b13f7dc9c87c1779db53f91d",
+    "dev": "d7a55274a71ca5ac2f95d50759afcc077717376e2a8b0491439438fef279bba8",
+    "heldout": "184f3ec3ae46f8b5f335451158a258af38c3ee4250767f56e4bb2ebb5cc9bbab"
+  },
+  "task_source": "MoralityLabAI/metta-storyworld@research/inky-metta-01:metta-storyworld/research/inky_metta_gym/tasks_20261128",
+  "model": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
+  "procedure": [
+    "bench base on heldout (greedy, effort 0.2, cap 4096)",
+    "train cost-sensitive GSPO on train with frozen audit-02 acceptance on dev, at most 4 generations",
+    "bench the accepted head on the same heldout tasks"
+  ],
+  "heldout_used_for": "final comparison only; never for training, acceptance or checkpoint choice",
+  "primary_endpoint": "heldout verified correct, accepted head vs base, paired exact McNemar (one-sided)",
+  "secondary": [
+    "per-family verified correct",
+    "completion tokens and successes per 1k tokens"
+  ],
+  "recipe": {
+    "effort": 0.2,
+    "cap": 4096,
+    "lr": 5e-05,
+    "lam": 0.5,
+    "rank": 8,
+    "problems_per_generation": 8,
+    "samples_per_problem": 4,
+    "group_sampling": "unseeded",
+    "loss": "gspo"
+  },
+  "utc_registered": "2026-11-28T13:46:49Z"
+}
