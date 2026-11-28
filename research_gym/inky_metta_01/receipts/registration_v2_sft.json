@@ -1,0 +1,9 @@
+{
+  "schema": "inky-metta-02.registration_sft.v1",
+  "adds_comparison_to": "registration_v2.json (same held-out tasks; second registered arm, so 2 comparisons vs base)",
+  "arm": "SFT_ref: cross_entropy on train-split reference answers verified by Hyperon, 32 demonstrations per generation, one AdamW step at 1e-4, LoRA rank 8, render-time effort 0.2, frozen audit-02 acceptance on dev, at most 4 generations",
+  "motivation": "vanilla and GSPO heads both 2/12 on define2; failures show no use of head pattern matching",
+  "heldout_used_for": "final comparison of the accepted SFT head vs base only",
+  "primary_endpoint": "heldout verified correct, SFT head vs base, paired exact McNemar (one-sided); Bonferroni over 2 arms",
+  "utc_registered": "2026-11-28T16:06:19Z"
+}

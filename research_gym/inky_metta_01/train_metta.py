@@ -170,6 +170,73 @@ def train(a):
     print(json.dumps(summary))
 
 
+def demo_text(task) -> str:
+    """Hyperon-verified reference answer in the task's required final format."""
+    if task.get("verify_as", task["family"]) == "eval":
+        return "ANSWER: " + task["answer"]
+    return "```metta\n" + task["answer"] + "\n```"
+
+
+def train_sft(a):
+    """Verified SFT on reference demonstrations (externally generated, Hyperon-checked), one AdamW step per
+    generation on 32 demonstrations, same frozen dev acceptance and ledger as `train`."""
+    s = Sampler()
+    nat = s.nat
+    T = nat.types
+    train_tasks, dev = load(a.train), load(a.dev)
+    a.out.mkdir(parents=True, exist_ok=True)
+    led = Ledger(a.out / "ledger.jsonl")
+    crit = acc.Criteria()
+    arm = "SFT_ref"
+    lr = a.lr
+    if acc.accepted_head(led, arm) is None:
+        acc.register_base(led, arm, "base")
+        led.append("arm_config", {"arm": arm, "effort": EFFORT, "lr": lr, "rank": ap.RANK, "demos_per_generation": 32,
+                                  "demonstrations": "train-split reference answers verified by Hyperon"})
+    paths = {"base": {"state_path": None, "sampler_path": None}}
+    for b in led.kinds("checkpoint"):
+        paths[b["tag"]] = b["meta"]
+    done = {b["generation"] for b in led.kinds("generation_done")}
+    monitor = ap.res.ResourceMonitor(reader=ap.host_free_bytes, poll_seconds=30)
+    for g in range(a.generations):
+        if g in done:
+            continue
+        monitor.gate()
+        head = acc.accepted_head(led, arm)
+        batch = random.Random(8_200_000 + g).sample(train_tasks, 32)
+        datums = []
+        for t in batch:
+            msgs = [{"role": "user", "content": t["prompt"]}, {"role": "assistant", "content": demo_text(t)}]
+            mi, w = nat.r.build_supervised_example(msgs, effort=EFFORT)
+            toks, w = mi.to_ints(), [float(x) for x in w.tolist()]
+            datums.append(T.Datum(model_input=T.ModelInput.from_ints(toks[:-1]),
+                                  loss_fn_inputs={"target_tokens": nat.td(toks[1:], "int64"), "weights": nat.td(w[1:], "float32")}))
+        tc = nat.trainer(paths[head]["state_path"])
+        fb = tc.forward_backward(datums, "cross_entropy", None).result()
+        tc.optim_step(T.AdamParams(learning_rate=lr)).result()
+        tag = f"inky-metta-sft-g{g}-{int(time.time())}"
+        st, sw = tc.save_state(tag).result(), tc.save_weights_for_sampler(tag + "-s").result()
+        paths[tag] = {"state_path": st.path, "sampler_path": sw.path}
+        led.append("checkpoint", {"arm": arm, "generation": g, "tag": tag, "meta": paths[tag]})
+        monitor.gate()
+        pred = evaluate(s, paths[head]["sampler_path"], dev, a.out / f"dev_{head}.jsonl")
+        cand = evaluate(s, paths[tag]["sampler_path"], dev, a.out / f"dev_{tag}.jsonl")
+        dec = acc.record_candidate(led, crit, generation=g, arm=arm, predecessor_checkpoint=head, candidate_checkpoint=tag,
+                                   predecessor_cases=pred, candidate_cases=cand,
+                                   hyperparameters={"lr": lr, "effort": EFFORT, "rank": ap.RANK, "loss": "cross_entropy"},
+                                   scales_examined=[lr])["decision"]
+        led.append("generation_done", {"arm": arm, "generation": g, "trained": True, "datums": len(datums),
+                                       "train_tokens": sum(d.model_input.length for d in datums), "accepted": dec["accepted"],
+                                       "checks": dec["checks"], "primary_gain": dec["primary_gain"],
+                                       "batch_families": dict(__import__("collections").Counter(t["family"] for t in batch)),
+                                       "metrics": dict(getattr(fb, "metrics", {}) or {}), "requests": nat.requests})
+    head = acc.accepted_head(led, arm)
+    summary = {"head": head, "head_paths": paths[head], "replay_mismatches": len(acc.replay(led)["mismatches"]),
+               "usage": {"requests": nat.requests, "sample_tokens": nat.sample_tokens}}
+    (a.out / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(summary))
+
+
 def bench(a):
     s = Sampler()
     tasks = load(a.tasks)
@@ -198,14 +265,20 @@ def main():
     t.add_argument("--dev", type=Path, required=True)
     t.add_argument("--out", type=Path, required=True)
     t.add_argument("--generations", type=int, default=4)
-    for sp in (b, t):
+    sf = sub.add_parser("train-sft")
+    sf.add_argument("--train", type=Path, required=True)
+    sf.add_argument("--dev", type=Path, required=True)
+    sf.add_argument("--out", type=Path, required=True)
+    sf.add_argument("--generations", type=int, default=4)
+    sf.add_argument("--lr", type=float, default=1e-4)
+    for sp in (b, t, sf):
         sp.add_argument("--gym", choices=["v1", "v2"], default="v1")
     a = p.parse_args()
     global GYM
     GYM = GYM_DIR + (r"\metta_gym2.py" if a.gym == "v2" else r"\metta_gym.py")
-    if a.cmd == "train" and a.generations > 4:
+    if a.cmd in ("train", "train-sft") and a.generations > 4:
         raise SystemExit("at most four generations")
-    {"bench": bench, "train": train}[a.cmd](a)
+    {"bench": bench, "train": train, "train-sft": train_sft}[a.cmd](a)
 
 
 if __name__ == "__main__":
