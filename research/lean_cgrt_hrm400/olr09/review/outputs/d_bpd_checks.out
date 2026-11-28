@@ -1,0 +1,55 @@
+== 1. Theorem D.1: reciprocal scaling leaves reconstruction fixed and shrinks both penalties
+   balanced SVD init : faith=3.935059e-03 beh=2.283646e-01 loss_min=0.918411 loss_sw=0.170408 total=0.242336
+   random diagonal D : |d faith|=0.00e+00 |d beh|=0.00e+00   (invariant to rounding)
+   random invertible G: |d faith|=0.00e+00 |d beh|=0.00e+00   (the reconstruction is GL(C)-invariant)
+   t=  1e+00: loss_min=9.184e-01 loss_sw=1.704e-01  penalty/t=0.010036  total-(faith+beh)=1.004e-02
+   t=  1e-01: loss_min=9.184e-02 loss_sw=1.704e-02  penalty/t=0.010036  total-(faith+beh)=1.004e-03
+   t=  1e-03: loss_min=9.184e-04 loss_sw=1.704e-04  penalty/t=0.010036  total-(faith+beh)=1.004e-05
+   t=  1e-06: loss_min=9.184e-07 loss_sw=1.704e-07  penalty/t=0.010036  total-(faith+beh)=1.004e-08
+   d total / d tau along V e^-tau, U e^tau = -0.01003615 ; -(L1*loss_min + SW*loss_sw) = -0.01003615
+   => the infimum of the penalty on every orbit is 0 and is not attained unless X V = 0.
+
+== 2. Consequence: the fitted scale is set by the optimiser's step count, not by the objective
+   Adam steps    |V|_F    |U|_F  |V|/|U|    penalty   faith+beh recon cos
+            0   2.7099   2.7099   1.0000   0.010036 2.322996e-01   0.72033
+           60   1.8404   4.2090   0.4372   0.009138 3.372517e-02   0.55158
+          600   0.6509   9.5835   0.0679   0.003944 3.170852e-02   0.58787
+         3000   0.3868  15.6210   0.0248   0.002427 3.167017e-02   0.58788
+   (60 steps, lr 0.02 is the pinned setting. The ratio |V|/|U| keeps falling with more steps.)
+
+== 3. Theorem D.2: a penalty on contributions |x v_c| * ||u_c|| is invariant under scaling and signed permutation, not under rotation
+   base            : min=0.882520 sw=0.163480
+   diagonal rescale: min=0.882520 sw=0.163480   (equal)
+   signed permute  : min=0.882520 sw=0.163480   (equal)
+   rotate in span  : min=0.893990 sw=0.167200   (different: the penalty now sees the basis)
+
+== 4. Proposition D.3: a Haar rotation of V is RMS-matched only for isotropic inputs
+   isotropic inputs                                        null/BPD RMS ratio: median=0.993 5%=0.987 95%=0.999  formula=0.993
+   anisotropic, V aligned with high-variance directions    null/BPD RMS ratio: median=0.511 5%=0.470 95%=0.559  formula=0.513
+   anisotropic, V aligned with low-variance directions     null/BPD RMS ratio: median=7.642 5%=6.889 95%=8.306  formula=7.670
+   formula: sqrt( tr(Sigma) |V|_F^2 / d  /  tr(V^T Sigma V) ). It equals 1 for every V only when Sigma is a multiple of I.
+
+== 5. Proposition D.4: features 0-7 are a linear map of the pass-mean state
+   max | mean_t(h_t V) - (mean_t h_t) V | = 4.44e-16
+
+== 6. Proposition D.4: the pinned ridge probe cannot tell a component basis from a rotation of it
+   component basis  h V         AUROC lam=1: 0.7282   lam=1e-9: 0.7282
+   diagonal rescale h V D       AUROC lam=1: 0.7282   lam=1e-9: 0.7282
+   same-span rotation h V R     AUROC lam=1: 0.7282   lam=1e-9: 0.7282
+   input-space Haar null  h Q V  AUROC lam=1 over 100 draws: mean=0.6768 5%=0.6279 95%=0.7113
+   A single draw from this null (the pinned design uses one, seed 101) lands anywhere in that band.
+   best single-component AUROC: component basis=0.7273   same-span rotation=0.6652   (basis-sensitive)
+
+== 7. Proposition D.5: with Gaussian activations the corrected penalty still has a full O(C) family of minimisers
+   tr(Sigma^(1/2)) = 8.602910
+   Phi(Sigma^(-1/4) R) for five Haar R: 8.602910 8.602910 8.602910 8.602910 8.602910
+   Phi over 2000 random invertible G: min=11.292888  (never below the floor)
+   Phi(eigenbasis of Sigma) = 8.602910 ; Phi(identity) = 9.135501
+
+== 8. Theorem D.6: pass profiles identify components iff they are pairwise non-proportional
+   generic profiles          : monomial defect of G*^-1 G = 6.38e-14  (identified up to scale and order)
+   two proportional profiles : monomial defect of G*^-1 G = 8.74e-01  (a 2-d rotation is free)
+   two flat (sustaining) ones: monomial defect of G*^-1 G = 6.21e-01  (sustaining components are confounded)
+
+ALL ASSERTIONS PASSED
+exit=0

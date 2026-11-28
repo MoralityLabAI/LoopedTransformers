@@ -1,0 +1,124 @@
+== 0. Blob identity
+[PASS] olr08b/models.py blob c2f4f4ae534e
+[PASS] olr08b/bpd_frontier.py blob e10bb8f02246
+[PASS] olr08b/allocator.py blob 8aa0f79c5c1c
+[PASS] olr08b/mms_cache.py blob 31d09bab9b05
+[PASS] olr08b/run08b.py blob 93fa95a32669
+[PASS] olr08b/spent_bpd_mms_bench.py blob 6ab878dad4c4
+[PASS] olr08/run08.py blob 5bcf3a518eeb
+[PASS] olr08/search08.py blob 2268c90bfa13
+[PASS] olr08/lean/Session.lean blob b39715fe936a
+
+== 1. E-1  The frontier cell is never trained
+[PASS] update_frontier_state has exactly one call site, in allocator.FrontierQueue.step under torch.no_grad
+         olr08b/allocator.py:401: self.frontier_state = self.model.update_frontier_state(
+[PASS] fit_utility_model never passes frontier_state and never calls update_frontier_state
+         olr08b/models.py:496: def fit_utility_model  (body has 2 forward_full calls, 0 with frontier_state)
+[PASS] self.frontier_cell is referenced only in __init__ and update_frontier_state
+         olr08b/models.py:318: self.frontier_cell = nn.Linear(2 * W + RECEIPT_STEP_DIM, W)
+         olr08b/models.py:331: return self.norm(z_prev + torch.tanh(self.frontier_cell(inp)))
+
+== 2. E-2  Receipt, budget and memory conditioning is constant during training
+[PASS] training frames use a fresh tracker, synthetic budgets d*15 / d*30 / d*5e6, and no mem_features
+         olr08b/run08b.py:167: tracker = ReceiptTracker(step_cap=run08.STEP_CAP, rpc_cap=run08.RPC_CAP, hb_cap=run08.HB_CAP)
+         olr08b/run08b.py:186: g16 = tracker.global_cond16(d * 15, d * 30, d * 5_000_000)
+         olr08b/run08b.py:187: p = build_packet(g, l_resp["lemmas"], acts, d, pcosts, g16, parent_ngoals=len(s.get("goals", [1])))
+
+== 3. E-3  The frontier update takes the most recently expanded menu's summary
+[PASS] last_state_summary is written in __init__ and expand only, and read in step
+         olr08b/allocator.py:236: self.last_state_summary = torch.zeros(40, dtype=torch.float32)
+         olr08b/allocator.py:282: self.last_state_summary = out["state_summary"].detach()
+         olr08b/allocator.py:402: self.frontier_state, self.last_state_summary, step_vec
+[PASS] state_summary is the mean over every action of the menu, not the executed action
+         olr08b/models.py:376: state_summary = act_h.mean(dim=0)
+
+== 4. E-4  direct_mlp keeps three tied cell updates
+[PASS] the 3-pass loop applies self.cell for every arm; direct_mlp only zeroes the messages
+         olr08b/models.py:355: for _ in range(3):
+         olr08b/models.py:360: up = up * float(self.arm != "direct_mlp")
+         olr08b/models.py:361: down = down * float(self.arm not in ("direct_mlp", "one_way"))
+         olr08b/models.py:362: h = self.norm(h + self.cell(torch.cat((h, initial, up, down), dim=1)))
+
+== 5. E-5  recurrent_bpd replaces the direct frontier-state input
+[PASS] BPD features are added INSTEAD OF z, in an if/elif
+         olr08b/models.py:369: ex = ex + F.gelu(self.bpd_proj(bpd_feat))
+         olr08b/models.py:370: elif self.arm != "direct_mlp":
+         olr08b/models.py:371: ex = ex + z.unsqueeze(0)
+
+== 6. D-3  Action nodes are never edge sources, so the `up` site never receives an action-node state
+[PASS] every action edge is (source, ix, role): ix is always the second slot
+         olr08b/models.py:242: edges.append((target, ix, "obligation"))
+         olr08b/models.py:244: edges.append((a, ix, "argument"))
+         olr08b/models.py:246: edges.append((lemroot[arg], ix, "lemma"))
+[PASS] `up` is applied to h[c] (first slot), `down` to h[b] (second slot)
+         olr08b/models.py:349: c, b, r = e.T
+         olr08b/models.py:356: up = torch.zeros_like(h).index_add(0, b, self.up(h[c]) + rel) / db
+         olr08b/models.py:357: down = torch.zeros_like(h).index_add(0, c, self.down(h[b]) + rel) / dc
+[PASS] the recorded `site inputs` for up AND down are the same post-pass action-node states
+         olr08b/models.py:363: pass_action_states.append(h[act])
+         olr08b/models.py:587: pass_inputs["up"].append(h_act)
+         olr08b/models.py:588: pass_inputs["down"].append(h_act)
+[PASS] the learned fit keeps the first 128 rows per pass
+         olr08b/bpd_frontier.py:111: xs = [x[:128] for x in xs]
+
+== 7. D-4/D-5  Zero-padded frontier proxy and mislabelled feature 15
+[PASS] frontier_cell activations use [z, 0...0]; feature 15 is |h V U| / |h|; duty threshold is the mean
+         olr08b/bpd_frontier.py:257: thresh = abs_p.mean(dim=-1, keepdim=True)
+         olr08b/bpd_frontier.py:261: recon = (last_h @ up_f.v) @ up_f.u
+         olr08b/bpd_frontier.py:263: out[:, 15] = (recon.norm(dim=-1) / full_norm).clamp(0.0, 4.0)
+         olr08b/bpd_frontier.py:269: pad = torch.zeros((1, fc_f.v.shape[0] - fs.shape[1]), dtype=torch.float32)
+         olr08b/bpd_frontier.py:270: fs_in = torch.cat([fs, pad], dim=1)
+
+== 8. D-6  Train/inference decomposer mismatch and a single Haar draw
+[PASS] training uses the SVD proxy (refreshed every 80 steps); the returned decomposer is learned BPD
+         olr08b/models.py:537: BPDFrontierDecomposer.from_model(m, rank_c=bpd_rank, learned=False, seed=seed)
+         olr08b/models.py:550: bpd_dec = BPDFrontierDecomposer.from_model(m, rank_c=bpd_rank, learned=False, seed=seed)
+         olr08b/models.py:593: m, rank_c=bpd_rank, learned=bpd_learned, pass_inputs_by_site=pass_inputs, seed=seed
+[PASS] a resumed run rebuilds the decomposer with learned=False; a fresh run uses learned BPD
+         olr08b/spent_bpd_mms_bench.py:138: bpd_dec = BPDFrontierDecomposer.from_model(m, rank_c=8, learned=False, seed=seed) if arm in ("recurrent", "recurrent_bpd") else None
+         olr08b/spent_bpd_mms_bench.py:141: frames, arm, seed, steps=args.steps, bpd_rank=8, bpd_learned=(arm == "recurrent_bpd")
+[PASS] the null is one rotation (seed 101) from one model (seed 17)
+         olr08b/allocator.py:494: haar_null = bpd_decomposer.make_haar_null(seed=101) if (collect_bpd_probe and bpd_decomposer is not None) else None
+         olr08b/spent_bpd_mms_bench.py:148: collect_probe = (seed == SEEDS[0] and arm == "recurrent_bpd")
+
+== 9. D-1  The BPD objective has the form assumed by Theorem D.1
+[PASS] reconstruction depends on (v @ u) only; penalties depend on |x @ v| only
+         olr08b/bpd_frontier.py:115: w_hat = (v @ u).transpose(0, 1)
+         olr08b/bpd_frontier.py:121: acts = x @ v
+         olr08b/bpd_frontier.py:122: y_h = acts @ u
+         olr08b/bpd_frontier.py:124: pass_means.append(acts.abs().mean(dim=0))
+         olr08b/bpd_frontier.py:128: loss_min = stacked.amax(dim=0).mean()
+         olr08b/bpd_frontier.py:129: loss_sw = (stacked[1:] - stacked[:-1]).abs().mean() if len(pass_means) > 1 else torch.zeros(())
+         olr08b/bpd_frontier.py:130: loss = loss_faith + loss_beh + l1_sparse * loss_min + switch_weight * loss_sw
+
+== 10. F  Cache lifetime, keys, ledger
+[PASS] one cache per search episode; env_key is the root position only
+         olr08b/allocator.py:491: cache = ProofMemoryCache(budget_mib=mms_budget_mib)
+         olr08b/allocator.py:497: env_key = f"{row['file']}:{row['line']}:{row['col']}"
+[PASS] ledger entries are shallow read-only proxies; snapshot() returns shallow copies
+         olr08b/mms_cache.py:65: self._entries.append(MappingProxyType(record))
+         olr08b/mms_cache.py:103: return [dict(e) for e in self._entries]
+[PASS] eviction orders by (priority, insertion seq); a read does not refresh seq
+         olr08b/mms_cache.py:206: victim_id = min(self._meta, key=lambda k: (self._meta[k].priority, self._meta[k].seq))
+         olr08b/mms_cache.py:247: tbl.move_to_end(key)
+[PASS] receipts hash wall-clock server_ms and premise COUNTS, not premise lists or graph payloads
+         olr08b/allocator.py:75: "server_ms": r.get("request_ms"),
+         olr08b/allocator.py:87: rec["rw_n"] = len(r.get("rw", [])) if isinstance(r.get("rw"), list) else 0
+[PASS] lemma_graph depends only on (environment, name)
+         olr08/lean/Session.lean:312: if let some ci := env.find? n.toName then
+         olr08/lean/Session.lean:313: let (t, gb) ← (addExpr ci.type 64).run {}
+
+== 11. A  Harness facts used by section A
+[PASS] menus truncate hypotheses to the last 6 and premises to the first 24 / 6
+         olr08/search08.py:26: data = [h for h in hyps if not h["prop"]][-max_locals:]; props = [h for h in hyps if h["prop"]][-max_locals:]
+         olr08/search08.py:38: if n >= k_rw: break
+         olr08/search08.py:44: for i, x in enumerate([x for x in (prem or {}).get("apply", []) if CONST.fullmatch(x["name"])][:k_apply]):
+[PASS] a premise-enumerator timeout becomes an empty premise list (repair 0002)
+         olr08/run08.py:188: p={'rw':[],'apply':[]}
+[PASS] children are expanded whenever depth allows, with no test on the number of open goals
+         olr08b/allocator.py:457: if ok and ngoals and d + 1 < self.max_depth:
+[PASS] every step runs on the head goal only
+         olr08/lean/Session.lean:132: | g :: rest =>
+         olr08/lean/Session.lean:148: let goals ← (gs ++ rest).filterM fun m => do return !(← m.isAssigned)
+
+ALL CHECKS PASSED

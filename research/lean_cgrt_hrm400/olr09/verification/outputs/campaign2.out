@@ -1,0 +1,40 @@
+archive sha256 2492bbc4f4dff8376cbdf3893b58c612ee45a9ef88c344b92eb33a09ef3b83dd
+== 1. Reachability bounds on 248 hard roots, 15 specs (all seals verified)
+   rr_b300_m0_d3_w0         {'censored_steps': 177, 'solved': 71}
+   rr_b300_m1024_d3_w0      {'censored_steps': 177, 'solved': 71}
+   rr_b300_m256_d3_w0       {'censored_steps': 177, 'solved': 71}
+   rr_b300_m4096_d3_w0      {'censored_steps': 177, 'solved': 71}
+   rr_b300_m64_d3_w0        {'censored_steps': 177, 'solved': 71}
+   s1_b300_m0_d3_w0         {'censored_steps': 192, 'solved': 56}
+   s2_b300_m0_d3_w0         {'censored_steps': 159, 'solved': 89}
+   s3_b1200_m0_d3_w0        {'censored_steps': 150, 'solved': 98}
+   s3_b300_m0_d3_w0         {'censored_steps': 176, 'solved': 72}
+   s3c_b300_m0_d3_w0        {'censored_steps': 182, 'solved': 66}
+   ucb_b300_m0_d3_w0        {'censored_steps': 186, 'solved': 62}
+   ucb_b300_m1024_d3_w0     {'censored_steps': 186, 'solved': 62}
+   ucb_b300_m256_d3_w0      {'censored_steps': 186, 'solved': 62}
+   ucb_b300_m4096_d3_w0     {'censored_steps': 186, 'solved': 62}
+   ucb_b300_m64_d3_w0       {'censored_steps': 186, 'solved': 62}
+   certified lower bound  L = 108/248 = 43.55%
+   exhaustion upper bound U = 248/248 = 100.00% (0 roots exhausted in some spec)
+   G1b = L/n - F(S2, 300) = 43.55% - 35.89% = +7.66 pp
+   oracle-ordering headroom over S2@300: between +7.66 pp and +64.11 pp
+   roots solved by exactly one spec: {'s3_b1200_m0_d3_w0': 12, 's2_b300_m0_d3_w0': 7}
+
+== 2. Duplicated (state, tactic) steps across queues of one episode
+   spec                       steps duplicate  share
+   rr_b300_m0_d3_w0           59877     34545  57.7%
+   rr_b300_m1024_d3_w0        59877     34545  57.7%
+   rr_b300_m256_d3_w0         59877     34545  57.7%
+   rr_b300_m4096_d3_w0        59877     34545  57.7%
+   rr_b300_m64_d3_w0          59877     34545  57.7%
+   s1_b300_m0_d3_w0           61103         0   0.0%
+   s2_b300_m0_d3_w0           53473         0   0.0%
+   s3_b1200_m0_d3_w0         200814         0   0.0%
+   s3_b300_m0_d3_w0           57665         0   0.0%
+   s3c_b300_m0_d3_w0          59647         0   0.0%
+   ucb_b300_m0_d3_w0          59601     32290  54.2%
+   ucb_b300_m1024_d3_w0       59603     32291  54.2%
+   ucb_b300_m256_d3_w0        59603     32291  54.2%
+   ucb_b300_m4096_d3_w0       59603     32291  54.2%
+   ucb_b300_m64_d3_w0         59603     32291  54.2%

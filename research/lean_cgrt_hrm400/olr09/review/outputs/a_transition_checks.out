@@ -1,0 +1,21 @@
+== 1. Theorem A.1 on random finite systems
+   5000 conservative expansions: monotonicity violations = 0; roots that became solvable = 774
+   5000 pool enlargements behind a top-2 cut: roots that LOST solvability = 140
+   5000 systems with 10% of old steps truncated by a cap: roots that lost solvability = 169
+
+== 2. Discovery under a step budget
+   2499 solvable random trees, two failing actions added to every menu (a conservative expansion)
+   hand prior, new actions priced above g*: identical pop sequence on 2499/2499   (Proposition A.3)
+   hand prior, new actions priced low     : discovery later on 2499/2499
+   uniform prior (S1)                     : discovery later on 1879/2499
+   normalised counted prior (S3)          : discovery later on 2265/2499, earlier on 36/2499
+   Theorem A.2 family (b-1 failures then the closer; one failing action added in front): verified for b = 1, 3, 300
+
+== 3. Reachability bounds implied by the reported counts
+   campaign 1 (PR 318): 104/214 = 48.60%  <=  reachable fraction  <=  210/214 = 98.13% (capped semantics), 99.07% (uncapped)
+      oracle-ordering headroom over S2 at 300 (41.59%): between +7.01 pp and +56.54 pp
+   campaign 2 (PR 399): 108/248 = 43.55%  <=  reachable fraction  <=  248/248 = 100.00% (capped semantics), 100.00% (uncapped)
+      oracle-ordering headroom over S2 at 300 (35.89%): between +7.66 pp and +64.11 pp
+   campaign 2 lower bound uses S2@300 (89) plus the 19 roots only S3@1200 solved; other arms can only raise it.
+
+ALL ASSERTIONS PASSED

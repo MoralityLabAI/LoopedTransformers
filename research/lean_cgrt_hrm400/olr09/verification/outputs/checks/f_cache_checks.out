@@ -1,0 +1,33 @@
+== 1. Receipt ledger: nested mutability
+   chain valid after two appends: True
+   top-level entry fields are read-only
+   after editing snapshot()[1]['receipt']: ledger[1] kernel = False  chain valid = False
+   => snapshot() aliases the stored receipts. Tampering is detected by verify_chain, not prevented,
+      and an honest reader can invalidate the chain by editing its 'copy'.
+   two logically identical runs that differ only in server_ms have equal chain hashes: False
+   => chain hashes cannot be compared across reruns; they are not a determinism check.
+
+== 2. Eviction order: priority then insertion order, not least-recently-used
+   inserted A, B; read A; inserted C  ->  A cached: False   B cached: True
+   => the most recently read entry was evicted. The registration describes the policy as priority/LRU.
+   at 0 MiB a write is a budget rejection (1) and every read is a miss: get -> None
+
+== 3. Per-episode byte bound (Proposition F.3)
+   T=  300 steps: bytes <= T * (270 + 250) = 156,000 B = 0.149 MiB
+   T= 1200 steps: bytes <= T * (270 + 250) = 624,000 B = 0.595 MiB
+   No registered tier (64 MiB and up) can bind while the cache lives for one episode.
+   to fill    64 MiB with step records alone: 248,551 records = 829 persisted 300-step episodes
+   to fill  4096 MiB with step records alone: 15,907,286 records = 53,024 persisted 300-step episodes
+
+== 4. Archive: observed peak bytes against the record formula (calibration cohort, spent)
+   cal_explicit_memory_64m    episodes=214 max peak=92,420 B  mean peak=68,275 B  record bytes predicted/observed=13,112,527/13,112,527  bytes per step=258
+   mms_sweep_64mib            episodes= 24 max peak=89,327 B  mean peak=68,446 B  record bytes predicted/observed=1,478,380/1,478,380  bytes per step=257
+   mms_sweep_4096mib          episodes= 24 max peak=89,327 B  mean peak=68,446 B  record bytes predicted/observed=1,478,380/1,478,380  bytes per step=257
+
+== 5. Theorem F.2 in simulation: a shared transition cache under canonical and marginal accounting
+   400 random roots, 4 queues, 300 charged steps
+   canonical accounting: trajectory identical to the no-cache run on 400/400 roots; solved 294 vs 294
+   duplicate (state, action) steps in the no-cache run: 53.8%
+   marginal accounting (hits are free): solved 314 vs 294  -> this is the memory-adaptive policy, a different arm
+
+ALL ASSERTIONS PASSED

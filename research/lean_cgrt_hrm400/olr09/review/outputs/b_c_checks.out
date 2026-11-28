@@ -1,0 +1,31 @@
+== B1. Theorem B.6: regret of the greedy policy under an eps-accurate Q
+   900 instances: bound V* - V^pi <= 2 H eps never violated; largest regret / bound = 0.150
+   The bound is loose because success is absorbing: later errors are discounted by the probability of being still unsolved.
+
+== B2. Lemma B.3: budget nesting
+   budget-oblivious best-first: the 40-step run is a prefix of the 120-step run on 300/300 roots
+   budget-conditioned scorer  : the prefix property fails on 107/300 roots
+   => one rollout of a budget-oblivious reference labels Q(s, a, b) for every b up to its own budget.
+
+== B3. Proposition B.5: independent obligations, path search versus component search
+   k=2: component sizes [35, 56], proofs [5, 2]: path-linearised worst case 315 steps; per-component 91 steps
+   k=3: component sizes [45, 20, 41], proofs [2, 2, 2]: path-linearised worst case 249 steps; per-component 106 steps
+   k=4: component sizes [24, 49, 44, 28], proofs [3, 3, 4, 2]: path-linearised worst case 1,575 steps; per-component 145 steps
+   P(all three closed within  30 steps): simulated 0.1726   convolution 0.1721   product of marginals P(T_j <= b) 0.4298
+   P(all three closed within  60 steps): simulated 0.5322   convolution 0.5321   product of marginals P(T_j <= b) 0.7935
+   P(all three closed within 120 steps): simulated 0.9039   convolution 0.9040   product of marginals P(T_j <= b) 0.9719
+   The product of marginals ignores that the obligations share one budget. It overstates the value.
+
+== B4. Proposition B.1: p/c ordering for independent attempts
+   300 instances of 6 attempts, all 720 orders enumerated: the p/c order is optimal on 300/300
+
+== C1. Single-premise certificates: coverage is submodular and greedy is near-optimal
+   200 instances: submodular on 200/200; worst greedy/OPT = 0.854  (guarantee 1 - 1/e = 0.632)
+
+== C2. Multi-premise certificates: not submodular, greedy unbounded
+   200 instances with two-premise certificates: submodularity violated on 200/200
+   explicit counterexample, eps=0.1: greedy picks [0, 2] value 0.100; optimum {0, 1} value 1.000; ratio 0.100
+   explicit counterexample, eps=0.001: greedy picks [0, 2] value 0.001; optimum {0, 1} value 1.000; ratio 0.001
+   after bundling {a, b} into one item of size 2: submodular = True; density greedy takes the bundle (1.0/2 > 0.001/1)
+
+ALL ASSERTIONS PASSED

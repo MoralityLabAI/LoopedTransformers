@@ -1,0 +1,58 @@
+archive sha256 e7f9045366ac39faaabf02d28efac2086783f65823ceb4f69e7061dbda1aebd9
+== 1. Exhaustion certificates: validity conditions E1 (no premise timeout) and E2 (no resource-truncated step)
+  cal_s1                     map_congr                                    steps=  224 premise_timeouts=0 resource_truncated_steps=0 clean=YES
+      categories: {'no_match': 56, 'open': 14, 'parse': 7, 'rejected': 126, 'type': 21}
+  cal_s2                     map_congr                                    steps=  224 premise_timeouts=0 resource_truncated_steps=0 clean=YES
+      categories: {'no_match': 56, 'open': 14, 'parse': 7, 'rejected': 126, 'type': 21}
+  cal_s3                     map_congr                                    steps=  224 premise_timeouts=0 resource_truncated_steps=0 clean=YES
+      categories: {'no_match': 56, 'open': 14, 'parse': 7, 'rejected': 126, 'type': 21}
+  cal_s3_long                Lean.Order.admissible_pprod_snd              steps=  748 premise_timeouts=0 resource_truncated_steps=0 clean=YES
+      categories: {'no_match': 88, 'open': 48, 'parse': 17, 'rejected': 527, 'type': 68}
+  cal_s3_long                PSigma.revLexAccessible                      steps=  917 premise_timeouts=0 resource_truncated_steps=2 clean=NO
+      categories: {'no_match': 196, 'open': 152, 'parse': 21, 'rejected': 440, 'resource': 2, 'type': 106}
+  cal_s3_long                map_congr                                    steps=  224 premise_timeouts=0 resource_truncated_steps=0 clean=YES
+      categories: {'no_match': 56, 'open': 14, 'parse': 7, 'rejected': 126, 'type': 21}
+  cal_s3_long                emptyWf                                      steps= 1195 premise_timeouts=0 resource_truncated_steps=5 clean=NO
+      categories: {'no_match': 276, 'open': 534, 'parse': 39, 'rejected': 269, 'resource': 5, 'type': 72}
+  cal_s3c                    map_congr                                    steps=  224 premise_timeouts=0 resource_truncated_steps=0 clean=YES
+      categories: {'no_match': 56, 'open': 14, 'parse': 7, 'rejected': 126, 'type': 21}
+
+== 2. States dead by the crude obligation-count bound (ngoals > remaining depth)
+   A child created at depth d+1 has DEPTH-(d+1) steps left. With independent goals it needs >= ngoals steps.
+   stage                         steps  children    dead  dead% steps in dead subtrees  share
+   cal_adaptive_ucb              51680     21228    5982  28.2%                   1066   2.1%
+   cal_explicit_memory_64m       50907     23167    7754  33.5%                   1167   2.3%
+   cal_portfolio_rr2             46615     16960    4646  27.4%                   1359   2.9%
+   cal_portfolio_rr4             52471     20750    3672  17.7%                    247   0.5%
+   cal_s1                        51990     21868    9219  42.2%                   1097   2.1%
+   cal_s2                        44726     12964    4049  31.2%                   3308   7.4%
+   cal_s3                        46608     19292    7668  39.7%                   2992   6.4%
+   cal_s3_long                  150934     45486   21800  47.9%                  28264  18.7%
+   cal_s3c                       49349     20561    8388  40.8%                   3301   6.7%
+
+== 3. Duplicated (state, tactic) steps across queues of one episode
+   The system is deterministic, so a state is identified by the tactic path that reached it.
+   stage                         steps  distinct  duplicate  share
+   cal_adaptive_ucb              51680     30058      21622  41.8%
+   cal_explicit_memory_64m       50907     27876      23031  45.2%
+   cal_portfolio_rr2             46615     36798       9817  21.1%
+   cal_portfolio_rr4             52471     22718      29753  56.7%
+   cal_s1                        51990     51990          0   0.0%
+   cal_s2                        44726     44726          0   0.0%
+   cal_s3                        46608     46608          0   0.0%
+   cal_s3_long                  150934    150934          0   0.0%
+   cal_s3c                       49349     49349          0   0.0%
+
+== 4. Fates and reachability bounds on the 214-root cohort
+   cal_adaptive_ucb           {'censored_steps': 148, 'solved': 66}
+   cal_explicit_memory_64m    {'censored_steps': 152, 'solved': 62}
+   cal_portfolio_rr2          {'censored_steps': 129, 'solved': 85}
+   cal_portfolio_rr4          {'censored_steps': 147, 'solved': 67}
+   cal_s1                     {'censored_steps': 157, 'exhausted_finite_action_space': 1, 'solved': 56}
+   cal_s2                     {'censored_steps': 124, 'exhausted_finite_action_space': 1, 'solved': 89}
+   cal_s3                     {'censored_steps': 126, 'exhausted_finite_action_space': 1, 'solved': 87}
+   cal_s3_long                {'censored_steps': 109, 'exhausted_finite_action_space': 4, 'solved': 101}
+   cal_s3c                    {'censored_steps': 146, 'exhausted_finite_action_space': 1, 'solved': 67}
+   certified lower bound  L = 104/214 = 48.60%  (union of all replay-certified closures, every arm and budget)
+   exhaustion upper bound U = 210/214 = 98.13%  (4 roots exhausted in some arm and solved in none)
+   roots exhausted in one arm AND solved in another (would refute a certificate): 0
