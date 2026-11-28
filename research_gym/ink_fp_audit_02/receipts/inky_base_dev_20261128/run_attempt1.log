@@ -1,0 +1,27 @@
+﻿python : Traceback (most recent call last):
+At line:1 char:540
++ ... VICES='-1'; python -W ignore -m research_gym.ink_fp_audit_02.inky_eva ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File 
+"C:\Users\patri\OneDrive\Documents\GitHub\LoopedTransformers-inkfp02\research_gym\ink_fp_audit_02\inky_eval.py", line 
+115, in <module>
+    main()
+  File 
+"C:\Users\patri\OneDrive\Documents\GitHub\LoopedTransformers-inkfp02\research_gym\ink_fp_audit_02\inky_eval.py", line 
+106, in main
+    r = run(load_tasks(a.tasks), a.out, tuple(a.efforts), max_tokens=a.max_tokens, delay=a.delay,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File 
+"C:\Users\patri\OneDrive\Documents\GitHub\LoopedTransformers-inkfp02\research_gym\ink_fp_audit_02\inky_eval.py", line 
+52, in run
+    monitor.gate()
+  File 
+"C:\Users\patri\OneDrive\Documents\GitHub\LoopedTransformers-inkfp02\research_gym\ink_fp_audit_02\resources.py", line 
+260, in gate
+    raise EmergencyStop("available DRAM below emergency floor")
+research_gym.ink_fp_audit_02.resources.EmergencyStop: available DRAM below emergency floor

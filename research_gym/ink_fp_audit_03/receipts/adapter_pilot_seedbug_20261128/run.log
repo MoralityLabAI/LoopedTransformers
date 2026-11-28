@@ -1,0 +1,211 @@
+﻿wsl.exe : /mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkfp03/research_gym/ink_fp_audit_03/adapter_
+pilot.py:88: FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, 
+to get the SamplingClient first
+At line:1 char:691
++ ... _audit_03'; wsl.exe -e systemd-run --user --scope --quiet -p MemoryMa ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (/mnt/c/Users/pa...ingClient first:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  if sc.get_base_model() != MODEL:
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkfp03/research_gym/ink_fp_audit_03/adapter_pilot.py:1
+07: FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get the 
+SamplingClient first
+  res_ = sc.sample(prompt=p, num_samples=n, sampling_params=self.types.SamplingParams(
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkfp03/research_gym/ink_fp_audit_03/adapter_pilot.py:8
+3: FutureWarning: Reading `.sample` from the future returned by a client-creation method is deprecated and will stop 
+working in a future tinker SDK version. Call .result() on the future, or await it, to get the client first.
+  return x.result() if hasattr(x, "result") and not hasattr(x, "sample") and not hasattr(x, "forward_backward") else x
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkfp03/research_gym/ink_fp_audit_03/adapter_pilot.py:9
+5: FutureWarning: Using the future as the TrainingClient is deprecated; call .result() on it, or await it, to get the 
+TrainingClient first
+  if tc.get_info().model_data.model_name != MODEL:
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkfp03/research_gym/ink_fp_audit_03/adapter_pilot.py:2
+35: FutureWarning: Using the future as the TrainingClient is deprecated; call .result() on it, or await it, to get the 
+TrainingClient first
+  fb = tc.forward_backward(items, ARMS[arm]["loss"], None).result()
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkfp03/research_gym/ink_fp_audit_03/adapter_pilot.py:2
+36: FutureWarning: Using the future as the TrainingClient is deprecated; call .result() on it, or await it, to get the 
+TrainingClient first
+  tc.optim_step(nat.types.AdamParams(learning_rate=LR)).result()
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkfp03/research_gym/ink_fp_audit_03/adapter_pilot.py:2
+40: FutureWarning: Using the future as the TrainingClient is deprecated; call .result() on it, or await it, to get the 
+TrainingClient first
+  st = tc.save_state(tag).result()
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkfp03/research_gym/ink_fp_audit_03/adapter_pilot.py:2
+41: FutureWarning: Using the future as the TrainingClient is deprecated; call .result() on it, or await it, to get the 
+TrainingClient first
+  sw = tc.save_weights_for_sampler(tag + "-s").result()
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkfp03/research_gym/ink_fp_audit_03/adapter_pilot.py:8
+8: FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get the 
+SamplingClient first
+  if sc.get_base_model() != MODEL:
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkfp03/research_gym/ink_fp_audit_03/adapter_pilot.py:1
+07: FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get the 
+SamplingClient first
+  res_ = sc.sample(prompt=p, num_samples=n, sampling_params=self.types.SamplingParams(
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkfp03/research_gym/ink_fp_audit_03/adapter_pilot.py:8
+8: FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get the 
+SamplingClient first
+  if sc.get_base_model() != MODEL:
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkfp03/research_gym/ink_fp_audit_03/adapter_pilot.py:1
+07: FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get the 
+SamplingClient first
+  res_ = sc.sample(prompt=p, num_samples=n, sampling_params=self.types.SamplingParams(
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkfp03/research_gym/ink_fp_audit_03/adapter_pilot.py:8
+3: FutureWarning: Reading `.sample` from the future returned by a client-creation method is deprecated and will stop 
+working in a future tinker SDK version. Call .result() on the future, or await it, to get the client first.
+  return x.result() if hasattr(x, "result") and not hasattr(x, "sample") and not hasattr(x, "forward_backward") else x
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkfp03/research_gym/ink_fp_audit_03/adapter_pilot.py:9
+5: FutureWarning: Using the future as the TrainingClient is deprecated; call .result() on it, or await it, to get the 
+TrainingClient first
+  if tc.get_info().model_data.model_name != MODEL:
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkfp03/research_gym/ink_fp_audit_03/adapter_pilot.py:2
+35: FutureWarning: Using the future as the TrainingClient is deprecated; call .result() on it, or await it, to get the 
+TrainingClient first
+  fb = tc.forward_backward(items, ARMS[arm]["loss"], None).result()
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkfp03/research_gym/ink_fp_audit_03/adapter_pilot.py:2
+36: FutureWarning: Using the future as the TrainingClient is deprecated; call .result() on it, or await it, to get the 
+TrainingClient first
+  tc.optim_step(nat.types.AdamParams(learning_rate=LR)).result()
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkfp03/research_gym/ink_fp_audit_03/adapter_pilot.py:2
+40: FutureWarning: Using the future as the TrainingClient is deprecated; call .result() on it, or await it, to get the 
+TrainingClient first
+  st = tc.save_state(tag).result()
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkfp03/research_gym/ink_fp_audit_03/adapter_pilot.py:2
+41: FutureWarning: Using the future as the TrainingClient is deprecated; call .result() on it, or await it, to get the 
+TrainingClient first
+  sw = tc.save_weights_for_sampler(tag + "-s").result()
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkfp03/research_gym/ink_fp_audit_03/adapter_pilot.py:8
+8: FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get the 
+SamplingClient first
+  if sc.get_base_model() != MODEL:
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkfp03/research_gym/ink_fp_audit_03/adapter_pilot.py:1
+07: FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get the 
+SamplingClient first
+  res_ = sc.sample(prompt=p, num_samples=n, sampling_params=self.types.SamplingParams(
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkfp03/research_gym/ink_fp_audit_03/adapter_pilot.py:8
+8: FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get the 
+SamplingClient first
+  if sc.get_base_model() != MODEL:
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkfp03/research_gym/ink_fp_audit_03/adapter_pilot.py:1
+07: FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get the 
+SamplingClient first
+  res_ = sc.sample(prompt=p, num_samples=n, sampling_params=self.types.SamplingParams(
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkfp03/research_gym/ink_fp_audit_03/adapter_pilot.py:8
+3: FutureWarning: Reading `.sample` from the future returned by a client-creation method is deprecated and will stop 
+working in a future tinker SDK version. Call .result() on the future, or await it, to get the client first.
+  return x.result() if hasattr(x, "result") and not hasattr(x, "sample") and not hasattr(x, "forward_backward") else x
+Model creation for 84e13d78-b7f4-57fe-8821-92ed10cca901:train:2 is paused. Reason: concurrent training clients rate 
+limit hit.
+Model creation for 84e13d78-b7f4-57fe-8821-92ed10cca901:train:2 is paused. Reason: concurrent training clients rate 
+limit hit.
+Model creation for 84e13d78-b7f4-57fe-8821-92ed10cca901:train:2 is paused. Reason: concurrent training clients rate 
+limit hit.
+Model creation for 84e13d78-b7f4-57fe-8821-92ed10cca901:train:2 is paused. Reason: concurrent training clients rate 
+limit hit.
+Model creation for 84e13d78-b7f4-57fe-8821-92ed10cca901:train:2 is paused. Reason: concurrent training clients rate 
+limit hit.
+Model creation for 84e13d78-b7f4-57fe-8821-92ed10cca901:train:2 is paused. Reason: concurrent training clients rate 
+limit hit.
+Model creation for 84e13d78-b7f4-57fe-8821-92ed10cca901:train:2 is paused. Reason: concurrent training clients rate 
+limit hit.
+Model creation for 84e13d78-b7f4-57fe-8821-92ed10cca901:train:2 is paused. Reason: concurrent training clients rate 
+limit hit.
+Model creation for 84e13d78-b7f4-57fe-8821-92ed10cca901:train:2 is paused. Reason: concurrent training clients rate 
+limit hit.
+Model creation for 84e13d78-b7f4-57fe-8821-92ed10cca901:train:2 is paused. Reason: concurrent training clients rate 
+limit hit.
+Model creation for 84e13d78-b7f4-57fe-8821-92ed10cca901:train:2 is paused. Reason: concurrent training clients rate 
+limit hit.
+Model creation for 84e13d78-b7f4-57fe-8821-92ed10cca901:train:2 is paused. Reason: concurrent training clients rate 
+limit hit.
+Model creation for 84e13d78-b7f4-57fe-8821-92ed10cca901:train:2 is paused. Reason: concurrent training clients rate 
+limit hit.
+Model creation for 84e13d78-b7f4-57fe-8821-92ed10cca901:train:2 is paused. Reason: concurrent training clients rate 
+limit hit.
+Model creation for 84e13d78-b7f4-57fe-8821-92ed10cca901:train:2 is paused. Reason: concurrent training clients rate 
+limit hit.
+Model creation for 84e13d78-b7f4-57fe-8821-92ed10cca901:train:2 is paused. Reason: concurrent training clients rate 
+limit hit.
+Model creation for 84e13d78-b7f4-57fe-8821-92ed10cca901:train:2 is paused. Reason: concurrent training clients rate 
+limit hit.
+Model creation for 84e13d78-b7f4-57fe-8821-92ed10cca901:train:2 is paused. Reason: concurrent training clients rate 
+limit hit.
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkfp03/research_gym/ink_fp_audit_03/adapter_pilot.py:9
+5: FutureWarning: Using the future as the TrainingClient is deprecated; call .result() on it, or await it, to get the 
+TrainingClient first
+  if tc.get_info().model_data.model_name != MODEL:
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkfp03/research_gym/ink_fp_audit_03/adapter_pilot.py:2
+35: FutureWarning: Using the future as the TrainingClient is deprecated; call .result() on it, or await it, to get the 
+TrainingClient first
+  fb = tc.forward_backward(items, ARMS[arm]["loss"], None).result()
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkfp03/research_gym/ink_fp_audit_03/adapter_pilot.py:2
+36: FutureWarning: Using the future as the TrainingClient is deprecated; call .result() on it, or await it, to get the 
+TrainingClient first
+  tc.optim_step(nat.types.AdamParams(learning_rate=LR)).result()
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkfp03/research_gym/ink_fp_audit_03/adapter_pilot.py:2
+40: FutureWarning: Using the future as the TrainingClient is deprecated; call .result() on it, or await it, to get the 
+TrainingClient first
+  st = tc.save_state(tag).result()
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkfp03/research_gym/ink_fp_audit_03/adapter_pilot.py:2
+41: FutureWarning: Using the future as the TrainingClient is deprecated; call .result() on it, or await it, to get the 
+TrainingClient first
+  sw = tc.save_weights_for_sampler(tag + "-s").result()
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkfp03/research_gym/ink_fp_audit_03/adapter_pilot.py:8
+8: FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get the 
+SamplingClient first
+  if sc.get_base_model() != MODEL:
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkfp03/research_gym/ink_fp_audit_03/adapter_pilot.py:1
+07: FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get the 
+SamplingClient first
+  res_ = sc.sample(prompt=p, num_samples=n, sampling_params=self.types.SamplingParams(
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkfp03/research_gym/ink_fp_audit_03/adapter_pilot.py:8
+8: FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get the 
+SamplingClient first
+  if sc.get_base_model() != MODEL:
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkfp03/research_gym/ink_fp_audit_03/adapter_pilot.py:1
+07: FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get the 
+SamplingClient first
+  res_ = sc.sample(prompt=p, num_samples=n, sampling_params=self.types.SamplingParams(
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkfp03/research_gym/ink_fp_audit_03/adapter_pilot.py:8
+8: FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get the 
+SamplingClient first
+  if sc.get_base_model() != MODEL:
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkfp03/research_gym/ink_fp_audit_03/adapter_pilot.py:1
+07: FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get the 
+SamplingClient first
+  res_ = sc.sample(prompt=p, num_samples=n, sampling_params=self.types.SamplingParams(
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkfp03/research_gym/ink_fp_audit_03/adapter_pilot.py:8
+8: FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get the 
+SamplingClient first
+  if sc.get_base_model() != MODEL:
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkfp03/research_gym/ink_fp_audit_03/adapter_pilot.py:1
+07: FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get the 
+SamplingClient first
+  res_ = sc.sample(prompt=p, num_samples=n, sampling_params=self.types.SamplingParams(
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkfp03/research_gym/ink_fp_audit_03/adapter_pilot.py:8
+8: FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get the 
+SamplingClient first
+  if sc.get_base_model() != MODEL:
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkfp03/research_gym/ink_fp_audit_03/adapter_pilot.py:1
+07: FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get the 
+SamplingClient first
+  res_ = sc.sample(prompt=p, num_samples=n, sampling_params=self.types.SamplingParams(
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkfp03/research_gym/ink_fp_audit_03/adapter_pilot.py:8
+8: FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get the 
+SamplingClient first
+  if sc.get_base_model() != MODEL:
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkfp03/research_gym/ink_fp_audit_03/adapter_pilot.py:1
+07: FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get the 
+SamplingClient first
+  res_ = sc.sample(prompt=p, num_samples=n, sampling_params=self.types.SamplingParams(
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkfp03/research_gym/ink_fp_audit_03/adapter_pilot.py:8
+8: FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get the 
+SamplingClient first
+  if sc.get_base_model() != MODEL:
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkfp03/research_gym/ink_fp_audit_03/adapter_pilot.py:1
+07: FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get the 
+SamplingClient first
+  res_ = sc.sample(prompt=p, num_samples=n, sampling_params=self.types.SamplingParams(
+{"model": "thinkingmachines/Inkling-2-Mini:peft:65536:free", "effort": 0.2, "cap": 4096, "lr": 5e-05, "rank": 8, "n_train": 96, "n_accept": 24, "arms": {"B": {"arm": "B", "head": "ink03-B-g0-1795843562", "replay_mismatches": 0}, "E": {"arm": "E", "head": "base", "replay_mismatches": 0}, "F": {"arm": "F", "head": "base", "replay_mismatches": 0}}, "usage": {"requests": 168, "sample_tokens": 715507, "train_tokens": 57588}, "governor": {"min_host_free_bytes": 11112038400, "transitions": []}}
