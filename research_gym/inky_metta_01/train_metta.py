@@ -20,7 +20,7 @@ import random
 import subprocess
 import sys
 import time
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
@@ -170,11 +170,18 @@ def train(a):
     print(json.dumps(summary))
 
 
-def demo_text(task) -> str:
-    """Hyperon-verified reference answer in the task's required final format."""
+IDIOM = ("MeTTa functions over Cons/Nil lists are written as separate equations whose heads pattern-match the "
+         "argument: one equation for Nil and one for (Cons $h $t). MeTTa has no car or cdr, and (match &self ...) "
+         "queries the atom space rather than a list argument.")
+
+
+def demo_text(task, rationale: bool = False) -> str:
+    """Hyperon-verified reference answer in the task's required final format. With rationale, define-type demos
+    are preceded by a fixed template sentence about head pattern matching (template-written, not model-written)."""
     if task.get("verify_as", task["family"]) == "eval":
         return "ANSWER: " + task["answer"]
-    return "```metta\n" + task["answer"] + "\n```"
+    lead = (IDIOM + "\n\n") if rationale and task["family"] == "define2" else ""
+    return lead + "```metta\n" + task["answer"] + "\n```"
 
 
 def train_sft(a):
@@ -184,15 +191,20 @@ def train_sft(a):
     nat = s.nat
     T = nat.types
     train_tasks, dev = load(a.train), load(a.dev)
+    demos = load(a.demos) if a.demos else None
+    mix = [t for t in train_tasks if t["family"] != "define2"] if demos else None
     a.out.mkdir(parents=True, exist_ok=True)
     led = Ledger(a.out / "ledger.jsonl")
     crit = acc.Criteria()
-    arm = "SFT_ref"
+    arm = a.arm
     lr = a.lr
     if acc.accepted_head(led, arm) is None:
         acc.register_base(led, arm, "base")
-        led.append("arm_config", {"arm": arm, "effort": EFFORT, "lr": lr, "rank": ap.RANK, "demos_per_generation": 32,
-                                  "demonstrations": "train-split reference answers verified by Hyperon"})
+        led.append("arm_config", {"arm": arm, "effort": EFFORT, "lr": lr, "rank": ap.RANK, "demos_per_step": 32,
+                                  "steps_per_generation": a.steps_per_gen, "rationale": a.rationale,
+                                  "demonstrations": (f"{a.demos.name}: 24 targeted define demos + 8 rehearsal demos "
+                                                     "from the other v2 families per step") if demos else
+                                  "train-split reference answers verified by Hyperon"})
     paths = {"base": {"state_path": None, "sampler_path": None}}
     for b in led.kinds("checkpoint"):
         paths[b["tag"]] = b["meta"]
@@ -203,17 +215,26 @@ def train_sft(a):
             continue
         monitor.gate()
         head = acc.accepted_head(led, arm)
-        batch = random.Random(8_200_000 + g).sample(train_tasks, 32)
-        datums = []
-        for t in batch:
-            msgs = [{"role": "user", "content": t["prompt"]}, {"role": "assistant", "content": demo_text(t)}]
-            mi, w = nat.r.build_supervised_example(msgs, effort=EFFORT)
-            toks, w = mi.to_ints(), [float(x) for x in w.tolist()]
-            datums.append(T.Datum(model_input=T.ModelInput.from_ints(toks[:-1]),
-                                  loss_fn_inputs={"target_tokens": nat.td(toks[1:], "int64"), "weights": nat.td(w[1:], "float32")}))
         tc = nat.trainer(paths[head]["state_path"])
-        fb = tc.forward_backward(datums, "cross_entropy", None).result()
-        tc.optim_step(T.AdamParams(learning_rate=lr)).result()
+        batch_fams, ntok, metrics = Counter(), 0, []
+        for step in range(a.steps_per_gen):
+            rng = random.Random(8_200_000 + 100 * g + step)
+            batch = (rng.sample(demos, 24) + rng.sample(mix, 8)) if demos else rng.sample(train_tasks, 32)
+            datums = []
+            for t in batch:
+                msgs = [{"role": "user", "content": t["prompt"]},
+                        {"role": "assistant", "content": demo_text(t, a.rationale)}]
+                mi, w = nat.r.build_supervised_example(msgs, effort=EFFORT)
+                toks, w = mi.to_ints(), [float(x) for x in w.tolist()]
+                datums.append(T.Datum(model_input=T.ModelInput.from_ints(toks[:-1]),
+                                      loss_fn_inputs={"target_tokens": nat.td(toks[1:], "int64"),
+                                                      "weights": nat.td(w[1:], "float32")}))
+            fb = tc.forward_backward(datums, "cross_entropy", None).result()
+            tc.optim_step(T.AdamParams(learning_rate=lr)).result()
+            batch_fams.update(t["family"] for t in batch)
+            ntok += sum(d.model_input.length for d in datums)
+            metrics.append(dict(getattr(fb, "metrics", {}) or {}).get("loss:sum"))
+        batch = []  # per-step batches are summarised in batch_fams
         tag = f"inky-metta-sft-g{g}-{int(time.time())}"
         st, sw = tc.save_state(tag).result(), tc.save_weights_for_sampler(tag + "-s").result()
         paths[tag] = {"state_path": st.path, "sampler_path": sw.path}
@@ -225,11 +246,11 @@ def train_sft(a):
                                    predecessor_cases=pred, candidate_cases=cand,
                                    hyperparameters={"lr": lr, "effort": EFFORT, "rank": ap.RANK, "loss": "cross_entropy"},
                                    scales_examined=[lr])["decision"]
-        led.append("generation_done", {"arm": arm, "generation": g, "trained": True, "datums": len(datums),
-                                       "train_tokens": sum(d.model_input.length for d in datums), "accepted": dec["accepted"],
-                                       "checks": dec["checks"], "primary_gain": dec["primary_gain"],
-                                       "batch_families": dict(__import__("collections").Counter(t["family"] for t in batch)),
-                                       "metrics": dict(getattr(fb, "metrics", {}) or {}), "requests": nat.requests})
+        led.append("generation_done", {"arm": arm, "generation": g, "trained": True,
+                                       "datums": 32 * a.steps_per_gen, "steps": a.steps_per_gen, "train_tokens": ntok,
+                                       "accepted": dec["accepted"], "checks": dec["checks"], "primary_gain": dec["primary_gain"],
+                                       "batch_families": dict(batch_fams), "loss_sum_per_step": metrics,
+                                       "requests": nat.requests})
     head = acc.accepted_head(led, arm)
     summary = {"head": head, "head_paths": paths[head], "replay_mismatches": len(acc.replay(led)["mismatches"]),
                "usage": {"requests": nat.requests, "sample_tokens": nat.sample_tokens}}
@@ -271,6 +292,10 @@ def main():
     sf.add_argument("--out", type=Path, required=True)
     sf.add_argument("--generations", type=int, default=4)
     sf.add_argument("--lr", type=float, default=1e-4)
+    sf.add_argument("--demos", type=Path, help="targeted demonstration file (define2); mixes 24 + 8 rehearsal per step")
+    sf.add_argument("--steps-per-gen", type=int, default=1)
+    sf.add_argument("--rationale", action="store_true", help="prefix define demos with the fixed idiom sentence")
+    sf.add_argument("--arm", default="SFT_ref")
     for sp in (b, t, sf):
         sp.add_argument("--gym", choices=["v1", "v2"], default="v1")
     a = p.parse_args()
