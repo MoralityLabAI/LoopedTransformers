@@ -130,7 +130,38 @@ def render_confirm() -> str:
         f"Token saving: {100 * s['token_saving_fraction']:.1f}%."])
 
 
+def render_adapter() -> str:
+    from research_gym.ink_fp_audit_02.ledger import Ledger
+    from research_gym.ink_fp_audit_02 import acceptance as acc
+    d = A03 / "receipts/adapter_pilot_20261128"
+    names = {"B": "verified rejection-sampled SFT", "E": "cost-sensitive GSPO", "F": "adaptive-curriculum GSPO"}
+    lines = ["| Arm | Generation | Datums | Train tokens | Primary gain | Decision | Failed checks |",
+             "|---|---:|---:|---:|---:|---|---|"]
+    heads = {}
+    for arm in "BEF":
+        led = Ledger(d / f"arm_{arm}/ledger.jsonl")
+        for b in led.kinds("generation_done"):
+            fails = ", ".join(k.removesuffix("_ok") for k, v in (b.get("checks") or {}).items() if not v) or "—"
+            lines.append(f"| {arm} {names[arm]} | {b['generation']} | {b.get('datums', 0)} | {b.get('train_tokens', 0):,} | "
+                         f"{b.get('primary_gain', '—')} | {'accept' if b.get('accepted') else 'reject'} | {fails} |")
+        heads[arm] = (acc.accepted_head(led, arm), len(acc.replay(led)["mismatches"]))
+    lines.append("")
+    lines.append("Accepted heads (independent replay mismatches): " + "; ".join(
+        f"{a} `{h}` ({m})" for a, (h, m) in heads.items()) + ".")
+    s = json.loads((A03 / "receipts/adapter_heldout_20261128/score.json").read_text(encoding="utf-8"))
+    sc, pc = s["score"], s["paired_correct"]
+    lines += ["", "Fresh held-out roots (registered before sampling):", "",
+              "| Checkpoint | Correct | Completion tokens | Success / 1k tokens | Paired wins vs base | Paired losses vs base |",
+              "|---|---:|---:|---:|---:|---:|"]
+    for k, v in sc.items():
+        w = "—" if k == "base" else sum(r[k] and not r["base"] for r in pc.values())
+        l_ = "—" if k == "base" else sum(r["base"] and not r[k] for r in pc.values())
+        lines.append(f"| {k} | {v['correct']}/{v['n']} | {v['completion_tokens']:,} | {v['success_per_1k_tokens']:.3f} | {w} | {l_} |")
+    return "\n".join(lines)
+
+
 BLOCKS = {
+    "a03_adapter": render_adapter,
     "a03_budget_confirm": render_confirm,
     "a03_budget_effort": lambda: render_effort_table(effort_stats(records(BUDGET / "records.jsonl"))),
     "a03_budget_families": lambda: render_families(effort_stats(records(BUDGET / "records.jsonl"))),
@@ -164,7 +195,7 @@ def check(path: Path, blocks=BLOCKS, require: tuple[str, ...] = ()) -> list[str]
 
 REPORTS = (A02 / "REPORT.md", ROOT / "research_gym/ink_fp_audit_03/REPORT.md")
 REQUIRED = {A02 / "REPORT.md": ("a02_base_dev", "a02_frontier8192"),
-            A03 / "REPORT.md": ("a03_budget_effort", "a03_budget_families", "a03_budget_arms", "a03_budget_confirm")}
+            A03 / "REPORT.md": ("a03_budget_effort", "a03_budget_families", "a03_budget_arms", "a03_budget_confirm", "a03_adapter")}
 
 
 def main():

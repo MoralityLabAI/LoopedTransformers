@@ -223,3 +223,75 @@ certificate. Every field is tagged mechanical, rule, transcribed or curated. **1
 evidence) and ask for the next experiment. Results and decisions never appear in the input. The Compactification
 Theory search covered 300 branches and found DISTILL-11 quotient-campaign rows (`Galacticity/distill_profile.py`)
 and the QO-14 certificate-distillation protocol, but no show-your-work quiz module.
+
+## 10. Bounded recursive adapter pilot (`adapter_pilot.py`, `receipts/adapter_pilot_20261128/`)
+
+Native Tinker on the free model, run in WSL under a 4 GiB cgroup; host free memory never fell below 3.77 GiB.
+Matched per generation across arms:
+* 8 train problems × 4 on-policy samples at render-time effort 0.2;
+* GSPO trained on the sampler's own token logprobs (exact behaviour policy);
+* one AdamW step at 5e-5, LoRA rank 8;
+* paired greedy evaluation on 24 acceptance tasks (3 per family);
+* the frozen audit-02 acceptance rule;
+* 3 generations per arm (the brief allows 4).
+
+Arm E's reward is R = verified − 0.5 × tokens/4096 − 0.5 × repetition − 0.25 × incomplete. A wrong or empty
+answer can never score above a verified one.
+
+The first run was invalid. A fixed sampling seed made all four group samples identical
+(`receipts/sampling_diversity_20261128.json`: 1 distinct of 4 with a seed, 4 of 4 without). That zeroed every
+GSPO advantage, so arms E and F never trained, and arm B trained on duplicates. The run is kept as
+`adapter_pilot_seedbug_20261128/` with `DEFECT.md`; the corrected run below uses unseeded group sampling.
+
+<!-- reconcile:a03_adapter:start -->
+| Arm | Generation | Datums | Train tokens | Primary gain | Decision | Failed checks |
+|---|---:|---:|---:|---:|---|---|
+| B verified rejection-sampled SFT | 0 | 19 | 30,493 | 0 | reject | primary_gain, repetition |
+| B verified rejection-sampled SFT | 1 | 24 | 23,801 | 3 | accept | — |
+| B verified rejection-sampled SFT | 2 | 24 | 27,443 | 0 | reject | primary_gain |
+| E cost-sensitive GSPO | 0 | 24 | 55,125 | 1 | accept | — |
+| E cost-sensitive GSPO | 1 | 28 | 39,084 | 1 | accept | — |
+| E cost-sensitive GSPO | 2 | 28 | 43,935 | 2 | accept | — |
+| F adaptive-curriculum GSPO | 0 | 20 | 36,943 | 0 | reject | primary_gain, repetition |
+| F adaptive-curriculum GSPO | 1 | 28 | 58,471 | 2 | reject | repetition |
+| F adaptive-curriculum GSPO | 2 | 28 | 20,420 | 4 | accept | — |
+
+Accepted heads (independent replay mismatches): B `ink03-B-g1-1795850526` (0); E `ink03-E-g2-1795857824` (0); F `ink03-F-g2-1795863957` (0).
+
+Fresh held-out roots (registered before sampling):
+
+| Checkpoint | Correct | Completion tokens | Success / 1k tokens | Paired wins vs base | Paired losses vs base |
+|---|---:|---:|---:|---:|---:|
+| base | 18/24 | 45,114 | 0.399 | — | — |
+| B | 15/24 | 46,669 | 0.321 | 0 | 3 |
+| E | 19/24 | 41,449 | 0.458 | 2 | 1 |
+| F | 18/24 | 42,142 | 0.427 | 1 | 1 |
+<!-- reconcile:a03_adapter:end -->
+
+Findings:
+* **Only cost-sensitive GSPO (E) was accepted in every generation.** On the fresh roots it is the best head:
+  +1 correct and 8% fewer completion tokens than the base, which is +15% verified successes per 1,000 tokens.
+  Paired 2 wins vs 1 loss gives exact McNemar p = 0.5. The accuracy change is not resolved; the token reduction
+  is a property of these receipts.
+* **The acceptance-set gains were inflated by selection exposure.** On the 24 acceptance tasks used for every
+  decision, E-g2 scored 21/24 with 35,397 tokens (base 17/24, 43,949), which is +53% per token. On fresh roots
+  the gain is +15%.
+* **Verified SFT on the model's own samples (B) passed acceptance once and then regressed on fresh roots**
+  (15/24, 0 paired wins, 3 losses). Rejection-sampled SFT on so few self-generated demonstrations overfits.
+* The repetition check rejected two otherwise-improving candidates (F g0 and g1). Rejected checkpoints and their
+  evaluations are persisted; every ledger replays with 0 mismatches.
+* Adapter arms C (on-policy GRPO), D (plain GSPO), G (trace distillation) and H (curriculum plus memory) were not
+  run. The brief prioritised B, E and F for the first pilot. Only one λ (0.5) was run; the comparison of several
+  registered λ values remains open.
+
+## 11. Not done
+
+* Budget arm G (search with compact external memory): needs a multi-call protocol; not run.
+* Research-memory comparison: research_memory tasks render either full history or a structured summary. Both
+  renderings were solved 6/6 at every effort, so the family is saturated and cannot separate the formats.
+  Retrieved and learned memories were not built.
+* MathCan and Lean/MCP integration: not attempted on the CPU-lean path.
+* Native training on research trajectories (adapter arm G): the 1,502 trajectories and next-action rows are
+  exported, but no adapter was trained on them.
+* Sealed confirmation: the 64 sealed frontier tasks were not opened. At the measured discordance, confirming a
+  10-point paired effect needs 111 or more independent roots (section 6).
