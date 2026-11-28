@@ -32,7 +32,8 @@ from research_gym.ink_fp_audit_02 import rewards as rw  # noqa: E402
 from research_gym.ink_fp_audit_02.ledger import Ledger, append_jsonl, iter_jsonl  # noqa: E402
 
 WIN_PY = "/mnt/c/Users/patri/AppData/Local/Programs/Python/Python312/python.exe"
-GYM = r"C:\Users\patri\OneDrive\Documents\GitHub\metta-storyworld\metta-storyworld\research\inky_metta_gym\metta_gym.py"
+GYM_DIR = r"C:\Users\patri\OneDrive\Documents\GitHub\metta-storyworld\metta-storyworld\research\inky_metta_gym"
+GYM = GYM_DIR + r"\metta_gym.py"  # --gym v2 switches to metta_gym2.py
 EFFORT, CAP, LR, LAM = 0.2, 4096, 5e-5, 0.5
 
 
@@ -197,7 +198,11 @@ def main():
     t.add_argument("--dev", type=Path, required=True)
     t.add_argument("--out", type=Path, required=True)
     t.add_argument("--generations", type=int, default=4)
+    for sp in (b, t):
+        sp.add_argument("--gym", choices=["v1", "v2"], default="v1")
     a = p.parse_args()
+    global GYM
+    GYM = GYM_DIR + (r"\metta_gym2.py" if a.gym == "v2" else r"\metta_gym.py")
     if a.cmd == "train" and a.generations > 4:
         raise SystemExit("at most four generations")
     {"bench": bench, "train": train}[a.cmd](a)
