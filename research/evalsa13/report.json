@@ -1,0 +1,564 @@
+{
+  "totals": {
+    "graphs": 402,
+    "assignments": 11962,
+    "nodeInvariants": 60000,
+    "edgeLocalChecks": 12698,
+    "rankChecks": 4299,
+    "tamperRejected": 1557,
+    "wireBits": 1924,
+    "rawBits": 5715,
+    "activeRawBits": 4089,
+    "activeFullRank": 2688,
+    "staticBits": 2401,
+    "rawStaticBits": 4957,
+    "unrolled": 3308,
+    "shared": 1569,
+    "strictCompression": 338,
+    "strictPrune": 188,
+    "strictReuse": 270,
+    "clockDelays": 299,
+    "zeroOutputs": 28
+  },
+  "examples": [
+    {
+      "name": "diamond-cancellation",
+      "graph": {
+        "inputs": 1,
+        "nodes": [
+          {
+            "width": 1,
+            "local": [
+              1
+            ],
+            "period": 1,
+            "phase": 0
+          },
+          {
+            "width": 1,
+            "local": [
+              0
+            ],
+            "period": 1,
+            "phase": 0
+          },
+          {
+            "width": 1,
+            "local": [
+              0
+            ],
+            "period": 1,
+            "phase": 0
+          },
+          {
+            "width": 1,
+            "local": [
+              0
+            ],
+            "period": 1,
+            "phase": 0
+          }
+        ],
+        "edges": [
+          {
+            "from": 0,
+            "to": 1,
+            "rows": [
+              1
+            ]
+          },
+          {
+            "from": 0,
+            "to": 2,
+            "rows": [
+              1
+            ]
+          },
+          {
+            "from": 1,
+            "to": 3,
+            "rows": [
+              1
+            ]
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "rows": [
+              1
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "node": 3,
+            "rows": [
+              1
+            ]
+          }
+        ]
+      },
+      "program": {
+        "nodes": [
+          {
+            "id": 0,
+            "rows": [
+              1
+            ],
+            "width": 1,
+            "local": [
+              1
+            ],
+            "tick": 1
+          },
+          {
+            "id": 1,
+            "rows": [
+              1
+            ],
+            "width": 1,
+            "local": [
+              0
+            ],
+            "tick": 2
+          },
+          {
+            "id": 2,
+            "rows": [
+              1
+            ],
+            "width": 1,
+            "local": [
+              0
+            ],
+            "tick": 2
+          },
+          {
+            "id": 3,
+            "rows": [
+              1
+            ],
+            "width": 1,
+            "local": [
+              0
+            ],
+            "tick": 3
+          }
+        ],
+        "edges": [
+          {
+            "from": 0,
+            "to": 1,
+            "rows": [
+              1
+            ],
+            "decode": [
+              1
+            ],
+            "need": [
+              1
+            ],
+            "encode": [
+              1
+            ],
+            "tick": 2,
+            "width": 1
+          },
+          {
+            "from": 0,
+            "to": 2,
+            "rows": [
+              1
+            ],
+            "decode": [
+              1
+            ],
+            "need": [
+              1
+            ],
+            "encode": [
+              1
+            ],
+            "tick": 2,
+            "width": 1
+          },
+          {
+            "from": 1,
+            "to": 3,
+            "rows": [
+              1
+            ],
+            "decode": [
+              1
+            ],
+            "need": [
+              1
+            ],
+            "encode": [
+              1
+            ],
+            "tick": 3,
+            "width": 1
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "rows": [
+              1
+            ],
+            "decode": [
+              1
+            ],
+            "need": [
+              1
+            ],
+            "encode": [
+              1
+            ],
+            "tick": 3,
+            "width": 1
+          }
+        ],
+        "outputs": [
+          {
+            "node": 3,
+            "rows": [
+              1
+            ]
+          }
+        ],
+        "last": [
+          2,
+          3,
+          3,
+          3
+        ],
+        "resources": {
+          "ticks": 3,
+          "nodes": 4,
+          "edges": 4,
+          "staticBits": 4,
+          "wireBits": 4,
+          "peakRetainedBits": 2,
+          "retainedBitTicks": 3,
+          "fullBits": 4,
+          "activeRawBits": 4,
+          "activeFullRank": 4,
+          "rawStaticBits": 4,
+          "rawTicks": 3,
+          "rankChecks": 8
+        }
+      },
+      "expanded": {
+        "unrolled": 5,
+        "shared": 4
+      },
+      "rawOutput": [
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ]
+    },
+    {
+      "name": "multiclock-fanout",
+      "graph": {
+        "inputs": 3,
+        "nodes": [
+          {
+            "width": 3,
+            "local": [
+              1,
+              2,
+              4
+            ],
+            "period": 1,
+            "phase": 0
+          },
+          {
+            "width": 2,
+            "local": [
+              0,
+              0
+            ],
+            "period": 2,
+            "phase": 0
+          },
+          {
+            "width": 2,
+            "local": [
+              0,
+              0
+            ],
+            "period": 3,
+            "phase": 0
+          },
+          {
+            "width": 2,
+            "local": [
+              0,
+              0
+            ],
+            "period": 1,
+            "phase": 0
+          }
+        ],
+        "edges": [
+          {
+            "from": 0,
+            "to": 1,
+            "rows": [
+              1,
+              2
+            ]
+          },
+          {
+            "from": 0,
+            "to": 2,
+            "rows": [
+              1,
+              4
+            ]
+          },
+          {
+            "from": 1,
+            "to": 3,
+            "rows": [
+              1,
+              0
+            ]
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "rows": [
+              0,
+              2
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "node": 3,
+            "rows": [
+              1,
+              2
+            ]
+          },
+          {
+            "node": 1,
+            "rows": [
+              1
+            ]
+          }
+        ]
+      },
+      "program": {
+        "nodes": [
+          {
+            "id": 0,
+            "rows": [
+              1,
+              4
+            ],
+            "width": 2,
+            "local": [
+              1,
+              4
+            ],
+            "tick": 1
+          },
+          {
+            "id": 1,
+            "rows": [
+              1
+            ],
+            "width": 1,
+            "local": [
+              0
+            ],
+            "tick": 2
+          },
+          {
+            "id": 2,
+            "rows": [
+              2
+            ],
+            "width": 1,
+            "local": [
+              0
+            ],
+            "tick": 3
+          },
+          {
+            "id": 3,
+            "rows": [
+              1,
+              2
+            ],
+            "width": 2,
+            "local": [
+              0,
+              0
+            ],
+            "tick": 4
+          }
+        ],
+        "edges": [
+          {
+            "from": 0,
+            "to": 1,
+            "rows": [
+              1
+            ],
+            "decode": [
+              1
+            ],
+            "need": [
+              1
+            ],
+            "encode": [
+              1
+            ],
+            "tick": 2,
+            "width": 1
+          },
+          {
+            "from": 0,
+            "to": 2,
+            "rows": [
+              4
+            ],
+            "decode": [
+              1
+            ],
+            "need": [
+              4
+            ],
+            "encode": [
+              2
+            ],
+            "tick": 3,
+            "width": 1
+          },
+          {
+            "from": 1,
+            "to": 3,
+            "rows": [
+              1
+            ],
+            "decode": [
+              1,
+              0
+            ],
+            "need": [
+              1,
+              0
+            ],
+            "encode": [
+              1
+            ],
+            "tick": 4,
+            "width": 1
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "rows": [
+              2
+            ],
+            "decode": [
+              0,
+              1
+            ],
+            "need": [
+              0,
+              2
+            ],
+            "encode": [
+              1
+            ],
+            "tick": 4,
+            "width": 1
+          }
+        ],
+        "outputs": [
+          {
+            "node": 3,
+            "rows": [
+              1,
+              2
+            ]
+          },
+          {
+            "node": 1,
+            "rows": [
+              1
+            ]
+          }
+        ],
+        "last": [
+          3,
+          4,
+          4,
+          4
+        ],
+        "resources": {
+          "ticks": 4,
+          "nodes": 4,
+          "edges": 4,
+          "staticBits": 6,
+          "wireBits": 4,
+          "peakRetainedBits": 3,
+          "retainedBitTicks": 7,
+          "fullBits": 10,
+          "activeRawBits": 10,
+          "activeFullRank": 6,
+          "rawStaticBits": 9,
+          "rawTicks": 4,
+          "rankChecks": 8
+        }
+      },
+      "expanded": {
+        "unrolled": 7,
+        "shared": 4
+      },
+      "rawOutput": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    }
+  ]
+}
