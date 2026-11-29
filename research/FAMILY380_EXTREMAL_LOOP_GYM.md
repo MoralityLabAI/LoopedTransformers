@@ -1,0 +1,19 @@
+# EXTREMAL-01 / FIXPOINT-01 recurrent inference
+
+Canonical executable suite: [EvalMath family 380 branch](https://github.com/MoralityLabAI/EvalMath/tree/research/family380-certificate-first-20261129/gyms/Family380). Use its exact verifier as environment-owned truth. No protected roots or model rollouts have been used.
+
+## Sources and scope
+
+- [Kalai, 2026-11-28](https://gilkalai.wordpress.com/2026/11/28/the-polynomial-hirsch-conjecture-is-false-and-other-big-news-on-linear-programming/)
+- [OpenAI LP manuscript and source](https://github.com/openai/math/tree/main/preprints/Strongly-polynomial-linear-programming-November-24-2026)
+- [Extremal prices theorem and proof overview](https://github.com/openai/math/blob/main/preprints/Strongly-polynomial-linear-programming-November-24-2026/build/overview.tex)
+- [OpenAI Hirsch manuscript and source](https://github.com/openai/math/tree/main/preprints/Superpolynomial-graph-diameter-of-simple-polytopes-November-24-2026)
+- [Lean formalization scope/comparators](https://github.com/openai/math/blob/main/lean/docs/380.md)
+
+The upstream rational RAM formalization covers feasibility and optimization certificates, polynomial instruction count and polynomial intermediate bit lengths. The paper also claims real-coefficient LP and convex QP, deterministic mean-payoff games in strongly polynomial time, and rational stochastic games in polynomial bit time. The latter extensions are not listed as formalized in the scope document. Hirsch is formalized for bounded simple rational polytopes, including low-dimensional face moves and objective-gap-separated vertices. A long path under one pivot rule does not establish a large graph diameter. A strongly polynomial algorithm need not be a practically fast solver. We reviewed statements/scope and selected proof primitives, not the entire upstream proof or a Lean replay.
+
+Environment: public price p, observed label z, transcript, remaining query budget; hidden demands never enter the policy. The teacher enumerates consistent hypotheses on the small domain and emits a certificate x that satisfies all of them. Each loop selects a price or stops and returns x. Include a reject action when budget is exhausted. Store actual query/answer bits and verifier work. Native checkpoint arms: fixed depth, recurrence with adaptive stop, transcript-only equal-token baseline, random-price sham, analytical minimax ceiling. Compare adaptive policy to nonadaptive pair-separation (19 worst-case versus adaptive 7 on finite development fixtures); the latter is not an optimal static bound. Test arbitrary legal nuisance responses and tied extrema, random permutations, scaled demand ranges and unseen support. Do not give model hidden sign, true demand, candidate count from privileged verifier, or target certificate.
+
+FIXPOINT extension: scalar and coupled rational affine contractions; query state and oracle T(x), certificate residual and known Lipschitz bound. The sign of residual is trustworthy at a maximal-error coordinate; it is not reliable on every coordinate. Test loop stopping under exact residual, fixed depth, ordinary iteration, scalar bracket, and sound coupled solver. Freeze precision and oracle-bit budgets. 
+
+Native causal work is blocked until independent development roots, physical dose, matched sham, source-safe controls, preflight and sealed confirmation plan are available. Proposed primary is +8pp certificate-valid success over strongest matched baseline. Follow EvalMath FSI-01; 59 fresh sham worlds minimum for a 95/95 sample-max floor; no protected roots touched. Current evidence exact finite-domain only.
