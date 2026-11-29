@@ -1,0 +1,21 @@
+name: EVALSA-11 compiled architecture and unified gym
+on:
+  pull_request:
+    paths:
+      - 'research/evalsa11/**'
+      - 'research/evalsa10/gym/**'
+      - '.github/workflows/evalsa11.yml'
+  workflow_dispatch:
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node research/evalsa11/run.mjs --check
+      - run: node research/evalsa11/run.mjs --packets train /tmp/train.jsonl
+      - run: node research/evalsa11/run.mjs --compile synthesis:cycle-7-r0-all-balanced /tmp/program.json
+      - run: node research/evalsa11/run.mjs --run synthesis:cycle-7-r0-all-balanced /tmp/program.json 5
