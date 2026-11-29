@@ -30,8 +30,9 @@ theorem budget_sound (L eps err : ℕ → ℝ) (e0 : ℝ)
   | zero => exact h0
   | succ t ih =>
     change err (t + 1) ≤ L t * budget L eps e0 t + eps t
-    exact le_trans (hstep t)
-      (add_le_add_right (mul_le_mul_of_nonneg_left ih (hL t)) (eps t))
+    have hb := mul_le_mul_of_nonneg_left ih (hL t)
+    have hs := hstep t
+    linarith
 
 /-- Difference in terminal error envelopes from exchanging adjacent blocks.
     This identity says nothing about their semantic interchangeability. -/
