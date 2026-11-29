@@ -1,0 +1,42 @@
+name: EVALSA-15 intervention compactification
+on:
+  pull_request:
+    paths:
+      - 'research/evalsa15/**'
+      - '.github/workflows/evalsa15.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node research/evalsa15/run.mjs --check
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: research/evalsa12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          bash /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch Mathlib cache
+        run: |
+          lake update
+          lake exe cache get
+      - name: Verify intervention theorems
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean ../evalsa15/InterventionFormal.lean | tee intervention.log
+          python3 ../evalsa15/audit.py intervention.log
