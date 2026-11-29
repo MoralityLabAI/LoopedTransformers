@@ -1,0 +1,43 @@
+name: EVALSA-20 mechanistic probe acquisition
+on:
+  pull_request:
+    paths:
+      - 'research/evalsa20/**'
+      - 'research/evalsa19/report.json'
+      - '.github/workflows/evalsa20.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node research/evalsa20/run.mjs --check
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: research/evalsa12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          bash /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch Mathlib cache
+        run: |
+          lake update
+          lake exe cache get
+      - name: Verify acquisition inequalities
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean ../evalsa20/AcquisitionFormal.lean | tee acquisition.log
+          python3 ../evalsa20/audit.py acquisition.log

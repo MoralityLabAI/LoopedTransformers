@@ -1,0 +1,1449 @@
+{
+  "all": {
+    "cases": 4392,
+    "states": 150792,
+    "paths": 158112,
+    "prior": 22197120,
+    "optimal": 21513952,
+    "greedy": 21899712,
+    "fixed": 21578144,
+    "entropy": 21935488,
+    "freeAll": 21033984,
+    "freeLabel": 20426112,
+    "fee": 248960,
+    "probes": 207328,
+    "policyChanges": 73952,
+    "strictPrior": 1942,
+    "strictGreedy": 1196,
+    "strictFixed": 666,
+    "strictEntropy": 2018,
+    "zeroFirstComplement": 936,
+    "active": 1942,
+    "monotonicChecks": 2928,
+    "means": {
+      "prior": 19.742145,
+      "optimal": 19.134534,
+      "greedy": 19.47763,
+      "fixed": 19.191627,
+      "entropy": 19.509449,
+      "freeAll": 18.70765,
+      "freeLabel": 18.167008,
+      "fee": 0.221425,
+      "probes": 0.737591,
+      "policyChanges": 0.263092
+    }
+  },
+  "held": {
+    "cases": 1800,
+    "states": 61800,
+    "paths": 64800,
+    "prior": 9888000,
+    "optimal": 9605568,
+    "greedy": 9765952,
+    "fixed": 9631808,
+    "entropy": 9779072,
+    "freeAll": 9408768,
+    "freeLabel": 9160704,
+    "fee": 104832,
+    "probes": 87360,
+    "policyChanges": 29904,
+    "strictPrior": 810,
+    "strictGreedy": 518,
+    "strictFixed": 282,
+    "strictEntropy": 846,
+    "zeroFirstComplement": 406,
+    "active": 810,
+    "monotonicChecks": 0,
+    "means": {
+      "prior": 21.458333,
+      "optimal": 20.845417,
+      "greedy": 21.193472,
+      "fixed": 20.902361,
+      "entropy": 21.221944,
+      "freeAll": 20.418333,
+      "freeLabel": 19.88,
+      "fee": 0.2275,
+      "probes": 0.758333,
+      "policyChanges": 0.259583
+    }
+  },
+  "byProfile": {
+    "xor": {
+      "cases": 300,
+      "states": 10300,
+      "paths": 7200,
+      "prior": 1678848,
+      "optimal": 1599232,
+      "greedy": 1678848,
+      "fixed": 1599232,
+      "entropy": 1678848,
+      "freeAll": 1548288,
+      "freeLabel": 1548288,
+      "fee": 29184,
+      "probes": 24320,
+      "policyChanges": 7360,
+      "strictPrior": 190,
+      "strictGreedy": 190,
+      "strictFixed": 0,
+      "strictEntropy": 190,
+      "zeroFirstComplement": 190,
+      "active": 190,
+      "monotonicChecks": 0,
+      "means": {
+        "prior": 21.86,
+        "optimal": 20.823333,
+        "greedy": 21.86,
+        "fixed": 20.823333,
+        "entropy": 21.86,
+        "freeAll": 20.16,
+        "freeLabel": 20.16,
+        "fee": 0.38,
+        "probes": 1.266667,
+        "policyChanges": 0.383333
+      }
+    },
+    "gate": {
+      "cases": 300,
+      "states": 10300,
+      "paths": 7200,
+      "prior": 1678848,
+      "optimal": 1604736,
+      "greedy": 1635264,
+      "fixed": 1622656,
+      "entropy": 1633920,
+      "freeAll": 1548288,
+      "freeLabel": 1548288,
+      "fee": 27520,
+      "probes": 23936,
+      "policyChanges": 7584,
+      "strictPrior": 206,
+      "strictGreedy": 154,
+      "strictFixed": 166,
+      "strictEntropy": 248,
+      "zeroFirstComplement": 52,
+      "active": 206,
+      "monotonicChecks": 0,
+      "means": {
+        "prior": 21.86,
+        "optimal": 20.895,
+        "greedy": 21.2925,
+        "fixed": 21.128333,
+        "entropy": 21.275,
+        "freeAll": 20.16,
+        "freeLabel": 20.16,
+        "fee": 0.358333,
+        "probes": 1.246667,
+        "policyChanges": 0.395
+      }
+    },
+    "noisy-xor": {
+      "cases": 300,
+      "states": 10300,
+      "paths": 14400,
+      "prior": 1678848,
+      "optimal": 1640896,
+      "greedy": 1678848,
+      "fixed": 1640896,
+      "entropy": 1678848,
+      "freeAll": 1607040,
+      "freeLabel": 1548288,
+      "fee": 17664,
+      "probes": 15104,
+      "policyChanges": 4736,
+      "strictPrior": 118,
+      "strictGreedy": 118,
+      "strictFixed": 0,
+      "strictEntropy": 118,
+      "zeroFirstComplement": 118,
+      "active": 118,
+      "monotonicChecks": 0,
+      "means": {
+        "prior": 21.86,
+        "optimal": 21.365833,
+        "greedy": 21.86,
+        "fixed": 21.365833,
+        "entropy": 21.86,
+        "freeAll": 20.925,
+        "freeLabel": 20.16,
+        "fee": 0.23,
+        "probes": 0.786667,
+        "policyChanges": 0.246667
+      }
+    },
+    "direct": {
+      "cases": 300,
+      "states": 10300,
+      "paths": 14400,
+      "prior": 1678848,
+      "optimal": 1623936,
+      "greedy": 1623936,
+      "fixed": 1623936,
+      "entropy": 1635840,
+      "freeAll": 1607040,
+      "freeLabel": 1548288,
+      "fee": 15744,
+      "probes": 10752,
+      "policyChanges": 6528,
+      "strictPrior": 168,
+      "strictGreedy": 0,
+      "strictFixed": 0,
+      "strictEntropy": 132,
+      "zeroFirstComplement": 0,
+      "active": 168,
+      "monotonicChecks": 0,
+      "means": {
+        "prior": 21.86,
+        "optimal": 21.145,
+        "greedy": 21.145,
+        "fixed": 21.145,
+        "entropy": 21.3,
+        "freeAll": 20.925,
+        "freeLabel": 20.16,
+        "fee": 0.205,
+        "probes": 0.56,
+        "policyChanges": 0.34
+      }
+    },
+    "rare": {
+      "cases": 300,
+      "states": 10300,
+      "paths": 7200,
+      "prior": 1493760,
+      "optimal": 1457920,
+      "greedy": 1470208,
+      "fixed": 1466240,
+      "entropy": 1472768,
+      "freeAll": 1419264,
+      "freeLabel": 1419264,
+      "fee": 14720,
+      "probes": 13248,
+      "policyChanges": 3696,
+      "strictPrior": 128,
+      "strictGreedy": 56,
+      "strictFixed": 116,
+      "strictEntropy": 158,
+      "zeroFirstComplement": 46,
+      "active": 128,
+      "monotonicChecks": 0,
+      "means": {
+        "prior": 19.45,
+        "optimal": 18.983333,
+        "greedy": 19.143333,
+        "fixed": 19.091667,
+        "entropy": 19.176667,
+        "freeAll": 18.48,
+        "freeLabel": 18.48,
+        "fee": 0.191667,
+        "probes": 0.69,
+        "policyChanges": 0.1925
+      }
+    },
+    "null": {
+      "cases": 300,
+      "states": 10300,
+      "paths": 14400,
+      "prior": 1678848,
+      "optimal": 1678848,
+      "greedy": 1678848,
+      "fixed": 1678848,
+      "entropy": 1678848,
+      "freeAll": 1678848,
+      "freeLabel": 1548288,
+      "fee": 0,
+      "probes": 0,
+      "policyChanges": 0,
+      "strictPrior": 0,
+      "strictGreedy": 0,
+      "strictFixed": 0,
+      "strictEntropy": 0,
+      "zeroFirstComplement": 0,
+      "active": 0,
+      "monotonicChecks": 0,
+      "means": {
+        "prior": 21.86,
+        "optimal": 21.86,
+        "greedy": 21.86,
+        "fixed": 21.86,
+        "entropy": 21.86,
+        "freeAll": 21.86,
+        "freeLabel": 20.16,
+        "fee": 0,
+        "probes": 0,
+        "policyChanges": 0
+      }
+    }
+  },
+  "bySplit": {
+    "train": {
+      "cases": 1728,
+      "states": 59328,
+      "paths": 62208,
+      "prior": 7974912,
+      "optimal": 7707712,
+      "greedy": 7861696,
+      "fixed": 7732992,
+      "entropy": 7874560,
+      "freeAll": 7516416,
+      "freeLabel": 7278336,
+      "fee": 97664,
+      "probes": 81088,
+      "policyChanges": 29552,
+      "strictPrior": 768,
+      "strictGreedy": 466,
+      "strictFixed": 252,
+      "strictEntropy": 786,
+      "zeroFirstComplement": 364,
+      "active": 768,
+      "monotonicChecks": 0,
+      "means": {
+        "prior": 18.027778,
+        "optimal": 17.423756,
+        "greedy": 17.771846,
+        "fixed": 17.480903,
+        "entropy": 17.800926,
+        "freeAll": 16.991319,
+        "freeLabel": 16.453125,
+        "fee": 0.220775,
+        "probes": 0.733218,
+        "policyChanges": 0.267216
+      }
+    },
+    "dev": {
+      "cases": 864,
+      "states": 29664,
+      "paths": 31104,
+      "prior": 4334208,
+      "optimal": 4200672,
+      "greedy": 4272064,
+      "fixed": 4213344,
+      "entropy": 4281856,
+      "freeAll": 4108800,
+      "freeLabel": 3987072,
+      "fee": 46464,
+      "probes": 38880,
+      "policyChanges": 14496,
+      "strictPrior": 364,
+      "strictGreedy": 212,
+      "strictFixed": 132,
+      "strictEntropy": 386,
+      "zeroFirstComplement": 166,
+      "active": 364,
+      "monotonicChecks": 0,
+      "means": {
+        "prior": 19.595486,
+        "optimal": 18.991753,
+        "greedy": 19.314525,
+        "fixed": 19.049045,
+        "entropy": 19.358796,
+        "freeAll": 18.576389,
+        "freeLabel": 18.026042,
+        "fee": 0.210069,
+        "probes": 0.703125,
+        "policyChanges": 0.262153
+      }
+    },
+    "test": {
+      "cases": 1800,
+      "states": 61800,
+      "paths": 64800,
+      "prior": 9888000,
+      "optimal": 9605568,
+      "greedy": 9765952,
+      "fixed": 9631808,
+      "entropy": 9779072,
+      "freeAll": 9408768,
+      "freeLabel": 9160704,
+      "fee": 104832,
+      "probes": 87360,
+      "policyChanges": 29904,
+      "strictPrior": 810,
+      "strictGreedy": 518,
+      "strictFixed": 282,
+      "strictEntropy": 846,
+      "zeroFirstComplement": 406,
+      "active": 810,
+      "monotonicChecks": 0,
+      "means": {
+        "prior": 21.458333,
+        "optimal": 20.845417,
+        "greedy": 21.193472,
+        "fixed": 20.902361,
+        "entropy": 21.221944,
+        "freeAll": 20.418333,
+        "freeLabel": 19.88,
+        "fee": 0.2275,
+        "probes": 0.758333,
+        "policyChanges": 0.259583
+      }
+    }
+  },
+  "witnesses": [
+    {
+      "frontier": {
+        "name": "checkpoint witness",
+        "B": 32,
+        "split": "test",
+        "frontier": [
+          [
+            18,
+            35
+          ],
+          [
+            25,
+            34
+          ],
+          [
+            32,
+            32
+          ]
+        ]
+      },
+      "profile": "xor",
+      "fees": [
+        1,
+        1,
+        1,
+        3
+      ],
+      "B": 4,
+      "worlds": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "obs": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "w": 8,
+          "obs": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "w": 8,
+          "obs": [
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "x": 3,
+          "y": 0,
+          "w": 8,
+          "obs": [
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "x": 4,
+          "y": 0,
+          "w": 8,
+          "obs": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "x": 5,
+          "y": 1,
+          "w": 8,
+          "obs": [
+            1,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "x": 6,
+          "y": 1,
+          "w": 8,
+          "obs": [
+            0,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "x": 7,
+          "y": 0,
+          "w": 8,
+          "obs": [
+            1,
+            1,
+            1,
+            0
+          ]
+        }
+      ],
+      "prior": 6784,
+      "optimal": 6528,
+      "greedy": 6784,
+      "fixed": 6528,
+      "entropy": 6784,
+      "freeAll": 6400,
+      "freeLabel": 6400,
+      "states": 41,
+      "greedyStates": 1,
+      "paths": 24,
+      "fee": 128,
+      "probes": 128,
+      "policyChanges": 32,
+      "peakSpend": 2,
+      "tree": {
+        "cost": 6528,
+        "probe": 0,
+        "left": {
+          "cost": 3232,
+          "probe": 1,
+          "left": {
+            "cost": 1152,
+            "policy": 0,
+            "probe": -1
+          },
+          "right": {
+            "cost": 2048,
+            "policy": 2,
+            "probe": -1
+          }
+        },
+        "right": {
+          "cost": 3232,
+          "probe": 1,
+          "left": {
+            "cost": 2048,
+            "policy": 2,
+            "probe": -1
+          },
+          "right": {
+            "cost": 1152,
+            "policy": 0,
+            "probe": -1
+          }
+        }
+      },
+      "greedyTree": {
+        "cost": 6784,
+        "policy": 0,
+        "probe": -1
+      },
+      "bundle": 3,
+      "first": [
+        {
+          "probe": 0,
+          "gross": 0,
+          "net": -64
+        },
+        {
+          "probe": 1,
+          "gross": 0,
+          "net": -64
+        },
+        {
+          "probe": 2,
+          "gross": 0,
+          "net": -64
+        },
+        {
+          "probe": 3,
+          "gross": 0,
+          "net": -192
+        }
+      ]
+    },
+    {
+      "frontier": {
+        "name": "checkpoint witness",
+        "B": 32,
+        "split": "test",
+        "frontier": [
+          [
+            18,
+            35
+          ],
+          [
+            25,
+            34
+          ],
+          [
+            32,
+            32
+          ]
+        ]
+      },
+      "profile": "gate",
+      "fees": [
+        1,
+        1,
+        1,
+        3
+      ],
+      "B": 4,
+      "worlds": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "obs": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "w": 8,
+          "obs": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "w": 8,
+          "obs": [
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "x": 3,
+          "y": 0,
+          "w": 8,
+          "obs": [
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "x": 4,
+          "y": 0,
+          "w": 8,
+          "obs": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "x": 5,
+          "y": 1,
+          "w": 8,
+          "obs": [
+            1,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "x": 6,
+          "y": 1,
+          "w": 8,
+          "obs": [
+            0,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "x": 7,
+          "y": 1,
+          "w": 8,
+          "obs": [
+            1,
+            1,
+            1,
+            0
+          ]
+        }
+      ],
+      "prior": 6784,
+      "optimal": 6528,
+      "greedy": 6784,
+      "fixed": 6592,
+      "entropy": 6560,
+      "freeAll": 6400,
+      "freeLabel": 6400,
+      "states": 41,
+      "greedyStates": 1,
+      "paths": 24,
+      "fee": 128,
+      "probes": 128,
+      "policyChanges": 32,
+      "peakSpend": 2,
+      "tree": {
+        "cost": 6528,
+        "probe": 0,
+        "left": {
+          "cost": 3232,
+          "probe": 1,
+          "left": {
+            "cost": 1152,
+            "policy": 0,
+            "probe": -1
+          },
+          "right": {
+            "cost": 2048,
+            "policy": 2,
+            "probe": -1
+          }
+        },
+        "right": {
+          "cost": 3232,
+          "probe": 2,
+          "left": {
+            "cost": 1152,
+            "policy": 0,
+            "probe": -1
+          },
+          "right": {
+            "cost": 2048,
+            "policy": 2,
+            "probe": -1
+          }
+        }
+      },
+      "greedyTree": {
+        "cost": 6784,
+        "policy": 0,
+        "probe": -1
+      },
+      "bundle": 7,
+      "first": [
+        {
+          "probe": 0,
+          "gross": 0,
+          "net": -64
+        },
+        {
+          "probe": 1,
+          "gross": 0,
+          "net": -64
+        },
+        {
+          "probe": 2,
+          "gross": 0,
+          "net": -64
+        },
+        {
+          "probe": 3,
+          "gross": 0,
+          "net": -192
+        }
+      ]
+    },
+    {
+      "frontier": {
+        "name": "checkpoint witness",
+        "B": 32,
+        "split": "test",
+        "frontier": [
+          [
+            18,
+            35
+          ],
+          [
+            25,
+            34
+          ],
+          [
+            32,
+            32
+          ]
+        ]
+      },
+      "profile": "null",
+      "fees": [
+        1,
+        1,
+        1,
+        3
+      ],
+      "B": 4,
+      "worlds": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "obs": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "w": 4,
+          "obs": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "w": 4,
+          "obs": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "w": 4,
+          "obs": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "w": 4,
+          "obs": [
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "w": 4,
+          "obs": [
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "x": 3,
+          "y": 0,
+          "w": 4,
+          "obs": [
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "x": 3,
+          "y": 1,
+          "w": 4,
+          "obs": [
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "x": 4,
+          "y": 0,
+          "w": 4,
+          "obs": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "x": 4,
+          "y": 1,
+          "w": 4,
+          "obs": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "x": 5,
+          "y": 0,
+          "w": 4,
+          "obs": [
+            1,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "x": 5,
+          "y": 1,
+          "w": 4,
+          "obs": [
+            1,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "x": 6,
+          "y": 0,
+          "w": 4,
+          "obs": [
+            0,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "x": 6,
+          "y": 1,
+          "w": 4,
+          "obs": [
+            0,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "x": 7,
+          "y": 0,
+          "w": 4,
+          "obs": [
+            1,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "x": 7,
+          "y": 1,
+          "w": 4,
+          "obs": [
+            1,
+            1,
+            1,
+            0
+          ]
+        }
+      ],
+      "prior": 6784,
+      "optimal": 6784,
+      "greedy": 6784,
+      "fixed": 6784,
+      "entropy": 6784,
+      "freeAll": 6784,
+      "freeLabel": 6400,
+      "states": 41,
+      "greedyStates": 1,
+      "paths": 48,
+      "fee": 0,
+      "probes": 0,
+      "policyChanges": 0,
+      "peakSpend": 0,
+      "tree": {
+        "cost": 6784,
+        "policy": 0,
+        "probe": -1
+      },
+      "greedyTree": {
+        "cost": 6784,
+        "policy": 0,
+        "probe": -1
+      },
+      "bundle": 0,
+      "first": [
+        {
+          "probe": 0,
+          "gross": 0,
+          "net": -64
+        },
+        {
+          "probe": 1,
+          "gross": 0,
+          "net": -64
+        },
+        {
+          "probe": 2,
+          "gross": 0,
+          "net": -64
+        },
+        {
+          "probe": 3,
+          "gross": 0,
+          "net": -192
+        }
+      ]
+    }
+  ],
+  "adaptiveExamples": [
+    {
+      "name": "checkpoint witness",
+      "memory": 32,
+      "profile": "gate",
+      "fees": [
+        1,
+        1,
+        1,
+        3
+      ],
+      "B": 2,
+      "prior": 6784,
+      "optimal": 6528,
+      "fixed": 6720,
+      "greedy": 6784,
+      "tree": {
+        "cost": 6528,
+        "probe": 0,
+        "left": {
+          "cost": 3232,
+          "probe": 1,
+          "left": {
+            "cost": 1152,
+            "policy": 0,
+            "probe": -1
+          },
+          "right": {
+            "cost": 2048,
+            "policy": 2,
+            "probe": -1
+          }
+        },
+        "right": {
+          "cost": 3232,
+          "probe": 2,
+          "left": {
+            "cost": 1152,
+            "policy": 0,
+            "probe": -1
+          },
+          "right": {
+            "cost": 2048,
+            "policy": 2,
+            "probe": -1
+          }
+        }
+      }
+    },
+    {
+      "name": "checkpoint witness",
+      "memory": 32,
+      "profile": "gate",
+      "fees": [
+        1,
+        1,
+        1,
+        3
+      ],
+      "B": 4,
+      "prior": 6784,
+      "optimal": 6528,
+      "fixed": 6592,
+      "greedy": 6784,
+      "tree": {
+        "cost": 6528,
+        "probe": 0,
+        "left": {
+          "cost": 3232,
+          "probe": 1,
+          "left": {
+            "cost": 1152,
+            "policy": 0,
+            "probe": -1
+          },
+          "right": {
+            "cost": 2048,
+            "policy": 2,
+            "probe": -1
+          }
+        },
+        "right": {
+          "cost": 3232,
+          "probe": 2,
+          "left": {
+            "cost": 1152,
+            "policy": 0,
+            "probe": -1
+          },
+          "right": {
+            "cost": 2048,
+            "policy": 2,
+            "probe": -1
+          }
+        }
+      }
+    },
+    {
+      "name": "checkpoint witness",
+      "memory": 32,
+      "profile": "gate",
+      "fees": [
+        1,
+        1,
+        1,
+        3
+      ],
+      "B": 8,
+      "prior": 6784,
+      "optimal": 6528,
+      "fixed": 6592,
+      "greedy": 6784,
+      "tree": {
+        "cost": 6528,
+        "probe": 0,
+        "left": {
+          "cost": 3232,
+          "probe": 1,
+          "left": {
+            "cost": 1152,
+            "policy": 0,
+            "probe": -1
+          },
+          "right": {
+            "cost": 2048,
+            "policy": 2,
+            "probe": -1
+          }
+        },
+        "right": {
+          "cost": 3232,
+          "probe": 2,
+          "left": {
+            "cost": 1152,
+            "policy": 0,
+            "probe": -1
+          },
+          "right": {
+            "cost": 2048,
+            "policy": 2,
+            "probe": -1
+          }
+        }
+      }
+    },
+    {
+      "name": "checkpoint witness",
+      "memory": 32,
+      "profile": "gate",
+      "fees": [
+        2,
+        1,
+        3,
+        2
+      ],
+      "B": 4,
+      "prior": 6784,
+      "optimal": 6720,
+      "fixed": 6784,
+      "greedy": 6784,
+      "tree": {
+        "cost": 6720,
+        "probe": 1,
+        "left": {
+          "cost": 2848,
+          "policy": 0,
+          "probe": -1
+        },
+        "right": {
+          "cost": 3808,
+          "probe": 0,
+          "left": {
+            "cost": 2048,
+            "policy": 2,
+            "probe": -1
+          },
+          "right": {
+            "cost": 1696,
+            "policy": 0,
+            "probe": -1
+          }
+        }
+      }
+    },
+    {
+      "name": "checkpoint witness",
+      "memory": 32,
+      "profile": "gate",
+      "fees": [
+        2,
+        1,
+        3,
+        2
+      ],
+      "B": 8,
+      "prior": 6784,
+      "optimal": 6656,
+      "fixed": 6720,
+      "greedy": 6784,
+      "tree": {
+        "cost": 6656,
+        "probe": 0,
+        "left": {
+          "cost": 3232,
+          "probe": 1,
+          "left": {
+            "cost": 1152,
+            "policy": 0,
+            "probe": -1
+          },
+          "right": {
+            "cost": 2048,
+            "policy": 2,
+            "probe": -1
+          }
+        },
+        "right": {
+          "cost": 3296,
+          "probe": 1,
+          "left": {
+            "cost": 1632,
+            "probe": 3,
+            "left": {
+              "cost": 576,
+              "policy": 0,
+              "probe": -1
+            },
+            "right": {
+              "cost": 1024,
+              "policy": 2,
+              "probe": -1
+            }
+          },
+          "right": {
+            "cost": 1632,
+            "probe": 3,
+            "left": {
+              "cost": 1024,
+              "policy": 2,
+              "probe": -1
+            },
+            "right": {
+              "cost": 576,
+              "policy": 0,
+              "probe": -1
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "checkpoint witness",
+      "memory": 48,
+      "profile": "gate",
+      "fees": [
+        1,
+        1,
+        1,
+        3
+      ],
+      "B": 2,
+      "prior": 6784,
+      "optimal": 6528,
+      "fixed": 6720,
+      "greedy": 6784,
+      "tree": {
+        "cost": 6528,
+        "probe": 0,
+        "left": {
+          "cost": 3232,
+          "probe": 1,
+          "left": {
+            "cost": 1152,
+            "policy": 0,
+            "probe": -1
+          },
+          "right": {
+            "cost": 2048,
+            "policy": 2,
+            "probe": -1
+          }
+        },
+        "right": {
+          "cost": 3232,
+          "probe": 2,
+          "left": {
+            "cost": 1152,
+            "policy": 0,
+            "probe": -1
+          },
+          "right": {
+            "cost": 2048,
+            "policy": 2,
+            "probe": -1
+          }
+        }
+      }
+    },
+    {
+      "name": "checkpoint witness",
+      "memory": 48,
+      "profile": "gate",
+      "fees": [
+        1,
+        1,
+        1,
+        3
+      ],
+      "B": 4,
+      "prior": 6784,
+      "optimal": 6528,
+      "fixed": 6592,
+      "greedy": 6784,
+      "tree": {
+        "cost": 6528,
+        "probe": 0,
+        "left": {
+          "cost": 3232,
+          "probe": 1,
+          "left": {
+            "cost": 1152,
+            "policy": 0,
+            "probe": -1
+          },
+          "right": {
+            "cost": 2048,
+            "policy": 2,
+            "probe": -1
+          }
+        },
+        "right": {
+          "cost": 3232,
+          "probe": 2,
+          "left": {
+            "cost": 1152,
+            "policy": 0,
+            "probe": -1
+          },
+          "right": {
+            "cost": 2048,
+            "policy": 2,
+            "probe": -1
+          }
+        }
+      }
+    },
+    {
+      "name": "checkpoint witness",
+      "memory": 48,
+      "profile": "gate",
+      "fees": [
+        1,
+        1,
+        1,
+        3
+      ],
+      "B": 8,
+      "prior": 6784,
+      "optimal": 6528,
+      "fixed": 6592,
+      "greedy": 6784,
+      "tree": {
+        "cost": 6528,
+        "probe": 0,
+        "left": {
+          "cost": 3232,
+          "probe": 1,
+          "left": {
+            "cost": 1152,
+            "policy": 0,
+            "probe": -1
+          },
+          "right": {
+            "cost": 2048,
+            "policy": 2,
+            "probe": -1
+          }
+        },
+        "right": {
+          "cost": 3232,
+          "probe": 2,
+          "left": {
+            "cost": 1152,
+            "policy": 0,
+            "probe": -1
+          },
+          "right": {
+            "cost": 2048,
+            "policy": 2,
+            "probe": -1
+          }
+        }
+      }
+    }
+  ],
+  "contract": {
+    "profiles": [
+      "xor",
+      "gate",
+      "noisy-xor",
+      "direct",
+      "rare",
+      "null"
+    ],
+    "tariffs": [
+      [
+        1,
+        1,
+        1,
+        3
+      ],
+      [
+        2,
+        1,
+        3,
+        2
+      ]
+    ],
+    "budgets": [
+      2,
+      4,
+      8
+    ],
+    "sourceRows": 122,
+    "mass": 64,
+    "costScale": 256
+  }
+}
