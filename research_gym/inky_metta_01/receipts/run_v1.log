@@ -1,0 +1,25 @@
+﻿== bench base
+wsl.exe : /mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/ink_fp_audit_03/adapte
+r_pilot.py:88: FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, 
+to get the SamplingClient first
+At line:1 char:584
++ ... R_API_KEY'; wsl.exe -e systemd-run --user --scope --quiet -p MemoryMa ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (/mnt/c/Users/pa...ingClient first:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  if sc.get_base_model() != MODEL:
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/inky_metta_01/train_metta.py:68:
+ FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get the 
+SamplingClient first
+  res = sc.sample(prompt=p, num_samples=n, sampling_params=self.nat.types.SamplingParams(
+{"checkpoint": "base", "correct": 46, "n": 48, "by_family": {"define": "14/16", "eval": "16/16", "query": "16/16"}, "completion_tokens": 27390, "requests": 48}
+== train
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/ink_fp_audit_03/adapter_pilot.py
+:88: FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get 
+the SamplingClient first
+  if sc.get_base_model() != MODEL:
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/inky_metta_01/train_metta.py:68:
+ FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get the 
+SamplingClient first
+  res = sc.sample(prompt=p, num_samples=n, sampling_params=self.nat.types.SamplingParams(

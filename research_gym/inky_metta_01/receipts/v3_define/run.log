@@ -1,0 +1,359 @@
+﻿== train-sft targeted define
+wsl.exe : /mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/ink_fp_audit_03/adapte
+r_pilot.py:83: FutureWarning: Reading `.sample` from the future returned by a client-creation method is deprecated and 
+will stop working in a future tinker SDK version. Call .result() on the future, or await it, to get the client first.
+At line:1 char:716
++ ... R_API_KEY'; wsl.exe -e systemd-run --user --scope --quiet -p MemoryMa ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (/mnt/c/Users/pa...e client first.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  return x.result() if hasattr(x, "result") and not hasattr(x, "sample") and not hasattr(x, "forward_backward") else x
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/ink_fp_audit_03/adapter_pilot.py
+:95: FutureWarning: Using the future as the TrainingClient is deprecated; call .result() on it, or await it, to get 
+the TrainingClient first
+  if tc.get_info().model_data.model_name != MODEL:
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/inky_metta_01/train_metta.py:232
+: FutureWarning: Using the future as the TrainingClient is deprecated; call .result() on it, or await it, to get the 
+TrainingClient first
+  fb = tc.forward_backward(datums, "cross_entropy", None).result()
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:0 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:0 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:0 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:0 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:0 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:0 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:0 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:0 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:0 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:0 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:0 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:0 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:0 is paused. Reason: concurrent training clients rate limit 
+hit.
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/inky_metta_01/train_metta.py:233
+: FutureWarning: Using the future as the TrainingClient is deprecated; call .result() on it, or await it, to get the 
+TrainingClient first
+  tc.optim_step(T.AdamParams(learning_rate=lr)).result()
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/inky_metta_01/train_metta.py:239
+: FutureWarning: Using the future as the TrainingClient is deprecated; call .result() on it, or await it, to get the 
+TrainingClient first
+  st, sw = tc.save_state(tag).result(), tc.save_weights_for_sampler(tag + "-s").result()
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/ink_fp_audit_03/adapter_pilot.py
+:88: FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get 
+the SamplingClient first
+  if sc.get_base_model() != MODEL:
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/inky_metta_01/train_metta.py:69:
+ FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get the 
+SamplingClient first
+  res = sc.sample(prompt=p, num_samples=n, sampling_params=self.nat.types.SamplingParams(
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/ink_fp_audit_03/adapter_pilot.py
+:83: FutureWarning: Reading `.sample` from the future returned by a client-creation method is deprecated and will stop 
+working in a future tinker SDK version. Call .result() on the future, or await it, to get the client first.
+  return x.result() if hasattr(x, "result") and not hasattr(x, "sample") and not hasattr(x, "forward_backward") else x
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/ink_fp_audit_03/adapter_pilot.py
+:95: FutureWarning: Using the future as the TrainingClient is deprecated; call .result() on it, or await it, to get 
+the TrainingClient first
+  if tc.get_info().model_data.model_name != MODEL:
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/inky_metta_01/train_metta.py:232
+: FutureWarning: Using the future as the TrainingClient is deprecated; call .result() on it, or await it, to get the 
+TrainingClient first
+  fb = tc.forward_backward(datums, "cross_entropy", None).result()
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:1 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:1 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:1 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:1 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:1 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:1 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:1 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:1 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:1 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:1 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:1 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:1 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:1 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:1 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:1 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:1 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:1 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:1 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:1 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:1 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:1 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:1 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:1 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:1 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:1 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:1 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:1 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:1 is paused. Reason: concurrent training clients rate limit 
+hit.
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/inky_metta_01/train_metta.py:233
+: FutureWarning: Using the future as the TrainingClient is deprecated; call .result() on it, or await it, to get the 
+TrainingClient first
+  tc.optim_step(T.AdamParams(learning_rate=lr)).result()
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/inky_metta_01/train_metta.py:239
+: FutureWarning: Using the future as the TrainingClient is deprecated; call .result() on it, or await it, to get the 
+TrainingClient first
+  st, sw = tc.save_state(tag).result(), tc.save_weights_for_sampler(tag + "-s").result()
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/ink_fp_audit_03/adapter_pilot.py
+:88: FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get 
+the SamplingClient first
+  if sc.get_base_model() != MODEL:
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/inky_metta_01/train_metta.py:69:
+ FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get the 
+SamplingClient first
+  res = sc.sample(prompt=p, num_samples=n, sampling_params=self.nat.types.SamplingParams(
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/ink_fp_audit_03/adapter_pilot.py
+:83: FutureWarning: Reading `.sample` from the future returned by a client-creation method is deprecated and will stop 
+working in a future tinker SDK version. Call .result() on the future, or await it, to get the client first.
+  return x.result() if hasattr(x, "result") and not hasattr(x, "sample") and not hasattr(x, "forward_backward") else x
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/ink_fp_audit_03/adapter_pilot.py
+:95: FutureWarning: Using the future as the TrainingClient is deprecated; call .result() on it, or await it, to get 
+the TrainingClient first
+  if tc.get_info().model_data.model_name != MODEL:
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/inky_metta_01/train_metta.py:232
+: FutureWarning: Using the future as the TrainingClient is deprecated; call .result() on it, or await it, to get the 
+TrainingClient first
+  fb = tc.forward_backward(datums, "cross_entropy", None).result()
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:2 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:2 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:2 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:2 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:2 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:2 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:2 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:2 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:2 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:2 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:2 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:2 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:2 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:2 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:2 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:2 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:2 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:2 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:2 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:2 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:2 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:2 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:2 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:2 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:2 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:2 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:2 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:2 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:2 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:2 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:2 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:2 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:2 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:2 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:2 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:2 is paused. Reason: concurrent training clients rate limit 
+hit.
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/inky_metta_01/train_metta.py:233
+: FutureWarning: Using the future as the TrainingClient is deprecated; call .result() on it, or await it, to get the 
+TrainingClient first
+  tc.optim_step(T.AdamParams(learning_rate=lr)).result()
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/inky_metta_01/train_metta.py:239
+: FutureWarning: Using the future as the TrainingClient is deprecated; call .result() on it, or await it, to get the 
+TrainingClient first
+  st, sw = tc.save_state(tag).result(), tc.save_weights_for_sampler(tag + "-s").result()
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/ink_fp_audit_03/adapter_pilot.py
+:88: FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get 
+the SamplingClient first
+  if sc.get_base_model() != MODEL:
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/inky_metta_01/train_metta.py:69:
+ FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get the 
+SamplingClient first
+  res = sc.sample(prompt=p, num_samples=n, sampling_params=self.nat.types.SamplingParams(
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/ink_fp_audit_03/adapter_pilot.py
+:83: FutureWarning: Reading `.sample` from the future returned by a client-creation method is deprecated and will stop 
+working in a future tinker SDK version. Call .result() on the future, or await it, to get the client first.
+  return x.result() if hasattr(x, "result") and not hasattr(x, "sample") and not hasattr(x, "forward_backward") else x
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/ink_fp_audit_03/adapter_pilot.py
+:95: FutureWarning: Using the future as the TrainingClient is deprecated; call .result() on it, or await it, to get 
+the TrainingClient first
+  if tc.get_info().model_data.model_name != MODEL:
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/inky_metta_01/train_metta.py:232
+: FutureWarning: Using the future as the TrainingClient is deprecated; call .result() on it, or await it, to get the 
+TrainingClient first
+  fb = tc.forward_backward(datums, "cross_entropy", None).result()
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:3 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:3 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:3 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:3 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:3 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:3 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:3 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:3 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:3 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:3 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:3 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:3 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:3 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:3 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:3 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:3 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:3 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:3 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:3 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:3 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:3 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:3 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:3 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:3 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:3 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:3 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:3 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:3 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:3 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:3 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:3 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:3 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:3 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:3 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:3 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:3 is paused. Reason: concurrent training clients rate limit 
+hit.
+Training for 1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:3 is paused. Reason: concurrent training clients rate limit 
+hit.
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/inky_metta_01/train_metta.py:233
+: FutureWarning: Using the future as the TrainingClient is deprecated; call .result() on it, or await it, to get the 
+TrainingClient first
+  tc.optim_step(T.AdamParams(learning_rate=lr)).result()
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/inky_metta_01/train_metta.py:239
+: FutureWarning: Using the future as the TrainingClient is deprecated; call .result() on it, or await it, to get the 
+TrainingClient first
+  st, sw = tc.save_state(tag).result(), tc.save_weights_for_sampler(tag + "-s").result()
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/ink_fp_audit_03/adapter_pilot.py
+:88: FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get 
+the SamplingClient first
+  if sc.get_base_model() != MODEL:
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/inky_metta_01/train_metta.py:69:
+ FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get the 
+SamplingClient first
+  res = sc.sample(prompt=p, num_samples=n, sampling_params=self.nat.types.SamplingParams(
+{"head": "inky-metta-sft-g3-1795903198", "head_paths": {"state_path": "tinker://1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:3/weights/inky-metta-sft-g3-1795903198", "sampler_path": "tinker://1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:3/sampler_weights/inky-metta-sft-g3-1795903198-s"}, "replay_mismatches": 0, "usage": {"requests": 120, "sample_tokens": 221883}}
+== bench head tinker://1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:3/sampler_weights/inky-metta-sft-g3-1795903198-s
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/ink_fp_audit_03/adapter_pilot.py
+:88: FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get 
+the SamplingClient first
+  if sc.get_base_model() != MODEL:
+/mnt/c/Users/patri/OneDrive/Documents/GitHub/LoopedTransformers-inkymetta/research_gym/inky_metta_01/train_metta.py:69:
+ FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get the 
+SamplingClient first
+  res = sc.sample(prompt=p, num_samples=n, sampling_params=self.nat.types.SamplingParams(
+{"checkpoint": "tinker://1fbe6b41-dc55-557d-b5af-99ae1f44d4de:train:3/sampler_weights/inky-metta-sft-g3-1795903198-s", "correct": 32, "n": 48, "by_family": {"define2": "3/12", "eval2": "11/12", "repair": "12/12", "sw_sim": "6/12"}, "completion_tokens": 93613, "requests": 48}
+== done

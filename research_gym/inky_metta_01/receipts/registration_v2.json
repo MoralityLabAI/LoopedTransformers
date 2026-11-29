@@ -1,0 +1,40 @@
+{
+  "schema": "inky-metta-02.registration.v1",
+  "supersedes": "registration.json (v1): vanilla Inky scored 46/48 on v1 held-out, leaving at most 2 tasks of headroom; both misses were clamp tasks whose shown examples did not identify the bounds. v1 training was stopped during its first generation and is not used.",
+  "tasks": {
+    "train": "faa8357ebe5afe7187b1729a1f05ca3a9611cd7f987e9c91ddc5a1676b5177a0",
+    "dev": "383fc89da7c683d514ccc4cdc6477be20f29b081a6835a7eb87b729b027d71c7",
+    "heldout": "9b9d0f38dac7163108320d2d1a369e1cfe6160e35c5e7ad389a8eb955cf4f7a0"
+  },
+  "task_source": "MoralityLabAI/metta-storyworld@research/inky-metta-01:metta-storyworld/research/inky_metta_gym/tasks2_20261128",
+  "families": [
+    "sw_sim (this repo's storyworld engine, simulated)",
+    "eval2",
+    "define2",
+    "repair"
+  ],
+  "model": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
+  "procedure": [
+    "bench base on heldout (greedy, effort 0.2, cap 4096)",
+    "train cost-sensitive GSPO on train with frozen audit-02 acceptance on dev, at most 4 generations",
+    "bench the accepted head on the same heldout tasks"
+  ],
+  "heldout_used_for": "final comparison only",
+  "primary_endpoint": "heldout verified correct, accepted head vs base, paired exact McNemar (one-sided)",
+  "secondary": [
+    "per-family verified correct",
+    "completion tokens and successes per 1k tokens"
+  ],
+  "recipe": {
+    "effort": 0.2,
+    "cap": 4096,
+    "lr": 5e-05,
+    "lam": 0.5,
+    "rank": 8,
+    "problems_per_generation": 8,
+    "samples_per_problem": 4,
+    "group_sampling": "unseeded",
+    "loss": "gspo"
+  },
+  "utc_registered": "2026-11-28T14:00:25Z"
+}

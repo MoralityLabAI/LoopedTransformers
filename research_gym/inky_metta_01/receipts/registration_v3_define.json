@@ -1,0 +1,19 @@
+{
+  "schema": "inky-metta-03.registration_define.v1",
+  "adds_comparison_to": [
+    "registration_v2.json",
+    "registration_v2_sft.json"
+  ],
+  "arm": "SFT_define_targeted: cross_entropy on Hyperon-verified demonstrations; per step 24 from tasks_define_train.jsonl (160 demos: fresh instances of the 4 held-out define2 specs plus 6 other list functions) and 8 rehearsal demos from the other v2 train families; define demos prefixed with a fixed template sentence on head pattern matching; 4 AdamW steps per generation at 1e-4; LoRA rank 8; effort 0.2; frozen audit-02 acceptance on dev; at most 4 generations",
+  "demos_sha256": "801edab8de77a6220ea6a179205f0c4615e729e84c055ca95a1a3721b44dd890",
+  "heldout_sha256": "9b9d0f38dac7163108320d2d1a369e1cfe6160e35c5e7ad389a8eb955cf4f7a0",
+  "prompt": "unchanged from registration_v2.json (vanilla baseline stays valid)",
+  "primary_endpoint": "heldout define2 verified correct (12 tasks), accepted head vs vanilla, paired one-sided exact McNemar; Bonferroni over 3 registered arms",
+  "secondary": [
+    "all 48 heldout tasks (regression check)",
+    "per-family",
+    "completion tokens"
+  ],
+  "heldout_note": "the same 48 heldout tasks also scored the two earlier registered arms; they were never used for training, acceptance or checkpoint choice",
+  "utc_registered": "2026-11-28T18:22:19Z"
+}
