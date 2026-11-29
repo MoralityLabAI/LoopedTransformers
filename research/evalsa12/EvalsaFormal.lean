@@ -44,10 +44,10 @@ variable {V W : Type*} [AddCommGroup V] [Module F V]
 /-- A chosen basis gives a coordinate encoder and inverse, including a child
     embedded linearly into the parent's contribution space. -/
 theorem basis_transfer {w k : Nat}
-    (P : Basis (Fin w) F V) (C : Basis (Fin k) F W)
+    (P : V ≃ₗ[F] Bits w) (C : W ≃ₗ[F] Bits k)
     (incl : W →ₗ[F] V) (a : Bits k) :
-    P.equivFun.symm (P.equivFun (incl (C.equivFun.symm a))) =
-      incl (C.equivFun.symm a) := by
+    P.symm (P (incl (C.symm a))) =
+      incl (C.symm a) := by
   simp
 end BasisTransfer
 
@@ -137,19 +137,19 @@ theorem cut_width {r m : Nat} (B : Decoder r V)
 
 /-- The independent-coordinate cut bound is attained by transmitting the
     basis coordinates, without any assumption of linearity on competitors. -/
-theorem basis_optimal {r m : Nat} (B : Basis (Fin r) F V)
+theorem basis_optimal {r m : Nat} (B : V ≃ₗ[F] Bits r)
     (encode : V → Bits m) (decode : Bits m → V)
     (correct : ∀ x, decode (encode x) = x) : r ≤ m := by
-  let D : Decoder r V := B.equivFun.symm.toLinearMap
-  apply cut_width D B.equivFun.symm.injective
+  let D : Decoder r V := B.symm.toLinearMap
+  apply cut_width D B.symm.injective
     (fun x => encode (D x)) decode
   intro x
   exact correct (D x)
 
-theorem basis_achievable {r : Nat} (B : Basis (Fin r) F V) :
+theorem basis_achievable {r : Nat} (B : V ≃ₗ[F] Bits r) :
     ∃ (encode : V → Bits r) (decode : Bits r → V),
       ∀ x, decode (encode x) = x :=
-  ⟨B.equivFun, B.equivFun.symm, fun x => B.equivFun.symm_apply_apply x⟩
+  ⟨B, B.symm, fun x => B.symm_apply_apply x⟩
 end Cut
 
 end EVALSA12
