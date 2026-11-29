@@ -16,18 +16,18 @@ theorem edge_factor {V : Type*} [AddCommMonoid V] [Module F V]
 
 /-- An arbitrary topologically numbered DAG, with heterogeneous compressed
     widths. Raw registers here share an ambient module V. Every declared
-    predecessor is earlier, and every compressed edge has a local factorization.
+    predecessor is earlier, and every compressed edge has a injection factorization.
     The abstract proof does not assume disjoint ancestry. -/
 theorem dag_correct {V : Type*} [AddCommMonoid V] [Module F V]
     (w : Nat → Nat) (pred : Nat → Finset Nat)
-    (local : Nat → V) (A : Nat → Nat → V →ₗ[F] V)
+    (injection : Nat → V) (A : Nat → Nat → V →ₗ[F] V)
     (D : (i : Nat) → V →ₗ[F] Bits (w i))
     (K : (i j : Nat) → Bits (w j) →ₗ[F] Bits (w i))
     (raw : Nat → V) (q : (i : Nat) → Bits (w i))
     (topo : ∀ i j, j ∈ pred i → j < i)
     (compat : ∀ i j, j ∈ pred i → ∀ x, K i j (D j x) = D i (A i j x))
-    (hr : ∀ i, raw i = local i + ∑ j ∈ pred i, A i j (raw j))
-    (hq : ∀ i, q i = D i (local i) + ∑ j ∈ pred i, K i j (q j))
+    (hr : ∀ i, raw i = injection i + ∑ j ∈ pred i, A i j (raw j))
+    (hq : ∀ i, q i = D i (injection i) + ∑ j ∈ pred i, K i j (q j))
     (i : Nat) : q i = D i (raw i) := by
   induction i using Nat.strong_induction_on with
   | _ i ih =>
