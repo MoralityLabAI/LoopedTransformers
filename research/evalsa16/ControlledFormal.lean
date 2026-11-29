@@ -36,11 +36,11 @@ theorem code_transition_well_defined {S L Y Z : Type*}
     (step : L → S → S) (obs : S → Y) (code : S → Z)
     (domain : S → Prop)
     (closed : ∀ x, domain x → ∀ a, domain (step a x))
-    (exact : ∀ x y, domain x → domain y → (code x = code y ↔ ObsEq step obs x y))
+    (codeExact : ∀ x y, domain x → domain y → (code x = code y ↔ ObsEq step obs x y))
     {x y : S} (hx : domain x) (hy : domain y) (same : code x = code y) (a : L) :
     code (step a x) = code (step a y) := by
-  apply (exact (step a x) (step a y) (closed x hx a) (closed y hy a)).mpr
-  exact obsEq_step step obs ((exact x y hx hy).mp same) a
+  apply (codeExact (step a x) (step a y) (closed x hx a) (closed y hy a)).mpr
+  exact obsEq_step step obs ((codeExact x y hx hy).mp same) a
 
 /-- Conversely, every exact commuting code preserves all finite suffixes. -/
 theorem code_replay {S L Y Z : Type*} (step : L → S → S) (obs : S → Y)
