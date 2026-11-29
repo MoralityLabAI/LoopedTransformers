@@ -1,0 +1,1081 @@
+{
+  "exhaustive": {
+    "systems": 16384,
+    "fullTransitionChecks": 262144,
+    "tableChecks": 227584,
+    "affineChecks": 171520,
+    "horizonChecks": 98304,
+    "rankChecks": 25600,
+    "strictFiniteVsAffine": 0,
+    "strictAffineVsFull": 2208,
+    "shockAddsBits": 10944,
+    "shockAddsRank": 10944,
+    "nonAffineReach": 960,
+    "maxRounds": 1,
+    "finiteBits": 18720,
+    "affineBits": 18720,
+    "fullBits": 21504,
+    "ordinaryBits": 0,
+    "tableBits": 312520
+  },
+  "generated": {
+    "systems": 192,
+    "horizonChecks": 1056,
+    "tableChecks": 44424,
+    "affineChecks": 44000,
+    "fullTransitionChecks": 45088,
+    "finiteBits": 830,
+    "affineBits": 830,
+    "fullBits": 832,
+    "ordinaryBits": 271,
+    "tableBits": 242237,
+    "nonAffineReach": 17,
+    "strictFiniteVsAffine": 0,
+    "strictAffineVsFull": 2,
+    "shockAddsBits": 129,
+    "maxRounds": 3,
+    "witnesses": []
+  },
+  "controls": [
+    {
+      "name": "nonlinear-code separation",
+      "g": {
+        "n": 4,
+        "seeds": [
+          0
+        ],
+        "C": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "actions": [
+          {
+            "A": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "B": [
+              0,
+              0,
+              1,
+              0
+            ],
+            "k": 1
+          },
+          {
+            "A": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "B": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "k": 1
+          },
+          {
+            "A": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "B": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "k": 1
+          },
+          {
+            "A": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "B": [
+              0,
+              1,
+              1,
+              1
+            ],
+            "k": 1
+          },
+          {
+            "A": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "B": [
+              1,
+              0,
+              1,
+              1
+            ],
+            "k": 1
+          }
+        ]
+      },
+      "summary": {
+        "reach": 6,
+        "ordinaryReach": 1,
+        "classes": 6,
+        "ordinaryClasses": 1,
+        "finiteBits": 3,
+        "ordinaryBits": 0,
+        "affineBits": 4,
+        "ordinaryAffineBits": 0,
+        "fullBits": 4,
+        "rawAffineRank": 4,
+        "rounds": 0,
+        "horizonChecks": 8,
+        "fullTransitionChecks": 160,
+        "tableChecks": 60,
+        "affineChecks": 160,
+        "rankChecks": 1,
+        "tableBits": 204
+      },
+      "R": [
+        0,
+        4,
+        8,
+        13,
+        14,
+        15
+      ],
+      "R0": [
+        0
+      ],
+      "M": {
+        "width": 4,
+        "O": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "out": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "actions": [
+          {
+            "T": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "J": [
+              0,
+              0,
+              1,
+              0
+            ],
+            "k": 1
+          },
+          {
+            "T": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "J": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "k": 1
+          },
+          {
+            "T": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "J": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "k": 1
+          },
+          {
+            "T": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "J": [
+              0,
+              1,
+              1,
+              1
+            ],
+            "k": 1
+          },
+          {
+            "T": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "J": [
+              1,
+              0,
+              1,
+              1
+            ],
+            "k": 1
+          }
+        ]
+      },
+      "Q": {
+        "n": 6,
+        "mutableBits": 3,
+        "reps": [
+          0,
+          4,
+          8,
+          13,
+          14,
+          15
+        ],
+        "outputs": [
+          0,
+          4,
+          8,
+          13,
+          14,
+          15
+        ],
+        "transitions": [
+          [
+            0,
+            1,
+            0,
+            2,
+            0,
+            5,
+            0,
+            4,
+            0,
+            3
+          ],
+          [
+            0,
+            1,
+            0,
+            2,
+            0,
+            5,
+            0,
+            4,
+            0,
+            3
+          ],
+          [
+            0,
+            1,
+            0,
+            2,
+            0,
+            5,
+            0,
+            4,
+            0,
+            3
+          ],
+          [
+            0,
+            1,
+            0,
+            2,
+            0,
+            5,
+            0,
+            4,
+            0,
+            3
+          ],
+          [
+            0,
+            1,
+            0,
+            2,
+            0,
+            5,
+            0,
+            4,
+            0,
+            3
+          ],
+          [
+            0,
+            1,
+            0,
+            2,
+            0,
+            5,
+            0,
+            4,
+            0,
+            3
+          ]
+        ],
+        "alphabet": [
+          {
+            "a": 0,
+            "u": 0
+          },
+          {
+            "a": 0,
+            "u": 1
+          },
+          {
+            "a": 1,
+            "u": 0
+          },
+          {
+            "a": 1,
+            "u": 1
+          },
+          {
+            "a": 2,
+            "u": 0
+          },
+          {
+            "a": 2,
+            "u": 1
+          },
+          {
+            "a": 3,
+            "u": 0
+          },
+          {
+            "a": 3,
+            "u": 1
+          },
+          {
+            "a": 4,
+            "u": 0
+          },
+          {
+            "a": 4,
+            "u": 1
+          }
+        ],
+        "seedCodes": [
+          0
+        ],
+        "checks": 60,
+        "tableBits": 204
+      },
+      "A": {
+        "width": 4,
+        "base": 0,
+        "rows": [
+          4,
+          8,
+          13,
+          14
+        ],
+        "outBase": 0,
+        "outCols": [
+          4,
+          8,
+          13,
+          14
+        ],
+        "actions": [
+          {
+            "off": 0,
+            "cols": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "off": 1,
+            "cols": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "off": 0,
+            "cols": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "off": 2,
+            "cols": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "off": 0,
+            "cols": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "off": 15,
+            "cols": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "off": 0,
+            "cols": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "off": 8,
+            "cols": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "off": 0,
+            "cols": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "off": 4,
+            "cols": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "seedCodes": [
+          0
+        ],
+        "checks": 160
+      },
+      "layers": [
+        [
+          1,
+          2,
+          4,
+          8
+        ]
+      ],
+      "linearMinimum": {
+        "width": 4,
+        "rows": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "tested": 576
+      },
+      "differenceSet": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "name": "sparse affine hull",
+      "g": {
+        "n": 3,
+        "seeds": [
+          0
+        ],
+        "C": [
+          1,
+          2,
+          4
+        ],
+        "actions": [
+          {
+            "A": [
+              0,
+              0,
+              0
+            ],
+            "B": [
+              1,
+              0,
+              0
+            ],
+            "k": 1
+          },
+          {
+            "A": [
+              0,
+              0,
+              0
+            ],
+            "B": [
+              0,
+              1,
+              0
+            ],
+            "k": 1
+          },
+          {
+            "A": [
+              0,
+              0,
+              0
+            ],
+            "B": [
+              0,
+              0,
+              1
+            ],
+            "k": 1
+          }
+        ]
+      },
+      "summary": {
+        "reach": 4,
+        "ordinaryReach": 1,
+        "classes": 4,
+        "ordinaryClasses": 1,
+        "finiteBits": 2,
+        "ordinaryBits": 0,
+        "affineBits": 3,
+        "ordinaryAffineBits": 0,
+        "fullBits": 3,
+        "rawAffineRank": 3,
+        "rounds": 0,
+        "horizonChecks": 7,
+        "fullTransitionChecks": 48,
+        "tableChecks": 24,
+        "affineChecks": 48,
+        "rankChecks": 1,
+        "tableBits": 60
+      },
+      "R": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "R0": [
+        0
+      ],
+      "M": {
+        "width": 3,
+        "O": [
+          1,
+          2,
+          4
+        ],
+        "out": [
+          1,
+          2,
+          4
+        ],
+        "actions": [
+          {
+            "T": [
+              0,
+              0,
+              0
+            ],
+            "J": [
+              1,
+              0,
+              0
+            ],
+            "k": 1
+          },
+          {
+            "T": [
+              0,
+              0,
+              0
+            ],
+            "J": [
+              0,
+              1,
+              0
+            ],
+            "k": 1
+          },
+          {
+            "T": [
+              0,
+              0,
+              0
+            ],
+            "J": [
+              0,
+              0,
+              1
+            ],
+            "k": 1
+          }
+        ]
+      },
+      "Q": {
+        "n": 4,
+        "mutableBits": 2,
+        "reps": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "outputs": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "transitions": [
+          [
+            0,
+            1,
+            0,
+            2,
+            0,
+            3
+          ],
+          [
+            0,
+            1,
+            0,
+            2,
+            0,
+            3
+          ],
+          [
+            0,
+            1,
+            0,
+            2,
+            0,
+            3
+          ],
+          [
+            0,
+            1,
+            0,
+            2,
+            0,
+            3
+          ]
+        ],
+        "alphabet": [
+          {
+            "a": 0,
+            "u": 0
+          },
+          {
+            "a": 0,
+            "u": 1
+          },
+          {
+            "a": 1,
+            "u": 0
+          },
+          {
+            "a": 1,
+            "u": 1
+          },
+          {
+            "a": 2,
+            "u": 0
+          },
+          {
+            "a": 2,
+            "u": 1
+          }
+        ],
+        "seedCodes": [
+          0
+        ],
+        "checks": 24,
+        "tableBits": 60
+      },
+      "A": {
+        "width": 3,
+        "base": 0,
+        "rows": [
+          1,
+          2,
+          4
+        ],
+        "outBase": 0,
+        "outCols": [
+          1,
+          2,
+          4
+        ],
+        "actions": [
+          {
+            "off": 0,
+            "cols": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "off": 1,
+            "cols": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "off": 0,
+            "cols": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "off": 2,
+            "cols": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "off": 0,
+            "cols": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "off": 4,
+            "cols": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "seedCodes": [
+          0
+        ],
+        "checks": 48
+      },
+      "layers": [
+        [
+          1,
+          2,
+          4
+        ]
+      ],
+      "linearMinimum": {
+        "width": 2,
+        "rows": [
+          3,
+          5
+        ],
+        "tested": 17
+      },
+      "differenceSet": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "name": "delayed observation and repeated shock",
+      "g": {
+        "n": 3,
+        "seeds": [
+          0
+        ],
+        "C": [
+          1
+        ],
+        "actions": [
+          {
+            "A": [
+              2,
+              4,
+              1
+            ],
+            "B": [
+              0,
+              0,
+              1
+            ],
+            "k": 1
+          }
+        ]
+      },
+      "summary": {
+        "reach": 8,
+        "ordinaryReach": 1,
+        "classes": 8,
+        "ordinaryClasses": 1,
+        "finiteBits": 3,
+        "ordinaryBits": 0,
+        "affineBits": 3,
+        "ordinaryAffineBits": 0,
+        "fullBits": 3,
+        "rawAffineRank": 3,
+        "rounds": 2,
+        "horizonChecks": 7,
+        "fullTransitionChecks": 16,
+        "tableChecks": 16,
+        "affineChecks": 16,
+        "rankChecks": 3,
+        "tableBits": 56
+      },
+      "R": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "R0": [
+        0
+      ],
+      "M": {
+        "width": 3,
+        "O": [
+          1,
+          2,
+          4
+        ],
+        "out": [
+          1
+        ],
+        "actions": [
+          {
+            "T": [
+              2,
+              4,
+              1
+            ],
+            "J": [
+              0,
+              0,
+              1
+            ],
+            "k": 1
+          }
+        ]
+      },
+      "Q": {
+        "n": 8,
+        "mutableBits": 3,
+        "reps": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "outputs": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        "transitions": [
+          [
+            0,
+            4
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            7,
+            3
+          ]
+        ],
+        "alphabet": [
+          {
+            "a": 0,
+            "u": 0
+          },
+          {
+            "a": 0,
+            "u": 1
+          }
+        ],
+        "seedCodes": [
+          0
+        ],
+        "checks": 16,
+        "tableBits": 56
+      },
+      "A": {
+        "width": 3,
+        "base": 0,
+        "rows": [
+          1,
+          2,
+          4
+        ],
+        "outBase": 0,
+        "outCols": [
+          1,
+          0,
+          0
+        ],
+        "actions": [
+          {
+            "off": 0,
+            "cols": [
+              4,
+              1,
+              2
+            ]
+          },
+          {
+            "off": 4,
+            "cols": [
+              4,
+              1,
+              2
+            ]
+          }
+        ],
+        "seedCodes": [
+          0
+        ],
+        "checks": 16
+      },
+      "layers": [
+        [
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          4
+        ]
+      ],
+      "linearMinimum": {
+        "width": 3,
+        "rows": [
+          1,
+          2,
+          4
+        ],
+        "tested": 29
+      },
+      "differenceSet": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    }
+  ]
+}
