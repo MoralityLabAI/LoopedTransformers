@@ -5,6 +5,8 @@ EVALSA-12: algebraic certificate boundary for compressed tree aggregation.
 All theorems are ordinary kernel proofs. The concrete compiler parser and
 finite optimum search are separate from this algebraic model.
 -/
+open scoped BigOperators
+
 namespace EVALSA12
 
 abbrev F := ZMod 2
@@ -85,9 +87,8 @@ theorem tree_correct (f : I → V) {w : Nat} {p : Plan w}
     {D : Decoder w V} {S : Finset I}
     (h : Certified f p D S) : D (execute p) = S.sum f := by
   induction h with
-  | leaf a D S h => exact h
-  | attach hp hc hd ht ihp ihc =>
-      simp only [execute, map_add, ht, ihp, ihc, Finset.sum_union hd]
+  | leaf => assumption
+  | attach => simp_all only [execute, map_add, Finset.sum_union]
 
 /-- Complete gain ownership yields the whole target syndrome. -/
 theorem root_correct [Fintype I] (f : I → V) {w : Nat} {p : Plan w}

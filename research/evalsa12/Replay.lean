@@ -42,11 +42,11 @@ structure Program where
   targets : List (List Nat)
   deriving Repr
 
-def at (xs : List Nat) (i : Nat) : Nat :=
+def regAt (xs : List Nat) (i : Nat) : Nat :=
   match xs, i with
   | [], _ => 0
   | x :: _, 0 => x
-  | _ :: xs, i+1 => at xs i
+  | _ :: xs, i+1 => regAt xs i
 
 def xorAt : List Nat → Nat → Nat → List Nat
   | [], _, _ => []
@@ -70,11 +70,11 @@ def replay (p : Program) (x : Nat) : Nat :=
   let final := (List.range p.depth).foldl (fun old t =>
     p.sends.foldl (fun rs s =>
       if s.round == t+1 then
-        xorAt rs s.dst (lin s.coords (at old s.src))
+        xorAt rs s.dst (lin s.coords (regAt old s.src))
       else rs) old) initial
   match p.nodes.find? (fun n => n.id == p.root) with
   | none => 0
-  | some n => lin n.basis (at final n.id)
+  | some n => lin n.basis (regAt final n.id)
 
 def rowParity (row : List Nat) (x : Nat) : Bool :=
   row.foldl (fun a j => a != bit x j) false
@@ -97,7 +97,7 @@ def resourceOK (p : Program) : Bool :=
   let ws := p.sends.map (fun s => s.width)
   let measuredBits := sumNat ws
   let measuredLinks := p.sends.length
-  let measuredShortcuts := (p.sends.filter (fun s => s.edge >= p.inputs)).length
+  let measuredShortcuts := (p.sends.filter (fun s => decide (s.edge >= p.inputs))).length
   let measuredPeak := ws.foldl max 0
   let measuredDepth := p.sends.foldl (fun a s => max a s.round) 1
   let counts := [measuredDepth, measuredBits, measuredLinks, measuredShortcuts, measuredPeak]
@@ -110,14 +110,14 @@ def resourceOK (p : Program) : Bool :=
     measuredCost == p.cost &&
     p.weights.length == 5 &&
     p.nodes.all (fun n =>
-      n.id < p.vertices && n.basis.length == n.width &&
-      n.inject.all (fun i => i.input < p.inputs && i.code < 2^n.width)) &&
+      decide (n.id < p.vertices) && n.basis.length == n.width &&
+      n.inject.all (fun i => decide (i.input < p.inputs) && decide (i.code < 2^n.width))) &&
     p.sends.all (fun s =>
-      s.round >= 2 && s.round <= p.depth &&
+      decide (s.round >= 2) && decide (s.round <= p.depth) &&
       s.src != s.dst && s.src != p.root &&
       s.width == findWidth p s.src && s.coords.length == s.width &&
-      s.coords.all (fun c => c < 2^(findWidth p s.dst)) &&
-      (p.sends.filter (fun t => t.dst == s.src)).all (fun t => t.round < s.round))
+      s.coords.all (fun c => decide (c < 2^(findWidth p s.dst))) &&
+      (p.sends.filter (fun t => t.dst == s.src)).all (fun t => decide (t.round < s.round)))
 
 def outputOK (p : Program) : Bool :=
   (List.range (2^p.inputs)).all (fun x => replay p x == expected p.targets x)
