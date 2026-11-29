@@ -57,6 +57,25 @@ Both ledgers replay with 0 mismatches.
   generation on 32 mixed demonstrations, about 8 of them define2, did not teach the idiom either.
 * eval2 and repair are at ceiling for every checkpoint, so they carry no signal.
 
+## v3 targeted SFT on MeTTa function writing
+
+The [registered round](receipts/registration_v3_define.json) used 160 Hyperon-verified function-writing
+demonstrations. Each optimizer step used 24 targeted demonstrations with a fixed head-pattern-matching
+explanation and 8 rehearsal demonstrations from the other MeTTa families. The four generations used four
+optimizer steps each. The original evaluation prompt, decoding settings and held-out tasks stayed fixed.
+Generation 3 was the only accepted checkpoint. Its training ledger replay reported zero mismatches.
+[Training and held-out receipts](receipts/v3_define/)
+
+| Checkpoint | Overall | define2 (primary) | sw_sim | eval2 | repair | Completion tokens |
+|---|---:|---:|---:|---:|---:|---:|
+| Vanilla | 32/48 | 2/12 | 6/12 | 12/12 | 12/12 | 80,063 |
+| Targeted SFT (gen 3) | 32/48 | 3/12 | 6/12 | 11/12 | 12/12 | 93,613 |
+
+On define2, the checkpoint solved two items that vanilla missed and missed one that vanilla solved.
+The preregistered one-sided exact McNemar test gives p = 0.50 (Bonferroni-adjusted p = 1.00 over
+three arms). Across all 48 tasks, three wins and three losses canceled out. Completion tokens rose
+16.9%. This round provides no statistically resolved gain in function writing.
+
 ## Finding in metta-storyworld
 
 `rules/social.metta` defines `(steal $thief $victim $object)`, but the README and the starter episode call
@@ -66,7 +85,5 @@ episode script was not changed.
 
 ## Not done
 
-* Larger or targeted SFT on the define2 idiom, more steps per generation, or a primer that teaches head pattern
-  matching. Changing the prompt would require re-benchmarking vanilla, since the vanilla and trained models must
-  see the same prompt.
+* A primer that teaches head pattern matching. A prompt change requires a new matched vanilla run.
 * Effort settings other than 0.2, and any sealed confirmation set beyond these 48 held-out tasks.
