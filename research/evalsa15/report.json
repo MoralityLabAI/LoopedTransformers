@@ -1,0 +1,458 @@
+{
+  "totals": {
+    "graphs": 183,
+    "assignments": 13232,
+    "projectionChecks": 118912,
+    "rankChecks": 5070,
+    "fixedDemandRankChecks": 818,
+    "rankImageChecks": 818,
+    "rankIncreaseNodes": 106,
+    "rankIncreaseSum": 107,
+    "maxRankIncrease": 2,
+    "ordinary": {
+      "wire": 426,
+      "state": 620,
+      "ticks": 700
+    },
+    "intervention": {
+      "wire": 574,
+      "state": 785,
+      "ticks": 825
+    },
+    "arbitrary": {
+      "wire": 647,
+      "state": 871,
+      "ticks": 885
+    },
+    "ordinaryMismatch": 2176,
+    "ordinaryInterventionFailureGraphs": 71,
+    "nonzeroShockTrials": 11574,
+    "deleteCases": 63,
+    "edgeMasks": 1828,
+    "ordinaryEquivalentMasks": 444,
+    "interventionEquivalentMasks": 360,
+    "failedOrdinaryMasks": 84,
+    "probabilityChecks": 444,
+    "maskAssignments": 3542,
+    "deletionReplay": 4464,
+    "ordinaryMinEdges": 107,
+    "interventionMinEdges": 129,
+    "strictEdgeOverhead": 11,
+    "ordinaryOptimumFails": 11
+  },
+  "examples": [
+    {
+      "name": "diamond",
+      "g": {
+        "inputs": 2,
+        "nodes": [
+          {
+            "width": 1,
+            "local": [
+              1
+            ],
+            "period": 1,
+            "phase": 0
+          },
+          {
+            "width": 1,
+            "local": [
+              0
+            ],
+            "period": 1,
+            "phase": 0
+          },
+          {
+            "width": 1,
+            "local": [
+              0
+            ],
+            "period": 1,
+            "phase": 0
+          },
+          {
+            "width": 1,
+            "local": [
+              2
+            ],
+            "period": 1,
+            "phase": 0
+          }
+        ],
+        "edges": [
+          {
+            "from": 0,
+            "to": 1,
+            "rows": [
+              1
+            ]
+          },
+          {
+            "from": 0,
+            "to": 2,
+            "rows": [
+              1
+            ]
+          },
+          {
+            "from": 1,
+            "to": 3,
+            "rows": [
+              1
+            ]
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "rows": [
+              1
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "node": 3,
+            "rows": [
+              1
+            ]
+          }
+        ]
+      },
+      "shocks": [
+        {
+          "node": 1,
+          "vector": 1
+        },
+        {
+          "node": 2,
+          "vector": 1
+        },
+        {
+          "node": 0,
+          "vector": 1
+        }
+      ],
+      "ordinary": {
+        "wire": 4,
+        "state": 4,
+        "ticks": 3,
+        "nodes": 4,
+        "edges": 4
+      },
+      "intervention": {
+        "wire": 4,
+        "state": 4,
+        "ticks": 3,
+        "nodes": 4,
+        "edges": 4
+      },
+      "arbitrary": {
+        "wire": 4,
+        "state": 4,
+        "ticks": 3,
+        "nodes": 4,
+        "edges": 4
+      },
+      "rankRows": [
+        {
+          "node": 0,
+          "ordinary": 1,
+          "intervention": 1,
+          "arbitrary": 1
+        },
+        {
+          "node": 1,
+          "ordinary": 1,
+          "intervention": 1,
+          "arbitrary": 1
+        },
+        {
+          "node": 2,
+          "ordinary": 1,
+          "intervention": 1,
+          "arbitrary": 1
+        },
+        {
+          "node": 3,
+          "ordinary": 1,
+          "intervention": 1,
+          "arbitrary": 1
+        }
+      ],
+      "bad": 0,
+      "deletion": {
+        "base": {
+          "mask": 0,
+          "edges": 0,
+          "lostRank": 1,
+          "uniformShockMismatch": 0.5
+        },
+        "causal": {
+          "mask": 12,
+          "edges": 2,
+          "lostRank": 0,
+          "uniformShockMismatch": 0
+        },
+        "baseCount": 10,
+        "causalCount": 2,
+        "failMasks": 8,
+        "histogram": [
+          2,
+          8,
+          0,
+          0
+        ],
+        "probabilityChecks": 10,
+        "maskAssignments": 80,
+        "replay": 32,
+        "examined": 16
+      },
+      "outputBase": [
+        2
+      ],
+      "outputAugmented": [
+        14
+      ]
+    },
+    {
+      "name": "correlated",
+      "g": {
+        "inputs": 1,
+        "nodes": [
+          {
+            "width": 2,
+            "local": [
+              1,
+              1
+            ],
+            "period": 1,
+            "phase": 0
+          },
+          {
+            "width": 2,
+            "local": [
+              0,
+              0
+            ],
+            "period": 1,
+            "phase": 0
+          }
+        ],
+        "edges": [
+          {
+            "from": 0,
+            "to": 1,
+            "rows": [
+              1,
+              2
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "node": 1,
+            "rows": [
+              1,
+              2
+            ]
+          }
+        ]
+      },
+      "shocks": [
+        {
+          "node": 0,
+          "vector": 1
+        },
+        {
+          "node": 0,
+          "vector": 2
+        }
+      ],
+      "ordinary": {
+        "wire": 1,
+        "state": 2,
+        "ticks": 2,
+        "nodes": 2,
+        "edges": 1
+      },
+      "intervention": {
+        "wire": 2,
+        "state": 4,
+        "ticks": 2,
+        "nodes": 2,
+        "edges": 1
+      },
+      "arbitrary": {
+        "wire": 2,
+        "state": 4,
+        "ticks": 2,
+        "nodes": 2,
+        "edges": 1
+      },
+      "rankRows": [
+        {
+          "node": 0,
+          "ordinary": 1,
+          "intervention": 2,
+          "arbitrary": 2
+        },
+        {
+          "node": 1,
+          "ordinary": 1,
+          "intervention": 2,
+          "arbitrary": 2
+        }
+      ],
+      "bad": 4,
+      "deletion": {
+        "base": {
+          "mask": 1,
+          "edges": 1,
+          "lostRank": 0,
+          "uniformShockMismatch": 0
+        },
+        "causal": {
+          "mask": 1,
+          "edges": 1,
+          "lostRank": 0,
+          "uniformShockMismatch": 0
+        },
+        "baseCount": 1,
+        "causalCount": 1,
+        "failMasks": 0,
+        "histogram": [
+          1,
+          0,
+          0
+        ],
+        "probabilityChecks": 1,
+        "maskAssignments": 4,
+        "replay": 8,
+        "examined": 2
+      },
+      "outputBase": [
+        1,
+        1
+      ],
+      "outputAugmented": [
+        3,
+        5
+      ]
+    },
+    {
+      "name": "dead intervention",
+      "g": {
+        "inputs": 2,
+        "nodes": [
+          {
+            "width": 2,
+            "local": [
+              1,
+              2
+            ],
+            "period": 1,
+            "phase": 0
+          },
+          {
+            "width": 1,
+            "local": [
+              0
+            ],
+            "period": 1,
+            "phase": 0
+          }
+        ],
+        "edges": [
+          {
+            "from": 0,
+            "to": 1,
+            "rows": [
+              1
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "node": 1,
+            "rows": [
+              1
+            ]
+          }
+        ]
+      },
+      "shocks": [
+        {
+          "node": 0,
+          "vector": 2
+        }
+      ],
+      "ordinary": {
+        "wire": 1,
+        "state": 2,
+        "ticks": 2,
+        "nodes": 2,
+        "edges": 1
+      },
+      "intervention": {
+        "wire": 1,
+        "state": 2,
+        "ticks": 2,
+        "nodes": 2,
+        "edges": 1
+      },
+      "arbitrary": {
+        "wire": 1,
+        "state": 2,
+        "ticks": 2,
+        "nodes": 2,
+        "edges": 1
+      },
+      "rankRows": [
+        {
+          "node": 0,
+          "ordinary": 1,
+          "intervention": 1,
+          "arbitrary": 1
+        },
+        {
+          "node": 1,
+          "ordinary": 1,
+          "intervention": 1,
+          "arbitrary": 1
+        }
+      ],
+      "bad": 0,
+      "deletion": {
+        "base": {
+          "mask": 1,
+          "edges": 1,
+          "lostRank": 0,
+          "uniformShockMismatch": 0
+        },
+        "causal": {
+          "mask": 1,
+          "edges": 1,
+          "lostRank": 0,
+          "uniformShockMismatch": 0
+        },
+        "baseCount": 1,
+        "causalCount": 1,
+        "failMasks": 0,
+        "histogram": [
+          1,
+          0
+        ],
+        "probabilityChecks": 1,
+        "maskAssignments": 2,
+        "replay": 8,
+        "examined": 2
+      },
+      "outputBase": [
+        1
+      ],
+      "outputAugmented": [
+        1
+      ]
+    }
+  ]
+}
