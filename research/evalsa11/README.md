@@ -1,0 +1,41 @@
+# EVALSA-11: executable typed tree compiler and unified teacher gym
+
+Status: executed exact CPU symbolic compilation and replay; no native neural checkpoint, GPU timing, paid teacher calls, Lean build, or blind teacher eval. Stacked on [EVALSA-10 #426](https://github.com/MoralityLabAI/LoopedTransformers/pull/426), pinned 54c7d71. Core and topology fixtures imported from the pinned EvalMath EVALSA-01–03 and EVALSA-07 commits (manifest.json). Source files are retained byte-for-byte and verified as Git blob SHA-1 on every CLI invocation. Canonical prior artifacts are not modified.
+
+## 1. Compiler theorem and executable representation
+
+Input is an EVALSA-10 task plus a feasible tree/owner witness. Every active gain has one selected incident owner; no extra input access. For each node u, construct a basis B_u of the column span of H for gains owned in its subtree: union its owned columns and children's bases, then choose independent columns. A coefficient vector a_u has exactly rank(B_u) bits. The injection instruction maps each owned gain's target column to its coordinates in B_u. For each child v of u, compile the linear transfer matrix whose j-th column is the coordinates of B_v[j] in B_u. Those coordinates exist because the child span is contained in its parent span. This avoids decoding to an r-bit accumulator during runtime; encode/decode matrices and basis descriptions are fixed offline.
+
+At round 1 initialize registers from their local gains by XOR. A leaf's message is scheduled at round 2; a node of subtree height h sends at h+2. The receiver uses previous-round states, no simultaneous within-round dependency. Root emits its reconstructed syndrome at height(root)+1. Induction on subtree height: after all child sends have arrived, its compressed register represents exactly the partial syndrome of its disjoint subtree. Thus every cut uses the EVALSA-10 minimum number of bits and root output equals Hx. Local computation is treated as a single symbolic round; scheduling, input access and topology are input-independent. This is a typed fixed-tree linear program, not a learned transformer or general LSA compiler.
+
+Compiler validates graph, selected tree, unique ownership, absence of inactive branches, resource caps and tariff. It emits explicit injection coordinates, per-node bases/widths, fixed-round child messages and transfer matrices. Resources: depth, sum payload bits, links, shortcuts, peak payload width, scalar cost. Also reports static sum of node accumulator widths (including root) and a straight-line bitwise XOR-update upper count, counting additions to zero. These exclude codebook/parameter descriptions, input memory, message buffers, scheduling and output storage; no hardware memory or speed claim. A verification command regenerates canonical compilation from the witness and checks zero and every standard input basis vector against H; this is complete for the compiled linear map. A different but valid encoding of the same witness need not match the canonical serialization. The exhaustive finite replay also tests every gain assignment. Optimality is inherited from the pinned EVALSA-10 exact oracle; compilation alone certifies feasibility and semantics, not global optimum.
+
+## 2. Executed receipt
+
+Compiled 156 canonical feasible synthesis answers; 17440 complete gain assignments replayed with round and payload ledgers, 1150 zero/unit-basis checks; 936 mutated programs rejected (cost, payload, owner, width, clock, transfer). Across these public witnesses: 650 static compressed accumulator bits summed over programs, 433 transmitted bits and 1676 symbolic XOR updates upper count. 1236 positive/negative scoring checks. No real-valued activations or neural timing were measured. Example compiled seven-cycle program in report.json; CLI can generate every feasible program on demand.
+
+## 3. Unified gym
+
+412 tasks: 169 core (capacity, conflict, quotient, schedule, commutator), 63 topology, 180 architecture synthesis. IDs are namespaced by suite. Shared graph-size groups receive one split across both graph suites: n<=5 train; n=6,8,9 dev; n=7 or >=10 test. This preserves original synthesis splits and moves some topology fixtures to avoid graph-size leakage. Core retains its original size split; exact map/readout roots grouped together. 14 source assignments changed; unified train/dev/test 152/124/136, 86 declared groups. These are public regression partitions, not isomorphism-certified or private structural holdouts; training on a public train partition cannot establish blind transfer. Fresh private graph/constraint families and deduplication are required before evaluation. The group rule is intentionally coarse for graph sizes.
+
+The scorer requires the exact canonical structured answers for core/topology. Synthesis accepts any feasible tree/owner witness with exact claimed resources and canonical optimum cost; infeasibility is compared to the exact key. Natural-language explanations are separate from correctness; a nonempty explanation is not a proof. The teacher packet includes task, input and self-contained family contract, no key or optimal design. Export requires exact score, nonempty explanation, TRAIN split, and a separate explicit reviewer approval with exact response SHA-256; the reviewer must independently verify derivation, assumptions, provenance and admission. This is an approval-record contract, not automated truth of the review. Dedup semantic/source groups before native training. Public fixtures should be treated as development material; never present dev/test as sealed.
+
+## 4. Commands
+
+From repo root, Node >=20, no external dependencies:
+
+    node research/evalsa11/run.mjs --check
+    node research/evalsa11/run.mjs --packets train /tmp/evalsa11_train.jsonl
+    node research/evalsa11/run.mjs --score responses.json
+    node research/evalsa11/run.mjs --export-train responses.json reviews.json /tmp/verified_train.jsonl
+    node research/evalsa11/run.mjs --compile synthesis:cycle-7-r0-all-balanced /tmp/program.json
+    node research/evalsa11/run.mjs --run synthesis:cycle-7-r0-all-balanced /tmp/program.json 5
+    node research/evalsa11/run.mjs --compile-response synthesis:cycle-7-r0-all-balanced response.json /tmp/program.json
+
+Responses are a JSON array of teacher outputs, each with the namespaced id, explanation and required answer fields. The compiler-response command takes one JSON object. Reviews are a separate JSON array of {id, approved:true, reviewer:"...", response_sha256:"..."} objects; score output supplies response hashes. Export rejects approved dev/test roots, changed hashes or invalid answers. It does not call an external teacher or train a student. Offline compile may use canonical key; never put that program into a teacher prompt. Program run revalidates against its task before execution.
+
+## 5. Native experiment and formalization handoff
+
+Use the compiled tree as an exact teacher/operator in a local masked recurrent actor. Keep the five costs and clock convention, distinguish true fixed-width binary channels from float tensors; train identical actor families with and without compiled routing or intermediate coordinate supervision, matched actual processed examples and compute, then lock fresh structural graph families. Measure exact syndrome accuracy, recurrent depth, communication bytes, actual synchronized wall time and causal register transfers. Compare to the exact oracle; include label permutations, sham shortcuts, rank-matched codebooks and readout-bypass controls. A compiled symbolic solution supplies a constructive algorithm but does not imply learned architecture superiority. Native actor and checkpoint not executed.
+
+Lean targets: finite linear map coordinate representation in a basis, child-span inclusion, subtree disjoint union, by-height invariant, exact rank cut cardinality and fixed-length code lower bound. Separate theorem validity from parser/serializer correctness and source pinning. The current proofs are handwritten with exact finite tests; no kernel build. Follow EvalMath's [joint EVALSA index](https://github.com/MoralityLabAI/EvalMath/pull/125) and [SYNVAL handoff](https://github.com/MoralityLabAI/DataGoblin/pull/149).
