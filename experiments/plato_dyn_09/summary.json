@@ -1,0 +1,165 @@
+{
+  "schema": "plato-dyn-09-published-v1",
+  "test_roots": 256,
+  "validation_roots": 128,
+  "source_blobs": {
+    "benchmark.py": "ef95f8147c537c05254f10de63b2cc53544aea9a",
+    "slots.py": "3416a39d9b3dfbb8a258ba246361ca8589cfbe58",
+    "qualify.py": "5164fa6b041c1e5771f29d82568e6b2e503b7424"
+  },
+  "raw_sha256": {
+    "factorial.json": "eb2a24668a537af916e87c98eab183c58c64fad11851f196958a6f53504a7cdb",
+    "qualify.json": "71981f4e65b78dbac06152b11a32ba3c8470ac05d4fb46be849aa72b9fe88bed",
+    "slot-output/slots.json": "57821ebb3c207d8eab20701cb0d224b0d05fe841697add4f0343144f31a397b9",
+    "slot-output/training.json": "ff570d81fced59d640766ead4541347b80c471e3b964fb8e160245651e5e01d9"
+  },
+  "local_search": {
+    "cold": [
+      106,
+      13385
+    ],
+    "unmapped": [
+      105,
+      12941
+    ],
+    "random_map": [
+      109,
+      12780
+    ],
+    "known_map": [
+      205,
+      6375
+    ],
+    "degree": [
+      203,
+      6831
+    ],
+    "graph_match": [
+      205,
+      6411
+    ],
+    "anchor": [
+      205,
+      6375
+    ]
+  },
+  "mapping": {
+    "total_variables": 7680,
+    "degree": [
+      6801,
+      113
+    ],
+    "graph_match": [
+      7648,
+      246
+    ],
+    "anchor": [
+      7680,
+      256
+    ]
+  },
+  "cost": {
+    "cold_cpu_s": 0.24900846699997747,
+    "graph_search_cpu_s": 0.1565022850000244,
+    "graph_alignment_cpu_s": 1.474840540999992,
+    "anchor_alignment_cpu_s": 0.9913187969999964
+  },
+  "milp": {
+    "solved": 256,
+    "wall_s": 6.548752689977846
+  },
+  "distance40": {
+    "n_per_distance": 32,
+    "cold": [
+      8,
+      7,
+      8,
+      8
+    ],
+    "graph_match": [
+      32,
+      32,
+      29,
+      6
+    ],
+    "distance": [
+      1,
+      4,
+      8,
+      20
+    ]
+  },
+  "slots": {
+    "seeds": [
+      920,
+      921,
+      922,
+      923
+    ],
+    "n": 1024,
+    "bits": 30720,
+    "known_decode": 30720,
+    "inferred_decode": 30632,
+    "equivariance_max_error": 0,
+    "arms": {
+      "known_parent": [
+        820,
+        25500
+      ],
+      "decoded_transport": [
+        820,
+        25500
+      ],
+      "decoded_inferred": [
+        820,
+        25644
+      ],
+      "native_proposal": [
+        823,
+        25560
+      ],
+      "known_latent_proposal": [
+        823,
+        25560
+      ],
+      "inferred_latent_proposal": [
+        823,
+        25653
+      ],
+      "shuffled_latent_proposal": [
+        629,
+        42423
+      ]
+    }
+  },
+  "qualification": {
+    "formulas": 128,
+    "assignments": 8192,
+    "prefixes": 3072,
+    "extensions": 55216,
+    "composition": 128,
+    "symmetric_anchor_abstained": true
+  },
+  "allocation": {
+    "validation_warm_budget": 64,
+    "warm": [
+      205,
+      6411
+    ],
+    "equal": [
+      192,
+      6737
+    ],
+    "cold": [
+      106,
+      13385
+    ]
+  },
+  "limitations": [
+    "synthetic planted related formulas",
+    "two neural dyads",
+    "alignment overhead exceeds local-search savings",
+    "MILP but no CDCL",
+    "no native Lean or Baby Goblin"
+  ]
+}
