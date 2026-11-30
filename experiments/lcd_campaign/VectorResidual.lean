@@ -51,8 +51,7 @@ theorem affine_residual (L : V →ₗ[ℝ] V) (b : V) (a c d : ℝ) (hs : a+c+d=
 -- Composition for a shared fixed point in a two-phase linear recurrence.
 theorem phase_two (A B : V →ₗ[ℝ] V) (t x : V) :
     t+B ((t+A (x-t))-t) = t+(B.comp A) (x-t) := by
-  rw [show t+A (x-t)-t = A (x-t) by abel]
-  rfl
+  rw [show t+A (x-t)-t = A (x-t) by abel] <;> rfl
 
 section Normed
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
