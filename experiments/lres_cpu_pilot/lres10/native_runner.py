@@ -5,6 +5,7 @@ import argparse,hashlib,importlib.metadata,json,platform,subprocess,sys,time
 from pathlib import Path
 from native_hooks import ReaderIntervention,rel
 from journal import Journal, atomic, encoded
+from preflight import check_history_context
 
 ARMS=(('plain',1.),('bank_scale',.75),('bank_delta',.75),('message_scale',.75),('message_cap',.75))
 def write(path,record):
@@ -42,7 +43,7 @@ def run(a, arms=ARMS, hook_factory=ReaderIntervention, protocol_extra=None):
     from transformers import AutoTokenizer
     plan=roots(seed=a.seed,n=a.roots)
     local=Path(__file__).resolve().parent
-    code_names=('native_runner.py','native_hooks.py','journal.py','matched_hooks.py','native_campaign.py','selection.py')
+    code_names=('native_runner.py','native_hooks.py','journal.py','matched_hooks.py','native_campaign.py','selection.py','preflight.py')
     source_hashes={name:digest(local/name) for name in code_names if (local/name).is_file()}
     from research_gym.ink_fp_audit_01 import core as root_source
     from research_gym.inkling_routing_01 import checkpoint as loader_source
@@ -55,11 +56,17 @@ def run(a, arms=ARMS, hook_factory=ReaderIntervention, protocol_extra=None):
             print('Already complete; verified journal and records.',flush=True);return
         try:
             tok=AutoTokenizer.from_pretrained(a.snapshot,local_files_only=True,trust_remote_code=False);tok.padding_side='left'
+            encoded_roots={}
+            for root in plan:
+                prompt=tok.apply_chat_template([{'role':'user','content':root['prompt']}],tokenize=False,add_generation_prompt=True)
+                tensors=tok(prompt,add_special_tokens=False,return_tensors='pt')
+                if any(depth>3 for depth in a.depths) and any(mode in ('history_rotate','sham_rotate') and beta for mode,beta in arms):
+                    check_history_context(tensors['input_ids'].shape[1],a.max_new_tokens if a.mode=='behavior' else 0)
+                encoded_roots[root['root_id']]=tensors
             with safe_open(str(a.snapshot/WEIGHTS),framework='pt',device='cpu') as wf:
                 model,packed_count=load_model(a.snapshot,wf,a.device);d=model.model;native=d.forward
                 def enc(root):
-                    p=tok.apply_chat_template([{'role':'user','content':root['prompt']}],tokenize=False,add_generation_prompt=True)
-                    return {k:v.to(a.device) for k,v in tok(p,add_special_tokens=False,return_tensors='pt').items()}
+                    return {k:v.to(a.device) for k,v in encoded_roots[root['root_id']].items()}
                 def install(depth,original=False):
                     if original:
                         d.forward=native;d.config.loop_num_passes=3;model.config.loop_num_passes=3
