@@ -9,7 +9,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('stage',choices=('calibration','test'));p.add_argument('--selection',type=Path)
     p.add_argument('--snapshot',type=Path,required=True);p.add_argument('--upstream',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
-    p.add_argument('--checkpoint',choices=('base','fpsolve'),default='base');p.add_argument('--sha256');p.add_argument('--device',default='cpu');p.add_argument('--threads',type=int,default=2);p.add_argument('--cuda-budget-gib',type=float,default=5.);p.add_argument('--roots',type=int,default=8);p.add_argument('--max-new-tokens',type=int,default=128);p.add_argument('--run',action='store_true');a=p.parse_args()
+    p.add_argument('--checkpoint',choices=('base','fpsolve'),default='base');p.add_argument('--sha256');p.add_argument('--device',default='cpu');p.add_argument('--threads',type=int,default=2);p.add_argument('--cuda-budget-gib',type=float,default=5.);p.add_argument('--roots',type=int,default=8);p.add_argument('--max-new-tokens',type=int,default=128);p.add_argument('--run',action='store_true');p.add_argument('--resume',action='store_true');a=p.parse_args()
     if not 2<=a.roots<=8 or a.threads<1 or not 1<=a.max_new_tokens<=512 or a.cuda_budget_gib<=0:p.error('invalid resource limits')
     a.depths=[4];a.mode='behavior';a.seed=CAL_SEED if a.stage=='calibration' else TEST_SEED
     protocol=dict(schema=SCHEMA,stage=a.stage,coefficient_semantics='relative message L2 dose',expected_root_seed=a.seed)
