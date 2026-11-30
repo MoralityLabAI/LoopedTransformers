@@ -1,0 +1,124 @@
+{
+  "schema": "plato-dyn-08-published-v1",
+  "archive_sha256": "36f4db411e71b14c156fe396e8272ad3cf6b2fc3c6fadb1512a2b65dbf37a61f",
+  "source_blobs": {
+    "search.py": "f7c35f645f0f70688c1a4b53662b3b828712f2ff",
+    "latent.py": "033c9e3d141e58d2b9ce33f6a5f50a2840868d40",
+    "qualify.py": "caa073a05f820597296d0243e6537b012f9d4987"
+  },
+  "raw_sha256": {
+    "search.json": "58afe6cd87588d6d5d0fd3de2c5412df20412669fa08db99ffcc41e9a99f3a85",
+    "scale40.json": "e3b6e9ea1a1c8f1258b8e3e541408372cf4e46000e992e5bf66e166f519b4879",
+    "latent.json": "6d2993c21de8e6dfbc3d83f1f614429ab8bb5973b0ec77c080f10dc1c439ffe4",
+    "qualification.json": "b7a68a508961ce88d268b62d12640c060bdcca99bd7fe2da3226023b9352ab01"
+  },
+  "weights_sha256": {
+    "820": "8af2ece8febefb54c548b3babcf38331d5101c3aeacbb367658c92fb12c27401",
+    "821": "81b3a930fd390265613a6c60045050d62edb68a6667e524206b72c6321558ed5"
+  },
+  "test20": {
+    "n": 768,
+    "roots": 256,
+    "local_search": {
+      "cold": [
+        540,
+        29685
+      ],
+      "parent": [
+        729,
+        12590
+      ],
+      "retrieval": [
+        729,
+        12590
+      ],
+      "wrong_root": [
+        557,
+        28477
+      ]
+    },
+    "dpll": {
+      "cold": [
+        768,
+        8319
+      ],
+      "parent": [
+        768,
+        7229
+      ],
+      "cached": [
+        768,
+        7229
+      ]
+    },
+    "cache_hits": 81
+  },
+  "test40": {
+    "n": 384,
+    "roots": 128,
+    "local_search": {
+      "cold": [
+        122,
+        22463
+      ],
+      "parent": [
+        381,
+        5769
+      ],
+      "retrieval": [
+        381,
+        5769
+      ],
+      "wrong_root": [
+        106,
+        22642
+      ]
+    },
+    "dpll": {
+      "cold": [
+        378,
+        8605
+      ],
+      "parent": [
+        377,
+        7544
+      ],
+      "cached": [
+        377,
+        7543
+      ]
+    },
+    "cache_hits": 72
+  },
+  "latent": {
+    "n": 1536,
+    "independent_models": 2,
+    "decoder_exact": 3,
+    "decoder_bits": 24864,
+    "total_bits": 30720,
+    "success": {
+      "native": 1306,
+      "ridge": 1329,
+      "orthogonal": 1307,
+      "semantic_replay": 1313,
+      "shuffled": 1203,
+      "unpatched": 1195,
+      "parent": 1458,
+      "decoded_parent": 1354
+    }
+  },
+  "qualification": {
+    "formulas": 128,
+    "sat": 108,
+    "unsat": 20,
+    "partial_states": 4096,
+    "completion_checks": 75897
+  },
+  "limitations": [
+    "planted near-certificate task",
+    "fixed four-bit perturbation",
+    "no CDCL baseline or end-to-end matched cost",
+    "one neural dyad",
+    "no native Lean or Baby Goblin"
+  ]
+}
