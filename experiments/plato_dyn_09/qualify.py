@@ -13,6 +13,7 @@ def residual(f,prefix):
     return b.canonical(out)
 
 def ren_res(f,p):return b.canonical(tuple(tuple(int(np.sign(l))*(int(p[abs(l)-1])+1) for l in c) for c in f))
+
 def checks():
     r=np.random.default_rng(93001);assignments=prefixes=extensions=composition=0
     for _ in range(128):
