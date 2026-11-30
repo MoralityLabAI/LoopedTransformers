@@ -91,3 +91,8 @@ Packed F3/v1 direct lookup in EvalMath #122 streams present demands using suppor
 ## EXTREMAL-21: packed selective memory repair
 
 EvalMath #122 revalidates old packed witnesses against suffix, keeps exact clean anchor groups as byte spans, materializes only valid dirty seeds, and runs explicitly partial graph reconstruction with global record-cap offset. 771 repair and 576 policy-epoch comparisons exact, 25344 selected classifications. At cap128 universal 216 expanded prior record decodes become 15 dirty materializations, scoped 111 becomes 1. Scope changes cold rebuild; exact cap/status handling. Previous native packed-streaming benchmark is negative against expanded lookup (74.80 vs 31.91ms high-reuse median wall). Storage and execution representations should be separated: transient sparse index and memoized suffix status are the next controls. New packed repair timing pending; no neural effect or scientific confirmation.
+
+
+## EXTREMAL-22: execution index and immutable-history memo
+
+EvalMath #122 separates F3/v1 retained bytes from transient sparse typed execution rows. Each demand decoded once; lazy suffix-validity memo preserves first failure and exact logical counters, bound to one immutable prepared history. All 38016 policy classifications and 10581 indexed transport comparisons pass. Actual suffix scans 8176 -> 489 on repeated audit; transport cap128 777 -> 180 with max 42 retained bytes and 120 typed index bytes excluding object overhead. Repair remains separately gated; empty-suffix fresh repairs get no suffix scan reduction. Previous native repair timing favors expanded baseline; new indexed timing pending. This is deterministic symbolic state reuse, not evidence of neural memory or mechanism. No protected confirmation.
