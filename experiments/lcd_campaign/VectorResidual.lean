@@ -51,10 +51,10 @@ theorem affine_residual (L : V →ₗ[ℝ] V) (b : V) (a c d : ℝ) (hs : a+c+d=
 -- Composition for a shared fixed point in a two-phase linear recurrence.
 theorem phase_two (A B : V →ₗ[ℝ] V) (t x : V) :
     t+B ((t+A (x-t))-t) = t+(B.comp A) (x-t) := by
-  rw [show t+A (x-t)-t = A (x-t) by abel] <;> rfl
+  simp only [show t+A (x-t)-t = A (x-t) by abel, LinearMap.comp_apply]
 
 section Normed
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+variable {E : Type*} [NormedAddCommGroup E]
 
 theorem residual_bounds (F : E → E) (x t : E) (q : ℝ)
     (hc : ‖F x-t‖ ≤ q*‖x-t‖) :
@@ -92,10 +92,12 @@ theorem perturbation_step (F : E → E) (x y t : E) (q eps : ℝ)
     _ ≤ ‖y-F x‖+‖F x-t‖ := norm_add_le _ _
     _ ≤ _ := by linarith
 
+variable [NormedSpace ℝ E]
+
 -- Signed terminal readouts amplify observation errors according to coefficient magnitudes.
 theorem readout_perturbation (a b : ℝ) (x y X Y : E) :
     ‖(a • x+b • y)-(a • X+b • Y)‖ ≤
-      |a|*‖x-X‖+|b|*‖y-Y‖ := by
+      |a| * ‖x-X‖+|b| * ‖y-Y‖ := by
   rw [show (a • x+b • y)-(a • X+b • Y) =
       a • (x-X)+b • (y-Y) by simp only [smul_sub]; abel]
   simpa only [norm_smul, Real.norm_eq_abs] using
