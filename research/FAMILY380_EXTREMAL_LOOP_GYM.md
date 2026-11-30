@@ -96,3 +96,8 @@ EvalMath #122 revalidates old packed witnesses against suffix, keeps exact clean
 ## EXTREMAL-22: execution index and immutable-history memo
 
 EvalMath #122 separates F3/v1 retained bytes from transient sparse typed execution rows. Each demand decoded once; lazy suffix-validity memo preserves first failure and exact logical counters, bound to one immutable prepared history. All 38016 policy classifications and 10581 indexed transport comparisons pass. Actual suffix scans 8176 -> 489 on repeated audit; transport cap128 777 -> 180 with max 42 retained bytes and 120 typed index bytes excluding object overhead. Repair remains separately gated; empty-suffix fresh repairs get no suffix scan reduction. Previous native repair timing favors expanded baseline; new indexed timing pending. This is deterministic symbolic state reuse, not evidence of neural memory or mechanism. No protected confirmation.
+
+
+## EXTREMAL-23: prepared expanded recurrent-state control
+
+EvalMath #122 retains compact F3/v1 bytes and uses an opt-in expanded execution view with one prefix check and lazy per-record immutable suffix memo. 25344 policy classifications exact, 6986 prepared full + 6986 status-only comparisons. Memo scans 8408 -> 515; matched expanded and sparse memo transport both use 188 vs 842 suffix scans at cap128. Previous native indexed timing still favors expanded reference (25.35 vs 47.31ms repeated lookup median), motivating this direct representation control. Native prepared timing pending; no learned mechanism, timing improvement or resident-memory claim. All prior defaults unchanged.
