@@ -61,8 +61,6 @@ def sample(n,count,kind,seed):
             if mode=='lazy':assert set(req)==needed and len(req)==len(needed)
             v=res[mode];v['correct']+=1;v['initial']+=ini;v['requests']+=len(req);v['data_values']+=ini+len(req)
             b=(n-1).bit_length()
-            # Cost model: initial pointer; eager uses fixed positional values;
-            # orbit initial edges are address/value pairs, queries address/value pairs.
             v['bits']+=b+b*(ini if mode=='eager' else 2*ini)+2*b*len(req)
             v['zero_fetch']+=not req
     return {'n':n,'kind':kind,'cases':count,'ops':24,'query_count_hist':hist,'modes':res}
