@@ -1,0 +1,133 @@
+{
+  "schema": "plato-dyn-10-published-v1",
+  "source_blobs": {
+    "reuse.py": "4ae7813c06ae8f9194bd6632095e3de4578509fc",
+    "signed.py": "6ea1f872fb371e2a3b68e220fbd5ee37b81c4d19",
+    "hidden.py": "fbbad24f1e4324357245c464cbbd8cda74b9be8a"
+  },
+  "raw_sha256": {
+    "reuse.json": "f96b7f6246dbf92434a2c55686e658a76e68235c7144f47009af70bc89025baa",
+    "signed.json": "a41a3d504535a005b7ea0c60cc0371ae79fc5f4000ca88678f77dd9dff67b298",
+    "hidden.json": "cbdcea646ad61669597a0a84d3b022cbdfd6a68810ed10c33f2d0f2c5801b4d9"
+  },
+  "dependency_benchmark_sha256": "59b7c366c5e84f4cb831b9ef69e6a68e1ea6510294370bd5470837ad1d9c09fe",
+  "reuse": {
+    "test_families": 48,
+    "validation_families": 16,
+    "stable_n": 768,
+    "drift_n": 192,
+    "distinct_formulas": 1472,
+    "stable": {
+      "cold": [
+        166,
+        46075,
+        0.8291
+      ],
+      "fresh": [
+        712,
+        18584,
+        6.1577
+      ],
+      "cached": [
+        710,
+        18696,
+        0.9665
+      ],
+      "known": [
+        712,
+        18560,
+        0.6061
+      ]
+    },
+    "partial": {
+      "10": 282,
+      "20": 383,
+      "30": 540
+    },
+    "setup_map": [
+      1918,
+      1920
+    ],
+    "complete_maps": 47,
+    "fresh_map": [
+      30702,
+      30720
+    ],
+    "drift": {
+      "cold": 45,
+      "stale": 41,
+      "fresh": 190,
+      "direct_bridge": 190,
+      "composed": 189,
+      "known": 190
+    },
+    "bridge_map": [
+      1920,
+      1920
+    ],
+    "composed_map": [
+      1910,
+      1920
+    ],
+    "gate": {
+      "threshold": 2,
+      "stable_accepted": 768,
+      "drift_accepted": 18,
+      "stable_success": 710,
+      "drift_success": 177,
+      "cpu_s": 2.8815
+    },
+    "family_bootstrap": {
+      "draws": 10000,
+      "mean": 0.7083333333,
+      "ci95": [
+        0.6666666667,
+        0.75
+      ],
+      "positive_families": 48
+    }
+  },
+  "signed": {
+    "accepted": 192,
+    "exact": 192,
+    "assignment_checks": 8192,
+    "composition_checks": 192,
+    "symmetric_abstained": true
+  },
+  "hidden": {
+    "roots": 64,
+    "states": 32,
+    "arms": {
+      "cold": [
+        1536,
+        1073,
+        40531,
+        0
+      ],
+      "persistent": [
+        1536,
+        1482,
+        12236,
+        0
+      ],
+      "reference": [
+        1536,
+        1529,
+        71553,
+        0
+      ],
+      "stale": [
+        512,
+        370,
+        0,
+        139
+      ]
+    }
+  },
+  "limitations": [
+    "Synthetic related SAT formulas, parent identity given",
+    "No native Lean, Baby Goblin, CDCL or CI",
+    "Cache metadata not authenticated",
+    "Announced version change; verification excluded from query budget"
+  ]
+}
