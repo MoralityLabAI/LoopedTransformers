@@ -59,7 +59,7 @@ def run(a, arms=ARMS, hook_factory=ReaderIntervention, protocol_extra=None):
                     return z,v,list(h.trace),list(getattr(h,'dose_trace',[])),getattr(h,'first_messages',{})
             parity=[]
             for root in plan[:2]:
-                x=enc(root);install(3,True);z,v,_,_,_=probe(x,3,'plain',1.);install(3);q,w,_,_,_=probe(x,3,'plain',1.)
+                x=enc(root);install(3,True);z,v,_,_,_=probe(x,3,*arms[0]);install(3);q,w,_,_,_=probe(x,3,*arms[0])
                 parity.append(dict(root=root['root_id'],same_top1=bool(z.argmax()==q.argmax()),max_logit_delta=float((z-q).abs().max()),relative_writer_delta=rel(v,w)))
             write(a.out/'parity.json',parity)
             if any(not p['same_top1'] or p['max_logit_delta']>.05 or p['relative_writer_delta']>.005 for p in parity):raise RuntimeError('native/wrapper R3 parity failed')
