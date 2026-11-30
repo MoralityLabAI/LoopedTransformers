@@ -36,7 +36,9 @@ theorem residual_bound_real (f : ℝ → ℝ) (x t q : ℝ)
     (1-q)*|x-t| ≤ |x-f x| := by
   have htri : |x-t| ≤ |x-f x| + |f x-t| := by
     calc
-      |x-t| = |(x-f x)+(f x-t)| := by congr 1 <;> ring
+      |x-t| = |(x-f x)+(f x-t)| := by
+        congr 1
+        ring
       _ ≤ |x-f x| + |f x-t| := abs_add_le _ _
   rw [hfix] at hcontract
   nlinarith
