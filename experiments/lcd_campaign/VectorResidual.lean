@@ -61,11 +61,15 @@ theorem residual_bounds (F : E → E) (x t : E) (q : ℝ)
     (1-q)*‖x-t‖ ≤ ‖x-F x‖ ∧ ‖x-F x‖ ≤ (1+q)*‖x-t‖ := by
   have h1 : ‖x-t‖ ≤ ‖x-F x‖+‖F x-t‖ := by
     calc
-      ‖x-t‖ = ‖(x-F x)+(F x-t)‖ := by congr 1 <;> abel
+      ‖x-t‖ = ‖(x-F x)+(F x-t)‖ := by
+        congr 1
+        abel
       _ ≤ _ := norm_add_le _ _
   have h2 : ‖x-F x‖ ≤ ‖x-t‖+‖F x-t‖ := by
     calc
-      ‖x-F x‖ = ‖(x-t)-(F x-t)‖ := by congr 1 <;> abel
+      ‖x-F x‖ = ‖(x-t)-(F x-t)‖ := by
+        congr 1
+        abel
       _ ≤ _ := norm_sub_le _ _
   constructor <;> linarith
 
@@ -88,7 +92,9 @@ theorem perturbation_step (F : E → E) (x y t : E) (q eps : ℝ)
     (hc : ‖F x-t‖ ≤ q*‖x-t‖) (hp : ‖y-F x‖ ≤ eps) :
     ‖y-t‖ ≤ q*‖x-t‖+eps := by
   calc
-    ‖y-t‖ = ‖(y-F x)+(F x-t)‖ := by congr 1 <;> abel
+    ‖y-t‖ = ‖(y-F x)+(F x-t)‖ := by
+        congr 1
+        abel
     _ ≤ ‖y-F x‖+‖F x-t‖ := norm_add_le _ _
     _ ≤ _ := by linarith
 
