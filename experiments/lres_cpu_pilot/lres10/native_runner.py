@@ -9,7 +9,10 @@ ARMS=(('plain',1.),('bank_scale',.75),('bank_delta',.75),('message_scale',.75),(
 def write(path,record):
     with path.open('x',encoding='utf-8') as f:json.dump(record,f,indent=2,allow_nan=False);f.write('\n')
 
-def run(a):
+def run(a, arms=ARMS, hook_factory=ReaderIntervention, protocol_extra=None):
+    if not arms or arms[0][0] != "plain" or len(set(arms))!=len(arms):
+        raise ValueError("ordered unique arms must start with plain")
+    protocol_extra = {} if protocol_extra is None else protocol_extra
     import torch,psutil
     from research_gym.ink_fp_audit_01.core import UPSTREAM,digest,roots,grade
     from research_gym.inkling_routing_01.checkpoint import FILE_HASHES,TRANSFORMERS_VERSION,WEIGHTS,load_model,verify_metadata
@@ -24,6 +27,7 @@ def run(a):
     else:
         if not a.sha256:raise RuntimeError('edited checkpoint requires recorded SHA256 and separate provenance')
         expected=a.sha256
+    if protocol_extra.get('expected_checkpoint_sha256',expected)!=expected:raise RuntimeError('selection checkpoint mismatch')
     if digest(a.snapshot/WEIGHTS)!=expected or digest(a.snapshot/'tokenizer.json')!=FILE_HASHES['tokenizer.json']:raise RuntimeError('checkpoint/tokenizer hash mismatch')
     if psutil.virtual_memory().available<4*1024**3:raise RuntimeError('insufficient host memory')
     if a.device.startswith('cuda'):
@@ -36,7 +40,7 @@ def run(a):
     from safetensors import safe_open
     from transformers import AutoTokenizer
     plan=roots(seed=a.seed,n=a.roots);a.out.mkdir(parents=True,exist_ok=False)
-    write(a.out/'manifest.json',dict(schema='lres10-native-dev-v1',checkpoint=a.checkpoint,weight_sha256=expected,upstream=UPSTREAM,transformers=TRANSFORMERS_VERSION,torch=str(torch.__version__),device=a.device,roots=plan,depths=a.depths,arms=ARMS,scope='development only',cache=False,max_new_tokens=a.max_new_tokens,mode=a.mode))
+    write(a.out/'manifest.json',dict(schema='lres10-native-dev-v1',checkpoint=a.checkpoint,weight_sha256=expected,upstream=UPSTREAM,transformers=TRANSFORMERS_VERSION,torch=str(torch.__version__),device=a.device,roots=plan,depths=a.depths,arms=arms,protocol=protocol_extra,scope='development only',cache=False,max_new_tokens=a.max_new_tokens,mode=a.mode))
     try:
         tok=AutoTokenizer.from_pretrained(a.snapshot,local_files_only=True,trust_remote_code=False);tok.padding_side='left'
         with safe_open(str(a.snapshot/WEIGHTS),framework='pt',device='cpu') as wf:
@@ -49,13 +53,13 @@ def run(a):
                     d.forward=native;d.config.loop_num_passes=3;model.config.loop_num_passes=3
                 else:install_midstack_loop_forward(model,LoopConfig(num_passes=depth))
             def probe(x,depth,mode,beta):
-                with torch.inference_mode(),ReaderIntervention(d,depth,mode,beta) as h:
+                with torch.inference_mode(),hook_factory(d,depth,mode,beta) as h:
                     z=model(**x,use_cache=False,logits_to_keep=1).logits[:,-1].float().cpu();v=torch.stack(h.writer_vectors)
                     if h.completed!=1 or not torch.isfinite(z).all() or not torch.isfinite(v).all():raise RuntimeError('invalid prefill trace')
-                    return z,v,list(h.trace)
+                    return z,v,list(h.trace),list(getattr(h,'dose_trace',[])),getattr(h,'first_messages',{})
             parity=[]
             for root in plan[:2]:
-                x=enc(root);install(3,True);z,v,_=probe(x,3,'plain',1.);install(3);q,w,_=probe(x,3,'plain',1.)
+                x=enc(root);install(3,True);z,v,_,_,_=probe(x,3,'plain',1.);install(3);q,w,_,_,_=probe(x,3,'plain',1.)
                 parity.append(dict(root=root['root_id'],same_top1=bool(z.argmax()==q.argmax()),max_logit_delta=float((z-q).abs().max()),relative_writer_delta=rel(v,w)))
             write(a.out/'parity.json',parity)
             if any(not p['same_top1'] or p['max_logit_delta']>.05 or p['relative_writer_delta']>.005 for p in parity):raise RuntimeError('native/wrapper R3 parity failed')
@@ -63,13 +67,15 @@ def run(a):
             for root in plan:
                 x=enc(root)
                 for depth in a.depths:
-                    install(depth);baseline=None
-                    for mode,beta in ARMS if depth>3 else ARMS[:1]:
-                        start=time.perf_counter();z,v,trace=probe(x,depth,mode,beta)
-                        if mode=='plain':baseline=z
-                        rec=dict(root=root['root_id'],depth=depth,arm=mode,beta=beta,logit_rel=rel(baseline,z),same_top1=bool(z.argmax()==baseline.argmax()),trace=trace,writer_shape=list(v.shape),packed_count=packed_count,prefill_seconds=time.perf_counter()-start)
+                    install(depth);baseline=None;baseline_messages={}
+                    for mode,beta in arms if depth>3 else arms[:1]:
+                        start=time.perf_counter();z,v,trace,dose_trace,messages=probe(x,depth,mode,beta)
+                        if mode=='plain':baseline=z;baseline_messages=messages
+                        if messages.keys()!=baseline_messages.keys():raise RuntimeError('paired message trace mismatch')
+                        first_message_rel={str(k):rel(baseline_messages[k],v0) for k,v0 in messages.items()}
+                        rec=dict(root=root['root_id'],depth=depth,arm=mode,beta=beta,logit_rel=rel(baseline,z),same_top1=bool(z.argmax()==baseline.argmax()),trace=trace,dose_trace=dose_trace,first_message_rel=first_message_rel,writer_shape=list(v.shape),packed_count=packed_count,prefill_seconds=time.perf_counter()-start)
                         if a.mode=='behavior':
-                            with torch.inference_mode(),ReaderIntervention(d,depth,mode,beta,capture=False) as h:
+                            with torch.inference_mode(),hook_factory(d,depth,mode,beta,capture=False) as h:
                                 out=model.generate(**x,use_cache=False,do_sample=False,max_new_tokens=a.max_new_tokens)
                                 if not h.completed:raise RuntimeError('generation hook never fired')
                             raw=tok.decode(out[0,x['input_ids'].shape[1]:],skip_special_tokens=False);rec.update(raw=raw,**grade(raw,root['answer']))
