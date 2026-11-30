@@ -1,0 +1,347 @@
+{
+  "schema": "plato-dyn-05-v0",
+  "torch": "2.10.0+cpu",
+  "wall_seconds": 8.270655175000229,
+  "source_sha256": "32b653ea2f3270711d17f9c76a9469c3aeb84567116ad5eaa0244bf9500af9ef",
+  "weights_sha256": {
+    "340": "37dbfcffa9d5881ab2863892733ed038ff4fdf5fa739d6af636f3a5c5f4b046c",
+    "341": "ad751fe93e00ae9c873633d2068a3b10e09a577bbfa43207b3d67d6e88102330",
+    "342": "c8b6def22dc90d0785b180431264e0c656366dd8d902ec9523846ece933eaa8d",
+    "343": "875ef4525755a4708cb7b06808018ab6c2c52f31aae633c39a60e8d04cb91fde",
+    "344": "6b453a027ce707fdc925c97b8be34018899a7c2fa855506c2cc00dc3d4cc070e",
+    "345": "102567b0287964a11b86905a6d85bb6cca850b5b9df0d94a7d5a079604f07f1f",
+    "346": "2655cb18334d51a17353fb4d56fad100f10c42f086f5ebc4b2a08023297f487a",
+    "347": "b5d23d80ff3d41b44aa7ea82e980b54d528601998a06ba6fe769486e0e148d8d"
+  },
+  "receipt_sha256": "0656d95e62a68ede296ca63fd17ead3a21afd1c499d3a20b08a89d15d89ac99c",
+  "quotients": {
+    "follow": {
+      "actions": [
+        20
+      ],
+      "counts": [
+        4,
+        16,
+        52,
+        124,
+        196
+      ],
+      "classes": 196,
+      "max_class_size": 64,
+      "mean_class_size": 5.224489795918367,
+      "fixed_bits": 8,
+      "entropy_bits": 6.4375
+    },
+    "write0": {
+      "actions": [
+        20,
+        0,
+        1,
+        2,
+        3
+      ],
+      "counts": [
+        4,
+        16,
+        52,
+        349,
+        547,
+        601
+      ],
+      "classes": 601,
+      "max_class_size": 64,
+      "mean_class_size": 1.7038269550748752,
+      "fixed_bits": 10,
+      "entropy_bits": 7.984375
+    },
+    "reset0": {
+      "actions": [
+        20,
+        16
+      ],
+      "counts": [
+        4,
+        16,
+        133,
+        313,
+        367
+      ],
+      "classes": 367,
+      "max_class_size": 64,
+      "mean_class_size": 2.790190735694823,
+      "fixed_bits": 9,
+      "entropy_bits": 7.65625
+    },
+    "reset_all": {
+      "actions": [
+        20,
+        16,
+        17,
+        18,
+        19
+      ],
+      "counts": [
+        4,
+        16,
+        1024
+      ],
+      "classes": 1024,
+      "max_class_size": 1,
+      "mean_class_size": 1,
+      "fixed_bits": 10,
+      "entropy_bits": 10
+    },
+    "write_all": {
+      "actions": [
+        20,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "counts": [
+        4,
+        16,
+        52,
+        1024
+      ],
+      "classes": 1024,
+      "max_class_size": 1,
+      "mean_class_size": 1,
+      "fixed_bits": 10,
+      "entropy_bits": 10
+    },
+    "full": {
+      "actions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "counts": [
+        4,
+        16,
+        1024
+      ],
+      "classes": 1024,
+      "max_class_size": 1,
+      "mean_class_size": 1,
+      "fixed_bits": 10,
+      "entropy_bits": 10
+    }
+  },
+  "policy": {
+    "follow": {
+      "n": 12288,
+      "competent": 12267,
+      "decoded": 12288,
+      "coverage": 11136,
+      "oracle": {
+        "follow": 12288
+      },
+      "correct": {
+        "native": 12282,
+        "unpatched": 0,
+        "ridge": 12255,
+        "ridge_mixed": 12230,
+        "pairwise": 12282,
+        "full_replay": 12282,
+        "quotient_replay": 12288,
+        "quotient_centroid": 11136,
+        "follow_quotient_replay": 12288
+      },
+      "competent_correct": {
+        "native": 12267,
+        "unpatched": 0,
+        "ridge": 12240,
+        "ridge_mixed": 12215,
+        "pairwise": 12267,
+        "full_replay": 12267,
+        "quotient_replay": 12267,
+        "quotient_centroid": 11115,
+        "follow_quotient_replay": 12267
+      }
+    },
+    "reset0": {
+      "n": 12288,
+      "competent": 12229,
+      "decoded": 12288,
+      "coverage": 9408,
+      "oracle": {
+        "reset0": 12288,
+        "follow": 8160
+      },
+      "correct": {
+        "native": 12267,
+        "unpatched": 0,
+        "ridge": 12259,
+        "ridge_mixed": 12255,
+        "pairwise": 12269,
+        "full_replay": 12273,
+        "quotient_replay": 12266,
+        "quotient_centroid": 9408,
+        "follow_quotient_replay": 8157
+      },
+      "competent_correct": {
+        "native": 12229,
+        "unpatched": 0,
+        "ridge": 12216,
+        "ridge_mixed": 12212,
+        "pairwise": 12225,
+        "full_replay": 12228,
+        "quotient_replay": 12221,
+        "quotient_centroid": 9392,
+        "follow_quotient_replay": 8148
+      }
+    },
+    "write0": {
+      "n": 12160,
+      "competent": 11995,
+      "decoded": 12160,
+      "coverage": 5472,
+      "oracle": {
+        "write0": 12160,
+        "follow": 10056
+      },
+      "correct": {
+        "native": 12108,
+        "unpatched": 0,
+        "ridge": 12080,
+        "ridge_mixed": 12058,
+        "pairwise": 12109,
+        "full_replay": 12120,
+        "quotient_replay": 12118,
+        "quotient_centroid": 5472,
+        "follow_quotient_replay": 10023
+      },
+      "competent_correct": {
+        "native": 11995,
+        "unpatched": 0,
+        "ridge": 11951,
+        "ridge_mixed": 11925,
+        "pairwise": 11987,
+        "full_replay": 11989,
+        "quotient_replay": 11986,
+        "quotient_centroid": 5435,
+        "follow_quotient_replay": 9934
+      }
+    },
+    "full": {
+      "n": 11888,
+      "competent": 11725,
+      "decoded": 11888,
+      "coverage": 0,
+      "oracle": {
+        "full": 11888,
+        "follow": 8080
+      },
+      "correct": {
+        "native": 11841,
+        "unpatched": 1,
+        "ridge": 11820,
+        "ridge_mixed": 11811,
+        "pairwise": 11838,
+        "full_replay": 11836,
+        "quotient_replay": 11836,
+        "quotient_centroid": 0,
+        "follow_quotient_replay": 8053
+      },
+      "competent_correct": {
+        "native": 11725,
+        "unpatched": 0,
+        "ridge": 11695,
+        "ridge_mixed": 11685,
+        "pairwise": 11715,
+        "full_replay": 11712,
+        "quotient_replay": 11712,
+        "quotient_centroid": 0,
+        "follow_quotient_replay": 7959
+      }
+    }
+  },
+  "stages": {
+    "0": {
+      "n": 12288,
+      "native": 12282,
+      "arms": {
+        "initial": {
+          "correct": 12255,
+          "mean_step_defect": 0.8201274201273918
+        },
+        "aligned": {
+          "correct": 11111,
+          "mean_step_defect": 0.4035610780119896
+        },
+        "mixed": {
+          "correct": 12230,
+          "mean_step_defect": 0.30501096323132515
+        }
+      }
+    },
+    "1": {
+      "n": 12288,
+      "native": 12281,
+      "arms": {
+        "initial": {
+          "correct": 8780,
+          "mean_step_defect": 0.8239081054925919
+        },
+        "aligned": {
+          "correct": 12234,
+          "mean_step_defect": 0.35424281656742096
+        },
+        "mixed": {
+          "correct": 12209,
+          "mean_step_defect": 0.35734598338603973
+        }
+      }
+    },
+    "4": {
+      "n": 12288,
+      "native": 12232,
+      "arms": {
+        "initial": {
+          "correct": 8711,
+          "mean_step_defect": 0.8001669496297836
+        },
+        "aligned": {
+          "correct": 12000,
+          "mean_step_defect": 0.3697880320250988
+        },
+        "mixed": {
+          "correct": 11949,
+          "mean_step_defect": 0.3693029396235943
+        }
+      }
+    }
+  }
+}

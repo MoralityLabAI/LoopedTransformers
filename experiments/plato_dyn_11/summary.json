@@ -1,0 +1,164 @@
+{
+  "schema": "plato-dyn11-published-v1",
+  "bank": {
+    "threshold": 97,
+    "validation": [
+      32,
+      16
+    ],
+    "test": [
+      64,
+      32
+    ],
+    "present": {
+      "top1": 30,
+      "shortlist4": 51,
+      "selected": 50,
+      "full_signed_map": 45,
+      "accepted": 47,
+      "cold": [
+        31,
+        3407
+      ],
+      "gated": [
+        42,
+        2362
+      ],
+      "known": [
+        53,
+        1814
+      ],
+      "known_parent_inferred": [
+        49,
+        2015
+      ],
+      "random_bank": [
+        18,
+        3706
+      ]
+    },
+    "absent": {
+      "accepted": 0,
+      "cold": [
+        13,
+        1826
+      ],
+      "gated": [
+        13,
+        1826
+      ]
+    },
+    "present_cpu_s": {
+      "cold": 0.0684,
+      "gated": 1.5112
+    }
+  },
+  "memory": {
+    "test_roots": 48,
+    "episodes_per_root": 32,
+    "budget": 32,
+    "arms": {
+      "cold": [
+        972,
+        37019
+      ],
+      "full_flush": [
+        1425,
+        19165
+      ],
+      "selective_unbounded": [
+        1508,
+        9556
+      ],
+      "ttl3": [
+        1484,
+        29726
+      ],
+      "lru16": [
+        1005,
+        36764
+      ],
+      "lru48": [
+        1321,
+        34236
+      ],
+      "lfu48": [
+        1413,
+        34488
+      ],
+      "dual_isolated": [
+        1301,
+        34449
+      ],
+      "dual_exchange": [
+        1316,
+        34578
+      ],
+      "learned_fixed2": [
+        1327,
+        35501
+      ],
+      "oldest_fixed2": [
+        1303,
+        35484
+      ],
+      "random_audit_fixed2": [
+        1333,
+        35435
+      ]
+    },
+    "selective_invalid_proposals_detected": 474,
+    "exchange_packets": 11886,
+    "risk_fit_samples": 921,
+    "risk_positive": 11,
+    "validation_audits": {
+      "learned": 2,
+      "oldest": 4,
+      "random_audit": 2
+    }
+  },
+  "qualification": {
+    "test_arm_episode_receipts": 23040,
+    "accepted_test_plans_independently_replayed": 19678,
+    "test_path_edges": 54999,
+    "training_rollouts": 892,
+    "training_roots": 32,
+    "training_query_events": 19233,
+    "training_path_edges": 2492,
+    "all_checks_passed": true
+  },
+  "causal_export": {
+    "rows": 1024,
+    "verified_plan": 892,
+    "abstain": 132,
+    "queries": 22948,
+    "bytes": 6263073,
+    "sha256": "6d205b5d00ad461a3a00f749230aaae711ac94003455807658fac95bb0ce1342",
+    "train_seeds": [
+      112000,
+      112031
+    ],
+    "validation_seeds": [
+      113000,
+      113015
+    ],
+    "test_seeds": [
+      114000,
+      114047
+    ]
+  },
+  "source_blobs": {
+    "bank.py": "f268a788f11796907d92f740abec1c7e41c94251",
+    "memory.py": "ea4422714c8315a85a2c6bc1250705ea0a4a6f67",
+    "qualify.py": "08b6051f4356ed0b3630bbd097d27ca50353b84c",
+    "export.py": "85412b89aa9005625f0b3b89fb1ee814d0438962",
+    "dependency_benchmark.py": "ef95f8147c537c05254f10de63b2cc53544aea9a"
+  },
+  "raw_sha256": {
+    "bank.json": "d9a8a66efdb3c257fe0f5fe45a38f0dc03642a65deee7112304d582f11a08289",
+    "memory.json": "499b210398fd1452fd9110ec9f92d6bbb5d9fbd2d977e05f74185c10477648d8",
+    "qualification.json": "46aa7d6dc9dab6ff733fd6d2b20511fda579ab2aac9e0ff614cb0d777efe8632",
+    "train_rollouts.jsonl": "905cf7f80f85245e24ef18d6323d0815f9bc10172d16179044f64830b4cdb5c7"
+  },
+  "archive_sha256": "964cbf78d0d0ba52b4652e81d537f1b42011c2c2ae48781f68f99c6aa538f13c"
+}
