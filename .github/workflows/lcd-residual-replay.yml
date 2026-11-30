@@ -1,0 +1,65 @@
+name: LCD residual calculus replay
+on:
+  pull_request:
+    paths:
+      - "experiments/lcd_campaign/ResidualCalculus.lean"
+      - "experiments/lcd_campaign/lean_replay/**"
+      - ".github/workflows/lcd-residual-replay.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  kernel-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: experiments/lcd_campaign/lean_replay
+          auto-config: false
+          build: false
+          test: false
+          use-mathlib-cache: true
+      - name: Replay exact source and audit theorem axioms
+        working-directory: experiments/lcd_campaign/lean_replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/lcd-replay"
+          {
+            git rev-parse HEAD
+            lean --version
+            sha256sum ../ResidualCalculus.lean lean-toolchain lakefile.toml lake-manifest.json
+            test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = d13f23b723b8a846827a245b89c10fc7d3f11612
+          } | tee "$RUNNER_TEMP/lcd-replay/provenance.txt"
+          test -z "$(git status --porcelain -- lean-toolchain lakefile.toml lake-manifest.json)"
+          cp ../ResidualCalculus.lean "$RUNNER_TEMP/lcd-replay/ResidualCalculus.lean"
+          cat >> "$RUNNER_TEMP/lcd-replay/ResidualCalculus.lean" <<'LEAN'
+
+          #print axioms LCD.affine_residual_three
+          #print axioms LCD.nonlinear_residual_three
+          #print axioms LCD.signed_scalar_cancel
+          #print axioms LCD.phase_two
+          #print axioms LCD.residual_bound_real
+          LEAN
+          lake env lean -DwarningAsError=true "$RUNNER_TEMP/lcd-replay/ResidualCalculus.lean" 2>&1 | tee "$RUNNER_TEMP/lcd-replay/kernel.log"
+          python - "$RUNNER_TEMP/lcd-replay/kernel.log" <<'PY'
+          import pathlib, re, sys
+          log = pathlib.Path(sys.argv[1]).read_text()
+          names = ["affine_residual_three", "nonlinear_residual_three",
+                   "signed_scalar_cancel", "phase_two", "residual_bound_real"]
+          for name in names:
+              pattern = r"'LCD\." + name + r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)"
+              m = re.search(pattern, log)
+              assert m, name
+              actual = {a.strip() for a in (m.group(1) or "").split(",") if a.strip()}
+              assert actual <= {"propext", "Quot.sound", "Classical.choice"}, (name, actual)
+          print("5/5 theorem axiom audits passed")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lcd-residual-kernel-receipt
+          path: ${{ runner.temp }}/lcd-replay/
+          if-no-files-found: warn
