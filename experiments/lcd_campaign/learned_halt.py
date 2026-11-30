@@ -24,7 +24,7 @@ def train(dev):
     # Backward recursion: fit realized utility of later learned policy minus stop-now on dev.
     weights={}
     for k in (5,4,3):
-        X=np.array([features(h,k) for _,_,_,t,h in dev]); Y=np.array([utility(t,h,choose(h,weights,k+1))-utility(t,h,k) for _,_,_,t,h in dev])
+        X=np.array([features(h,k) for _,_,_,t,h in dev]); Y=np.array([utility(t,h,choose(h,weights,k+1))-utility(t,h,k) for _,_,_,t,h in dev]);
         weights[k]=np.linalg.solve(X.T@X+np.eye(X.shape[1])*.5,X.T@Y)
     return weights
 
