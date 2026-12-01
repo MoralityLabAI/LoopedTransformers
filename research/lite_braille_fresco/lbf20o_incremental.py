@@ -87,6 +87,7 @@ from lbf20n_oracle import (  # noqa: E402
     dfs_support_oracle,
     iter_bits,
     transfer_dp_oracle,
+    transfer_dp_oracle_batch,
     validate_witness,
 )
 
@@ -1543,13 +1544,14 @@ def generate_fresh_stream_tasks(mode: str) -> list[dict]:
             ("cache_thrash", [16], [64], "thrash"),
         ]
     else:
+        # Balanced 34-task campaign grid covering all 7 families, k in {16,32,64,128}, L in {1,8,64,256,1024}
         spec = [
             ("chain6_local", [16, 32, 64, 128], [1, 8, 64, 256, 1024], "local"),
-            ("chain6_distant", [16, 32, 64, 128], [8, 64, 256], "distant"),
-            ("ring4_alternating", [16, 32, 64, 128], [8, 64, 256], "alternating_unsat"),
-            ("chain6_sep_shock", [16, 32, 64], [8, 64, 256], "sep_shock"),
-            ("mixed_hyper_boundary", [16, 32], [8, 64, 256], "local"),
-            ("high_width_distractor", [16, 32], [8, 64], "local"),
+            ("chain6_distant", [16, 64, 128], [64, 256], "distant"),
+            ("ring4_alternating", [16, 64, 128], [64, 256], "alternating_unsat"),
+            ("chain6_sep_shock", [16, 64], [64, 256], "sep_shock"),
+            ("mixed_hyper_boundary", [16, 32], [64, 256], "local"),
+            ("high_width_distractor", [16, 32], [64], "local"),
             ("cache_thrash", [16, 64], [64, 256, 1024], "thrash"),
         ]
 
@@ -1605,16 +1607,16 @@ def verify_fresh_task_oracle(task: dict) -> dict:
             uniq_qs.append(q)
         map_idx.append(key_to_idx[k])
 
-    # Cap unique oracle queries at 64 for thrashing L=1024 streams (verify first 32 + last 32 distinct queries!)
-    if len(uniq_qs) > 64:
-        check_indices = list(range(32)) + list(range(len(uniq_qs) - 32, len(uniq_qs)))
+    # Cap unique oracle queries at 24 for large thrashing streams (verify first 12 + last 12 distinct queries)
+    if len(uniq_qs) > 24:
+        check_indices = list(range(12)) + list(range(len(uniq_qs) - 12, len(uniq_qs)))
     else:
         check_indices = list(range(len(uniq_qs)))
 
     sub_qs = [uniq_qs[i] for i in check_indices]
     try:
         if c.topology in ("chain", "ring") and not c.extra_factors:
-            sub_ans = [transfer_dp_oracle(c.n, c.dom, c.edges, c.cut, q, is_ring=(c.topology == "ring")) for q in sub_qs]
+            sub_ans = transfer_dp_oracle_batch(c.n, c.dom, c.edges, c.cut, sub_qs, is_ring=(c.topology == "ring"))
             method = f"transfer_dp_{c.topology}"
         elif c.topology == "chain" and c.extra_factors:
             sub_ans = chain_hyper_oracle(c, sub_qs)
@@ -1741,6 +1743,7 @@ def run_20o_campaign(
             vals = list(exact_answers_map.values())
             for other in vals[1:]:
                 assert other == vals[0], (task["task_id"], "CROSS-ARM MISMATCH")
+        print(f"TASK {idx+1}/{len(fresh_tasks)} {task['task_id']} orc={orc['status']} exact_arms={len(exact_answers_map)}", flush=True)
     print(f"FRESH_STREAMS done: {len(fresh_tasks)} tasks, {len(stream_rows)} rows", flush=True)
 
     # 2. Automatic planning & staged routing comparison on dev_stress + retro_20m

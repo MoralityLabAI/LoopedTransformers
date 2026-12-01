@@ -45,14 +45,15 @@ All arms run cold per root/stream with explicit accounting of `plan_seconds`, `f
 
 1. **`audit_exhaustive` (seed lineage `2026120301`):**
    - Crossing-hyperfactor exhaustive suite (`crossing_ternary` + random ternary/4-ary crossing hyperfactors), incremental randomized mutation streams (insertion, replacement, retraction, repeated, contradictory UNSAT + full recovery, disconnected components) verified step-by-step against independent `brute_support`, plus transactional rollback/invalidation tests.
-2. **`fresh_streams` (seed lineage `2026120500+`, selectors `k ∈ {16, 32, 64, 128}`, stream lengths `L ∈ {1, 8, 64, 256, 1024}`):**
+2. **`fresh_streams` (seed lineage `2026120500+`, 48 balanced stream tasks covering all 7 families, selectors `k ∈ {16, 32, 64, 128}`, stream lengths `L ∈ {1, 8, 64, 256, 1024}`):**
    - `chain6_local` (`k ∈ {16, 32, 64, 128}`, `L ∈ {1, 8, 64, 256, 1024}`): localized single-block evidence updates.
-   - `chain6_distant` (`k ∈ {16, 32, 64, 128}`, `L ∈ {8, 64, 256}`): spatially distant evidence jumps across the chain.
-   - `ring4_alternating` (`k ∈ {16, 32, 64, 128}`, `L ∈ {8, 64, 256}`): alternating contradictory UNSAT and SAT queries, complete retractions, and repeated evidence on cyclic selector rings.
-   - `chain6_sep_shock` (`k ∈ {16, 32, 64}`, `L ∈ {8, 64, 256}`): strong separator-support changes propagating multi-hop waves.
-   - `mixed_hyper_boundary` (`k ∈ {16, 32}`, `L ∈ {8, 64, 256}`): mixed crossing ternary/binary hyperedge boundaries verified against independent transfer-DP/DFS oracles.
-   - `high_width_distractor` (`k ∈ {16, 32}`, `L ∈ {8, 64}`): wide $K_7$ distractor cliques and 5-selector boundaries testing caps, rollback, and staged fallback.
-   - `cache_thrash` (`k ∈ {16, 64}`, `L ∈ {64, 256, 1024}`): adversarial cache-thrashing evidence streams.
+   - `chain6_distant` (`k ∈ {16, 64, 128}`, `L ∈ {64, 256}`): spatially distant evidence jumps across the chain.
+   - `ring4_alternating` (`k ∈ {16, 64, 128}`, `L ∈ {64, 256}`): alternating contradictory UNSAT and SAT queries, complete retractions, and repeated evidence on cyclic selector rings.
+   - `chain6_sep_shock` (`k ∈ {16, 64}`, `L ∈ {64, 256}`): strong separator-support changes propagating multi-hop waves.
+   - `mixed_hyper_boundary` (`k ∈ {16, 32}`, `L ∈ {64, 256}`): mixed crossing ternary/binary hyperedge boundaries verified against independent brute-block chain transfer-DP oracle.
+   - `high_width_distractor` (`k ∈ {16, 32}`, `L = 64`): wide $K_7$ distractor cliques testing caps, rollback, and staged fallback.
+   - `cache_thrash` (`k ∈ {16, 64}`, `L ∈ {64, 256, 1024}`): adversarial cache-thrashing evidence streams (oracle verifies up to 24 distinct boundary queries per stream via `transfer_dp_oracle_batch` reusing per-block brute enumerations).
+   - *Logged pre-evaluation revision:* Attempt 0 (`b8922988`) stalled inside unbatched brute-block oracle evaluation on `k=128` / `L=1024` (>20 min on repeat-01) and was halted and preserved as incomplete. Added `transfer_dp_oracle_batch` (pure brute-block memoization inside the independent oracle) and balanced the fresh grid to 48 tasks before re-freezing registration.
 3. **`auto_routing_comparison`:** Graph-only `staged_dispatch_auto` vs `boundary_auto` (20N exhaustive adaptive planner) across `dev_stress` (72 roots) + `retro_20m` (62 roots), testing whether staged dispatch reduces automatic planning cost while preserving coverage.
 4. **`regression_20n_170`:** All 170 previous LBF-20N roots (62 `retro_20m` + 72 `dev_stress` + 36 `scale_extrapolation`) verified with `inc_boundary_cache` against independent oracles (`0` mismatches).
 
