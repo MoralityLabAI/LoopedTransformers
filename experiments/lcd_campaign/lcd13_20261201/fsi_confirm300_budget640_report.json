@@ -1,0 +1,64 @@
+{
+  "accuracy_intervals": {
+    "baseline": [
+      0.37519073486328125,
+      0.5063247680664062
+    ],
+    "candidate": [
+      0.6893768310546875,
+      0.8042793273925781
+    ],
+    "method": "outward_exact_Clopper_Pearson_iid_cases"
+  },
+  "alpha": 0.05,
+  "baseline_accuracy": 0.44,
+  "baseline_correct": 132,
+  "baseline_only": 3,
+  "candidate_accuracy": 0.75,
+  "candidate_correct": 225,
+  "candidate_only": 96,
+  "case_effect_exact": "31/100",
+  "case_weighted_effect": 0.31,
+  "cluster_bootstrap_interval": [
+    0.25,
+    0.37
+  ],
+  "cluster_bootstrap_method": "approximate_equal_cluster_percentile_resampling",
+  "cluster_bootstrap_resamples": 4096,
+  "cluster_effect_exact": "31/100",
+  "cluster_macro_effect": 0.31,
+  "clusters_independent": true,
+  "discordant": 99,
+  "evaluation_mode": "sampled",
+  "exchangeable_pair_labels": true,
+  "experiment_id": "lcd13-confirm300-budget640-exact",
+  "familywise_alpha": 0.025,
+  "gate_reasons": [],
+  "hoeffding_one_sided_effect_bounds": [
+    0.1531799448600629,
+    0.4668200551399371
+  ],
+  "hypothesis_preregistered": true,
+  "input_filenames": [
+    "fsi_confirm300_budget640_cases.jsonl",
+    "fsi_confirm300_budget640_registration.json"
+  ],
+  "min_independent_clusters": 20,
+  "minimum_effect": 0.05,
+  "n_cases": 300,
+  "n_clusters": 300,
+  "outcomes_sha256": "3890b206642d5221c0250f317ce7f67fc26aef09224dea748dc0eaa3fa914179",
+  "p_bonferroni": 1.0211015557180777e-24,
+  "p_exact_fraction": "20225/39614081257132168796771975168",
+  "p_unadjusted": 5.105507778590388e-25,
+  "planned_comparisons": 2,
+  "registration_sha256": "a1cda176df5ff9fc9c3e6273c7fec82e4bb3e509ed47425d08f1a609fd8912e9",
+  "resample_seed": 20261117,
+  "schema_version": 1,
+  "scope_note": "Independent representative clusters and symmetric paired-label null are declared assumptions; clustered bootstrap has weak small-G coverage. Floors above zero require conservative Hoeffding lower bounds. Bonferroni covers the stated preplanned family only. Reuse requires an untouched sealed confirmation readout.",
+  "sealed_readout": true,
+  "target_population": "300 fresh independent roots across 6 verified gym families (50 per family, excluding LCD-12); exact verified completion within <=640 total completion tokens",
+  "test": "exact_McNemar_independent_pairs",
+  "ties": 201,
+  "verdict": "confirmed"
+}
