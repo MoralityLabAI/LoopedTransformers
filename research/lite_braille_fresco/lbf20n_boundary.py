@@ -537,8 +537,53 @@ def residual_components(c: Case, cut=None) -> list[tuple[int, ...]]:
     return out
 
 
+def _component_crossing_factors(c: Case, vs: tuple[int, ...], cut_set: set[int]) -> list[tuple]:
+    """Return all crossing extra_factors touching both component `vs` and `cut_set`."""
+    vs_set = set(vs)
+    out = []
+    for idx, (sc, mask) in enumerate(c.extra_factors):
+        assert len(set(sc)) == len(sc), f"Duplicate variable in factor scope {sc}"
+        sc_set = set(sc)
+        if (sc_set & vs_set) and (sc_set & cut_set):
+            assert sc_set <= (vs_set | cut_set), (
+                f"Crossing factor {sc} spans multiple disconnected residual components"
+            )
+            cut_pos = tuple((p, v) for p, v in enumerate(sc) if v in cut_set)
+            res_pos = tuple((p, v) for p, v in enumerate(sc) if v in vs_set)
+            res_scope = tuple(v for _, v in res_pos)
+            out.append((idx, sc, mask, cut_pos, res_pos, res_scope))
+    return out
+
+
+def _condition_hyperfactor(
+    mask: int,
+    cut_pos: tuple[tuple[int, int], ...],
+    res_pos: tuple[tuple[int, int], ...],
+    assigned: dict[int, int],
+) -> int:
+    """Slice packed hyperfactor bitmask onto residual variables given boundary assignment."""
+    out = 0
+    for x in bits(mask):
+        ok = True
+        for p, v in cut_pos:
+            if digit(x, p) != assigned[v]:
+                ok = False
+                break
+        if not ok:
+            continue
+        r_idx = 0
+        for j, (p, _) in enumerate(res_pos):
+            r_idx |= digit(x, p) << (2 * j)
+        out |= 1 << r_idx
+    return out
+
+
 class Component:
-    """Component-local calibrated factor with immutable base cache and bounded query LRU."""
+    """Component-local calibrated factor with immutable base cache and bounded query LRU.
+
+    Handles both incident binary edges and arbitrary-arity crossing hyperfactors.
+    Every conditioned residual factor is included in calibration and cache keys.
+    """
 
     def __init__(
         self,
@@ -554,22 +599,33 @@ class Component:
     ):
         self.c = c
         self.vs = vs
+        self.vs_set = set(vs)
         self.st = st
         self.lru_max = lru_max
         cut_set = set(cut)
-        self.boundary = tuple(sorted(i for i in cut_set if any((i, j) in rel for j in vs)))
+        self.crossing_factors = _component_crossing_factors(c, vs, cut_set)
+        self.crossing_res_scopes = tuple(item[5] for item in self.crossing_factors)
+
+        bnd_vars = {i for i in cut_set if any((i, j) in rel for j in vs)}
+        for _, _, _, cut_pos, _, _ in self.crossing_factors:
+            for _, u in cut_pos:
+                bnd_vars.add(u)
+        self.boundary = tuple(sorted(bnd_vars))
+
         self.factors = original_factors(c, vs)
-        self.tree = Junction(vs, [f for f, _ in self.factors], bag_cap, st, deadline=deadline)
+        all_scopes = [f for f, _ in self.factors] + list(self.crossing_res_scopes)
+        self.tree = Junction(vs, all_scopes, bag_cap, st, deadline=deadline)
         raw_count = math.prod(c.dom[v].bit_count() for v in self.boundary)
         if raw_count > boundary_cap:
             raise Cap("boundary_cap")
-        self.signatures: dict[int, tuple[int, ...]] = {}
-        self.base: dict[tuple[int, ...], tuple] = {}
+        self.signatures: dict[int, tuple] = {}
+        self.base: dict[tuple, tuple] = {}
         self.memo: collections.OrderedDict = collections.OrderedDict()
         for a_tuple in itertools.product(*(tuple(bits(c.dom[v])) for v in self.boundary)):
             if deadline is not None and time.perf_counter() > deadline:
                 raise Cap("wall_cap")
             st["boundary_rows"] += 1
+            assigned = dict(zip(self.boundary, a_tuple))
             sig = []
             for v in vs:
                 m = c.dom[v]
@@ -580,11 +636,23 @@ class Component:
             sig_t = tuple(sig)
             if not all(sig_t):
                 continue
-            self.signatures[code(a_tuple)] = sig_t
-            if sig_t not in self.base:
+            cond_masks = []
+            feasible_cross = True
+            for _, _, mask, cut_pos, res_pos, _ in self.crossing_factors:
+                cm = _condition_hyperfactor(mask, cut_pos, res_pos, assigned)
+                if not cm:
+                    feasible_cross = False
+                    break
+                cond_masks.append(cm)
+            if not feasible_cross:
+                continue
+            ckey = (sig_t, tuple(cond_masks))
+            self.signatures[code(a_tuple)] = ckey
+            if ckey not in self.base:
                 st["base_calibrations"] += 1
-                loc = self.tree.calibrate(self.factors, dict(zip(vs, sig_t)), deadline=deadline)
-                self.base[sig_t] = (loc, self.tree.support(loc))
+                cal_factors = self.factors + list(zip(self.crossing_res_scopes, cond_masks))
+                loc = self.tree.calibrate(cal_factors, dict(zip(vs, sig_t)), deadline=deadline)
+                self.base[ckey] = (loc, self.tree.support(loc))
             else:
                 st["base_hits"] += 1
         st["distinct_base_signatures"] += len(self.base)
@@ -593,20 +661,22 @@ class Component:
         ev = tuple((i, evidence[i]) for i in self.vs if i in evidence)
         mask = 0
         data = {}
-        for a, sig in self.signatures.items():
-            loc, sup = self.base[sig]
+        for a, ckey in self.signatures.items():
+            sig_t, cond_masks = ckey
+            loc, sup = self.base[ckey]
             if ev and loc is not None:
-                k = (sig, ev)
+                k = (ckey, ev)
                 if self.lru_max > 0 and k in self.memo:
                     self.st["query_hits"] += 1
                     self.memo.move_to_end(k)
                     loc, sup = self.memo[k]
                 else:
                     self.st["query_misses"] += 1
-                    d = dict(zip(self.vs, sig))
+                    d = dict(zip(self.vs, sig_t))
                     for i, m in ev:
                         d[i] &= m
-                    loc = self.tree.calibrate(self.factors, d, deadline=deadline)
+                    cal_factors = self.factors + list(zip(self.crossing_res_scopes, cond_masks))
+                    loc = self.tree.calibrate(cal_factors, d, deadline=deadline)
                     sup = self.tree.support(loc)
                     if self.lru_max > 0:
                         self.memo[k] = (loc, sup)
@@ -623,6 +693,69 @@ class Component:
         base_bits = sum(loc is not None for loc, _ in self.base.values()) * tree_bits
         memo_bits = sum(loc is not None for loc, _ in self.memo.values()) * tree_bits
         return base_bits, memo_bits
+
+
+def verify_factor_accounting(c: Case, cut_set: set[int], units: list[Component]) -> dict[str, int]:
+    """Verify every original variable, binary edge, and extra_factor is accounted for exactly once."""
+    # 1. Variables form exact partition of range(c.n)
+    var_owners: list[int] = list(cut_set)
+    for u in units:
+        var_owners.extend(u.vs)
+    assert len(var_owners) == c.n and set(var_owners) == set(range(c.n)), "Variable partition violated"
+
+    # 2. Binary edges accounted for exactly once
+    edge_counts = [0] * len(c.edges)
+    cut_edges = 0
+    comp_internal_edges = 0
+    comp_incident_edges = 0
+    for idx, (u, v, _) in enumerate(c.edges):
+        if u in cut_set and v in cut_set:
+            edge_counts[idx] += 1
+            cut_edges += 1
+        else:
+            for unit in units:
+                if u in unit.vs_set and v in unit.vs_set:
+                    edge_counts[idx] += 1
+                    comp_internal_edges += 1
+                elif (u in cut_set and v in unit.vs_set) or (v in cut_set and u in unit.vs_set):
+                    cvar = u if u in cut_set else v
+                    assert cvar in unit.boundary, f"Incident cutset var {cvar} missing from boundary"
+                    edge_counts[idx] += 1
+                    comp_incident_edges += 1
+    assert all(cnt == 1 for cnt in edge_counts), f"Binary edge accounting mismatch: {edge_counts}"
+
+    # 3. Extra hyperfactors accounted for exactly once
+    extra_counts = [0] * len(c.extra_factors)
+    cut_extra = 0
+    comp_internal_extra = 0
+    comp_crossing_extra = 0
+    for idx, (sc, _) in enumerate(c.extra_factors):
+        sc_set = set(sc)
+        if sc_set <= cut_set:
+            extra_counts[idx] += 1
+            cut_extra += 1
+        else:
+            for unit in units:
+                if sc_set <= unit.vs_set:
+                    extra_counts[idx] += 1
+                    comp_internal_extra += 1
+            for unit in units:
+                for c_idx, _, _, cut_pos, _, _ in unit.crossing_factors:
+                    if c_idx == idx:
+                        for _, cvar in cut_pos:
+                            assert cvar in unit.boundary, f"Crossing factor var {cvar} missing from boundary"
+                        extra_counts[idx] += 1
+                        comp_crossing_extra += 1
+    assert all(cnt == 1 for cnt in extra_counts), f"Extra factor accounting mismatch: {extra_counts}"
+
+    return {
+        "cut_edges": cut_edges,
+        "comp_internal_edges": comp_internal_edges,
+        "comp_incident_edges": comp_incident_edges,
+        "cut_extra_factors": cut_extra,
+        "comp_internal_extra_factors": comp_internal_extra,
+        "comp_crossing_extra_factors": comp_crossing_extra,
+    }
 
 
 class BoundaryEngine:
@@ -649,6 +782,7 @@ class BoundaryEngine:
             Component(c, vs, self.cut, rel, bag_cap, boundary_cap, lru_max, st, deadline=deadline)
             for vs in residual_components(c, self.cut)
         ]
+        self.accounting = verify_factor_accounting(c, self.cut_set, self.units)
         self.cut_factors = original_factors(c, self.cut)
         try:
             self.tree = Junction(
@@ -964,6 +1098,13 @@ def _graph_width(vs, scopes) -> int:
     return max((len(b) for _, b in order), default=0)
 
 
+def _residual_scopes(c: Case, vs: tuple[int, ...], cut_set: set[int]) -> list[tuple[int, ...]]:
+    fs = [f for f, _ in original_factors(c, vs)]
+    for item in _component_crossing_factors(c, vs, cut_set):
+        fs.append(item[5])
+    return fs
+
+
 def _evaluate_cut_plan(
     c: Case,
     cut: tuple[int, ...],
@@ -981,20 +1122,26 @@ def _evaluate_cut_plan(
     comp_boundaries = []
     max_res_bag = 0
     for vs in comps:
-        fs = [f for f, _ in original_factors(c, vs)]
+        crossing = _component_crossing_factors(c, vs, cut_set)
+        fs = [f for f, _ in original_factors(c, vs)] + [item[5] for item in crossing]
         order = eliminate_minfill(vs, fs)
         mb = max((len(b) for _, b in order), default=0)
         if mb > bag_cap:
             return None
         max_res_bag = max(max_res_bag, mb)
         bag_storage = sum(D ** len(b) for _, b in order)
-        bnd = tuple(sorted(i for i in cut_set if any((i, j) in rel for j in vs)))
+        bnd_vars = {i for i in cut_set if any((i, j) in rel for j in vs)}
+        for _, _, _, cut_pos, _, _ in crossing:
+            for _, u in cut_pos:
+                bnd_vars.add(u)
+        bnd = tuple(sorted(bnd_vars))
         raw_b = math.prod(c.dom[v].bit_count() for v in bnd)
         if raw_b > boundary_cap:
             return None
-        # Count distinct local boundary signatures (fast structural estimate)
+        # Count distinct local boundary signatures (including conditioned crossing hyperfactors)
         sigs = set()
         for a_tuple in itertools.product(*(tuple(bits(c.dom[v])) for v in bnd)):
+            assigned = dict(zip(bnd, a_tuple))
             sig = []
             for v in vs:
                 m = c.dom[v]
@@ -1002,8 +1149,18 @@ def _evaluate_cut_plan(
                     if (u, v) in rel:
                         m &= rel[(u, v)][x]
                 sig.append(m)
-            if all(sig):
-                sigs.add(tuple(sig))
+            if not all(sig):
+                continue
+            cond_masks = []
+            ok = True
+            for _, _, mask, cut_pos, res_pos, _ in crossing:
+                cm = _condition_hyperfactor(mask, cut_pos, res_pos, assigned)
+                if not cm:
+                    ok = False
+                    break
+                cond_masks.append(cm)
+            if ok:
+                sigs.add((tuple(sig), tuple(cond_masks)))
         distinct_sigs = max(1, len(sigs))
         total_local_cost += distinct_sigs * bag_storage
         comp_boundaries.append(bnd)
@@ -1041,6 +1198,10 @@ def _greedy_cut_candidate(
     for u, v, _ in c.edges:
         adj[u].add(v)
         adj[v].add(u)
+    for sc, _ in c.extra_factors:
+        for u, v in itertools.combinations(sc, 2):
+            adj[u].add(v)
+            adj[v].add(u)
     limit = min(c.n, max_cut if max_cut is not None else max(12, c.n // 2))
     cut: list[int] = []
     # Check empty cut first
@@ -1055,7 +1216,7 @@ def _greedy_cut_candidate(
         wide_bag_vars = None
         worst_w = 0
         for vs in comps:
-            fs = [f for f, _ in original_factors(c, vs)]
+            fs = _residual_scopes(c, vs, cut_set)
             order = eliminate_minfill(vs, fs)
             mb = max((len(b) for _, b in order), default=0)
             if mb > worst_w:
@@ -1065,7 +1226,6 @@ def _greedy_cut_candidate(
         if worst_w <= bag_cap:
             if _evaluate_cut_plan(c, tuple(cut), rel, bag_cap, boundary_cap, selector_cap) is not None:
                 return tuple(sorted(cut))
-            # If selector/boundary cap failed, cannot easily fix by growing cut indiscriminately
             return None
         assert wide_comp is not None and wide_bag_vars is not None
         candidates = list(wide_bag_vars) if strategy in ("minfill", "profile_greedy") else list(wide_comp)
@@ -1074,19 +1234,17 @@ def _greedy_cut_candidate(
             pick = max(candidates, key=lambda v: (len(adj[v] & rem_set), -c.dom[v].bit_count(), -v))
         elif strategy == "minfill":
             def mf_score(v: int):
-                sub = [x for x in wide_comp if x != v]
-                w = _graph_width(sub, [f for f, _ in original_factors(c, sub)])
+                sub = tuple(x for x in wide_comp if x != v)
+                w = _graph_width(sub, _residual_scopes(c, sub, cut_set | {v}))
                 return (w, -len(adj[v] & rem_set), c.dom[v].bit_count(), v)
             pick = min(candidates, key=mf_score)
         else:  # profile_greedy
             def pg_score(v: int):
-                sub = [x for x in wide_comp if x != v]
-                w = _graph_width(sub, [f for f, _ in original_factors(c, sub)])
-                # Prefer vertices that split residual into smaller components with fewer distinct profiles
+                sub = tuple(x for x in wide_comp if x != v)
+                w = _graph_width(sub, _residual_scopes(c, sub, cut_set | {v}))
                 n_comps = len(residual_components(c, cut_set | {v}))
-                # Count distinct neighbor-restriction masks induced by v
                 nbs = sorted(adj[v] & rem_set)
-                profs = {tuple(rel[(v, nb)][a] for nb in nbs) for a in bits(c.dom[v])}
+                profs = {tuple(rel[(v, nb)][a] if (v, nb) in rel else FULL for nb in nbs) for a in bits(c.dom[v])}
                 return (w, -n_comps, len(profs), c.dom[v].bit_count(), v)
             pick = min(candidates, key=pg_score)
         cut.append(pick)

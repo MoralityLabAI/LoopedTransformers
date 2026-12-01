@@ -146,6 +146,95 @@ class TestLBF20NBoundary(unittest.TestCase):
         self.assertEqual(res["status"], "exact")
         self.assertEqual(res["answers"][0], brute_support(c.n, c.dom, c.edges, {}))
 
+    def test_crossing_ternary_hyperfactor_exhaustive(self) -> None:
+        c = Case(
+            "crossing_ternary",
+            3,
+            (3, 3, 3),
+            (),
+            (0,),
+            "audit",
+            extra_factors=(((0, 1, 2), 1179681),),
+        )
+        # Specific regression from static review
+        eng = BoundaryEngine(c, collections.Counter())
+        self.assertEqual(eng.accounting["comp_crossing_extra_factors"], 1)
+        got, w = eng.answer({0: 1, 1: 1}, witness=True)
+        self.assertEqual(got, (1, 1, 1))
+        self.assertTrue(validate_witness(c.n, c.dom, c.edges, {0: 1, 1: 1}, w, c.extra_factors))
+
+        # Exhaustive check across all 8 cutsets and root/singleton/joint/multi-value queries
+        qs = [{}] + [{i: m} for i in range(3) for m in (1, 2, 3)] + [{0: a, 1: b} for a in (1, 2) for b in (1, 2)]
+        for cut in ((), (0,), (1,), (2,), (0, 1), (0, 2), (1, 2), (0, 1, 2)):
+            c_cut = Case(c.root, c.n, c.dom, c.edges, cut, c.family, extra_factors=c.extra_factors)
+            eb = BoundaryEngine(c_cut, collections.Counter())
+            for q in qs:
+                want = brute_support(c_cut.n, c_cut.dom, c_cut.edges, q, c_cut.extra_factors)
+                got_q, w_q = eb.answer(q, witness=True)
+                self.assertEqual(got_q, want, (cut, q, want, got_q))
+                self.assertEqual(w_q is not None, bool(any(want)))
+                if w_q is not None:
+                    self.assertTrue(validate_witness(c_cut.n, c_cut.dom, c_cut.edges, q, w_q, c_cut.extra_factors))
+        # Automatic cutset discovery on crossing hyperfactor
+        res_auto = execute_arm(c, qs, "boundary_auto")
+        self.assertEqual(res_auto["status"], "exact")
+        for q, got_q in zip(qs, res_auto["answers"]):
+            self.assertEqual(got_q, brute_support(c.n, c.dom, c.edges, q, c.extra_factors))
+
+    def test_arbitrary_arity_nonrectangular_and_incompatible_crossing_hyperfactors(self) -> None:
+        # 4-ary crossing hyperfactor on (0, 1, 2, 3) + binary + incompatible second component (0, 4)
+        # x0=0 => x1==x2 and x3==0; x0=1 => x1!=x2 and x3==1 (identical unary domains on {1,2,3} if not keyed!)
+        mask4 = 0
+        for a0 in range(2):
+            for a1 in range(2):
+                for a2 in range(2):
+                    for a3 in range(2):
+                        ok = (a1 == a2 and a3 == 0) if a0 == 0 else (a1 != a2 and a3 == 1)
+                        if ok:
+                            mask4 |= 1 << (a0 | (a1 << 2) | (a2 << 4) | (a3 << 6))
+        # Second component {4, 5} with crossing ternary (0, 4, 5): requires x0==1 when x4==0 and x5==0
+        mask3 = 0
+        for a0 in range(2):
+            for a4 in range(2):
+                for a5 in range(2):
+                    ok = (a0 == 1) if (a4 == 0 and a5 == 0) else (a0 == 0)
+                    if ok:
+                        mask3 |= 1 << (a0 | (a4 << 2) | (a5 << 4))
+        c = Case(
+            "hyper_4ary_cross",
+            6,
+            (3, 3, 3, 3, 3, 3),
+            (),
+            (0,),
+            "audit",
+            extra_factors=(((0, 1, 2, 3), mask4), ((0, 4, 5), mask3)),
+        )
+        eng = BoundaryEngine(c, collections.Counter())
+        self.assertEqual(eng.accounting["comp_crossing_extra_factors"], 2)
+        # Cache key must distinguish a0=0 vs a0=1 even though both leave full unary domains on {1,2,3}
+        self.assertEqual(len(eng.units[0].base), 2)
+        qs = [
+            {},
+            {3: 1},
+            {3: 2},
+            {3: 1, 4: 1, 5: 1},  # incompatible across the two crossing hyperfactor components!
+            {1: 1, 2: 1, 4: 1, 5: 1},  # incompatible!
+            {1: 1, 2: 2, 4: 1, 5: 1},  # compatible via x0=1
+            {0: 3, 3: 3},
+        ]
+        for q in qs:
+            want = brute_support(c.n, c.dom, c.edges, q, c.extra_factors)
+            got, w = eng.answer(q, witness=True)
+            self.assertEqual(got, want, (q, want, got))
+            self.assertEqual(w is not None, bool(any(want)))
+            if w is not None:
+                self.assertTrue(validate_witness(c.n, c.dom, c.edges, q, w, c.extra_factors))
+        # Also test auto cutset discovery with different cutsets
+        res_auto = execute_arm(c, qs, "boundary_auto")
+        self.assertEqual(res_auto["status"], "exact")
+        for q, got in zip(qs, res_auto["answers"]):
+            self.assertEqual(got, brute_support(c.n, c.dom, c.edges, q, c.extra_factors))
+
     def test_smoke_campaign_end_to_end(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "smoke"
