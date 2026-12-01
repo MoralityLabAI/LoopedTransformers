@@ -1,0 +1,73 @@
+{
+  "schema_version": "rlt_gym.aleph_corpus.v1",
+  "split": "train",
+  "streams": {
+    "sft": {
+      "sha256": "c724b0568a8dcc5b33cf2240d380772f58aa21d3fdcbb58350ab4e580186a706",
+      "unique_examples": 78,
+      "roots": 78,
+      "families": {
+        "boolean_world_repair": 16,
+        "pointer_chase": 16,
+        "lean_tactic": 12,
+        "storyworld": 4,
+        "bpd_nullspace": 16,
+        "recurrent_stopping": 14
+      }
+    },
+    "repairs": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "unique_examples": 0,
+      "roots": 0,
+      "families": {}
+    },
+    "outcomes": {
+      "sha256": "e422b1940d597d8fb539323550db49b2ba0f3314a0309ebf25915aa5dae82ce0",
+      "unique_examples": 96,
+      "roots": 96,
+      "families": {
+        "boolean_world_repair": 16,
+        "pointer_chase": 16,
+        "lean_tactic": 16,
+        "storyworld": 16,
+        "bpd_nullspace": 16,
+        "recurrent_stopping": 16
+      }
+    },
+    "routing": {
+      "sha256": "28f15d2f445a0d62970ecced080199f9110547fe9912f63e37fe4e85cbc88783",
+      "unique_examples": 78,
+      "roots": 78,
+      "families": {
+        "boolean_world_repair": 16,
+        "pointer_chase": 16,
+        "lean_tactic": 12,
+        "storyworld": 4,
+        "bpd_nullspace": 16,
+        "recurrent_stopping": 14
+      }
+    },
+    "research": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "unique_examples": 0,
+      "roots": 0,
+      "families": {}
+    }
+  },
+  "sources": [
+    {
+      "path": "train_rollouts_aleph_input.jsonl",
+      "sha256": "24efb922ad3ebbfd45fa67baf17d96ce5ed40dcbea9b4b2fe09fc8e4664a4e26"
+    }
+  ],
+  "provider_execution_attested": false,
+  "explanations_are_model_generated": true,
+  "sampling_plan": {
+    "max_presentations_per_root_across_streams": 4,
+    "accounting_lane_by_family": {
+      "experiment_design": "research_mechinterp",
+      "bpd_nullspace": "research_mechinterp",
+      "default": "games_procedural"
+    }
+  }
+}
