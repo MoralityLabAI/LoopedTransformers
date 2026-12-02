@@ -2,6 +2,7 @@
 
 import csv
 import gzip
+import hashlib
 import json
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -44,6 +45,14 @@ def main():
     assert all(
         r["result"]["decision"] == "REDESIGN_OR_PILOT_ONLY" for r in read("power.json")
     )
+    corpus = gzip.decompress((EVIDENCE / "procedural-train.jsonl.gz").read_bytes())
+    assert (
+        hashlib.sha256(corpus).hexdigest()
+        == "5413eb0d79b8ec43208854b1c30e5cb4f7d2085df54faf0d83df406e60979d95"
+    )
+    assert len(corpus.splitlines()) == 4096
+    reports = read("finite-sample.json")
+    assert len(reports) == 4 and all(not r["sealed_readout"] for r in reports)
     transfer = read("procedural-transfer.json")
     assert [r["correct_a"] for r in transfer] == [256, 256] and {
         r["correct_b"] for r in transfer

@@ -4,6 +4,7 @@ import argparse
 import csv
 import gzip
 import hashlib
+import io
 import json
 import runpy
 from collections import defaultdict
@@ -17,7 +18,9 @@ import numpy as np
 def csv_file(path, rows):
     with path.open("w") as stream:
         writer = csv.DictWriter(
-            stream, fieldnames=list(dict.fromkeys(k for row in rows for k in row))
+            stream,
+            fieldnames=list(dict.fromkeys(k for row in rows for k in row)),
+            lineterminator="\n",
         )
         writer.writeheader()
         writer.writerows(rows)
@@ -116,7 +119,9 @@ def analyze(results, output, power_script):
                             value=z[name],
                         )
                     )
-            if "model" in z and "development" in z:
+            if file.name == "extra.json":
+                ingest(z["checkpoint"], seed, z["rows"])
+            elif "model" in z and "development" in z:
                 label = "Sudoku/" + z["model"]
                 gate(
                     label,
@@ -253,8 +258,13 @@ def analyze(results, output, power_script):
                         seed,
                         (r for r in z["rows"] if r["seed"] == seed),
                     )
-    with gzip.open(output / "paired-observations.csv.gz", "wt") as f:
-        w = csv.writer(f)
+    with (
+        gzip.GzipFile(
+            output / "paired-observations.csv.gz", mode="wb", mtime=0
+        ) as compressed,
+        io.TextIOWrapper(compressed, newline="") as f,
+    ):
+        w = csv.writer(f, lineterminator="\n")
         w.writerow(
             [
                 "artifact_id",
@@ -277,7 +287,6 @@ def analyze(results, output, power_script):
         (output / (fn + ".json")).write_text(json.dumps(obj, indent=1) + "\n")
     csv_file(output / "qualification.csv", gates)
     cells, contrasts, power = [], [], []
-    rng = np.random.default_rng(20261203)
     preflight = runpy.run_path(str(power_script))["preflight"]
     planned = (
         36  # two primary contrasts across all eighteen initially eligible model cells
@@ -339,6 +348,7 @@ def analyze(results, output, power_script):
                     delta -= dd[r][1] - d1[r][1]
                 clusters[c].append(delta)
             samples = np.array([np.mean(x) for x in clusters.values()])
+            rng = np.random.default_rng(int(digest((key, interaction))[:16], 16))
             boots = rng.choice(samples, size=(2000, len(samples))).mean(axis=1)
             lo, hi = np.quantile(boots, [0.025, 0.975])
             contrasts.append(
