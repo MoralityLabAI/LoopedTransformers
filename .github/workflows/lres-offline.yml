@@ -1,0 +1,44 @@
+name: LRES offline qualification
+on:
+  pull_request:
+    paths:
+      - "experiments/lres_cpu_pilot/**"
+      - ".github/workflows/lres-offline.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cpu-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install pinned CPU test dependencies
+        run: |
+          python -m pip install psutil==7.2.2 numpy==2.3.5
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+      - name: Compile experiment source
+        run: python -m compileall -q experiments/lres_cpu_pilot
+      - name: Test offline native intervention and journal contracts
+        run: |
+          cd experiments/lres_cpu_pilot/lres10
+          for test in test_native_hooks.py test_matched.py test_selection.py test_journal.py test_native_resume.py; do
+            python "$test" || exit 1
+          done
+          python -c "from preflight import check_history_context; assert check_history_context(175,128)==303*442368; assert check_history_context(303)==303*442368"
+          if python -c "from preflight import check_history_context; check_history_context(176,128)"; then exit 1; fi
+          python native_runner.py --snapshot /nonexistent --upstream /nonexistent --out /tmp/lres-dry
+          python native_campaign.py calibration --snapshot /nonexistent --upstream /nonexistent --out /tmp/lres-dry
+      - name: Verify installed pinned HF message reader (random synthetic inputs)
+        run: |
+          python -m pip install transformers==5.24.0
+          cd experiments/lres_cpu_pilot/lres10
+          python test_installed_reader.py
+          python test_installed_gate.py
