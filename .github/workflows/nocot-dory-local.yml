@@ -60,9 +60,11 @@ jobs:
           PYTHONPATH: .:.deps/nocot
         run: |
           set -eo pipefail
+          failure=0
           for draw in direct1 direct2 positive; do
-            python -m research_gym.nocot_recurrence_01.bounded_run --seconds 600 -- python -m research_gym.nocot_recurrence_02.dory_probe "$RUNNER_TEMP/dory.gguf" "$draw" 2>&1 | tee "capture/$draw.worker.log"
+            python -m research_gym.nocot_recurrence_01.bounded_run --seconds 600 -- python -m research_gym.nocot_recurrence_02.dory_probe "$RUNNER_TEMP/dory.gguf" "$draw" 2>&1 | tee "capture/$draw.worker.log" || failure=1
           done
+          exit "$failure"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

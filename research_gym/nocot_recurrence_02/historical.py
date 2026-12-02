@@ -71,7 +71,14 @@ def auxiliary(root):
     rows=[]
     for path in sorted(root.glob('*/model.pt')):
         rec=json.loads((path.parent/'receipt.json').read_text())
-        model=build_model(rec['arm'],visits=rec['visits']).eval()
+        is_trm=rec['arm']=='AUX-ATTN-TRM'
+        if is_trm:
+            from research_gym.interp.aux_gym_v2_trm import AuxTokenTRM
+            model=AuxTokenTRM(width=rec['width'],low_cycles=rec['low_cycles']).eval()
+            depth=rec['commits']
+        else:
+            depth=rec['visits']
+            model=build_model(rec['arm'],visits=depth).eval()
         model.load_state_dict(load(path,rec['checkpoint_sha256']))
         family=FAMILIES[rec['family']]
         rng=random.Random(842911)
@@ -90,9 +97,9 @@ def auxiliary(root):
                 excluded.add(key)
                 roots.append((key,pack(family.name,family.encode(semantic)),family.solve(semantic).target_token))
         def predict(bank,d):
-            return torch.cat([model(a,depth_visits=d).logits[:,-1].argmax(-1)
+            return torch.cat([(model(a,commits=d).logits if is_trm else model(a,depth_visits=d).logits[:,-1]).argmax(-1)
                               for a in torch.tensor([r[1] for r in bank]).split(4)]).tolist()
-        q=predict(roots[:64],rec['visits'])
+        q=predict(roots[:64],depth)
         score=sum(p==r[2] for p,r in zip(q,roots[:64],strict=True))
         row={'arm':path.parent.name,'seed':rec['seed'],'sha256':rec['checkpoint_sha256'],
              'original':rec,'correct':score,'n':64,'uniform_chance':1/17,'threshold':32,'rows':[]}

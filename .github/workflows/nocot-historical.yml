@@ -19,12 +19,7 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
-        include:
-          - {mode: clock, artifact: molt13-clock-carry, run: '45921948089', ref: 9e7b96430929dfe5f5767f0e0567eead7ae6d863}
-          - {mode: clock, artifact: molt12-typed-clock, run: '46113430973', ref: 7d470934f39c48047511a7525466d932797e412c}
-          - {mode: auxiliary, artifact: aux-v2-native-causal-smoke, run: '46112673387', ref: ce4e7d15e99c53ff07234ba45c0568cf057191d2}
-          - {mode: auxiliary, artifact: aux-gym-v2-memory-smoke, run: '45982822215', ref: 1b8c87dfea22b0a6716f6185648e90c7cb43fd3f}
-          - {mode: policy, artifact: lbf20d-synthetic-receipts, run: '45580100214', ref: 8536d333ece6b5c0069ab89c6aea6e6b9a856512}
+        include: ${{ fromJSON(contains(github.event.head_commit.message, '[aux-repair]') && '[{"mode":"auxiliary","artifact":"aux-v2-native-causal-smoke","run":"46112673387","ref":"ce4e7d15e99c53ff07234ba45c0568cf057191d2"}]' || '[{"mode":"clock","artifact":"molt13-clock-carry","run":"45921948089","ref":"9e7b96430929dfe5f5767f0e0567eead7ae6d863"},{"mode":"clock","artifact":"molt12-typed-clock","run":"46113430973","ref":"7d470934f39c48047511a7525466d932797e412c"},{"mode":"auxiliary","artifact":"aux-v2-native-causal-smoke","run":"46112673387","ref":"ce4e7d15e99c53ff07234ba45c0568cf057191d2"},{"mode":"auxiliary","artifact":"aux-gym-v2-memory-smoke","run":"45982822215","ref":"1b8c87dfea22b0a6716f6185648e90c7cb43fd3f"},{"mode":"policy","artifact":"lbf20d-synthetic-receipts","run":"45580100214","ref":"8536d333ece6b5c0069ab89c6aea6e6b9a856512"}]') }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -40,6 +35,7 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             research_gym
+            mechinterp/loopscope02
             research/lite_braille_fresco
             configs
             lsa

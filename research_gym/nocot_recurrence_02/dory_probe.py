@@ -28,7 +28,7 @@ def main():
     (out/'probe.json').write_text(json.dumps(report))
     cmd=['.deps/llama/build/bin/llama-server','-m',sys.argv[1],'--alias','dory','--port','18363',
          '--host','127.0.0.1','-ngl','0','--threads','2','--threads-batch','2','--parallel','1',
-         '--ctx-size','4096','--batch-size','32','--ubatch-size','16','--no-warmup','--jinja',
+         '--ctx-size','2048','--batch-size','16','--ubatch-size','8','--cache-type-k','q8_0','--cache-type-v','f16','--no-warmup','--jinja',
          '--override-kv','dory.num_loops=int:2,dory.recurrent_kv_cache_mode=str:per_loop']
     with tempfile.TemporaryDirectory() as temp, (out/'server.log').open('w') as log:
         server=subprocess.Popen(cmd,stdout=log,stderr=log)
@@ -47,21 +47,23 @@ def main():
             for draw in [sys.argv[2]]:
                 flags = ['--effort','high'] if draw=='positive' else []
                 dest=Path(temp)/draw
-                run.main(['--model','dory','--bank',*BANKS,'--limit','5','--out',str(dest),
-                          '--workers','1','--retries','1','--cache-dir',str(Path(temp)/'cache'),'--cache-salt',draw,'--data',str(ROOT/'data'),*flags])
-                for f in sorted(dest.glob('*.jsonl')):
-                    raw=[json.loads(line) for line in f.read_text().splitlines()]
-                    graded=grade.grade_file(str(f),str(ROOT/'data'))
-                    for r,g in zip(raw,graded,strict=True):
-                        wire={'prompt_tokens':r.get('prompt_tokens'),'completion_tokens':r.get('usage',{}).get('completion_tokens'),
-                            'total_tokens':r.get('usage',{}).get('total_tokens'),'reasoning_tokens':r.get('reasoning_tokens') if r.get('rtok_field_present') else None,
-                            'content_cot':r.get('content_cot'),'reasoning_text_present':bool(r.get('reasoning_text_len'))}
-                        status={'api_error':'transport_error','empty':'empty'}.get(r['status'],'complete')
-                        report['draws'].append(dict(draw=draw,bank=r['domain'],item=r['problem_number'],status=r['status'],
-                            wire=wire,upstream_witness=r.get('witness_verdict'),lbf21_wire=wire_verdict(wire,status,r.get('finish_reason')),
-                            finish_reason=r.get('finish_reason'),raw_response_sha256=hashlib.sha256(r['raw_text'].encode()).hexdigest(),
-                            upstream_correct=g.get('correct'),error_type=(r.get('error') or '').split(':')[0][:40]))
-                (out/'probe.json').write_text(json.dumps(report))
+                for count in range(1,6):
+                    run.main(['--model','dory','--bank',*BANKS,'--limit',str(count),'--out',str(dest),
+                              '--workers','1','--retries','1','--cache-dir',str(Path(temp)/'cache'),'--cache-salt',draw,'--data',str(ROOT/'data'),*flags])
+                    report['draws']=[]
+                    for f in sorted(dest.glob('*.jsonl')):
+                        raw=[json.loads(line) for line in f.read_text().splitlines()]
+                        graded=grade.grade_file(str(f),str(ROOT/'data'))
+                        for r,g in zip(raw,graded,strict=True):
+                            wire={'prompt_tokens':r.get('prompt_tokens'),'completion_tokens':r.get('usage',{}).get('completion_tokens'),
+                                'total_tokens':r.get('usage',{}).get('total_tokens'),'reasoning_tokens':r.get('reasoning_tokens') if r.get('rtok_field_present') else None,
+                                'content_cot':r.get('content_cot'),'reasoning_text_present':bool(r.get('reasoning_text_len'))}
+                            status={'api_error':'transport_error','empty':'empty'}.get(r['status'],'complete')
+                            report['draws'].append(dict(draw=draw,bank=r['domain'],item=r['problem_number'],status=r['status'],
+                                wire=wire,upstream_witness=r.get('witness_verdict'),lbf21_wire=wire_verdict(wire,status,r.get('finish_reason')),
+                                finish_reason=r.get('finish_reason'),raw_response_sha256=hashlib.sha256(r['raw_text'].encode()).hexdigest(),
+                                upstream_correct=g.get('correct'),error_type=(r.get('error') or '').split(':')[0][:40]))
+                    (out/'probe.json').write_text(json.dumps(report))
         finally:
             server.terminate()
             try:
