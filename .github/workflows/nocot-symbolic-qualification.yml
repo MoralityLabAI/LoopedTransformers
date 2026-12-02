@@ -12,23 +12,38 @@ env:
   OPENBLAS_NUM_THREADS: '2'
   CUDA_VISIBLE_DEVICES: ''
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      cells: ${{ steps.matrix.outputs.cells }}
+      resume: ${{ steps.matrix.outputs.resume }}
+    steps:
+      - id: matrix
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESUME: ${{ contains(github.event.head_commit.message, '[resume-slm]') }}
+        run: |
+          python - <<'PYTHON'
+          import itertools,json,os,re,subprocess
+          if os.environ['RESUME']=='true':
+              path='repos/MoralityLabAI/LoopedTransformers/actions/runs/46983391451/jobs?per_page=100'
+              jobs=json.loads(subprocess.check_output(['gh','api',path]))['jobs']
+              assert len(jobs)==18 and all(j['status']=='completed' for j in jobs)
+              cells=[re.fullmatch(r'qualification \((\d+), (\w+), (\w+)\)',j['name']).groups() for j in jobs if j['conclusion']=='failure']
+          else:
+              cells=[(s,r,b) for s,r,b in itertools.product([151,163],['trace','final','compress','latent','randomized'],['compute','tokens','historical']) if b=='compute' or (b=='tokens' and r in ('trace','compress')) or (b=='historical' and r in ('trace','final'))]
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              print('cells='+json.dumps({'include':[dict(seed=s,recipe=r,budget=b) for s,r,b in cells]}),file=f)
+              print('resume='+os.environ['RESUME'],file=f)
+          PYTHON
   qualification:
+    needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 18
     strategy:
       fail-fast: false
       max-parallel: 4
-      matrix:
-        seed: [151, 163]
-        recipe: [trace, final, compress, latent, randomized]
-        budget: [compute, tokens, historical]
-        exclude:
-          - {budget: historical, recipe: compress}
-          - {budget: historical, recipe: latent}
-          - {budget: historical, recipe: randomized}
-          - {budget: tokens, recipe: final}
-          - {budget: tokens, recipe: latent}
-          - {budget: tokens, recipe: randomized}
+      matrix: ${{ fromJSON(needs.plan.outputs.cells) }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -68,15 +83,24 @@ jobs:
       - run: |
           python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
           python -m pip install -r research_gym/nocot_recurrence_01/requirements-ci.txt
+      - uses: actions/download-artifact@v4
+        if: needs.plan.outputs.resume == 'true'
+        with:
+          name: slm-${{ matrix.seed }}-${{ matrix.recipe }}-${{ matrix.budget }}-46983391451-1
+          path: previous
+          run-id: 46983391451
+          github-token: ${{ github.token }}
       - name: Run registered capture
         env:
           SEED: ${{ matrix.seed }}
           RECIPE: ${{ matrix.recipe }}
           BUDGET: ${{ matrix.budget }}
         run: |
+          resume=()
+          if [[ -d previous ]]; then resume=(--resume previous); fi
           mkdir capture
           set -o pipefail
-          python -m research_gym.nocot_recurrence_01.bounded_run --seconds 600 -- python -m research_gym.nocot_recurrence_02.slm "$SEED" "$RECIPE" "$BUDGET" handoff capture 2>&1 | tee capture/worker.log
+          python -m research_gym.nocot_recurrence_01.bounded_run --seconds 600 -- python -m research_gym.nocot_recurrence_02.slm "$SEED" "$RECIPE" "$BUDGET" handoff capture "${resume[@]}" 2>&1 | tee capture/worker.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:

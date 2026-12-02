@@ -103,6 +103,13 @@ def run(args, native, lt):
     if budget == 'historical':
         model = teacher if recipe == 'trace' else recover(native, base, native_path,'final_only_sft',seed)
         metadata = {'source':'46890949274/15609037138', 'updates':1600}
+    elif args.resume:
+        saved = torch.load(args.resume/'student.pt', weights_only=True)
+        model = copy.deepcopy(base)
+        model.load_state_dict(saved['state_dict'])
+        model.eval()
+        metadata = saved['training']
+        assert saved['recipe'] == recipe and saved['tensor_state_sha256'] == tensor_state_hash(model)
     else:
         model, metadata = train(native, base, teacher, x, y, recipe, budget, seed)
     checkpoint = tensor_state_hash(model)
@@ -130,6 +137,13 @@ def run(args, native, lt):
             data = torch.load(file,weights_only=True)['state_dict']
             v,u = [data['target_model.'+native.SITE+'.'+p] for p in ('V','U')]
             report['factor_source'] = expected
+        elif args.resume:
+            saved = torch.load(args.resume/'factors.pt',weights_only=True)
+            assert saved['source_tensor_sha256']==checkpoint
+            v,u = saved['V'],saved['U']
+            report['factor_source'] = {'recovered_from': '46983391451', 'source_tensor_sha256': checkpoint,
+                'file_sha256':hashlib.file_digest((args.resume/'factors.pt').open('rb'),'sha256').hexdigest()}
+            torch.save(saved,args.out/'factors.pt')
         else:
             bpd, _, fit = native.fit_bpd(model,x,cx,64,seed)
             wrapper = bpd.wrappers[native.SITE]
@@ -149,6 +163,7 @@ def main():
     p.add_argument('budget',choices=['historical','compute','tokens'])
     p.add_argument('handoff',type=Path)
     p.add_argument('out',type=Path)
+    p.add_argument('--resume',type=Path)
     args=p.parse_args()
     torch.set_num_threads(2)
     torch.set_num_interop_threads(1)

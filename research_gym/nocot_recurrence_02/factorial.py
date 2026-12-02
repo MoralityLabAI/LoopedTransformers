@@ -19,13 +19,14 @@ class Product(nn.Module):
         self.register_buffer('bias', bias)
 
     def forward(self, x):
-        return (x @ self.v) @ self.u + self.bias
+        out = (x @ self.v) @ self.u
+        return out if self.bias is None else out + self.bias
 
 
 def interventions(model, v, u, seed):
     linear = model.blocks[0].mlp[2]
     weight = linear.weight.detach()
-    bias = linear.bias.detach()
+    bias = None if linear.bias is None else linear.bias.detach()
     rng = torch.Generator().manual_seed(seed)
     rank = min(8, v.shape[1] // 2)
     idx = (v.norm(dim=0) * u.norm(dim=1)).argsort(descending=True, stable=True)
