@@ -28,7 +28,15 @@ def main(gym,seed):
     saved=load('',diag['checkpoint_file_sha256'])
     factors=load('-bpd-factors',diag['native_bpd']['factor_sha256'])
     model=build_model('LOOP-T',hidden_size=32,num_heads=4,visits=4)
-    model.load_state_dict(saved['model_state'])
+    state=saved['model_state'].copy()
+    site='blocks.0.mlp.2.'
+    # Handoff serialized the wrapped teacher after factor fitting. Its target
+    # buffer contains the original linear weight; the receipt binds the dense model.
+    if site+'W_target' in state:
+        original=state[site+'W_target']
+        state={k:v for k,v in state.items() if not k.startswith(site)}
+        state[site+'weight']=original
+    model.load_state_dict(state)
     assert tensor_state_hash(model)==saved['teacher_sha256']
     family=FAMILIES[GYMS[gym]]
     td=old['metadata']['task_depths']
