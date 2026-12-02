@@ -30,6 +30,13 @@ enforces a Job Object commit cap over the process tree. Linux caps address space
 with `RLIMIT_AS` and the harness starts no child processes. Both fail closed if the
 limit cannot be applied. [Frozen protocol and endpoints](PROTOCOL.md)
 
+With EvalMath installed or its `src` directory on `PYTHONPATH`, regenerate the
+exploratory root-clustered correctness audit using the repository's FSI-01 bridge.
+
+```bash
+python -m research.mpe01.fsi reports/mpe01 tmp/mpe01-fsi-root-readout.json
+```
+
 ## Geometries and controls
 
 | Task | Observable concept geometry | Solver-derived loop targets |

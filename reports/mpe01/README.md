@@ -85,6 +85,14 @@ and paired correctness are archived. The data support pilot directions and
 negative findings under this harness. Equivalence and mechanism mediation would
 require separate tests. [Gate](gate.json) · [All 48 arm/rate cells](summary.csv)
 
+An exploratory FSI-01 readout compared correct geometry with ordinary training
+at the selected rates and four loops. The bridge groups all variants and all
+five seed readouts for a source under its root. Across 19 modular, 32 Boolean,
+23 pointer and 77 LBF roots, the verdict was inconclusive for all four tasks.
+The root-level analysis was specified after the readout. It makes no independence
+or exchangeability claim and leaves the original paired-seed gate intact.
+[Bridge output](fsi-root-readout.json) · [EvalMath FSI-01](https://github.com/MoralityLabAI/EvalMath/blob/main/paper/finite_sample_inference.md)
+
 ## Supplemental arithmetic control
 
 The separate Z/31Z assay used a learned phase for each residue, fixed phase
