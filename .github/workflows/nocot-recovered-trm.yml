@@ -1,7 +1,8 @@
 name: NoCoT recovered Sudoku TRMs
 on:
-  pull_request:
-    paths: ['research_gym/nocot_recurrence_02/sudoku.py', '.github/workflows/nocot-recovered-trm.yml']
+  push:
+    branches: [research/nocot-qualified-cpu]
+    paths: ['research_gym/nocot_recurrence_02/sudoku.py']
 permissions:
   contents: read
 env:
@@ -24,7 +25,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ github.sha }}
           persist-credentials: false
           sparse-checkout: research_gym
       - uses: actions/checkout@v4
