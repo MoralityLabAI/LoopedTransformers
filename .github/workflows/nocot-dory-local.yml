@@ -32,10 +32,21 @@ jobs:
           ref: 2956bd1b987a019ec673aac148b87da12f18dae9
           persist-credentials: false
           path: .deps/nocot
+      - uses: actions/cache/restore@v4
+        id: binary
+        with:
+          path: .deps/llama/build/bin
+          key: dory-linux-x64-98a74c97-native-cpu-no-ui-v1
       - name: Compile pinned native CPU server
+        if: steps.binary.outputs.cache-hit != 'true'
         run: |
-          cmake -S .deps/llama -B .deps/llama/build -DGGML_CUDA=OFF -DCMAKE_BUILD_TYPE=Release -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_BUILD_SERVER=ON
+          cmake -S .deps/llama -B .deps/llama/build -DGGML_CUDA=OFF -DCMAKE_BUILD_TYPE=Release -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_BUILD_SERVER=ON -DLLAMA_USE_PREBUILT_UI=OFF -DLLAMA_BUILD_UI=OFF -DGGML_NATIVE=OFF
           python -m research_gym.nocot_recurrence_01.bounded_run --seconds 2100 -- cmake --build .deps/llama/build --target llama-server -j 2
+      - uses: actions/cache/save@v4
+        if: steps.binary.outputs.cache-hit != 'true'
+        with:
+          path: .deps/llama/build/bin
+          key: dory-linux-x64-98a74c97-native-cpu-no-ui-v1
       - name: Recover and verify evaluation-only assets
         run: |
           mkdir -p capture
