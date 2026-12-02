@@ -1,0 +1,17 @@
+{
+  "schema": "akc.registration.v1",
+  "seeds": [1103, 2207, 3301, 4409, 5501],
+  "source_seed_offset": 100000,
+  "fixture_seed": 614203,
+  "cases_per_family": {"train": 160, "anchor": 64, "validation": 48, "retrieval": 64, "composition": 48},
+  "families": ["boolean_repair", "pointer_chase", "storyworld", "boundary_factor"],
+  "arms": ["ordinary", "anna", "anna_separation", "anna_consistency"],
+  "methods": ["centered", "scaled", "ridge", "pca", "local"],
+  "width": 24, "rank": 6, "neighbors": 5, "ridge": 0.1,
+  "loops": 3, "steps": 200, "checkpoint_step": 100, "batch": 48,
+  "lr": 0.005, "anna_weight": 0.1, "aux_weight": 0.1, "warmup_steps": 20,
+  "generalization_target": 0.8, "eval_every": 10,
+  "permutations": 199, "alpha": 0.05, "cap_bytes": 6442450944,
+  "retrieval_delta": 0.15, "causal_delta": 0.10, "rare_delta": 0.05,
+  "collapse_rank": 2, "collapse_variance": 0.000001
+}
