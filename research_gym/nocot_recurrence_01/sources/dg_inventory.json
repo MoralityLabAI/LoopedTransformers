@@ -1,0 +1,238 @@
+{
+  "schema": "nocot_bpd_gym_inventory/v1",
+  "date": "2026-12-02",
+  "repository": "MoralityLabAI/DataGoblin",
+  "default_branch": "master",
+  "default_sha": "1661b14bd63d2ce47db8d912b24407343a7c22b1",
+  "inspection": "read_only_current_source_and_open_PR_heads",
+  "model_calls": 0,
+  "ci_started": 0,
+  "AGENTS_rules": [
+    "offline deterministic demos",
+    "pytest and Ruff before handoff",
+    "no committed weights/hidden eval seeds/generated runs",
+    "real checkpoint requires operator hard cap",
+    "use GDK lanes for hillclimb integration"
+  ],
+  "entries": [
+    {
+      "key": "bpd_infer_01",
+      "pr": 147,
+      "code": "Agonist/bpd_infer/backend.py",
+      "entrypoint": "python -m Agonist.bpd_infer --mode ci-fixture --threads 2 --max-rss-gib 4 --min-free-ram-gib 1 --max-wall-seconds 180 --out RUN_DIR",
+      "backend": "Native Aleph 14-block topology with core blocks 1..10 repeated K times; tiny fixture width64/vocab256",
+      "bpd": "BPD feature calibration and low-rank intervention paths",
+      "nocot": "Instrumented direct-answer execution possible. Tiny random vocabulary fixture supports qualification only; official text benchmarks require native language checkpoint and tokenizer.",
+      "deps": [
+        "torch",
+        "numpy",
+        "psutil"
+      ],
+      "source_methods": [
+        "build_tiny_native_aleph(width=64,vocab=256,heads=4,kv=2,core_ff=256,dtype=torch.float32,seed=101)",
+        "AgonistBPDInferenceBackend.forward_cold_k(token_ids,k) -> logits,caches,stats",
+        "forward_incremental_depths(token_ids,depths,calibration,algebra,donor_gates)",
+        "greedy_decode_serial(prompt_ids,k,max_new_tokens)"
+      ],
+      "limits": [
+        "ci-fixture uses fixture_deterministic_seed1401 placeholder for checkpoint; new NoCoT receipts need actual parameter hash",
+        "local-native requires immutable operator checkpoints plus tokenizer",
+        "runtime depths=(1,2,3,4,6,8); CPU watchdog available",
+        "no full language competence from tiny random fixture"
+      ],
+      "repository": "MoralityLabAI/DataGoblin",
+      "commit": "82b88c8592c69fa209b57ef4dac2040db127f278",
+      "source_url": "https://github.com/MoralityLabAI/DataGoblin/blob/82b88c8592c69fa209b57ef4dac2040db127f278/Agonist/bpd_infer/backend.py",
+      "pr_url": "https://github.com/MoralityLabAI/DataGoblin/pull/147"
+    },
+    {
+      "key": "mms_mod7",
+      "pr": 80,
+      "code": "research/dg_gym/mod7_mms.py",
+      "entrypoint": "PYTHONPATH=src:. python -m research.dg_gym.mod7_mms --gym bijective --seed 101 --updates 1200 --threads 2 --mms-mib 4 --mms-mode bpd --cpu-seconds 30 --out RUN_DIR",
+      "backend": "GRU affine/bijective MOD7 task head",
+      "bpd": "Optional exported learned BPD map and SVD proxy; recurrent-affine gradient-bank feedback",
+      "nocot": "Task-specific seven-class arithmetic output; auxiliary direct-answer gym result only.",
+      "deps": [
+        "torch",
+        "numpy"
+      ],
+      "limits": [
+        "BPD exported map must bind exact recurrent affine and lineage",
+        "current SVD path is proxy",
+        "CPU cap cooperative; wrapper owns OS cap",
+        "memory budget counts gradient-bank payload and tags"
+      ],
+      "repository": "MoralityLabAI/DataGoblin",
+      "commit": "a97e4af020abc5a6e286255715cb57249395d5c5",
+      "source_url": "https://github.com/MoralityLabAI/DataGoblin/blob/a97e4af020abc5a6e286255715cb57249395d5c5/research/dg_gym/mod7_mms.py",
+      "pr_url": "https://github.com/MoralityLabAI/DataGoblin/pull/80"
+    },
+    {
+      "key": "molt_05",
+      "pr": 87,
+      "code": "src/datagoblin/training_gym/molt_retention_steer_run.py",
+      "entrypoint": "python -m datagoblin.training_gym.molt_retention_steer_run --train-roots 1024 --dev-roots 128 --steps 256 --seeds 53 59 61 67 --out OUT_JSON",
+      "backend": "369-parameter NumPy tied utility scorer",
+      "bpd": "SVD analogue of BPD component-restoration protocol at second-pass preactivation",
+      "nocot": "Host-computed final answer with learned retention policy. Auxiliary intervention measurement only.",
+      "deps": [
+        "numpy",
+        "pyyaml"
+      ],
+      "limits": [
+        "BPD analogue; native BPD factor integration still separate",
+        "training roots only for rank-four component selection",
+        "all model seeds share development roots; preserve clustered task IDs",
+        "workflow .github/workflows/molt-retention-steer.yml timeout8min"
+      ],
+      "repository": "MoralityLabAI/DataGoblin",
+      "commit": "78f59cee5dbb4c9cce041e3b369e45e74a577550",
+      "source_url": "https://github.com/MoralityLabAI/DataGoblin/blob/78f59cee5dbb4c9cce041e3b369e45e74a577550/src/datagoblin/training_gym/molt_retention_steer_run.py",
+      "pr_url": "https://github.com/MoralityLabAI/DataGoblin/pull/87"
+    },
+    {
+      "key": "molt_04",
+      "pr": null,
+      "code": "src/datagoblin/training_gym/molt_retention_train.py",
+      "entrypoint": "python -m datagoblin.training_gym.molt_retention_train --train-roots 1024 --dev-roots 128 --steps 256 --seeds 31 37 41 43 --out OUT_JSON",
+      "backend": "369-parameter NumPy shared-cell utility scorer",
+      "bpd": "Baseline for subsequent BPD-like component restoration",
+      "nocot": "Task-specific retention ranking, host final sum mod17. No language-model benchmark indices.",
+      "deps": [
+        "numpy",
+        "pyyaml"
+      ],
+      "limits": [
+        "one-pass active params113 vs total369",
+        "tied3 vs single/reinvest/shuffled training arms",
+        "all outputs development-only"
+      ],
+      "repository": "MoralityLabAI/DataGoblin",
+      "commit": "1661b14bd63d2ce47db8d912b24407343a7c22b1",
+      "source_url": "https://github.com/MoralityLabAI/DataGoblin/blob/1661b14bd63d2ce47db8d912b24407343a7c22b1/src/datagoblin/training_gym/molt_retention_train.py"
+    },
+    {
+      "key": "rlt_native_reservoir",
+      "pr": null,
+      "code": "src/datagoblin/training_gym/rlt_gym/runner.py",
+      "entrypoint": "python -m datagoblin rlt-gym run --suite SUITE --seeds 7 19 --depths 1 2 4 8 --modes direct rlt matched_damping --splits calibration --terminal-only --max-wall-seconds 90 --out RUN_DIR",
+      "setup": "python -m datagoblin rlt-gym make-suite --seed 7 --per-family 1 --out SUITE",
+      "replay": "python -m datagoblin rlt-gym replay --suite SUITE --run RUN_DIR --out REPLAY_JSON",
+      "backend": "Frozen random recurrent reservoir with learned17-parameter ridge candidate readout",
+      "bpd": "State pulse instrumentation and component comparison contract",
+      "nocot": "Candidate ranking over seven procedural task families. Engineering smoke class; auxiliary direct-answer readout possible.",
+      "deps": [
+        "numpy",
+        "pyyaml"
+      ],
+      "limits": [
+        "baseline feedback/state scheduling can involve verifier steps; use terminal readout and disclose checks",
+        "no full trained LM",
+        "bpd_mechanism_verified must stay false"
+      ],
+      "families": [
+        "graph_route",
+        "arithmetic_program",
+        "constraint_assignment",
+        "evidence_retrieval",
+        "table_transform",
+        "experiment_plan",
+        "finite_state_plan"
+      ],
+      "repository": "MoralityLabAI/DataGoblin",
+      "commit": "1661b14bd63d2ce47db8d912b24407343a7c22b1",
+      "source_url": "https://github.com/MoralityLabAI/DataGoblin/blob/1661b14bd63d2ce47db8d912b24407343a7c22b1/src/datagoblin/training_gym/rlt_gym/runner.py"
+    },
+    {
+      "key": "metta_looped_pointer",
+      "pr": null,
+      "code": "metta_research_bench/looped/model.py",
+      "entrypoint": "PYTHONPATH=$PWD:PINNED_LT_CHECKOUT python -m metta_research_bench.looped pilot --out RUN_DIR --checkpoints WEIGHTS_DIR",
+      "backend": "44,417-param LoopedDecoderLM structured-slot policy, one physical attention block repeated3 times, shared action pointer",
+      "bpd": "Looped-transformer companion; direct BPD decomposition absent in inspected code",
+      "nocot": "Structured action-space readout and repeated external decisions. Preserve auxiliary task evidence; official NoCoT text input unsupported.",
+      "deps": [
+        "torch==2.7.1+cpu",
+        "numpy",
+        "verifiers",
+        "hyperon"
+      ],
+      "limits": [
+        "requires exact clean LT commit950d4d594d87a1f74c6139a928a9b6cb4ab70617",
+        "fixed three recurrence passes per action",
+        "native source revision guard rejects edited upstream",
+        "frozen stage requires prior train/development locked manifest"
+      ],
+      "repository": "MoralityLabAI/DataGoblin",
+      "commit": "1661b14bd63d2ce47db8d912b24407343a7c22b1",
+      "source_url": "https://github.com/MoralityLabAI/DataGoblin/blob/1661b14bd63d2ce47db8d912b24407343a7c22b1/metta_research_bench/looped/model.py"
+    },
+    {
+      "key": "rsi03_bpd_controller",
+      "pr": 262,
+      "code": "training/rlt_gym/rsi03/bpd_controller.py",
+      "backend": "Native Aleph text LM plus calibrated BPD continuation controller",
+      "bpd": "Loop-state controller on actual operator-local100M checkpoint",
+      "nocot": "Best actual language-model candidate together with RSI04, contingent on immutable local checkpoint and tokenizer custody.",
+      "deps": [
+        "torch",
+        "native CPU runtime",
+        "tokenizer",
+        "operator-local weights"
+      ],
+      "limits": [
+        "source path on draft/open branch beyond master",
+        "reported local CPU receipts need independent replay before fresh scores",
+        "no checkpoint bytes were acquired in this inventory"
+      ],
+      "repository": "MoralityLabAI/DataGoblin",
+      "commit": "b8dbde2a5a9d4cd899f9e63057b61e1543995c53",
+      "source_url": "https://github.com/MoralityLabAI/DataGoblin/blob/b8dbde2a5a9d4cd899f9e63057b61e1543995c53/training/rlt_gym/rsi03/bpd_controller.py",
+      "pr_url": "https://github.com/MoralityLabAI/DataGoblin/pull/262"
+    },
+    {
+      "key": "rsi04_productive_recurrence",
+      "pr": 266,
+      "code": "training/rlt_gym/rsi04/stage_f_productive_recurrence.py",
+      "backend": "Native Aleph100M/400M text model",
+      "bpd": "BPD displacement/residualized continuation controls, family-only comparator",
+      "nocot": "Actual text-model candidate under instrumented depth and local checkpoint custody.",
+      "deps": [
+        "torch",
+        "native CPU runtime",
+        "tokenizer",
+        "operator-local weights"
+      ],
+      "limits": [
+        "source reports negative or weaker BPD controls; preserve these outcomes",
+        "no checkpoint bytes were acquired",
+        "runtime/inference path should be read before any GPU/paid calls"
+      ],
+      "repository": "MoralityLabAI/DataGoblin",
+      "commit": "620c03eb7f4a005eeac3eb332b1c242d146aae63",
+      "source_url": "https://github.com/MoralityLabAI/DataGoblin/blob/620c03eb7f4a005eeac3eb332b1c242d146aae63/training/rlt_gym/rsi04/stage_f_productive_recurrence.py",
+      "pr_url": "https://github.com/MoralityLabAI/DataGoblin/pull/266"
+    },
+    {
+      "key": "pretrained_trm_exit_bridge",
+      "pr": null,
+      "code": "src/datagoblin/training_gym/rlt_gym/native_exit_bridge.py",
+      "backend": "Receipt ingestion from BPD7M Attention-TRM Sudoku checkpoint",
+      "bpd": "Native learned exit/control provenance",
+      "nocot": "Sudoku-specific nine-digit head with actual pretrained weights; task-domain measurement only.",
+      "deps": [
+        "numpy",
+        "pyyaml"
+      ],
+      "limits": [
+        "DataGoblin bridge imports receipts; live inference belongs to BPD source",
+        "train/export custody separate from development-only evidence",
+        "BPD PR140 source pointer"
+      ],
+      "repository": "MoralityLabAI/DataGoblin",
+      "commit": "1661b14bd63d2ce47db8d912b24407343a7c22b1",
+      "source_url": "https://github.com/MoralityLabAI/DataGoblin/blob/1661b14bd63d2ce47db8d912b24407343a7c22b1/src/datagoblin/training_gym/rlt_gym/native_exit_bridge.py"
+    }
+  ]
+}
