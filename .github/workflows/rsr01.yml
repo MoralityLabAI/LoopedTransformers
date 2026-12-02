@@ -1,0 +1,72 @@
+name: RSR-01 recurrent sampler replay
+on:
+  pull_request:
+    paths:
+      - 'research/rsr01/**'
+      - '.github/workflows/rsr01.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cpu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [0, 1, 2, 3, 4]
+    env:
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      CUDA_VISIBLE_DEVICES: ''
+      PYTHONHASHSEED: '0'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install CPU Torch
+        run: pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+      - name: Run frozen paired campaign
+        run: |
+          ulimit -v 6291456
+          timeout 420s python research/rsr01/campaign.py --seed ${{ matrix.seed }} --output results/seed-${{ matrix.seed }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rsr01-seed-${{ matrix.seed }}
+          path: results/seed-${{ matrix.seed }}.json
+          if-no-files-found: error
+          retention-days: 30
+  aggregate:
+    needs: cpu
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: rsr01-seed-*
+          path: receipts
+      - name: Validate and aggregate
+        run: |
+          ulimit -v 6291456
+          python research/rsr01/campaign.py --aggregate receipts --output results/aggregate.json | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rsr01-aggregate
+          path: results/aggregate.json
+          if-no-files-found: error
+          retention-days: 30
