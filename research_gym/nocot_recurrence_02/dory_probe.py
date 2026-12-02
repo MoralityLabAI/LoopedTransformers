@@ -35,6 +35,8 @@ def main():
          '--host','127.0.0.1','-ngl','0','--threads','2','--threads-batch','2','--parallel','1',
          '--ctx-size','2048','--batch-size','16','--ubatch-size','8','--cache-type-k','q8_0','--cache-type-v','f16','--no-warmup','--jinja',
          '--override-kv','dory.num_loops=int:2,dory.recurrent_kv_cache_mode=str:per_loop']
+    if q4:
+        cmd.append('--no-repack')
     with tempfile.TemporaryDirectory() as temp, (out/'server.log').open('w') as log:
         server=subprocess.Popen(cmd,stdout=log,stderr=log)
         try:

@@ -70,10 +70,24 @@ jobs:
             python -m research_gym.nocot_recurrence_01.bounded_run --seconds 600 -- python -m research_gym.nocot_recurrence_02.dory_probe "$RUNNER_TEMP/dory.gguf" "$draw" 2>&1 | tee "capture/$draw.worker.log" || failure=1
           done
           exit "$failure"
+      - name: Preserve native allocation diagnostics
+        if: always()
+        run: |
+          python - <<'PYTHON'
+          import json,pathlib,re
+          for p in pathlib.Path('capture').glob('*/server.log'):
+              events=[]
+              for line in p.read_text(errors='replace').splitlines():
+                  if re.match(r'^(?:llama_|load_tensors:|print_info:|ggml_)',line):
+                      match=re.search(r'(buffer size|model size|file size|n_ctx|n_batch)\s*=\s*([0-9.]+)\s*(MiB|GiB)?',line)
+                      if match: events.append(match.groups())
+              (p.parent/'allocations.json').write_text(json.dumps(events))
+          PYTHON
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: dory-q4-${{ matrix.draw }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             capture/**/probe.json
+            capture/**/allocations.json
             capture/*.worker.log
