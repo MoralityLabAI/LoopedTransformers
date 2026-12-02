@@ -1,0 +1,75 @@
+name: NoCoT upstream Dory CPU probe
+on:
+  push:
+    branches: [research/nocot-qualified-cpu]
+    paths: ['research_gym/nocot_recurrence_02/dory_probe.py', '.github/workflows/nocot-dory-local.yml']
+permissions:
+  contents: read
+env:
+  OMP_NUM_THREADS: '2'
+  MKL_NUM_THREADS: '2'
+  OPENBLAS_NUM_THREADS: '2'
+  CUDA_VISIBLE_DEVICES: ''
+jobs:
+  probe:
+    if: "!contains(github.event.head_commit.message, '[q4-probe]')"
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: research_gym/nocot_recurrence_02
+      - run: git sparse-checkout add research_gym/nocot_recurrence_01
+      - uses: actions/checkout@v4
+        with:
+          repository: brianchmielNV/llama.cpp
+          ref: 98a74c97ea09ac72f6ceda1559808fc0a2f447ce
+          persist-credentials: false
+          path: .deps/llama
+      - uses: actions/checkout@v4
+        with:
+          repository: neelnanda-io/nocot-bench
+          ref: 2956bd1b987a019ec673aac148b87da12f18dae9
+          persist-credentials: false
+          path: .deps/nocot
+      - uses: actions/cache/restore@v4
+        id: binary
+        with:
+          path: .deps/llama/build/bin
+          key: dory-linux-x64-98a74c97-native-cpu-no-ui-v1
+      - name: Compile pinned native CPU server
+        if: steps.binary.outputs.cache-hit != 'true'
+        run: |
+          cmake -S .deps/llama -B .deps/llama/build -DGGML_CUDA=OFF -DCMAKE_BUILD_TYPE=Release -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_BUILD_SERVER=ON -DLLAMA_USE_PREBUILT_UI=OFF -DLLAMA_BUILD_UI=OFF -DGGML_NATIVE=OFF
+          python -m research_gym.nocot_recurrence_01.bounded_run --seconds 2100 -- cmake --build .deps/llama/build --target llama-server -j 2
+      - uses: actions/cache/save@v4
+        if: steps.binary.outputs.cache-hit != 'true'
+        with:
+          path: .deps/llama/build/bin
+          key: dory-linux-x64-98a74c97-native-cpu-no-ui-v1
+      - name: Recover and verify evaluation-only assets
+        run: |
+          mkdir -p capture
+          cd .deps/nocot
+          sha256sum -c data/NOCOT_DATA_ZIP.sha256
+          unzip -P lantern-orchard-pebble data/nocot_data.zip data/ncri/arithmetic.jsonl data/knowledge/courtcase.jsonl
+          curl --retry 2 --max-time 400 -fLsS 'https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-GGUF/resolve/df53755cb8741843af8e019e088819fbef17e29b/NVIDIA-Nemotron-Labs-Dory1.0-4B-Q5_K_M.gguf' -o "$RUNNER_TEMP/dory.gguf"
+          echo "96080be49ffd67b916018b7bdef8c484762576fb52780e10ab98ac4978a660e0  $RUNNER_TEMP/dory.gguf" | sha256sum -c -
+      - name: Balanced local upstream development probe
+        env:
+          PYTHONPATH: .:.deps/nocot
+        run: |
+          set -eo pipefail
+          failure=0
+          for draw in direct1 direct2 positive; do
+            python -m research_gym.nocot_recurrence_01.bounded_run --seconds 600 -- python -m research_gym.nocot_recurrence_02.dory_probe "$RUNNER_TEMP/dory.gguf" "$draw" 2>&1 | tee "capture/$draw.worker.log" || failure=1
+          done
+          exit "$failure"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dory-probe-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            capture/**/probe.json
+            capture/*.worker.log

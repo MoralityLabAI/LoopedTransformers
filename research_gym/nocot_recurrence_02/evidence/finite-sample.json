@@ -1,0 +1,282 @@
+[
+ {
+  "schema_version": 1,
+  "experiment_id": "SLM/compress/compute/163/dense3-dense1",
+  "target_population": "fresh procedural development roots conditional on this trained checkpoint",
+  "evaluation_mode": "sampled",
+  "n_cases": 64,
+  "n_clusters": 64,
+  "candidate_correct": 62,
+  "baseline_correct": 18,
+  "candidate_accuracy": 0.96875,
+  "baseline_accuracy": 0.28125,
+  "case_weighted_effect": 0.6875,
+  "cluster_macro_effect": 0.6875,
+  "case_effect_exact": "11/16",
+  "cluster_effect_exact": "11/16",
+  "candidate_only": 44,
+  "baseline_only": 0,
+  "discordant": 44,
+  "ties": 20,
+  "minimum_effect": 0.1,
+  "alpha": 0.05,
+  "planned_comparisons": 36,
+  "verdict": "suggestive",
+  "gate_reasons": [
+   "hypothesis_not_preregistered",
+   "readout_used_in_selection_or_unsealed",
+   "paired_label_exchangeability_unattested"
+  ],
+  "hypothesis_preregistered": false,
+  "sealed_readout": false,
+  "clusters_independent": true,
+  "exchangeable_pair_labels": false,
+  "min_independent_clusters": 20,
+  "cluster_bootstrap_interval": [
+   0.5,
+   0.875
+  ],
+  "cluster_bootstrap_method": "approximate_equal_cluster_percentile_resampling",
+  "familywise_alpha": 0.001388888888888889,
+  "hoeffding_one_sided_effect_bounds": [
+   0.23406687331502163,
+   1.0
+  ],
+  "cluster_bootstrap_resamples": 2000,
+  "resample_seed": 20261203,
+  "test": "unavailable_without_independence_and_exchangeability",
+  "p_unadjusted": null,
+  "p_exact_fraction": null,
+  "p_bonferroni": null,
+  "accuracy_intervals": {
+   "candidate": [
+    0.8309478759765625,
+    0.9994087219238281
+   ],
+   "baseline": [
+    0.12575912475585938,
+    0.4856414794921875
+   ],
+   "method": "outward_exact_Clopper_Pearson_iid_cases"
+  },
+  "scope_note": "Independent representative clusters and symmetric paired-label null are declared assumptions; clustered bootstrap has weak small-G coverage. Floors above zero require conservative Hoeffding lower bounds. Bonferroni covers the stated preplanned family only. Reuse requires an untouched sealed confirmation readout.",
+  "registration_sha256": "62ac5547fcf20737a714cfc5a302992faccf3508e65987c9c0cd49986b0abd32",
+  "outcomes_sha256": "a78d7f5d03cd8110aaac9e92596a911dbc1bb4003cd2dbbbdcdac5825a9b7170",
+  "input_filenames": [
+   "development-cases.jsonl",
+   "development-spec.json"
+  ]
+ },
+ {
+  "schema_version": 1,
+  "experiment_id": "SLM/compress/compute/163/bpd_keep3-svd_keep3",
+  "target_population": "fresh procedural development roots conditional on this trained checkpoint",
+  "evaluation_mode": "sampled",
+  "n_cases": 64,
+  "n_clusters": 64,
+  "candidate_correct": 29,
+  "baseline_correct": 28,
+  "candidate_accuracy": 0.453125,
+  "baseline_accuracy": 0.4375,
+  "case_weighted_effect": 0.015625,
+  "cluster_macro_effect": 0.015625,
+  "case_effect_exact": "1/64",
+  "cluster_effect_exact": "1/64",
+  "candidate_only": 1,
+  "baseline_only": 0,
+  "discordant": 1,
+  "ties": 63,
+  "minimum_effect": 0.1,
+  "alpha": 0.05,
+  "planned_comparisons": 36,
+  "verdict": "inconclusive",
+  "gate_reasons": [
+   "hypothesis_not_preregistered",
+   "readout_used_in_selection_or_unsealed",
+   "paired_label_exchangeability_unattested",
+   "cluster_interval_crosses_effect_floor",
+   "nonasymptotic_effect_floor_bound_not_met"
+  ],
+  "hypothesis_preregistered": false,
+  "sealed_readout": false,
+  "clusters_independent": true,
+  "exchangeable_pair_labels": false,
+  "min_independent_clusters": 20,
+  "cluster_bootstrap_interval": [
+   0.0,
+   0.078125
+  ],
+  "cluster_bootstrap_method": "approximate_equal_cluster_percentile_resampling",
+  "familywise_alpha": 0.001388888888888889,
+  "hoeffding_one_sided_effect_bounds": [
+   -0.43780812668497837,
+   0.46905812668497837
+  ],
+  "cluster_bootstrap_resamples": 2000,
+  "resample_seed": 20261203,
+  "test": "unavailable_without_independence_and_exchangeability",
+  "p_unadjusted": null,
+  "p_exact_fraction": null,
+  "p_bonferroni": null,
+  "accuracy_intervals": {
+   "candidate": [
+    0.26079559326171875,
+    0.6558952331542969
+   ],
+   "baseline": [
+    0.24753952026367188,
+    0.6413841247558594
+   ],
+   "method": "outward_exact_Clopper_Pearson_iid_cases"
+  },
+  "scope_note": "Independent representative clusters and symmetric paired-label null are declared assumptions; clustered bootstrap has weak small-G coverage. Floors above zero require conservative Hoeffding lower bounds. Bonferroni covers the stated preplanned family only. Reuse requires an untouched sealed confirmation readout.",
+  "registration_sha256": "f08334b0278e0539ade0735e437fd833eee144593f508d675d4843da7b4fd886",
+  "outcomes_sha256": "f43b57662ab0442b4861748520a8a7f09b435d15eb3f9f66a30fd44fe60c7f05",
+  "input_filenames": [
+   "development-cases.jsonl",
+   "development-spec.json"
+  ]
+ },
+ {
+  "schema_version": 1,
+  "experiment_id": "Sudoku/gaoxin492/released/dense16-dense1",
+  "target_population": "fresh procedural development roots conditional on this trained checkpoint",
+  "evaluation_mode": "sampled",
+  "n_cases": 16,
+  "n_clusters": 16,
+  "candidate_correct": 16,
+  "baseline_correct": 14,
+  "candidate_accuracy": 1.0,
+  "baseline_accuracy": 0.875,
+  "case_weighted_effect": 0.125,
+  "cluster_macro_effect": 0.125,
+  "case_effect_exact": "1/8",
+  "cluster_effect_exact": "1/8",
+  "candidate_only": 2,
+  "baseline_only": 0,
+  "discordant": 2,
+  "ties": 14,
+  "minimum_effect": 0.1,
+  "alpha": 0.05,
+  "planned_comparisons": 4,
+  "verdict": "suggestive",
+  "gate_reasons": [
+   "hypothesis_not_preregistered",
+   "readout_used_in_selection_or_unsealed",
+   "paired_label_exchangeability_unattested",
+   "insufficient_independent_clusters_for_policy",
+   "cluster_interval_crosses_effect_floor",
+   "nonasymptotic_effect_floor_bound_not_met"
+  ],
+  "hypothesis_preregistered": false,
+  "sealed_readout": false,
+  "clusters_independent": true,
+  "exchangeable_pair_labels": false,
+  "min_independent_clusters": 20,
+  "cluster_bootstrap_interval": [
+   0.0,
+   0.375
+  ],
+  "cluster_bootstrap_method": "approximate_equal_cluster_percentile_resampling",
+  "familywise_alpha": 0.0125,
+  "hoeffding_one_sided_effect_bounds": [
+   -0.6151035936503991,
+   0.8651035936503991
+  ],
+  "cluster_bootstrap_resamples": 2000,
+  "resample_seed": 20261203,
+  "test": "unavailable_without_independence_and_exchangeability",
+  "p_unadjusted": null,
+  "p_exact_fraction": null,
+  "p_bonferroni": null,
+  "accuracy_intervals": {
+   "candidate": [
+    0.7281837463378906,
+    1.0
+   ],
+   "baseline": [
+    0.5473480224609375,
+    0.9925308227539062
+   ],
+   "method": "outward_exact_Clopper_Pearson_iid_cases"
+  },
+  "scope_note": "Independent representative clusters and symmetric paired-label null are declared assumptions; clustered bootstrap has weak small-G coverage. Floors above zero require conservative Hoeffding lower bounds. Bonferroni covers the stated preplanned family only. Reuse requires an untouched sealed confirmation readout.",
+  "registration_sha256": "f144d3ed7dfda8b16dce084a762edaa3cbf0e81fc05fcfe814086bc9ef9d13cc",
+  "outcomes_sha256": "5b1bc4eecf3244142271de035748299c2e69cb92b9249d4f20746edd95fac0ba",
+  "input_filenames": [
+   "development-cases.jsonl",
+   "development-spec.json"
+  ]
+ },
+ {
+  "schema_version": 1,
+  "experiment_id": "Sudoku/yagizdevre/released/dense16-dense1",
+  "target_population": "fresh procedural development roots conditional on this trained checkpoint",
+  "evaluation_mode": "sampled",
+  "n_cases": 16,
+  "n_clusters": 16,
+  "candidate_correct": 15,
+  "baseline_correct": 12,
+  "candidate_accuracy": 0.9375,
+  "baseline_accuracy": 0.75,
+  "case_weighted_effect": 0.1875,
+  "cluster_macro_effect": 0.1875,
+  "case_effect_exact": "3/16",
+  "cluster_effect_exact": "3/16",
+  "candidate_only": 4,
+  "baseline_only": 1,
+  "discordant": 5,
+  "ties": 11,
+  "minimum_effect": 0.1,
+  "alpha": 0.05,
+  "planned_comparisons": 4,
+  "verdict": "suggestive",
+  "gate_reasons": [
+   "hypothesis_not_preregistered",
+   "readout_used_in_selection_or_unsealed",
+   "paired_label_exchangeability_unattested",
+   "insufficient_independent_clusters_for_policy",
+   "cluster_interval_crosses_effect_floor",
+   "nonasymptotic_effect_floor_bound_not_met"
+  ],
+  "hypothesis_preregistered": false,
+  "sealed_readout": false,
+  "clusters_independent": true,
+  "exchangeable_pair_labels": false,
+  "min_independent_clusters": 20,
+  "cluster_bootstrap_interval": [
+   -0.125,
+   0.5
+  ],
+  "cluster_bootstrap_method": "approximate_equal_cluster_percentile_resampling",
+  "familywise_alpha": 0.0125,
+  "hoeffding_one_sided_effect_bounds": [
+   -0.5526035936503991,
+   0.9276035936503991
+  ],
+  "cluster_bootstrap_resamples": 2000,
+  "resample_seed": 20261203,
+  "test": "unavailable_without_independence_and_exchangeability",
+  "p_unadjusted": null,
+  "p_exact_fraction": null,
+  "p_bonferroni": null,
+  "accuracy_intervals": {
+   "candidate": [
+    0.6288795471191406,
+    0.9996109008789062
+   ],
+   "baseline": [
+    0.410247802734375,
+    0.9515953063964844
+   ],
+   "method": "outward_exact_Clopper_Pearson_iid_cases"
+  },
+  "scope_note": "Independent representative clusters and symmetric paired-label null are declared assumptions; clustered bootstrap has weak small-G coverage. Floors above zero require conservative Hoeffding lower bounds. Bonferroni covers the stated preplanned family only. Reuse requires an untouched sealed confirmation readout.",
+  "registration_sha256": "941bce942005508f78ea834a94c2f535e6610012c9943fc5f00f2481461e63e9",
+  "outcomes_sha256": "2d1d3acf2d3c35c2ca6883fb31f39727d53e715e7132abd001d9b3938a92ed13",
+  "input_filenames": [
+   "development-cases.jsonl",
+   "development-spec.json"
+  ]
+ }
+]
