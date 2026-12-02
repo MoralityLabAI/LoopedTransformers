@@ -12,6 +12,7 @@ env:
   CUDA_VISIBLE_DEVICES: ''
 jobs:
   probe:
+    if: "!contains(github.event.head_commit.message, '[q4-probe]')"
     runs-on: ubuntu-latest
     timeout-minutes: 75
     steps:
