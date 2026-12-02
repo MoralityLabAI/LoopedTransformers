@@ -1,0 +1,942 @@
+{
+  "schema": "bpd-native-gym-inventory/v1",
+  "as_of_date": "2026-12-02",
+  "canonical_repository": "https://github.com/MoralityLabAI/BPD",
+  "canonical_main_commit": "25c31aa0dfc2f1a6525de11fea47d299bc221ecc",
+  "canonical_tree_sha": "25c31aa0dfc2f1a6525de11fea47d299bc221ecc",
+  "canonical_tree_complete": true,
+  "prior_local_checkout": {
+    "path": "/workspace/scratch/d0b983515b89/BPD-gym",
+    "remote": "https://github.com/MoralityLabAI/BPD.git",
+    "head": "8ccdcb2ed7ed937805efbd4276c524932321f95a",
+    "treatment": "read only"
+  },
+  "inventory_scope": "All main experiment directories indexed; recurrent-transformer and relevant learned-routing targets inspected in detail. Directory inclusion alone is not a full source audit.",
+  "adapter_file": "/workspace/scratch/cfe4574b3897/adapter_work/adapters_bpd.py",
+  "defaults": {
+    "depths": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "native_fit_steps": 64,
+    "fresh_eval_roots": 32,
+    "default_slm_steps": 128,
+    "maximum_slm_steps": 1600,
+    "slm_factor_steps": 64
+  },
+  "preserved_seals": [
+    "NC09 Fixed12 scientific confirmation",
+    "AMM03 through AMM09 and AMM09R1 confirmation roots",
+    "AMM11 reserved confirmation roots",
+    "ARG03N protected 168-case test.jsonl"
+  ],
+  "general_boundaries": [
+    "Fresh CPU fits and engineering checkpoint replays are development engineering evidence",
+    "Cells, output bits, loop passes, and sham directions are repeated observations within task roots",
+    "No general-language NoCoT benchmark NCRI/NCKI claim from terminal-class or 73-token synthetic heads",
+    "Production checkpoint downloads are excluded; existing local SHA-locked custody required",
+    "Historical immutable workflows and prior result artifacts remain unchanged"
+  ],
+  "candidates": [
+    {
+      "id": "bpd_trm_sudoku4",
+      "status": "implemented_native_direct_answer",
+      "architecture": "PureSudokuTRM attention transformer",
+      "entrypoint": "ci_pilot.train(seed,'sudoku4',updates<=128,batch=16); model.encode_inputs/init_states/act_step/digit_logits",
+      "task": "exact 4x4 Sudoku board",
+      "recurrence": "outer ACT steps; mini has h_cycles=l_cycles=1 and one physical block, so two physical block visits per outer step",
+      "trained_custody": "Fresh engineering fit; serialized state_dict and canonical tensor-state hashes emitted by adapter; historical DT02 JSON alone did not preserve weights",
+      "historical_training_depths": [
+        2,
+        4,
+        6
+      ],
+      "default_evaluation_depths": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "official_nocot_eligible": false,
+      "sources": [
+        {
+          "path": "mechinterp/bpd/experiments/depth_steering_gym/ci_pilot.py",
+          "git_blob_sha": "0eeac7ed13167610727ee9af1468da7491b9b588",
+          "source_commit": "25c31aa0dfc2f1a6525de11fea47d299bc221ecc",
+          "url": "https://github.com/MoralityLabAI/BPD/blob/25c31aa0dfc2f1a6525de11fea47d299bc221ecc/mechinterp/bpd/experiments/depth_steering_gym/ci_pilot.py"
+        },
+        {
+          "path": "mechinterp/loopscope02/scripts/trm_sudoku.py",
+          "git_blob_sha": "a7396bc74a635b3ccf844e72cf48f73804e6ac5b",
+          "source_commit": "25c31aa0dfc2f1a6525de11fea47d299bc221ecc",
+          "url": "https://github.com/MoralityLabAI/BPD/blob/25c31aa0dfc2f1a6525de11fea47d299bc221ecc/mechinterp/loopscope02/scripts/trm_sudoku.py"
+        },
+        {
+          "path": "mechinterp/bpd/experiments/depth_steering_gym/worlds.py",
+          "git_blob_sha": "3ad626a188c07b18e29dfde7e897de568838c5e1",
+          "source_commit": "25c31aa0dfc2f1a6525de11fea47d299bc221ecc",
+          "url": "https://github.com/MoralityLabAI/BPD/blob/25c31aa0dfc2f1a6525de11fea47d299bc221ecc/mechinterp/bpd/experiments/depth_steering_gym/worlds.py"
+        }
+      ]
+    },
+    {
+      "id": "bpd_trm_arc_style",
+      "status": "implemented_native_direct_answer",
+      "architecture": "PureSudokuTRM attention transformer",
+      "entrypoint": "ci_pilot.train(seed,'arc_style',updates<=128,batch=16)",
+      "task": "synthetic 4x4 transformation board; excludes official ARC-1 claim",
+      "trained_custody": "Fresh bounded CPU task fit",
+      "official_nocot_eligible": false,
+      "sources": [
+        {
+          "path": "mechinterp/bpd/experiments/depth_steering_gym/ci_pilot.py",
+          "git_blob_sha": "0eeac7ed13167610727ee9af1468da7491b9b588",
+          "source_commit": "25c31aa0dfc2f1a6525de11fea47d299bc221ecc",
+          "url": "https://github.com/MoralityLabAI/BPD/blob/25c31aa0dfc2f1a6525de11fea47d299bc221ecc/mechinterp/bpd/experiments/depth_steering_gym/ci_pilot.py"
+        }
+      ]
+    },
+    {
+      "id": "bpd_trm_storyworld",
+      "status": "implemented_native_direct_answer",
+      "architecture": "PureSudokuTRM attention transformer",
+      "entrypoint": "ci_pilot.train(seed,'storyworld',updates<=128,batch=16)",
+      "task": "expert next action from public host-state encoding; separate from whole episode terminal ending",
+      "trained_custody": "Fresh bounded CPU task fit",
+      "official_nocot_eligible": false,
+      "sources": [
+        {
+          "path": "mechinterp/bpd/experiments/depth_steering_gym/ci_pilot.py",
+          "git_blob_sha": "0eeac7ed13167610727ee9af1468da7491b9b588",
+          "source_commit": "25c31aa0dfc2f1a6525de11fea47d299bc221ecc",
+          "url": "https://github.com/MoralityLabAI/BPD/blob/25c31aa0dfc2f1a6525de11fea47d299bc221ecc/mechinterp/bpd/experiments/depth_steering_gym/ci_pilot.py"
+        }
+      ]
+    },
+    {
+      "id": "bpd_inkling_router",
+      "status": "implemented_native_routing_control",
+      "architecture": "TinyCrossLoopRouter shared linear writer, feedback, dot-product router, recurrent tanh core; synthetic architectural analog",
+      "entrypoint": "native_model.train_source(seed,steps<=128,width=16,loops=3); make_batch; model(batch)",
+      "task": "query one of two independent bits",
+      "recurrence": "model.loops physical writer calls; unchanged weights and initial inputs across depth",
+      "trained_custody": "Fresh bounded CPU fit; no pretrained Inkling weights",
+      "official_nocot_eligible": false,
+      "sources": [
+        {
+          "path": "mechinterp/bpd/experiments/inkling_routing/native_model.py",
+          "git_blob_sha": "cf1530b40105c32c41bb15d0f060100dc5e9e30a",
+          "source_commit": "25c31aa0dfc2f1a6525de11fea47d299bc221ecc",
+          "url": "https://github.com/MoralityLabAI/BPD/blob/25c31aa0dfc2f1a6525de11fea47d299bc221ecc/mechinterp/bpd/experiments/inkling_routing/native_model.py"
+        },
+        {
+          "path": "mechinterp/bpd/experiments/inkling_routing/run_native_dev.py",
+          "git_blob_sha": "8a27662b94ad03aad89928b196f049386e9a45c7",
+          "source_commit": "25c31aa0dfc2f1a6525de11fea47d299bc221ecc",
+          "url": "https://github.com/MoralityLabAI/BPD/blob/25c31aa0dfc2f1a6525de11fea47d299bc221ecc/mechinterp/bpd/experiments/inkling_routing/run_native_dev.py"
+        },
+        {
+          "path": "mechinterp/bpd/experiments/inkling_routing/run_gate_control.py",
+          "git_blob_sha": "ce23e29e746c46b819a26d5b204a8e667a3a3909",
+          "source_commit": "25c31aa0dfc2f1a6525de11fea47d299bc221ecc",
+          "url": "https://github.com/MoralityLabAI/BPD/blob/25c31aa0dfc2f1a6525de11fea47d299bc221ecc/mechinterp/bpd/experiments/inkling_routing/run_gate_control.py"
+        }
+      ]
+    },
+    {
+      "id": "bpd_ncg02",
+      "status": "implemented_frozen_engineering_control",
+      "architecture": "Native RP03 ComponentStateMemory GRU using learned BPD V/U factors",
+      "entrypoint": "vendor ComponentStateMemory(width=16,input_dim=8,values=6,components=16); pilot.batch(seed,stream,n,delay); model(x)",
+      "task": "two binary triangle flow systems; six binary terminal edges",
+      "recurrence": "two observed input tokens followed by variable NOOP prefix. This is a memory-delay study; additional depth changes consumed input prefix",
+      "tracked_checkpoint_arms": [
+        "warmup",
+        "A_task",
+        "B_causal",
+        "C_rotated"
+      ],
+      "engineering_seeds": [
+        962600,
+        962601
+      ],
+      "trained_custody": "Each engineering .pt file verified against ARTIFACT_HASHES.json before weights_only loading; development checkpoint cohorts excluded from new execution",
+      "original_model_source_commit": "402ef7764e11bc7736873d66357b8dc24b996e94",
+      "official_nocot_eligible": false,
+      "sources": [
+        {
+          "path": "mechinterp/bpd/experiments/ncg02_boundary_steering/pilot.py",
+          "git_blob_sha": "563354ff984afef7f093980c9b7cb5b45116ea32",
+          "source_commit": "25c31aa0dfc2f1a6525de11fea47d299bc221ecc",
+          "url": "https://github.com/MoralityLabAI/BPD/blob/25c31aa0dfc2f1a6525de11fea47d299bc221ecc/mechinterp/bpd/experiments/ncg02_boundary_steering/pilot.py"
+        },
+        {
+          "path": "mechinterp/bpd/experiments/ncg02_boundary_steering/ARTIFACT_HASHES.json",
+          "git_blob_sha": "45fc9b32cb577043959aaa39a41288ad4d3d11b2",
+          "source_commit": "25c31aa0dfc2f1a6525de11fea47d299bc221ecc",
+          "url": "https://github.com/MoralityLabAI/BPD/blob/25c31aa0dfc2f1a6525de11fea47d299bc221ecc/mechinterp/bpd/experiments/ncg02_boundary_steering/ARTIFACT_HASHES.json"
+        },
+        {
+          "path": "mechinterp/bpd/experiments/ncg02_boundary_steering/vendor/mechinterp/bpd/experiments/training_steering_stability/model.py",
+          "git_blob_sha": "41cc57ef8e5492b467ad7e6b92f38ed3d69147a8",
+          "source_commit": "25c31aa0dfc2f1a6525de11fea47d299bc221ecc",
+          "url": "https://github.com/MoralityLabAI/BPD/blob/25c31aa0dfc2f1a6525de11fea47d299bc221ecc/mechinterp/bpd/experiments/ncg02_boundary_steering/vendor/mechinterp/bpd/experiments/training_steering_stability/model.py"
+        }
+      ]
+    },
+    {
+      "id": "bpd_loop_slm",
+      "status": "implemented_historical_native_symbolic_decoder",
+      "architecture": "LoopedDecoderLM causal transformer; one shared block, width32, 4 attention heads, 14880 parameters, 73-token symbolic vocabulary",
+      "entrypoint": "historical decoder_pilot.load_decoder(LT@68eb6f1c); response_loss; fit_bpd; verified_roots",
+      "task": "third hop of eight-node pointer permutation",
+      "recipe_variants": [
+        "original three-token trace SFT with first-token direct-final probe",
+        "separate final-only one-token SFT"
+      ],
+      "true_bpd_controls": [
+        "native BPDTrainer fit on copied final-only core",
+        "full learned component reconstruction with residual retained",
+        "identity sham on fitted components",
+        "pass-specific fitted component ablation"
+      ],
+      "recurrence": "LoopedDecoderLM(depth_visits=R), counted physical block invocations, all rows emit one token",
+      "trained_custody": "Prior SLM01 receipt archived at BPD2545440e57fbfac4f10eb71331fa49fa46f94ed0; prior .pt weights absent, so fresh source-pinned fits are explicitly new engineering artifacts",
+      "looped_source_commit": "68eb6f1c2cca99809e83142f6802c429decb6d3a",
+      "official_nocot_eligible": false,
+      "sources": [
+        {
+          "path": "mechinterp/bpd/experiments/loop_reinforcement/decoder_pilot.py",
+          "git_blob_sha": "4bc985df2b29d7d04aaadb86f636b8911cbe96ec",
+          "source_commit": "42ecc8e8dc3675a839167a588767f53fba1224ff",
+          "url": "https://github.com/MoralityLabAI/BPD/blob/42ecc8e8dc3675a839167a588767f53fba1224ff/mechinterp/bpd/experiments/loop_reinforcement/decoder_pilot.py"
+        },
+        {
+          "path": "mechinterp/bpd/experiments/loop_reinforcement/native_pilot.py",
+          "git_blob_sha": "28a42b91a79373c31a80a550a54395a560b9c37c",
+          "source_commit": "42ecc8e8dc3675a839167a588767f53fba1224ff",
+          "url": "https://github.com/MoralityLabAI/BPD/blob/42ecc8e8dc3675a839167a588767f53fba1224ff/mechinterp/bpd/experiments/loop_reinforcement/native_pilot.py"
+        }
+      ]
+    },
+    {
+      "id": "looped_chase_gate_b3",
+      "status": "deferred_optional_cpu_factor_smoke",
+      "architecture": "LoopedChase shared attention transformer with node classifier",
+      "entrypoint": "python -m mechinterp.bpd.scripts.run_looped_chase_bpd --smoke --device cpu --out OUTPUT",
+      "task": "pointer chase",
+      "trained_custody": "smoke starts random untrained tiny core, then learns decomposition16steps and CIheads10steps; actual trained core requires supplied .final.pt. Main tree had no such core checkpoint",
+      "reason": "Parent adapter already supplies native trained BPD decoder and learned-factor controls; this smoke measures factor plumbing on a random core",
+      "official_nocot_eligible": false,
+      "sources": [
+        {
+          "path": "mechinterp/bpd/adapters/looped_chase.py",
+          "git_blob_sha": "fa0c98091ef3ccf2bd679198a9a6b233b3795d8e",
+          "source_commit": "25c31aa0dfc2f1a6525de11fea47d299bc221ecc",
+          "url": "https://github.com/MoralityLabAI/BPD/blob/25c31aa0dfc2f1a6525de11fea47d299bc221ecc/mechinterp/bpd/adapters/looped_chase.py"
+        },
+        {
+          "path": "mechinterp/bpd/scripts/run_looped_chase_bpd.py",
+          "git_blob_sha": "8169b42721d7d4986add1b350ba812a843cccb2e",
+          "source_commit": "25c31aa0dfc2f1a6525de11fea47d299bc221ecc",
+          "url": "https://github.com/MoralityLabAI/BPD/blob/25c31aa0dfc2f1a6525de11fea47d299bc221ecc/mechinterp/bpd/scripts/run_looped_chase_bpd.py"
+        },
+        {
+          "path": "mechinterp/loopscope01/scripts/loopscope_toy.py",
+          "git_blob_sha": "8ef8dbb12726fad18a23573bf6228e65a151023d",
+          "source_commit": "25c31aa0dfc2f1a6525de11fea47d299bc221ecc",
+          "url": "https://github.com/MoralityLabAI/BPD/blob/25c31aa0dfc2f1a6525de11fea47d299bc221ecc/mechinterp/loopscope01/scripts/loopscope_toy.py"
+        }
+      ]
+    },
+    {
+      "id": "dt03_causal_source",
+      "status": "deferred_source_contract_suite",
+      "architecture": "Depth steering causal state diagnostics",
+      "reason": "No fixed trained checkpoint receipt for a general-language head identified; requires separate task adapter and source qualification",
+      "official_nocot_eligible": false,
+      "sources": [
+        {
+          "path": "mechinterp/bpd/experiments/depth_steering_gym/dt03_causal.py",
+          "git_blob_sha": "380b0ce4ca88c1fc1217be873efe2a112a41708f",
+          "source_commit": "25c31aa0dfc2f1a6525de11fea47d299bc221ecc",
+          "url": "https://github.com/MoralityLabAI/BPD/blob/25c31aa0dfc2f1a6525de11fea47d299bc221ecc/mechinterp/bpd/experiments/depth_steering_gym/dt03_causal.py"
+        },
+        {
+          "path": "mechinterp/bpd/experiments/depth_steering_gym/dt03_tasks.py",
+          "git_blob_sha": "792f8565bb0d0ff9b581b2933d2986f2eaed3a35",
+          "source_commit": "25c31aa0dfc2f1a6525de11fea47d299bc221ecc",
+          "url": "https://github.com/MoralityLabAI/BPD/blob/25c31aa0dfc2f1a6525de11fea47d299bc221ecc/mechinterp/bpd/experiments/depth_steering_gym/dt03_tasks.py"
+        }
+      ]
+    },
+    {
+      "id": "dt04_dt05_branch",
+      "status": "deferred_branch_only",
+      "reason": "Present in local BPD-gym branch8ccdcb2ed7ed937805efbd4276c524932321f95a; absent canonical main25c31aa0 tree. Preserve other working tree. Need branch-specific exact source custody and task-interface review",
+      "official_nocot_eligible": null
+    },
+    {
+      "id": "ink_bpd05_pretrained",
+      "status": "deferred_missing_local_official_checkpoint",
+      "architecture": "Pretrained Inkling 2 Mini general-language transformer hook",
+      "entrypoint": "run_pretrained_dev.py --model-dir LOCAL_DIRECTORY --tasks frozen_development.jsonl --out OUTPUT --max-roots 4",
+      "reason": "Protocol requires local full SHA-manifested checkpoint and pinned Transformers046bdb8cc2cee29d233964bb77fe6fd37cfe4aa3; CI runs source fixtures only and does not provision weights",
+      "text_lm_interface": true,
+      "official_nocot_eligible": "potential after actual checkpoint/tokenizer capture; current causal hook alone is insufficient",
+      "sources": [
+        {
+          "path": "mechinterp/bpd/experiments/inkling_routing/INK_BPD05_PRETRAINED_PROTOCOL.md",
+          "git_blob_sha": "73a40a9ccb6a1a5c92f567fba0b88856877bff77",
+          "source_commit": "25c31aa0dfc2f1a6525de11fea47d299bc221ecc",
+          "url": "https://github.com/MoralityLabAI/BPD/blob/25c31aa0dfc2f1a6525de11fea47d299bc221ecc/mechinterp/bpd/experiments/inkling_routing/INK_BPD05_PRETRAINED_PROTOCOL.md"
+        },
+        {
+          "path": "mechinterp/bpd/experiments/inkling_routing/run_pretrained_dev.py",
+          "git_blob_sha": "521f84a6b37e36da0058cad8eb98769127344e7d",
+          "source_commit": "25c31aa0dfc2f1a6525de11fea47d299bc221ecc",
+          "url": "https://github.com/MoralityLabAI/BPD/blob/25c31aa0dfc2f1a6525de11fea47d299bc221ecc/mechinterp/bpd/experiments/inkling_routing/run_pretrained_dev.py"
+        },
+        {
+          "path": "mechinterp/bpd/experiments/inkling_routing/pretrained_message_hook.py",
+          "git_blob_sha": "86d2fc31fbc7e27851c605a7f6aa1af7b988806c",
+          "source_commit": "25c31aa0dfc2f1a6525de11fea47d299bc221ecc",
+          "url": "https://github.com/MoralityLabAI/BPD/blob/25c31aa0dfc2f1a6525de11fea47d299bc221ecc/mechinterp/bpd/experiments/inkling_routing/pretrained_message_hook.py"
+        }
+      ]
+    },
+    {
+      "id": "ink_bpd06_component_flow",
+      "status": "deferred_source_fixture_suite",
+      "architecture": "Native source component-flow accounting",
+      "entrypoint": "inkling_component_flow/run_source_audit.py --check evidence/source_fixture.json --out OUTPUT",
+      "reason": "Frozen fixture validates source/accounting; no pretrained task readout captured",
+      "sources": [
+        {
+          "path": "mechinterp/bpd/experiments/inkling_component_flow/README.md",
+          "git_blob_sha": "b0e5ab7527d4b5df775ec71509db0ba8de7c5ece",
+          "source_commit": "25c31aa0dfc2f1a6525de11fea47d299bc221ecc",
+          "url": "https://github.com/MoralityLabAI/BPD/blob/25c31aa0dfc2f1a6525de11fea47d299bc221ecc/mechinterp/bpd/experiments/inkling_component_flow/README.md"
+        },
+        {
+          "path": "mechinterp/bpd/experiments/inkling_component_flow/factor_flow.py",
+          "git_blob_sha": "0af9ddc604073cc4fbc83224f9a86bbbfb720fe4",
+          "source_commit": "25c31aa0dfc2f1a6525de11fea47d299bc221ecc",
+          "url": "https://github.com/MoralityLabAI/BPD/blob/25c31aa0dfc2f1a6525de11fea47d299bc221ecc/mechinterp/bpd/experiments/inkling_component_flow/factor_flow.py"
+        },
+        {
+          "path": "mechinterp/bpd/experiments/inkling_component_flow/run_source_audit.py",
+          "git_blob_sha": "46937f8a6b8a636e304eebca77bdae110d6fe3d0",
+          "source_commit": "25c31aa0dfc2f1a6525de11fea47d299bc221ecc",
+          "url": "https://github.com/MoralityLabAI/BPD/blob/25c31aa0dfc2f1a6525de11fea47d299bc221ecc/mechinterp/bpd/experiments/inkling_component_flow/run_source_audit.py"
+        }
+      ]
+    },
+    {
+      "id": "native_pretrained_trm_and_learned_exit",
+      "status": "deferred_missing_local_sha_locked_weights",
+      "architecture": "7M Attention-TRM task-specific Sudoku transformer with verifier/learned exit controls",
+      "entrypoint": "inkling_reader_v0/native_trm_pilot.py; native_trm_exit.py; learned_exit_controller.py; adapters.trm.load_pretrained_trm",
+      "checkpoint_specs": [
+        {
+          "tag": "gaoxin492",
+          "sha256": "932b5e0df4e90021c21a064d4e716154086c46fda7afa676ea294484a30e38c3"
+        },
+        {
+          "tag": "yagizdevre",
+          "sha256": "d67723394a7fe439f1fa498b58196399ee89cd82a794c7da9ce0a8cc3df7fa39"
+        }
+      ],
+      "reason": "Pretrained loader can fetch Hugging Face automatically. Repository instructions require existing local checkpoint custody; no weights provisioned by this sweep",
+      "official_nocot_eligible": false,
+      "sources": [
+        {
+          "path": "mechinterp/bpd/experiments/inkling_reader_v0/native_trm_pilot.py",
+          "git_blob_sha": "328a1349f9e7d4c305ca25170bf45487489e1cae",
+          "source_commit": "25c31aa0dfc2f1a6525de11fea47d299bc221ecc",
+          "url": "https://github.com/MoralityLabAI/BPD/blob/25c31aa0dfc2f1a6525de11fea47d299bc221ecc/mechinterp/bpd/experiments/inkling_reader_v0/native_trm_pilot.py"
+        },
+        {
+          "path": "mechinterp/bpd/adapters/trm.py",
+          "git_blob_sha": "bb2dc3270c627e40636a6eaf3802394f6ab8ad13",
+          "source_commit": "25c31aa0dfc2f1a6525de11fea47d299bc221ecc",
+          "url": "https://github.com/MoralityLabAI/BPD/blob/25c31aa0dfc2f1a6525de11fea47d299bc221ecc/mechinterp/bpd/adapters/trm.py"
+        },
+        {
+          "path": "mechinterp/loopscope02/scripts/trm_sudoku.py",
+          "git_blob_sha": "a7396bc74a635b3ccf844e72cf48f73804e6ac5b",
+          "source_commit": "25c31aa0dfc2f1a6525de11fea47d299bc221ecc",
+          "url": "https://github.com/MoralityLabAI/BPD/blob/25c31aa0dfc2f1a6525de11fea47d299bc221ecc/mechinterp/loopscope02/scripts/trm_sudoku.py"
+        }
+      ]
+    },
+    {
+      "id": "huginn_bpd_adapter",
+      "status": "deferred_model_custody_and_interface_review",
+      "architecture": "HuginnBPDAdapter plus local SettlingCoreLooper fixture",
+      "entrypoint": "adapters.huginn.HuginnBPDAdapter.rollout",
+      "reason": "Production Huginn checkpoint/tokenizer custody absent; the local settling-core fixture is an engineering model",
+      "official_nocot_eligible": "production Huginn potentially text-capable after checkpoint qualification",
+      "sources": [
+        {
+          "path": "mechinterp/bpd/adapters/huginn.py",
+          "git_blob_sha": "37a5e0bbcc0c43dba965f58c3387d9788978c40d",
+          "source_commit": "25c31aa0dfc2f1a6525de11fea47d299bc221ecc",
+          "url": "https://github.com/MoralityLabAI/BPD/blob/25c31aa0dfc2f1a6525de11fea47d299bc221ecc/mechinterp/bpd/adapters/huginn.py"
+        }
+      ]
+    },
+    {
+      "id": "bpd_loop_slm_02",
+      "status": "deferred_unverified_historical_reference",
+      "reason": "Prior conversation reportedly refers to SLM02; canonical main lacks loop_reinforcement. No independently verified SLM02 source/receipt pin was found in this inventory, so its verdict is left unset",
+      "official_nocot_eligible": null
+    }
+  ],
+  "main_experiment_directory_index": [
+    {
+      "path": "mechinterp/bpd/experiments/amm01_agent_memory",
+      "status": "deferred_existing_causal_experiment",
+      "reason": "Existing finite recurrent/causal experiments have their own registered cohorts and controls; preserve scientific cohort seals"
+    },
+    {
+      "path": "mechinterp/bpd/experiments/amm02_cross_model_memory",
+      "status": "deferred_existing_causal_experiment",
+      "reason": "Existing finite recurrent/causal experiments have their own registered cohorts and controls; preserve scientific cohort seals"
+    },
+    {
+      "path": "mechinterp/bpd/experiments/amm03_geometry_memory",
+      "status": "deferred_existing_causal_experiment",
+      "reason": "Existing finite recurrent/causal experiments have their own registered cohorts and controls; preserve scientific cohort seals"
+    },
+    {
+      "path": "mechinterp/bpd/experiments/amm04_noisy_calibration",
+      "status": "deferred_existing_causal_experiment",
+      "reason": "Existing finite recurrent/causal experiments have their own registered cohorts and controls; preserve scientific cohort seals"
+    },
+    {
+      "path": "mechinterp/bpd/experiments/amm05_case_routing",
+      "status": "deferred_existing_causal_experiment",
+      "reason": "Existing finite recurrent/causal experiments have their own registered cohorts and controls; preserve scientific cohort seals"
+    },
+    {
+      "path": "mechinterp/bpd/experiments/amm06_selective_trust",
+      "status": "deferred_existing_causal_experiment",
+      "reason": "Existing finite recurrent/causal experiments have their own registered cohorts and controls; preserve scientific cohort seals"
+    },
+    {
+      "path": "mechinterp/bpd/experiments/amm07_replicated_feedback",
+      "status": "deferred_existing_causal_experiment",
+      "reason": "Existing finite recurrent/causal experiments have their own registered cohorts and controls; preserve scientific cohort seals"
+    },
+    {
+      "path": "mechinterp/bpd/experiments/amm08_rank3_causal_memory",
+      "status": "deferred_existing_causal_experiment",
+      "reason": "Existing finite recurrent/causal experiments have their own registered cohorts and controls; preserve scientific cohort seals"
+    },
+    {
+      "path": "mechinterp/bpd/experiments/amm09_two_slot_memory",
+      "status": "deferred_existing_causal_experiment",
+      "reason": "Existing finite recurrent/causal experiments have their own registered cohorts and controls; preserve scientific cohort seals"
+    },
+    {
+      "path": "mechinterp/bpd/experiments/amm09r_reproducibility",
+      "status": "deferred_existing_causal_experiment",
+      "reason": "Existing finite recurrent/causal experiments have their own registered cohorts and controls; preserve scientific cohort seals"
+    },
+    {
+      "path": "mechinterp/bpd/experiments/amm09r_two_slot_memory",
+      "status": "deferred_existing_causal_experiment",
+      "reason": "Existing finite recurrent/causal experiments have their own registered cohorts and controls; preserve scientific cohort seals"
+    },
+    {
+      "path": "mechinterp/bpd/experiments/amm10_exposed_dissection",
+      "status": "deferred_existing_causal_experiment",
+      "reason": "Existing finite recurrent/causal experiments have their own registered cohorts and controls; preserve scientific cohort seals"
+    },
+    {
+      "path": "mechinterp/bpd/experiments/amm11_cosine_transfer",
+      "status": "deferred_existing_causal_experiment",
+      "reason": "Existing finite recurrent/causal experiments have their own registered cohorts and controls; preserve scientific cohort seals"
+    },
+    {
+      "path": "mechinterp/bpd/experiments/auth_policy_poisoning",
+      "status": "outside_selected_native_transformer_targets",
+      "reason": "Directory indexed only. No general-language or selected native-loop adapter qualified in this sweep"
+    },
+    {
+      "path": "mechinterp/bpd/experiments/cog04_ledger_communication",
+      "status": "outside_selected_native_transformer_targets",
+      "reason": "Directory indexed only. No general-language or selected native-loop adapter qualified in this sweep"
+    },
+    {
+      "path": "mechinterp/bpd/experiments/collatz_3050",
+      "status": "outside_selected_native_transformer_targets",
+      "reason": "Directory indexed only. No general-language or selected native-loop adapter qualified in this sweep"
+    },
+    {
+      "path": "mechinterp/bpd/experiments/collatz_observability",
+      "status": "outside_selected_native_transformer_targets",
+      "reason": "Directory indexed only. No general-language or selected native-loop adapter qualified in this sweep"
+    },
+    {
+      "path": "mechinterp/bpd/experiments/depth_steering_gym",
+      "status": "selected_native_adapter",
+      "reason": "See candidate-specific interfaces and evidence classes"
+    },
+    {
+      "path": "mechinterp/bpd/experiments/edge_reconstruction",
+      "status": "outside_selected_native_transformer_targets",
+      "reason": "Directory indexed only. No general-language or selected native-loop adapter qualified in this sweep"
+    },
+    {
+      "path": "mechinterp/bpd/experiments/efd01",
+      "status": "outside_selected_native_transformer_targets",
+      "reason": "Directory indexed only. No general-language or selected native-loop adapter qualified in this sweep"
+    },
+    {
+      "path": "mechinterp/bpd/experiments/hadamard_affine_integer",
+      "status": "outside_selected_native_transformer_targets",
+      "reason": "Directory indexed only. No general-language or selected native-loop adapter qualified in this sweep"
+    },
+    {
+      "path": "mechinterp/bpd/experiments/hadamard_central_quotient",
+      "status": "outside_selected_native_transformer_targets",
+      "reason": "Directory indexed only. No general-language or selected native-loop adapter qualified in this sweep"
+    },
+    {
+      "path": "mechinterp/bpd/experiments/hadamard_conditional_integer",
+      "status": "outside_selected_native_transformer_targets",
+      "reason": "Directory indexed only. No general-language or selected native-loop adapter qualified in this sweep"
+    },
+    {
+      "path": "mechinterp/bpd/experiments/hadamard_coordinated_repair",
+      "status": "outside_selected_native_transformer_targets",
+      "reason": "Directory indexed only. No general-language or selected native-loop adapter qualified in this sweep"
+    },
+    {
+      "path": "mechinterp/bpd/experiments/hadamard_mod27_lifting",
+      "status": "outside_selected_native_transformer_targets",
+      "reason": "Directory indexed only. No general-language or selected native-loop adapter qualified in this sweep"
+    },
+    {
+      "path": "mechinterp/bpd/experiments/hadamard_mod9_lifting",
+      "status": "outside_selected_native_transformer_targets",
+      "reason": "Directory indexed only. No general-language or selected native-loop adapter qualified in this sweep"
+    },
+    {
+      "path": "mechinterp/bpd/experiments/hadamard_modular_lifting",
+      "status": "outside_selected_native_transformer_targets",
+      "reason": "Directory indexed only. No general-language or selected native-loop adapter qualified in this sweep"
+    },
+    {
+      "path": "mechinterp/bpd/experiments/hadamard_order12_exclusion",
+      "status": "outside_selected_native_transformer_targets",
+      "reason": "Directory indexed only. No general-language or selected native-loop adapter qualified in this sweep"
+    },
+    {
+      "path": "mechinterp/bpd/experiments/hadamard_order8_compression",
+      "status": "outside_selected_native_transformer_targets",
+      "reason": "Directory indexed only. No general-language or selected native-loop adapter qualified in this sweep"
+    },
+    {
+      "path": "mechinterp/bpd/experiments/hadamard_population",
+      "status": "outside_selected_native_transformer_targets",
+      "reason": "Directory indexed only. No general-language or selected native-loop adapter qualified in this sweep"
+    },
+    {
+      "path": "mechinterp/bpd/experiments/hadamard_quotient_lifting",
+      "status": "outside_selected_native_transformer_targets",
+      "reason": "Directory indexed only. No general-language or selected native-loop adapter qualified in this sweep"
+    },
+    {
+      "path": "mechinterp/bpd/experiments/hadamard_repair",
+      "status": "outside_selected_native_transformer_targets",
+      "reason": "Directory indexed only. No general-language or selected native-loop adapter qualified in this sweep"
+    },
+    {
+      "path": "mechinterp/bpd/experiments/hadamard_sparse_modular",
+      "status": "outside_selected_native_transformer_targets",
+      "reason": "Directory indexed only. No general-language or selected native-loop adapter qualified in this sweep"
+    },
+    {
+      "path": "mechinterp/bpd/experiments/hadamard_support_first",
+      "status": "outside_selected_native_transformer_targets",
+      "reason": "Directory indexed only. No general-language or selected native-loop adapter qualified in this sweep"
+    },
+    {
+      "path": "mechinterp/bpd/experiments/inkling_component_flow",
+      "status": "source_fixture_or_checkpoint_deferred",
+      "reason": "See deferred candidate entry"
+    },
+    {
+      "path": "mechinterp/bpd/experiments/inkling_reader_v0",
+      "status": "source_fixture_or_checkpoint_deferred",
+      "reason": "See deferred candidate entry"
+    },
+    {
+      "path": "mechinterp/bpd/experiments/inkling_routing",
+      "status": "selected_native_adapter",
+      "reason": "See candidate-specific interfaces and evidence classes"
+    },
+    {
+      "path": "mechinterp/bpd/experiments/logrank_bpd_01",
+      "status": "outside_selected_native_transformer_targets",
+      "reason": "Directory indexed only. No general-language or selected native-loop adapter qualified in this sweep"
+    },
+    {
+      "path": "mechinterp/bpd/experiments/molt_prefix_memory",
+      "status": "outside_selected_native_transformer_targets",
+      "reason": "Directory indexed only. No general-language or selected native-loop adapter qualified in this sweep"
+    },
+    {
+      "path": "mechinterp/bpd/experiments/nbr02_cq06",
+      "status": "outside_selected_native_transformer_targets",
+      "reason": "Directory indexed only. No general-language or selected native-loop adapter qualified in this sweep"
+    },
+    {
+      "path": "mechinterp/bpd/experiments/nc01",
+      "status": "deferred_existing_causal_experiment",
+      "reason": "Existing finite recurrent/causal experiments have their own registered cohorts and controls; preserve scientific cohort seals"
+    },
+    {
+      "path": "mechinterp/bpd/experiments/nc02",
+      "status": "deferred_existing_causal_experiment",
+      "reason": "Existing finite recurrent/causal experiments have their own registered cohorts and controls; preserve scientific cohort seals"
+    },
+    {
+      "path": "mechinterp/bpd/experiments/nc03",
+      "status": "deferred_existing_causal_experiment",
+      "reason": "Existing finite recurrent/causal experiments have their own registered cohorts and controls; preserve scientific cohort seals"
+    },
+    {
+      "path": "mechinterp/bpd/experiments/nc04",
+      "status": "deferred_existing_causal_experiment",
+      "reason": "Existing finite recurrent/causal experiments have their own registered cohorts and controls; preserve scientific cohort seals"
+    },
+    {
+      "path": "mechinterp/bpd/experiments/nc05",
+      "status": "deferred_existing_causal_experiment",
+      "reason": "Existing finite recurrent/causal experiments have their own registered cohorts and controls; preserve scientific cohort seals"
+    },
+    {
+      "path": "mechinterp/bpd/experiments/nc06",
+      "status": "deferred_existing_causal_experiment",
+      "reason": "Existing finite recurrent/causal experiments have their own registered cohorts and controls; preserve scientific cohort seals"
+    },
+    {
+      "path": "mechinterp/bpd/experiments/nc07",
+      "status": "deferred_existing_causal_experiment",
+      "reason": "Existing finite recurrent/causal experiments have their own registered cohorts and controls; preserve scientific cohort seals"
+    },
+    {
+      "path": "mechinterp/bpd/experiments/nc08",
+      "status": "deferred_existing_causal_experiment",
+      "reason": "Existing finite recurrent/causal experiments have their own registered cohorts and controls; preserve scientific cohort seals"
+    },
+    {
+      "path": "mechinterp/bpd/experiments/nc09",
+      "status": "deferred_existing_causal_experiment",
+      "reason": "Existing finite recurrent/causal experiments have their own registered cohorts and controls; preserve scientific cohort seals"
+    },
+    {
+      "path": "mechinterp/bpd/experiments/nc09_fixed12",
+      "status": "deferred_existing_causal_experiment",
+      "reason": "Existing finite recurrent/causal experiments have their own registered cohorts and controls; preserve scientific cohort seals"
+    },
+    {
+      "path": "mechinterp/bpd/experiments/nc10",
+      "status": "deferred_existing_causal_experiment",
+      "reason": "Existing finite recurrent/causal experiments have their own registered cohorts and controls; preserve scientific cohort seals"
+    },
+    {
+      "path": "mechinterp/bpd/experiments/nc11",
+      "status": "deferred_existing_causal_experiment",
+      "reason": "Existing finite recurrent/causal experiments have their own registered cohorts and controls; preserve scientific cohort seals"
+    },
+    {
+      "path": "mechinterp/bpd/experiments/nc12",
+      "status": "deferred_existing_causal_experiment",
+      "reason": "Existing finite recurrent/causal experiments have their own registered cohorts and controls; preserve scientific cohort seals"
+    },
+    {
+      "path": "mechinterp/bpd/experiments/nc13",
+      "status": "deferred_existing_causal_experiment",
+      "reason": "Existing finite recurrent/causal experiments have their own registered cohorts and controls; preserve scientific cohort seals"
+    },
+    {
+      "path": "mechinterp/bpd/experiments/ncg02_boundary_steering",
+      "status": "selected_native_adapter",
+      "reason": "See candidate-specific interfaces and evidence classes"
+    },
+    {
+      "path": "mechinterp/bpd/experiments/repair_portfolio",
+      "status": "outside_selected_native_transformer_targets",
+      "reason": "Directory indexed only. No general-language or selected native-loop adapter qualified in this sweep"
+    },
+    {
+      "path": "mechinterp/bpd/experiments/sccg01",
+      "status": "outside_selected_native_transformer_targets",
+      "reason": "Directory indexed only. No general-language or selected native-loop adapter qualified in this sweep"
+    },
+    {
+      "path": "mechinterp/bpd/experiments/sccg10_native_mms",
+      "status": "outside_selected_native_transformer_targets",
+      "reason": "Directory indexed only. No general-language or selected native-loop adapter qualified in this sweep"
+    },
+    {
+      "path": "mechinterp/bpd/experiments/sf01",
+      "status": "outside_selected_native_transformer_targets",
+      "reason": "Directory indexed only. No general-language or selected native-loop adapter qualified in this sweep"
+    }
+  ],
+  "tracked_tensor_checkpoint_paths": [
+    {
+      "path": "mechinterp/bpd/experiments/ncg02_boundary_steering/results/development/root_962610_A_task.pt",
+      "git_blob_sha": "4739abeaa33599b573342db464677a2f6f8befee",
+      "bytes": 33770
+    },
+    {
+      "path": "mechinterp/bpd/experiments/ncg02_boundary_steering/results/development/root_962610_B_causal.pt",
+      "git_blob_sha": "d0496bad3e6bd57ca0b831050858f6d373de1226",
+      "bytes": 33804
+    },
+    {
+      "path": "mechinterp/bpd/experiments/ncg02_boundary_steering/results/development/root_962610_C_rotated.pt",
+      "git_blob_sha": "154aadac78a17dda6be85886ef2e5b0203664df3",
+      "bytes": 33821
+    },
+    {
+      "path": "mechinterp/bpd/experiments/ncg02_boundary_steering/results/development/root_962610_warmup.pt",
+      "git_blob_sha": "ef0cfd9d94579585c1d2255a70499f3e394127e1",
+      "bytes": 30170
+    },
+    {
+      "path": "mechinterp/bpd/experiments/ncg02_boundary_steering/results/development/root_962611_A_task.pt",
+      "git_blob_sha": "a5ff69f27811e9747a9073b350386e46b488c204",
+      "bytes": 33770
+    },
+    {
+      "path": "mechinterp/bpd/experiments/ncg02_boundary_steering/results/development/root_962611_B_causal.pt",
+      "git_blob_sha": "3a5d63b128a3f4932e8dd8ca07934fbc5490f484",
+      "bytes": 33804
+    },
+    {
+      "path": "mechinterp/bpd/experiments/ncg02_boundary_steering/results/development/root_962611_C_rotated.pt",
+      "git_blob_sha": "fee8070e8a3dd165f883a2854dc3912fca1b1386",
+      "bytes": 33821
+    },
+    {
+      "path": "mechinterp/bpd/experiments/ncg02_boundary_steering/results/development/root_962611_warmup.pt",
+      "git_blob_sha": "ba6b7eb3ce625e5a310484cfa412f2e7c758d903",
+      "bytes": 30170
+    },
+    {
+      "path": "mechinterp/bpd/experiments/ncg02_boundary_steering/results/development/root_962612_A_task.pt",
+      "git_blob_sha": "6db5518ebc7b2e07dbc2119f31b7b9c641bfc1db",
+      "bytes": 33770
+    },
+    {
+      "path": "mechinterp/bpd/experiments/ncg02_boundary_steering/results/development/root_962612_B_causal.pt",
+      "git_blob_sha": "102c2e3b912ec6b9c3f32850ae71a732c5d2a8eb",
+      "bytes": 33804
+    },
+    {
+      "path": "mechinterp/bpd/experiments/ncg02_boundary_steering/results/development/root_962612_C_rotated.pt",
+      "git_blob_sha": "943f7e4fb28dd9bf38915e8d91084cc757b423fb",
+      "bytes": 33821
+    },
+    {
+      "path": "mechinterp/bpd/experiments/ncg02_boundary_steering/results/development/root_962612_warmup.pt",
+      "git_blob_sha": "da3ff9e253b0d99c72768d833665ce7f32d8e752",
+      "bytes": 30170
+    },
+    {
+      "path": "mechinterp/bpd/experiments/ncg02_boundary_steering/results/development/root_962613_A_task.pt",
+      "git_blob_sha": "b4a5100011025dbff13eddd3f74838c319499490",
+      "bytes": 33770
+    },
+    {
+      "path": "mechinterp/bpd/experiments/ncg02_boundary_steering/results/development/root_962613_B_causal.pt",
+      "git_blob_sha": "50055b014143dc296aeafa80d84db79d590cbf2b",
+      "bytes": 33804
+    },
+    {
+      "path": "mechinterp/bpd/experiments/ncg02_boundary_steering/results/development/root_962613_C_rotated.pt",
+      "git_blob_sha": "e164c497c291dc6581f332a8a4641d6fffacc95f",
+      "bytes": 33821
+    },
+    {
+      "path": "mechinterp/bpd/experiments/ncg02_boundary_steering/results/development/root_962613_warmup.pt",
+      "git_blob_sha": "ca8ae0d3ca4efe3383f7cdd5ba4d1d5943fb1cf5",
+      "bytes": 30170
+    },
+    {
+      "path": "mechinterp/bpd/experiments/ncg02_boundary_steering/results/development/root_962614_A_task.pt",
+      "git_blob_sha": "3f2c127d7b8a478ea0044d12106b717fe4b366f6",
+      "bytes": 33770
+    },
+    {
+      "path": "mechinterp/bpd/experiments/ncg02_boundary_steering/results/development/root_962614_B_causal.pt",
+      "git_blob_sha": "1f8d92a32aeb317e0e0929a9d96fef23e13f6c92",
+      "bytes": 33804
+    },
+    {
+      "path": "mechinterp/bpd/experiments/ncg02_boundary_steering/results/development/root_962614_C_rotated.pt",
+      "git_blob_sha": "d626e14da8f4a216ce5fff55f3c5ca2bcfb56643",
+      "bytes": 33821
+    },
+    {
+      "path": "mechinterp/bpd/experiments/ncg02_boundary_steering/results/development/root_962614_warmup.pt",
+      "git_blob_sha": "20a8254ec658e925c489a2aaa9136e592cd4bdf6",
+      "bytes": 30170
+    },
+    {
+      "path": "mechinterp/bpd/experiments/ncg02_boundary_steering/results/development/root_962615_A_task.pt",
+      "git_blob_sha": "8595bacf1507f885cf94be870645e1c3929715cd",
+      "bytes": 33770
+    },
+    {
+      "path": "mechinterp/bpd/experiments/ncg02_boundary_steering/results/development/root_962615_B_causal.pt",
+      "git_blob_sha": "dd109531963143a506bb560f44514a227df87151",
+      "bytes": 33804
+    },
+    {
+      "path": "mechinterp/bpd/experiments/ncg02_boundary_steering/results/development/root_962615_C_rotated.pt",
+      "git_blob_sha": "7fb673c17c0f3e04a7a619f905275b597592f1d8",
+      "bytes": 33821
+    },
+    {
+      "path": "mechinterp/bpd/experiments/ncg02_boundary_steering/results/development/root_962615_warmup.pt",
+      "git_blob_sha": "fe2b1af2a9c32a4b15257d03b1e12f297cd48d24",
+      "bytes": 30170
+    },
+    {
+      "path": "mechinterp/bpd/experiments/ncg02_boundary_steering/results/development/root_962616_A_task.pt",
+      "git_blob_sha": "2f8334a9a9e9e5bca5ec864ddb59d5df4542fdbe",
+      "bytes": 33770
+    },
+    {
+      "path": "mechinterp/bpd/experiments/ncg02_boundary_steering/results/development/root_962616_B_causal.pt",
+      "git_blob_sha": "15b036d3c50e12b0ded6960939f8c99b0aab08c3",
+      "bytes": 33804
+    },
+    {
+      "path": "mechinterp/bpd/experiments/ncg02_boundary_steering/results/development/root_962616_C_rotated.pt",
+      "git_blob_sha": "90e810df6856226405d9e7e71ed578165837529d",
+      "bytes": 33821
+    },
+    {
+      "path": "mechinterp/bpd/experiments/ncg02_boundary_steering/results/development/root_962616_warmup.pt",
+      "git_blob_sha": "3f19915def479690d6e16d741baf03c1fdfc6d3c",
+      "bytes": 30170
+    },
+    {
+      "path": "mechinterp/bpd/experiments/ncg02_boundary_steering/results/development/root_962617_A_task.pt",
+      "git_blob_sha": "c1161c56f9be1613b091f2f89ec858919359a49a",
+      "bytes": 33770
+    },
+    {
+      "path": "mechinterp/bpd/experiments/ncg02_boundary_steering/results/development/root_962617_B_causal.pt",
+      "git_blob_sha": "25be18215cbd9eb85c1a4b1dc8302c2ee5172369",
+      "bytes": 33804
+    },
+    {
+      "path": "mechinterp/bpd/experiments/ncg02_boundary_steering/results/development/root_962617_C_rotated.pt",
+      "git_blob_sha": "4426083f839de066ac203cdebc78f82fa9e06b38",
+      "bytes": 33821
+    },
+    {
+      "path": "mechinterp/bpd/experiments/ncg02_boundary_steering/results/development/root_962617_warmup.pt",
+      "git_blob_sha": "eec26d28c1deaf89f01c6471a53a7854cc0e4def",
+      "bytes": 30170
+    },
+    {
+      "path": "mechinterp/bpd/experiments/ncg02_boundary_steering/results/engineering/root_962600_A_task.pt",
+      "git_blob_sha": "c57cd81fbc8825642d1cf393b4fdcfba494c896a",
+      "bytes": 33770
+    },
+    {
+      "path": "mechinterp/bpd/experiments/ncg02_boundary_steering/results/engineering/root_962600_B_causal.pt",
+      "git_blob_sha": "5cfbc85b9716cce6a7a880420f4e847f11f14fb5",
+      "bytes": 33804
+    },
+    {
+      "path": "mechinterp/bpd/experiments/ncg02_boundary_steering/results/engineering/root_962600_C_rotated.pt",
+      "git_blob_sha": "62fea407956b8d09548ff54f9b7c29504f6204ea",
+      "bytes": 33821
+    },
+    {
+      "path": "mechinterp/bpd/experiments/ncg02_boundary_steering/results/engineering/root_962600_warmup.pt",
+      "git_blob_sha": "787fe543fe10defd1ac47fe99cd1ef2166bdea2c",
+      "bytes": 30170
+    },
+    {
+      "path": "mechinterp/bpd/experiments/ncg02_boundary_steering/results/engineering/root_962601_A_task.pt",
+      "git_blob_sha": "8b7beeb3e581a6d8cc9fd15d3d4f67d0b81cafcb",
+      "bytes": 33770
+    },
+    {
+      "path": "mechinterp/bpd/experiments/ncg02_boundary_steering/results/engineering/root_962601_B_causal.pt",
+      "git_blob_sha": "9d45f14c7ccde6299b9e34cf40fc9fab846f7d59",
+      "bytes": 33804
+    },
+    {
+      "path": "mechinterp/bpd/experiments/ncg02_boundary_steering/results/engineering/root_962601_C_rotated.pt",
+      "git_blob_sha": "81f9169733d50c595bc9a3a17a8552d13df19188",
+      "bytes": 33821
+    },
+    {
+      "path": "mechinterp/bpd/experiments/ncg02_boundary_steering/results/engineering/root_962601_warmup.pt",
+      "git_blob_sha": "b0581fe0f59bcb5179140805e1235a66a82f6d6f",
+      "bytes": 30170
+    },
+    {
+      "path": "notes/data/bpd_b4_v2_stage4_weights.pt",
+      "git_blob_sha": "ea0cf9f85a94e25ddbd810bf5d0fd35685db17b8",
+      "bytes": 25171817
+    }
+  ],
+  "source_instructions": {
+    "path": "AGENTS.md",
+    "git_blob_sha": "5ac0ac8e066ed949485a7b14d287229eacc51236",
+    "source_commit": "25c31aa0dfc2f1a6525de11fea47d299bc221ecc",
+    "url": "https://github.com/MoralityLabAI/BPD/blob/25c31aa0dfc2f1a6525de11fea47d299bc221ecc/AGENTS.md"
+  },
+  "local_verification": {
+    "source_adapter_sha256": "b5cb06b55b2d4ba0099ca1147da2a4930918bac2be8f308c0e931e8afc8c0e5e",
+    "current_native_results_dir": "/workspace/scratch/cfe4574b3897/adapter_work/local_verified",
+    "total_scored_rows": 2688,
+    "default_registry_excludes_ncg02": true,
+    "five_default_gym_ids": [
+      "bpd_trm_sudoku4",
+      "bpd_trm_arc_style",
+      "bpd_trm_storyworld",
+      "bpd_inkling_router",
+      "bpd_loop_slm"
+    ],
+    "native_contract_passed": true,
+    "ruff_passed": true,
+    "slm_source_seed": 83,
+    "slm_optimizer_steps_per_recipe": 1600,
+    "slm_factor_fit_steps": 64,
+    "slm_total_seconds": 13.801483721,
+    "slm_trace_enabled_reference_exact": 1.0,
+    "slm_direct_final_trace_trained_by_depth": {
+      "1": 0.25,
+      "2": 0.25,
+      "3": 0.25,
+      "4": 0.25
+    },
+    "slm_final_only_native_by_depth": {
+      "1": 0.1875,
+      "2": 0.15625,
+      "3": 0.15625,
+      "4": 0.15625
+    },
+    "slm_full_head_reconstruction_max_abs": 7.62939453125e-06,
+    "slm_identity_sham_max_abs": 0.0
+  }
+}
