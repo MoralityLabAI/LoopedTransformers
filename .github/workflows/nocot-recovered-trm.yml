@@ -1,0 +1,58 @@
+name: NoCoT recovered Sudoku TRMs
+on:
+  pull_request:
+    paths: ['research_gym/nocot_recurrence_02/sudoku.py', '.github/workflows/nocot-recovered-trm.yml']
+permissions:
+  contents: read
+env:
+  OMP_NUM_THREADS: '2'
+  MKL_NUM_THREADS: '2'
+  OPENBLAS_NUM_THREADS: '2'
+  CUDA_VISIBLE_DEVICES: ''
+jobs:
+  trm:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - tag: gaoxin492
+            url: https://huggingface.co/gaoxin492/TinyRecursiveModels-Sudoku-Extreme-att/resolve/33991b882368f425916d625a9ee614a7a85efe76/step_21700
+          - tag: yagizdevre
+            url: https://huggingface.co/yagizdevre/trm-sudoku-extreme-att/resolve/56e0d4ac6d91671c60cc1314bfef6c3f620693f2/model.pt
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+          sparse-checkout: research_gym
+      - uses: actions/checkout@v4
+        with:
+          repository: MoralityLabAI/BPD
+          ref: 25c31aa0dfc2f1a6525de11fea47d299bc221ecc
+          path: .deps/bpd
+          persist-credentials: false
+          sparse-checkout: mechinterp/loopscope02/scripts
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy==2.3.5 pytest==9.0.2
+          python -m pytest -q research_gym/nocot_recurrence_01/test_{lbf21_contracts,upstream_placer}.py
+      - name: Recover and score the immutable checkpoint
+        env:
+          MODEL_URL: ${{ matrix.url }}
+          TAG: ${{ matrix.tag }}
+          PYTHONPATH: .deps/bpd
+        run: |
+          mkdir capture
+          curl --retry 3 --max-time 100 -fsSL "$MODEL_URL" -o "$RUNNER_TEMP/model.pt"
+          python -m research_gym.nocot_recurrence_01.bounded_run --seconds 600 -- python -m research_gym.nocot_recurrence_02.sudoku "$TAG" "$RUNNER_TEMP/model.pt" capture
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sudoku-${{ matrix.tag }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: capture
+          if-no-files-found: warn
