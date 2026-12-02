@@ -39,7 +39,7 @@ def recover(native, base, path, recipe, seed):
     return model.eval()
 
 
-def train(native, base, teacher, x, y, recipe, budget, seed):
+def train(native, base, teacher, x, y, recipe, budget, seed, calibration=None):
     # Cache the identical teacher computation in every recipe. No evaluation labels enter it.
     with torch.no_grad():
         hidden = torch.cat([teacher(torch.cat([a,b[:,:2]],1)).visit_outputs[-1][:,9:11].clone()
@@ -49,11 +49,36 @@ def train(native, base, teacher, x, y, recipe, budget, seed):
     rng = torch.Generator().manual_seed(seed + 9)
     perm = torch.randperm(len(x), generator=torch.Generator().manual_seed(seed+107))
     count = 0
+    treatment=recipe.removeprefix('gradient_') if recipe.startswith('gradient_') else None
+    refreshes=[]
+    hook=None
     for step in range(1200):
+        if treatment and step % 400 == 0:
+            if hook is not None:
+                hook.remove()
+            before=tensor_state_hash(model)
+            bpd, _, stats=native.fit_bpd(model,x,calibration,32,seed+step)
+            layer=model.blocks[0].mlp[2]
+            wrapper=bpd.wrappers[native.SITE]
+            v,u=wrapper.V.detach(),wrapper.U.detach()
+            order=(v.norm(dim=0)*u.norm(dim=1)).argsort(descending=True)
+            gen=torch.Generator().manual_seed(seed+step+443)
+            random=torch.randperm(v.shape[1],generator=gen)[:8]
+            _,_,right=torch.linalg.svd(layer.weight.detach(),full_matrices=False)
+            bases={'bpd':v[:,order[:8]],'shuffled':v[:,order.roll(len(order)//2)[:8]],
+                   'random':v[:,random],'svd':right[:8].T,'dense':v[:,order[:8]]}
+            basis=torch.linalg.qr(bases[treatment]).Q
+            def project(grad, basis=basis):
+                projected=(grad@basis)@basis.T
+                return grad if treatment=='dense' else projected
+            hook=layer.weight.register_hook(project)
+            refreshes.append(dict(at=step,source_sha256=before,rank=8,
+                displacement=stats['factor_displacement'],residual=stats['relative_weight_residual']))
+
         idx = torch.randint(len(x), (32,), generator=rng)
         prompt, hops = x[idx], y[idx]
         length = 3 if recipe == 'trace' else 1
-        if recipe == 'compress':
+        if recipe == 'compress' or treatment:
             length = 3 - step // 400
         # Compress the first explicit hop at each stage. Causal padding equalizes matrix shapes.
         labels = hops[:,3-length:]
@@ -77,7 +102,9 @@ def train(native, base, teacher, x, y, recipe, budget, seed):
         loss.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(),1.)
         opt.step()
-    return model.eval(), {'updates':1200, 'batch':32, 'core_visits_per_update':3,
+    if hook is not None:
+        hook.remove()
+    return model.eval(), {'training_gradient_arm':treatment,'factor_refreshes':refreshes,'updates':1200, 'batch':32, 'core_visits_per_update':3,
         'positions_per_example':12, 'supervised_response_tokens':count,
         'init_tensor_sha256':tensor_state_hash(base), 'teacher_sha256':tensor_state_hash(teacher),
         'teacher_cache': 'one 3-visit teacher-forced pass per training example, length 12',
@@ -86,10 +113,11 @@ def train(native, base, teacher, x, y, recipe, budget, seed):
 
 def run(args, native, lt):
     seed, recipe, budget = args.seed, args.recipe, args.budget
-    native_path = args.handoff/'captures'/'bpd_loop_slm'/f'seed-{seed}'
+    teacher_seed=seed if seed in (151,163) else 151
+    native_path = args.handoff/'captures'/'bpd_loop_slm'/f'seed-{teacher_seed}'
     torch.manual_seed(seed)
     base = native.load_decoder(lt)
-    teacher = recover(native, base, native_path, 'trace_sft', seed)
+    teacher = recover(native, base, native_path, 'trace_sft', teacher_seed)
     seen = set()
     raw,y,ids = native.verified_roots(2048, seen, native.ROOT_SEED)
     x = native.pack_prompt(raw)
@@ -111,7 +139,7 @@ def run(args, native, lt):
         metadata = saved['training']
         assert saved['recipe'] == recipe and saved['tensor_state_sha256'] == tensor_state_hash(model)
     else:
-        model, metadata = train(native, base, teacher, x, y, recipe, budget, seed)
+        model, metadata = train(native, base, teacher, x, y, recipe, budget, seed, cx)
     checkpoint = tensor_state_hash(model)
     args.out.mkdir(exist_ok=True,parents=True)
     if budget != 'historical':
@@ -158,8 +186,8 @@ def run(args, native, lt):
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument('seed',type=int,choices=[151,163])
-    p.add_argument('recipe',choices=['trace','final','compress','latent','randomized'])
+    p.add_argument('seed',type=int,choices=[151,163,179,191])
+    p.add_argument('recipe',choices=['trace','final','compress','latent','randomized',*['gradient_'+a for a in ('dense','bpd','svd','random','shuffled')]])
     p.add_argument('budget',choices=['historical','compute','tokens'])
     p.add_argument('handoff',type=Path)
     p.add_argument('out',type=Path)
