@@ -19,10 +19,7 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
-        include:
-          - {mode: auxiliary, artifact: molt09-native-observer-engineering, run: '46113457285', ref: 2921ef564df0a859e43d219804b455223a02c9d7}
-          - {mode: auxiliary, artifact: aux-gym-v2-native-bpd-smoke, run: '45839520120', ref: 023df9cddf147f57b6c0a9c09e081c281f978a09}
-          - {mode: router, artifact: inky-prompt-controller, ref: f9e0186a8360d1dca2fdc696875337d795451a42}
+        include: ${{ fromJSON(contains(github.event.head_commit.message, '[router-only]') && '[{"mode": "router", "artifact": "inky-prompt-controller", "ref": "f9e0186a8360d1dca2fdc696875337d795451a42"}]' || '[{"mode": "auxiliary", "artifact": "molt09-native-observer-engineering", "run": "46113457285", "ref": "2921ef564df0a859e43d219804b455223a02c9d7"}, {"mode": "auxiliary", "artifact": "aux-gym-v2-native-bpd-smoke", "run": "45839520120", "ref": "023df9cddf147f57b6c0a9c09e081c281f978a09"}, {"mode": "router", "artifact": "inky-prompt-controller", "ref": "f9e0186a8360d1dca2fdc696875337d795451a42"}]') }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -66,7 +63,7 @@ jobs:
           mkdir capture
           set -o pipefail
           if [[ "$MODE" = router ]]; then
-            python -m research_gym.nocot_recurrence_01.bounded_run --seconds 600 -- python research_gym/nocot_recurrence_02/router_replay.py 2>&1 | tee capture/worker.log
+            python -m research_gym.nocot_recurrence_01.bounded_run --seconds 600 -- python -P research_gym/nocot_recurrence_02/router_replay.py 2>&1 | tee capture/worker.log
             exit
           fi
           python -m research_gym.nocot_recurrence_01.bounded_run --seconds 600 -- python research_gym/nocot_recurrence_02/historical.py "$MODE" 2>&1 | tee capture/worker.log
