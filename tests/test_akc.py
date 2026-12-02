@@ -85,3 +85,11 @@ def test_teacher_uses_fixed_inky_model(monkeypatch):
     monkeypatch.setattr(tinker_remote, "sample", lambda key, payload: payload)
     w = fixtures.make_world("pointer_chase", 10)
     assert capsules.teacher_rollout(w)["model"] == tinker_remote.MODEL
+
+
+def test_export_split_custody():
+    worlds = fixtures.split_worlds(fixtures.registration())["pointer_chase"]
+    with pytest.raises(ValueError, match="training world"):
+        list(capsules.training_records(worlds["retrieval"][:1]))
+    row, = capsules.training_records(worlds["train"][:1])
+    assert row["training_ready"] is False and row["split"] == "train"

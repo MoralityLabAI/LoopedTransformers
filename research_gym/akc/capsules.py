@@ -6,10 +6,11 @@ import io
 import json
 import os
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 
 import numpy as np
 
-from .fixtures import canonical, oracle
+from .fixtures import REG_DIR, canonical, digest, oracle
 from .transport import decode
 
 
@@ -28,7 +29,14 @@ class Store:
         if path.exists():
             self.get(name)
         else:
-            path.write_bytes(data)
+            temporary = NamedTemporaryFile(dir=self.path, delete=False)
+            tmp = Path(temporary.name)
+            try:
+                with temporary:
+                    temporary.write(data)
+                tmp.replace(path)
+            finally:
+                tmp.unlink(missing_ok=True)
         return name
 
     def get(self, name):
@@ -75,8 +83,12 @@ def replay(store, capsule_id, worlds, spec):
     c = json.loads(store.get(capsule_id))
     t, domain = c["transport"], c["validity_domain"]
     family = domain["family"]
-    if c["schema"] != "akc.capsule.v1" or domain["ordered_roots"] != [w.root for w in worlds]:
+    if (c["schema"] != "akc.capsule.v1" or any(w.family != family for w in worlds)
+            or domain["ordered_roots"] != [w.root for w in worlds]):
         raise ValueError("capsule scope mismatch")
+    if (t["method"], t["format"], t["source_loop"], t["target_loop"], t["rank"], t["count"]) != (
+            "pca", "little-endian-float16", 1, 2, spec["rank"], len(worlds)):
+        raise ValueError("unsupported transport metadata")
     if domain["ordered_problems_sha256"] != digest([w.problem for w in worlds]):
         raise ValueError("capsule input mismatch")
     x = torch.tensor([features(family, w.problem) for w in worlds], dtype=torch.float32)
@@ -120,9 +132,13 @@ def prompt(family, problem):
 
 
 def training_records(worlds):
+    committed = json.loads((REG_DIR / "splits.json").read_bytes())
+    train = {f: {v["root"]: v["pair"] for v in p["train"]} for f, p in committed.items()}
     for w in worlds:
+        if train[w.family].get(w.root) != digest([w.problem, w.twin]):
+            raise ValueError("SFT export requires a registered training world")
         yield dict(id=f"akc-v1/{w.family}/{w.root}", root=w.root, family_id="akc/"+w.family,
-                   source="LoopedTransformers.research_gym.akc", split="train", training_ready=True,
+                   source="LoopedTransformers.research_gym.akc", split="train", training_ready=False,
                    evidence_class="synthetic_exact_oracle",
                    messages=[dict(role="user", content=prompt(w.family, w.problem)),
                              dict(role="assistant", content=str(oracle(w.family, w.problem)))])

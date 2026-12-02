@@ -36,6 +36,9 @@ def verify(path):
     for c in capsules:
         capsule = json.loads(store.get(c["id"]))
         scope = capsule["validity_domain"]
+        if any(capsule["provenance"].get(k) != run[k] for k in
+               ("implementation", "splits_sha256", "registration_sha256", "device", "fit_split")):
+            raise ValueError("capsule provenance mismatch")
         if any(scope[k] != c[k] for k in ("family", "route", "seed")):
             raise ValueError("capsule index mismatch")
         replay(store, c["id"], worlds[c["family"]]["retrieval"], spec)

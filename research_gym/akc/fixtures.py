@@ -42,7 +42,7 @@ class World:
 def make_world(family, seed):
     rng = random.Random(seed)
     if family == "boolean_repair":
-        # Six-bit CAIRN-MESH fixture in DataGoblin at 1482f261 (cairn_mesh_suite).
+        # Six-bit CAIRN-MESH fixture in DataGoblin at 1482f261 (cairn_mesh_bench).
         start, clause, forbidden = rng.randrange(64), rng.randrange(1, 8), rng.randrange(4)
         parity = rng.randrange(2)
         p = dict(start=start, clause=clause, forbidden=forbidden, parity=parity)

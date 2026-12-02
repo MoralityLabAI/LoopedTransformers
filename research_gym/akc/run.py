@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -57,8 +58,13 @@ def campaign(out, pilot=False):
     splits = manifest(worlds)
     if splits != json.loads((REG_DIR / "splits.json").read_bytes()):
         raise ValueError("split commitment mismatch")
+    repo = REG_DIR.parents[1]
+    sources = {p.name: hashlib.sha256(p.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+               for p in sorted(Path(__file__).parent.glob("*.py"))}
     provenance = dict(registration_sha256=digest(spec), splits_sha256=digest(splits),
-                      implementation=subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+                      implementation=subprocess.check_output(["git", "-C", str(repo), "rev-parse", "HEAD"],
+                                                             text=True).strip(),
+                      module_hashes=sources,
                       python=platform.python_version(), numpy=np.__version__, torch=str(torch.__version__),
                       device="cpu", fit_split="anchor")
     store = Store(out / "objects")
