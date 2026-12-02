@@ -1,0 +1,584 @@
+[
+ {
+  "teacher_routing_sha256": "21ac57db7d28475fdbb4419bc78ac10c346aebb63ceca48f98c2ff6056df722a",
+  "runtime": "a6ac41c757c066941766164439f6876f2deaab04+demand-paging",
+  "original_settings": {
+   "model_sha256": "21ac57db7d28475fdbb4419bc78ac10c346aebb63ceca48f98c2ff6056df722a",
+   "runtime_revision": "a6ac41c757c066941766164439f6876f2deaab04+demand-paging",
+   "seed": 17,
+   "epochs": 35,
+   "batch": 4,
+   "global_prior": true,
+   "device": "cpu",
+   "cuda_device": null,
+   "expert_manifest_sha256": "0601e90943abc2320e9ea8dc9ac205fc62fe4b60df26dbe66a8708472433004e",
+   "published_composition_sha256": "32325c9536594415d9475361a9d9892eada08cbe97163478e50339b99cb90923",
+   "train_roots": [
+    "arc-agi-2-training/6fa7a44f",
+    "storyworld-hilbert/enc_16",
+    "sudoku/1700000"
+   ],
+   "dev_roots": [
+    "arc-agi-2-training/2de01db2",
+    "storyworld-hilbert/enc_03",
+    "sudoku/1700012"
+   ],
+   "models": {
+    "ldt": {
+     "training_seconds": 8.854865299999801,
+     "parameters": 20544
+    },
+    "trm": {
+     "training_seconds": 0.8202559999990626,
+     "parameters": 20544
+    }
+   },
+   "memory": {
+    "pid": 20228,
+    "baseline_rss_bytes": 184012800,
+    "process_peak_rss_bytes": 258592768,
+    "incremental_peak_rss_bytes": 74579968,
+    "system_available_start_bytes": 2397208576,
+    "system_available_min_sampled_bytes": 2397208576,
+    "cuda_free_start_bytes": null,
+    "cuda_allocator_limit_bytes": 0,
+    "peak_cuda_allocated_bytes": 0,
+    "peak_cuda_reserved_bytes": 0,
+    "run_peak_cuda_allocated_bytes": 0,
+    "run_peak_cuda_reserved_bytes": 0
+   }
+  },
+  "unit": "three previously spent development roots, each with two prompt modes",
+  "measure": "mean native expert mass at top eight per phase and layer",
+  "rows": [
+   {
+    "root": "storyworld-hilbert/enc_03",
+    "mode": "outfill",
+    "arm": "hindsight",
+    "rounds": 0,
+    "visits": 0,
+    "expert_mass": 0.8933427929878235
+   },
+   {
+    "root": "storyworld-hilbert/enc_03",
+    "mode": "infill",
+    "arm": "hindsight",
+    "rounds": 0,
+    "visits": 0,
+    "expert_mass": 0.9095069766044617
+   },
+   {
+    "root": "arc-agi-2-training/2de01db2",
+    "mode": "outfill",
+    "arm": "hindsight",
+    "rounds": 0,
+    "visits": 0,
+    "expert_mass": 0.935244083404541
+   },
+   {
+    "root": "arc-agi-2-training/2de01db2",
+    "mode": "infill",
+    "arm": "hindsight",
+    "rounds": 0,
+    "visits": 0,
+    "expert_mass": 0.9275734424591064
+   },
+   {
+    "root": "sudoku/1700012",
+    "mode": "outfill",
+    "arm": "hindsight",
+    "rounds": 0,
+    "visits": 0,
+    "expert_mass": 0.928432047367096
+   },
+   {
+    "root": "sudoku/1700012",
+    "mode": "infill",
+    "arm": "hindsight",
+    "rounds": 0,
+    "visits": 0,
+    "expert_mass": 0.9271838068962097
+   },
+   {
+    "root": "storyworld-hilbert/enc_03",
+    "mode": "outfill",
+    "arm": "ldt_prior",
+    "rounds": 0,
+    "visits": 0,
+    "expert_mass": 0.8534190058708191
+   },
+   {
+    "root": "storyworld-hilbert/enc_03",
+    "mode": "infill",
+    "arm": "ldt_prior",
+    "rounds": 0,
+    "visits": 0,
+    "expert_mass": 0.9005539417266846
+   },
+   {
+    "root": "arc-agi-2-training/2de01db2",
+    "mode": "outfill",
+    "arm": "ldt_prior",
+    "rounds": 0,
+    "visits": 0,
+    "expert_mass": 0.9116508364677429
+   },
+   {
+    "root": "arc-agi-2-training/2de01db2",
+    "mode": "infill",
+    "arm": "ldt_prior",
+    "rounds": 0,
+    "visits": 0,
+    "expert_mass": 0.9173085689544678
+   },
+   {
+    "root": "sudoku/1700012",
+    "mode": "outfill",
+    "arm": "ldt_prior",
+    "rounds": 0,
+    "visits": 0,
+    "expert_mass": 0.8895204663276672
+   },
+   {
+    "root": "sudoku/1700012",
+    "mode": "infill",
+    "arm": "ldt_prior",
+    "rounds": 0,
+    "visits": 0,
+    "expert_mass": 0.9147806167602539
+   },
+   {
+    "root": "storyworld-hilbert/enc_03",
+    "mode": "outfill",
+    "arm": "ldt",
+    "rounds": 1,
+    "visits": 1,
+    "expert_mass": 0.853679358959198
+   },
+   {
+    "root": "storyworld-hilbert/enc_03",
+    "mode": "infill",
+    "arm": "ldt",
+    "rounds": 1,
+    "visits": 1,
+    "expert_mass": 0.8980562686920166
+   },
+   {
+    "root": "arc-agi-2-training/2de01db2",
+    "mode": "outfill",
+    "arm": "ldt",
+    "rounds": 1,
+    "visits": 1,
+    "expert_mass": 0.9111923575401306
+   },
+   {
+    "root": "arc-agi-2-training/2de01db2",
+    "mode": "infill",
+    "arm": "ldt",
+    "rounds": 1,
+    "visits": 1,
+    "expert_mass": 0.9170947670936584
+   },
+   {
+    "root": "sudoku/1700012",
+    "mode": "outfill",
+    "arm": "ldt",
+    "rounds": 1,
+    "visits": 1,
+    "expert_mass": 0.887000560760498
+   },
+   {
+    "root": "sudoku/1700012",
+    "mode": "infill",
+    "arm": "ldt",
+    "rounds": 1,
+    "visits": 1,
+    "expert_mass": 0.9147763252258301
+   },
+   {
+    "root": "storyworld-hilbert/enc_03",
+    "mode": "outfill",
+    "arm": "trm_prior",
+    "rounds": 0,
+    "visits": 0,
+    "expert_mass": 0.8534190058708191
+   },
+   {
+    "root": "storyworld-hilbert/enc_03",
+    "mode": "infill",
+    "arm": "trm_prior",
+    "rounds": 0,
+    "visits": 0,
+    "expert_mass": 0.9005539417266846
+   },
+   {
+    "root": "arc-agi-2-training/2de01db2",
+    "mode": "outfill",
+    "arm": "trm_prior",
+    "rounds": 0,
+    "visits": 0,
+    "expert_mass": 0.9116508364677429
+   },
+   {
+    "root": "arc-agi-2-training/2de01db2",
+    "mode": "infill",
+    "arm": "trm_prior",
+    "rounds": 0,
+    "visits": 0,
+    "expert_mass": 0.9173085689544678
+   },
+   {
+    "root": "sudoku/1700012",
+    "mode": "outfill",
+    "arm": "trm_prior",
+    "rounds": 0,
+    "visits": 0,
+    "expert_mass": 0.8895204663276672
+   },
+   {
+    "root": "sudoku/1700012",
+    "mode": "infill",
+    "arm": "trm_prior",
+    "rounds": 0,
+    "visits": 0,
+    "expert_mass": 0.9147806167602539
+   },
+   {
+    "root": "storyworld-hilbert/enc_03",
+    "mode": "outfill",
+    "arm": "trm",
+    "rounds": 1,
+    "visits": 3,
+    "expert_mass": 0.8578173518180847
+   },
+   {
+    "root": "storyworld-hilbert/enc_03",
+    "mode": "infill",
+    "arm": "trm",
+    "rounds": 1,
+    "visits": 3,
+    "expert_mass": 0.8995461463928223
+   },
+   {
+    "root": "arc-agi-2-training/2de01db2",
+    "mode": "outfill",
+    "arm": "trm",
+    "rounds": 1,
+    "visits": 3,
+    "expert_mass": 0.912294328212738
+   },
+   {
+    "root": "arc-agi-2-training/2de01db2",
+    "mode": "infill",
+    "arm": "trm",
+    "rounds": 1,
+    "visits": 3,
+    "expert_mass": 0.9164114594459534
+   },
+   {
+    "root": "sudoku/1700012",
+    "mode": "outfill",
+    "arm": "trm",
+    "rounds": 1,
+    "visits": 3,
+    "expert_mass": 0.8863399028778076
+   },
+   {
+    "root": "sudoku/1700012",
+    "mode": "infill",
+    "arm": "trm",
+    "rounds": 1,
+    "visits": 3,
+    "expert_mass": 0.9158709645271301
+   },
+   {
+    "root": "storyworld-hilbert/enc_03",
+    "mode": "outfill",
+    "arm": "trm",
+    "rounds": 2,
+    "visits": 6,
+    "expert_mass": 0.8576778769493103
+   },
+   {
+    "root": "storyworld-hilbert/enc_03",
+    "mode": "infill",
+    "arm": "trm",
+    "rounds": 2,
+    "visits": 6,
+    "expert_mass": 0.898803174495697
+   },
+   {
+    "root": "arc-agi-2-training/2de01db2",
+    "mode": "outfill",
+    "arm": "trm",
+    "rounds": 2,
+    "visits": 6,
+    "expert_mass": 0.912294328212738
+   },
+   {
+    "root": "arc-agi-2-training/2de01db2",
+    "mode": "infill",
+    "arm": "trm",
+    "rounds": 2,
+    "visits": 6,
+    "expert_mass": 0.916510820388794
+   },
+   {
+    "root": "sudoku/1700012",
+    "mode": "outfill",
+    "arm": "trm",
+    "rounds": 2,
+    "visits": 6,
+    "expert_mass": 0.8877162933349609
+   },
+   {
+    "root": "sudoku/1700012",
+    "mode": "infill",
+    "arm": "trm",
+    "rounds": 2,
+    "visits": 6,
+    "expert_mass": 0.9146542549133301
+   },
+   {
+    "root": "storyworld-hilbert/enc_03",
+    "mode": "outfill",
+    "arm": "trm",
+    "rounds": 3,
+    "visits": 9,
+    "expert_mass": 0.8568235039710999
+   },
+   {
+    "root": "storyworld-hilbert/enc_03",
+    "mode": "infill",
+    "arm": "trm",
+    "rounds": 3,
+    "visits": 9,
+    "expert_mass": 0.898803174495697
+   },
+   {
+    "root": "arc-agi-2-training/2de01db2",
+    "mode": "outfill",
+    "arm": "trm",
+    "rounds": 3,
+    "visits": 9,
+    "expert_mass": 0.9099950194358826
+   },
+   {
+    "root": "arc-agi-2-training/2de01db2",
+    "mode": "infill",
+    "arm": "trm",
+    "rounds": 3,
+    "visits": 9,
+    "expert_mass": 0.9162787795066833
+   },
+   {
+    "root": "sudoku/1700012",
+    "mode": "outfill",
+    "arm": "trm",
+    "rounds": 3,
+    "visits": 9,
+    "expert_mass": 0.8877162933349609
+   },
+   {
+    "root": "sudoku/1700012",
+    "mode": "infill",
+    "arm": "trm",
+    "rounds": 3,
+    "visits": 9,
+    "expert_mass": 0.9146542549133301
+   },
+   {
+    "root": "storyworld-hilbert/enc_03",
+    "mode": "outfill",
+    "arm": "trm",
+    "rounds": 4,
+    "visits": 12,
+    "expert_mass": 0.8572390675544739
+   },
+   {
+    "root": "storyworld-hilbert/enc_03",
+    "mode": "infill",
+    "arm": "trm",
+    "rounds": 4,
+    "visits": 12,
+    "expert_mass": 0.8995780944824219
+   },
+   {
+    "root": "arc-agi-2-training/2de01db2",
+    "mode": "outfill",
+    "arm": "trm",
+    "rounds": 4,
+    "visits": 12,
+    "expert_mass": 0.9099950194358826
+   },
+   {
+    "root": "arc-agi-2-training/2de01db2",
+    "mode": "infill",
+    "arm": "trm",
+    "rounds": 4,
+    "visits": 12,
+    "expert_mass": 0.9159327149391174
+   },
+   {
+    "root": "sudoku/1700012",
+    "mode": "outfill",
+    "arm": "trm",
+    "rounds": 4,
+    "visits": 12,
+    "expert_mass": 0.8875184059143066
+   },
+   {
+    "root": "sudoku/1700012",
+    "mode": "infill",
+    "arm": "trm",
+    "rounds": 4,
+    "visits": 12,
+    "expert_mass": 0.9146542549133301
+   },
+   {
+    "root": "storyworld-hilbert/enc_03",
+    "mode": "outfill",
+    "arm": "trm",
+    "rounds": 6,
+    "visits": 18,
+    "expert_mass": 0.8560266494750977
+   },
+   {
+    "root": "storyworld-hilbert/enc_03",
+    "mode": "infill",
+    "arm": "trm",
+    "rounds": 6,
+    "visits": 18,
+    "expert_mass": 0.8995780944824219
+   },
+   {
+    "root": "arc-agi-2-training/2de01db2",
+    "mode": "outfill",
+    "arm": "trm",
+    "rounds": 6,
+    "visits": 18,
+    "expert_mass": 0.9066144824028015
+   },
+   {
+    "root": "arc-agi-2-training/2de01db2",
+    "mode": "infill",
+    "arm": "trm",
+    "rounds": 6,
+    "visits": 18,
+    "expert_mass": 0.9156602025032043
+   },
+   {
+    "root": "sudoku/1700012",
+    "mode": "outfill",
+    "arm": "trm",
+    "rounds": 6,
+    "visits": 18,
+    "expert_mass": 0.8862895369529724
+   },
+   {
+    "root": "sudoku/1700012",
+    "mode": "infill",
+    "arm": "trm",
+    "rounds": 6,
+    "visits": 18,
+    "expert_mass": 0.9150795936584473
+   },
+   {
+    "root": "storyworld-hilbert/enc_03",
+    "mode": "outfill",
+    "arm": "trm",
+    "rounds": 8,
+    "visits": 24,
+    "expert_mass": 0.8558986186981201
+   },
+   {
+    "root": "storyworld-hilbert/enc_03",
+    "mode": "infill",
+    "arm": "trm",
+    "rounds": 8,
+    "visits": 24,
+    "expert_mass": 0.8993124961853027
+   },
+   {
+    "root": "arc-agi-2-training/2de01db2",
+    "mode": "outfill",
+    "arm": "trm",
+    "rounds": 8,
+    "visits": 24,
+    "expert_mass": 0.9063453674316406
+   },
+   {
+    "root": "arc-agi-2-training/2de01db2",
+    "mode": "infill",
+    "arm": "trm",
+    "rounds": 8,
+    "visits": 24,
+    "expert_mass": 0.9158048629760742
+   },
+   {
+    "root": "sudoku/1700012",
+    "mode": "outfill",
+    "arm": "trm",
+    "rounds": 8,
+    "visits": 24,
+    "expert_mass": 0.886526882648468
+   },
+   {
+    "root": "sudoku/1700012",
+    "mode": "infill",
+    "arm": "trm",
+    "rounds": 8,
+    "visits": 24,
+    "expert_mass": 0.9145166277885437
+   },
+   {
+    "root": "storyworld-hilbert/enc_03",
+    "mode": "outfill",
+    "arm": "trm",
+    "rounds": 16,
+    "visits": 48,
+    "expert_mass": 0.8591492772102356
+   },
+   {
+    "root": "storyworld-hilbert/enc_03",
+    "mode": "infill",
+    "arm": "trm",
+    "rounds": 16,
+    "visits": 48,
+    "expert_mass": 0.8979334831237793
+   },
+   {
+    "root": "arc-agi-2-training/2de01db2",
+    "mode": "outfill",
+    "arm": "trm",
+    "rounds": 16,
+    "visits": 48,
+    "expert_mass": 0.9078969955444336
+   },
+   {
+    "root": "arc-agi-2-training/2de01db2",
+    "mode": "infill",
+    "arm": "trm",
+    "rounds": 16,
+    "visits": 48,
+    "expert_mass": 0.9154335856437683
+   },
+   {
+    "root": "sudoku/1700012",
+    "mode": "outfill",
+    "arm": "trm",
+    "rounds": 16,
+    "visits": 48,
+    "expert_mass": 0.887610137462616
+   },
+   {
+    "root": "sudoku/1700012",
+    "mode": "infill",
+    "arm": "trm",
+    "rounds": 16,
+    "visits": 48,
+    "expert_mass": 0.9158761501312256
+   }
+  ]
+ }
+]

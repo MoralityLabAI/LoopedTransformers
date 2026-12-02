@@ -1,0 +1,28 @@
+name: NoCoT campaign evidence and upstream placement replay
+on:
+  push:
+    branches: [research/nocot-qualified-cpu]
+    paths: ['research_gym/nocot_recurrence_02/evidence/**', 'research_gym/nocot_recurrence_02/inventory/**', 'research_gym/nocot_recurrence_02/validate_evidence.py', '.github/workflows/nocot-campaign-evidence.yml']
+permissions:
+  contents: read
+env:
+  OMP_NUM_THREADS: '2'
+  MKL_NUM_THREADS: '2'
+  OPENBLAS_NUM_THREADS: '2'
+  CUDA_VISIBLE_DEVICES: ''
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: research_gym
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pytest==9.0.2 numpy==2.3.5
+      - run: |
+          python -m research_gym.nocot_recurrence_01.bounded_run --seconds 300 -- python research_gym/nocot_recurrence_02/validate_evidence.py
+          python -m research_gym.nocot_recurrence_01.bounded_run --seconds 300 -- python -m pytest -q research_gym/nocot_recurrence_01/test_lbf21_contracts.py research_gym/nocot_recurrence_01/test_lbf21_stats.py research_gym/nocot_recurrence_01/test_upstream_placer.py
