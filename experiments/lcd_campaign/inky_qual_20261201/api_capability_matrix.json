@@ -1,0 +1,73 @@
+{
+  "schema": "lcd12.inky_api_capability_matrix.v1",
+  "probed_utc": "2026-12-01",
+  "free_model_id": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
+  "paid_fallback_allowed": false,
+  "paid_spend_usd": 0.0,
+  "tinker_sdk_version": "0.41.0",
+  "oai_endpoint": "https://tinker.thinkingmachines.dev/services/tinker-prod/oai/api/v1/chat/completions",
+  "capabilities": {
+    "oai_chat_inference": {
+      "supported": true,
+      "free_tier": true,
+      "client": "research_gym.ink_fp_audit_01.tinker_remote",
+      "reasoning_effort_levels_verified": ["none", "minimal", "low", "medium", "high", "xhigh"],
+      "returns": ["content", "reasoning_content", "finish_reason", "usage"],
+      "returns_token_ids_or_logprobs": false,
+      "notes": "Requires non-default HTTP User-Agent (reusing ink-fp-audit/0.2). Reasoning tokens count against max_completion_tokens; even reasoning_effort=none still emits thinking tokens in the untouched base model."
+    },
+    "native_sdk_sampling": {
+      "supported": true,
+      "free_tier": true,
+      "client": "tinker.ServiceClient.create_sampling_client",
+      "reasoning_effort_control": "via official Inkling-2-Mini chat_template.jinja system header (Thinking effort level: 0/0.1/0.2/0.7/0.9/0.99); prompt token lengths match OAI route identically (21 for none, 23 for low/medium on probe)",
+      "returns": ["token_ids", "logprobs", "stop_reason"],
+      "supports_trained_lora_sampler_path": true,
+      "tokenizer_note": "Server refuses get_tokenizer() for Thinking Machines models; local Inkling-2-Mini tokenizer/chat_template.jinja resolves tokenization with exact OAI prompt-length parity."
+    },
+    "native_sdk_lora_training": {
+      "supported": true,
+      "free_tier": true,
+      "client": "tinker.ServiceClient.create_lora_training_client",
+      "methods": [
+        "forward",
+        "forward_backward",
+        "forward_backward_custom",
+        "optim_step",
+        "save_state",
+        "save_weights_for_sampler",
+        "save_weights_and_get_sampling_client"
+      ],
+      "loss_fns": [
+        "cross_entropy",
+        "importance_sampling",
+        "ppo",
+        "cispo",
+        "dro",
+        "gspo",
+        "stable_reinforce",
+        "custom"
+      ]
+    },
+    "native_activation_intervention": {
+      "supported": false,
+      "reason": "Tinker API exposes logprobs and loss scalars only; no Layer-11/Layer-17 hidden states, no message-bank tensors, no forward hooks, no cache-disabled internal recurrence pass control.",
+      "blocked_scripts": [
+        "experiments/lcd_campaign/paired_native.py",
+        "experiments/lcd_campaign/terminal_hook.py"
+      ],
+      "blocked_arms": [
+        "fixed LoopCD activation edit",
+        "signed LoopCD terminal activation edit",
+        "augmented signed activation edit",
+        "matched-dose activation shams",
+        "FP-Solve raw weight matrix repair"
+      ]
+    }
+  },
+  "epistemic_boundaries": {
+    "api_reasoning_effort_is_internal_recurrent_depth": false,
+    "latent_intervention_performed": false,
+    "fp_solve_weight_repair_performed": false
+  }
+}

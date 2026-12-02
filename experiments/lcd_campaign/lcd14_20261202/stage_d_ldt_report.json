@@ -1,0 +1,57 @@
+{
+  "schema": "lcd14.stage_d.ldt_controller.v1",
+  "lattice_states": [
+    "UNPROPOSED",
+    "VALID_CERT",
+    "INVALID_DIAGNOSED",
+    "TRUNCATED",
+    "UNVERIFIABLE"
+  ],
+  "actions": [
+    "SOLVE",
+    "VERIFY",
+    "REPAIR",
+    "ACQUIRE_EVIDENCE",
+    "ABSTAIN"
+  ],
+  "n_exported_transitions": 303,
+  "n_repair_decision_points": 15,
+  "n_unique_decision_roots": 3,
+  "utility_spec": "exact_gain - 0.20 * (repair_comp_tokens / 1000)",
+  "deterministic_verifier_routing": {
+    "repairs_attempted": 15,
+    "recoveries": 5,
+    "repair_tokens": 1820,
+    "total_utility": 4.636,
+    "mean_utility": 0.3091
+  },
+  "cpu_ridge_ldt_controller_loo": {
+    "repairs_attempted": 15,
+    "abstains_or_acquire": 0,
+    "recoveries": 5,
+    "repair_tokens": 1820,
+    "total_utility": 4.636,
+    "mean_utility": 0.3091,
+    "fit_and_cv_cpu_ms": 0.651
+  },
+  "cpu_beats_deterministic": false,
+  "selected_controller": "deterministic_verifier_repair",
+  "ridge_weights": [
+    0.10027,
+    0.3559,
+    0.0,
+    0.0,
+    -0.25563,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.10027,
+    0.0,
+    0.0,
+    0.009298,
+    0.174636,
+    0.10027
+  ],
+  "transitions_sha256": "7804893c50483199d0e916b09a9eb35f04e13a7ecfc9b4b861a241f0c042ba62"
+}

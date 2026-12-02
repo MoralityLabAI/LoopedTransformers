@@ -1,0 +1,35 @@
+{
+  "schema": "lcd12.inky_qual.suite.v1",
+  "model": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
+  "families": [
+    "boolean_world_repair",
+    "pointer_chase",
+    "lean_tactic",
+    "storyworld",
+    "bpd_nullspace",
+    "recurrent_stopping"
+  ],
+  "root_base": {
+    "train": 51000000,
+    "dev": 52000000,
+    "eval60": 53000000
+  },
+  "counts": {
+    "train": 96,
+    "dev": 48,
+    "eval60_reserved": 60
+  },
+  "leakage_ok": true,
+  "eval60_reserved_ids_sha256": "402c2e1c46ecc6f48f951281a86286aba319ae5c65cbac1406ad7176532fc836",
+  "lean434_cert": {
+    "lean_version": "Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)",
+    "n_templates": 9,
+    "all_golds_verified": true,
+    "n_distractors_checked": 45,
+    "n_distractors_rejected_by_kernel": 45,
+    "unexpectedly_passing_distractors": [],
+    "wall_seconds": 1.468
+  },
+  "dev_sha256": "c1bebc88b3dbeaf329e937c691732dff54394da41e2fdd28f4464569ea734127",
+  "train_sha256": "3db691488f762be7212c52d590dad21aba63c45b9467c12450b6b18be09db261"
+}
