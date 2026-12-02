@@ -1,0 +1,48 @@
+{
+  "schema": "datagoblin.baby_goblin_persistent_memory.v1",
+  "status": "prepared_only_no_training_initiated",
+  "source_campaign": "LCD-15",
+  "teacher_model": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
+  "teacher_adapter_sampler": "tinker://7d28f130-71c8-5044-b9ca-25134fc1ceea:train:0/sampler_weights/lcd14-cert-r8-s28-sampler",
+  "aleph_manifest_sha256": "6700970fa0adca530291007ae65ee932d8c9f77bdd7ed9606db9a5d28aef023d",
+  "action_space": [
+    "REUSE",
+    "VERIFY",
+    "REPAIR",
+    "ACQUIRE",
+    "SOLVE",
+    "ABSTAIN"
+  ],
+  "supervision_targets": {
+    "dependency_dag_invalidation": "invalidate affected descendants on assumption hash change while preserving unaffected certificates",
+    "independent_transport_verification": "separate reachable_path vs unreachability_bound transport rules with 0 stale acceptances",
+    "information_acquisition": "trigger explicit ACQUIRE on missing premises before SOLVE/REUSE",
+    "incremental_local_repair": "localized verifier-guided repair within bounded cumulative token budget",
+    "bounded_memory_eviction": "LRU capacity-bounded retention (tested at C=4, 8, 16)"
+  },
+  "cpu_controller_fit_decision": {
+    "headroom_check": {
+      "best_arm_accuracy": 0.916667,
+      "failed_repair_tasks": 8,
+      "wasted_repair_comp_tokens": 2765,
+      "measurable_room_for_cpu_controller": true,
+      "decision": "fit_small_cpu_controller"
+    },
+    "lowo_empirical_result": "retain_deterministic_dag_repair",
+    "lowo_reason": "At n=16 repair candidates, every non-trivial CPU abstention threshold sacrifices direct verified recoveries (and Step-0 DAG amortization value) for modest token savings; deterministic DAG+repair strictly dominates accuracy at lower total tokens than cold LCD-14.",
+    "lowo_report_file": "dev24_cpu_controller_loo.json"
+  },
+  "excluded_splits": [
+    "lcd12_all",
+    "lcd13_all",
+    "lcd14_all",
+    "lcd15_confirm54"
+  ],
+  "stream_counts": {
+    "certificate_dependencies": 120,
+    "repairs": 8,
+    "transport_decisions": 111,
+    "invalidation_events": 23,
+    "controller_decisions": 182
+  }
+}
