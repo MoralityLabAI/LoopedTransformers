@@ -1,0 +1,19 @@
+name: SLT finite development pilot
+on:
+  pull_request:
+    paths:
+      - 'experiments/slt_pattern_engineering/**'
+      - '.github/workflows/slt-finite-pilot.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  finite-reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Execute finite pilot and check receipt
+        run: |
+          node experiments/slt_pattern_engineering/pilot.mjs --out "$RUNNER_TEMP/slt.json"
+          node --input-type=module -e 'import fs from "node:fs"; const r=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+"/slt.json")); if(r.summary.gates.verdict!=="PILOT_ONLY" || r.roots.length!==12 || r.quotient.length!==32 || r.adaptive.length!==128 || r.summary["LT-SLT-01"].maximum_derivative_error>=1e-8) process.exit(1); console.log(JSON.stringify(r.summary,null,2));'
