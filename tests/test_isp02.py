@@ -130,3 +130,13 @@ def test_direct_products_validates_and_freezes_arrays():
     products = from_jacobians(np.eye(2), [1., 0], 1, kind="frozen_jacobian")
     with pytest.raises(ValueError):
         products.unit[0, 0] = 0
+
+
+def test_complex_scales_rejected_before_cast(tmp_path):
+    metadata = {"schema_version": 1, "kind": "frozen_jacobian", "precision": "float64",
+                "root_id": "bad", "source": "counterexample", "evidence_class": "synthetic"}
+    path = tmp_path / "complex-scales.npz"
+    np.savez(path, raw=np.array([[1.], [0.]]), unit=np.array([[1.], [0.]]),
+             log2_scales=np.array([1j]), metadata=np.asarray(json.dumps(metadata)))
+    with pytest.raises(ValueError, match="real numeric"):
+        load_products(path)

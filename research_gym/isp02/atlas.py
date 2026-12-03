@@ -59,7 +59,10 @@ class Products:
         if self.kind not in KINDS or self.precision not in ("float32", "float64"):
             raise ValueError("unsupported product kind or precision")
         raw, unit = finite(self.raw, ndim=2), finite(self.unit, ndim=2)
-        scales = np.asarray(self.log2_scales, dtype=float)
+        scales = np.asarray(self.log2_scales)
+        if scales.dtype.kind not in "fiu":
+            raise ValueError("product scales must be real numeric values")
+        scales = scales.astype(np.float64)
         if raw.shape != unit.shape or scales.shape != (raw.shape[1],):
             raise ValueError("inconsistent product dimensions")
         if not 1 <= raw.shape[0] <= 4096 or not 1 <= raw.shape[1] <= 129:
@@ -224,7 +227,9 @@ def load_products(path):
         if set(data.files) != {"raw", "unit", "log2_scales", "metadata"}:
             raise ValueError("unsupported capture members")
         raw, unit = finite(data["raw"], ndim=2), finite(data["unit"], ndim=2)
-        scales = np.asarray(data["log2_scales"], dtype=float)
+        scales = np.asarray(data["log2_scales"])
+        if scales.dtype.kind not in "fiu":
+            raise ValueError("product scales must be real numeric values")
         metadata = json.loads(str(data["metadata"]))
         if raw.shape != unit.shape or scales.shape != (raw.shape[1],):
             raise ValueError("inconsistent capture shapes")
