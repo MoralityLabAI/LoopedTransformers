@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { writeFileSync } from 'node:fs';
 // Original finite synthetic development pilot; no external dependencies.
 function runPilot() {
   "use strict";
@@ -124,4 +125,11 @@ function runPilot() {
   return {summary,roots,quotient,distill,adaptive};
 }
 const result = runPilot();
-console.log(JSON.stringify(process.argv.includes('--summary') ? result.summary : result, null, 2));
+const json = JSON.stringify(process.argv.includes('--summary') ? result.summary : result, null, 2) + '\n';
+const outIndex = process.argv.indexOf('--out');
+if (outIndex >= 0) {
+  if (!process.argv[outIndex + 1]) throw Error('missing --out path');
+  writeFileSync(process.argv[outIndex + 1], json, {flag: 'wx'});
+} else {
+  process.stdout.write(json);
+}
