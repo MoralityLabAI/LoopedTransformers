@@ -337,42 +337,48 @@ def stage_d(live, roots, first, args, lcd, lean, journal, out, seed):
             "trajectory_count": len(accepted), "calibration": calibration, "evaluation": result}
 
 
-def resume_checkpoint_metadata(live, source, roots, seed, journal):
-    records = rows(source / "events.jsonl")
-    if any(row["event"] == "free_tier_stop" for row in records):
-        raise ValueError("a rate or billing stop forbids continuation from this ledger")
-    registration = next(row for row in records if row["event"] == "registration")
+def previous_ledgers(sources, journal):
     current = next(row for row in rows(journal.path) if row["event"] == "registration")
-    if (registration["roots_sha256"], registration["config"]) != (current["roots_sha256"], current["config"]):
-        raise ValueError("resume requires the same root bundle and registration")
-    origin = source / f"training-{seed}.json"
-    if not origin.is_file():
-        return {}
-    previous = json.loads(origin.read_text())
-    old_schedule = next(row for row in records if row["event"] == "schedule" and row["seed"] == seed
-                        and row["revision"] == "revision1")
-    if old_schedule["batches_sha256"] != digest(schedule(roots, seed)):
-        raise ValueError("prior arm schedule differs from the registered run")
+    histories = {}
+    for source in sources:
+        records = rows(source / "events.jsonl")
+        if any(row["event"] == "free_tier_stop" for row in records):
+            raise ValueError("a rate or billing stop forbids continuation from this ledger")
+        registration = next(row for row in records if row["event"] == "registration")
+        if (registration["roots_sha256"], registration["config"]) != (current["roots_sha256"], current["config"]):
+            raise ValueError("resume requires the same root bundle and registration")
+        histories[source] = records
+    return histories
+
+
+def resume_checkpoint_metadata(live, histories, roots, seed, journal):
     complete = {}
-    for arm, receipt in previous.items():
-        if not receipt["sampler"]:
+    for source, records in histories.items():
+        schedules = [row for row in records if row["event"] == "schedule" and row["seed"] == seed
+                     and row["revision"] == "revision1"]
+        if not schedules:
             continue
-        updates = [row for row in records if row["event"] == "optimizer_update" and row["seed"] == seed
-                   and row["revision"] == "revision1" and row["arm"] == arm]
-        if ([row["step"] for row in updates] != list(range(1, UPDATES + 1))
-                or sum(row["train_tokens"] for row in updates) != receipt["train_tokens"]):
-            raise ValueError("prior checkpoint has an incomplete optimizer ledger")
-        name = f"slt-bpd03-revision1-{seed}-{arm}"
-        published = [row.get("sampler") for row in records
-                     if row["event"] == "checkpoint" and row["name"] == name]
-        saved = [row.get("state") for row in records
-                 if row["event"] == "training_state" and row["name"] == name]
-        if published != [receipt["sampler"]] or saved != [receipt["state"]]:
-            raise ValueError("prior checkpoint IDs disagree with the matching save receipts")
-        live.check_weights(receipt["sampler"])
-        journal.emit("arm_reused", seed=seed, arm=arm, sampler=receipt["sampler"],
-                     train_tokens=receipt["train_tokens"], source=str(source))
-        complete[arm] = receipt
+        if any(row["batches_sha256"] != digest(schedule(roots, seed)) for row in schedules):
+            raise ValueError("prior arm schedule differs from the registered run")
+        for arm in ARMS:
+            name = f"slt-bpd03-revision1-{seed}-{arm}"
+            published = [row["sampler"] for row in records if row["event"] == "checkpoint" and row["name"] == name]
+            saved = [row["state"] for row in records if row["event"] == "training_state" and row["name"] == name]
+            if not published or not saved:
+                continue
+            if len(published) != 1 or len(saved) != 1 or arm in complete:
+                raise ValueError("ambiguous checkpoint IDs for resumed arm")
+            updates = [row for row in records if row["event"] == "optimizer_update" and row["seed"] == seed
+                       and row["revision"] == "revision1" and row["arm"] == arm]
+            if [row["step"] for row in updates] != list(range(1, UPDATES + 1)):
+                raise ValueError("prior checkpoint has an incomplete optimizer ledger")
+            live.check_weights(published[0])
+            train_tokens = sum(row["train_tokens"] for row in updates)
+            complete[arm] = {"arm": arm, "seed": seed, "revision": "revision1", "state": saved[0],
+                             "sampler": published[0], "train_tokens": train_tokens,
+                             "response_tokens": sum(row["response_tokens"] for row in updates), "updates": UPDATES}
+            journal.emit("arm_reused", seed=seed, arm=arm, sampler=published[0],
+                         train_tokens=train_tokens, source=str(source))
     return complete
 
 
@@ -381,8 +387,9 @@ def train_campaign(live, roots, args, lcd, lean, journal, out):
     train = [root for root in roots if root.split == "train"]
     dev = [root for root in roots if root.split in {"dev", "long", "retention"}]
     earlier = None
-    if args.resume_training:
-        earlier = {row["root"]: row for row in rows(args.resume_training / "events.jsonl")
+    histories = previous_ledgers(args.resume_training, journal)
+    if histories:
+        earlier = {row["root"]: row for records in histories.values() for row in records
                    if row["event"] == "weight_assignment" and row["source_revision"] == MODEL}
         if set(earlier) != {root.id for root in train}:
             raise ValueError("resume requires the complete frozen control-weight ledger")
@@ -390,8 +397,7 @@ def train_campaign(live, roots, args, lcd, lean, journal, out):
                               journal, args.workers, cached=earlier)
     all_results = {}
     for seed in SEEDS if args.second_seed else SEEDS[:1]:
-        reused = (resume_checkpoint_metadata(live, args.resume_training, examples, seed, journal)
-                  if args.resume_training else {})
+        reused = resume_checkpoint_metadata(live, histories, examples, seed, journal)
         missing = tuple(arm for arm in ARMS if arm not in reused)
         fresh = train_arms(live, examples, seed, journal, missing, args.workers, "revision1") if missing else {}
         trained = {**reused, **fresh}

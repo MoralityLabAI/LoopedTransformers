@@ -12,7 +12,7 @@ import subprocess
 import sys
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
-from contextlib import contextmanager
+from contextlib import contextmanager, suppress
 from dataclasses import asdict
 from datetime import datetime, timezone
 from hashlib import sha256
@@ -73,7 +73,8 @@ class Journal:
             handle.flush()
             os.fsync(handle.fileno())
         if event not in {"intervention", "evaluation", "operation_started"}:
-            print(event, payload.get("arm", ""), payload.get("step", ""), flush=True)
+            with suppress(BrokenPipeError):
+                print(event, payload.get("arm", ""), payload.get("step", ""), flush=True)
 
 
 def model_seed(*identity):
@@ -328,7 +329,7 @@ def arguments():
     p.add_argument("--evalmath", type=Path)
     p.add_argument("--credit", type=Path)
     p.add_argument("--training", type=Path)
-    p.add_argument("--resume-training", type=Path)
+    p.add_argument("--resume-training", type=Path, action="append", default=[])
     p.add_argument("--seed", type=int)
     p.add_argument("--train-per-family", type=int, default=12)
     p.add_argument("--calibration-per-family", type=int, default=4)
