@@ -16,3 +16,20 @@ The primary endpoint is final certified contiguous depth through 64, counterexam
 | counterexample | 64.000 | 64, 64, 64, 64, 64, 64, 64, 64 | 100.00% | 100.00% | 100.00% |
 
 Primary paired depth deltas: 62, 61, 63, 63, 63, 63, 61, 63. All arms consume 4,096 selected labels (including warmup); no teacher preceding-state inputs. Warmup mean certified depth 1.000. Gradient finite-difference max discrepancy 7.6802e-12. Every result includes quantized parameters, exact first-failure witness, sampled outcomes and depth trace. The experiment is CPU-only, no dependencies beyond Node and no model calls. Run `node research/catloop/counterexample.mjs > counterexample.json` for the complete receipt. No promotion claim.
+
+## Post-hoc extension beyond the original cap
+
+After the frozen CATLOOP-11 run reached depth 64 for all eight witness models, the exact integer extrema algorithm was run without further training through a cap of 512. The first failing word (if any) is retained and independently replayed against the exact oracle. This is an additional finite-domain audit, not part of the original acquisition comparison and not an infinite-depth claim.
+
+| Seed | Certified depth | First failure |
+|---:|---:|---:|
+| 211 | 98 | 99 |
+| 223 | 159 | 160 |
+| 239 | 81 | 82 |
+| 251 | 113 | 114 |
+| 263 | 96 | 97 |
+| 277 | 73 | 74 |
+| 293 | 86 | 87 |
+| 307 | 105 | 106 |
+
+Reproduce: `node research/catloop/counterexample_extended.mjs`. The audit does not modify weights, sample a new training set, or use a model API.

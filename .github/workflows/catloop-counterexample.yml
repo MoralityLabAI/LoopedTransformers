@@ -5,6 +5,8 @@ on:
       - 'research/catloop/counterexample.mjs'
       - 'research/catloop/COUNTEREXAMPLE.md'
       - 'research/catloop/counterexample_summary.json'
+      - 'research/catloop/counterexample_extended.mjs'
+      - 'research/catloop/counterexample_extended.json'
       - '.github/workflows/catloop-counterexample.yml'
   workflow_dispatch:
 permissions:
@@ -35,6 +37,10 @@ jobs:
             for(const k of ['depth','firstFailure','endpoints','certifiedAtDepth','outcomes','longOutcomes','stressOutcomes','trace','adaptiveTokens','selectedLabels']) assert.deepEqual(a.results[i][k],b.results[i][k]);
           }
           JS
+      - name: Replay the post-hoc extended finite certificate
+        run: |
+          node research/catloop/counterexample_extended.mjs > "$RUNNER_TEMP/catloop11_extended.json"
+          node --input-type=module -e "import fs from 'node:fs'; import assert from 'node:assert/strict'; assert.deepEqual(JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+'/catloop11_extended.json')),JSON.parse(fs.readFileSync('research/catloop/counterexample_extended.json')))"
       - uses: actions/upload-artifact@v4
         with:
           name: catloop-counterexample
