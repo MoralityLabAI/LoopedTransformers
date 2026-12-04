@@ -19,11 +19,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.10'
-      - run: python -m pip install pytest ruff
+      - run: python -m pip install numpy pytest ruff
       - name: Exact verifier and public fixtures
         run: |
           ruff check research/catloop/tail_gym.py research/catloop/tests/test_tail_gym.py research/catloop/proposer.py
-          python -m pytest research/catloop/tests/test_tail_gym.py -q
+          python -m pytest research/catloop/tests/test_tail_gym.py research/catloop/tests/test_proposer.py -q
           python -m research.catloop.tail_gym fixture --per-family 64 --out "$RUNNER_TEMP/tail"
           python - <<'PY'
           import json, os

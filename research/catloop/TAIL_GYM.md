@@ -47,7 +47,7 @@ The DataGoblin bridge independently replays the pinned verifier, curates only
 train roots and leaves training_ready=false. Live model access is operator
 supplied, and actual Baby Goblin fits remain a separate resource-gated step.
 
-The tail gym uses the standard library only. The default fixture panel has
+The tail verifier uses the standard library only; the CATLOOP package initializer imports NumPy. The default fixture panel has
 6 families × 64 roots × 3 splits = 1,152 roots, with 2,304 rejected controls.
 The suite preserves exact finite semantics and is not a proxy for unrestricted
 transformer interpretability or native causal claims.
