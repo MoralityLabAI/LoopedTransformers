@@ -75,11 +75,19 @@ def _decode(content: str) -> dict:
 
 
 def capture(*, count: int = 5, split: str = "train", max_tokens: int = 1024,
-            timeout_seconds: int = 30, repairs: int = 1) -> dict:
+            timeout_seconds: int = 30, repairs: int = 1, gym_version: str = "legacy") -> dict:
     if not (1 <= count <= 20 and 64 <= max_tokens <= 4096 and 1 <= timeout_seconds <= 60 and repairs in (0, 1)):
         raise ValueError("capture exceeds bounded pilot limits")
+    if gym_version not in ("legacy", "tail"):
+        raise ValueError("unknown gym version")
+    if gym_version == "tail":
+        from . import tail_gym
+
+        task_factory, record_factory = tail_gym.make_tasks, tail_gym.make_record
+    else:
+        task_factory, record_factory = make_tasks, make_record
     route = route_from_env()
-    summary = {"schema": "catloop.proposer.receipt.v1", "requested_tasks": count, "split": split,
+    summary = {"schema": "catloop.proposer.receipt.v1", "requested_tasks": count, "split": split, "gym_version": gym_version,
                "model_calls": 0, "accepted": 0, "status": "blocked_missing_inkling_route",
                "parsed_proposals": 0, "capture_errors": 0,
                "max_tokens_per_call": max_tokens, "max_calls": count * (1 + repairs),
@@ -93,10 +101,12 @@ def capture(*, count: int = 5, split: str = "train", max_tokens: int = 1024,
     opener = urllib.request.build_opener(*handlers)
     records = []
     stop_capture = False
-    for task in make_tasks(split, count):
+    for task in task_factory(split, count):
         prior = None
         for attempt in range(1 + repairs):
-            body = {"model": route["model"], "messages": [{"role": "user", "content": _prompt(task, prior)}]}
+            prompt = _prompt(task, prior) if gym_version == "legacy" else canonical(
+                {"task": task, "repair": prior, "request": "Return one JSON action object only."})
+            body = {"model": route["model"], "messages": [{"role": "user", "content": prompt}]}
             if route["local"]:
                 body.update(max_tokens=max_tokens, temperature=0)
             else:
@@ -115,12 +125,12 @@ def capture(*, count: int = 5, split: str = "train", max_tokens: int = 1024,
                 content = result["choices"][0]["message"]["content"]
                 proposal = _decode(content)
                 summary["parsed_proposals"] += 1
-                record = make_record(task, proposal, origin="inkling_model", attempt=attempt)
+                record = record_factory(task, proposal, origin="inkling_model", attempt=attempt)
                 record["capture"] = {"response_sha256": hashlib.sha256(raw).hexdigest(),
                                      "returned_model": result.get("model"), "usage": result.get("usage"),
                                      "finish_reason": result["choices"][0].get("finish_reason")}
             except (OSError, ValueError, KeyError, IndexError, TypeError) as exc:
-                record = make_record(task, {"kind": "capture_failed"}, origin="inkling_model", attempt=attempt)
+                record = record_factory(task, {"kind": "capture_failed"}, origin="inkling_model", attempt=attempt)
                 record["capture"] = {"status": type(exc).__name__, "http_status": getattr(exc, "code", None)}
                 summary["capture_errors"] += 1
                 if getattr(exc, "code", None) in (401, 403):
@@ -151,8 +161,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--count", type=int, default=5)
     parser.add_argument("--split", choices=("train", "dev", "test"), default="train")
     parser.add_argument("--max-tokens", type=int, default=1024)
+    parser.add_argument("--gym", choices=("legacy", "tail"), default="legacy")
     args = parser.parse_args(argv)
-    result = capture(count=args.count, split=args.split, max_tokens=args.max_tokens)
+    result = capture(count=args.count, split=args.split, max_tokens=args.max_tokens, gym_version=args.gym)
     print(json.dumps(write_run(args.out, result), sort_keys=True))
     return 0 if result["summary"]["status"] == "completed" else 2
 
