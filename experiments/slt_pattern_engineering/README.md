@@ -380,3 +380,7 @@ The addendum includes an explicit evidence contract for experimental units, dose
 ## SLT-BPD-01: component-mediated revision learning
 
 See [protocol](SLT_BPD01_PROTOCOL.md) and [results/native handoff](SLT_BPD01_RESULTS.md). The exact nonorthogonal physical-Gram response bridge is implemented in `component_response.py`; the CPU SVD proxy and audit are in `revision_response.py`. Primary component-minus-full-gradient final R12 effect -2.08333 pp; local audit gain does not translate into final learning. Public development only, no native BPD factor fit or pretrained checkpoint execution; EvalMath REDESIGN_OR_PILOT_ONLY.
+
+## SLT-BPD-02: pass-specific supervision
+
+[Protocol](SLT_BPD02_PROTOCOL.md), [results and native Aleph handoff](SLT_BPD02_RESULTS.md). Eight-seed CPU proxy, phase-vs-time-shift +0.43403 pp, full-gradient wins; strict EvalMath pilot only. `native_phase_credit.py` supports RSI-04-style custom LoRA capture (5 interface tests passed); pretrained integration remains operator-local and unexecuted.
