@@ -328,6 +328,7 @@ def arguments():
     p.add_argument("--evalmath", type=Path)
     p.add_argument("--credit", type=Path)
     p.add_argument("--training", type=Path)
+    p.add_argument("--resume-training", type=Path)
     p.add_argument("--seed", type=int)
     p.add_argument("--train-per-family", type=int, default=12)
     p.add_argument("--calibration-per-family", type=int, default=4)

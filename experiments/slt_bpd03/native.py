@@ -181,6 +181,11 @@ class Native:
         self.emit("training_state", name=name, state=state.path, ttl_seconds=ttl)
         return state.path, sampler
 
+    def recycle_training_session(self):
+        self.result(self.service.close("success", detail="finished admitted training wave"))
+        self.service = self.tinker.ServiceClient(base_url=API, display_name="SLT-BPD-03")
+        self.emit("training_wave_released")
+
     def close(self, status="success"):
         try:
             if not self.stop_reason:

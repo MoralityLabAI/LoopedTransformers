@@ -69,7 +69,7 @@ def balanced(first, second):
     return 1 + delta, 1 - delta
 
 
-def build_examples(live, sample_client, roots, bank, identity, journal, workers):
+def build_examples(live, sample_client, roots, bank, identity, journal, workers, cached=None):
     if bank["source_revision"] != identity:
         raise ValueError("stale credit revision")
     expected_split = bank["training_split"]
@@ -78,10 +78,17 @@ def build_examples(live, sample_client, roots, bank, identity, journal, workers)
 
     def render_root(root):
         tokens, uniform, positions = rendered(live, root)
-        logprobs = live.result(sample_client.compute_logprobs(live.tinker.types.ModelInput.from_ints(tokens)))
-        if len(logprobs) != len(tokens):
-            raise ValueError("reference loss is not aligned to the frozen tokenization")
-        difficulty = tuple(-logprobs[i] for i in positions)
+        if cached is not None:
+            earlier = cached[root.id]
+            if (earlier["source_revision"] != identity or earlier["state_tokens"] != positions
+                    or earlier["reference_scored_tokens"] != len(tokens)):
+                raise ValueError("prior reference losses do not match the verified training datum")
+            difficulty = tuple(earlier["reference_nll"])
+        else:
+            logprobs = live.result(sample_client.compute_logprobs(live.tinker.types.ModelInput.from_ints(tokens)))
+            if len(logprobs) != len(tokens):
+                raise ValueError("reference loss is not aligned to the frozen tokenization")
+            difficulty = tuple(-logprobs[i] for i in positions)
         credit = tuple(predicted(bank, {"family": root.family, "phase": phase}) for phase in (0, 1))
         causal = balanced(*credit)
         multipliers = {"uniform": (1.0, 1.0), "causal": causal, "shuffled": causal[::-1],
@@ -99,9 +106,14 @@ def build_examples(live, sample_client, roots, bank, identity, journal, workers)
         final_tokens, final_mask = live.rendered_sft(root.prompt, f"ANSWER: {root.answer}")
         examples["final_only"] = (live.datum(final_tokens, final_mask), len(final_tokens) - 1,
                                   sum(w > 0 for w in final_mask), sum(final_mask))
-        journal.emit("weight_assignment", root=root.id, phase_scores=credit, reference_nll=difficulty,
-                     state_tokens=positions, weights=multipliers, reference_scored_tokens=len(tokens),
-                     source_revision=identity)
+        if cached is not None:
+            if list(credit) != earlier["phase_scores"] or {k: list(v) for k, v in multipliers.items()} != earlier["weights"]:
+                raise ValueError("resumed arm would use different weights")
+            journal.emit("weight_assignment_reused", root=root.id, source_revision=identity)
+        else:
+            journal.emit("weight_assignment", root=root.id, phase_scores=credit, reference_nll=difficulty,
+                         state_tokens=positions, weights=multipliers, reference_scored_tokens=len(tokens),
+                         source_revision=identity)
         return root.id, examples
 
     with ThreadPoolExecutor(max_workers=workers) as pool:
@@ -156,8 +168,16 @@ def train_arms(live, examples, seed, journal, arms, workers, label, parent=None)
                     "train_tokens": trained, "response_tokens": response, "failed_step": step,
                     "error_kind": type(exc).__name__}
 
-    with ThreadPoolExecutor(max_workers=min(len(arms), workers)) as pool:
-        return {row["arm"]: row for row in pool.map(train, arms)}
+    completed = {}
+    width = min(2, workers)
+    for start in range(0, len(arms), width):
+        with ThreadPoolExecutor(max_workers=width) as pool:
+            for row in pool.map(train, arms[start:start + width]):
+                completed[row["arm"]] = row
+        # The first attempt showed that excess resident trainer clients can queue.
+        # End each training wave only after its checkpoints have been recorded.
+        live.recycle_training_session()
+    return completed
 
 
 def evaluate(live, models, roots, seed, journal, args, lcd, lean, revision, out):
@@ -317,14 +337,64 @@ def stage_d(live, roots, first, args, lcd, lean, journal, out, seed):
             "trajectory_count": len(accepted), "calibration": calibration, "evaluation": result}
 
 
+def resume_checkpoint_metadata(live, source, roots, seed, journal):
+    records = rows(source / "events.jsonl")
+    if any(row["event"] == "free_tier_stop" for row in records):
+        raise ValueError("a rate or billing stop forbids continuation from this ledger")
+    registration = next(row for row in records if row["event"] == "registration")
+    current = next(row for row in rows(journal.path) if row["event"] == "registration")
+    if (registration["roots_sha256"], registration["config"]) != (current["roots_sha256"], current["config"]):
+        raise ValueError("resume requires the same root bundle and registration")
+    origin = source / f"training-{seed}.json"
+    if not origin.is_file():
+        return {}
+    previous = json.loads(origin.read_text())
+    old_schedule = next(row for row in records if row["event"] == "schedule" and row["seed"] == seed
+                        and row["revision"] == "revision1")
+    if old_schedule["batches_sha256"] != digest(schedule(roots, seed)):
+        raise ValueError("prior arm schedule differs from the registered run")
+    complete = {}
+    for arm, receipt in previous.items():
+        if not receipt["sampler"]:
+            continue
+        updates = [row for row in records if row["event"] == "optimizer_update" and row["seed"] == seed
+                   and row["revision"] == "revision1" and row["arm"] == arm]
+        if ([row["step"] for row in updates] != list(range(1, UPDATES + 1))
+                or sum(row["train_tokens"] for row in updates) != receipt["train_tokens"]):
+            raise ValueError("prior checkpoint has an incomplete optimizer ledger")
+        name = f"slt-bpd03-revision1-{seed}-{arm}"
+        published = [row.get("sampler") for row in records
+                     if row["event"] == "checkpoint" and row["name"] == name]
+        saved = [row.get("state") for row in records
+                 if row["event"] == "training_state" and row["name"] == name]
+        if published != [receipt["sampler"]] or saved != [receipt["state"]]:
+            raise ValueError("prior checkpoint IDs disagree with the matching save receipts")
+        live.check_weights(receipt["sampler"])
+        journal.emit("arm_reused", seed=seed, arm=arm, sampler=receipt["sampler"],
+                     train_tokens=receipt["train_tokens"], source=str(source))
+        complete[arm] = receipt
+    return complete
+
+
 def train_campaign(live, roots, args, lcd, lean, journal, out):
     bank = read_bank(args.credit, roots)
     train = [root for root in roots if root.split == "train"]
     dev = [root for root in roots if root.split in {"dev", "long", "retention"}]
-    examples = build_examples(live, live.sampler(), train, bank, MODEL, journal, args.workers)
+    earlier = None
+    if args.resume_training:
+        earlier = {row["root"]: row for row in rows(args.resume_training / "events.jsonl")
+                   if row["event"] == "weight_assignment" and row["source_revision"] == MODEL}
+        if set(earlier) != {root.id for root in train}:
+            raise ValueError("resume requires the complete frozen control-weight ledger")
+    examples = build_examples(live, None if earlier else live.sampler(), train, bank, MODEL,
+                              journal, args.workers, cached=earlier)
     all_results = {}
     for seed in SEEDS if args.second_seed else SEEDS[:1]:
-        trained = train_arms(live, examples, seed, journal, ARMS, args.workers, "revision1")
+        reused = (resume_checkpoint_metadata(live, args.resume_training, examples, seed, journal)
+                  if args.resume_training else {})
+        missing = tuple(arm for arm in ARMS if arm not in reused)
+        fresh = train_arms(live, examples, seed, journal, missing, args.workers, "revision1") if missing else {}
+        trained = {**reused, **fresh}
         write(out / f"training-{seed}.json", trained)
         models = {"base": None, **{k: m["sampler"] for k, m in trained.items() if m["sampler"]}}
         score = evaluate(live, models, dev, seed, journal, args, lcd, lean, "revision1", out)
