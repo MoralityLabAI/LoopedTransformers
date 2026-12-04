@@ -376,3 +376,7 @@ python experiments/slt_pattern_engineering/independent_integrity.py --radius /tm
 ```
 
 The addendum includes an explicit evidence contract for experimental units, doses, comparison exposure and the uncalibrated sham floor. All results remain public development observations. Generated receipts are archived separately from git.
+
+## SLT-BPD-01: component-mediated revision learning
+
+See [protocol](SLT_BPD01_PROTOCOL.md) and [results/native handoff](SLT_BPD01_RESULTS.md). The exact nonorthogonal physical-Gram response bridge is implemented in `component_response.py`; the CPU SVD proxy and audit are in `revision_response.py`. Primary component-minus-full-gradient final R12 effect -2.08333 pp; local audit gain does not translate into final learning. Public development only, no native BPD factor fit or pretrained checkpoint execution; EvalMath REDESIGN_OR_PILOT_ONLY.
