@@ -57,6 +57,7 @@ def run():
     result=linear(a,w,s).physical()
     elapsed=time.perf_counter()-start
     ordinary_error=float(np.max(np.abs(result-a.physical()@w.physical().T)))
+    projection_stats=s.receipt()
     if ordinary_error>1e-9:
         raise AssertionError("projection parity failed")
     blocks=[]
@@ -87,7 +88,7 @@ def run():
     q,report=int8_blocks(x,16)
     return {"schema":"isp14.kernel.v1","scope":"public represented arithmetic replay",
             "reduction_profiles":rows,"projection":{"shape":[16,128,128],"seconds":elapsed,
-            "max_abs_error_vs_numpy":ordinary_error,**s.receipt()},"block_replays":blocks,
+            "max_abs_error_vs_numpy":ordinary_error,**projection_stats},"block_replays":blocks,
             "compression":{"bf16_nonzero_lost":int(np.count_nonzero((x.m!=0)&(b.m==0))),
                            "int8":report,"int8_nonzero_lost_replay":int(np.count_nonzero((x.m!=0)&(q.m==0)))},
             "training_updates":0,"pretrained_checkpoints":0}

@@ -125,8 +125,8 @@ def dot(a,b,stats=None,*,rtol=DEFAULT_RTOL,bias=None):
     if bias is not None:
         if np.broadcast_shapes(shape[:-1],bias.shape)!=shape[:-1] or math.prod(shape[:-1])*(shape[-1]+1)>MAX_WORK or shape[-1]>=MAX_TERMS:
             raise RangeError("bias shape or work exceeds cap")
-        bm=np.concatenate((bm,np.ones(shape[:-1]+(1,))),axis=-1)
-        be=np.concatenate((be,np.zeros(shape[:-1]+(1,),dtype=np.int32)),axis=-1)
+        bm=np.concatenate((bm,np.full(shape[:-1]+(1,),.5)),axis=-1)
+        be=np.concatenate((be,np.ones(shape[:-1]+(1,),dtype=np.int32)),axis=-1)
         am=np.concatenate((am,np.broadcast_to(bias.m,shape[:-1])[...,None]),axis=-1)
         ae=np.concatenate((ae,np.broadcast_to(bias.e,shape[:-1])[...,None]),axis=-1)
     n=am.shape[-1]
