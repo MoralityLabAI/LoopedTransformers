@@ -130,7 +130,7 @@ def summarize(runs):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--seeds',nargs='+',type=int,default=[111,112,113,114]);p.add_argument('--blocks',type=int,default=5);p.add_argument('--out',type=Path,required=True);a=p.parse_args()
-    if a.out.exists() or not 1<=len(set(a.seeds))==len(a.seeds)<=8 or not 1<=a.blocks<=8:p.error('bounded distinct public seeds, fresh path')
+    if a.out.exists() or not 1<=len(set(a.seeds))==len(a.seeds)<=8 or not 1<=a.blocks<=8:p.error('bounded distinct seeds, fresh path')
     t=time.monotonic();runs=[]
     for seed in a.seeds:
         r=run(seed,a.blocks);runs.append(r);print(json.dumps(summarize([r])),flush=True)
