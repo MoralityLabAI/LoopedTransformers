@@ -1,0 +1,28 @@
+name: SLT quotient kernel audit
+on:
+  pull_request:
+    paths:
+      - 'experiments/slt_pattern_engineering/Quotient.lean'
+      - '.github/workflows/slt-quotient.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  quotient:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: research/lean_cgrt_hrm400/lean
+          auto-config: false
+          build: false
+          test: false
+          use-mathlib-cache: false
+      - name: Kernel check and axiom audit
+        run: |
+          set -euo pipefail
+          lean_bin="$HOME/.elan/toolchains/leanprover--lean4---v4.19.0/bin/lean"
+          "$lean_bin" --threads=1 experiments/slt_pattern_engineering/Quotient.lean | tee "$RUNNER_TEMP/slt-quotient.log"
+          test "$(grep -c 'does not depend on any axioms' "$RUNNER_TEMP/slt-quotient.log")" -eq 3
