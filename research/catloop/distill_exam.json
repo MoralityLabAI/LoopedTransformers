@@ -1,0 +1,29 @@
+{
+  "schema": "catloop.distill_exam.v1",
+  "source": "research/catloop/gym.py",
+  "task_families": ["add_zero_right", "transpose_involution", "compose_identity_right", "tied_parameter_sum", "schedule_segment"],
+  "admission": {
+    "source_verifier_sha256_required": true,
+    "environment_replay_required": true,
+    "split": "train",
+    "maximum_presentations_per_root": 1,
+    "record_hash_required": true,
+    "keep_rejected_attempts": true,
+    "candidate_status": "training_ready_false_until_separate_training_gate"
+  },
+  "proposer": {
+    "model": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
+    "maximum_tasks": 20,
+    "maximum_attempts_per_task": 2,
+    "maximum_output_tokens_per_attempt": 4096,
+    "fallback_provider": null
+  },
+  "tiny_student": {
+    "kind": "numpy_linear_rewrite_router",
+    "parameter_count": 50,
+    "CPU_seconds_limit": 60,
+    "address_space_bytes_limit": 2147483648,
+    "claim_scope": "public synthetic development pilot",
+    "real_baby_goblin_fit": false
+  }
+}

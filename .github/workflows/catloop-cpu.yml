@@ -1,0 +1,61 @@
+name: CATLOOP CPU derivatives and proofs
+
+on:
+  push:
+    branches: ["research/catloop-*"]
+    paths: ["research/catloop/**", ".github/workflows/catloop-cpu.yml"]
+  pull_request:
+    paths: ["research/catloop/**", ".github/workflows/catloop-cpu.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  catloop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      CUDA_VISIBLE_DEVICES: ""
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install CPU references
+        run: |
+          python -m pip install -r research/catloop/requirements.txt ruff
+          python -m pip install torch==2.9.1 --index-url https://download.pytorch.org/whl/cpu
+      - name: Check the derivative compiler and bounded replay
+        run: |
+          ruff check research/catloop --select E,F,I --ignore E501
+          python -m pytest research/catloop/tests -q
+      - name: Reproduce the numerical and fixture experiments
+        run: |
+          python -m research.catloop.benchmark --out runs/catloop/benchmark
+          python -m research.catloop.gym --out runs/catloop/gym
+          python -m research.catloop.continual --out runs/catloop/pilot
+      - name: Install the pinned Lean compiler
+        run: |
+          curl --fail --location --retry 3 --silent --show-error \
+            https://github.com/leanprover/lean4/releases/download/v4.34.1/lean-4.34.1-linux.tar.zst \
+            -o "$RUNNER_TEMP/catloop-lean.tar.zst"
+          echo "47bf4bbd78f70c2e9670598ab7124d92b6efb7330ff33e5fbb4030f6fd72e4e4  $RUNNER_TEMP/catloop-lean.tar.zst" | sha256sum --check --strict
+          tar --zstd -xf "$RUNNER_TEMP/catloop-lean.tar.zst" -C "$RUNNER_TEMP"
+      - name: Check every Lean certificate and its axiom closure
+        run: >-
+          python research/catloop/lean/verify_proofs.py
+          --lean "$RUNNER_TEMP/lean-4.34.1-linux/bin/lean"
+          --output runs/catloop/lean.json
+      - name: Preserve source-bound receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: catloop-cpu-receipts
+          path: runs/catloop/
+          if-no-files-found: error
+          retention-days: 14

@@ -1,0 +1,86 @@
+{
+  "inputs": {
+    "W": {
+      "dtype": "float64",
+      "shape": [
+        32,
+        32
+      ]
+    },
+    "b": {
+      "dtype": "float64",
+      "shape": [
+        32
+      ]
+    },
+    "h": {
+      "dtype": "float64",
+      "shape": [
+        4,
+        32
+      ]
+    },
+    "mask": {
+      "dtype": "float64",
+      "shape": [
+        4,
+        32
+      ]
+    },
+    "x": {
+      "dtype": "float64",
+      "shape": [
+        4,
+        32
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "attrs": {},
+      "inputs": [
+        "h",
+        "mask"
+      ],
+      "name": "step_masked",
+      "op": "multiply"
+    },
+    {
+      "attrs": {},
+      "inputs": [
+        "step_masked",
+        "W"
+      ],
+      "name": "step_linear",
+      "op": "matmul"
+    },
+    {
+      "attrs": {},
+      "inputs": [
+        "step_linear",
+        "x"
+      ],
+      "name": "step_driven",
+      "op": "add"
+    },
+    {
+      "attrs": {},
+      "inputs": [
+        "step_driven",
+        "b"
+      ],
+      "name": "step_biased",
+      "op": "add"
+    },
+    {
+      "attrs": {},
+      "inputs": [
+        "step_biased"
+      ],
+      "name": "step_out",
+      "op": "tanh"
+    }
+  ],
+  "output": "step_out",
+  "schema": "catloop.ir.v1"
+}
