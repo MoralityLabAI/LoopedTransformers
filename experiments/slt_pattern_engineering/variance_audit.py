@@ -41,7 +41,27 @@ def audit(receipt):
                 assert np.isclose(sum(h['weights']),1) and min(h['weights'])>=0
     means={k:float(np.mean([r[k] for r in rows])) for k in ('equal48','equal72','iid72','oracle48','oracle72')}
     means['shrink']={k:float(np.mean([r['shrink'][k] for r in rows])) for k in rows[0]['shrink']}
-    return dict(evidence='finite pool exact conditional risk for fixed allocations; expected adaptive allocation risk estimated with 2048 pilot resamples per checkpoint; descriptive across seeds',integer_allocation_tests=checks,verified_graph_variants=variants,verified_predictions=predictions,mean_risk=means,checkpoints=rows)
+    # No current-pilot cost: transfer variance shape from earlier paid samples or other development runs.
+    pools=np.array([[np.array(h['root_responses'])[:,PILOT:] for h in r['arms']['static']['history']] for r in receipt['runs']])
+    variances=pools.var(3).sum(3); transfer=[]
+    if len(pools)>=2:
+        for i in range(len(pools)):
+            for t in range(1,len(pools[i])):
+                v=variances[i,t]; old=variances[i,t-1]; other=np.delete(variances[:,t],i,0)
+                prior=(other/np.maximum(other.mean(1,keepdims=True),1e-15)).mean(0)
+                # Historical equal allocation has 24 paid draws/stratum; sample variance uncertainty included.
+                old_sample=np.array([g[rng.integers(len(g),size=(2048,24))].var(1,ddof=1).sum(1) for g in pools[i,t-1]]).T
+                estimates={}
+                for s in (0.,.5,.75,1.):
+                    vv=(1-s)*old_sample+s*old_sample.mean(1,keepdims=True); n=np.full((len(vv),3),4,dtype=int)
+                    for _ in range(72-12): n[np.arange(len(n)),np.argmax(vv/(n*(n+1)),axis=1)]+=1
+                    estimates[str(s)]=dict(previous_paid=float(np.mean(np.sum(v/n,1)/9)),previous_oracle=float(sum(v/allocation((1-s)*old+s*old.mean(),72))/9),other_seed_oracles=float(sum(v/allocation((1-s)*prior+s*prior.mean(),72))/9))
+                transfer.append(dict(seed=receipt['runs'][i]['seed'],block=t,equal72=float(v.sum()/216),estimates=estimates))
+    transfer_summary={}
+    if transfer:
+        transfer_summary['equal72']=float(np.mean([r['equal72'] for r in transfer]))
+        transfer_summary['shrink']={s:{k:float(np.mean([r['estimates'][s][k] for r in transfer])) for k in transfer[0]['estimates'][s]} for s in transfer[0]['estimates']}
+    return dict(evidence='finite pool exact conditional risk for fixed allocations; expected adaptive allocation risk estimated with 2048 pilot resamples per checkpoint; descriptive across seeds',integer_allocation_tests=checks,verified_graph_variants=variants,verified_predictions=predictions,mean_risk=means,checkpoints=rows,transfer_summary=transfer_summary,transfer=transfer)
 
 
 if __name__=='__main__':
