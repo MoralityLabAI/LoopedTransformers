@@ -314,8 +314,8 @@ def invariant(p, exhaustive):
             values = [rounded_step(p, o, x) for x in (range(lo, hi + 1) if exhaustive else (lo, hi))]
             image = [min(values), max(values)]
             images.append(image)
-            l, h = regions[dest[bit]]
-            if failed is None and (image[0] < l or image[1] > h):
+            dest_lo, dest_hi = regions[dest[bit]]
+            if failed is None and (image[0] < dest_lo or image[1] > dest_hi):
                 failed = [o, bit]
     return {"images": images, "failed_cell": failed}
 
@@ -444,8 +444,7 @@ def verify(task, proposal):
                 cost = sum([x["forward"], x["reverse"], x["reverse"], x["calibration"]])
                 net = x["lower"] - cost * p["price"]
                 if cost <= p["budget"] and x["retention"] <= p["retention_cap"] and net > 0:
-                    if (-net, cost, i) < key:
-                        key = (-net, cost, i)
+                    key = min(key, (-net, cost, i))
             expected = None if key[2] < 0 else key[2]
             good = good and canonical(selected) == canonical(expected)
             good = good and proposal["utility"] == -key[0] and proposal["cost"] == key[1]

@@ -6,7 +6,7 @@ import unittest
 import urllib.error
 from unittest.mock import Mock, patch
 
-from research.catloop import gym, proposer
+from research.catloop import gym, proposer, tail_gym
 
 
 class ProposerTests(unittest.TestCase):
@@ -93,6 +93,19 @@ class ProposerTests(unittest.TestCase):
         self.assertEqual(result["summary"]["status"], "partial_capture")
         self.assertEqual(result["summary"]["accepted"], 1)
         self.assertEqual(result["summary"]["capture_errors"], 1)
+
+    def test_tail_capture_uses_reviewed_tail_verifier(self):
+        task = tail_gym.make_tasks("train", 1)[0]
+        opener = Mock()
+        opener.open.side_effect = [self.response({"kind": "unsupported"}), self.response(tail_gym.oracle(task))]
+        result = self.capture(opener, count=1, gym_version="tail")
+        self.assertEqual(result["summary"]["gym_version"], "tail")
+        self.assertEqual(result["summary"]["accepted"], 1)
+        self.assertEqual(result["summary"]["rejected"], 1)
+        for record in result["records"]:
+            self.assert_final_hash(record)
+            self.assertEqual(record["verifier_source_sha256"], tail_gym.source_sha256())
+            self.assertEqual(record["origin"], "inkling_model")
 
     def test_nonfinite_metadata_is_a_hashed_capture_failure(self):
         opener = Mock()
