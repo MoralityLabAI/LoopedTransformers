@@ -33,9 +33,11 @@ theorem trace_commutes {S : Type u} {A : Type v} {Q : Type w}
     (s : S) (xs : List A) :
     trace F obsS s xs = trace G obsQ (π s) xs := by
   induction xs generalizing s with
-  | nil => simp only [trace, out]
+  | nil =>
+    exact congrArg (fun o : O => [o]) (out s)
   | cons a as ih =>
-    simp only [trace]
+    change obsS s :: trace F obsS (F s a) as =
+      obsQ (π s) :: trace G obsQ (G (π s) a) as
     rw [out, ih, step]
 
 theorem congruence_iff_all_words {S : Type u} {A : Type v} {Q : Type w}
