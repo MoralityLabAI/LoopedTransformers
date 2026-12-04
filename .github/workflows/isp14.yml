@@ -1,0 +1,60 @@
+name: ISP-14 guarded tensor execution
+on:
+  pull_request:
+    paths: ['research_gym/isp14/**', 'tests/test_isp14_tensor.py', '.github/workflows/isp14.yml']
+  push:
+    paths: ['research_gym/isp14/**', 'tests/test_isp14_tensor.py', '.github/workflows/isp14.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 pytest mpmath==1.3.0
+      - run: timeout 25s python -m pytest tests/test_isp14_tensor.py -q
+      - run: timeout 25s python -m research_gym.isp14.run --output /tmp/isp14.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: isp14-kernel
+          path: /tmp/isp14.json
+          if-no-files-found: error
+  pretrained-mixer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: NagaSatyaPhanindraVallabhaneni/tiny-recursive-model
+          ref: f0406195fece4d0db29ced28f3a69d1993d95b1e
+          path: _isp14_upstream
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5
+      - run: python -m pip install 'torch==2.15.0+cpu' --index-url https://download.pytorch.org/whl/cpu
+      - run: timeout 30s python -m research_gym.isp14.checkpoint --upstream _isp14_upstream --output /tmp/isp14-checkpoint
+      - uses: actions/upload-artifact@v4
+        with:
+          name: isp14-checkpoint
+          path: /tmp/isp14-checkpoint
+          if-no-files-found: error
