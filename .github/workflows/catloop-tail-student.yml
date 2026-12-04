@@ -1,0 +1,48 @@
+name: CATLOOP tail student qualification
+on:
+  pull_request:
+    paths:
+      - 'research/catloop/tail_student.py'
+      - 'research/catloop/tests/test_tail_student.py'
+      - 'research/catloop/TAIL_STUDENT.md'
+      - 'research/catloop/tail_gym.py'
+      - '.github/workflows/catloop-tail-student.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qualification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - run: python -m pip install -r research/catloop/requirements.txt ruff
+      - name: Run bounded CPU qualification
+        run: |
+          ruff check research/catloop/tail_student.py research/catloop/tests/test_tail_student.py
+          python -m pytest research/catloop/tests/test_tail_student.py -q
+          python -m research.catloop.tail_student --out "$RUNNER_TEMP/tail-student"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          r = json.loads((Path(os.environ['RUNNER_TEMP']) / 'tail-student/receipt.json').read_text())
+          assert len(r['training']['roots']) == 64
+          assert r['training']['verified_pair_labels'] == 7680
+          assert len(r['results']) == 1152
+          assert len(r['exact_reference']) == 128
+          assert all(x['passed'] for x in r['exact_reference'])
+          assert all(x['transition_table_reads'] <= x['budget'] for x in r['results'])
+          assert not r['training_ready'] and r['model_calls'] == 0
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: catloop-tail-student
+          path: ${{ runner.temp }}/tail-student
+          retention-days: 14
