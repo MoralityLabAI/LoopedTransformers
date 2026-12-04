@@ -154,7 +154,7 @@ def summarize(rows,policy):
     key=policy['frozen'];base=means['1:mean']['regret'];err=[v for h in hist for v in h['fd_audit']['relative_error']]
     return dict(seeds=len(rows),checkpoints=len(hist),test_resamples=len(hist)*REPS,metrics=means,primary=dict(key=key,relative_regret=means[key]['regret']/base,by_seed=[mean_metrics(r['atlas'])[key]['regret']-mean_metrics(r['atlas'])['1:mean']['regret'] for r in rows]),
                 fd=dict(n=len(err),max_relative_error=max(err),median_relative_error=float(np.median(err))),
-                arms={a:dict(paired=float(np.mean([r['arms'][a]['paired'] for r in rows])),margin=float(np.mean([r['arms'][a]['margin'] for r in rows])),delta_vs_fresh_by_seed=[r['arms'][a]['paired']-r['arms']['fresh']['paired'] for r in rows],active=sum(np.linalg.norm(h['direction'])>1e-12 for r in rows for h in r['arms'][a]['history'])) for a in ARMS},evidence='PUBLIC_DEVELOPMENT_ONLY; normalized conditional regret and descriptive training outcomes')
+                arms={a:dict(paired=float(np.mean([r['arms'][a]['paired'] for r in rows])),margin=float(np.mean([r['arms'][a]['margin'] for r in rows])),delta_vs_fresh_by_seed=[r['arms'][a]['paired']-r['arms']['fresh']['paired'] for r in rows],active=int(sum(np.linalg.norm(h['direction'])>1e-12 for r in rows for h in r['arms'][a]['history']))) for a in ARMS},evidence='PUBLIC_DEVELOPMENT_ONLY; normalized conditional regret and descriptive training outcomes')
 
 
 def write(path,value):
