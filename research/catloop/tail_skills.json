@@ -1,0 +1,26 @@
+{
+  "goal_budget": {
+    "method": "Use GF(2) span. A goal in the XOR span of the visible and selected masks has 2^width correct states. Every other goal has exactly half that many. For each affordable index subset, maximize weighted goal coverage, then minimize cost, then choose the lexicographically first index list. The score is 2^(width-1) times (sum of all weights plus the weight covered).",
+    "check": "List distinct affordable spans and their cheapest index lists. Recompute the selected subset cost and convert coverage to the requested count."
+  },
+  "alias_witness": {
+    "method": "Use shortest-path search on unordered pairs, applying each indexed transition to both states. Stop at the first pair with different observations. Exhaustion certifies equivalence. In these fixtures, if table probes identify single-bit flips, resets and coordinate swaps, a difference reaches the observed bit only along consecutive swap edges. Use the shortest such path and verify its operator indices on the original pair.",
+    "check": "Replay the proposed word using actual table rows. If claiming equivalence by the swap shortcut, check all differing bit positions are disconnected from the observed bit."
+  },
+  "observable_quotient": {
+    "method": "Color states by observation. Repeatedly refine with signatures consisting of the current color and the successor color under every operator. Stop when the class count stops changing. For tables of single-bit flips, resets and coordinate swaps, use table probes to identify the observed bit and swap edges. The quotient is equality on the bit positions connected to the observed bit. Use refinement if the operator shortcut does not apply.",
+    "check": "Verify all states appear once. Sort each block and sort the blocks lexicographically. Check that equal-class states agree on observation and every operator's successor class."
+  },
+  "rounded_invariant": {
+    "method": "The affine map is monotone or antitone and upward-tie rounding and cubic restoration are nondecreasing, so only the two source endpoints are needed. For numerator N and positive denominator D compute (2*N+D)//(2*D) at each stage. Map both endpoints, sort the pair, and compare to the oracle destination interval.",
+    "check": "Keep affine and restoration rounding separate. Visit all eight cells in (operator, source bit) order and retain the first inclusive-interval violation."
+  },
+  "depth_boundary": {
+    "method": "Maintain exact minimum and maximum probability numerator and the attaining word for each reachable oracle bit at each depth; shared denominator is scale^depth. For endpoints a,b and previous denominator D, update a*D+(b-a)*numerator. Route by the oracle destination and reduce to per-bit min and max, accounting for negative slope. At the first violation return its witness and the previous depth.",
+    "check": "A bit-zero maximum fails at 2*N >= D; a bit-one minimum fails at 2*N < D. Replay the witness from zero. Return null only if every depth through the cap is safe."
+  },
+  "horizon_budget": {
+    "method": "For each option compute the full work ledger, including two reverse visits and calibration. Reject over-budget or high-retention options, then rank strictly positive conservative utility by descending utility, ascending cost and ascending original index. Abstention has zero cost and utility.",
+    "check": "Check both feasibility inequalities before comparing utilities. Preserve original indices and return the selected option's exact integer utility and cost."
+  }
+}
