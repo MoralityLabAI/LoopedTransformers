@@ -1,0 +1,44 @@
+name: CATLOOP amortized valuation
+on:
+  pull_request:
+    paths:
+      - 'research/catloop/valuation.mjs'
+      - 'research/catloop/VALUATION*.md'
+      - 'research/catloop/valuation_summary.json'
+      - '.github/workflows/catloop-valuation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  valuation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: looped
+      - uses: actions/checkout@v4
+        with:
+          repository: MoralityLabAI/BPD
+          ref: 40ddac122c44e782351a624908219bce198d0f71
+          path: bpd
+          sparse-checkout: mechinterp/bpd/experiments/catloop_invariant
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node looped/research/catloop/valuation.mjs looped/research/catloop/quotient_summary.json bpd/mechinterp/bpd/experiments/catloop_invariant/direct_readout_summary.json looped/research/catloop/horizon_summary.json > "$RUNNER_TEMP/valuation.json"
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const a=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+'/valuation.json'));
+          const b=JSON.parse(fs.readFileSync('looped/research/catloop/valuation_summary.json'));
+          function compare(x,y){ if(typeof x==='number'){assert(Math.abs(x-y)<1e-8);return;} if(x===null||typeof x!=='object'){assert.equal(x,y);return;} assert.deepEqual(Object.keys(x),Object.keys(y)); for(const k of Object.keys(x))compare(x[k],y[k]); }
+          compare(a,b);
+          assert.equal(a.features.length,240); assert.equal(a.decisions.length,48);
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: catloop-valuation
+          path: ${{ runner.temp }}/valuation.json
+          retention-days: 14
