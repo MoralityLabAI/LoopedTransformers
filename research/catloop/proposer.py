@@ -87,14 +87,16 @@ def capture(*, count: int = 5, split: str = "train", max_tokens: int = 1024,
     else:
         task_factory, record_factory = make_tasks, make_record
     route = route_from_env()
-    summary = {"schema": "catloop.proposer.receipt.v1", "requested_tasks": count, "split": split, "gym_version": gym_version,
+    summary = {"schema": "catloop.proposer.receipt.v1", "requested_tasks": count, "split": split,
+               "gym_version": gym_version,
                "model_calls": 0, "accepted": 0, "status": "blocked_missing_inkling_route",
                "parsed_proposals": 0, "capture_errors": 0,
                "max_tokens_per_call": max_tokens, "max_calls": count * (1 + repairs),
                "training_ready": False}
     if route is None:
         return {"records": [], "summary": summary}
-    summary.update(model=route["model"], status="completed", endpoint_sha256=hashlib.sha256(route["base"].encode()).hexdigest())
+    summary.update(model=route["model"], status="completed",
+                   endpoint_sha256=hashlib.sha256(route["base"].encode()).hexdigest())
     handlers = [_NoRedirect()]
     if route["local"]:
         handlers.append(urllib.request.ProxyHandler({}))
