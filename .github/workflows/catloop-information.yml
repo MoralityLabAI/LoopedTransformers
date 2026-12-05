@@ -1,0 +1,54 @@
+name: CATLOOP information dose
+on:
+  pull_request:
+    paths:
+      - 'research/catloop/information.mjs'
+      - 'research/catloop/INFORMATION*.md'
+      - 'research/catloop/information_summary.json'
+      - '.github/workflows/catloop-information.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  information:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: looped
+      - uses: actions/checkout@v4
+        with:
+          repository: MoralityLabAI/BPD
+          ref: 40ddac122c44e782351a624908219bce198d0f71
+          path: bpd
+          sparse-checkout: mechinterp/bpd/experiments/catloop_invariant
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Replay information dose and optimizer diagnostics
+        run: |
+          node looped/research/catloop/information.mjs looped/research/catloop/quotient_summary.json bpd/mechinterp/bpd/experiments/catloop_invariant/direct_readout_summary.json > "$RUNNER_TEMP/information.json"
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const a=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+'/information.json'));
+          const b=JSON.parse(fs.readFileSync('looped/research/catloop/information_summary.json'));
+          assert.deepEqual(a.cfg,b.cfg);
+          assert.equal(a.results.length,120);
+          assert.deepEqual(a.paired,b.paired);
+          assert.deepEqual(a.clusters,b.clusters);
+          assert(Object.values(a.gradientErrors).every(x=>x<1e-7));
+          for(let i=0;i<a.results.length;i++){
+            const x=a.results[i],y=b.results[i];
+            for(const k of ['seed','arm','labels','auxLabels','tokens']) assert.equal(x[k],y[k]);
+            for(let j=0;j<x.stages.length;j++) for(const s of ['ordinary','long']) assert.deepEqual(x.stages[j][s].outcomes,y.stages[j][s].outcomes);
+            for(let j=0;j<x.alignment.length;j++) for(const k of Object.keys(x.alignment[j])) assert(Math.abs(x.alignment[j][k]-y.alignment[j][k])<1e-9);
+          }
+          for(let i=0;i<a.targetReceipts.length;i++) for(let j=0;j<a.targetReceipts[i].information.length;j++) assert.deepEqual(a.targetReceipts[i].information[j].counts,b.targetReceipts[i].information[j].counts);
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: catloop-information
+          path: ${{ runner.temp }}/information.json
+          retention-days: 14

@@ -1,0 +1,40 @@
+name: CATLOOP all-depth invariants
+on:
+  pull_request:
+    paths:
+      - 'research/catloop/invariant.mjs'
+      - 'research/catloop/INVARIANT.md'
+      - 'research/catloop/invariant_summary.json'
+      - '.github/workflows/catloop-invariant.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  invariant:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Replay all-depth certificate premises and training
+        run: |
+          node research/catloop/invariant.mjs > "$RUNNER_TEMP/invariant.json"
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const a=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+'/invariant.json'));
+          const b=JSON.parse(fs.readFileSync('research/catloop/invariant_summary.json'));
+          assert.deepEqual(a.config,b.config);
+          assert.equal(a.integerRestoreMonotonicityGrid,1000001);
+          assert.deepEqual(a.quotient,b.quotient);
+          for(let i=0;i<a.results.length;i++){
+            for(const k of ['seed','arm','counts','table','endpoints','initialCertificate','signCertificate','marginCertificate','randomOutcomes','stressOutcomes']) assert.deepEqual(a.results[i][k],b.results[i][k]);
+          }
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: catloop-invariant
+          path: ${{ runner.temp }}/invariant.json
+          retention-days: 14

@@ -1,0 +1,55 @@
+name: CATLOOP tail gym
+on:
+  pull_request:
+    paths:
+      - 'research/catloop/tail_gym.py'
+      - 'research/catloop/proposer.py'
+      - 'research/catloop/tests/test_tail_gym.py'
+      - 'research/catloop/TAIL_GYM.md'
+      - '.github/workflows/catloop-tail-gym.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  gym:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - run: python -m pip install numpy pytest ruff
+      - name: Exact verifier and public fixtures
+        run: |
+          ruff check research/catloop/tail_gym.py research/catloop/tests/test_tail_gym.py research/catloop/proposer.py
+          python -m pytest research/catloop/tests/test_tail_gym.py research/catloop/tests/test_proposer.py -q
+          python -m research.catloop.tail_gym fixture --per-family 64 --out "$RUNNER_TEMP/tail"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          r = json.loads((Path(os.environ['RUNNER_TEMP']) / 'tail/summary.json').read_text())
+          assert r['fixture_roots'] == r['accepted'] == 1152
+          assert r['records'] == 3456 and r['rejected'] == 2304
+          assert r['counts_by_split'] == {'train': 384, 'dev': 384, 'test': 384}
+          assert not r['training_ready']
+          PY
+      - name: Verify missing route is blocked
+        run: |
+          unset TINKER_API_KEY INKY_BASE_URL INKY_MODEL INKY_API_KEY
+          status=0
+          python -m research.catloop.proposer --gym tail --count 2 --out "$RUNNER_TEMP/tail-blocked" || status=$?
+          test "$status" = 2
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          r = json.loads((Path(os.environ['RUNNER_TEMP']) / 'tail-blocked/summary.json').read_text())
+          assert r['model_calls'] == 0 and r['status'] == 'blocked_missing_inkling_route'
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: catloop-tail-gym-receipts
+          path: |
+            ${{ runner.temp }}/tail
+            ${{ runner.temp }}/tail-blocked
+          retention-days: 14

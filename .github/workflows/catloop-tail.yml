@@ -1,0 +1,35 @@
+name: CATLOOP finite relevance tail
+on:
+  pull_request:
+    paths:
+      - 'research/catloop/tail.mjs'
+      - 'research/catloop/TAIL*.md'
+      - 'research/catloop/tail_summary.json'
+      - '.github/workflows/catloop-tail.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tail:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node research/catloop/tail.mjs > "$RUNNER_TEMP/tail.json"
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const a=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+'/tail.json'));
+          const b=JSON.parse(fs.readFileSync('research/catloop/tail_summary.json'));
+          function compare(x,y){if(typeof x==='number'){assert(Math.abs(x-y)<1e-8);return;}if(x===null||typeof x!=='object'){assert.equal(x,y);return;}assert.deepEqual(Object.keys(x),Object.keys(y));for(const k of Object.keys(x))compare(x[k],y[k]);}
+          compare(a,b); assert.equal(a.results.length,64);
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: catloop-tail
+          path: ${{ runner.temp }}/tail.json
+          retention-days: 14
