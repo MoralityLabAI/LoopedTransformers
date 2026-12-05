@@ -40,3 +40,14 @@ python -m experiments.slt_bpd03.run train \
 ```
 
 The `audit` phase also accepts `--credit` and `--training` to recheck provider-ledger outcomes, split membership, and effective training budgets from saved receipts. Preserve each output directory. A failed launch gets a fresh journal. Training uses waves of up to two concurrent arms and closes each wave’s session after its checkpoints are saved. After a trainer timeout or interrupted output stream, `train --resume-training <prior-run>` reuses only arms with a complete optimizer ledger and matching save receipts. Failed arms start from the same base and seed with the recorded control weights. Repeat `--resume-training` to supply multiple saved journals. A recorded rate or billing stop blocks this recovery path. The live registration records the exact settings and source digests used, including changes made during instrument qualification. Public fixture seeds belong in offline GDK runs. Use fresh private roots for model experiments.
+
+### Replay the archived evaluation without Tinker
+
+```sh
+python -m experiments.slt_bpd03.readout_audit --receipts "$SLT_PRIVATE/training-final" \
+  --out "$SLT_PRIVATE/readout-audit-local.json"
+```
+
+This standard-library command uses the first seed's evaluation export, run journal, training receipt, summary, and FSI-01 input and output. It checks the registered runner hashes, loaded checkpoint identities, journal/export parity, paired denominators, and saved metrics. Its output keeps per-root completion lengths and classifications, without copying response text. Store the report outside Git. The `dev` and `retention` results each have separate reports for both efforts.
+
+The audit tracks provider termination and visible answer validity separately. A cap hit requires both `length` and the recorded cap. An under-cap stop is an observed provider termination. The answer classification uses the saved last text segment, the task-family output contract, and the archived verifier bit. The archive omits token IDs and other generated segments, so it cannot resolve the internal reason for stopping or replay token-level decoding. The audit needs no root-generation bundle, Lean invocation, model client, or credentials.
