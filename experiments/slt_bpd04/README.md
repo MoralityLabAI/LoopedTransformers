@@ -109,3 +109,7 @@ gradient scaling, finite rollback and lens supervision. Use complete
 native model generation and verified task/retention gates before
 optimizing lengths. Old TRN08 atlas is unqualified; use raw/reversible
 lenses only after separate qualification. No NDIF. No paid fallback.
+
+## Completed pilot and local utility binding
+
+[RESULTS.md](RESULTS.md) records the CI run and independent audit. The guard reduces collapse but fails held-out retention, and the primary credit comparison remains negative. The additive native_utility.py interface implements a single shared dense LoRA, an actual invocation-cotangent smoke check, immutable bounded full-vocabulary reference banks, streamed root-balanced native gradients and finite rollback trials. Bind a real model's full-prefix logits and free-generation verifier. It requires separate native backward qualification, same-checkpoint reference identity and explicit calibration thresholds. The model loader, packed-kernel parity, semantic lens qualification and actual GPU run are still owner-side requirements. No task selection or commit from evaluation; utility_trials always rolls back. The integration tests use a small differentiable recurrent module only.
