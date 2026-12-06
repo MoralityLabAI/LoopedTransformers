@@ -59,7 +59,7 @@ class NativeTrainerContract(unittest.TestCase):
                     torch.manual_seed(131)
                     cfg = tactic_lm.PRESETS[preset]
                     model = tactic_lm.TacticLM(cfg)
-                    self.assertTrue(1_400_000 <= tactic_lm.count_parameters(model) <= 1_600_000)
+                    self.assertTrue(1_400_000 <= tactic_lm.count_parameters(model)["total"] <= 1_600_000)
                     opt = torch.optim.AdamW(model.parameters(), lr=.0005)
                     if cfg.arch == "trm":
                         loss, _, _ = model.act_step(None, batch, np.random.default_rng(131))
