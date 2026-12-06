@@ -147,6 +147,7 @@ def gradient_path_smoke(forward,adapter,row,*,minimum_visits=2):
     handle=adapter.register_forward_hook(hook)
     try:
         loss=_ce(forward,row)
+        if not loss.requires_grad:raise ValueError("detached native terminal loss")
         if len(outputs)<minimum_visits or len({id(v) for v in outputs})!=len(outputs):raise ValueError("native invocation roster")
         p=adapter.leaves();g=torch.autograd.grad(loss,(*p,*outputs),allow_unused=True)
         if any(v is None or not torch.isfinite(v).all() for v in g[len(p):]):raise ValueError("missing native downstream cotangent")
@@ -191,6 +192,7 @@ def utility_trials(forward,adapter,*,identity,task_rows,retention_train,auxiliar
     report={"scope":"local finite parameter trials; no committed update","identity":identity,"task_grad_norm":norm(gt),
         "retention_grad_norm":norm(gr),"anchor_norm":norm(anchor),"task_loss":task,"retention_kl":kl,"baseline":initial,
         "radius":radius,"beta":beta,"limits":dict(limits),"arms":{}}
+    report["arms"]["task_only"]=probe_updates(params,gt,radius,judge,admit,commit=False)
     report["arms"]["task_retention"]=probe_updates(params,anchor,radius,judge,admit,commit=False)
     roster=None
     for name,(rows,loss_at) in auxiliaries.items():
@@ -203,5 +205,16 @@ def utility_trials(forward,adapter,*,identity,task_rows,retention_train,auxiliar
             direction,mix=mix_credit(anchor,ga,gamma=gamma,cap=coefficient_cap)
             k=f"{name}/{gamma}"
             record=probe_updates(params,direction,radius,judge,admit,commit=False) if mix["status"]!="unsupported" else None
-            report["arms"][k]={"gradient_budget":mix,"task_dot":dot(gt,ga),"aux_loss":value,"finite_trials":record}
+            comparisons=[]
+            if record is not None:
+                control={t["scale"]:t for t in report["arms"]["task_retention"]["trials"]}
+                for t in record["trials"]:
+                    if t["scale"] in control:
+                        c=control[t["scale"]]
+                        comparisons.append({"scale":t["scale"],"both_admitted":bool(t["admitted"] and c["admitted"]),
+                            "calibration_task_nll_gain":c["metrics"]["task_nll"]-t["metrics"]["task_nll"],
+                            "calibration_retention_accuracy_difference":t["metrics"]["free"]["accuracy"]-c["metrics"]["free"]["accuracy"],
+                            "delivered_norm_difference":t["delivered_norm"]-c["delivered_norm"]})
+            report["arms"][k]={"gradient_budget":mix,"task_dot":dot(gt,ga),"aux_loss":value,"finite_trials":record,
+                "matched_radius_comparisons":comparisons,"scope":"calibration direction screen only; no selection or commit"}
     return report

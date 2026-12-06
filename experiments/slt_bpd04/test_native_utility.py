@@ -29,12 +29,13 @@ class NativeUtilityContracts(unittest.TestCase):
             auxiliaries={"forward":(train,correct),"shuffled":(train,shuffled)},calibration_tasks=cal,
             calibration_bank=rc,free_score=score,stop_ids=[10],radius=.05,limits={"mean_kl":.1,"worst_root_kl":.2,"early_stop_excess":.05,"retention_drop":0.},
             qualified_backward=True)
-        self.assertEqual(len(report["arms"]),5)
+        self.assertEqual(len(report["arms"]),6)
         self.assertTrue(all(torch.equal(p,v) for p,v in zip(a.leaves(),old)))
         for k,v in report["arms"].items():
-            if k=="task_retention":continue
+            if k in ("task_only","task_retention"):continue
             self.assertAlmostEqual(v["gradient_budget"]["achieved_ratio"],float(k.split("/")[-1]),places=6)
             self.assertEqual(len(v["finite_trials"]["trials"]),3)
+            self.assertEqual(len(v["matched_radius_comparisons"]),3)
         with self.assertRaisesRegex(ValueError,"memory cap"):capture_reference(m,a,train,identity_sha256=identity,cap_bytes=4)
         self.assertTrue(a.enabled)
     def test_detached_path_rejected(self):
