@@ -1,0 +1,67 @@
+name: LF-DFLASH-01 CPU engineering replay
+on:
+  push:
+    branches: [research/lf-dflash-01-cpu]
+    paths:
+      - 'research_gym/lf_dflash01/**'
+      - '.github/workflows/lf-dflash01.yml'
+  pull_request:
+    paths:
+      - 'research_gym/lf_dflash01/**'
+      - '.github/workflows/lf-dflash01.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Replay synthetic reference and compare every receipt
+        run: |
+          mkdir -p /tmp/lf-dflash01
+          node --max-old-space-size=256 research_gym/lf_dflash01/pilot.cjs > /tmp/lf-dflash01/replay.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          base = Path('research_gym/lf_dflash01')
+          out = Path('/tmp/lf-dflash01')
+          replay = json.loads((out / 'replay.json').read_text())
+          inputs = replay.pop('preflights')
+          assert replay == json.loads((base / 'synthetic_receipt.json').read_text())
+          assert inputs == json.loads((base / 'evalmath_pilot_inputs.json').read_text())
+          assert len(replay['records']) == 768
+          assert all(x['parity'] for x in replay['records'])
+          for i, spec in enumerate(inputs):
+              (out / f'pilot-{i}.json').write_text(json.dumps(spec))
+          PY
+      - uses: actions/checkout@v4
+        with:
+          repository: MoralityLabAI/EvalMath
+          ref: 3c9afc089d4e3ef57b876d19952a270fe44944dc
+          path: evalmath-source
+          persist-credentials: false
+      - name: Verify official preflight blocks confirmation
+        run: |
+          for i in 0 1; do
+            rc=0
+            python3 evalmath-source/skills/evalmath-mechinterp-power/scripts/preflight.py --pilot /tmp/lf-dflash01/pilot-$i.json --out /tmp/lf-dflash01/preflight-$i.json --strict || rc=$?
+            test "$rc" -eq 2
+          done
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          for p in sorted(Path('/tmp/lf-dflash01').glob('preflight-*.json')):
+              r = json.loads(p.read_text())
+              assert r['decision'] == 'REDESIGN_OR_PILOT_ONLY'
+              print(p.name, r['decision'], r['reasons'])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lf-dflash01-cpu-replay
+          path: /tmp/lf-dflash01/
+          retention-days: 7
