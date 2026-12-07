@@ -1,0 +1,52 @@
+{
+  "prompts": 32,
+  "mismatched_ids": [],
+  "baseline": {
+    "tokens": 496,
+    "decode_s": 33.070542753999995,
+    "post_first_tokens": 464,
+    "tokens_per_s": 14.03061339063985,
+    "median_prefill_s": 0.106782813,
+    "calls": 467,
+    "proposed": 0,
+    "accepted": 0,
+    "reach": [
+      0,
+      0,
+      0
+    ],
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "draft_s": 0.0,
+    "verify_call_s": 3.527671759,
+    "rollback_s": 0.0
+  },
+  "lookup": {
+    "tokens": 496,
+    "decode_s": 33.081927041,
+    "post_first_tokens": 464,
+    "tokens_per_s": 14.025785119015069,
+    "median_prefill_s": 0.103689642,
+    "calls": 452,
+    "proposed": 86,
+    "accepted": 44,
+    "reach": [
+      30,
+      20,
+      13
+    ],
+    "hits": [
+      21,
+      13,
+      10
+    ],
+    "draft_s": 0.001678292,
+    "verify_call_s": 6.215479503000001,
+    "rollback_s": 0.003907300000000001
+  },
+  "aggregate_speedup": 0.9996558759413895,
+  "note": "Single paired sweep, alternating order. Throughput counts tokens after the first, which is returned by prefill. Decode includes host argmax synchronization. Individual call timings can exclude asynchronous GPU work. Speculative path materializes the final token; greedy does not."
+}
