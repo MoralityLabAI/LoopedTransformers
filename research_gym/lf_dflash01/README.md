@@ -1,7 +1,9 @@
 # LF-DFLASH-01 — loop-conditioned block drafting
 
-Status: exposed engineering fixture complete; native experiment NOT run. No
-confirmation data were generated or scored. No GPU/API/model downloads.
+The exposed engineering fixture is complete. The native GSF-10 development
+pilot completed Stage 0–2, and Baby Goblin Direct A stopped at its Stage 0
+resource gate. No confirmation data were generated or scored. See
+[native results and receipts](NATIVE_RESULTS.md).
 
 ## Reproduce
 
