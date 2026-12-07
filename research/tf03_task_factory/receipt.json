@@ -1,0 +1,987 @@
+{
+  "evidence": "synthetic CPU development student; no native LM/RL",
+  "exact_oracle_crosschecks": 10240,
+  "mean_accuracy": {
+    "factory": "555/752",
+    "uniform": "557/752",
+    "uniform_sham": "567/752"
+  },
+  "model_api_calls": 0,
+  "proposed_worlds": 64,
+  "qualified_worlds": 47,
+  "rejected": [
+    {
+      "pool_positive": 89,
+      "readout_positive": 59,
+      "world": [
+        4,
+        0,
+        0,
+        1,
+        2,
+        1
+      ]
+    },
+    {
+      "pool_positive": 93,
+      "readout_positive": 63,
+      "world": [
+        4,
+        0,
+        0,
+        0,
+        2,
+        2
+      ]
+    },
+    {
+      "pool_positive": 85,
+      "readout_positive": 58,
+      "world": [
+        4,
+        1,
+        0,
+        0,
+        3,
+        2
+      ]
+    },
+    {
+      "pool_positive": 79,
+      "readout_positive": 57,
+      "world": [
+        2,
+        0,
+        0,
+        0,
+        2,
+        1
+      ]
+    },
+    {
+      "pool_positive": 88,
+      "readout_positive": 58,
+      "world": [
+        4,
+        1,
+        0,
+        0,
+        3,
+        1
+      ]
+    },
+    {
+      "pool_positive": 95,
+      "readout_positive": 63,
+      "world": [
+        4,
+        1,
+        0,
+        0,
+        2,
+        1
+      ]
+    },
+    {
+      "pool_positive": 91,
+      "readout_positive": 60,
+      "world": [
+        4,
+        1,
+        1,
+        0,
+        2,
+        1
+      ]
+    },
+    {
+      "pool_positive": 91,
+      "readout_positive": 58,
+      "world": [
+        4,
+        1,
+        0,
+        1,
+        2,
+        1
+      ]
+    },
+    {
+      "pool_positive": 94,
+      "readout_positive": 64,
+      "world": [
+        4,
+        1,
+        0,
+        0,
+        2,
+        2
+      ]
+    },
+    {
+      "pool_positive": 2,
+      "readout_positive": 4,
+      "world": [
+        2,
+        0,
+        1,
+        1,
+        3,
+        1
+      ]
+    },
+    {
+      "pool_positive": 12,
+      "readout_positive": 7,
+      "world": [
+        2,
+        0,
+        1,
+        0,
+        3,
+        2
+      ]
+    },
+    {
+      "pool_positive": 91,
+      "readout_positive": 55,
+      "world": [
+        4,
+        0,
+        0,
+        0,
+        3,
+        1
+      ]
+    },
+    {
+      "pool_positive": 84,
+      "readout_positive": 57,
+      "world": [
+        4,
+        1,
+        1,
+        1,
+        2,
+        1
+      ]
+    },
+    {
+      "pool_positive": 8,
+      "readout_positive": 7,
+      "world": [
+        2,
+        0,
+        1,
+        0,
+        3,
+        1
+      ]
+    },
+    {
+      "pool_positive": 93,
+      "readout_positive": 58,
+      "world": [
+        4,
+        1,
+        1,
+        0,
+        2,
+        2
+      ]
+    },
+    {
+      "pool_positive": 87,
+      "readout_positive": 59,
+      "world": [
+        3,
+        0,
+        0,
+        0,
+        2,
+        2
+      ]
+    },
+    {
+      "pool_positive": 15,
+      "readout_positive": 4,
+      "world": [
+        2,
+        1,
+        1,
+        1,
+        3,
+        2
+      ]
+    }
+  ],
+  "schema": "TF-03/v1",
+  "screen_correct_count_histogram": {
+    "1": 23,
+    "2": 601,
+    "3": 1023,
+    "4": 2865
+  },
+  "screen_proxy_calls": 18048,
+  "source_sha256": {
+    "research/tf03_task_factory/pilot.py": "35111652d2eb9e0e569d6ce9cf8b0ba190debff66aec5350fad30b9928c1f7c8",
+    "tests/test_tf03_task_factory.py": "9abe29cf4830c28a27c977b349cb3f3f8f759c11d1bab70d980a49f620ec5075"
+  },
+  "start_states_per_world": 720,
+  "updates_per_arm_per_world": 128,
+  "world_parameter_space": 96,
+  "world_rows": [
+    {
+      "factory": 10,
+      "factory_overlap_uniform": 7,
+      "n_test": 16,
+      "train_each": 16,
+      "uniform": 12,
+      "uniform_sham": 12,
+      "world": [
+        3,
+        1,
+        0,
+        0,
+        3,
+        2
+      ]
+    },
+    {
+      "factory": 13,
+      "factory_overlap_uniform": 13,
+      "n_test": 16,
+      "train_each": 16,
+      "uniform": 8,
+      "uniform_sham": 16,
+      "world": [
+        2,
+        1,
+        0,
+        1,
+        2,
+        2
+      ]
+    },
+    {
+      "factory": 12,
+      "factory_overlap_uniform": 9,
+      "n_test": 16,
+      "train_each": 16,
+      "uniform": 12,
+      "uniform_sham": 14,
+      "world": [
+        3,
+        0,
+        0,
+        1,
+        3,
+        2
+      ]
+    },
+    {
+      "factory": 12,
+      "factory_overlap_uniform": 14,
+      "n_test": 16,
+      "train_each": 16,
+      "uniform": 13,
+      "uniform_sham": 10,
+      "world": [
+        3,
+        1,
+        1,
+        0,
+        3,
+        2
+      ]
+    },
+    {
+      "factory": 7,
+      "factory_overlap_uniform": 12,
+      "n_test": 16,
+      "train_each": 16,
+      "uniform": 10,
+      "uniform_sham": 10,
+      "world": [
+        4,
+        1,
+        1,
+        1,
+        3,
+        1
+      ]
+    },
+    {
+      "factory": 13,
+      "factory_overlap_uniform": 13,
+      "n_test": 16,
+      "train_each": 16,
+      "uniform": 13,
+      "uniform_sham": 9,
+      "world": [
+        3,
+        1,
+        0,
+        0,
+        3,
+        1
+      ]
+    },
+    {
+      "factory": 13,
+      "factory_overlap_uniform": 9,
+      "n_test": 16,
+      "train_each": 16,
+      "uniform": 12,
+      "uniform_sham": 12,
+      "world": [
+        4,
+        1,
+        1,
+        1,
+        2,
+        2
+      ]
+    },
+    {
+      "factory": 15,
+      "factory_overlap_uniform": 8,
+      "n_test": 16,
+      "train_each": 16,
+      "uniform": 14,
+      "uniform_sham": 15,
+      "world": [
+        3,
+        0,
+        1,
+        1,
+        2,
+        2
+      ]
+    },
+    {
+      "factory": 13,
+      "factory_overlap_uniform": 13,
+      "n_test": 16,
+      "train_each": 16,
+      "uniform": 12,
+      "uniform_sham": 10,
+      "world": [
+        3,
+        1,
+        1,
+        0,
+        3,
+        1
+      ]
+    },
+    {
+      "factory": 8,
+      "factory_overlap_uniform": 7,
+      "n_test": 16,
+      "train_each": 16,
+      "uniform": 10,
+      "uniform_sham": 13,
+      "world": [
+        4,
+        0,
+        0,
+        0,
+        3,
+        2
+      ]
+    },
+    {
+      "factory": 12,
+      "factory_overlap_uniform": 8,
+      "n_test": 16,
+      "train_each": 16,
+      "uniform": 15,
+      "uniform_sham": 15,
+      "world": [
+        3,
+        0,
+        0,
+        1,
+        3,
+        1
+      ]
+    },
+    {
+      "factory": 13,
+      "factory_overlap_uniform": 10,
+      "n_test": 16,
+      "train_each": 16,
+      "uniform": 11,
+      "uniform_sham": 10,
+      "world": [
+        2,
+        0,
+        1,
+        1,
+        2,
+        2
+      ]
+    },
+    {
+      "factory": 8,
+      "factory_overlap_uniform": 7,
+      "n_test": 16,
+      "train_each": 16,
+      "uniform": 12,
+      "uniform_sham": 9,
+      "world": [
+        3,
+        0,
+        0,
+        0,
+        3,
+        2
+      ]
+    },
+    {
+      "factory": 13,
+      "factory_overlap_uniform": 12,
+      "n_test": 16,
+      "train_each": 16,
+      "uniform": 14,
+      "uniform_sham": 13,
+      "world": [
+        2,
+        0,
+        1,
+        1,
+        2,
+        1
+      ]
+    },
+    {
+      "factory": 12,
+      "factory_overlap_uniform": 13,
+      "n_test": 16,
+      "train_each": 16,
+      "uniform": 10,
+      "uniform_sham": 15,
+      "world": [
+        2,
+        1,
+        0,
+        1,
+        3,
+        1
+      ]
+    },
+    {
+      "factory": 14,
+      "factory_overlap_uniform": 15,
+      "n_test": 16,
+      "train_each": 16,
+      "uniform": 15,
+      "uniform_sham": 13,
+      "world": [
+        2,
+        0,
+        0,
+        1,
+        2,
+        1
+      ]
+    },
+    {
+      "factory": 13,
+      "factory_overlap_uniform": 13,
+      "n_test": 16,
+      "train_each": 16,
+      "uniform": 13,
+      "uniform_sham": 14,
+      "world": [
+        2,
+        0,
+        0,
+        0,
+        3,
+        2
+      ]
+    },
+    {
+      "factory": 12,
+      "factory_overlap_uniform": 8,
+      "n_test": 16,
+      "train_each": 16,
+      "uniform": 9,
+      "uniform_sham": 12,
+      "world": [
+        3,
+        0,
+        1,
+        1,
+        3,
+        2
+      ]
+    },
+    {
+      "factory": 11,
+      "factory_overlap_uniform": 7,
+      "n_test": 16,
+      "train_each": 16,
+      "uniform": 14,
+      "uniform_sham": 14,
+      "world": [
+        4,
+        0,
+        0,
+        1,
+        3,
+        2
+      ]
+    },
+    {
+      "factory": 13,
+      "factory_overlap_uniform": 10,
+      "n_test": 16,
+      "train_each": 16,
+      "uniform": 15,
+      "uniform_sham": 15,
+      "world": [
+        3,
+        0,
+        0,
+        0,
+        3,
+        1
+      ]
+    },
+    {
+      "factory": 8,
+      "factory_overlap_uniform": 9,
+      "n_test": 16,
+      "train_each": 16,
+      "uniform": 10,
+      "uniform_sham": 13,
+      "world": [
+        3,
+        1,
+        1,
+        1,
+        2,
+        1
+      ]
+    },
+    {
+      "factory": 9,
+      "factory_overlap_uniform": 14,
+      "n_test": 16,
+      "train_each": 16,
+      "uniform": 13,
+      "uniform_sham": 8,
+      "world": [
+        3,
+        0,
+        1,
+        0,
+        2,
+        2
+      ]
+    },
+    {
+      "factory": 16,
+      "factory_overlap_uniform": 13,
+      "n_test": 16,
+      "train_each": 16,
+      "uniform": 16,
+      "uniform_sham": 14,
+      "world": [
+        2,
+        0,
+        0,
+        1,
+        3,
+        1
+      ]
+    },
+    {
+      "factory": 12,
+      "factory_overlap_uniform": 10,
+      "n_test": 16,
+      "train_each": 16,
+      "uniform": 10,
+      "uniform_sham": 15,
+      "world": [
+        4,
+        0,
+        0,
+        1,
+        3,
+        1
+      ]
+    },
+    {
+      "factory": 8,
+      "factory_overlap_uniform": 8,
+      "n_test": 16,
+      "train_each": 16,
+      "uniform": 9,
+      "uniform_sham": 7,
+      "world": [
+        4,
+        0,
+        1,
+        1,
+        3,
+        1
+      ]
+    },
+    {
+      "factory": 10,
+      "factory_overlap_uniform": 12,
+      "n_test": 16,
+      "train_each": 16,
+      "uniform": 10,
+      "uniform_sham": 13,
+      "world": [
+        3,
+        1,
+        0,
+        1,
+        2,
+        2
+      ]
+    },
+    {
+      "factory": 12,
+      "factory_overlap_uniform": 10,
+      "n_test": 16,
+      "train_each": 16,
+      "uniform": 8,
+      "uniform_sham": 8,
+      "world": [
+        3,
+        1,
+        1,
+        1,
+        2,
+        2
+      ]
+    },
+    {
+      "factory": 13,
+      "factory_overlap_uniform": 9,
+      "n_test": 16,
+      "train_each": 16,
+      "uniform": 14,
+      "uniform_sham": 14,
+      "world": [
+        3,
+        0,
+        0,
+        1,
+        2,
+        2
+      ]
+    },
+    {
+      "factory": 14,
+      "factory_overlap_uniform": 10,
+      "n_test": 16,
+      "train_each": 16,
+      "uniform": 10,
+      "uniform_sham": 12,
+      "world": [
+        4,
+        1,
+        1,
+        0,
+        3,
+        1
+      ]
+    },
+    {
+      "factory": 7,
+      "factory_overlap_uniform": 7,
+      "n_test": 16,
+      "train_each": 16,
+      "uniform": 10,
+      "uniform_sham": 9,
+      "world": [
+        4,
+        1,
+        0,
+        1,
+        3,
+        2
+      ]
+    },
+    {
+      "factory": 13,
+      "factory_overlap_uniform": 15,
+      "n_test": 16,
+      "train_each": 16,
+      "uniform": 15,
+      "uniform_sham": 15,
+      "world": [
+        2,
+        1,
+        0,
+        1,
+        2,
+        1
+      ]
+    },
+    {
+      "factory": 15,
+      "factory_overlap_uniform": 9,
+      "n_test": 16,
+      "train_each": 16,
+      "uniform": 7,
+      "uniform_sham": 10,
+      "world": [
+        4,
+        0,
+        1,
+        0,
+        3,
+        1
+      ]
+    },
+    {
+      "factory": 13,
+      "factory_overlap_uniform": 10,
+      "n_test": 16,
+      "train_each": 16,
+      "uniform": 14,
+      "uniform_sham": 15,
+      "world": [
+        3,
+        0,
+        1,
+        0,
+        3,
+        1
+      ]
+    },
+    {
+      "factory": 14,
+      "factory_overlap_uniform": 12,
+      "n_test": 16,
+      "train_each": 16,
+      "uniform": 14,
+      "uniform_sham": 13,
+      "world": [
+        2,
+        1,
+        1,
+        0,
+        2,
+        1
+      ]
+    },
+    {
+      "factory": 11,
+      "factory_overlap_uniform": 7,
+      "n_test": 16,
+      "train_each": 16,
+      "uniform": 12,
+      "uniform_sham": 11,
+      "world": [
+        3,
+        0,
+        1,
+        0,
+        3,
+        2
+      ]
+    },
+    {
+      "factory": 10,
+      "factory_overlap_uniform": 10,
+      "n_test": 16,
+      "train_each": 16,
+      "uniform": 10,
+      "uniform_sham": 10,
+      "world": [
+        2,
+        0,
+        1,
+        0,
+        2,
+        2
+      ]
+    },
+    {
+      "factory": 11,
+      "factory_overlap_uniform": 5,
+      "n_test": 16,
+      "train_each": 16,
+      "uniform": 14,
+      "uniform_sham": 13,
+      "world": [
+        4,
+        0,
+        1,
+        1,
+        3,
+        2
+      ]
+    },
+    {
+      "factory": 15,
+      "factory_overlap_uniform": 14,
+      "n_test": 16,
+      "train_each": 16,
+      "uniform": 14,
+      "uniform_sham": 9,
+      "world": [
+        2,
+        1,
+        0,
+        1,
+        3,
+        2
+      ]
+    },
+    {
+      "factory": 14,
+      "factory_overlap_uniform": 9,
+      "n_test": 16,
+      "train_each": 16,
+      "uniform": 8,
+      "uniform_sham": 12,
+      "world": [
+        4,
+        0,
+        1,
+        1,
+        2,
+        1
+      ]
+    },
+    {
+      "factory": 13,
+      "factory_overlap_uniform": 10,
+      "n_test": 16,
+      "train_each": 16,
+      "uniform": 13,
+      "uniform_sham": 8,
+      "world": [
+        2,
+        1,
+        1,
+        0,
+        3,
+        1
+      ]
+    },
+    {
+      "factory": 15,
+      "factory_overlap_uniform": 7,
+      "n_test": 16,
+      "train_each": 16,
+      "uniform": 14,
+      "uniform_sham": 14,
+      "world": [
+        2,
+        1,
+        1,
+        0,
+        2,
+        2
+      ]
+    },
+    {
+      "factory": 9,
+      "factory_overlap_uniform": 12,
+      "n_test": 16,
+      "train_each": 16,
+      "uniform": 11,
+      "uniform_sham": 13,
+      "world": [
+        3,
+        1,
+        1,
+        1,
+        3,
+        1
+      ]
+    },
+    {
+      "factory": 8,
+      "factory_overlap_uniform": 9,
+      "n_test": 16,
+      "train_each": 16,
+      "uniform": 9,
+      "uniform_sham": 10,
+      "world": [
+        3,
+        1,
+        1,
+        0,
+        2,
+        2
+      ]
+    },
+    {
+      "factory": 14,
+      "factory_overlap_uniform": 12,
+      "n_test": 16,
+      "train_each": 16,
+      "uniform": 14,
+      "uniform_sham": 13,
+      "world": [
+        3,
+        0,
+        0,
+        1,
+        2,
+        1
+      ]
+    },
+    {
+      "factory": 13,
+      "factory_overlap_uniform": 12,
+      "n_test": 16,
+      "train_each": 16,
+      "uniform": 13,
+      "uniform_sham": 14,
+      "world": [
+        3,
+        0,
+        1,
+        0,
+        2,
+        1
+      ]
+    },
+    {
+      "factory": 13,
+      "factory_overlap_uniform": 11,
+      "n_test": 16,
+      "train_each": 16,
+      "uniform": 11,
+      "uniform_sham": 14,
+      "world": [
+        2,
+        1,
+        0,
+        0,
+        2,
+        1
+      ]
+    },
+    {
+      "factory": 8,
+      "factory_overlap_uniform": 6,
+      "n_test": 16,
+      "train_each": 16,
+      "uniform": 10,
+      "uniform_sham": 9,
+      "world": [
+        3,
+        1,
+        0,
+        1,
+        3,
+        2
+      ]
+    }
+  ]
+}
