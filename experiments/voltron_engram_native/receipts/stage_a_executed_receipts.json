@@ -1,0 +1,110 @@
+{
+  "schema": "voltron-native-01/stage-a-parsed-step-logs",
+  "runs": {
+    "win_native_matrix": {
+      "step_id": "409",
+      "events": [
+        "=== Testing config: bf16_cpu_mmap ===",
+        "loaded in 11.499s, VRAM used=3905.62 MB",
+        "128_cold: prefill=46.25 tok/s, decode=7.94 tok/s, ngram_embed=2.1271s/1.6508s",
+        "ctx=128: prefill=1314.57 tok/s, decode=9.88 tok/s, peak_vram=3929.02 MB",
+        "ctx=4096: prefill=4431.74 tok/s, decode=8.45 tok/s, peak_vram=6678.21 MB",
+        "ctx=16384: ERROR OutOfMemoryError: CUDA out of memory. Tried to allocate 16.00 GiB. GPU 0 has a total capacity of 15.92 GiB of which 8.02 GiB is free. Of the allocated memory 6.06 GiB is allocated by PyTorch, and 499.94 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+        "=== Testing config: bf16_backbone_only ===",
+        "loaded in 8.988s, VRAM used=3913.88 MB",
+        "128_cold: prefill=1544.91 tok/s, decode=16.85 tok/s, ngram_embed=0s/0s",
+        "ctx=128: prefill=1938.5 tok/s, decode=12.91 tok/s, peak_vram=3926.52 MB",
+        "ctx=4096: prefill=7051.51 tok/s, decode=9.86 tok/s, peak_vram=6598.21 MB",
+        "ctx=16384: ERROR OutOfMemoryError: CUDA out of memory. Tried to allocate 16.00 GiB. GPU 0 has a total capacity of 15.92 GiB of which 8.05 GiB is free. Of the allocated memory 6.06 GiB is allocated by PyTorch, and 463.94 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+        "=== Testing config: bf16_int8_mem_cpu ===",
+        "loaded in 58.422s, VRAM used=3913.88 MB",
+        "128_cold: prefill=302.94 tok/s, decode=7.31 tok/s, ngram_embed=0.0952s/0.8624s",
+        "ctx=128: prefill=798.41 tok/s, decode=8.04 tok/s, peak_vram=3929.02 MB",
+        "ctx=4096: prefill=6759.04 tok/s, decode=6.37 tok/s, peak_vram=6678.21 MB",
+        "ctx=16384: ERROR OutOfMemoryError: CUDA out of memory. Tried to allocate 16.00 GiB. GPU 0 has a total capacity of 15.92 GiB of which 8.05 GiB is free. Of the allocated memory 6.06 GiB is allocated by PyTorch, and 463.94 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+        "=== Testing config: bf16_int8_mem_cuda ===",
+        "loaded in 28.88s, VRAM used=6863.92 MB",
+        "128_cold: prefill=411.9 tok/s, decode=7.83 tok/s, ngram_embed=0.0819s/0.7108s",
+        "ctx=128: prefill=562.3 tok/s, decode=7.55 tok/s, peak_vram=6879.06 MB",
+        "ctx=4096: prefill=7767.38 tok/s, decode=6.94 tok/s, peak_vram=9628.25 MB",
+        "ctx=16384: ERROR OutOfMemoryError: CUDA out of memory. Tried to allocate 16.00 GiB. GPU 0 has a total capacity of 15.92 GiB of which 5.13 GiB is free. Of the allocated memory 8.94 GiB is allocated by PyTorch, and 507.90 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+        "=== Testing config: bnb_nf4_cpu_mmap ===",
+        "loaded in 36.621s, VRAM used=1846.88 MB",
+        "128_cold: prefill=4.0 tok/s, decode=2.54 tok/s, ngram_embed=31.7207s/7.8963s",
+        "ctx=128: prefill=584.64 tok/s, decode=6.7 tok/s, peak_vram=1889.24 MB",
+        "ctx=4096: prefill=4512.94 tok/s, decode=6.61 tok/s, peak_vram=4611.21 MB",
+        "ctx=16384: ERROR OutOfMemoryError: CUDA out of memory. Tried to allocate 16.00 GiB. GPU 0 has a total capacity of 15.92 GiB of which 10.01 GiB is free. Of the allocated memory 4.04 GiB is allocated by PyTorch, and 528.94 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+        "=== Testing config: bnb_int8_cpu_mmap ===",
+        "loaded in 9.763s, VRAM used=2522.75 MB",
+        "128_cold: prefill=156.99 tok/s, decode=2.7 tok/s, ngram_embed=0.0489s/0.8176s",
+        "ctx=128: prefill=217.42 tok/s, decode=2.25 tok/s, peak_vram=2541.63 MB",
+        "ctx=4096: prefill=4146.73 tok/s, decode=2.83 tok/s, peak_vram=5289.1 MB",
+        "ctx=16384: ERROR OutOfMemoryError: CUDA out of memory. Tried to allocate 16.00 GiB. GPU 0 has a total capacity of 15.92 GiB of which 9.47 GiB is free. Of the allocated memory 4.70 GiB is allocated by PyTorch, and 394.06 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+        "Saved Stage A report to \\\\wsl.localhost\\Ubuntu-24.04\\home\\tester\\voltron-native-01\\repos\\LoopedTransformers\\experiments\\voltron_engram_native\\receipts\\stage_a_win_native.json"
+      ]
+    },
+    "win_cuda_tables": {
+      "step_id": "518",
+      "events": [
+        "=== Testing config: bf16_cuda_tables ===",
+        "loaded in 24.591s, VRAM used=9694.6 MB",
+        "128_cold: prefill=155.55 tok/s, decode=15.14 tok/s, ngram_embed=0.0838s/0.3546s",
+        "ctx=128: prefill=1751.52 tok/s, decode=17.13 tok/s, peak_vram=9718.0 MB",
+        "ctx=4096: prefill=8823.96 tok/s, decode=10.4 tok/s, peak_vram=12467.18 MB",
+        "Saved Stage A report to \\\\wsl.localhost\\Ubuntu-24.04\\home\\tester\\voltron-native-01\\repos\\LoopedTransformers\\experiments\\voltron_engram_native\\receipts\\stage_a_win_cuda_tables.json"
+      ]
+    },
+    "win_chunked_ctx": {
+      "step_id": "530",
+      "events": [
+        "=== Testing config: bf16_cpu_mmap ===",
+        "loaded in 17.164s, VRAM used=3905.62 MB",
+        "128_cold: prefill=44.81 tok/s, decode=0.96 tok/s, ngram_embed=1.8603s/27.7956s",
+        "ctx=4096: prefill=2470.74 tok/s, decode=6.06 tok/s, peak_vram=6678.21 MB",
+        "ctx=16384: prefill=1813.77 tok/s, decode=4.64 tok/s, peak_vram=6678.3 MB",
+        "ctx=32768: prefill=1459.7 tok/s, decode=4.68 tok/s, peak_vram=6678.43 MB",
+        "ctx=65536: prefill=4414.81 tok/s, decode=8.58 tok/s, peak_vram=6678.68 MB",
+        "Saved Stage A report to \\\\wsl.localhost\\Ubuntu-24.04\\home\\tester\\voltron-native-01\\repos\\LoopedTransformers\\experiments\\voltron_engram_native\\receipts\\stage_a_win_chunked_ctx.json"
+      ]
+    },
+    "wsl_triton_segfault": {
+      "step_id": "586",
+      "events": [
+        "=== Testing config: bf16_cpu_mmap ===",
+        "loaded in 44.803s, VRAM used=3905.62 MB",
+        "/mnt/c/Users/patri/.gemini/antigravity/brain/fbd021d2-8326-429c-b77c-00b6eb00e3a0/scratch/stage_a_wsl.sh: line 16: 15094 Segmentation fault      (core dumped) \"$PY\" -u \"$REPO/stage_a_profile.py\" --model-dir \"$MODEL\" --configs bf16_cpu_mmap bf16_backbone_only bf16_int8_mem_cuda bf16_cuda_tables --contexts 128 4096 --out \"$REPO/receipts/stage_a_wsl_triton.json\""
+      ]
+    },
+    "wsl_pytorch_conv_fallback": {
+      "step_id": "666",
+      "events": [
+        "=== Testing config: bf16_cpu_mmap ===",
+        "loaded in 32.069s, VRAM used=3905.62 MB",
+        "128_cold: prefill=28.27 tok/s, decode=8.26 tok/s, ngram_embed=3.9109s/2.4224s",
+        "ctx=128: prefill=1584.81 tok/s, decode=24.45 tok/s, peak_vram=3951.86 MB",
+        "ctx=4096: prefill=5203.05 tok/s, decode=24.77 tok/s, peak_vram=4386.05 MB",
+        "=== Testing config: bf16_backbone_only ===",
+        "loaded in 30.056s, VRAM used=3937.66 MB",
+        "128_cold: prefill=688.24 tok/s, decode=37.55 tok/s, ngram_embed=0s/0s",
+        "ctx=128: prefill=3203.44 tok/s, decode=34.8 tok/s, peak_vram=3948.74 MB",
+        "ctx=4096: prefill=11105.39 tok/s, decode=41.62 tok/s, peak_vram=4290.05 MB",
+        "=== Testing config: bf16_int8_mem_cuda ===",
+        "loaded in 71.152s, VRAM used=6887.7 MB",
+        "128_cold: prefill=243.76 tok/s, decode=27.79 tok/s, ngram_embed=0.3054s/0.2134s",
+        "ctx=128: prefill=2656.3 tok/s, decode=28.3 tok/s, peak_vram=6901.7 MB",
+        "ctx=4096: prefill=13838.59 tok/s, decode=26.69 tok/s, peak_vram=7336.09 MB",
+        "=== Testing config: bf16_cuda_tables ===",
+        "loaded in 98.531s, VRAM used=9726.63 MB",
+        "128_cold: prefill=2745.5 tok/s, decode=27.59 tok/s, ngram_embed=0.007s/0.2013s",
+        "ctx=128: prefill=2917.39 tok/s, decode=27.76 tok/s, peak_vram=9740.71 MB",
+        "ctx=4096: prefill=14369.22 tok/s, decode=27.2 tok/s, peak_vram=10175.02 MB",
+        "Saved Stage A report to /home/tester/voltron-native-01/repos/LoopedTransformers/experiments/voltron_engram_native/receipts/stage_a_wsl_fallback.json",
+        "=== Testing config: bf16_cpu_mmap_official_startup ===",
+        "loaded in 44.497s, VRAM used=3905.62 MB",
+        "128_cold: prefill=27.69 tok/s, decode=8.93 tok/s, ngram_embed=3.9898s/2.2394s",
+        "ctx=128: prefill=1659.04 tok/s, decode=26.53 tok/s, peak_vram=3951.86 MB",
+        "Saved Stage A report to /home/tester/voltron-native-01/repos/LoopedTransformers/experiments/voltron_engram_native/receipts/stage_a_wsl_official_startup.json"
+      ]
+    }
+  }
+}
