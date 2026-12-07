@@ -1,0 +1,17 @@
+# Failure receipt: WSL2 Triton 3.7.1 + torch 2.13.0+cu129 on RTX 5080 Laptop GPU (sm_120)
+# Command: /home/tester/.venvs/voltron-wsl/bin/python -X faulthandler -c "... m.generate(ids, max_new_tokens=8) ..."
+# Result: Exit code 1 (core dumped in full stage_a_profile.py run; Fatal Python error: Segmentation fault)
+
+Fatal Python error: Segmentation fault
+
+Current thread 0x00007eba6e552080 (most recent call first):
+  File "/home/tester/lemma-venvs/torch/lib/python3.12/site-packages/triton/compiler/compiler.py", line 468 in _init_handles
+  File "/home/tester/lemma-venvs/torch/lib/python3.12/site-packages/triton/compiler/compiler.py", line 485 in launch_metadata
+  File "/home/tester/lemma-venvs/torch/lib/python3.12/site-packages/triton/runtime/jit.py", line 760 in run
+  File "/home/tester/lemma-venvs/torch/lib/python3.12/site-packages/triton/runtime/jit.py", line 370 in <lambda>
+  File "/home/tester/.cache/huggingface/modules/transformers_modules/voltron_hyphen_1_dot_2_hyphen_mini/b85c7d5e5b5c5f5b/lfm3_conv.py", line 134 in lfm3_causal_conv1d
+  File "/home/tester/.cache/huggingface/modules/transformers_modules/voltron_hyphen_1_dot_2_hyphen_mini/b85c7d5e5b5c5f5b/modeling_lfm3.py", line 410 in forward
+  ...
+  File "/home/tester/.cache/huggingface/modules/transformers_modules/voltron_hyphen_1_dot_2_hyphen_mini/b85c7d5e5b5c5f5b/modeling_lfm3.py", line 878 in _prefill
+  File "/home/tester/.venvs/voltron-wsl/lib/python3.12/site-packages/transformers/generation/utils.py", line 3208 in _sample
+  File "/home/tester/.venvs/voltron-wsl/lib/python3.12/site-packages/transformers/generation/utils.py", line 3008 in generate
