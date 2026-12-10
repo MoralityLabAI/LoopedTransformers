@@ -1,0 +1,117 @@
+[
+  {
+    "candidate_digits": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "clean_answer": "5",
+    "clean_prompt": "What is 2 + 3? Reply with one digit.",
+    "corrupt_answer": "3",
+    "corrupt_prompt": "What is 2 + 1? Reply with one digit.",
+    "family": "arithmetic",
+    "fixture_version": 1,
+    "operation": "add",
+    "root_id": "bc01-dev-s712610-r000",
+    "source": {
+      "a": 2,
+      "b": 3,
+      "changed_b": 1,
+      "changed_slot": "right_operand"
+    },
+    "split": "development"
+  },
+  {
+    "candidate_digits": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "clean_answer": "5",
+    "clean_prompt": "What is 8 - 3? Reply with one digit.",
+    "corrupt_answer": "7",
+    "corrupt_prompt": "What is 8 - 1? Reply with one digit.",
+    "family": "arithmetic",
+    "fixture_version": 1,
+    "operation": "subtract",
+    "root_id": "bc01-dev-s712610-r001",
+    "source": {
+      "a": 8,
+      "b": 3,
+      "changed_b": 1,
+      "changed_slot": "right_operand"
+    },
+    "split": "development"
+  },
+  {
+    "candidate_digits": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "clean_answer": "8",
+    "clean_prompt": "What is 2 + 6? Reply with one digit.",
+    "corrupt_answer": "6",
+    "corrupt_prompt": "What is 2 + 4? Reply with one digit.",
+    "family": "arithmetic",
+    "fixture_version": 1,
+    "operation": "add",
+    "root_id": "bc01-dev-s712610-r002",
+    "source": {
+      "a": 2,
+      "b": 6,
+      "changed_b": 4,
+      "changed_slot": "right_operand"
+    },
+    "split": "development"
+  },
+  {
+    "candidate_digits": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "clean_answer": "6",
+    "clean_prompt": "Copy this digit: 6. Reply with one digit.",
+    "corrupt_answer": "9",
+    "corrupt_prompt": "Copy this digit: 9. Reply with one digit.",
+    "family": "copy",
+    "fixture_version": 1,
+    "operation": "copy",
+    "root_id": "bc01-dev-s712610-r003",
+    "source": {
+      "changed_digit": 9,
+      "changed_slot": "copied_digit",
+      "digit": 6
+    },
+    "split": "development"
+  }
+]

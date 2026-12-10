@@ -1,0 +1,61 @@
+{
+  "accuracy_intervals": null,
+  "alpha": 0.05,
+  "baseline_accuracy": 1.0,
+  "baseline_correct": 64,
+  "baseline_only": 54,
+  "candidate_accuracy": 0.15625,
+  "candidate_correct": 10,
+  "candidate_only": 0,
+  "case_effect_exact": "-27/32",
+  "case_weighted_effect": -0.84375,
+  "cluster_bootstrap_interval": [
+    -0.9527803308823529,
+    -0.703469669117645
+  ],
+  "cluster_bootstrap_method": "approximate_equal_cluster_percentile_resampling",
+  "cluster_bootstrap_resamples": 4096,
+  "cluster_effect_exact": "-27/32",
+  "cluster_macro_effect": -0.84375,
+  "clusters_independent": false,
+  "discordant": 54,
+  "evaluation_mode": "sampled",
+  "exchangeable_pair_labels": false,
+  "experiment_id": "BASIL-CODA-BC01-CODA3-VS-CODA7",
+  "familywise_alpha": 0.0029411764705882353,
+  "gate_reasons": [
+    "hypothesis_not_preregistered",
+    "readout_used_in_selection_or_unsealed",
+    "cluster_independence_unattested",
+    "paired_label_exchangeability_unattested",
+    "cluster_interval_crosses_effect_floor",
+    "nonasymptotic_effect_floor_bound_not_met"
+  ],
+  "hoeffding_one_sided_effect_bounds": [
+    null,
+    null
+  ],
+  "hypothesis_preregistered": false,
+  "input_filenames": [
+    "primary_pairs.jsonl",
+    "evalmath_registration.json"
+  ],
+  "min_independent_clusters": 20,
+  "minimum_effect": 0.1,
+  "n_cases": 64,
+  "n_clusters": 32,
+  "outcomes_sha256": "a7e4eafbb137ce0b67bc103bc1c50fea00c845bbf8b4b1d2caa3b579ae5e2d1d",
+  "p_bonferroni": null,
+  "p_exact_fraction": null,
+  "p_unadjusted": null,
+  "planned_comparisons": 17,
+  "registration_sha256": "003bd2c978bd8b1a2977707c8483ec4446e2d10041fc53ae4407c4985467eca1",
+  "resample_seed": 20261117,
+  "schema_version": 1,
+  "scope_note": "Independent representative clusters and symmetric paired-label null are declared assumptions; clustered bootstrap has weak small-G coverage. Floors above zero require conservative Hoeffding lower bounds. Bonferroni covers the stated preplanned family only. Reuse requires an untouched sealed confirmation readout.",
+  "sealed_readout": false,
+  "target_population": "The recorded arithmetic and copy-control generator for this single pinned Basil-1B checkpoint; task-level generalization only.",
+  "test": "unavailable_without_independence_and_exchangeability",
+  "ties": 10,
+  "verdict": "inconclusive"
+}

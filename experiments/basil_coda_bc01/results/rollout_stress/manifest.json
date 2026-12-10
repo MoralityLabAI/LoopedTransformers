@@ -1,0 +1,35 @@
+{
+  "answer_prefix": "The answer is ",
+  "cache_note": "Unchanged earlier coda prefix KV entries are identical to a shortened prefix decoder; later unused KV slots remain allocated.",
+  "coda_prefixes": [
+    3,
+    6,
+    7
+  ],
+  "complete_answer_correctness_scored": false,
+  "compute_note": "Instrumentation executes all blocks but uses only the selected boundary for readout and future loophole feedback.",
+  "cuda": false,
+  "endpoint": "first answer token, full vocabulary top one at final denoising step",
+  "evidence": "adaptive_development_followup",
+  "experiment_id": "BASIL-CODA-BC01-ROLLOUT",
+  "fixtures_sha256": "2636fc07ea299faff08d9d41b5dd8b66fbe1b50e52eb0abacde5a983ceb66b90",
+  "n_pair_ids": 16,
+  "n_prompt_cases": 32,
+  "seed": 1172610,
+  "selection_reason": "Six-block coda matched seven-block first-token accuracy on the elementary pilot; three blocks provide a shorter comparison.",
+  "shortened_latency_measured": false,
+  "source_sha256": {
+    "basil_cpu.py": "0c212bcc9efeb5045beb97e42e691d830b9c710324ae004da6fcbae3ce2aad93",
+    "fixtures.py": "c265f9525c1be34cddc4fb4406995c50d889112c2139fa41810f5afbf3ba67db",
+    "prepare_evidence.py": "1ac5d103290c3d5613bce765e30cff5916637e2ec11c9ef504b95bef131d5081",
+    "rollout.py": "aa15caa90bb0a2a27cc123403a5e96c0f6ad0fc5880f6dfe82d508afb4b85da1",
+    "run_pilot.py": "eae4f4f678b2ea0a78dd4a1b515a628c7ed56e6c3f8c530ec1e0c75d189ae0ae",
+    "run_rollouts.py": "8de14118d24fc442328a3cbdcedf3a3ea11e96da280bfe1eb9f9abe864a83045",
+    "stress_fixtures.py": "d2e483517ce863d76cc877e48009aa88b2f2b5d86b61cf4e73e5aaddc2386853",
+    "test_basil_cpu.py": "50d8366e17dd465be921d47a166721d9ef692392deade1846030141f24cb29b9",
+    "test_evidence.py": "41f5ec1dd258dc5c8a2c661da2a485ed38c9c1a3e1453ff3b8debbf94ed9c34f"
+  },
+  "steps": 4,
+  "temperature": 0.0,
+  "torch": "2.15.0+cpu"
+}
