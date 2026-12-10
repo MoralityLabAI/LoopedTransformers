@@ -1,0 +1,882 @@
+{
+  "stage": "A_and_B",
+  "load_time_s": 11.146,
+  "load_meta": {
+    "ckpt_dir": "D:\\Research_Engine\\hf_cache\\hub\\models--Rhine-AI--basil-1b\\snapshots\\4a6f256d268118832c62fa6e27aa2df9c3d3bd75",
+    "stored_parameters": 1000251648,
+    "stored_buffers": 32,
+    "tokenizer_sha256": "6b8702047c7d9ef85c7f11ab38c6101ca1d696176728af369a30bf0b12af6b99",
+    "config": {
+      "vocab_size": 65536,
+      "dim": 2048,
+      "n_layers": 14,
+      "n_heads": 32,
+      "cond_dim": 128,
+      "mlp_ratio": 4,
+      "dropout": 0.0,
+      "adaLN": true,
+      "rotary_base": 500000,
+      "max_seq_len": 16384,
+      "pad_token_id": 1,
+      "block_size": 32,
+      "noise_schedule": "log-linear",
+      "noise_eps": 0.001,
+      "sampling_eps": 0.001,
+      "sampling_use_float64": true,
+      "causal_x0": false,
+      "causal_xt": false,
+      "align_prompt_to_block": true,
+      "loophole": true,
+      "loop_layers": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "loop_train_max_loops": 4,
+      "loop_inference_loops": 4,
+      "loop_seed": 42,
+      "loop_iter_conditioning": false,
+      "loop_input_injection": "prelude",
+      "loop_state_init": "noise",
+      "special_tokens": {
+        "im_start": "<|im_start|>",
+        "im_end": "<|im_end|>",
+        "think": "<think>",
+        "think_end": "</think>",
+        "eos": "<|endoftext|>",
+        "pad": "<|pad|>"
+      }
+    },
+    "int8_replaced_layers": 0,
+    "post_load_memory": {
+      "peak_vram_allocated_mib": 1913.83,
+      "peak_vram_reserved_mib": 1926.0,
+      "current_vram_allocated_mib": 1913.83,
+      "current_vram_reserved_mib": 1926.0,
+      "process_rss_mib": 1237.32
+    }
+  },
+  "parameter_sharing": {
+    "n_physical_layers": 14,
+    "loop_layers": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "inference_loops": 4,
+    "executed_schedule_steps": 29,
+    "all_core_layers_shared": true,
+    "tok_output_tied": false,
+    "total_parameter_count": 1000251648,
+    "unique_physical_parameter_count": 1000251648,
+    "per_core_layer": {
+      "2": {
+        "visit_count": 4,
+        "unique_module_ids": 1,
+        "unique_qkv_ptrs": 1,
+        "unique_mlp0_ptrs": 1,
+        "shared_verified": true
+      },
+      "3": {
+        "visit_count": 4,
+        "unique_module_ids": 1,
+        "unique_qkv_ptrs": 1,
+        "unique_mlp0_ptrs": 1,
+        "shared_verified": true
+      },
+      "4": {
+        "visit_count": 4,
+        "unique_module_ids": 1,
+        "unique_qkv_ptrs": 1,
+        "unique_mlp0_ptrs": 1,
+        "shared_verified": true
+      },
+      "5": {
+        "visit_count": 4,
+        "unique_module_ids": 1,
+        "unique_qkv_ptrs": 1,
+        "unique_mlp0_ptrs": 1,
+        "shared_verified": true
+      },
+      "6": {
+        "visit_count": 4,
+        "unique_module_ids": 1,
+        "unique_qkv_ptrs": 1,
+        "unique_mlp0_ptrs": 1,
+        "shared_verified": true
+      }
+    }
+  },
+  "parity": {
+    "prompt_tokens": 64,
+    "block_index": 2,
+    "seed": 20261210,
+    "pass0_engine_vs_upstream_logits_max_abs_diff": 0.0,
+    "pass0_engine_vs_upstream_latent_max_abs_diff": 0.0,
+    "pass0_loopscope_vs_engine_logits_max_abs_diff": 0.0,
+    "pass0_loopscope_vs_engine_latent_max_abs_diff": 0.0,
+    "pass0_top1_exact_match": true,
+    "pass1_engine_vs_upstream_logits_max_abs_diff": 0.0,
+    "pass1_engine_vs_upstream_latent_max_abs_diff": 0.0,
+    "pass1_loopscope_vs_engine_logits_max_abs_diff": 0.0,
+    "pass1_loopscope_vs_engine_latent_max_abs_diff": 0.0,
+    "pass1_top1_exact_match": true,
+    "loopscope_exact_bitwise_parity": true
+  },
+  "stage_a_records": [
+    {
+      "arm": "ctx_256_static",
+      "status": "ok",
+      "dynamic_cache": false,
+      "profile": {
+        "checkpoint": "Rhine-AI/basil-1b",
+        "revision": "4a6f256d268118832c62fa6e27aa2df9c3d3bd75",
+        "device": "cuda",
+        "dtype": "bfloat16",
+        "quantization": "none",
+        "mode": "stepwise",
+        "max_seq": 256,
+        "loops": 4,
+        "prompt_tokens": 64,
+        "generated_tokens": 64,
+        "forward_passes": 67,
+        "load_time_s": 11.146,
+        "ttfo_s": 0.159,
+        "elapsed_s": 3.2222,
+        "mean_forward_ms": 46.24,
+        "tokens_per_second": 19.86,
+        "tokens_per_forward": 0.955,
+        "memory": {
+          "peak_vram_allocated_mib": 2018.84,
+          "peak_vram_reserved_mib": 2060.0,
+          "current_vram_allocated_mib": 1981.95,
+          "current_vram_reserved_mib": 2060.0,
+          "process_rss_mib": 2049.8
+        },
+        "extra": {
+          "incomplete_blocks": 0,
+          "committed_tokens": 64,
+          "estimated_flops": 6936489623552,
+          "stop_hit": false,
+          "kv_cache_mib": 58.0
+        }
+      },
+      "output_preview": "Let's denote the number of apples as $a$ and the number of oranges as $o$.\nWe know that Alice buys 7 fruits, so $a + o = 7$.\nWe also know that the total cost of the fruits is $17, so $2a + 3o = "
+    },
+    {
+      "arm": "ctx_256_dynamic",
+      "status": "ok",
+      "dynamic_cache": true,
+      "profile": {
+        "checkpoint": "Rhine-AI/basil-1b",
+        "revision": "4a6f256d268118832c62fa6e27aa2df9c3d3bd75",
+        "device": "cuda",
+        "dtype": "bfloat16",
+        "quantization": "none",
+        "mode": "stepwise",
+        "max_seq": 256,
+        "loops": 4,
+        "prompt_tokens": 64,
+        "generated_tokens": 64,
+        "forward_passes": 67,
+        "load_time_s": 11.146,
+        "ttfo_s": 0.1138,
+        "elapsed_s": 3.004,
+        "mean_forward_ms": 43.96,
+        "tokens_per_second": 21.31,
+        "tokens_per_forward": 0.955,
+        "memory": {
+          "peak_vram_allocated_mib": 1980.59,
+          "peak_vram_reserved_mib": 2020.0,
+          "current_vram_allocated_mib": 1943.7,
+          "current_vram_reserved_mib": 2020.0,
+          "process_rss_mib": 2049.91
+        },
+        "extra": {
+          "incomplete_blocks": 0,
+          "committed_tokens": 64,
+          "estimated_flops": 6936489623552,
+          "stop_hit": false,
+          "kv_cache_mib": 21.75
+        }
+      },
+      "output_preview": "Let's denote the number of apples as $a$ and the number of oranges as $o$.\nWe know that Alice buys 7 fruits, so $a + o = 7$.\nWe also know that the total cost of the fruits is $17, so $2a + 3o = "
+    },
+    {
+      "arm": "ctx_512_static",
+      "status": "ok",
+      "dynamic_cache": false,
+      "profile": {
+        "checkpoint": "Rhine-AI/basil-1b",
+        "revision": "4a6f256d268118832c62fa6e27aa2df9c3d3bd75",
+        "device": "cuda",
+        "dtype": "bfloat16",
+        "quantization": "none",
+        "mode": "stepwise",
+        "max_seq": 512,
+        "loops": 4,
+        "prompt_tokens": 64,
+        "generated_tokens": 64,
+        "forward_passes": 67,
+        "load_time_s": 11.146,
+        "ttfo_s": 0.1533,
+        "elapsed_s": 3.1576,
+        "mean_forward_ms": 46.26,
+        "tokens_per_second": 20.27,
+        "tokens_per_forward": 0.955,
+        "memory": {
+          "peak_vram_allocated_mib": 2074.85,
+          "peak_vram_reserved_mib": 2116.0,
+          "current_vram_allocated_mib": 2037.95,
+          "current_vram_reserved_mib": 2116.0,
+          "process_rss_mib": 2049.91
+        },
+        "extra": {
+          "incomplete_blocks": 0,
+          "committed_tokens": 64,
+          "estimated_flops": 6936489623552,
+          "stop_hit": false,
+          "kv_cache_mib": 116.0
+        }
+      },
+      "output_preview": "Let's denote the number of apples as $a$ and the number of oranges as $o$.\nWe know that Alice buys 7 fruits, so $a + o = 7$.\nWe also know that the total cost of the fruits is $17, so $2a + 3o = "
+    },
+    {
+      "arm": "ctx_512_dynamic",
+      "status": "ok",
+      "dynamic_cache": true,
+      "profile": {
+        "checkpoint": "Rhine-AI/basil-1b",
+        "revision": "4a6f256d268118832c62fa6e27aa2df9c3d3bd75",
+        "device": "cuda",
+        "dtype": "bfloat16",
+        "quantization": "none",
+        "mode": "stepwise",
+        "max_seq": 512,
+        "loops": 4,
+        "prompt_tokens": 64,
+        "generated_tokens": 64,
+        "forward_passes": 67,
+        "load_time_s": 11.146,
+        "ttfo_s": 0.1792,
+        "elapsed_s": 3.2383,
+        "mean_forward_ms": 47.4,
+        "tokens_per_second": 19.76,
+        "tokens_per_forward": 0.955,
+        "memory": {
+          "peak_vram_allocated_mib": 1980.6,
+          "peak_vram_reserved_mib": 2020.0,
+          "current_vram_allocated_mib": 1943.7,
+          "current_vram_reserved_mib": 2020.0,
+          "process_rss_mib": 2049.91
+        },
+        "extra": {
+          "incomplete_blocks": 0,
+          "committed_tokens": 64,
+          "estimated_flops": 6936489623552,
+          "stop_hit": false,
+          "kv_cache_mib": 21.75
+        }
+      },
+      "output_preview": "Let's denote the number of apples as $a$ and the number of oranges as $o$.\nWe know that Alice buys 7 fruits, so $a + o = 7$.\nWe also know that the total cost of the fruits is $17, so $2a + 3o = "
+    },
+    {
+      "arm": "ctx_1024_static",
+      "status": "ok",
+      "dynamic_cache": false,
+      "profile": {
+        "checkpoint": "Rhine-AI/basil-1b",
+        "revision": "4a6f256d268118832c62fa6e27aa2df9c3d3bd75",
+        "device": "cuda",
+        "dtype": "bfloat16",
+        "quantization": "none",
+        "mode": "stepwise",
+        "max_seq": 1024,
+        "loops": 4,
+        "prompt_tokens": 64,
+        "generated_tokens": 64,
+        "forward_passes": 67,
+        "load_time_s": 11.146,
+        "ttfo_s": 0.1677,
+        "elapsed_s": 3.2094,
+        "mean_forward_ms": 47.03,
+        "tokens_per_second": 19.94,
+        "tokens_per_forward": 0.955,
+        "memory": {
+          "peak_vram_allocated_mib": 2190.85,
+          "peak_vram_reserved_mib": 2232.0,
+          "current_vram_allocated_mib": 2153.95,
+          "current_vram_reserved_mib": 2232.0,
+          "process_rss_mib": 2049.91
+        },
+        "extra": {
+          "incomplete_blocks": 0,
+          "committed_tokens": 64,
+          "estimated_flops": 6936489623552,
+          "stop_hit": false,
+          "kv_cache_mib": 232.0
+        }
+      },
+      "output_preview": "Let's denote the number of apples as $a$ and the number of oranges as $o$.\nWe know that Alice buys 7 fruits, so $a + o = 7$.\nWe also know that the total cost of the fruits is $17, so $2a + 3o = "
+    },
+    {
+      "arm": "ctx_1024_dynamic",
+      "status": "ok",
+      "dynamic_cache": true,
+      "profile": {
+        "checkpoint": "Rhine-AI/basil-1b",
+        "revision": "4a6f256d268118832c62fa6e27aa2df9c3d3bd75",
+        "device": "cuda",
+        "dtype": "bfloat16",
+        "quantization": "none",
+        "mode": "stepwise",
+        "max_seq": 1024,
+        "loops": 4,
+        "prompt_tokens": 64,
+        "generated_tokens": 64,
+        "forward_passes": 67,
+        "load_time_s": 11.146,
+        "ttfo_s": 0.1335,
+        "elapsed_s": 3.1815,
+        "mean_forward_ms": 46.62,
+        "tokens_per_second": 20.12,
+        "tokens_per_forward": 0.955,
+        "memory": {
+          "peak_vram_allocated_mib": 1980.6,
+          "peak_vram_reserved_mib": 2020.0,
+          "current_vram_allocated_mib": 1943.7,
+          "current_vram_reserved_mib": 2020.0,
+          "process_rss_mib": 2049.91
+        },
+        "extra": {
+          "incomplete_blocks": 0,
+          "committed_tokens": 64,
+          "estimated_flops": 6936489623552,
+          "stop_hit": false,
+          "kv_cache_mib": 21.75
+        }
+      },
+      "output_preview": "Let's denote the number of apples as $a$ and the number of oranges as $o$.\nWe know that Alice buys 7 fruits, so $a + o = 7$.\nWe also know that the total cost of the fruits is $17, so $2a + 3o = "
+    },
+    {
+      "arm": "ctx_2048_static",
+      "status": "ok",
+      "dynamic_cache": false,
+      "profile": {
+        "checkpoint": "Rhine-AI/basil-1b",
+        "revision": "4a6f256d268118832c62fa6e27aa2df9c3d3bd75",
+        "device": "cuda",
+        "dtype": "bfloat16",
+        "quantization": "none",
+        "mode": "stepwise",
+        "max_seq": 2048,
+        "loops": 4,
+        "prompt_tokens": 64,
+        "generated_tokens": 64,
+        "forward_passes": 67,
+        "load_time_s": 11.146,
+        "ttfo_s": 0.1364,
+        "elapsed_s": 3.2718,
+        "mean_forward_ms": 47.91,
+        "tokens_per_second": 19.56,
+        "tokens_per_forward": 0.955,
+        "memory": {
+          "peak_vram_allocated_mib": 2422.86,
+          "peak_vram_reserved_mib": 2464.0,
+          "current_vram_allocated_mib": 2385.95,
+          "current_vram_reserved_mib": 2464.0,
+          "process_rss_mib": 2049.91
+        },
+        "extra": {
+          "incomplete_blocks": 0,
+          "committed_tokens": 64,
+          "estimated_flops": 6936489623552,
+          "stop_hit": false,
+          "kv_cache_mib": 464.0
+        }
+      },
+      "output_preview": "Let's denote the number of apples as $a$ and the number of oranges as $o$.\nWe know that Alice buys 7 fruits, so $a + o = 7$.\nWe also know that the total cost of the fruits is $17, so $2a + 3o = "
+    },
+    {
+      "arm": "ctx_2048_dynamic",
+      "status": "ok",
+      "dynamic_cache": true,
+      "profile": {
+        "checkpoint": "Rhine-AI/basil-1b",
+        "revision": "4a6f256d268118832c62fa6e27aa2df9c3d3bd75",
+        "device": "cuda",
+        "dtype": "bfloat16",
+        "quantization": "none",
+        "mode": "stepwise",
+        "max_seq": 2048,
+        "loops": 4,
+        "prompt_tokens": 64,
+        "generated_tokens": 64,
+        "forward_passes": 67,
+        "load_time_s": 11.146,
+        "ttfo_s": 0.1484,
+        "elapsed_s": 3.4124,
+        "mean_forward_ms": 49.92,
+        "tokens_per_second": 18.76,
+        "tokens_per_forward": 0.955,
+        "memory": {
+          "peak_vram_allocated_mib": 1980.61,
+          "peak_vram_reserved_mib": 2020.0,
+          "current_vram_allocated_mib": 1943.7,
+          "current_vram_reserved_mib": 2020.0,
+          "process_rss_mib": 2049.91
+        },
+        "extra": {
+          "incomplete_blocks": 0,
+          "committed_tokens": 64,
+          "estimated_flops": 6936489623552,
+          "stop_hit": false,
+          "kv_cache_mib": 21.75
+        }
+      },
+      "output_preview": "Let's denote the number of apples as $a$ and the number of oranges as $o$.\nWe know that Alice buys 7 fruits, so $a + o = 7$.\nWe also know that the total cost of the fruits is $17, so $2a + 3o = "
+    },
+    {
+      "arm": "mode_stepwise",
+      "status": "ok",
+      "profile": {
+        "checkpoint": "Rhine-AI/basil-1b",
+        "revision": "4a6f256d268118832c62fa6e27aa2df9c3d3bd75",
+        "device": "cuda",
+        "dtype": "bfloat16",
+        "quantization": "none",
+        "mode": "stepwise",
+        "max_seq": 512,
+        "loops": 4,
+        "prompt_tokens": 64,
+        "generated_tokens": 128,
+        "forward_passes": 133,
+        "load_time_s": 11.146,
+        "ttfo_s": 0.1502,
+        "elapsed_s": 6.6464,
+        "mean_forward_ms": 49.04,
+        "tokens_per_second": 19.26,
+        "tokens_per_forward": 0.962,
+        "memory": {
+          "peak_vram_allocated_mib": 2002.59,
+          "peak_vram_reserved_mib": 2052.0,
+          "current_vram_allocated_mib": 1958.2,
+          "current_vram_reserved_mib": 2052.0,
+          "process_rss_mib": 2050.04
+        },
+        "extra": {
+          "incomplete_blocks": 0,
+          "committed_tokens": 128,
+          "estimated_flops": 13810358288384,
+          "stop_hit": false,
+          "kv_cache_mib": 36.25
+        }
+      },
+      "output_text": "<think>\nLet \\(a\\) be the number of apples and \\(o\\) be the number of oranges. The total cost is \\(2a + 3o = 17\\), and the total number of fruits is \\(a + o = 7\\).\n\nFrom the first equation, \\(o = 7 - a\\). Substitute into the second equation:\n\\[\n2a + 3(7 - a) = 17\n\\]\n\\[\n2a + 21 - 3a = 17\n\\]\n\\[\n-a + 21 = 17\n\\]\n\\[\n-a"
+    },
+    {
+      "arm": "mode_lossless",
+      "status": "ok",
+      "profile": {
+        "checkpoint": "Rhine-AI/basil-1b",
+        "revision": "4a6f256d268118832c62fa6e27aa2df9c3d3bd75",
+        "device": "cuda",
+        "dtype": "bfloat16",
+        "quantization": "none",
+        "mode": "lossless",
+        "max_seq": 512,
+        "loops": 4,
+        "prompt_tokens": 64,
+        "generated_tokens": 128,
+        "forward_passes": 56,
+        "load_time_s": 11.146,
+        "ttfo_s": 0.1699,
+        "elapsed_s": 6.3014,
+        "mean_forward_ms": 110.18,
+        "tokens_per_second": 20.31,
+        "tokens_per_forward": 2.286,
+        "memory": {
+          "peak_vram_allocated_mib": 2029.61,
+          "peak_vram_reserved_mib": 2104.0,
+          "current_vram_allocated_mib": 1958.2,
+          "current_vram_reserved_mib": 2104.0,
+          "process_rss_mib": 2059.79
+        },
+        "extra": {
+          "verify_iters": 48,
+          "mix_order_hits": 12,
+          "total_free_commits": 0,
+          "total_accepted": 128,
+          "kv_cache_mib": 36.25
+        }
+      },
+      "output_text": "<think>\nLet \\(a\\) be the number of apples and \\(o\\) be the number of oranges. Since Alice buys 7 fruits, \\(a + o = 7\\).\n\nThe total cost is \\(2a + 3o = 17\\).\n\nSolve the system of equations:\n\nFrom \\(a + o = 7\\), express \\(a\\) in terms of \\(o\\): \\(a = 7 - o\\).\n\nSubstitute into the cost equation:  \n\\(2(7 - o) + 3o = 17\\)  \n\\(14 - 2o + 3o = 17"
+    },
+    {
+      "arm": "mode_prefix_eb",
+      "status": "ok",
+      "profile": {
+        "checkpoint": "Rhine-AI/basil-1b",
+        "revision": "4a6f256d268118832c62fa6e27aa2df9c3d3bd75",
+        "device": "cuda",
+        "dtype": "bfloat16",
+        "quantization": "none",
+        "mode": "prefix_eb",
+        "max_seq": 512,
+        "loops": 4,
+        "prompt_tokens": 64,
+        "generated_tokens": 128,
+        "forward_passes": 44,
+        "load_time_s": 11.146,
+        "ttfo_s": 0.1631,
+        "elapsed_s": 2.9844,
+        "mean_forward_ms": 64.67,
+        "tokens_per_second": 42.89,
+        "tokens_per_forward": 2.909,
+        "memory": {
+          "peak_vram_allocated_mib": 2024.61,
+          "peak_vram_reserved_mib": 2100.0,
+          "current_vram_allocated_mib": 1958.2,
+          "current_vram_reserved_mib": 2100.0,
+          "process_rss_mib": 1530.83
+        },
+        "extra": {
+          "verify_iters": 37,
+          "mix_order_hits": 0,
+          "total_free_commits": 58,
+          "total_accepted": 128,
+          "kv_cache_mib": 36.25
+        }
+      },
+      "output_text": "<think>\nLet \\(a\\) be the number of apples and \\(o\\) be the number of oranges. The total cost is \\(2a + 3o\\), and the total number of fruits is \\(a + o = 7\\). The total cost is given as $17, so \\(2a + 3o = 17\\).\n\nSolve the system of equations:\n1. \\(a + o = 7\\)\n2. \\(2a + 3o = 17\\)\n\nMultiply the first equation by 2: \\(2a + 2o = 14\\).\n\nSubtract the"
+    },
+    {
+      "arm": "mode_gated_of",
+      "status": "ok",
+      "profile": {
+        "checkpoint": "Rhine-AI/basil-1b",
+        "revision": "4a6f256d268118832c62fa6e27aa2df9c3d3bd75",
+        "device": "cuda",
+        "dtype": "bfloat16",
+        "quantization": "none",
+        "mode": "gated_of",
+        "max_seq": 512,
+        "loops": 4,
+        "prompt_tokens": 64,
+        "generated_tokens": 128,
+        "forward_passes": 32,
+        "load_time_s": 11.146,
+        "ttfo_s": 0.1705,
+        "elapsed_s": 3.0047,
+        "mean_forward_ms": 91.61,
+        "tokens_per_second": 42.6,
+        "tokens_per_forward": 4.0,
+        "memory": {
+          "peak_vram_allocated_mib": 2043.87,
+          "peak_vram_reserved_mib": 2180.0,
+          "current_vram_allocated_mib": 1958.2,
+          "current_vram_reserved_mib": 2180.0,
+          "process_rss_mib": 1531.12
+        },
+        "extra": {
+          "verify_iters": 25,
+          "total_free_commits": 35,
+          "total_accepted": 128,
+          "kv_cache_mib": 36.25
+        }
+      },
+      "output_text": "<think>\nLet \\(a\\) be the number of apples and \\(o\\) be the number of oranges. The total cost is \\(2a + 3o = 17\\), and the total number of fruits is \\(a + o = 7\\).\n\nFrom the first equation, \\(o = 7 - a\\). Substitute into the second equation:  \n\\[2a + 3(7 - a) = 17\\]  \n\\[2a + 21 - 3a = 17\\]  \n\\[-a + 21 = 17\\]  \n\\[-a = -4\\]  \n"
+    },
+    {
+      "arm": "mode_ancestral",
+      "status": "ok",
+      "profile": {
+        "checkpoint": "Rhine-AI/basil-1b",
+        "revision": "4a6f256d268118832c62fa6e27aa2df9c3d3bd75",
+        "device": "cuda",
+        "dtype": "bfloat16",
+        "quantization": "none",
+        "mode": "ancestral",
+        "max_seq": 512,
+        "loops": 4,
+        "prompt_tokens": 64,
+        "generated_tokens": 128,
+        "forward_passes": 133,
+        "load_time_s": 11.146,
+        "ttfo_s": 0.1658,
+        "elapsed_s": 7.0833,
+        "mean_forward_ms": 51.88,
+        "tokens_per_second": 18.07,
+        "tokens_per_forward": 0.962,
+        "memory": {
+          "peak_vram_allocated_mib": 2038.34,
+          "peak_vram_reserved_mib": 2086.0,
+          "current_vram_allocated_mib": 1958.2,
+          "current_vram_reserved_mib": 2086.0,
+          "process_rss_mib": 1533.55
+        },
+        "extra": {
+          "kv_cache_mib": 36.25
+        }
+      },
+      "output_text": "<think>\nLet \\(a\\) be the number of apples and \\(o\\) be the number of oranges.  \nAlice buys 7 fruits, so \\(a + o = 7\\).  \nThe total cost of the fruits is $17.  \nThe total cost is \\(2a + 3o\\), so \\(2a + 3o = 17\\).  \n\nFrom \\(a + o = 7\\), \\(o = 7 - a\\).  \nSubstitute into the cost equation:  \n\\(2a + 3(7 - a) = 17\\)  \n\\(2a + 21 - 3"
+    },
+    {
+      "arm": "experimental_int8_weight_only_stepwise",
+      "status": "ok",
+      "profile": {
+        "checkpoint": "Rhine-AI/basil-1b",
+        "revision": "4a6f256d268118832c62fa6e27aa2df9c3d3bd75",
+        "device": "cuda",
+        "dtype": "bfloat16",
+        "quantization": "int8_weight_only",
+        "mode": "stepwise",
+        "max_seq": 512,
+        "loops": 4,
+        "prompt_tokens": 64,
+        "generated_tokens": 64,
+        "forward_passes": 67,
+        "load_time_s": 11.799,
+        "ttfo_s": 0.49,
+        "elapsed_s": 13.7825,
+        "mean_forward_ms": 204.46,
+        "tokens_per_second": 4.64,
+        "tokens_per_forward": 0.955,
+        "memory": {
+          "peak_vram_allocated_mib": 1407.89,
+          "peak_vram_reserved_mib": 1798.0,
+          "current_vram_allocated_mib": 1270.07,
+          "current_vram_reserved_mib": 1798.0,
+          "process_rss_mib": 2131.43
+        },
+        "extra": {
+          "incomplete_blocks": 0,
+          "committed_tokens": 64,
+          "estimated_flops": 6936489623552,
+          "stop_hit": false,
+          "kv_cache_mib": 21.75
+        }
+      },
+      "output_preview": "Let's denote the number of apples as $a$ and the number of oranges as $o$.\nWe know that Alice buys 7 fruits, so $a + o = 7$.\nWe also know that the total cost of the fruits is $17, so $2a + 3o = "
+    }
+  ],
+  "stage_b_summary": [
+    {
+      "fixture_id": "fx_arith",
+      "steps_captured": 32,
+      "addresses_logged": 640,
+      "total_revisions_before_commit": 75,
+      "mean_visit0_coda_entropy": 1.4719,
+      "mean_visit3_coda_entropy": 1.4325,
+      "mean_visit3_cos_disp": 0.00413,
+      "full_tensors_saved": true,
+      "output_text": "To find 17 * 23 + 9, we first multiply 17 and 23:\n\\[ 17 \\times "
+    },
+    {
+      "fixture_id": "fx_ptr",
+      "steps_captured": 32,
+      "addresses_logged": 640,
+      "total_revisions_before_commit": 152,
+      "mean_visit0_coda_entropy": 2.272,
+      "mean_visit3_coda_entropy": 2.2445,
+      "mean_visit3_cos_disp": 0.00512,
+      "full_tensors_saved": true,
+      "output_text": "We follow the pointers step by step:\n\n1. Start at A.\n2. First step: A -> C.\n3. Second step: C"
+    },
+    {
+      "fixture_id": "fx_bool",
+      "steps_captured": 32,
+      "addresses_logged": 640,
+      "total_revisions_before_commit": 59,
+      "mean_visit0_coda_entropy": 1.0502,
+      "mean_visit3_coda_entropy": 0.9231,
+      "mean_visit3_cos_disp": 0.00371,
+      "full_tensors_saved": false,
+      "output_text": "The Boolean constraints are:\n1. \\(x \\lor y = \\text{True}\\)\n2. \\(\\neg x \\lor z = \\text{True}\\)"
+    },
+    {
+      "fixture_id": "fx_code",
+      "steps_captured": 32,
+      "addresses_logged": 640,
+      "total_revisions_before_commit": 0,
+      "mean_visit0_coda_entropy": 0.0736,
+      "mean_visit3_coda_entropy": 0.1098,
+      "mean_visit3_cos_disp": 0.00277,
+      "full_tensors_saved": false,
+      "output_text": "```python\ndef add(a, b):\n    return a + b\n```"
+    }
+  ],
+  "tsd_verification": {
+    "load_time_s": 10.958,
+    "load_meta": {
+      "ckpt_dir": "D:\\Research_Engine\\hf_cache\\hub\\models--Rhine-AI--basil-1b-tsd\\snapshots\\d7b35d413d3fcb9c174b7e52e7dcd61f161af283",
+      "stored_parameters": 1000251648,
+      "stored_buffers": 32,
+      "tokenizer_sha256": "6b8702047c7d9ef85c7f11ab38c6101ca1d696176728af369a30bf0b12af6b99",
+      "config": {
+        "vocab_size": 65536,
+        "dim": 2048,
+        "n_layers": 14,
+        "n_heads": 32,
+        "cond_dim": 128,
+        "mlp_ratio": 4,
+        "dropout": 0.0,
+        "adaLN": true,
+        "rotary_base": 500000,
+        "max_seq_len": 16384,
+        "pad_token_id": 1,
+        "block_size": 32,
+        "noise_schedule": "log-linear",
+        "noise_eps": 0.001,
+        "sampling_eps": 0.001,
+        "sampling_use_float64": true,
+        "causal_x0": false,
+        "causal_xt": false,
+        "align_prompt_to_block": true,
+        "loophole": true,
+        "loop_layers": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "loop_train_max_loops": 4,
+        "loop_inference_loops": 4,
+        "loop_seed": 42,
+        "loop_iter_conditioning": false,
+        "loop_input_injection": "prelude",
+        "loop_state_init": "noise",
+        "special_tokens": {
+          "im_start": "<|im_start|>",
+          "im_end": "<|im_end|>",
+          "think": "<think>",
+          "think_end": "</think>",
+          "eos": "<|endoftext|>",
+          "pad": "<|pad|>"
+        }
+      },
+      "int8_replaced_layers": 0,
+      "post_load_memory": {
+        "peak_vram_allocated_mib": 1921.83,
+        "peak_vram_reserved_mib": 1926.0,
+        "current_vram_allocated_mib": 1921.83,
+        "current_vram_reserved_mib": 1926.0,
+        "process_rss_mib": 1631.39
+      }
+    },
+    "modes": {
+      "stepwise": {
+        "profile": {
+          "checkpoint": "Rhine-AI/basil-1b-tsd",
+          "revision": "d7b35d413d3fcb9c174b7e52e7dcd61f161af283",
+          "device": "cuda",
+          "dtype": "bfloat16",
+          "quantization": "none",
+          "mode": "stepwise",
+          "max_seq": 512,
+          "loops": 4,
+          "prompt_tokens": 64,
+          "generated_tokens": 128,
+          "forward_passes": 133,
+          "load_time_s": 10.958,
+          "ttfo_s": 0.1947,
+          "elapsed_s": 7.5984,
+          "mean_forward_ms": 56.05,
+          "tokens_per_second": 16.85,
+          "tokens_per_forward": 0.962,
+          "memory": {
+            "peak_vram_allocated_mib": 2002.47,
+            "peak_vram_reserved_mib": 2050.0,
+            "current_vram_allocated_mib": 1958.08,
+            "current_vram_reserved_mib": 2050.0,
+            "process_rss_mib": 1631.39
+          },
+          "extra": {
+            "incomplete_blocks": 0,
+            "committed_tokens": 128,
+            "estimated_flops": 13810358288384,
+            "stop_hit": false,
+            "kv_cache_mib": 36.25
+          }
+        },
+        "output_text": "<think>\nLet \\(a\\) be the number of apples and \\(o\\) be the number of oranges. Alice buys 7 fruits, so \\(a + o = 7\\).\n\nThe total cost is \\(2a + 3o = 17\\).\n\nSolve the system of equations:\n\nFrom \\(a + o = 7\\), express \\(o = 7 - a\\).\n\nSubstitute into the cost equation:  \n\\[2a + 3(7 - a) = 17\\]  \n\\[2a + 21 - 3a = 17\\]  \n\\[-a + 21"
+      },
+      "prefix_eb": {
+        "profile": {
+          "checkpoint": "Rhine-AI/basil-1b-tsd",
+          "revision": "d7b35d413d3fcb9c174b7e52e7dcd61f161af283",
+          "device": "cuda",
+          "dtype": "bfloat16",
+          "quantization": "none",
+          "mode": "prefix_eb",
+          "max_seq": 512,
+          "loops": 4,
+          "prompt_tokens": 64,
+          "generated_tokens": 128,
+          "forward_passes": 39,
+          "load_time_s": 10.958,
+          "ttfo_s": 0.1447,
+          "elapsed_s": 3.2714,
+          "mean_forward_ms": 81.85,
+          "tokens_per_second": 39.13,
+          "tokens_per_forward": 3.282,
+          "memory": {
+            "peak_vram_allocated_mib": 2025.11,
+            "peak_vram_reserved_mib": 2124.0,
+            "current_vram_allocated_mib": 1958.08,
+            "current_vram_reserved_mib": 2124.0,
+            "process_rss_mib": 1631.4
+          },
+          "extra": {
+            "verify_iters": 32,
+            "mix_order_hits": 0,
+            "total_free_commits": 66,
+            "total_accepted": 128,
+            "kv_cache_mib": 36.25
+          }
+        },
+        "output_text": "<think>\nLet \\(a\\) be the number of apples and \\(o\\) be the number of oranges. The total number of fruits is 7, so:\n\\[\na + o = 7\n\\]\n\nThe total cost is $17, with apples costing $2 each and oranges costing $3 each, so:\n\\[\n2a + 3o = 17\n\\]\n\nSolve the system of equations. From the first equation, \\(o = 7 - a\\). Substitute into the second equation:\n\\[\n2a + 3(7 - a) = 17\n\\]\n"
+      },
+      "gated_of": {
+        "profile": {
+          "checkpoint": "Rhine-AI/basil-1b-tsd",
+          "revision": "d7b35d413d3fcb9c174b7e52e7dcd61f161af283",
+          "device": "cuda",
+          "dtype": "bfloat16",
+          "quantization": "none",
+          "mode": "gated_of",
+          "max_seq": 512,
+          "loops": 4,
+          "prompt_tokens": 64,
+          "generated_tokens": 128,
+          "forward_passes": 30,
+          "load_time_s": 10.958,
+          "ttfo_s": 0.1435,
+          "elapsed_s": 2.7366,
+          "mean_forward_ms": 88.78,
+          "tokens_per_second": 46.77,
+          "tokens_per_forward": 4.267,
+          "memory": {
+            "peak_vram_allocated_mib": 2048.49,
+            "peak_vram_reserved_mib": 2164.0,
+            "current_vram_allocated_mib": 1958.08,
+            "current_vram_reserved_mib": 2164.0,
+            "process_rss_mib": 1606.89
+          },
+          "extra": {
+            "verify_iters": 22,
+            "total_free_commits": 43,
+            "total_accepted": 128,
+            "kv_cache_mib": 36.25
+          }
+        },
+        "output_text": "<think>\nLet \\(a\\) be the number of apples and \\(o\\) be the number of oranges. The total cost is \\(2a + 3o = 17\\), and the total number of fruits is \\(a + o = 7\\).\n\nSolve the system of equations:  \nFrom \\(a + o = 7\\), express \\(o = 7 - a\\).  \nSubstitute into the cost equation:  \n\\(2a + 3(7 - a) = 17\\)  \n\\(2a + 21 - 3a = 17\\)  \n\\(-a + 21 ="
+      }
+    }
+  }
+}
