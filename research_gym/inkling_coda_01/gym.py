@@ -194,7 +194,7 @@ def score(public, oracle, rows, visit=41, dose=1.0):
 
     Each root has a complete seven-arm panel, one row per arm. Missing, failed,
     or physically inadmissible panels remain in the ITT denominator as zero
-    candidate advantage and block causal interpretation. Report qualified subset
+    candidate advantage (a coverage-penalized descriptive estimand, not a population causal effect) and block causal interpretation. Report qualified subset
     separately. Numeric readouts are normalized log probabilities over the full
     vocabulary (ten fixed digit masses returned). Native actual final logits use
     actual model output, including soft cap. Lens raw scores are a separate lane.
@@ -212,7 +212,8 @@ def score(public, oracle, rows, visit=41, dose=1.0):
         if row["status"]=="ok":
             for field in ("latent_logp","coda_logp","native_logp"):
                 validate_scores(row[field])
-            require(isinstance(row["native_open_correct"],bool), "native exact outcome missing")
+            require(row["native_greedy_digit"] is None or row["native_greedy_digit"] in ALPHABET,
+                    "native full-vocabulary greedy digit or null required")
             for f in ("delivered_l2","prewrite_max_abs","clean_sham_max_abs"):
                 require(type(row[f]) in (float,int) and math.isfinite(row[f]) and row[f]>=0,
                         "bad physical audit field")
@@ -237,24 +238,25 @@ def score(public, oracle, rows, visit=41, dose=1.0):
         parity=(same and zero["prewrite_max_abs"]==0 and zero["delivered_l2"]==0
                 and zero["clean_sham_max_abs"]<=1e-6 and clean["native_logp"]==zero["native_logp"]
                 and clean["native_logp"]==base["native_logp"]
+                and clean["native_greedy_digit"]==zero["native_greedy_digit"]==base["native_greedy_digit"]
                 and all(p[k]["prewrite_max_abs"]==0 for k in ("random_a","random_b","candidate","zero_component"))
                 and base["delivered_l2"]==0
                 and all(abs(p[k]["delivered_l2"]/dose-1)<=.01 for k in ("random_a","random_b","candidate")))
-        # native_open_correct means exact native final digit under the arm's
-        # intended target: recipient original for clean/zero/base; donor final
-        # for donor/active arms. Validate target-specific native choices from
-        # the full-vocabulary greedy token separately in the collector.
-        rec.update({"clean_native_fidelity":clean["native_open_correct"],
-                    "donor_native_fidelity":donor["native_open_correct"],
+        # Score the full-vocabulary native greedy token against the offline oracle.
+        # A non-digit output or a tie must be recorded as null by the collector.
+        clean_ok=clean["native_greedy_digit"]==a["final"]
+        donor_ok=donor["native_greedy_digit"]==ft
+        rec.update({"clean_native_fidelity":clean_ok,
+                    "donor_native_fidelity":donor_ok,
                     "clean_coda_intermediate":choice(clean["coda_logp"],a["intermediate"]),
                     "clean_latent_intermediate":choice(clean["latent_logp"],a["intermediate"])})
-        if not parity or not clean["native_open_correct"] or not donor["native_open_correct"]:
+        if not parity or not clean_ok or not donor_ok:
             rec["reason"]="physical_delivery_or_positive_control_failed"
             root_records.append(rec);continue
         # Compare candidate to strongest registered random arm by mean effect
         # versus the same zero-component baseline; do not cherry-pick rootwise.
         # For power use candidate - random_a and sham random_b - random_a.
-        native=lambda r: choice(r["native_logp"],ft)
+        native=lambda r: int(r["native_greedy_digit"]==ft)
         cand_gain=native(cand)-native(ra)
         latent_gain=choice(cand["latent_logp"],it)-choice(ra["latent_logp"],it)
         coda_gain=choice(cand["coda_logp"],it)-choice(ra["coda_logp"],it)
@@ -268,12 +270,13 @@ def score(public, oracle, rows, visit=41, dose=1.0):
                     "coda_candidate_vs_random_a":coda_gain,
                     "coda_compatibility_delta_nats":cand["coda_logp"][it]-base["coda_logp"][it],
                     "native_compatibility_delta_nats":cand["native_logp"][ft]-base["native_logp"][ft],
-                    "native_candidate_open_success":cand["native_open_correct"],
-                    "native_random_a_open_success":ra["native_open_correct"],
-                    "native_random_b_open_success":rb["native_open_correct"]})
+                    "native_candidate_open_success":bool(native(cand)),
+                    "native_random_a_open_success":bool(native(ra)),
+                    "native_random_b_open_success":bool(native(rb)),
+                    "native_candidate_vs_random_a_forced_digit":choice(cand["native_logp"],ft)-choice(ra["native_logp"],ft)})
         root_records.append(rec);qualified.append(rec)
     all_d=[r.get("native_candidate_vs_random_a_itt",0) for r in root_records]
-    report={"scope":"development only, forced digit choice and separately recorded native exact output",
+    report={"scope":"development only; native full-vocabulary greedy digit primary, forced digit lens choices diagnostic",
             "n_roots":len(root_records),"n_rows":len(rows),"n_eligible":len(qualified),
             "visit":visit,"dose":dose,"roots":root_records,"native_itt":summarize(all_d),
             "qualified":{},"confirmation_authorized":False}
