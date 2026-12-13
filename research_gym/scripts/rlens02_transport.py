@@ -145,7 +145,7 @@ def run(a):
     mean=lambda x:sum(x)/len(x)
     dump("summary.json",{"status":"DEVELOPMENT_ONLY","clean_accuracy":mean([r["clean_correct"] for r in records]),
          "primary_mean":mean([float(r["paired_effect"]) for r in pilot]),"mean_damage":{k:mean([r["arms"][k]["damage"] for r in records]) for k in directions},
-         "degenerate_counts":{k:sum(r["arms"][k]["degenerate"] for r in records]) for k in directions},"dose":dose,
+         "degenerate_counts":{k:sum(r["arms"][k]["degenerate"] for r in records) for k in directions},"dose":dose,
          "seconds":time.monotonic()-start,"peak_reserved_mib":torch.cuda.max_memory_reserved()/2**20 if a.device.startswith("cuda") else None,
          "board_end":nvidia_smi_mem_mib() if a.device.startswith("cuda") else {},"hashes":{p.name:sha(p) for p in a.out.iterdir()}})
 
