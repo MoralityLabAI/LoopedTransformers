@@ -1,0 +1,2484 @@
+{
+  "campaign_id": "LT-RLENS-01",
+  "generated_utc": "2026-12-13T14:57:51.902334+00:00",
+  "git_branch": "research/lt-rlens-01-3050",
+  "git_head_before_commit": "d5619e64ecd486ad704d5b11429ddd12e04438de",
+  "pinned_starting_commit": "d5619e64ecd486ad704d5b11429ddd12e04438de",
+  "hardware_constraint": "NVIDIA GeForce RTX 3050 Laptop GPU (4096 MiB VRAM) exclusively; no cloud or RTX 5080 used.",
+  "sealed_eval_policy": "No sealed confirmation banks or historical held-out benchmarks (e.g. ARG-03-N) were opened. All causal results are unsealed development pilots.",
+  "excluded_non_shareable": [
+    "tmp/trained_ckpts/*.final.pt (local model weights)",
+    "tmp/adapted_ckpts/*.final.pt (adapted SPC-04 weights)",
+    "tmp/evalmath/ (external EvalMath repository clone)",
+    "Raw Basil-1B generated text traces (excluded due to undeclared upstream SPDX license)"
+  ],
+  "environment_fingerprint": {
+    "cuda_available": true,
+    "cuda_version": "12.6",
+    "cudnn_version": 90701,
+    "git_branch": "research/lt-rlens-01-3050",
+    "git_starting_commit": "d5619e64ecd486ad704d5b11429ddd12e04438de",
+    "gpu_capability": [
+      8,
+      6
+    ],
+    "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "gpu_total_mib": 4095.5,
+    "loopscope_toy_sha256": "cb353d7c3d63a784d6868e6c1122da46bf92e7e291ec9d1b46d12fdc08e3f539",
+    "nvidia_smi_snapshot": "NVIDIA GeForce RTX 3050 Laptop GPU, 610.62, 4096 MiB, 0 MiB, 3962 MiB, 67, 7.52 W, 75.00 W",
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.5",
+    "python_executable": "D:\\venvs\\jrpg-voice\\Scripts\\python.exe",
+    "rlens3050_sha256": "0fcfd4f8ac01cc4fe9bd5e518d0312098b6dce855fcf1918473950eb0d21a265",
+    "test_rlens3050_sha256": "787a5296e7b1551e915cd3732040c209dc5d7930222e7fbc5d62094a7f8ca60f",
+    "timestamp_utc": "2026-12-13T12:56:40Z",
+    "torch_version": "2.7.1+cu126"
+  },
+  "evalmath_summary": {
+    "n_scored_dirs": 59,
+    "n_pilots": 59,
+    "n_fsi": 58,
+    "n_authorized_confirmations": 0
+  },
+  "code_files": [
+    {
+      "path": "research_gym/scripts/rlens3050.py",
+      "bytes": 13992,
+      "sha256": "0fcfd4f8ac01cc4fe9bd5e518d0312098b6dce855fcf1918473950eb0d21a265"
+    },
+    {
+      "path": "research_gym/scripts/rlens3050_basil.py",
+      "bytes": 41374,
+      "sha256": "5a77e7b5cee41fc1c3be5ad2d4d65c6b24596daf87dd8ea6bed6f20c67ef41bd"
+    },
+    {
+      "path": "research_gym/scripts/rlens3050_bpd.py",
+      "bytes": 23042,
+      "sha256": "17e5bd3b2fcd18978be0223462d9b246abc322aababa1f607a81bb2633a4f710"
+    },
+    {
+      "path": "research_gym/scripts/rlens3050_dense.py",
+      "bytes": 30171,
+      "sha256": "6e98b7ebc9ce220b0f40e48de0dbf0bb43a376aa7a08c570d6ebb60e724d80ad"
+    },
+    {
+      "path": "research_gym/scripts/rlens3050_eval_ext.py",
+      "bytes": 24365,
+      "sha256": "47ac6ce2b9dc4fce09b523dd70663e7bf5e5fe7ee7ed4847ebf08565dea91524"
+    },
+    {
+      "path": "research_gym/scripts/rlens3050_evalmath_runner.py",
+      "bytes": 4746,
+      "sha256": "90b9b1aa08f3b5633ef2c1d8da92ba00e5ecae8521898a50a56cab3a2cd50968"
+    },
+    {
+      "path": "research_gym/scripts/rlens3050_figures.py",
+      "bytes": 13575,
+      "sha256": "fd04e7c36bd2830831aa459d3a704f5d16616922bde1388ce3a5aa49140675e8"
+    },
+    {
+      "path": "research_gym/scripts/rlens3050_make_figures.py",
+      "bytes": 11027,
+      "sha256": "d802502cf437a919be0f4d9f1d63ace521bf2908256a5f8f1cb3405a1b6b3e37"
+    },
+    {
+      "path": "research_gym/scripts/rlens3050_manifest.py",
+      "bytes": 4332,
+      "sha256": "82574a73ec2fb999b2cc332b3ed6c573036b7e8d3f9eaf7bb24c230a5403a28b"
+    },
+    {
+      "path": "research_gym/scripts/rlens3050_models.py",
+      "bytes": 11136,
+      "sha256": "f8a7830642a0e7de3d46709d7f015be8fa6fb69644a26ddc0f25cfc05795ef4f"
+    },
+    {
+      "path": "research_gym/scripts/rlens3050_train.py",
+      "bytes": 12314,
+      "sha256": "561da0181429cff126f3e84e1ec460b618f71c5ddc59860908e7fd73070204bb"
+    },
+    {
+      "path": "tests/test_rlens3050.py",
+      "bytes": 3051,
+      "sha256": "787a5296e7b1551e915cd3732040c209dc5d7930222e7fbc5d62094a7f8ca60f"
+    },
+    {
+      "path": "tests/test_rlens3050_extensions.py",
+      "bytes": 11049,
+      "sha256": "e92c9c5cd8203caace3352cc9f5543034a9216da961af2ab6c9f106c3ef689a5"
+    }
+  ],
+  "artifact_count": 474,
+  "artifact_total_bytes": 30682888,
+  "artifacts": [
+    {
+      "path": "experiments/lt_rlens_01/checkpoint_provenance_audit.json",
+      "bytes": 11674,
+      "sha256": "221ec46bcf2978fcef28ff8b6888d3e3b1f3aea631b6c499adf3783f82b7fb52"
+    },
+    {
+      "path": "experiments/lt_rlens_01/environment_fingerprint.json",
+      "bytes": 939,
+      "sha256": "c6929a5832379061310025e27f71c5067e53d5e895832256b5b959b2da9a0df0"
+    },
+    {
+      "path": "experiments/lt_rlens_01/evalmath_master_summary.json",
+      "bytes": 97309,
+      "sha256": "eefe7863795707e13494ac2b5b1fdd0c3771955f5a4099e62e8c2569fdd4f726"
+    },
+    {
+      "path": "experiments/lt_rlens_01/figures/fig1_phase_b_tournament.png",
+      "bytes": 24550,
+      "sha256": "c312b8592baf7495842476fe0306b2ad9c377704e7761bf3e63a84e0e0282d16"
+    },
+    {
+      "path": "experiments/lt_rlens_01/figures/fig1_phase_b_tournament.svg",
+      "bytes": 13184,
+      "sha256": "f3261d6e7e51a88b53947dfe48fcb37527c01b13f63e16e4512d273d6e91f2f1"
+    },
+    {
+      "path": "experiments/lt_rlens_01/figures/fig2a_phase_c_depth_cosine.png",
+      "bytes": 28291,
+      "sha256": "046bb862f2636efd459f508372829a1dc6a5c94e3dd91ee4385b7957a223bece"
+    },
+    {
+      "path": "experiments/lt_rlens_01/figures/fig2a_phase_c_depth_cosine.svg",
+      "bytes": 5422,
+      "sha256": "4d9d293c0ff46964183066c57b6210384fd8432ea654c5f6039dbee7c9a5d18f"
+    },
+    {
+      "path": "experiments/lt_rlens_01/figures/fig2b_phase_c_relp_amplification.png",
+      "bytes": 24063,
+      "sha256": "d4ae2f1ceb13e7a748ed4bf42a9632090944340e2d8f345879f74c4ce8adaf84"
+    },
+    {
+      "path": "experiments/lt_rlens_01/figures/fig2b_phase_c_relp_amplification.svg",
+      "bytes": 5398,
+      "sha256": "9ea7d4a9e176ca7ae560cab646a46c3db9eaf70d8fbff75f2404aafc02932c0b"
+    },
+    {
+      "path": "experiments/lt_rlens_01/figures/fig3_phase_d_dense_lm.png",
+      "bytes": 26868,
+      "sha256": "28989200992e514ebb619b312ae854e4cef53573a3fcf8bfbb9eb5a90fd2a161"
+    },
+    {
+      "path": "experiments/lt_rlens_01/figures/fig3_phase_d_dense_lm.svg",
+      "bytes": 11758,
+      "sha256": "f2964d030272fc29ab470775ea824f4793760816685f4b95b4d204fa689e428d"
+    },
+    {
+      "path": "experiments/lt_rlens_01/figures/fig4_phase_e_basil_coda.png",
+      "bytes": 24987,
+      "sha256": "2295c9f5ff9e47d7843de2ee775b7000b832adfde93a6f14c26c2d3f0ca05e67"
+    },
+    {
+      "path": "experiments/lt_rlens_01/figures/fig4_phase_e_basil_coda.svg",
+      "bytes": 9117,
+      "sha256": "695f5663f4e6a866e7d92e8d41322c59f97fe07f14f8320fec9f0b7686ebff65"
+    },
+    {
+      "path": "experiments/lt_rlens_01/figures/fig5_phase_f_bpd_transfer.png",
+      "bytes": 22420,
+      "sha256": "b3d1dd5661e263f569076860fa029d75828fbb44700e91870149d928df46ea73"
+    },
+    {
+      "path": "experiments/lt_rlens_01/figures/fig5_phase_f_bpd_transfer.svg",
+      "bytes": 14577,
+      "sha256": "e11a445fa04fae3d956529e0a7f7db93353380aae9864f25f4a70b0a4740b9cd"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_a_qualification.json",
+      "bytes": 1136,
+      "sha256": "ea26c9e3d22bc7916bbd9e62c38401104270e721790fc7330f47de35ff502bfb"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_a_smoke_run1/cases.jsonl",
+      "bytes": 12929,
+      "sha256": "e313cc9812059ec5c0278b1a33bf292bb7e30f1e880ba3e1f3419e63e4904fb1"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_a_smoke_run1/fsi.json",
+      "bytes": 2389,
+      "sha256": "b5bc8fe8a8136e3007ef66fe29da1bfd84334b589ee01a470ba97c8a9bb027a8"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_a_smoke_run1/fsi_cases.jsonl",
+      "bytes": 1030,
+      "sha256": "d1d8c5e033dcb7b0dc7991b17924710c013b3c29a7924a7c527dcd8f5b689e87"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_a_smoke_run1/fsi_registration.json",
+      "bytes": 428,
+      "sha256": "3ff5ad878493519c16dc24222eed1b8b855f9ecb8d2b82ea45ad5e9342952ebb"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_a_smoke_run1/maps.pt",
+      "bytes": 11206,
+      "sha256": "f0cca70579ac802433754dee1136d6f028d571d1474b6160f69395b2f4c40592"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_a_smoke_run1/pilot.json",
+      "bytes": 1575,
+      "sha256": "a76f6d2e2748d4fe7543c74cdd8f0a5b79f7adacbdd752a1116eaa53d3727225"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_a_smoke_run1/preflight.json",
+      "bytes": 1599,
+      "sha256": "79e7ca8c3ee20990a4fc5bafaa41031b5bfde4ab493f9a0026a37745d5deedf4"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_a_smoke_run1/registration.json",
+      "bytes": 5083,
+      "sha256": "0b4380faeffda018427bc7cba02a3c8f2033e7d600fa542eb7177408a93a3718"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_a_smoke_run1/report.json",
+      "bytes": 1511,
+      "sha256": "54a3dfe8c9696357732649919b25a12231f70ab7f7aa4b590846832d3d1e84fb"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_a_smoke_run2/cases.jsonl",
+      "bytes": 12929,
+      "sha256": "e313cc9812059ec5c0278b1a33bf292bb7e30f1e880ba3e1f3419e63e4904fb1"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_a_smoke_run2/fsi.json",
+      "bytes": 2389,
+      "sha256": "b5bc8fe8a8136e3007ef66fe29da1bfd84334b589ee01a470ba97c8a9bb027a8"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_a_smoke_run2/fsi_cases.jsonl",
+      "bytes": 1030,
+      "sha256": "d1d8c5e033dcb7b0dc7991b17924710c013b3c29a7924a7c527dcd8f5b689e87"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_a_smoke_run2/fsi_registration.json",
+      "bytes": 428,
+      "sha256": "3ff5ad878493519c16dc24222eed1b8b855f9ecb8d2b82ea45ad5e9342952ebb"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_a_smoke_run2/maps.pt",
+      "bytes": 11206,
+      "sha256": "f0cca70579ac802433754dee1136d6f028d571d1474b6160f69395b2f4c40592"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_a_smoke_run2/pilot.json",
+      "bytes": 1575,
+      "sha256": "a76f6d2e2748d4fe7543c74cdd8f0a5b79f7adacbdd752a1116eaa53d3727225"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_a_smoke_run2/preflight.json",
+      "bytes": 1599,
+      "sha256": "79e7ca8c3ee20990a4fc5bafaa41031b5bfde4ab493f9a0026a37745d5deedf4"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_a_smoke_run2/registration.json",
+      "bytes": 5083,
+      "sha256": "0b4380faeffda018427bc7cba02a3c8f2033e7d600fa542eb7177408a93a3718"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_a_smoke_run2/report.json",
+      "bytes": 1512,
+      "sha256": "19026e5a23c4141fd869616faf6b9735beea4baeaee34068e351bbec3ca981c1"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b/evalmath_phase_b.json",
+      "bytes": 11175,
+      "sha256": "e632d07a931a66fd724572eca14719ef04e66cf9a97876b785167f72265db9e9"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b/lc16_d128_T8_lam0_s1/cases.jsonl",
+      "bytes": 261623,
+      "sha256": "c763b2303e9c54fa22a26d8c0234bb3ff03755e46bc64a30f78295680fe39302"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b/lc16_d128_T8_lam0_s1/fsi.json",
+      "bytes": 2375,
+      "sha256": "9401c290957ab6a0c0679d16a4628e51c00d6fc96261059babc607a4aa58003e"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b/lc16_d128_T8_lam0_s1/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "28a8ad1d941b07bd3636d03764532bb9f5b07af06cceae958056dba6d6a4c89f"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b/lc16_d128_T8_lam0_s1/fsi_registration.json",
+      "bytes": 428,
+      "sha256": "3ff5ad878493519c16dc24222eed1b8b855f9ecb8d2b82ea45ad5e9342952ebb"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b/lc16_d128_T8_lam0_s1/maps.pt",
+      "bytes": 133062,
+      "sha256": "0a033a4163163efcfc4cb1429434937a5bdb44b11fbf1f4718393be10d9cd5f6"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b/lc16_d128_T8_lam0_s1/pilot.json",
+      "bytes": 14453,
+      "sha256": "cba55b6e6d3873f45caa8a716aa6cbc674cd78eb9ccd87aae37cdfc4dfe5020e"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b/lc16_d128_T8_lam0_s1/preflight.json",
+      "bytes": 1560,
+      "sha256": "30573d94afdaf5b8e476d321d3b3f4e7fc3c0fbb1ddded2cc472e60ca627e4f5"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b/lc16_d128_T8_lam0_s1/registration.json",
+      "bytes": 133787,
+      "sha256": "4bc1d14b8697f49ee1e4e392dc743c1adac48649a9f0a17628d502f672476194"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b/lc16_d128_T8_lam0_s1/report.json",
+      "bytes": 2046,
+      "sha256": "3ff05fa0349454569025706f8618d9fc70ea2738c3dc952e857b4ffc3997a9bb"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b/lc16_d128_T8_lam0_s2/cases.jsonl",
+      "bytes": 261680,
+      "sha256": "ceab1d9f6baab20471a1d28319ca893466aead77ba7846e99f66190d7e9042db"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b/lc16_d128_T8_lam0_s2/fsi.json",
+      "bytes": 2375,
+      "sha256": "9401c290957ab6a0c0679d16a4628e51c00d6fc96261059babc607a4aa58003e"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b/lc16_d128_T8_lam0_s2/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "28a8ad1d941b07bd3636d03764532bb9f5b07af06cceae958056dba6d6a4c89f"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b/lc16_d128_T8_lam0_s2/fsi_registration.json",
+      "bytes": 428,
+      "sha256": "3ff5ad878493519c16dc24222eed1b8b855f9ecb8d2b82ea45ad5e9342952ebb"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b/lc16_d128_T8_lam0_s2/maps.pt",
+      "bytes": 133062,
+      "sha256": "844db0f917bb1ab4f8609cdec71fb4929695fe4cfd796132bcf34b96e49a107c"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b/lc16_d128_T8_lam0_s2/pilot.json",
+      "bytes": 14363,
+      "sha256": "43a54520a8d30877fab6f64af63c6480ec73db1e2705e5836ce4b90af63afe02"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b/lc16_d128_T8_lam0_s2/preflight.json",
+      "bytes": 1559,
+      "sha256": "d18c49fd6fd7c317222cef796598e70df5f887d0726349c5146856dcd9d84d3a"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b/lc16_d128_T8_lam0_s2/registration.json",
+      "bytes": 133787,
+      "sha256": "92095238f271828db5ebeb5a7e452f79ef77ba0ff55d05a742e3eeac38c4d315"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b/lc16_d128_T8_lam0_s2/report.json",
+      "bytes": 2088,
+      "sha256": "6e79dbb8229a6a9b8cac991ac241594e7c49e784563bfad377cf5610a3d4ffb9"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b/lc16_d128_T8_lam0p1_s1/cases.jsonl",
+      "bytes": 261486,
+      "sha256": "cdcfc07c839404d3be08001093d3ae65a321995b2db8ef04ef9ab6cc8b12c416"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b/lc16_d128_T8_lam0p1_s1/fsi.json",
+      "bytes": 2375,
+      "sha256": "9401c290957ab6a0c0679d16a4628e51c00d6fc96261059babc607a4aa58003e"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b/lc16_d128_T8_lam0p1_s1/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "28a8ad1d941b07bd3636d03764532bb9f5b07af06cceae958056dba6d6a4c89f"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b/lc16_d128_T8_lam0p1_s1/fsi_registration.json",
+      "bytes": 428,
+      "sha256": "3ff5ad878493519c16dc24222eed1b8b855f9ecb8d2b82ea45ad5e9342952ebb"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b/lc16_d128_T8_lam0p1_s1/maps.pt",
+      "bytes": 133062,
+      "sha256": "ace35607705e063c62698ac2ac810e41e6c6960ef9dec32d869a2c89abdcbad4"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b/lc16_d128_T8_lam0p1_s1/pilot.json",
+      "bytes": 14509,
+      "sha256": "fddf36eb9b3afc1daff5f234a967d1353d461685e4ba75bd0afd12c144256e49"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b/lc16_d128_T8_lam0p1_s1/preflight.json",
+      "bytes": 1562,
+      "sha256": "18fb2720955c0e0dcf2f89fb6f7069b6b435cf2ab8eb67f245977331b948f5d5"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b/lc16_d128_T8_lam0p1_s1/registration.json",
+      "bytes": 133787,
+      "sha256": "9e5783272505c8bb5884e581cf605de43981a9feecbeb54c454c78b0649ba9b6"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b/lc16_d128_T8_lam0p1_s1/report.json",
+      "bytes": 2032,
+      "sha256": "2c1269b94c8dc9763ddd1fdc1a147c2f3bab0f982f616e6e0482281e6e78d74c"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b/lc16_d128_T8_lam0p1_s2/cases.jsonl",
+      "bytes": 261567,
+      "sha256": "3217534109a6fa1a6dc3dce1f4fb3c4f902f8f6a87e214cce5c07423570765e9"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b/lc16_d128_T8_lam0p1_s2/fsi.json",
+      "bytes": 2375,
+      "sha256": "9401c290957ab6a0c0679d16a4628e51c00d6fc96261059babc607a4aa58003e"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b/lc16_d128_T8_lam0p1_s2/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "28a8ad1d941b07bd3636d03764532bb9f5b07af06cceae958056dba6d6a4c89f"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b/lc16_d128_T8_lam0p1_s2/fsi_registration.json",
+      "bytes": 428,
+      "sha256": "3ff5ad878493519c16dc24222eed1b8b855f9ecb8d2b82ea45ad5e9342952ebb"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b/lc16_d128_T8_lam0p1_s2/maps.pt",
+      "bytes": 133062,
+      "sha256": "e9cf91bad52bccb15bee7bb3acf0972daea093f721b7ae12fa7450758ac9b2dc"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b/lc16_d128_T8_lam0p1_s2/pilot.json",
+      "bytes": 14428,
+      "sha256": "88f06b20ff770296bd5ae614394c56afc57bb4e102a8ec4bba6c72aaa9025e3d"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b/lc16_d128_T8_lam0p1_s2/preflight.json",
+      "bytes": 1550,
+      "sha256": "c096db335efd3b2e5162ccb83d410c03dd11df39a169419077371999f0694acc"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b/lc16_d128_T8_lam0p1_s2/registration.json",
+      "bytes": 133787,
+      "sha256": "b2ef5d23f9779a45ce2831ad03bb1ff29152c8d074c385ac735758378e7cd928"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b/lc16_d128_T8_lam0p1_s2/report.json",
+      "bytes": 2044,
+      "sha256": "21e8b48054126982085195cb80b39dafcd935a0de8ab6540588b193a5fe220a0"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b/lc16_d128_T8_lam1_s1/cases.jsonl",
+      "bytes": 261460,
+      "sha256": "cac0e509ea7e235c1cf01fdb1149d9994fffcde590cf348708f5950c51b19c58"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b/lc16_d128_T8_lam1_s1/fsi.json",
+      "bytes": 2375,
+      "sha256": "9401c290957ab6a0c0679d16a4628e51c00d6fc96261059babc607a4aa58003e"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b/lc16_d128_T8_lam1_s1/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "28a8ad1d941b07bd3636d03764532bb9f5b07af06cceae958056dba6d6a4c89f"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b/lc16_d128_T8_lam1_s1/fsi_registration.json",
+      "bytes": 428,
+      "sha256": "3ff5ad878493519c16dc24222eed1b8b855f9ecb8d2b82ea45ad5e9342952ebb"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b/lc16_d128_T8_lam1_s1/maps.pt",
+      "bytes": 133062,
+      "sha256": "3f0567504b6a9e87039f2af3ad0983f126549a63b7e09d32e8f4d4e90eb6d78a"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b/lc16_d128_T8_lam1_s1/pilot.json",
+      "bytes": 14492,
+      "sha256": "18bae1e5e4bd79814f423a76e3e17392074b6c38345ed7a563eaf07cac17a42d"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b/lc16_d128_T8_lam1_s1/preflight.json",
+      "bytes": 1565,
+      "sha256": "cd4e1693496e65269a04aec8cd57495dba3f204d322c59e204966b3d0646bbd6"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b/lc16_d128_T8_lam1_s1/registration.json",
+      "bytes": 133785,
+      "sha256": "3df7076485622dca9c266872c4211375cf2e3621da5d99c22605b64aa59d9d79"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b/lc16_d128_T8_lam1_s1/report.json",
+      "bytes": 2045,
+      "sha256": "2c652bbea7940bc75f256d98950917f447daa7bbb137acf9a6b6cac0a6fb33de"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b/spc04_seed41522/cases.jsonl",
+      "bytes": 165532,
+      "sha256": "493f38d7a9c9b0235bf4af0b85a6d919cff76999a8321a9f72dde40097f29832"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b/spc04_seed41522/fsi.json",
+      "bytes": 2375,
+      "sha256": "3703cf7ac9bed62af3703b143b521ffe14d653f6169568f968c3e3e8c1757f9f"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b/spc04_seed41522/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "6bf6410985e4ba54e6e44a6f017214f607f7cab82e651d9bb545e041b2865184"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b/spc04_seed41522/fsi_registration.json",
+      "bytes": 428,
+      "sha256": "3ff5ad878493519c16dc24222eed1b8b855f9ecb8d2b82ea45ad5e9342952ebb"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b/spc04_seed41522/maps.pt",
+      "bytes": 11206,
+      "sha256": "50b20bc30aeb451f75ed7cbdb1b25335ac40252e75d3df907e63d6d37701003f"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b/spc04_seed41522/pilot.json",
+      "bytes": 14333,
+      "sha256": "71078b8966d947b8b37b0440a9becee2e41c4504bf6015333af6bf84575dacba"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b/spc04_seed41522/preflight.json",
+      "bytes": 1654,
+      "sha256": "882e1255f75f0b84da6d0574f906e35f030f030a71952b156d91cce6359cfdb3"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b/spc04_seed41522/registration.json",
+      "bytes": 82492,
+      "sha256": "2053e5be686bbbdadbf2eb3b85728bf97b0e2122d44449e1346688f6ac4e0c57"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b/spc04_seed41522/report.json",
+      "bytes": 1632,
+      "sha256": "456240b3cb8eb630d5f0d1d104bc508374aff5d06dab4c7a3f888b1645010a9e"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b/spc04_seed41523/cases.jsonl",
+      "bytes": 165202,
+      "sha256": "63f07f18fcb8a91a7db6a65fd39630bf8cfa1e5e12e73430b6580e9280b8fe7e"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b/spc04_seed41523/fsi.json",
+      "bytes": 2375,
+      "sha256": "3703cf7ac9bed62af3703b143b521ffe14d653f6169568f968c3e3e8c1757f9f"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b/spc04_seed41523/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "6bf6410985e4ba54e6e44a6f017214f607f7cab82e651d9bb545e041b2865184"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b/spc04_seed41523/fsi_registration.json",
+      "bytes": 428,
+      "sha256": "3ff5ad878493519c16dc24222eed1b8b855f9ecb8d2b82ea45ad5e9342952ebb"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b/spc04_seed41523/maps.pt",
+      "bytes": 11206,
+      "sha256": "9a8ba5ddb59e6e9034b904617201b82df2838ae126bc722b6025593092b22694"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b/spc04_seed41523/pilot.json",
+      "bytes": 14360,
+      "sha256": "74f942eb66111b0ef6f52e4ea904918f72e060f3f96baa430797851b0954acd2"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b/spc04_seed41523/preflight.json",
+      "bytes": 1570,
+      "sha256": "08996aec446025bd26a8d8ea759c963864300831fde64ca195a7f0876926fe87"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b/spc04_seed41523/registration.json",
+      "bytes": 82492,
+      "sha256": "4ad5cc48240a2b4a99a5c02545890284334120e0735aac40f3dccdbcd54a6feb"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b/spc04_seed41523/report.json",
+      "bytes": 1643,
+      "sha256": "652fc06d30edeec0a5d62748d63456430275004920c35d63ebfdce2a19870505"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/evalmath_phase_b_ext.json",
+      "bytes": 16353,
+      "sha256": "594d709cf7b27929f88f72ddfd66d7b673a556615e6a5d7f5b32fdbbcf9f192b"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/lc16_d128_T8_lam0_s1/cases_ext.jsonl",
+      "bytes": 513422,
+      "sha256": "d95a2c1a50aec4af796791e8a4fbb4aa565c3c8262cf3fe70961b95575c65bcf"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/lc16_d128_T8_lam0_s1/fsi.json",
+      "bytes": 2384,
+      "sha256": "408a69330b7f7f4a3b704604bd4c39b33c48a8b89b35fcb36a58451ed1f1e49f"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/lc16_d128_T8_lam0_s1/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "28a8ad1d941b07bd3636d03764532bb9f5b07af06cceae958056dba6d6a4c89f"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/lc16_d128_T8_lam0_s1/fsi_registration.json",
+      "bytes": 437,
+      "sha256": "d6739831b8968ddcd8adaf4598c1fcdb3ae532866009bf3c15bbe65cbda3d604"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/lc16_d128_T8_lam0_s1/pilot.json",
+      "bytes": 14472,
+      "sha256": "113ace1e32740c7db3cec9a3696e2b9af1a6fcb49137fb5182d3c88dd7b3a8c0"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/lc16_d128_T8_lam0_s1/preflight.json",
+      "bytes": 1586,
+      "sha256": "8fefa9827d21bbf9b6d01317f4792d3550ba78d0d73341508f44c878fc7e2b82"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/lc16_d128_T8_lam0_s1/summary_ext.json",
+      "bytes": 23284,
+      "sha256": "82bd478fe60f3e8c5e64c790922e4275d9ee51e09e1413c634a5c940b7658364"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/lc16_d128_T8_lam0_s2/cases_ext.jsonl",
+      "bytes": 513457,
+      "sha256": "e50e839af624718eb5e625a21f8c847c42aeec50050edcfdb10b898b02bb3bbd"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/lc16_d128_T8_lam0_s2/fsi.json",
+      "bytes": 2384,
+      "sha256": "43750eb4f8491286da772fc0cb8bd5f877eb6cadb3ddf1a3be7ab7eb0c160a9d"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/lc16_d128_T8_lam0_s2/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "28a8ad1d941b07bd3636d03764532bb9f5b07af06cceae958056dba6d6a4c89f"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/lc16_d128_T8_lam0_s2/fsi_registration.json",
+      "bytes": 437,
+      "sha256": "2139c250f4467d3c32c68e14641dfb30d8b5e25dc9050a06b45028f4a85a6ce3"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/lc16_d128_T8_lam0_s2/pilot.json",
+      "bytes": 14397,
+      "sha256": "7b0aa039f6d733468b031fa0bb4bcb2e943cd222b40ff7b160f3126798783ef6"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/lc16_d128_T8_lam0_s2/preflight.json",
+      "bytes": 1587,
+      "sha256": "661dd6080337b609731b4ac1c85e568f6e173edcb43d9fdc289cc3b68029f6f8"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/lc16_d128_T8_lam0_s2/summary_ext.json",
+      "bytes": 23311,
+      "sha256": "200a3bafaa552915d75822125851c89208fed7a998c8134d952001d76da219db"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/lc16_d128_T8_lam0p1_s1/cases_ext.jsonl",
+      "bytes": 513034,
+      "sha256": "f53959c7d18e24234740bec1b88eeefbbadc7a4d63e314b947bc572aafaed35e"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/lc16_d128_T8_lam0p1_s1/fsi.json",
+      "bytes": 2386,
+      "sha256": "298ab96f364672041fe5b04b357b2e39875adfc96cdcab7767eb5515ee7343da"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/lc16_d128_T8_lam0p1_s1/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "28a8ad1d941b07bd3636d03764532bb9f5b07af06cceae958056dba6d6a4c89f"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/lc16_d128_T8_lam0p1_s1/fsi_registration.json",
+      "bytes": 439,
+      "sha256": "6c76d1376fae7df5c0f107f7ad80d59e90842a43a87cfd0706914b6d657bd90e"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/lc16_d128_T8_lam0p1_s1/pilot.json",
+      "bytes": 14542,
+      "sha256": "d85491749846a4f385bba0609f11a2bf9465de9f57055739313684a7932f885a"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/lc16_d128_T8_lam0p1_s1/preflight.json",
+      "bytes": 1593,
+      "sha256": "d2084dbef65d79ed83e701dcf11d21a3d112a77bcadddb47cd15d30d2f9c7d8c"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/lc16_d128_T8_lam0p1_s1/summary_ext.json",
+      "bytes": 23199,
+      "sha256": "3391c4f8f5c62bc17da208f96255fc063922293d5f6b389b21b5a1372850c01a"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/lc16_d128_T8_lam0p1_s2/cases_ext.jsonl",
+      "bytes": 513179,
+      "sha256": "7cd731f8aa0c6bb41b24382a1ff0e021694bea927e414c1546addd08dd5fbb49"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/lc16_d128_T8_lam0p1_s2/fsi.json",
+      "bytes": 2386,
+      "sha256": "8da990ebd633f07e661bd2ccf9eaa7097721c9888245180dde92e39559703aa8"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/lc16_d128_T8_lam0p1_s2/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "28a8ad1d941b07bd3636d03764532bb9f5b07af06cceae958056dba6d6a4c89f"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/lc16_d128_T8_lam0p1_s2/fsi_registration.json",
+      "bytes": 439,
+      "sha256": "4fd51e406b6fbe1b43dadc524c4a8dd4474e6a40ba6ad14728b15e1c353e8c0d"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/lc16_d128_T8_lam0p1_s2/pilot.json",
+      "bytes": 14460,
+      "sha256": "8aaab736d066d2ac870141b09f34883aca511c3c969a09295a5942ff72315149"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/lc16_d128_T8_lam0p1_s2/preflight.json",
+      "bytes": 1579,
+      "sha256": "7fa7f357bd6ba86b64834f7bf452dc94b2344905b000f057b44945767bce565c"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/lc16_d128_T8_lam0p1_s2/summary_ext.json",
+      "bytes": 23221,
+      "sha256": "0216c8ca6d55cfd23e56d54e107ef43eb781337a60dfdd4d53c92dee20b2d650"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/lc16_d128_T8_lam1_s1/cases_ext.jsonl",
+      "bytes": 512723,
+      "sha256": "417f8bc77b60581c4d37b7a0fe6396a7ff1f8b1bf1b5cc66d8087dd52211c100"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/lc16_d128_T8_lam1_s1/fsi.json",
+      "bytes": 2384,
+      "sha256": "0a08cbe2f8cb737aa30b2a6500fb0ea67efd870635e31a8122bdbe2420ae3916"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/lc16_d128_T8_lam1_s1/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "28a8ad1d941b07bd3636d03764532bb9f5b07af06cceae958056dba6d6a4c89f"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/lc16_d128_T8_lam1_s1/fsi_registration.json",
+      "bytes": 437,
+      "sha256": "85a266723610d8eb42ed50dc1a50eb33d0dd8fba3445f0050bacf76f88a39053"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/lc16_d128_T8_lam1_s1/pilot.json",
+      "bytes": 14547,
+      "sha256": "d10112015383854468c478fd8e31dfb66185d369b8d03d9c4c1256560a003e3d"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/lc16_d128_T8_lam1_s1/preflight.json",
+      "bytes": 1592,
+      "sha256": "7dbf39639453200147041322173a8f2645670cdc5442086f4a65c61c389d7f58"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/lc16_d128_T8_lam1_s1/summary_ext.json",
+      "bytes": 23159,
+      "sha256": "5c3b9133bb52d2a9395aca5d1cfbc907d2f9ae58928925f176b2e0faf9122a6e"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/spc04_seed41522/cases_ext.jsonl",
+      "bytes": 420447,
+      "sha256": "30d074f4755306872c3e5b566b5cc9a763f597520e5bc5ef7bfe4a950bacf1f8"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/spc04_seed41522/fsi.json",
+      "bytes": 2385,
+      "sha256": "4838082a35ed9a2c2a449eb91d4079bccdc8b6715063b7d5537020296a0f7258"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/spc04_seed41522/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "6bf6410985e4ba54e6e44a6f017214f607f7cab82e651d9bb545e041b2865184"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/spc04_seed41522/fsi_registration.json",
+      "bytes": 438,
+      "sha256": "282dc0eea74d7b64247ffa4352e432e8cc27d8e6325c4c14601c965ca1b28df9"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/spc04_seed41522/pilot.json",
+      "bytes": 14361,
+      "sha256": "1c8c6e0066eb1fa60ffd5d0d87cf8153c968f4f23da591e373b1cf1a5ee9fa59"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/spc04_seed41522/preflight.json",
+      "bytes": 1684,
+      "sha256": "c24a9c6e9095f6e5c79c0941445e88586ba192ec35ac0c8f0ab7f65b92e8c073"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/spc04_seed41522/summary_ext.json",
+      "bytes": 14439,
+      "sha256": "dd70c0daa16f18ea9b513152300cef1bd0b7c7110c7093c6d186c95fa041127a"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/spc04_seed41523/cases_ext.jsonl",
+      "bytes": 421078,
+      "sha256": "9a5f90ca6a9b9559cfc246ea81d83764a7902a3ade864f3c55f61b8e932bbd0d"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/spc04_seed41523/fsi.json",
+      "bytes": 2385,
+      "sha256": "0e5b8dcff979e938f5dfd7e8895a34de98d670ea04bb88c44e9cee32f981cf32"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/spc04_seed41523/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "6bf6410985e4ba54e6e44a6f017214f607f7cab82e651d9bb545e041b2865184"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/spc04_seed41523/fsi_registration.json",
+      "bytes": 438,
+      "sha256": "21cd2d186b2057d4f42eb9cd3d677a732dc060b61748fc16b52ec37432b3dba7"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/spc04_seed41523/pilot.json",
+      "bytes": 14394,
+      "sha256": "4bd53b33d1f2e1e6e15bf9d2d8da6e4a7820fa35ca84844ab711398b5b53039c"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/spc04_seed41523/preflight.json",
+      "bytes": 1600,
+      "sha256": "6f5025f7cd10dbd6a1ad3b6176e347d1e744697648ad4020e6c4f5157bec1a2e"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/spc04_seed41523/summary_ext.json",
+      "bytes": 14441,
+      "sha256": "879bfb143ca0d1b3e71d8825eee772f040ee7e376e45dfb915ee5f5881122727"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/untied16_d128_T8_lam0_s1/cases_ext.jsonl",
+      "bytes": 514351,
+      "sha256": "4945938bd6e074cc1a4e84f7932985ba1554a711d7eadb9917e76af7037b3730"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/untied16_d128_T8_lam0_s1/fsi.json",
+      "bytes": 2388,
+      "sha256": "9fdb14b37a5f7b50e295ae80dede92f903e96331d87e85670f3cc993e029d8e5"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/untied16_d128_T8_lam0_s1/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "28a8ad1d941b07bd3636d03764532bb9f5b07af06cceae958056dba6d6a4c89f"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/untied16_d128_T8_lam0_s1/fsi_registration.json",
+      "bytes": 441,
+      "sha256": "c5686b57ebbce04240f31dee1c3cea43d6ad6ef2b103f637aa397d0d84e2e9b4"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/untied16_d128_T8_lam0_s1/pilot.json",
+      "bytes": 14505,
+      "sha256": "2f6a7b046299db0a8055429ca18dd17b60c10db5e1ded6cc0e3e98185a669f93"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/untied16_d128_T8_lam0_s1/preflight.json",
+      "bytes": 1581,
+      "sha256": "390777625c5c31bc405acd799aa8bae901c223486fac52f3e48bee5ed2effa1b"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/untied16_d128_T8_lam0_s1/summary_ext.json",
+      "bytes": 23420,
+      "sha256": "3cbf77acda6297b5205d323f5d79d6572d0ae3e6e44f5ffe2fdd9f746f7121ab"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/untied16_d128_T8_lam0p1_s1/cases_ext.jsonl",
+      "bytes": 512455,
+      "sha256": "db4afa234d0c4fa32ef02d986a2bfde0f7c6b425373aab934a2902b9bf5ecf27"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/untied16_d128_T8_lam0p1_s1/fsi.json",
+      "bytes": 2390,
+      "sha256": "92ce77450b0a21823e4db35a658c290502439d72ff48b6126881f4d173e7f0ae"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/untied16_d128_T8_lam0p1_s1/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "28a8ad1d941b07bd3636d03764532bb9f5b07af06cceae958056dba6d6a4c89f"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/untied16_d128_T8_lam0p1_s1/fsi_registration.json",
+      "bytes": 443,
+      "sha256": "0a17e1005d4c08c89aec4c4c3b20205815803eb5b9f7984bce322d10338077a0"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/untied16_d128_T8_lam0p1_s1/pilot.json",
+      "bytes": 14482,
+      "sha256": "73b4c9329a571b1bb007bff17688afe9727d4bc5426cec9e0f1f1b4626ccb646"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/untied16_d128_T8_lam0p1_s1/preflight.json",
+      "bytes": 1581,
+      "sha256": "56e0a3e7ad6f12817ffaae10ebae04d9939a39052fbd6974e286fa46b908c058"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/untied16_d128_T8_lam0p1_s1/summary_ext.json",
+      "bytes": 23226,
+      "sha256": "bd8f3e38108d8493de2c3ce55dbb0f344dac6f18c6affe7af20aad6b0fd39d07"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/untied16_d48_T8_lam0p1_s1/cases_ext.jsonl",
+      "bytes": 514342,
+      "sha256": "5cacce0b313763dee6a1ce72216f15c36505f5702add3418ca0fa83cdf7e61b7"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/untied16_d48_T8_lam0p1_s1/fsi.json",
+      "bytes": 2389,
+      "sha256": "2c09a85e9fc28c77a294e1bbe0e9df1ad2cdc1eb0ad9576d94088a8704d6fecd"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/untied16_d48_T8_lam0p1_s1/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "28a8ad1d941b07bd3636d03764532bb9f5b07af06cceae958056dba6d6a4c89f"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/untied16_d48_T8_lam0p1_s1/fsi_registration.json",
+      "bytes": 442,
+      "sha256": "1d55661cd5e2e898cca9b821498a5f46188a0f59722d1e72c7c68287d1f93356"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/untied16_d48_T8_lam0p1_s1/pilot.json",
+      "bytes": 14493,
+      "sha256": "ba74c6af893da1e05914d0917f11c698f15ad1a785ca52f275527f9997ab7527"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/untied16_d48_T8_lam0p1_s1/preflight.json",
+      "bytes": 1603,
+      "sha256": "f0173057cbad85c921e58e40dd8fdbf30482414cfbb81af9fc4908726b36859a"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_b_ext/untied16_d48_T8_lam0p1_s1/summary_ext.json",
+      "bytes": 23329,
+      "sha256": "f5ed00c3d6161c4f4b9f6f6079123737a000c43d8848c578ac2b2e267c2d79dc"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/coda_coda16_r4_c1_lam0p1_s1/cases_ext.jsonl",
+      "bytes": 547362,
+      "sha256": "9ab82736b28625681daebce24c01a664f40f400b7eb13f7879f810dc4dc3efca"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/coda_coda16_r4_c1_lam0p1_s1/fsi.json",
+      "bytes": 2386,
+      "sha256": "43158769f6903e697ffee9fe878ff39bb93f93fa3124795eac8a6873d16a4d6d"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/coda_coda16_r4_c1_lam0p1_s1/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "805a551c92c8c1a5585f222c9adaf567998ab6eb7d603d2058f6d8efe6dc1215"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/coda_coda16_r4_c1_lam0p1_s1/fsi_registration.json",
+      "bytes": 439,
+      "sha256": "5d2e2e7aa0ff37eb92d174bd92152d3ba1bc63f675d6dacf4c3f6387a8635a27"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/coda_coda16_r4_c1_lam0p1_s1/pilot.json",
+      "bytes": 14489,
+      "sha256": "7554a5d25bf55539fa923345b9effbbaa939868f64bb2fd8de574505fa9f14b7"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/coda_coda16_r4_c1_lam0p1_s1/preflight.json",
+      "bytes": 1590,
+      "sha256": "c3073cc6a832233ab292ab8135e2a76aefadd509c02d274c0cd7fa08c6901656"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/coda_coda16_r4_c1_lam0p1_s1/summary_ext.json",
+      "bytes": 23703,
+      "sha256": "57e577d745b777bfdf32d991d93124aeeaf04326ea2d80e07e2dd37f3a0e44b7"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/coda_coda16_r4_c2_lam0p1_s1/cases_ext.jsonl",
+      "bytes": 546357,
+      "sha256": "04a25ed4f93f0791b11e897e3937d61e88c639c522f56cac87fcab6eac2c627f"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/coda_coda16_r4_c2_lam0p1_s1/fsi.json",
+      "bytes": 2386,
+      "sha256": "a68004ca3e99d8562ae4df9a60c04c3d0a7418c2c186b6c90ba330207c98bfc9"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/coda_coda16_r4_c2_lam0p1_s1/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "805a551c92c8c1a5585f222c9adaf567998ab6eb7d603d2058f6d8efe6dc1215"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/coda_coda16_r4_c2_lam0p1_s1/fsi_registration.json",
+      "bytes": 439,
+      "sha256": "4e83018606411145936531e4a341d7a5da391d3d0b95526f5f8fa9e4788bfc91"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/coda_coda16_r4_c2_lam0p1_s1/pilot.json",
+      "bytes": 14466,
+      "sha256": "2d9d8de586f8b558ed45fa81d883760ebb0a570f227d5e16ede6ddbe5a84b198"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/coda_coda16_r4_c2_lam0p1_s1/preflight.json",
+      "bytes": 1588,
+      "sha256": "c31f8f49bc764cee1f88690c9a5201c7e8db220d09b616037cff7ec8dbd543ca"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/coda_coda16_r4_c2_lam0p1_s1/summary_ext.json",
+      "bytes": 23900,
+      "sha256": "9d152d40b073089aaf3c942763b48e2ef7c8ee9c697f8ef7084da03b3fd8b843"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/coda_coda16_r4_c4_lam0p1_s1/cases_ext.jsonl",
+      "bytes": 547436,
+      "sha256": "ca2fb52944040f9948768393c8887c5eb1e55c931f67bb28d35fee87e743a4a7"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/coda_coda16_r4_c4_lam0p1_s1/fsi.json",
+      "bytes": 2386,
+      "sha256": "ac0f4f5eca7746b31f4de2d41a2cbf9a4069dffd3c490f10a81c8f846797f1bb"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/coda_coda16_r4_c4_lam0p1_s1/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "805a551c92c8c1a5585f222c9adaf567998ab6eb7d603d2058f6d8efe6dc1215"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/coda_coda16_r4_c4_lam0p1_s1/fsi_registration.json",
+      "bytes": 439,
+      "sha256": "5eb8409ddc9d408a6a3943873dae4b3c0bcef72c85b4144f04b1a0d965ff2611"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/coda_coda16_r4_c4_lam0p1_s1/pilot.json",
+      "bytes": 14498,
+      "sha256": "0cc52764b045b75b5a4cc79d6168a53b0b667e355a51f4295695bc5862480500"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/coda_coda16_r4_c4_lam0p1_s1/preflight.json",
+      "bytes": 1590,
+      "sha256": "c1b88d6b2d17dc2723b5492394d07eb2fa6161058b92c1c61ac56a2a9917bf4e"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/coda_coda16_r4_c4_lam0p1_s1/summary_ext.json",
+      "bytes": 23803,
+      "sha256": "98792fd54ddce33be22ab1238688b0bc8d9111aaf4684e1f9e8cfd83cee7461e"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/coda_coda16_r8_c2_lam0p1_s1/cases_ext.jsonl",
+      "bytes": 669166,
+      "sha256": "e41971d042cd939f93b6e683d9c0771b5d468c3dcc864a9d2eb56fd7fcaf5066"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/coda_coda16_r8_c2_lam0p1_s1/fsi.json",
+      "bytes": 2386,
+      "sha256": "b49b80e85944f22cc643df11239e6e16eed634d111f2b535a108dd65599e710d"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/coda_coda16_r8_c2_lam0p1_s1/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "805a551c92c8c1a5585f222c9adaf567998ab6eb7d603d2058f6d8efe6dc1215"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/coda_coda16_r8_c2_lam0p1_s1/fsi_registration.json",
+      "bytes": 439,
+      "sha256": "916ce52e75f2e6afc6f634afe1fccdb92bc083f170582917303638ce775209ca"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/coda_coda16_r8_c2_lam0p1_s1/pilot.json",
+      "bytes": 14521,
+      "sha256": "4d79a75af431270cae81c90435f4f4f099456ce7d7ad82e3e24423c45ebeb2cb"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/coda_coda16_r8_c2_lam0p1_s1/preflight.json",
+      "bytes": 1589,
+      "sha256": "aeeaa7802a0de54115b46219eafa39a97f1d51c57c677d13f902713a3a9d950a"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/coda_coda16_r8_c2_lam0p1_s1/summary_ext.json",
+      "bytes": 37531,
+      "sha256": "c7ef67320bc3bb0707dc4899eb1bef9af818d974ec12b481a8a98ce7f355855d"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/evalmath_phase_c.json",
+      "bytes": 32837,
+      "sha256": "55a5797dddd5ef934d000cdc605d1c9815ae53d501807b152bfd0d3912981c5b"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/extrap_lc16_d128_T8_lam0_s1_T16/cases_ext.jsonl",
+      "bytes": 656963,
+      "sha256": "4b0738fe6a1f96b156395af3532464a1ccd9dae7cc0609c31e7728013d16a71b"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/extrap_lc16_d128_T8_lam0_s1_T16/fsi.json",
+      "bytes": 2386,
+      "sha256": "ce01728cdeb88dcb33c28ac7d05f2ae5d5df1da0e8a72b4c95a7b23e9d6c7430"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/extrap_lc16_d128_T8_lam0_s1_T16/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "805a551c92c8c1a5585f222c9adaf567998ab6eb7d603d2058f6d8efe6dc1215"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/extrap_lc16_d128_T8_lam0_s1_T16/fsi_registration.json",
+      "bytes": 439,
+      "sha256": "64783195be57bbb038bd194f7ca34a6a131e3f775c4747e8dccf3591a8aa138a"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/extrap_lc16_d128_T8_lam0_s1_T16/pilot.json",
+      "bytes": 14496,
+      "sha256": "930d0bc7bf90cf1e356e00bf621721823a6d4b7a80c8486c2a6bddda44df01bd"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/extrap_lc16_d128_T8_lam0_s1_T16/preflight.json",
+      "bytes": 1590,
+      "sha256": "4c1e7855aafb2f32a5378c4b25cfd71cbb3783165e03c61af560c5d8887778f0"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/extrap_lc16_d128_T8_lam0_s1_T16/summary_ext.json",
+      "bytes": 41570,
+      "sha256": "52de3f59d2b78c6e7183a6d09aa63c3dccd426e8737dd0d21a3ec9daee318898"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/extrap_lc16_d128_T8_lam0_s1_T2/cases_ext.jsonl",
+      "bytes": 228076,
+      "sha256": "fd040e787d4b37a33ea623686be11ea5572a9a3864391b6a9f68723937771b50"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/extrap_lc16_d128_T8_lam0_s1_T2/fsi.json",
+      "bytes": 2426,
+      "sha256": "f3c4b1cdcca2efb5cef859d11a5db687a3ae91808119c7067f97d0f78965d5c0"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/extrap_lc16_d128_T8_lam0_s1_T2/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "8b5dbba74a297bbee9830aaf30f162ae780edbbc276b948c09f58e0bce773882"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/extrap_lc16_d128_T8_lam0_s1_T2/fsi_registration.json",
+      "bytes": 437,
+      "sha256": "4381d506c3ed33ec359112f8fc8304d96c8f7084193291008271e51ef4a0cc63"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/extrap_lc16_d128_T8_lam0_s1_T2/pilot.json",
+      "bytes": 14337,
+      "sha256": "6cc5fa87a88ab7c171a2534e5b44ff75fab16b01e58e1013d8a1f0c68e04df18"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/extrap_lc16_d128_T8_lam0_s1_T2/preflight.json",
+      "bytes": 1685,
+      "sha256": "6e7b0b323707799017f73a50f3a8f169be7a362813b63f38ed4f5c083270032c"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/extrap_lc16_d128_T8_lam0_s1_T2/summary_ext.json",
+      "bytes": 9443,
+      "sha256": "f726cda8f04853a5954955c8122df0b0a9ab8cdd3bde4d4379e944bb17e65ff0"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/extrap_lc16_d128_T8_lam0_s1_T4/cases_ext.jsonl",
+      "bytes": 440209,
+      "sha256": "99eb44ff0a9415513cfa7c0b5191420437b2665dc91c8b61a5d158bc533e40d8"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/extrap_lc16_d128_T8_lam0_s1_T4/fsi.json",
+      "bytes": 2384,
+      "sha256": "92f837c561238f7cef52e57db0a3c29830ff2369f4f505d511bcd88af4d332c7"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/extrap_lc16_d128_T8_lam0_s1_T4/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "805a551c92c8c1a5585f222c9adaf567998ab6eb7d603d2058f6d8efe6dc1215"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/extrap_lc16_d128_T8_lam0_s1_T4/fsi_registration.json",
+      "bytes": 437,
+      "sha256": "a6ac831b08077359f83c2fef8969728a2ad2ca7b5b4cad5da435498e8c1e8947"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/extrap_lc16_d128_T8_lam0_s1_T4/pilot.json",
+      "bytes": 14389,
+      "sha256": "0c00a1b29c31f2bf25d46d754071c7360db80f4ebc2381f00d23b13328ab2f7c"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/extrap_lc16_d128_T8_lam0_s1_T4/preflight.json",
+      "bytes": 1586,
+      "sha256": "a146e33d692493b6474d72b03dba0d08f01abf4c8cab5c2a3a805eb88b859cd0"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/extrap_lc16_d128_T8_lam0_s1_T4/summary_ext.json",
+      "bytes": 16208,
+      "sha256": "22ba8aff99562104e85290f43ab79f7f0ee0aaa5a742a72ac4b23346eb0c8282"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/extrap_lc16_d128_T8_lam0_s1_T8/cases_ext.jsonl",
+      "bytes": 513388,
+      "sha256": "293eee15c68829e7491f4c66b9b9365a00a43bc4dd6ce9a971ed143faf20721a"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/extrap_lc16_d128_T8_lam0_s1_T8/fsi.json",
+      "bytes": 2384,
+      "sha256": "d79cc9651a4d7fae4ece6d47a168c1e8491559b06f9f35fe9e889ed0ded491a8"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/extrap_lc16_d128_T8_lam0_s1_T8/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "805a551c92c8c1a5585f222c9adaf567998ab6eb7d603d2058f6d8efe6dc1215"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/extrap_lc16_d128_T8_lam0_s1_T8/fsi_registration.json",
+      "bytes": 437,
+      "sha256": "9ea645d1283ee1b97556e936d0e81b66385ecf6bdc4151a0f7b7c0f9cebc701d"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/extrap_lc16_d128_T8_lam0_s1_T8/pilot.json",
+      "bytes": 14470,
+      "sha256": "d4d387c0818510c3c8e6d74d84b62a517ad7cf608ccadf0203c32dc7348aa569"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/extrap_lc16_d128_T8_lam0_s1_T8/preflight.json",
+      "bytes": 1586,
+      "sha256": "177a940aeb3ca43f7bc7177ca5d3eacfd226055917231cf7f060701ba4c05a3d"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/extrap_lc16_d128_T8_lam0_s1_T8/summary_ext.json",
+      "bytes": 23360,
+      "sha256": "93b5bea8613f748523d40df9aa86231ac9666b95590bf2e083a83fff76e7ec15"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/extrap_lc16_d128_T8_lam0p1_s1_T16/cases_ext.jsonl",
+      "bytes": 650699,
+      "sha256": "1e72b6cc19b08eec65718ebb86789a484533a92f8b9055d55ecc830acc188e27"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/extrap_lc16_d128_T8_lam0p1_s1_T16/fsi.json",
+      "bytes": 2388,
+      "sha256": "b20c1ebac60740a16fbddead02790b85993c08dc2cda802d48fbb6dad30bc194"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/extrap_lc16_d128_T8_lam0p1_s1_T16/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "805a551c92c8c1a5585f222c9adaf567998ab6eb7d603d2058f6d8efe6dc1215"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/extrap_lc16_d128_T8_lam0p1_s1_T16/fsi_registration.json",
+      "bytes": 441,
+      "sha256": "977e0f857e8ca5f0c476f59b7b95a4de3c7212ad3cb1794f0a1a1744228d9a28"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/extrap_lc16_d128_T8_lam0p1_s1_T16/pilot.json",
+      "bytes": 13875,
+      "sha256": "fdd02ebc615763ae08c4864a8f52cca597ac818cf730dba62e498ba2e1a1eaa4"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/extrap_lc16_d128_T8_lam0p1_s1_T16/preflight.json",
+      "bytes": 1598,
+      "sha256": "cacb0bec955265e053ec4dd3421b667d16d7cf4cf20ef34b4caa177e19c4beb1"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/extrap_lc16_d128_T8_lam0p1_s1_T16/summary_ext.json",
+      "bytes": 41389,
+      "sha256": "c59a55d358b4d7af2926cd93ca1248edb67426fa4f8b475b2bdb8d6802f7a7c5"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/extrap_lc16_d128_T8_lam0p1_s1_T2/cases_ext.jsonl",
+      "bytes": 228478,
+      "sha256": "5833372b60b6c19c876ba039f57ee97a3fa50cdc9845b8ec5f998dd35f553cc0"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/extrap_lc16_d128_T8_lam0p1_s1_T2/fsi.json",
+      "bytes": 2386,
+      "sha256": "6f12e682be29ba23463d974aba74b0b8c31f6b50e1912e10d010f18150ea111d"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/extrap_lc16_d128_T8_lam0p1_s1_T2/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "805a551c92c8c1a5585f222c9adaf567998ab6eb7d603d2058f6d8efe6dc1215"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/extrap_lc16_d128_T8_lam0p1_s1_T2/fsi_registration.json",
+      "bytes": 439,
+      "sha256": "03db3400417f8cd63c5f1287e4b2b680ea8cdc33607d7720ac8ff872817c7ae3"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/extrap_lc16_d128_T8_lam0p1_s1_T2/pilot.json",
+      "bytes": 14394,
+      "sha256": "2f2f63c89f9f2cc08c91fa8464edb9a4ef0bafb2ad21e08ec7453b2e67dad8a0"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/extrap_lc16_d128_T8_lam0p1_s1_T2/preflight.json",
+      "bytes": 1598,
+      "sha256": "03e2ed43aa549c5d4fabbfbd2c62aca4c4c98bc8d9182581c514b11703f5453f"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/extrap_lc16_d128_T8_lam0p1_s1_T2/summary_ext.json",
+      "bytes": 9257,
+      "sha256": "dbabad7336291810882ab55eecae92eb2782da1ea916f162b9f1fab420b4979a"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/extrap_lc16_d128_T8_lam0p1_s1_T4/cases_ext.jsonl",
+      "bytes": 440540,
+      "sha256": "4c7bec85a342a8c201ff76f7b9227b3ae471bc4e6f70d4f1747a968ae87ee3de"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/extrap_lc16_d128_T8_lam0p1_s1_T4/fsi.json",
+      "bytes": 2386,
+      "sha256": "13af52a7716c64b64a6e0d46ed854e5232d54c10f1aa941198a29b9e5d52fb40"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/extrap_lc16_d128_T8_lam0p1_s1_T4/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "805a551c92c8c1a5585f222c9adaf567998ab6eb7d603d2058f6d8efe6dc1215"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/extrap_lc16_d128_T8_lam0p1_s1_T4/fsi_registration.json",
+      "bytes": 439,
+      "sha256": "f5b945957472adb5cf3abedc77d7ee0dea29d52f3566ddb1e54071cd23fb4aa0"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/extrap_lc16_d128_T8_lam0p1_s1_T4/pilot.json",
+      "bytes": 14452,
+      "sha256": "f9d939a4d7a763df3f5ae1e2965ac2125813951b51db38d61ce09dd623cb854d"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/extrap_lc16_d128_T8_lam0p1_s1_T4/preflight.json",
+      "bytes": 1589,
+      "sha256": "c733cdfbaacfa1d67fce0c0e09a4849fea7d8a2377281d0d11880c887123eb38"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/extrap_lc16_d128_T8_lam0p1_s1_T4/summary_ext.json",
+      "bytes": 15967,
+      "sha256": "e6fe0ed8a66e75cbacfc9a10aa7c35b580c8987cd387f38d0e2c26e7af689502"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/extrap_lc16_d128_T8_lam0p1_s1_T8/cases_ext.jsonl",
+      "bytes": 513782,
+      "sha256": "c0ed49fb86c3c784c735ea4b5db434dd9c635f20bfc830c4c3217d0d3300ee60"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/extrap_lc16_d128_T8_lam0p1_s1_T8/fsi.json",
+      "bytes": 2386,
+      "sha256": "be6d5fc709cacd84a57613577587414d09cce2445767a5b87cc80659880f29b8"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/extrap_lc16_d128_T8_lam0p1_s1_T8/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "805a551c92c8c1a5585f222c9adaf567998ab6eb7d603d2058f6d8efe6dc1215"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/extrap_lc16_d128_T8_lam0p1_s1_T8/fsi_registration.json",
+      "bytes": 439,
+      "sha256": "e300982e16666e04cf0515f1ab47a1415659e8054e888c645f89a3f24a6e05e9"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/extrap_lc16_d128_T8_lam0p1_s1_T8/pilot.json",
+      "bytes": 14541,
+      "sha256": "c3fed36fd8e004b39f7439f975463f950130fde09f9148e014b31fcac4dd5176"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/extrap_lc16_d128_T8_lam0p1_s1_T8/preflight.json",
+      "bytes": 1593,
+      "sha256": "261c7f1430b374e86fd2632dd1a9ca7cb7bf9a699c96b8f7aed7957d332dc43d"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/extrap_lc16_d128_T8_lam0p1_s1_T8/summary_ext.json",
+      "bytes": 23273,
+      "sha256": "a2f9cd29576291e4861dcd97f04c2c4c511cfd745ca6a83b08c8e61c570079f9"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/fixed_target_lc16_d128_mb24816_lam0_s1_T16/cases_ext.jsonl",
+      "bytes": 656126,
+      "sha256": "308a882d45690a27eabf6249e552b982b934cd9bb0af0af5a0410836a8062161"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/fixed_target_lc16_d128_mb24816_lam0_s1_T16/fsi.json",
+      "bytes": 2390,
+      "sha256": "ac6a67a5bc4984270ebdb3b43b49ad954c60cf8e25fe233baff15b209ef9591a"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/fixed_target_lc16_d128_mb24816_lam0_s1_T16/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "805a551c92c8c1a5585f222c9adaf567998ab6eb7d603d2058f6d8efe6dc1215"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/fixed_target_lc16_d128_mb24816_lam0_s1_T16/fsi_registration.json",
+      "bytes": 443,
+      "sha256": "7358b8153c69e12098c705d5a9d5bdd0fdfce40caa5bd32448ff478b7066193f"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/fixed_target_lc16_d128_mb24816_lam0_s1_T16/pilot.json",
+      "bytes": 14493,
+      "sha256": "0a3949b9c90be9d75e0ea2ae5a067e20ec6be7b2336909e96cea71032fca6fde"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/fixed_target_lc16_d128_mb24816_lam0_s1_T16/preflight.json",
+      "bytes": 1581,
+      "sha256": "c98504ac8abb52d964a4a642a0901ffef6c538ba70994c45b8c2aa8aad325d0b"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/fixed_target_lc16_d128_mb24816_lam0_s1_T16/summary_ext.json",
+      "bytes": 40710,
+      "sha256": "5851e963b4b7758f041723722d4dc1d8c7f1a22fe4464d07db2c5fd5228105db"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/fixed_target_lc16_d128_mb24816_lam0_s1_T2/cases_ext.jsonl",
+      "bytes": 228400,
+      "sha256": "2f330b70e28c270381f69a70e7bbe14a97cf3b4d6eea30657b7dcd66e5ed7a81"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/fixed_target_lc16_d128_mb24816_lam0_s1_T2/fsi.json",
+      "bytes": 2389,
+      "sha256": "4d117717b88ca148e914f84bec9cd09c21155e38e20327e6222659ec3d409fd3"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/fixed_target_lc16_d128_mb24816_lam0_s1_T2/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "805a551c92c8c1a5585f222c9adaf567998ab6eb7d603d2058f6d8efe6dc1215"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/fixed_target_lc16_d128_mb24816_lam0_s1_T2/fsi_registration.json",
+      "bytes": 442,
+      "sha256": "21389b8c54be4132d376f374a54d819334053bfe5ddbdbc15bb2d1b5f2832ebc"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/fixed_target_lc16_d128_mb24816_lam0_s1_T2/pilot.json",
+      "bytes": 14435,
+      "sha256": "ef799c94a78ee7388ab2cb277a5792a71625321ca311c97b642604d245ca139b"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/fixed_target_lc16_d128_mb24816_lam0_s1_T2/preflight.json",
+      "bytes": 1590,
+      "sha256": "e7b73f9cff54b862a7e4e31ec4d8f5c30ec7aaf1716c2ebd51f5d7cf0d0facb4"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/fixed_target_lc16_d128_mb24816_lam0_s1_T2/summary_ext.json",
+      "bytes": 9304,
+      "sha256": "56661a2e5fba7c0ccf282d6678906213d40ed171f1594517a20e222df29cf85f"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/fixed_target_lc16_d128_mb24816_lam0_s1_T4/cases_ext.jsonl",
+      "bytes": 440529,
+      "sha256": "c7981a81b952f7b67a34d180a4464dc77ab9fc9fd268c7e06e6692e0015edca9"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/fixed_target_lc16_d128_mb24816_lam0_s1_T4/fsi.json",
+      "bytes": 2389,
+      "sha256": "5a2af77e6980433bf7f108f974077773e848fa2451ff0714eb0f71b13de9024d"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/fixed_target_lc16_d128_mb24816_lam0_s1_T4/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "805a551c92c8c1a5585f222c9adaf567998ab6eb7d603d2058f6d8efe6dc1215"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/fixed_target_lc16_d128_mb24816_lam0_s1_T4/fsi_registration.json",
+      "bytes": 442,
+      "sha256": "f0273225159770fd2cac56c6231ea2d698538e29d446e3ea04bb9c9018dbb94e"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/fixed_target_lc16_d128_mb24816_lam0_s1_T4/pilot.json",
+      "bytes": 14486,
+      "sha256": "b0c190be2cc8c1efef9fd608114bc3f8bc5e6eaa6d5768698a88a59f61fb7f8a"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/fixed_target_lc16_d128_mb24816_lam0_s1_T4/preflight.json",
+      "bytes": 1606,
+      "sha256": "fa37e4f15039133afbff8225ec949402ef85821130de80c64d1ab63f36cd7926"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/fixed_target_lc16_d128_mb24816_lam0_s1_T4/summary_ext.json",
+      "bytes": 15899,
+      "sha256": "75e0a670b08b63a67f1996a8f4ae13d2801641d03a4b12e200d118bb627370b6"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/fixed_target_lc16_d128_mb24816_lam0_s1_T8/cases_ext.jsonl",
+      "bytes": 512851,
+      "sha256": "b76fae70a2a976194c070f3178bbd3167a88592c038db37e02e0a9ecd31db442"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/fixed_target_lc16_d128_mb24816_lam0_s1_T8/fsi.json",
+      "bytes": 2389,
+      "sha256": "f34d0103370a54233d6fa22041e57323f2aa24ef1d42d9e4ee0ded86a8302706"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/fixed_target_lc16_d128_mb24816_lam0_s1_T8/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "805a551c92c8c1a5585f222c9adaf567998ab6eb7d603d2058f6d8efe6dc1215"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/fixed_target_lc16_d128_mb24816_lam0_s1_T8/fsi_registration.json",
+      "bytes": 442,
+      "sha256": "93d55ae0696f855751eb80ff403c6df7932540c2a40ed1bc09578845ff3f28ac"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/fixed_target_lc16_d128_mb24816_lam0_s1_T8/pilot.json",
+      "bytes": 14517,
+      "sha256": "ab359ec9e2e73583dd3ca41dffdf854e91edbc2aa24702c2aced1cd507ea7c0e"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/fixed_target_lc16_d128_mb24816_lam0_s1_T8/preflight.json",
+      "bytes": 1592,
+      "sha256": "7a1239da29484d81efba75fef22debbd2d9c074f3d6dfc785e6fcbae3e13c6b1"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/fixed_target_lc16_d128_mb24816_lam0_s1_T8/summary_ext.json",
+      "bytes": 22959,
+      "sha256": "87180bd39e140d5f253821f749a0920f8971270504fa88eec351c0cd15aa1857"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/fixed_target_lc16_d128_mb24816_lam0p1_s1_T16/cases_ext.jsonl",
+      "bytes": 655812,
+      "sha256": "270209d6eaa55af9e32b05f441e4e82e3969cc0e2549221e6f59fa64f0838d1b"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/fixed_target_lc16_d128_mb24816_lam0p1_s1_T16/fsi.json",
+      "bytes": 2392,
+      "sha256": "0a14cf6bbd4cdad7dfcb79b1d07cf3ced5dad1f2d9845ed1c355b32c513c9623"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/fixed_target_lc16_d128_mb24816_lam0p1_s1_T16/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "805a551c92c8c1a5585f222c9adaf567998ab6eb7d603d2058f6d8efe6dc1215"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/fixed_target_lc16_d128_mb24816_lam0p1_s1_T16/fsi_registration.json",
+      "bytes": 445,
+      "sha256": "beb63135c0c5fcafb2bcd330f098a9c6339058941d7fa44c85e31da060bc7a80"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/fixed_target_lc16_d128_mb24816_lam0p1_s1_T16/pilot.json",
+      "bytes": 14435,
+      "sha256": "7c5a2169205684c5f31917efd866a691683444240c92e82da004660f55c36577"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/fixed_target_lc16_d128_mb24816_lam0p1_s1_T16/preflight.json",
+      "bytes": 1586,
+      "sha256": "2e90e712169046d47a7607beeb16a6a6b0b68c0c072f18c38b7eafa4d07126ae"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/fixed_target_lc16_d128_mb24816_lam0p1_s1_T16/summary_ext.json",
+      "bytes": 40715,
+      "sha256": "af25f21d475333003cf696b76fce267917790a03fa3f05d0faa921d29f704232"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/fixed_target_lc16_d128_mb24816_lam0p1_s1_T2/cases_ext.jsonl",
+      "bytes": 227829,
+      "sha256": "fc6dfe0d0796a0fcfa44fb727f2c7c00c5a8ff4a55d042fd6db15a7d89b86496"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/fixed_target_lc16_d128_mb24816_lam0p1_s1_T2/fsi.json",
+      "bytes": 2391,
+      "sha256": "cd0934242d4c5563b3dd8d7ce521ae2d934b9cfd0b8b35df3597604713100976"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/fixed_target_lc16_d128_mb24816_lam0p1_s1_T2/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "805a551c92c8c1a5585f222c9adaf567998ab6eb7d603d2058f6d8efe6dc1215"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/fixed_target_lc16_d128_mb24816_lam0p1_s1_T2/fsi_registration.json",
+      "bytes": 444,
+      "sha256": "add562814a85da592ea39d0ad82e69682150c71d211804bb8b4e8801c0d85dec"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/fixed_target_lc16_d128_mb24816_lam0p1_s1_T2/pilot.json",
+      "bytes": 14410,
+      "sha256": "99fac6bae6548a0b959892bb4489455a145e05205c4dd403128f4eaac629b336"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/fixed_target_lc16_d128_mb24816_lam0p1_s1_T2/preflight.json",
+      "bytes": 1608,
+      "sha256": "884ac722255f9fc6de597c4d9db4dc3b0b111a8e54a0158703458d750aa9fe0a"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/fixed_target_lc16_d128_mb24816_lam0p1_s1_T2/summary_ext.json",
+      "bytes": 9274,
+      "sha256": "de28c4fb0ed24aef4f977f13772ca16da82ba64abb870422fc080370355d748c"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/fixed_target_lc16_d128_mb24816_lam0p1_s1_T4/cases_ext.jsonl",
+      "bytes": 439367,
+      "sha256": "e90d88382ce2d344d48c934511b770bed4e1915f41f9cf994442c232b5765585"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/fixed_target_lc16_d128_mb24816_lam0p1_s1_T4/fsi.json",
+      "bytes": 2391,
+      "sha256": "4f31ec995b9b413d1289549e16524dbe3f22c9558686e9dcd83b4e3fbb8fd91b"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/fixed_target_lc16_d128_mb24816_lam0p1_s1_T4/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "805a551c92c8c1a5585f222c9adaf567998ab6eb7d603d2058f6d8efe6dc1215"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/fixed_target_lc16_d128_mb24816_lam0p1_s1_T4/fsi_registration.json",
+      "bytes": 444,
+      "sha256": "d56d88670e95c53423b699bc5df95cb11209c913e0943ffce8cd209a90c0ef24"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/fixed_target_lc16_d128_mb24816_lam0p1_s1_T4/pilot.json",
+      "bytes": 14469,
+      "sha256": "586e05679935fa5861907abdb962e9b3cb57885667c2cd8c3eb757b103ce70c6"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/fixed_target_lc16_d128_mb24816_lam0p1_s1_T4/preflight.json",
+      "bytes": 1595,
+      "sha256": "8b919b97b773b33184fcf0b28757263d1ea56b00fc3562dd4501b0acf2723da1"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/fixed_target_lc16_d128_mb24816_lam0p1_s1_T4/summary_ext.json",
+      "bytes": 15860,
+      "sha256": "83a6bb60355d0d9092e16fe0148006149a2198ffaf1af65d93d1d5aa89a07ebe"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/fixed_target_lc16_d128_mb24816_lam0p1_s1_T8/cases_ext.jsonl",
+      "bytes": 512829,
+      "sha256": "86dfebbdbd8588971825ab01f7c528a21a9fd03980a24ade15d6c738494ea888"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/fixed_target_lc16_d128_mb24816_lam0p1_s1_T8/fsi.json",
+      "bytes": 2391,
+      "sha256": "30a912eaa61ec55425ae07700756f332c2d2c7ee4b4993a46d92f2b5a868640a"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/fixed_target_lc16_d128_mb24816_lam0p1_s1_T8/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "805a551c92c8c1a5585f222c9adaf567998ab6eb7d603d2058f6d8efe6dc1215"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/fixed_target_lc16_d128_mb24816_lam0p1_s1_T8/fsi_registration.json",
+      "bytes": 444,
+      "sha256": "0a8f93da69da46ce66fa73af2de94f6cdb97708029dbed112a12fea203d5c241"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/fixed_target_lc16_d128_mb24816_lam0p1_s1_T8/pilot.json",
+      "bytes": 14539,
+      "sha256": "1ca9115d7a00abba65862493bf21b36485087dd944de45f4db99806adb1d885b"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/fixed_target_lc16_d128_mb24816_lam0p1_s1_T8/preflight.json",
+      "bytes": 1594,
+      "sha256": "7a948bbbe9f0469099f18e6f493d0fb47c712fce8edeb32b922f820476fcf525"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_c/fixed_target_lc16_d128_mb24816_lam0p1_s1_T8/summary_ext.json",
+      "bytes": 22825,
+      "sha256": "357f57fef609be3fdf580e1e9862458f686e95846f588ed8675dfd7160317377"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_d/qwen3_0p6b/boolean_two_write/cases.jsonl",
+      "bytes": 307284,
+      "sha256": "c57a76d1d6d997be9239bd575b5d6b6b79784c761d2d50aee026f162dc6af348"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_d/qwen3_0p6b/boolean_two_write/fsi.json",
+      "bytes": 2465,
+      "sha256": "6f1ad74570093f56ffc34bf11545e4509898595100a46b6dbd729ecd5994ba14"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_d/qwen3_0p6b/boolean_two_write/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "3249f93685c6fc10daf77c2796b634788e2aa650d56eebc66634c3cbb7480330"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_d/qwen3_0p6b/boolean_two_write/fsi_registration.json",
+      "bytes": 435,
+      "sha256": "d4e0d5222cb9148016a7c13c901ee26fdacc888d341da8fda39392394227df2c"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_d/qwen3_0p6b/boolean_two_write/pilot.json",
+      "bytes": 13436,
+      "sha256": "7b17d03d99310f55bb85f6b4e8138815b913491c84cc237f0e8743345c3c6c70"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_d/qwen3_0p6b/boolean_two_write/preflight.json",
+      "bytes": 1621,
+      "sha256": "a1cdb9de1f41e9454211661e903eb8f5352ac5c99907e02e94f1289b212827b3"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_d/qwen3_0p6b/boolean_two_write/summary.json",
+      "bytes": 12221,
+      "sha256": "fe81b2869a3ba4e8b832eefba9a639bfa0fc82b0b95a6521c4de956b3f17d79e"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_d/qwen3_0p6b/dense_summary.json",
+      "bytes": 38913,
+      "sha256": "8a914813e0a426c292d6c7cb05b538d1ef8d3dce71f3037543001cf7199daf02"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_d/qwen3_0p6b/evalmath_qwen3.json",
+      "bytes": 4978,
+      "sha256": "5a281cae783af47fa814feba37078dc745c582fcb336b68bb17b5e5d3453f8e4"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_d/qwen3_0p6b/pointer_chase/cases.jsonl",
+      "bytes": 306259,
+      "sha256": "45c24585e447630d25ed10bd09c5cfe259fc1348fd39f8474a1c45853f310809"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_d/qwen3_0p6b/pointer_chase/fsi.json",
+      "bytes": 2450,
+      "sha256": "42774b04db94ba0724d2eca35dde355f1bc3d1dfe095a0f21349a22e29884801"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_d/qwen3_0p6b/pointer_chase/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "e6481a6129f35ce1d8eb6bab8ae060e74241a188796f606dae2b1ef6ca9ede44"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_d/qwen3_0p6b/pointer_chase/fsi_registration.json",
+      "bytes": 427,
+      "sha256": "e97047e0dd778ab685f950e198f7004bef2056f927b6b628c5912d1d606d82e3"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_d/qwen3_0p6b/pointer_chase/pilot.json",
+      "bytes": 13497,
+      "sha256": "4d052d752429e8810a83319dfef67f67c99db59999395bd4209ffa69e07e3a8a"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_d/qwen3_0p6b/pointer_chase/preflight.json",
+      "bytes": 1601,
+      "sha256": "64ef524f2690c76547a71ca2cfa42c116c58ab271d440b9c68d17b1fffa4fe6d"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_d/qwen3_0p6b/pointer_chase/summary.json",
+      "bytes": 12277,
+      "sha256": "408e3646c2d4d01b13aedf93c303a2dfb1c33e8972c90c5a91b4b02ed837e70f"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_d/qwen3_0p6b/register_overwrite/cases.jsonl",
+      "bytes": 308498,
+      "sha256": "977d8dbbcb5b843cb728c996b0df5f049bcb10f56144948601aa066c7ed1415e"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_d/qwen3_0p6b/register_overwrite/fsi.json",
+      "bytes": 2396,
+      "sha256": "265628e6c23917f26790a297b9299345e77c3fbb40bc86656fb905eec0149f14"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_d/qwen3_0p6b/register_overwrite/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "0b31dff8ccad2ae8f951f0d15e728aa5ff1727d36ef8bb1cfd26cb28bff0504d"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_d/qwen3_0p6b/register_overwrite/fsi_registration.json",
+      "bytes": 437,
+      "sha256": "b2061379977e289e285d3eea7ab24f6a76513b36050a17744ad7234a7026b4dc"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_d/qwen3_0p6b/register_overwrite/pilot.json",
+      "bytes": 13821,
+      "sha256": "fcfaef00a907a9f5ecaefe41ded9c438990fd8fe127a3807c9d57b16f442d1c1"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_d/qwen3_0p6b/register_overwrite/preflight.json",
+      "bytes": 1622,
+      "sha256": "dd26e1859ef089465a11f4ea599275c45b2fb024782eed19b155380283b0bc74"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_d/qwen3_0p6b/register_overwrite/summary.json",
+      "bytes": 11211,
+      "sha256": "f4779a265972817c72a18eb5362760170f75e54bbf08ae3bf034cce42f45ee3c"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_d/smollm2_135m/boolean_two_write/cases.jsonl",
+      "bytes": 324115,
+      "sha256": "03a701d9d7323393d5a042efc592ee37f8cfc0ca40d95549e265e9f3d5d4afe3"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_d/smollm2_135m/boolean_two_write/fsi.json",
+      "bytes": 2467,
+      "sha256": "7a14f1b0e6d12751d82ad2ac2ffc520336dd5e7a8de3fce951df3c84a7a83d65"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_d/smollm2_135m/boolean_two_write/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "e0d315f3f8eeb9cd001861203654a2abd3f318941af14cc8eaa96b9c06014198"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_d/smollm2_135m/boolean_two_write/fsi_registration.json",
+      "bytes": 439,
+      "sha256": "d72a6224750dbe3ccd17f75be681a20de47e38fb3234be86f294b5b604e28693"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_d/smollm2_135m/boolean_two_write/pilot.json",
+      "bytes": 14328,
+      "sha256": "1619d83dd38e516cd466c9fdcd89323c02956ebde7562977a575cc064129ffea"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_d/smollm2_135m/boolean_two_write/preflight.json",
+      "bytes": 1619,
+      "sha256": "154ece9d956db9cf2e057c2a6cc8964433d04c56bb02234613e8b0f51173b171"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_d/smollm2_135m/boolean_two_write/summary.json",
+      "bytes": 12916,
+      "sha256": "7ba1b85bd0e5b381480eddf7addd8193eb68921934d89808f86537e54e205da4"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_d/smollm2_135m/dense_summary.json",
+      "bytes": 40675,
+      "sha256": "2eed7a89c24f7444b2ce6d43d27c063bdab28e41a8dc9b81deb9e4549538c740"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_d/smollm2_135m/pointer_chase/cases.jsonl",
+      "bytes": 323716,
+      "sha256": "b7f521b3ae916ac2c2d65a5300b19a60cf481d2f176e64460d21bb5f422cf5b2"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_d/smollm2_135m/pointer_chase/fsi.json",
+      "bytes": 2455,
+      "sha256": "ff272dab46abb39aacbc83230a57d6c82f78394f7ad5092f8f312128c572d05d"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_d/smollm2_135m/pointer_chase/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "76450dc1dcec1d29e640b28de1603e63f99c8ae4db1517af70473d85ccf2c3df"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_d/smollm2_135m/pointer_chase/fsi_registration.json",
+      "bytes": 431,
+      "sha256": "1965d7e49c397e2cb683784d0d7fd9cbe1e99bfeb36120c08e5a0c7d4bd3ae3d"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_d/smollm2_135m/pointer_chase/pilot.json",
+      "bytes": 14390,
+      "sha256": "cc2d10d4d1c86153ea3ee6f80815d069e2fb396820211baf3470a7141f69ff34"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_d/smollm2_135m/pointer_chase/preflight.json",
+      "bytes": 1600,
+      "sha256": "e9526c40b562945cc5623aa6900b1a84426c3afacdc25361df6b53d990b9ec26"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_d/smollm2_135m/pointer_chase/summary.json",
+      "bytes": 12323,
+      "sha256": "8ec1fb7f28ff796b70fa6be5a2daf2cdf7244f3e1e6336edb2f1935c16dc8eb7"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_d/smollm2_135m/register_overwrite/cases.jsonl",
+      "bytes": 324503,
+      "sha256": "13c2f28a94159e6f2932f8ad485f0647db7c67c5d501ec6021eecf5897be418d"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_d/smollm2_135m/register_overwrite/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "c51afcbf9336bcb059fd2c75bf618c5fa6a739dde923f2196f041d7bbafa827a"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_d/smollm2_135m/register_overwrite/fsi_registration.json",
+      "bytes": 441,
+      "sha256": "e62011926566fd7660dd00171929f557c81daefd145a9a5930f022145c0415d4"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_d/smollm2_135m/register_overwrite/pilot.json",
+      "bytes": 14367,
+      "sha256": "7e22782bf60013ff73874ffc2092da63b18a058a79326bccd1ad4102db57fa7e"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_d/smollm2_135m/register_overwrite/summary.json",
+      "bytes": 12232,
+      "sha256": "3de593db64d820c771027d17d7da6c75a4e457115e01a9d721934583fed27644"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_d/smollm2_135m_dedup/boolean_two_write/cases.jsonl",
+      "bytes": 323891,
+      "sha256": "d9364a43fe523ed0b8a0b4e4e2eafc1e5d4b8ec2f2bfce3f2a368ea2c5493a6d"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_d/smollm2_135m_dedup/boolean_two_write/fsi.json",
+      "bytes": 2462,
+      "sha256": "9e4af1ff2e35c4c364b786f2993a22ba2d9e363512dae0fe191372b9d4b2c6dc"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_d/smollm2_135m_dedup/boolean_two_write/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "bb265e2b0a7ae10f5ad1d3ac43f48e4554db5662627528d00ef053e67de41892"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_d/smollm2_135m_dedup/boolean_two_write/fsi_registration.json",
+      "bytes": 439,
+      "sha256": "d72a6224750dbe3ccd17f75be681a20de47e38fb3234be86f294b5b604e28693"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_d/smollm2_135m_dedup/boolean_two_write/pilot.json",
+      "bytes": 14349,
+      "sha256": "b43b823a24d75f3d07e670d5ead2b1217596e12dbb71a4c1b0fd1c9c6b8449ce"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_d/smollm2_135m_dedup/boolean_two_write/preflight.json",
+      "bytes": 1605,
+      "sha256": "51b2af88b1b1adbc494f1253551cb4f6c256363627e951d98db46ac8a5f4d849"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_d/smollm2_135m_dedup/boolean_two_write/summary.json",
+      "bytes": 12651,
+      "sha256": "c89626d529b01971b3e0cdcab9897d0e1b311e7821d304392cb6d1543764aeb0"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_d/smollm2_135m_dedup/dense_summary.json",
+      "bytes": 40845,
+      "sha256": "b692503cbf19ea4536f2ba69eeb9816d8ffb0bef435f081f58e93de597b96a35"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_d/smollm2_135m_dedup/evalmath_smollm2_dedup.json",
+      "bytes": 4974,
+      "sha256": "bd9fd834f1a1fe462868237e6bc8df98fee886fa9e9b0e16809b6097cce7c8c0"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_d/smollm2_135m_dedup/pointer_chase/cases.jsonl",
+      "bytes": 324494,
+      "sha256": "cfb6b7ceeeff1b3eb3954dc49f23e2bdb3400ceab4967a83dfd28db527e9d905"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_d/smollm2_135m_dedup/pointer_chase/fsi.json",
+      "bytes": 2432,
+      "sha256": "332f994ef672e712bfe2780eff16bad188c1a2f1355ff4d87d5f5c26d10a3a9b"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_d/smollm2_135m_dedup/pointer_chase/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "e2a9b882d273c71f7d2bed080c121d76c748a6daf384bd4581585384fc9af178"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_d/smollm2_135m_dedup/pointer_chase/fsi_registration.json",
+      "bytes": 431,
+      "sha256": "1965d7e49c397e2cb683784d0d7fd9cbe1e99bfeb36120c08e5a0c7d4bd3ae3d"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_d/smollm2_135m_dedup/pointer_chase/pilot.json",
+      "bytes": 14379,
+      "sha256": "71ca0e8461094afb07b473eb31e47a8c5a860ea99188d9ef54f510ee76ec695f"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_d/smollm2_135m_dedup/pointer_chase/preflight.json",
+      "bytes": 1596,
+      "sha256": "bc76e0feab2252e4565070df05235fd9723232d1b1a9dc5f675a463df4b5db51"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_d/smollm2_135m_dedup/pointer_chase/summary.json",
+      "bytes": 12287,
+      "sha256": "25b92cf60afb4f1369edbe11823296a0112e9911f6a3961c869e732d7fe486bd"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_d/smollm2_135m_dedup/register_overwrite/cases.jsonl",
+      "bytes": 324097,
+      "sha256": "5b4edfbd1def619d6f01a76736f967d2833b9b0032020269837ed1860570efdd"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_d/smollm2_135m_dedup/register_overwrite/fsi.json",
+      "bytes": 2400,
+      "sha256": "59a5f361feaf67f8a4618968d4e8652e49bd01d1ce2ce98482f666f0da0dccec"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_d/smollm2_135m_dedup/register_overwrite/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "0b31dff8ccad2ae8f951f0d15e728aa5ff1727d36ef8bb1cfd26cb28bff0504d"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_d/smollm2_135m_dedup/register_overwrite/fsi_registration.json",
+      "bytes": 441,
+      "sha256": "e62011926566fd7660dd00171929f557c81daefd145a9a5930f022145c0415d4"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_d/smollm2_135m_dedup/register_overwrite/pilot.json",
+      "bytes": 14381,
+      "sha256": "0bfe6e0ee49599f96dc9592d4734287bcb42500f5506ed98e471fa374e4bbe61"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_d/smollm2_135m_dedup/register_overwrite/preflight.json",
+      "bytes": 1609,
+      "sha256": "70694868df8850fa5f606498b007ebe2bcd69e8adae6898d659d6e87f1940a7e"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_d/smollm2_135m_dedup/register_overwrite/summary.json",
+      "bytes": 12703,
+      "sha256": "b4452f025523694a0351e34dd3bab194cab8a873d87d042a5e63998d1f9449bf"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_e/basil_1b/basil_summary.json",
+      "bytes": 43467,
+      "sha256": "27b4aa4cc3fe9d956a137c21c3ae882e6b441ad92416253336b61c1084aaa9f8"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_e/basil_1b/boolean_two_write/cases.jsonl",
+      "bytes": 354841,
+      "sha256": "1ad6127bd1d9f6aae39533a9140b10492f30e781c9db7657017a08b1e45c4757"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_e/basil_1b/boolean_two_write/fsi.json",
+      "bytes": 2420,
+      "sha256": "75b76127a6484270c6aab8d424156c6c4bcf34fddc3ac33f5e95168079c5871e"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_e/basil_1b/boolean_two_write/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "454dc15572dde7dd1da7f0b06cf1879cf3d6700467a3544d1e9929c5b93b28ee"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_e/basil_1b/boolean_two_write/fsi_registration.json",
+      "bytes": 422,
+      "sha256": "a33bcc20b970bbc979f5b65eae98d9fc99ea3405bca5978cbbbcfb6be70356f8"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_e/basil_1b/boolean_two_write/pilot.json",
+      "bytes": 13688,
+      "sha256": "af60561b76efe9678ba1323914bbe8262452409a67e6e92a9bf80d97d0cc5078"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_e/basil_1b/boolean_two_write/preflight.json",
+      "bytes": 1594,
+      "sha256": "18e52fe922ccf2c9d869ef2858a9339558d1eddb58eafe3ee5bd2c9dbf5ddbcd"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_e/basil_1b/boolean_two_write/summary.json",
+      "bytes": 12187,
+      "sha256": "a8b5f0c21eb60a2773e7cfe64078634c14da5ca5d685ea14b258d07af7723d9e"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_e/basil_1b/pointer_chase/cases.jsonl",
+      "bytes": 357774,
+      "sha256": "68804ecea3be3e9ef7132dbb9c3791dd76763811754eeba5dc3ecd3bb1f9cab8"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_e/basil_1b/pointer_chase/fsi.json",
+      "bytes": 2373,
+      "sha256": "a85c3b87abd564d79c8590528bb445a25b32cb4179b17c0f58333b8da7b61605"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_e/basil_1b/pointer_chase/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "6dbfe5d397ed196504b6e045d512199ce43f485bc8bfd60e1f746bc140c565aa"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_e/basil_1b/pointer_chase/fsi_registration.json",
+      "bytes": 414,
+      "sha256": "f731dbacc596530dfb2e6a8c7f372255b1b1067548056fb8a3fc3363c0f97158"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_e/basil_1b/pointer_chase/pilot.json",
+      "bytes": 13836,
+      "sha256": "636c6d4e61338bd64cbc7db44b80b1944285f7af1ce97ca086d5ddd48308ddaa"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_e/basil_1b/pointer_chase/preflight.json",
+      "bytes": 1588,
+      "sha256": "c01d70df969f1aaa41dc36cbaa9f70f6cb1e08e3e4b51b37126f0b5ca88df1b5"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_e/basil_1b/pointer_chase/summary.json",
+      "bytes": 12125,
+      "sha256": "f43189107d973a0e2743150e91ffee466de1d76627c77d9fa29a77df7a339de4"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_e/basil_1b/quantized_gradient_audit.json",
+      "bytes": 630,
+      "sha256": "a4619828cfb8137afe90b3e3c0441f2856f349678a5b66c451e11654ec5fc9a1"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_e/basil_1b/register_overwrite/cases.jsonl",
+      "bytes": 359147,
+      "sha256": "944e71890b5df005ae804b523c4d7e15c5a07622d9b04f4eb39e99c1fc510456"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_e/basil_1b/register_overwrite/fsi.json",
+      "bytes": 2452,
+      "sha256": "037bd82c69814342804e42fc35281d543f9ec705e4013195d842311214c04aa4"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_e/basil_1b/register_overwrite/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "e7a537bdcd22906d99f18d63904483843d4ae2694cb186256c6a25c4f17d1d03"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_e/basil_1b/register_overwrite/fsi_registration.json",
+      "bytes": 424,
+      "sha256": "aefb9fdd56de2300a3a2c67202517f14112c5b3ce4d9c413b71712422e951a91"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_e/basil_1b/register_overwrite/pilot.json",
+      "bytes": 14010,
+      "sha256": "78e43675301dd0238b9a0ad82bf50643f664074059290a847a14b18e23c8fe1f"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_e/basil_1b/register_overwrite/preflight.json",
+      "bytes": 1595,
+      "sha256": "0495e1d1781ce5738df0188ccb3f0ff1eda479dee24c6d86fc71471922a7ab80"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_e/basil_1b/register_overwrite/summary.json",
+      "bytes": 12239,
+      "sha256": "7c02b8d9c2140eb18948b43ccc08abdd33bcfd1eef62ee931a9cbc1227e72fd9"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_e/evalmath_phase_e.json",
+      "bytes": 4872,
+      "sha256": "0238a2e2b32957405ed5b44c3c107d23d91a9639d6464b4950bc711252798450"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_f/evalmath_phase_f.json",
+      "bytes": 13493,
+      "sha256": "2bdb1c09f705a75bbb83983db57e2d8a734dcc8c5ca9874e5b5a367721a4d7e8"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_f/lc16_d128_T8_lam0_s1_r4_s1/bpd_cases.jsonl",
+      "bytes": 693442,
+      "sha256": "9793e8ee01aa5cafe5f41fb55afc17f4e5417ff071edbb269c155e122051af14"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_f/lc16_d128_T8_lam0_s1_r4_s1/bpd_summary.json",
+      "bytes": 13357,
+      "sha256": "2b4141dc81685c22f0ffa52e25f70438799022437e23c991d3da1f944d4fcee7"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_f/lc16_d128_T8_lam0_s1_r4_s1/fsi.json",
+      "bytes": 2370,
+      "sha256": "958f956cc957226e9338711013624d2b146f649ad9cd3e57d0dfa8163dd49283"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_f/lc16_d128_T8_lam0_s1_r4_s1/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "468c29cfdf90fea4cbd51e729d37c610055611accce5e4c3d6cc095dad73f893"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_f/lc16_d128_T8_lam0_s1_r4_s1/fsi_registration.json",
+      "bytes": 426,
+      "sha256": "38d9924e4759c539c5e0379514113b4e9a3a921d37d67d066f82b3fbfe7b7032"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_f/lc16_d128_T8_lam0_s1_r4_s1/pilot.json",
+      "bytes": 14534,
+      "sha256": "558161c7762a992353880c189616b8731078121e4fff69eaa5e040c13d27c51e"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_f/lc16_d128_T8_lam0_s1_r4_s1/preflight.json",
+      "bytes": 1613,
+      "sha256": "604a1a5b274d673142990867ba0c51bbe91b8629b9fdc12fb3fac02534c3ca35"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_f/lc16_d128_T8_lam0_s1_r4_s7/bpd_cases.jsonl",
+      "bytes": 683966,
+      "sha256": "431ebf3c9d1a58f45be9f2582bf9b6ec1ef796bc5e1f524fdf6c3bb1ed04b476"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_f/lc16_d128_T8_lam0_s1_r4_s7/bpd_summary.json",
+      "bytes": 13236,
+      "sha256": "db0cb707bf71ccf5654fe4f53df80277ac2d7280f303a224e9e5d8885e7837d8"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_f/lc16_d128_T8_lam0_s1_r4_s7/fsi.json",
+      "bytes": 2370,
+      "sha256": "d4b74244d6a3da72b332c04e7cec502f5574ce7da74ffb6fbdd54b9250f9d583"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_f/lc16_d128_T8_lam0_s1_r4_s7/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "468c29cfdf90fea4cbd51e729d37c610055611accce5e4c3d6cc095dad73f893"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_f/lc16_d128_T8_lam0_s1_r4_s7/fsi_registration.json",
+      "bytes": 426,
+      "sha256": "5eaf1ecc7814a5327e2c28a78f2d35b1662a0dc101580a4c63549089923c03a8"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_f/lc16_d128_T8_lam0_s1_r4_s7/pilot.json",
+      "bytes": 14291,
+      "sha256": "0234ea310a8f025c8854c2dfb13a3482e7084d5b2eb15c78479d087f34a27d57"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_f/lc16_d128_T8_lam0_s1_r4_s7/preflight.json",
+      "bytes": 1687,
+      "sha256": "b9fe6dc0986b96148325333a07d4746cb72c0953b8a37bafd7e3e8bc4062219f"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_f/lc16_d128_T8_lam0p1_s1_r4_s1/bpd_cases.jsonl",
+      "bytes": 693200,
+      "sha256": "60cd04036a34e0be41a3acf4d5499344a8d6b0120ba611d1513ee6dd319f6a16"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_f/lc16_d128_T8_lam0p1_s1_r4_s1/bpd_summary.json",
+      "bytes": 13340,
+      "sha256": "6b071b2f97e5b761f7b75ae1b1bbfe49ddf004b4a5c1ae10e8824e0a10535d3c"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_f/lc16_d128_T8_lam0p1_s1_r4_s1/fsi.json",
+      "bytes": 2372,
+      "sha256": "9906b746e3a0a940a127097c85efcb0bc2cc0c3e0848ffe967429c1d64112d4e"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_f/lc16_d128_T8_lam0p1_s1_r4_s1/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "468c29cfdf90fea4cbd51e729d37c610055611accce5e4c3d6cc095dad73f893"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_f/lc16_d128_T8_lam0p1_s1_r4_s1/fsi_registration.json",
+      "bytes": 428,
+      "sha256": "3e5c4ddcf6ed474f330904961226db88aeded873fec136c54d3e7c4df9ce3fe6"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_f/lc16_d128_T8_lam0p1_s1_r4_s1/pilot.json",
+      "bytes": 14547,
+      "sha256": "484254e74dc27bb08755209a35193885d50709750cd8dfeafa68ff899fcd7588"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_f/lc16_d128_T8_lam0p1_s1_r4_s1/preflight.json",
+      "bytes": 1622,
+      "sha256": "88bb11fdcbef585d5eb3c677a4f00db7ddaa2d7c3c4401a782bbca157229cee7"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_f/lc16_d128_T8_lam0p1_s1_r4_s7/bpd_cases.jsonl",
+      "bytes": 683652,
+      "sha256": "02411b9f043457ce031dc22eb2df65c475abd4bca56d9dd8bc34526d2c72857d"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_f/lc16_d128_T8_lam0p1_s1_r4_s7/bpd_summary.json",
+      "bytes": 13256,
+      "sha256": "42daa2460930084543a11794678261c10f38e86ed43624aaa1033339057ff734"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_f/lc16_d128_T8_lam0p1_s1_r4_s7/fsi.json",
+      "bytes": 2372,
+      "sha256": "720f4f4319a542113e83745659dd8971ac93eca955e7f1015492d7807af7edd6"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_f/lc16_d128_T8_lam0p1_s1_r4_s7/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "468c29cfdf90fea4cbd51e729d37c610055611accce5e4c3d6cc095dad73f893"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_f/lc16_d128_T8_lam0p1_s1_r4_s7/fsi_registration.json",
+      "bytes": 428,
+      "sha256": "b6ca1d0109083d5cb6e47519c91fc48118fb41573d520efdc89993c3964be85a"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_f/lc16_d128_T8_lam0p1_s1_r4_s7/pilot.json",
+      "bytes": 14292,
+      "sha256": "49d8d6a9f61a38f745f69656731a21cb0b79d388884046e3e9f9304e6eaa266f"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_f/lc16_d128_T8_lam0p1_s1_r4_s7/preflight.json",
+      "bytes": 1687,
+      "sha256": "4e337b2119c21698b86b137f1c1df6ec695043045135d2d63ee11ff288a20711"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_f/spc04_seed41522_r4_s1/bpd_cases.jsonl",
+      "bytes": 679898,
+      "sha256": "152e6b2ef072be522288a32ef491f3df9ca228382e28aeb00a5b6cb137e1e9c8"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_f/spc04_seed41522_r4_s1/bpd_summary.json",
+      "bytes": 13390,
+      "sha256": "4a55e49994c1f20579c67d9e09c4b0522e0c65138c3c05ae19de37f0d11c6dd3"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_f/spc04_seed41522_r4_s1/fsi.json",
+      "bytes": 2371,
+      "sha256": "673ee16b0d7ca62571c9a62afe8de85fdce2172d4babf804e4517f7371898ed4"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_f/spc04_seed41522_r4_s1/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "0029c33542e475d7cd32dfd372bbfa7f1d5284112e92c4dd7244aeaf76092153"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_f/spc04_seed41522_r4_s1/fsi_registration.json",
+      "bytes": 427,
+      "sha256": "b38a4bbcb5301de10df91c5b91aa4c17e5946eb55ac7c7b3b8144e975dfa838b"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_f/spc04_seed41522_r4_s1/pilot.json",
+      "bytes": 14294,
+      "sha256": "54170250f5f5829a1a0324f0b6c9d592ceb42ec18dff6b44c958262b30111f20"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_f/spc04_seed41522_r4_s1/preflight.json",
+      "bytes": 1685,
+      "sha256": "012b5b4acb531f25167c1af117bdc9a853eaa32c57e0150c6bb903fc061ac373"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_f/spc04_seed41522_r4_s2/bpd_cases.jsonl",
+      "bytes": 679059,
+      "sha256": "88a394624c51563ad254e9ba2ef5f9396ddbf87fb4f855e4b5906feefd3be9d4"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_f/spc04_seed41522_r4_s2/bpd_summary.json",
+      "bytes": 13258,
+      "sha256": "fc26d99f6efdb9de42fd565fc5e5fb44c7701a2bce4e752dd33737dd0d103ad4"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_f/spc04_seed41522_r4_s2/fsi.json",
+      "bytes": 2371,
+      "sha256": "98efe319a8b67ffefc7fa70a808006c87de04bf87d235cb2d58e71c2ad7bb7af"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_f/spc04_seed41522_r4_s2/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "0029c33542e475d7cd32dfd372bbfa7f1d5284112e92c4dd7244aeaf76092153"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_f/spc04_seed41522_r4_s2/fsi_registration.json",
+      "bytes": 427,
+      "sha256": "21ae9bbc1bfb97f5318635cf6a8e0140a29e1909cd8f98e2ef9ac9dd12daf9a4"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_f/spc04_seed41522_r4_s2/pilot.json",
+      "bytes": 14287,
+      "sha256": "a36499c9c068d5c71a31d8fc3c4f5abf8c6ff4cf2ad00e4dd52df7b03a8df0b7"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_f/spc04_seed41522_r4_s2/preflight.json",
+      "bytes": 1710,
+      "sha256": "f023bbbc7a4c1fe665030f00ff9a8238f10e275950086165beb87a6b1e37bef9"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_f/untied16_d128_T8_lam0p1_s1_r4_s1/bpd_cases.jsonl",
+      "bytes": 689186,
+      "sha256": "67e1afc4daad7735a76edb40587625b5e0cfd737e10633711762f78d5321b8de"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_f/untied16_d128_T8_lam0p1_s1_r4_s1/bpd_summary.json",
+      "bytes": 13644,
+      "sha256": "b8350aefef766931482f21b0060398888b4d6460419728ab167aa44a9e1faa4e"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_f/untied16_d128_T8_lam0p1_s1_r4_s1/fsi.json",
+      "bytes": 2376,
+      "sha256": "279a137c41400c5a821ba1784886d69c637321d6743dd42d0ba63f5518fe3927"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_f/untied16_d128_T8_lam0p1_s1_r4_s1/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "468c29cfdf90fea4cbd51e729d37c610055611accce5e4c3d6cc095dad73f893"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_f/untied16_d128_T8_lam0p1_s1_r4_s1/fsi_registration.json",
+      "bytes": 432,
+      "sha256": "0f10da69df437bf9d87d3878960c92e6e71d93fb3d8fbdc90d8f66f3260cf408"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_f/untied16_d128_T8_lam0p1_s1_r4_s1/pilot.json",
+      "bytes": 14407,
+      "sha256": "24384a1dde0c87a826a121bc1f9e62a05c85007ec9c5d81e3294b2b10a14d1e5"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_f/untied16_d128_T8_lam0p1_s1_r4_s1/preflight.json",
+      "bytes": 1607,
+      "sha256": "30106f3786f0de8a6b2d5bf0711655b2af38daad8ec44ea2870d1b695fb6effe"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_f/untied16_d128_T8_lam0p1_s1_r4_s7/bpd_cases.jsonl",
+      "bytes": 680572,
+      "sha256": "62081177fc029d09ac20822744201e7a756cecfafce49707278280fbfd514ebe"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_f/untied16_d128_T8_lam0p1_s1_r4_s7/bpd_summary.json",
+      "bytes": 13472,
+      "sha256": "275fdb029340ca772f16e0a5cc88ba1b2e0485281b06eb21000fc75de3845eaa"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_f/untied16_d128_T8_lam0p1_s1_r4_s7/fsi.json",
+      "bytes": 2420,
+      "sha256": "f420654c61330e43ca44df8621cca0709e9b7bd2dbef5d9d213f9be0d10ef5b6"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_f/untied16_d128_T8_lam0p1_s1_r4_s7/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "0c6f82ffa4903ccc856fba28185466e9d2e9e302151162a91e81080d6442f9cf"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_f/untied16_d128_T8_lam0p1_s1_r4_s7/fsi_registration.json",
+      "bytes": 432,
+      "sha256": "985be797152bc1e8435c1e33c24b58d26ab45c4d2e9c0854068cdd8ed6bdbf46"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_f/untied16_d128_T8_lam0p1_s1_r4_s7/pilot.json",
+      "bytes": 14278,
+      "sha256": "07b3ce9feeeb533227778e8bc120a7e1da729205abf0aa3a882f0ab50a0aed5f"
+    },
+    {
+      "path": "experiments/lt_rlens_01/phase_f/untied16_d128_T8_lam0p1_s1_r4_s7/preflight.json",
+      "bytes": 1690,
+      "sha256": "39abdde15170ce8af2ff5931b0ffbf4837471029a19d6a6ce1ea855841436eb7"
+    },
+    {
+      "path": "experiments/lt_rlens_01/README.md",
+      "bytes": 13397,
+      "sha256": "4292c95f419549012b57f8d71dc77194256e938e8058650163b51f5d6fa42194"
+    },
+    {
+      "path": "experiments/lt_rlens_01/REPORT.md",
+      "bytes": 37128,
+      "sha256": "c505a63f31f040ddd68180069e60f51c870fbca47523504a80f242d8efdfb810"
+    },
+    {
+      "path": "experiments/lt_rlens_01/train_receipts/coda16_r2_c2_lam0p1_s1.json",
+      "bytes": 1763,
+      "sha256": "384532f363b60259f12ecbf0e8e1508b36cfa4e9d68d484955c172c8be06ca9c"
+    },
+    {
+      "path": "experiments/lt_rlens_01/train_receipts/coda16_r4_c1_lam0p1_s1.json",
+      "bytes": 1374,
+      "sha256": "30d364cfa0a1f87ecdf1e6dc9fa50f0266bb88e7c162a968810dc4c0fbc6379b"
+    },
+    {
+      "path": "experiments/lt_rlens_01/train_receipts/coda16_r4_c2_lam0p1_s1.json",
+      "bytes": 1667,
+      "sha256": "57af6449acb7c24074efdf4407162ea7f32b45e2bc12ef43eb09aa08c559ccc8"
+    },
+    {
+      "path": "experiments/lt_rlens_01/train_receipts/coda16_r4_c4_lam0p1_s1.json",
+      "bytes": 1474,
+      "sha256": "1e2193e2a3aaa65d95bc7a52826646898bc40efd2d219c685ceaaef3b22e1346"
+    },
+    {
+      "path": "experiments/lt_rlens_01/train_receipts/coda16_r8_c2_lam0p1_s1.json",
+      "bytes": 1473,
+      "sha256": "30959ca1df912f5d3e82dfc8db817d50606aae53c9e58b13db1c42142b7e743f"
+    },
+    {
+      "path": "experiments/lt_rlens_01/train_receipts/lc16_d128_mb24816_lam0_s1.json",
+      "bytes": 2549,
+      "sha256": "79b8189ce65efb72cc027ec21326e0dbbeb5010198e971ca0ce4a7c838928603"
+    },
+    {
+      "path": "experiments/lt_rlens_01/train_receipts/lc16_d128_mb24816_lam0p1_s1.json",
+      "bytes": 1808,
+      "sha256": "c7cbc5ae3beca8b42e1b2f852719964ade3623461f9e7d41025523cc2c83dd20"
+    },
+    {
+      "path": "experiments/lt_rlens_01/train_receipts/lc16_d128_T8_lam0_s1.json",
+      "bytes": 2266,
+      "sha256": "cba1f25b2f5ebc6bc460bb39c1c7e5a6cf70621861eade792769c3f8b97ca3db"
+    },
+    {
+      "path": "experiments/lt_rlens_01/train_receipts/lc16_d128_T8_lam0_s2.json",
+      "bytes": 2368,
+      "sha256": "6b50ad20a381e3c98ae28c52142969d5b47658559dd42bc071ecb853d5cfbb65"
+    },
+    {
+      "path": "experiments/lt_rlens_01/train_receipts/lc16_d128_T8_lam0p1_s1.json",
+      "bytes": 1277,
+      "sha256": "358a79535195ff2909f9273b1e94ff6de982f5724982866ce7a486807e0cd46b"
+    },
+    {
+      "path": "experiments/lt_rlens_01/train_receipts/lc16_d128_T8_lam0p1_s2.json",
+      "bytes": 1677,
+      "sha256": "f9bf702eda102efeb78eca4bd0f62f62a903314b70d571c20f526cd5a4dddd40"
+    },
+    {
+      "path": "experiments/lt_rlens_01/train_receipts/lc16_d128_T8_lam1_s1.json",
+      "bytes": 1264,
+      "sha256": "4bd846847d2ae669b7eafa121d6cbcfe7ebcdee9ee56841c67c961244997cda5"
+    },
+    {
+      "path": "experiments/lt_rlens_01/train_receipts/untied16_d128_T8_lam0_s1.json",
+      "bytes": 2576,
+      "sha256": "6a25cbd1a8a16e260ba3c854bb963d9d1f6febb80adeb9a98b1c498eaa929422"
+    },
+    {
+      "path": "experiments/lt_rlens_01/train_receipts/untied16_d128_T8_lam0p1_s1.json",
+      "bytes": 1584,
+      "sha256": "b080774a1c9285615c17ac6f2155d14059764f472d94e04d17790317a4099451"
+    },
+    {
+      "path": "experiments/lt_rlens_01/train_receipts/untied16_d48_T8_lam0p1_s1.json",
+      "bytes": 2563,
+      "sha256": "b6ecff118752122bf27608f0e78a16fdc9dede433c819d811f68c417995d65a4"
+    }
+  ]
+}

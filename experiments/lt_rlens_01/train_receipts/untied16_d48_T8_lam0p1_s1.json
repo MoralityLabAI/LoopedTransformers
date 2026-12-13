@@ -1,0 +1,119 @@
+{
+  "arch": "UntiedChase",
+  "checkpoint_path": "tmp\\trained_ckpts\\untied16_d48_T8_lam0p1_s1.final.pt",
+  "checkpoint_sha256": "49bdb7a08724956bcfa31ff96c873e449e016f39f948d40e88da0c90515294ab",
+  "config": {
+    "arch": "UntiedChase",
+    "batch": 128,
+    "coda_layers": 0,
+    "core_layers": 2,
+    "curriculum_frac": 0.0,
+    "d": 48,
+    "fixed_depth": true,
+    "heads": 4,
+    "lam": 0.1,
+    "layers": 2,
+    "loops": 8,
+    "lr": 0.001,
+    "max_loops": 8,
+    "max_train_depth": 8,
+    "multibudget": null,
+    "n_nodes": 16,
+    "name": "untied16_d48_T8_lam0p1_s1",
+    "prelude_layers": 0,
+    "seed": 1,
+    "steps": 8000,
+    "steps_executed": 8000,
+    "warmup": 250
+  },
+  "device": "cuda:0",
+  "eval_history": [
+    {
+      "loss": 4.186552047729492,
+      "step": 500,
+      "val_acc": 0.2265625
+    },
+    {
+      "loss": 4.12209415435791,
+      "step": 1000,
+      "val_acc": 0.2265625
+    },
+    {
+      "loss": 4.045943260192871,
+      "step": 1500,
+      "val_acc": 0.2265625
+    },
+    {
+      "loss": 3.9288673400878906,
+      "step": 2000,
+      "val_acc": 0.2265625
+    },
+    {
+      "loss": 4.046229839324951,
+      "step": 2500,
+      "val_acc": 0.234375
+    },
+    {
+      "loss": 3.709310293197632,
+      "step": 3000,
+      "val_acc": 0.26171875
+    },
+    {
+      "loss": 3.675868034362793,
+      "step": 3500,
+      "val_acc": 0.21875
+    },
+    {
+      "loss": 3.3482980728149414,
+      "step": 4000,
+      "val_acc": 0.234375
+    },
+    {
+      "loss": 3.285602331161499,
+      "step": 4500,
+      "val_acc": 0.2578125
+    },
+    {
+      "loss": 3.2017526626586914,
+      "step": 5000,
+      "val_acc": 0.29296875
+    },
+    {
+      "loss": 3.1450695991516113,
+      "step": 5500,
+      "val_acc": 0.34765625
+    },
+    {
+      "loss": 2.8138084411621094,
+      "step": 6000,
+      "val_acc": 0.32421875
+    },
+    {
+      "loss": 2.7973976135253906,
+      "step": 6500,
+      "val_acc": 0.34375
+    },
+    {
+      "loss": 2.9240589141845703,
+      "step": 7000,
+      "val_acc": 0.3515625
+    },
+    {
+      "loss": 2.708512783050537,
+      "step": 7500,
+      "val_acc": 0.3515625
+    },
+    {
+      "loss": 2.8583152294158936,
+      "step": 8000,
+      "val_acc": 0.34765625
+    }
+  ],
+  "final_loss_mean": 2.9736414909362794,
+  "name": "untied16_d48_T8_lam0p1_s1",
+  "params": 457264,
+  "peak_allocated_mib": 106.708,
+  "peak_reserved_mib": 138.0,
+  "torch": "2.7.1+cu126",
+  "wall_seconds": 590.17
+}

@@ -1,0 +1,69 @@
+{
+  "accuracy_intervals": {
+    "baseline": [
+      0.0,
+      0.056011199951171875
+    ],
+    "candidate": [
+      0.0,
+      0.056011199951171875
+    ],
+    "method": "outward_exact_Clopper_Pearson_iid_cases"
+  },
+  "alpha": 0.05,
+  "baseline_accuracy": 0.0,
+  "baseline_correct": 0,
+  "baseline_only": 0,
+  "candidate_accuracy": 0.0,
+  "candidate_correct": 0,
+  "candidate_only": 0,
+  "case_effect_exact": "0",
+  "case_weighted_effect": 0.0,
+  "cluster_bootstrap_interval": [
+    0.0,
+    0.0
+  ],
+  "cluster_bootstrap_method": "approximate_equal_cluster_percentile_resampling",
+  "cluster_bootstrap_resamples": 4096,
+  "cluster_effect_exact": "0",
+  "cluster_macro_effect": 0.0,
+  "clusters_independent": true,
+  "discordant": 0,
+  "evaluation_mode": "sampled",
+  "exchangeable_pair_labels": false,
+  "experiment_id": "LT-RLENS-01-binary-lc16_d128_T8_lam0_s2-T8-k8",
+  "familywise_alpha": 0.05,
+  "gate_reasons": [
+    "readout_used_in_selection_or_unsealed",
+    "paired_label_exchangeability_unattested",
+    "cluster_interval_crosses_effect_floor",
+    "nonasymptotic_effect_floor_bound_not_met"
+  ],
+  "hoeffding_one_sided_effect_bounds": [
+    -0.30596835383510207,
+    0.30596835383510207
+  ],
+  "hypothesis_preregistered": true,
+  "input_filenames": [
+    "fsi_cases.jsonl",
+    "fsi_registration.json"
+  ],
+  "min_independent_clusters": 20,
+  "minimum_effect": 0.05,
+  "n_cases": 64,
+  "n_clusters": 64,
+  "outcomes_sha256": "28a8ad1d941b07bd3636d03764532bb9f5b07af06cceae958056dba6d6a4c89f",
+  "p_bonferroni": null,
+  "p_exact_fraction": null,
+  "p_unadjusted": null,
+  "planned_comparisons": 1,
+  "registration_sha256": "2139c250f4467d3c32c68e14641dfb30d8b5e25dc9050a06b45028f4a85a6ce3",
+  "resample_seed": 20261117,
+  "schema_version": 1,
+  "scope_note": "Independent representative clusters and symmetric paired-label null are declared assumptions; clustered bootstrap has weak small-G coverage. Floors above zero require conservative Hoeffding lower bounds. Bonferroni covers the stated preplanned family only. Reuse requires an untouched sealed confirmation readout.",
+  "sealed_readout": false,
+  "target_population": "development permutation graphs, conditional on frozen checkpoint",
+  "test": "unavailable_without_independence_and_exchangeability",
+  "ties": 64,
+  "verdict": "inconclusive"
+}

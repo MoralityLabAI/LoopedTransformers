@@ -1,0 +1,74 @@
+{
+  "arch": "LoopedChase",
+  "checkpoint_path": "tmp\\trained_ckpts\\lc16_d128_T8_lam0p1_s2.final.pt",
+  "checkpoint_sha256": "c3e4bf6908ee8db724e98762fa3d154f1c70e7d4c5777960a45ca0c770384ce8",
+  "config": {
+    "arch": "LoopedChase",
+    "batch": 128,
+    "coda_layers": 0,
+    "core_layers": 2,
+    "curriculum_frac": 0.0,
+    "d": 128,
+    "fixed_depth": true,
+    "heads": 4,
+    "lam": 0.1,
+    "layers": 2,
+    "loops": 8,
+    "lr": 0.001,
+    "max_loops": 8,
+    "max_train_depth": 8,
+    "multibudget": null,
+    "n_nodes": 16,
+    "name": "lc16_d128_T8_lam0p1_s2",
+    "prelude_layers": 0,
+    "seed": 2,
+    "steps": 5000,
+    "steps_executed": 3500,
+    "warmup": 250
+  },
+  "device": "cuda:0",
+  "eval_history": [
+    {
+      "loss": 4.214271545410156,
+      "step": 500,
+      "val_acc": 0.30078125
+    },
+    {
+      "loss": 3.45340633392334,
+      "step": 1000,
+      "val_acc": 0.25390625
+    },
+    {
+      "loss": 3.2229866981506348,
+      "step": 1500,
+      "val_acc": 0.296875
+    },
+    {
+      "loss": 1.8933100700378418,
+      "step": 2000,
+      "val_acc": 0.703125
+    },
+    {
+      "loss": 0.287541925907135,
+      "step": 2500,
+      "val_acc": 0.99609375
+    },
+    {
+      "loss": 0.03367651253938675,
+      "step": 3000,
+      "val_acc": 0.99609375
+    },
+    {
+      "loss": 0.008180847391486168,
+      "step": 3500,
+      "val_acc": 0.99609375
+    }
+  ],
+  "final_loss_mean": 0.0190522248391062,
+  "name": "lc16_d128_T8_lam0p1_s2",
+  "params": 407824,
+  "peak_allocated_mib": 199.904,
+  "peak_reserved_mib": 224.0,
+  "torch": "2.7.1+cu126",
+  "wall_seconds": 168.731
+}
