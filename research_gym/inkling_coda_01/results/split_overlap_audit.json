@@ -1,0 +1,68 @@
+{
+  "disjoint_verified": true,
+  "overlaps": {
+    "dev_vs_calibration_prompts": 0,
+    "dev_vs_calibration_roots": 0,
+    "fit_vs_calibration_prompts": 0,
+    "fit_vs_calibration_roots": 0,
+    "fit_vs_dev_prompts": 0,
+    "fit_vs_dev_roots": 0
+  },
+  "prior_rejected_calibration_seeds": [
+    9121203,
+    9121204
+  ],
+  "prior_rejected_reason": "1 mod10 root_id overlap with fit seed 9121201 before any model call or scoring",
+  "splits": {
+    "calibration": {
+      "families": {
+        "mod10": 32,
+        "permutation": 32
+      },
+      "n_prompts": 128,
+      "n_roots": 64,
+      "oracle_file_sha256": "3e5a206553debb032d3c841d8636cd020f710d0dba484600935a13cc73837910",
+      "public_file_sha256": "58105feb32a9bcf2bdcdb5e283ee135610aa686af9fb22ff323b829dee845dd9",
+      "public_sha256": "3b74c52da74249d1e0418cb84180228631b5a6f1085bb605957aff8b8cd56d00",
+      "seed": 9121205
+    },
+    "calibration_mod10": {
+      "disjoint_from_fit_dev_cal_and_train": true,
+      "families": {
+        "mod10": 64
+      },
+      "n_prompts": 128,
+      "n_roots": 64,
+      "oracle_file_sha256": "7b567f0c81d61731a3353ee33a1f577728e4f7a89948ddf477c36771a5111612",
+      "public_file_sha256": "76f3c46eab8c5bf0123d07354095525d75622bf3f5f752a8e016d83e9bf432b0",
+      "public_sha256": "1ffdc652fe2781c1d42579c125aa4286f633121e06327e896e9d9a8304b96f4e",
+      "seed": 9121206
+    },
+    "dev": {
+      "families": {
+        "mod10": 32,
+        "permutation": 32
+      },
+      "n_prompts": 128,
+      "n_roots": 64,
+      "oracle_file_sha256": "dc24c3b8b8cc07b1ab17d488019be31becc4b4c8791d33b24ecf001d0675dc13",
+      "public_file_sha256": "8b6e4050ca489e3b88a76f7b382e2a42ee7e12a30706f1e5899123b566842bc0",
+      "public_sha256": "302ab91c7d9fc7c88fcc6b1f6c7ac1f76e3339b9da0ee1c97373771061cd6677",
+      "seed": 9121202
+    },
+    "fit": {
+      "families": {
+        "mod10": 32,
+        "permutation": 32
+      },
+      "n_prompts": 128,
+      "n_roots": 64,
+      "oracle_file_sha256": "48f2ea60eeafbaecac4982916c3adf670d8bc697081f07ec26a4c0d6fca37d6e",
+      "public_file_sha256": "daf60425e0f704f6a3911896b7c3502a5c331df187aaaca06ded8aec5bcfca61",
+      "public_sha256": "40b976c015c48b866d60ef533701f0a2727733970a2feadb740a777c2b5c5bba",
+      "seed": 9121201
+    }
+  },
+  "total_unique_prompts": 384,
+  "total_unique_roots": 192
+}

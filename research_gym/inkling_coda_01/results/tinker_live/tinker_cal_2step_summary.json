@@ -1,0 +1,75 @@
+{
+  "confirmation_authorized": false,
+  "elapsed_seconds": 47.67,
+  "endpoint": "https://tinker.thinkingmachines.dev/services/tinker-prod/oai/api/v1",
+  "evidence_class": "live_native_inkling_behavioral_tinker_free",
+  "jsonl_file": "2step_chat0_cal64.jsonl",
+  "jsonl_sha256": "9108299ab96cc71237a4570cafe9e639ceb37053ff82cd8bcf23a0e17660197f",
+  "metrics": {
+    "both_clean_and_donor_rate": 0.328125,
+    "both_clean_and_donor_roots": 21,
+    "exact_greedy_cases": 65,
+    "exact_greedy_rate": 0.5078125,
+    "families": {
+      "mod10": {
+        "both_clean_and_donor_rate": 0.59375,
+        "both_clean_and_donor_roots": 19,
+        "exact_greedy_cases": 50,
+        "exact_greedy_rate": 0.78125,
+        "forced_digit_cases": 42,
+        "forced_digit_rate": 0.65625,
+        "mean_digit_entropy_nats": 0.648526534656166,
+        "mean_digit_mass": 0.9761866051100982,
+        "mean_target_logp": -0.5200258675322402,
+        "n_cases": 64,
+        "n_roots": 32
+      },
+      "permutation": {
+        "both_clean_and_donor_rate": 0.0625,
+        "both_clean_and_donor_roots": 2,
+        "exact_greedy_cases": 15,
+        "exact_greedy_rate": 0.234375,
+        "forced_digit_cases": 13,
+        "forced_digit_rate": 0.203125,
+        "mean_digit_entropy_nats": 1.3867701996844013,
+        "mean_digit_mass": 0.9863275259001656,
+        "mean_target_logp": -2.1931033591390587,
+        "n_cases": 64,
+        "n_roots": 32
+      }
+    },
+    "n_cases": 128,
+    "n_failed": 0,
+    "n_ok": 128,
+    "n_roots": 64,
+    "root_both_eligible": {
+      "descriptive_bootstrap_95": [
+        0.21875,
+        0.453125
+      ],
+      "mean": 0.328125,
+      "n_roots": 64,
+      "negative": 0,
+      "positive": 21,
+      "zero": 43
+    },
+    "root_mean_accuracy": {
+      "descriptive_bootstrap_95": [
+        0.40625,
+        0.609375
+      ],
+      "mean": 0.5078125,
+      "n_roots": 64,
+      "negative": 0,
+      "positive": 44,
+      "zero": 20
+    }
+  },
+  "model": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
+  "paid_spend_usd": 0.0,
+  "public_sha256": "3b74c52da74249d1e0418cb84180228631b5a6f1085bb605957aff8b8cd56d00",
+  "schema_version": 1,
+  "scope": "cross-split 2-step replication on 64 disjoint calibration roots (development-only; confirmation_authorized=false)",
+  "seed": 9121205,
+  "split": "calibration"
+}
