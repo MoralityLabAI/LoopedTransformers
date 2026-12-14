@@ -1,0 +1,10 @@
+{
+  "upstream_commit": "c9470aa79ac184383f16e84f5997c61d884c8668",
+  "transformers_version": "5.11.0",
+  "exit_code": 1,
+  "error_type": "TypeError",
+  "error_message": "ThetaConfig.__init__() missing 2 required positional arguments: 'd_model' and 'num_layers'",
+  "callsite": "transformers/configuration_utils.py::to_diff_dict() invoked by PretrainedConfig.from_dict() logging",
+  "non_mutating_workaround": "Set ThetaConfig.has_no_defaults_at_init = True in memory before WeightSpacePipeline.from_pretrained(); zero upstream files or math altered.",
+  "raw_stderr_present": true
+}

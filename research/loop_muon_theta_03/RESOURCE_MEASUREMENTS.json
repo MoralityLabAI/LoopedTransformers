@@ -1,0 +1,101 @@
+{
+  "study": "LMT-03",
+  "python_version": "3.12.10",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "torch_version": "2.11.0+cu128",
+  "cuda_version": "12.8",
+  "gpu_name": "NVIDIA GeForce RTX 5080 Laptop GPU",
+  "colab_cus_used": 0,
+  "phase_resources": {
+    "phase_a_charts_24roots_cpu": {
+      "device": "cpu",
+      "dtype": "float64",
+      "wall_s": 65.51
+    },
+    "phase_a2_conditioning_24roots_cpu": {
+      "device": "cpu",
+      "dtype": "float64",
+      "wall_s": 86.08
+    },
+    "phase_b_moving_24roots_cpu": {
+      "device": "cpu",
+      "dtype": "float32",
+      "wall_s": 378.44,
+      "mean_train_s_per_root_by_arm": {
+        "raw_ns_ema": 2.672,
+        "mean_now": 2.78,
+        "robust_now": 3.366,
+        "mean_ema": 2.698,
+        "robust_ema": 3.424
+      },
+      "mean_oracle_s_per_root_by_arm": {
+        "raw_ns_ema": 0.0889,
+        "mean_now": 0.091,
+        "robust_now": 0.8209,
+        "mean_ema": 0.0876,
+        "robust_ema": 0.8409
+      }
+    },
+    "phase_b_cuda_smoke": {
+      "device": "cuda",
+      "dtype": "float32",
+      "vramorama_lease_mib": 2000,
+      "status": "RECEIPT_AUDIT_PASSED"
+    },
+    "phase_b2_covariance_24roots_cpu": {
+      "device": "cpu",
+      "dtype": "float32",
+      "wall_s": 148.86
+    },
+    "phase_c_lape_xdna2_npu": {
+      "backend": "AMD_Ryzen_AI_XDNA2_NPU_aie2p",
+      "discrete_gpu_vram_mib": 0,
+      "wall_s": 31.31,
+      "lape_tok_per_sec": 45.1
+    },
+    "phase_c_native_theta200m_preflight_cpu": {
+      "device": "cpu",
+      "dtype": "float32",
+      "wall_s": 142.005,
+      "rss_after_mib": 3468.17,
+      "peak_cuda_vram_mib": 0.0,
+      "status": "NATIVE_PREFLIGHT_PASSED"
+    },
+    "phase_c_native_theta200m_preflight_cuda": {
+      "device": "cuda",
+      "dtype": "float32",
+      "wall_s": 16.243,
+      "rss_after_mib": 1697.38,
+      "peak_cuda_vram_mib": 3536.33,
+      "status": "NATIVE_PREFLIGHT_PASSED"
+    },
+    "phase_d_native_theta200m_anchored_muon": {
+      "device": "cuda",
+      "dtype": "float32",
+      "n_roots": 24,
+      "total_wall_s": 397.23,
+      "encode_seconds": 0.096,
+      "tangent_solver_seconds": 14.266,
+      "root_total_seconds": 16.55,
+      "jvp_calls": 46,
+      "vjp_calls": 42,
+      "metric_calls": 39,
+      "line_search_decode_calls": 4.2,
+      "max_rss_mib": 2093.71,
+      "max_cuda_vram_mib": 4009.4
+    },
+    "phase_e_learned_predictor_24roots_cpu": {
+      "device": "cpu",
+      "total_wall_s": 166.79,
+      "predictor_params": {
+        "phi_k0_W_A": 34480,
+        "phi_k0_W_A_zTheta": 35008,
+        "phi_k4_G_only": 19040,
+        "phi_k4_W_A_G": 43280,
+        "phi_k4_W_A_G_zTheta": 43808,
+        "phi_k2_depth_W_A_G": 31520,
+        "phi_k2_depth_W_A_G_zTheta": 32048
+      }
+    }
+  }
+}
