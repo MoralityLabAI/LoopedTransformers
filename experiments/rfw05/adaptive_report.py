@@ -21,7 +21,8 @@ def summarize(path):
             for line in old.open():
                 try:rs.append(json.loads(line))
                 except json.JSONDecodeError:break
-            ref=[json.loads(line) for line in (p/'rows.jsonl').open()];replay[str(fit)]={'superseded_valid_rows':len(rs),'endpoint_mismatches_on_prefix':sum(any(a[k]!=b[k] for k in ('flip','localized','lost','total_lost')) for a,b in zip(rs,ref))}
+            ref=[json.loads(line) for line in (p/'rows.jsonl').open()]
+            replay[str(fit)]={'superseded_valid_rows':len(rs),'endpoint_mismatches_on_prefix':sum(any(a[k]!=b[k] for k in ('flip','localized','lost','total_lost')) for a,b in zip(rs,ref))}
     assert len(keys)==3*64*16*len(ARMS)
     summary={a:dict(n=len(rr),**{k:sum(r[k] for r in rr)/len(rr) for k in ('localized','flip','initial_flip')},**{k:sum(r[k] for r in rr)/sum(r['den'] for r in rr) for k in ('lost','total_lost','other_correct')}) for a,rr in by.items()}
     s=dict(stage='development_only',confirmation_authorized=False,rows=len(keys),roots=64,meta=meta,summary=summary,superseded_order_audit=replay)
