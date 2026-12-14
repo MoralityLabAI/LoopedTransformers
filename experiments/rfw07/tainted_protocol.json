@@ -1,0 +1,13 @@
+{
+  "id": "RFW-07B-tainted-route-release-dev",
+  "stage": "secondary_fresh_development_only",
+  "fits": [19, 29, 39],
+  "fresh_roots": [88000, 88063],
+  "cases_per_root": 16,
+  "horizons": [1, 6, 12, 13, 24],
+  "route": "destination within two externally reserved addresses selected by low bit of each predicted chained output; each trajectory follows its own predicted tag",
+  "payload_bytes": {"matrix": 770, "shadow_u8": 773},
+  "event": "before operation 13, an externally supplied reset value and address attempt atomic release/rebind of accumulator. Authorized branch must reset and converge; denied branch preserves dependency. Wrong-route arm reads other owned address at first read; later routing is normal.",
+  "scope": "Frozen learned 8-class codebook/consumer. Base matrix follows unedited shadow chain including authorized reset. Unrelated writes independent and all program-owned addresses excluded. No claims for writes outside owned set or dynamic taint discovery; no cryptographic authorization.",
+  "confirmation_authorized": false
+}
