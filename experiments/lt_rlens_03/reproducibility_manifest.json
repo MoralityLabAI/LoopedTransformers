@@ -1,0 +1,2281 @@
+{
+  "campaign_id": "LT-RLENS-03",
+  "generated_utc": "2026-12-14T00:30:03.360241+00:00",
+  "git_branch": "research/lt-rlens-03-3050",
+  "git_head_before_commit": "57e144e9eb198ea3cb339f3cf3d819bc6dd4b5ab",
+  "parent_branch": "research/lt-rlens-02-3050",
+  "pinned_starting_commit": "57e144e9eb198ea3cb339f3cf3d819bc6dd4b5ab",
+  "hardware_constraint": "NVIDIA GeForce RTX 3050 Laptop GPU (4096 MiB VRAM, <= 3.3 GiB board target) exclusively; zero Colab compute units and zero RTX 5080 usage.",
+  "sealed_eval_policy": "No sealed confirmation banks or historical held-out benchmarks (e.g. ARG-03-N) were opened. All empirical causal results are unsealed development pilots.",
+  "excluded_non_shareable": [
+    "Model checkpoint weights (*.safetensors, *.pt, *.bin) stored outside repo on E:\\Research_Engine and D:\\Research_Engine",
+    "tmp/ (local EvalMath clone and symlinked checkpoints)",
+    "Raw Basil-1B / Basil-1B-TSD generated text traces (excluded due to undeclared upstream SPDX license)"
+  ],
+  "environment_fingerprint": {
+    "generated_utc": "2026-12-14T00:29:32.630763+00:00",
+    "python": "3.12.5 (tags/v3.12.5:ff3bc82, Aug  6 2024, 20:45:27) [MSC v.1940 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
+    "torch": "2.7.1+cu126",
+    "cuda_available": true,
+    "cuda_version": "12.6",
+    "transformers": "5.2.0",
+    "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "gpu_total_mib": 4095.5,
+    "lean_version": "not_found"
+  },
+  "lean_verification": {
+    "lean_file": "experiments/lt_rlens_03/lean/LT_RLENS_03.lean",
+    "receipt_present": true,
+    "receipt_sha256": "f951127bd8d5d978415ce0dd9ccced3e88a888369ab053a6a1ad949983b4df53"
+  },
+  "evalmath_summary": {
+    "n_scored_dirs": 44,
+    "n_pilots": 44,
+    "n_fsi": 39,
+    "n_authorized_confirmations": 0,
+    "n_seal_fresh_confirmation": 1
+  },
+  "code_files": [
+    {
+      "path": "research_gym/scripts/rlens02_transport.py",
+      "bytes": 9641,
+      "sha256": "6d49942e8639db47945906ddc1dfebae1b134d109e25d9b69edd2efa5b7abc4d"
+    },
+    {
+      "path": "research_gym/scripts/rlens03_basil_scale04.py",
+      "bytes": 40998,
+      "sha256": "b8541e1c85a2a8add55662773e4b534ecd24f16fa80c025fdf9acdfd05b1d496"
+    },
+    {
+      "path": "research_gym/scripts/rlens03_dense_scale.py",
+      "bytes": 77004,
+      "sha256": "d68bed3b816cf2a2fd391e0f264b379352ae63f13659cbc733c42d1ff083f640"
+    },
+    {
+      "path": "research_gym/scripts/rlens03_looped_scale02.py",
+      "bytes": 11862,
+      "sha256": "1c7b0848b22d6d70768e9aba436cd5b8b9f00d1b89d4b2e26809cf93a4840dfb"
+    },
+    {
+      "path": "research_gym/scripts/rlens03_make_figures.py",
+      "bytes": 23191,
+      "sha256": "6b5589455067dbe0b1dd5c5e07845a19d7ca607543fefc5edc0dfa9e3ae516ad"
+    },
+    {
+      "path": "research_gym/scripts/rlens03_manifest.py",
+      "bytes": 6412,
+      "sha256": "9d4d4fa8c2ba36ea3b9a1264604ba38878f595799aa787ea44499e359d33d85b"
+    },
+    {
+      "path": "research_gym/scripts/rlens03_math_ltb.py",
+      "bytes": 43348,
+      "sha256": "24833e9778dcdc38f77e8f486e14a1def2d0cdebf7cadf851f46c0c3e88aa3dc"
+    },
+    {
+      "path": "research_gym/scripts/rlens03_phase_diagram.py",
+      "bytes": 10879,
+      "sha256": "a659619209615327367dcc6c68b85821a87a97a4c471946043674f43356e69dc"
+    },
+    {
+      "path": "research_gym/scripts/rlens3050.py",
+      "bytes": 13992,
+      "sha256": "0fcfd4f8ac01cc4fe9bd5e518d0312098b6dce855fcf1918473950eb0d21a265"
+    },
+    {
+      "path": "research_gym/scripts/rlens3050_basil.py",
+      "bytes": 42212,
+      "sha256": "e92fa81dceb043fddcc5503bad805ad5f1babbbfe5c7bb970c76d32dd92c7a4f"
+    },
+    {
+      "path": "research_gym/scripts/rlens3050_bpd.py",
+      "bytes": 23545,
+      "sha256": "0ca0af2a9e5f2a021d7a0a01fb352915c8fea1c5ed95ef52aaad783aef891718"
+    },
+    {
+      "path": "research_gym/scripts/rlens3050_dense.py",
+      "bytes": 30813,
+      "sha256": "d7f951b3a3a6cb2e2924594add0e3da8cf6e9579d0db4f31cd0f2cba7560d5cc"
+    },
+    {
+      "path": "research_gym/scripts/rlens3050_eval_ext.py",
+      "bytes": 24898,
+      "sha256": "b0b8fe6492ebccb209a847e20167e9a4d72be59d0a216bc472dae6f2a11b7290"
+    },
+    {
+      "path": "research_gym/scripts/rlens3050_evalmath_runner.py",
+      "bytes": 4852,
+      "sha256": "5572c7f4a080952b884856ecd4f980e1f6d5e2d2283cd112c1fe836104d1ef94"
+    },
+    {
+      "path": "research_gym/scripts/rlens3050_figures.py",
+      "bytes": 13878,
+      "sha256": "98b2bed99b317ab82bb8bdabfce4282335ae57461ec4057f279ef57be3a86bb3"
+    },
+    {
+      "path": "research_gym/scripts/rlens3050_make_figures.py",
+      "bytes": 11270,
+      "sha256": "5d45f36ce0e94447786acb290dd86320f8ee9d266cc41afad00f741438cdba95"
+    },
+    {
+      "path": "research_gym/scripts/rlens3050_manifest.py",
+      "bytes": 4440,
+      "sha256": "2aa29a0d496ca7b8f7671d49b105130114d0dbf1e7c7b5af6dbb4a49874f111c"
+    },
+    {
+      "path": "research_gym/scripts/rlens3050_models.py",
+      "bytes": 11420,
+      "sha256": "7b985bd9697675271461e27d57ee44844589de63734e950702bfe5b5b13e054c"
+    },
+    {
+      "path": "research_gym/scripts/rlens3050_train.py",
+      "bytes": 12569,
+      "sha256": "0055d2e6f62f333c1322440ed259601b4b6ddacc6bd309a91ab1c904506476e4"
+    },
+    {
+      "path": "tests/test_rlens02_transport.py",
+      "bytes": 2095,
+      "sha256": "6c0e8a36d37bbb91ca16edab4504fe101ec60ccc323bc35c021261f90c453ae2"
+    },
+    {
+      "path": "tests/test_rlens03_suite.py",
+      "bytes": 5225,
+      "sha256": "e61707b61214a0ce525d8126f32da8695416c462aa74e50c80a8e60bb058108f"
+    },
+    {
+      "path": "tests/test_rlens3050.py",
+      "bytes": 3051,
+      "sha256": "787a5296e7b1551e915cd3732040c209dc5d7930222e7fbc5d62094a7f8ca60f"
+    },
+    {
+      "path": "tests/test_rlens3050_extensions.py",
+      "bytes": 11294,
+      "sha256": "ade2c5d61dac1179db170c12eed3004b002253919a660b48b292910be820629c"
+    }
+  ],
+  "artifact_count": 424,
+  "artifact_total_bytes": 20687873,
+  "artifacts": [
+    {
+      "path": "experiments/lt_rlens_03/environment_fingerprint.json",
+      "bytes": 495,
+      "sha256": "980f38bb97ee84da27db5cfbe7c3940455920b723f5529ff06f18ce61936c4d9"
+    },
+    {
+      "path": "experiments/lt_rlens_03/evalmath_master_summary.json",
+      "bytes": 69513,
+      "sha256": "53f17fc1ce75ee050ad9311e15d3c2bece8a184072fa1f6920f1eb573b6f9447"
+    },
+    {
+      "path": "experiments/lt_rlens_03/evalmath_secondary_pilots.json",
+      "bytes": 21974,
+      "sha256": "8f3a072a346901ca3f3ed960fe64c1613a5e49e09eecf14cae85d57204b1762b"
+    },
+    {
+      "path": "experiments/lt_rlens_03/figures/fig1_ltb02_capacity_bounds.png",
+      "bytes": 25527,
+      "sha256": "ff6627ecdc653a5f0393ce2cf67889702408357042d14a602cabbb1c245084ef"
+    },
+    {
+      "path": "experiments/lt_rlens_03/figures/fig1_ltb02_capacity_bounds.svg",
+      "bytes": 8031,
+      "sha256": "d2bf0cfb103d6dac51fad56320f1f4ccee93175044597a1148343444e7a5dec1"
+    },
+    {
+      "path": "experiments/lt_rlens_03/figures/fig2_ltb04_instability_scaling.png",
+      "bytes": 22193,
+      "sha256": "ddf461cadcf4ed26a47fcc9212b524a31db01fe4edd0d35def0abb307cdc6ead"
+    },
+    {
+      "path": "experiments/lt_rlens_03/figures/fig2_ltb04_instability_scaling.svg",
+      "bytes": 5695,
+      "sha256": "a48d3960527a4c3c4e60a931883d57af8f11840a71db76b75b21225e0aa823ac"
+    },
+    {
+      "path": "experiments/lt_rlens_03/figures/fig3_srt_factorial_restoration.png",
+      "bytes": 24023,
+      "sha256": "e45b68fd2c08300005f6bfe94a520ea5e10b0e39367114f3f06a60be6b799e1c"
+    },
+    {
+      "path": "experiments/lt_rlens_03/figures/fig3_srt_factorial_restoration.svg",
+      "bytes": 8554,
+      "sha256": "6f5264287d325a196c21cf9fffffb263e632d4c2f8bfe8634355ae918160f6a3"
+    },
+    {
+      "path": "experiments/lt_rlens_03/figures/fig4_scale01_dense_scaling_ladder.png",
+      "bytes": 27731,
+      "sha256": "39dbaa42c58ed484562e36c47f4a06fce0e0eb1cfb906faa2939527ed5d8b463"
+    },
+    {
+      "path": "experiments/lt_rlens_03/figures/fig4_scale01_dense_scaling_ladder.svg",
+      "bytes": 10622,
+      "sha256": "1c3d975972a2621dc4c7fdda27bff47cbf9788e1a9263cb8fb79d5bd6317d3e5"
+    },
+    {
+      "path": "experiments/lt_rlens_03/figures/fig5_three_axes_separation.png",
+      "bytes": 24751,
+      "sha256": "712b0da70ebb6239ea391b02229a02e27877710c265378d1ae26c8110f456d07"
+    },
+    {
+      "path": "experiments/lt_rlens_03/figures/fig5_three_axes_separation.svg",
+      "bytes": 11801,
+      "sha256": "669ba44787d766bff662533c84c40ef200263fc07e285a0e8681d765e6ac3e5b"
+    },
+    {
+      "path": "experiments/lt_rlens_03/figures/fig6_scale02_conditional_lenses.png",
+      "bytes": 27210,
+      "sha256": "95151766b681661a45d947456ae18d6751a532644789f75ccc14f2356e6183e7"
+    },
+    {
+      "path": "experiments/lt_rlens_03/figures/fig6_scale02_conditional_lenses.svg",
+      "bytes": 7051,
+      "sha256": "ce8936a5be60a9a063db998114ef9ba21a7194a5df1eaae86091e824daf80b7b"
+    },
+    {
+      "path": "experiments/lt_rlens_03/figures/fig7_scale03_subspace_retention.png",
+      "bytes": 29047,
+      "sha256": "4a5696d9db3119239137aac7ab50dbb9ee94d6e08b2cd86c45af830a066a7837"
+    },
+    {
+      "path": "experiments/lt_rlens_03/figures/fig7_scale03_subspace_retention.svg",
+      "bytes": 9024,
+      "sha256": "f6d08685f1cc2dff815cfdcf14c961450304ae25d3a33072d770759ac943db45"
+    },
+    {
+      "path": "experiments/lt_rlens_03/figures/fig8_interpretability_phase_diagram.png",
+      "bytes": 40168,
+      "sha256": "6e922bf8b8217366d7571ee9095b017f412a189c8ec65df6697b217f33d5369e"
+    },
+    {
+      "path": "experiments/lt_rlens_03/figures/fig8_interpretability_phase_diagram.svg",
+      "bytes": 12098,
+      "sha256": "02b8c8240eb50151930359e8b9e62164d750b3fc437d01c1d0b2d3fa5cea1fe1"
+    },
+    {
+      "path": "experiments/lt_rlens_03/lean/lean_compile_receipt.txt",
+      "bytes": 1444,
+      "sha256": "f951127bd8d5d978415ce0dd9ccced3e88a888369ab053a6a1ad949983b4df53"
+    },
+    {
+      "path": "experiments/lt_rlens_03/lean/LT_RLENS_03.lean",
+      "bytes": 21465,
+      "sha256": "b4d390334df96bbf1015c3b0a1a35ef9e5e20f62955fdd58decb1e65988b4cc3"
+    },
+    {
+      "path": "experiments/lt_rlens_03/math/ltb01_context_cancellation.json",
+      "bytes": 5254,
+      "sha256": "b08662c4905dc4119d7afecdef9cddabc8124918e5c94d55e39ba50b56318903"
+    },
+    {
+      "path": "experiments/lt_rlens_03/math/ltb02_conditional_capacity.json",
+      "bytes": 29766,
+      "sha256": "a05fe8e7861bd865590a6f72b4d50e03af523e573078e1fe89c9c854c978f0ce"
+    },
+    {
+      "path": "experiments/lt_rlens_03/math/ltb03_nonlinear_accessibility.json",
+      "bytes": 2379,
+      "sha256": "068f575bc59c8c123e2790129c5ef3595bd85d57ec47c1970f9ba138927c2022"
+    },
+    {
+      "path": "experiments/lt_rlens_03/math/ltb04_instability_at_scale.json",
+      "bytes": 10067,
+      "sha256": "e3cf1784f017a618d81e76b4466903bcdc7d899259d3f4bd91ba8899935f34e8"
+    },
+    {
+      "path": "experiments/lt_rlens_03/math/math_summary.json",
+      "bytes": 769,
+      "sha256": "89cd942afb5158107bbc35baae3d15ae31537ac482fcd2ea782d33c1793c347a"
+    },
+    {
+      "path": "experiments/lt_rlens_03/PAPER_EXTENSION.md",
+      "bytes": 29984,
+      "sha256": "020b8e9e8cd398d72460ccfda6edb18ed1ba28031ce11c8a6beae77eecdb6157"
+    },
+    {
+      "path": "experiments/lt_rlens_03/phase_diagram_data.json",
+      "bytes": 43953,
+      "sha256": "4562a069abe0e8b38c94fb6d7355e58dc58408374a454dd15904e994ada133aa"
+    },
+    {
+      "path": "experiments/lt_rlens_03/REPORT.md",
+      "bytes": 22363,
+      "sha256": "c3f0c80f6fc746bb1fa68808b767811e26697c26d94bbc23e49ac64c56f15172"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale02_looped/lc16_d128_T8_lam0_s1/looped_scale02_summary.json",
+      "bytes": 11908,
+      "sha256": "dbbcdc40497b9ecb0ea3e41d000e838030c3a7283dcbf81ea24ba1b6d0cdc519"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale02_looped/spc04_seed41522/looped_scale02_summary.json",
+      "bytes": 11670,
+      "sha256": "30319054e4ecfe21fc9dd9b68f60a7600626efaf51142fdf085bba43e2b4966a"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale02_looped/untied16_d128_T8_lam0p1_s1/looped_scale02_summary.json",
+      "bytes": 11945,
+      "sha256": "6d466944e40569f48aba2294b86a486ab5224ef2c140e47721f943a62a79849d"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale04_basil/basil_1b/boolean_two_write_fs/cases.jsonl",
+      "bytes": 543825,
+      "sha256": "04973cdafde3dcc512b26ff8f2ea52cd54e82d237b9f8879713ddb4b5ff7194f"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale04_basil/basil_1b/boolean_two_write_fs/fsi.json",
+      "bytes": 2461,
+      "sha256": "3aba7c987f9cc3d62aa559f0e0689e7c9abbbbb0f9f49f9894b7caa6144520d4"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale04_basil/basil_1b/boolean_two_write_fs/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "98682e1c1bb97743ff428d8049a5ffe2047831cae539e344b222e9e8ef5d2a96"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale04_basil/basil_1b/boolean_two_write_fs/fsi_registration.json",
+      "bytes": 438,
+      "sha256": "6a1b34e33c00d91adc9a58bffd9887e9cc33ff3f7ef7b0c19b2da52ba59e5f0a"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale04_basil/basil_1b/boolean_two_write_fs/pilot.json",
+      "bytes": 13871,
+      "sha256": "0a130623058aad9aa83fe6352b90c53b3b94e9936d67c44d353ff9b6b03f7b4e"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale04_basil/basil_1b/boolean_two_write_fs/pilot_a50_vs_R.json",
+      "bytes": 13695,
+      "sha256": "7564d74ff5c18bcae01e728a5daf45f3adb1fb65d387239825f9a950ffa407c3"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale04_basil/basil_1b/boolean_two_write_fs/pilot_a50_vs_R_preflight.json",
+      "bytes": 1648,
+      "sha256": "914ee87761e88987d2c7c8a2dc7f3465b4b4e588e1a6587301739cc411fa6cdc"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale04_basil/basil_1b/boolean_two_write_fs/preflight.json",
+      "bytes": 1629,
+      "sha256": "a105a381c96671cee61e1ea4185686f8f53cd2d81d91d4dc2b054d45992c59a5"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale04_basil/basil_1b/boolean_two_write_fs/summary.json",
+      "bytes": 13024,
+      "sha256": "214c3af1aab0dca40f57dd1b545205135722fa0200c3d3f6189f082052969de2"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale04_basil/basil_1b/calibration.json",
+      "bytes": 516,
+      "sha256": "8cbe3e4bf0c5586cb7a2a3cdf75b637fd8c7f84dbba89b4b771d8c2f8110611e"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale04_basil/basil_1b/register_overwrite_fs/cases.jsonl",
+      "bytes": 546708,
+      "sha256": "0329711b720932b3bf0e59ea79af8d518c852d020ceaee33dafba94d1c936537"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale04_basil/basil_1b/register_overwrite_fs/fsi.json",
+      "bytes": 2456,
+      "sha256": "53cd1de9bfc5571b7f959b6610b1a72126a0cff0466d99c8ee8c26d356d761b7"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale04_basil/basil_1b/register_overwrite_fs/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "b7164bb35c5ababb29d47134219ba63474acb3c272c30719c48c76365d4853a7"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale04_basil/basil_1b/register_overwrite_fs/fsi_registration.json",
+      "bytes": 440,
+      "sha256": "bd84f12987f4fca24bb9ee63b1297e5ed3d5ecb7b22994f82d3a66d6af595245"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale04_basil/basil_1b/register_overwrite_fs/pilot.json",
+      "bytes": 14100,
+      "sha256": "1956758e869cc61082de4aa5dbe664b2ca0fcdcf536e51313276694b93d57fc0"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale04_basil/basil_1b/register_overwrite_fs/pilot_a50_vs_R.json",
+      "bytes": 14171,
+      "sha256": "d90506cd3586e497a1f9c16455c8984f27b612a229ea7a4ca42e73affe55099c"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale04_basil/basil_1b/register_overwrite_fs/pilot_a50_vs_R_preflight.json",
+      "bytes": 1758,
+      "sha256": "46bddcf4e0929ffaf1ebca04ada417342242a31e07e5a5368ddb986fd777404e"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale04_basil/basil_1b/register_overwrite_fs/preflight.json",
+      "bytes": 1729,
+      "sha256": "2e671f1c571eb00c9e3402c879dfe9af19dc8db8adf064ddd1ca619e9212b3f3"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale04_basil/basil_1b/register_overwrite_fs/summary.json",
+      "bytes": 13150,
+      "sha256": "c681de19107cfeea0a793e14bc00e492f78d63800e59e927c59aeff45c38cddb"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale04_basil/basil_1b/scale04_summary.json",
+      "bytes": 46521,
+      "sha256": "f47f22c0dfde1019f32f97c1213ea949c075891b8de8a519628b1009a7312273"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale04_basil/basil_1b/slot_echo_fs/cases.jsonl",
+      "bytes": 545300,
+      "sha256": "d54a5cd56abecbb70fbe1760c61df3707fa0c632eb2ca00628d4aece42d45c39"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale04_basil/basil_1b/slot_echo_fs/fsi.json",
+      "bytes": 2451,
+      "sha256": "1ace3db6b0779991cb9d2c5f988622f9b66d22c12c8b6498adf6256a7d5bfcae"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale04_basil/basil_1b/slot_echo_fs/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "10239a240cecfb1dad15ad9a510cf8ccd97ace85ceb778eafe1f16e8ee54fc3b"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale04_basil/basil_1b/slot_echo_fs/fsi_registration.json",
+      "bytes": 422,
+      "sha256": "8add80dd9b232ea4e7b6c2f6d08a6133366d779eabbdfebb83249c5553ab65ef"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale04_basil/basil_1b/slot_echo_fs/pilot.json",
+      "bytes": 13816,
+      "sha256": "44fc793e3d18024a9d63194e15f8b87e88f3aaff80c12b4f87f30bdf65792ab1"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale04_basil/basil_1b/slot_echo_fs/pilot_a50_vs_R.json",
+      "bytes": 13478,
+      "sha256": "a57628552ae19f194459d543fc8c02bb538259e4bccf919428015807d962c216"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale04_basil/basil_1b/slot_echo_fs/pilot_a50_vs_R_preflight.json",
+      "bytes": 1633,
+      "sha256": "b6439761fde80a5c953338d0be0ca72b5ba06765f908ec214337fa210c53ec94"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale04_basil/basil_1b/slot_echo_fs/preflight.json",
+      "bytes": 1611,
+      "sha256": "d019892beb185690d00e3cae21ccf7817020b0b9d5227359d963b2510f1cf4fb"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale04_basil/basil_1b/slot_echo_fs/summary.json",
+      "bytes": 13341,
+      "sha256": "8fe5599e026e6eded2cc303a995bb43f74a97952b698f14c5db7d9a0236f6abf"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale04_basil/basil_1b_tsd/boolean_two_write_fs/cases.jsonl",
+      "bytes": 544233,
+      "sha256": "5940ef2fe46fff3d1aced044e61e04cab68ab2adf188444b3889e5d122db421b"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale04_basil/basil_1b_tsd/boolean_two_write_fs/fsi.json",
+      "bytes": 2450,
+      "sha256": "5188c5610fd529cc864d9881fea3101c9a525b1bdd480ee6a8ccc31bce8dec1d"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale04_basil/basil_1b_tsd/boolean_two_write_fs/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "9100da3f6a6f4c76ce2066079d063d1aced29c1b1635e8b0fb3fc076d7064612"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale04_basil/basil_1b_tsd/boolean_two_write_fs/fsi_registration.json",
+      "bytes": 446,
+      "sha256": "f47fa8de8648f0de99497e386722a2cdfdc382c279b5eafea417f8b955d81feb"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale04_basil/basil_1b_tsd/boolean_two_write_fs/pilot.json",
+      "bytes": 13807,
+      "sha256": "c49ec5e67baa1c2d78006d7a37dc423c21dd8270b2e4b0f3214096aff2bb6296"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale04_basil/basil_1b_tsd/boolean_two_write_fs/pilot_a50_vs_R.json",
+      "bytes": 13655,
+      "sha256": "c746d988af25e70879456f2b0cb9f1c37f943315c6e8252f5286b3b7147c18ff"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale04_basil/basil_1b_tsd/boolean_two_write_fs/pilot_a50_vs_R_preflight.json",
+      "bytes": 1669,
+      "sha256": "f2177a5b07f92893b2d9166ced028f5550022ba1426e8a5968757308736edbce"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale04_basil/basil_1b_tsd/boolean_two_write_fs/preflight.json",
+      "bytes": 1648,
+      "sha256": "4122fb0f89986311e096fe7ecb029b1c08dbd1c362d9566b9c373dbafce1c1cb"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale04_basil/basil_1b_tsd/boolean_two_write_fs/summary.json",
+      "bytes": 13084,
+      "sha256": "7ea6278a8d95c0ecebd8426ef7bf00826ad4ff24b74082a9c6a7b44b182798e5"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale04_basil/basil_1b_tsd/calibration.json",
+      "bytes": 503,
+      "sha256": "7585992bb677bf854f0226fcd6e81acd293cd8ead85da0ecee796a3c34ae1522"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale04_basil/basil_1b_tsd/register_overwrite_fs/cases.jsonl",
+      "bytes": 547364,
+      "sha256": "ef8e5e1ede9498b78d9b08e210091d9b4923ea620f41837835e7089160b14cb3"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale04_basil/basil_1b_tsd/register_overwrite_fs/fsi.json",
+      "bytes": 2476,
+      "sha256": "7796842571ce702e7d72bac14db654b7eb5cd652adfbb2c4c0b617fd53b52e62"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale04_basil/basil_1b_tsd/register_overwrite_fs/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "91806b3ab0c3651f2146be48e6a7ecfb8dbf1a505cc7fa329f26cbeaf8969424"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale04_basil/basil_1b_tsd/register_overwrite_fs/fsi_registration.json",
+      "bytes": 448,
+      "sha256": "6c93eb19b314647ed3c17c59fe4e36a031e19eaaf430d951e2aec5d12a8a4c55"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale04_basil/basil_1b_tsd/register_overwrite_fs/pilot.json",
+      "bytes": 13990,
+      "sha256": "c467563e223aa4ce0fbcd8b3bee4f36a0ad87318690885d636c30e5433e809bf"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale04_basil/basil_1b_tsd/register_overwrite_fs/pilot_a50_vs_R.json",
+      "bytes": 14039,
+      "sha256": "c1286505abb2019ced5e2b5e26f107b5983ba58d4c3ce75a83ef7b22d1c6841c"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale04_basil/basil_1b_tsd/register_overwrite_fs/pilot_a50_vs_R_preflight.json",
+      "bytes": 1761,
+      "sha256": "ae79ca78226de76bf682d896ab1f297f8f1b813b3266a18f16641f1b93138ba7"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale04_basil/basil_1b_tsd/register_overwrite_fs/preflight.json",
+      "bytes": 1732,
+      "sha256": "8ba108b3988de2e3b01bdfc72de411bcdbe44f9cf0e2f3b8432f5cfa168bffc3"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale04_basil/basil_1b_tsd/register_overwrite_fs/summary.json",
+      "bytes": 13126,
+      "sha256": "8fc9dbea275e60d29023c11adebfc1879d1da317262d738c3eab3f72433f84d3"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale04_basil/basil_1b_tsd/scale04_summary.json",
+      "bytes": 46486,
+      "sha256": "061b0b342727a38b98128e93fc9f42055e17c389d5d1c25bbdf14b35eba42eda"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale04_basil/basil_1b_tsd/slot_echo_fs/cases.jsonl",
+      "bytes": 545830,
+      "sha256": "341937427fe834c2729dbbbac29b69e1473e4d26aaf89d430f56353318db79f9"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale04_basil/basil_1b_tsd/slot_echo_fs/fsi.json",
+      "bytes": 2454,
+      "sha256": "0d4a0943f067c56667ffd03974fb12114795b6eed9333d0c84df345a3e7dad12"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale04_basil/basil_1b_tsd/slot_echo_fs/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "36efc3e90d5636a769bc7506e09175f94d30aad5ec795ed6003abb181e1e0b5e"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale04_basil/basil_1b_tsd/slot_echo_fs/fsi_registration.json",
+      "bytes": 430,
+      "sha256": "64763ce8b6ca580b73997ea107a33dec54a3d0f62905ef75dbca1f42fd047a3d"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale04_basil/basil_1b_tsd/slot_echo_fs/pilot.json",
+      "bytes": 13966,
+      "sha256": "9e6e565ae511a6d96561bf51d1391052ba5469f93295a3bdc3b2d88e48c64ac0"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale04_basil/basil_1b_tsd/slot_echo_fs/pilot_a50_vs_R.json",
+      "bytes": 13582,
+      "sha256": "554672a014bb998db5d76e7f405b0a45a8bfad47214a4bfd4f3c5b8589a38a5a"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale04_basil/basil_1b_tsd/slot_echo_fs/pilot_a50_vs_R_preflight.json",
+      "bytes": 1650,
+      "sha256": "23e05c8ab9cb1259f9db85995c6a9ca72c37247b9d846b1cc4bf1cf08e1b586b"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale04_basil/basil_1b_tsd/slot_echo_fs/preflight.json",
+      "bytes": 1620,
+      "sha256": "c83273482fa5cae1857d6c8929d1d830a24b15e9931e7628f467ef4d5e5be130"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale04_basil/basil_1b_tsd/slot_echo_fs/summary.json",
+      "bytes": 13279,
+      "sha256": "8d07a6f4a0f2e3d4d457b4b5eb8935afbaf075d9e1c2783e0922f9df7bf2e99b"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale04_basil/evalmath_basil.json",
+      "bytes": 10155,
+      "sha256": "b11ddcc74a0f1797269abdc9fc6a9f386ffcc20b77c012db0158580cb69a24b4"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/evalmath_batches12.json",
+      "bytes": 49267,
+      "sha256": "032ffb9fab5c1816af1a1567d3c17814cefd7ba8cd9c6a119ad3050ff803f4a7"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_0p6b/boolean_two_write/cases.jsonl",
+      "bytes": 311588,
+      "sha256": "342c9dc423ed78dc181538e33c410d5a32cb39b62c7637408f72b80e7515fdd5"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_0p6b/boolean_two_write/fsi.json",
+      "bytes": 2443,
+      "sha256": "5198dac865027d3d27a898684f5dd4b89e17e85a3b7772ec95bbe71744986e8c"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_0p6b/boolean_two_write/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "e4e45f9c663b38bf127cb9e0bee07d93d213f27f026df3bad0204608bbc10305"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_0p6b/boolean_two_write/fsi_registration.json",
+      "bytes": 425,
+      "sha256": "ebd3d6ced6b31d636ee352658373ce434b4e368be5f8fe856a297ec6cb0e4078"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_0p6b/boolean_two_write/pilot.json",
+      "bytes": 13711,
+      "sha256": "013841fc5196c13b1cebce2f2b5bbbef226fd7afc918b3bfcf25ed59ee01cf5f"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_0p6b/boolean_two_write/pilot_hybrid.json",
+      "bytes": 13702,
+      "sha256": "1add62dd81c22853808f99a57584e2631deb5dc9dc7bececb92305059010e5ef"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_0p6b/boolean_two_write/pilot_hybrid_preflight.json",
+      "bytes": 1659,
+      "sha256": "bd8f5e08fb622835b36be3160fdb9a09607da34fd3967864e223df76c498bb96"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_0p6b/boolean_two_write/preflight.json",
+      "bytes": 1639,
+      "sha256": "45f0a6ae88fb21653be7527b4d6d55b8e9a363c89f09d9436f4112c877373f96"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_0p6b/boolean_two_write/summary.json",
+      "bytes": 30104,
+      "sha256": "962914eb1f3aa67f002ad713850546de6a7673a5743ee67859a8fa8a6772856d"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_0p6b/context_routing/cases.jsonl",
+      "bytes": 311269,
+      "sha256": "dc620b60db2e84a82d386790eaba1c4df6ba3b1791100b5ea9b7318a5dcb8d7e"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_0p6b/context_routing/fsi.json",
+      "bytes": 2445,
+      "sha256": "6af8cc9e05adde2b302c8a797eb0f30023001aac49699b8d19adddbb3d6b27c5"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_0p6b/context_routing/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "467c5ee67209075f2b6b9588b915c1a622fe7d8826eae884d05dcb5a98d1b54d"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_0p6b/context_routing/fsi_registration.json",
+      "bytes": 421,
+      "sha256": "159d57bf984b4f398ba28f82b34e205750c32af9303c752c2503ddc72d29cee7"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_0p6b/context_routing/pilot.json",
+      "bytes": 13606,
+      "sha256": "3a918993e100b977795e05ff948522936bde271c46aba559c32e95a1ec5340d7"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_0p6b/context_routing/pilot_hybrid.json",
+      "bytes": 13543,
+      "sha256": "91fbf443de8b935315b67afec045999172514a7b71e7c79c65e2cd1592361f44"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_0p6b/context_routing/pilot_hybrid_preflight.json",
+      "bytes": 1665,
+      "sha256": "9bc48e60ad159f18f8db65903cadde994ff9f96b3d2b8400506dca3e6320a7d9"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_0p6b/context_routing/preflight.json",
+      "bytes": 1632,
+      "sha256": "c05d0d9905e7064430540d89916690959c59b958c4c857f505260c578acd9902"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_0p6b/context_routing/summary.json",
+      "bytes": 30065,
+      "sha256": "732ce997f15141aa35a274cb33ae637e5b05584d0602861979e1cd11c933ced5"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_0p6b/model_summary.json",
+      "bytes": 205140,
+      "sha256": "95e80dc3da94f7a9481c7e319c7a5496c30cb5467952a79a1f9962f4cfaf12ff"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_0p6b/multi_slot_binding/cases.jsonl",
+      "bytes": 312048,
+      "sha256": "7024923302fa778afdd4d4e7ebea2f1226a6397c6036eaa4320f00196e490a96"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_0p6b/multi_slot_binding/fsi.json",
+      "bytes": 2432,
+      "sha256": "760a4647f1b6b9006ff068eca087dfe92c4a4c74b224f1734037fd65cae473d5"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_0p6b/multi_slot_binding/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "30dd01fc6127484292f65d473c8417cebfa717f16c1e0467661d8e28f0b66a2a"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_0p6b/multi_slot_binding/fsi_registration.json",
+      "bytes": 427,
+      "sha256": "e7aacb99f6cf30233706c00bd41b32acc5a380d3f39e89032520df86a89e3ad2"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_0p6b/multi_slot_binding/pilot.json",
+      "bytes": 13791,
+      "sha256": "49abbfaf0aeb712180a9f058c2a12162015922145177c3b76e5ba385669f5dee"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_0p6b/multi_slot_binding/pilot_hybrid.json",
+      "bytes": 13587,
+      "sha256": "6d664d2aa8da8ea04f85ac27445194724e397dbdaf6438bd379524bd7577c7cc"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_0p6b/multi_slot_binding/pilot_hybrid_preflight.json",
+      "bytes": 1670,
+      "sha256": "1f3939d53bcf4e0eeeb64efc9920f414bc0af4597bfbabe5e7891138bcaa90a6"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_0p6b/multi_slot_binding/preflight.json",
+      "bytes": 1639,
+      "sha256": "a7df522cb951a76f93691783b4ad37a671e4ecbca00904d4e9cb3b65e163ff10"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_0p6b/multi_slot_binding/summary.json",
+      "bytes": 29920,
+      "sha256": "ccc8de3937a5cc42b3c344c1cef4d96470ad212721c38718030f78b8c567c9f7"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_0p6b/pointer_chase/cases.jsonl",
+      "bytes": 310528,
+      "sha256": "100c6df017ecf6d217034bd30bacbb3480b519174f2e49aa706ff33818fde556"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_0p6b/pointer_chase/fsi.json",
+      "bytes": 2448,
+      "sha256": "9a329ecd0b91e44892b582d7e6afb8a2b5b7af0a8477cdd74f9f47c29fcdbfb4"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_0p6b/pointer_chase/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "bb7457b6f0748e187c8de184cdccb0464cc9da4050f48d8a0c560adae783da6d"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_0p6b/pointer_chase/fsi_registration.json",
+      "bytes": 417,
+      "sha256": "e7d7a56d3f31d752ae4d6ee78496942114b6fcb4507f91f7e2b9923364b4e821"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_0p6b/pointer_chase/pilot.json",
+      "bytes": 13472,
+      "sha256": "b1a8cf92bf7b78fb69178c7cf7afe26e56b5cf0a1dfcfe349ea02256a1fe56fb"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_0p6b/pointer_chase/pilot_hybrid.json",
+      "bytes": 13080,
+      "sha256": "f179744deabf06b7fb46a6dce5cb700c3f3ffa8ada3c826a0ac1685ae436b58e"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_0p6b/pointer_chase/pilot_hybrid_preflight.json",
+      "bytes": 1646,
+      "sha256": "13b39bd9b9590c3ed3f980d4da965b61e22b2c685c0c960dbcd57549f3c7e4e8"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_0p6b/pointer_chase/preflight.json",
+      "bytes": 1613,
+      "sha256": "e8cfbddd17fac6e610285a6fb08299bf74c0eda60b738180a80824942c4afe55"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_0p6b/pointer_chase/summary.json",
+      "bytes": 30030,
+      "sha256": "a16c801b80999168617caee4bf7d6c073ba2ca8653037ef44a64113bc941139f"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_0p6b/register_overwrite/cases.jsonl",
+      "bytes": 312734,
+      "sha256": "cffe2f40c7aabf87469f406e2df3930332816438a9233b3222c190a4091fba47"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_0p6b/register_overwrite/fsi.json",
+      "bytes": 2388,
+      "sha256": "d5ecfda9a4a8279e685b48100df95dcb7370b405f727b3cffa06637b95ab0d89"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_0p6b/register_overwrite/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "f758525de8ebee0b5cab307a20651074a98ffa0a7137a0b677f6b73b0387c86f"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_0p6b/register_overwrite/fsi_registration.json",
+      "bytes": 427,
+      "sha256": "8fd7c45d533ce8043d6b889ad04923faaf8149857ace184f31b61f5bd4581908"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_0p6b/register_overwrite/pilot.json",
+      "bytes": 13804,
+      "sha256": "184b8dbd64a1963fd082e18fe7dce519db623284fc8bef45b2c40b75ed6e3b8d"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_0p6b/register_overwrite/pilot_hybrid.json",
+      "bytes": 13714,
+      "sha256": "e0d1774fb794d5d50a017f06ea39cd5b9f9c204ab26b4bc9f2b081739ac2d2a9"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_0p6b/register_overwrite/pilot_hybrid_preflight.json",
+      "bytes": 1671,
+      "sha256": "57643230cbc711f0b7e40bf579f77227bed28d9d788b3f6618a700d6e0b19fc1"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_0p6b/register_overwrite/preflight.json",
+      "bytes": 1640,
+      "sha256": "9740d80342a286e861db08ca2afc77d7fe771c8ff2e9647900082067503a8176"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_0p6b/register_overwrite/summary.json",
+      "bytes": 28861,
+      "sha256": "79cdf577c59e99c3356ba6d8f5541fb613229688150299262e6a9eb3ab585492"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_0p6b/two_hop_factual/cases.jsonl",
+      "bytes": 314621,
+      "sha256": "2d277644f62307e5602e5689439a6aaf53bed68752ae4895079ed6fd3775d3e9"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_0p6b/two_hop_factual/fsi.json",
+      "bytes": 2453,
+      "sha256": "f7e16f140646d30c2b70e1ee525e6a93ea6d41a42d0bb0f15e4d169a2f66cc24"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_0p6b/two_hop_factual/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "f2fc4598190d15e36a7d0a3d0baec1e6110280ae5f623c6d03c21eb0b9d95a86"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_0p6b/two_hop_factual/fsi_registration.json",
+      "bytes": 421,
+      "sha256": "ee96dda4046823eda2b3f3aac84d63f964407fbfc829e64bc1432dc598fdcd44"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_0p6b/two_hop_factual/pilot.json",
+      "bytes": 14152,
+      "sha256": "2b8eae067dbdab15ed4fd9ddc43c29510949ffdc350c4a2b31fdafada35bb6d4"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_0p6b/two_hop_factual/pilot_hybrid.json",
+      "bytes": 14177,
+      "sha256": "6167df29bb466eb12917a26c1889d017370829884dbf976b175f541dfce540de"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_0p6b/two_hop_factual/pilot_hybrid_preflight.json",
+      "bytes": 1661,
+      "sha256": "201e6f9fccee08b1c0b03f84a1bedc209215627390e250e086ea4915f2ca5538"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_0p6b/two_hop_factual/preflight.json",
+      "bytes": 1630,
+      "sha256": "30d45eba6fdf8c8dc683b741c35480391bdabaef222af910779b60e8ae672cca"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_0p6b/two_hop_factual/summary.json",
+      "bytes": 30002,
+      "sha256": "71a34d6258de3649ae1db17b089cf2a41204f5e9c080499973a1537f590a6269"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_1p7b/boolean_two_write/cases.jsonl",
+      "bytes": 312057,
+      "sha256": "c2a07df71bc27e683348717ff4fe84e7601e186d948ab2df7a436768273e8320"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_1p7b/boolean_two_write/fsi.json",
+      "bytes": 2445,
+      "sha256": "e3374a045e6d01ceb888429c0db0f41553344f7dc13a42fe1dfc69fec5066b72"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_1p7b/boolean_two_write/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "4d3d1d8fa6180cfc389838f3b4b321275a4c5f1803573a2ae35c5b437f72844d"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_1p7b/boolean_two_write/fsi_registration.json",
+      "bytes": 425,
+      "sha256": "d90c5961a3eebf3d4b86e5cc6e1ec27ec131cb23be3d6f0bb80872081d09a3ce"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_1p7b/boolean_two_write/pilot.json",
+      "bytes": 13922,
+      "sha256": "414fe3a1882581d41248c26c476d5f7c11340f73e3c69be6234f1dc32273756d"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_1p7b/boolean_two_write/pilot_hybrid.json",
+      "bytes": 13862,
+      "sha256": "d7efc06e4eb5c72c0e7e03c0200817fd0d80ee22a1b86fd78ca4bba30b4e4dd3"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_1p7b/boolean_two_write/pilot_hybrid_preflight.json",
+      "bytes": 1665,
+      "sha256": "f1e31ca7190cee6c910867c4da8ba56f4df210e0ba0969d92472af6026a31905"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_1p7b/boolean_two_write/preflight.json",
+      "bytes": 1636,
+      "sha256": "cf5002f47e2fa1b5d5086c2cb69d9f0503611db5cec76cada5916e12e9583f59"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_1p7b/boolean_two_write/summary.json",
+      "bytes": 29791,
+      "sha256": "59a4112ad3becd187621e2d219fed1d6712bf61cb6148b36db0220dbdc05cd15"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_1p7b/context_routing/cases.jsonl",
+      "bytes": 311715,
+      "sha256": "a45be4fbf8a9e5fffad5b7eaf27cb24dd91d641e6356005a8cd0750fac254437"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_1p7b/context_routing/fsi.json",
+      "bytes": 2446,
+      "sha256": "443e35f8f0941f05e821f1291dc525bb2a53cc00b7b14ca0fc3638bdcc3eb42e"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_1p7b/context_routing/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "17bc1a1ffeccbfe7912d703675c86d9f298134e7050b8532c9eb0c7d17efde1b"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_1p7b/context_routing/fsi_registration.json",
+      "bytes": 421,
+      "sha256": "87afa8263662a6c30fc090854305356945c2e4b58c905e78c0b3b2f9f20465dc"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_1p7b/context_routing/pilot.json",
+      "bytes": 13904,
+      "sha256": "997669d3ed3620f62f31e3fe079c734f91c37324d13c297ad50c6ca4eab81c80"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_1p7b/context_routing/pilot_hybrid.json",
+      "bytes": 13797,
+      "sha256": "91ab639cc89fade4f56927dcffbc0fc92875e9e61bf8ee1e8250ade976fc6b6f"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_1p7b/context_routing/pilot_hybrid_preflight.json",
+      "bytes": 1654,
+      "sha256": "7ae08da89ea774a481895c94514a8ee112ae5b61ce1b4ee10ff7504179693922"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_1p7b/context_routing/preflight.json",
+      "bytes": 1632,
+      "sha256": "c8e9eb1e3de9f911455104c5b377937f8a566f9dfd10116114e04ad4e6eecd5c"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_1p7b/context_routing/summary.json",
+      "bytes": 30115,
+      "sha256": "be8fb228ad72672a4c4bd5d68e662242057248326cd4ccf237bca3268b6c5fd0"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_1p7b/model_summary.json",
+      "bytes": 202498,
+      "sha256": "5c767944cb99bb4486f3839dbf85c08bdacf86659b3fb757b2904d42e4a92fa6"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_1p7b/multi_slot_binding/cases.jsonl",
+      "bytes": 312058,
+      "sha256": "d43914ca5c644accc4ddf09198948bcb2c7d0d90994c205cd5ce8ec89b478d39"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_1p7b/multi_slot_binding/fsi.json",
+      "bytes": 2388,
+      "sha256": "324226b601a5722fef94994ae189f866a3a9cc954829a2b4805c8a93707c57fb"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_1p7b/multi_slot_binding/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "4f1935c92f1a4e730001cba3ecf05de776b848e63a108fc29bc8daea22d4fed0"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_1p7b/multi_slot_binding/fsi_registration.json",
+      "bytes": 427,
+      "sha256": "2245075ccd1d4e4e664379c0d9e62498a673fd0d38dcd1b975485dacb52243e5"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_1p7b/multi_slot_binding/pilot.json",
+      "bytes": 13722,
+      "sha256": "cc842588368122d8d3ad75b499e4a697cf01a82842480b8549d0d4cb03afa4ca"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_1p7b/multi_slot_binding/pilot_hybrid.json",
+      "bytes": 13745,
+      "sha256": "cabae53a90aa7bdb63a9524a2face8c1f3b944c735737c649281e81b6188408a"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_1p7b/multi_slot_binding/pilot_hybrid_preflight.json",
+      "bytes": 1668,
+      "sha256": "89d3715ca6e635c8849ca380fa133e82c28f94fda498477354e2b1fa02631447"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_1p7b/multi_slot_binding/preflight.json",
+      "bytes": 1638,
+      "sha256": "02eb2e73f760c5ac61a5c3f454fd000cdf70788a80bfd03fcc15970736dceb0e"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_1p7b/multi_slot_binding/summary.json",
+      "bytes": 28668,
+      "sha256": "2bbf005a70645777b8aeaac64b5ef232a5c22b5bb839f64c4da79a75f4f35478"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_1p7b/pointer_chase/cases.jsonl",
+      "bytes": 310526,
+      "sha256": "c96363ca0a7a148f78246a11a9f4b8dbabfeae52b85ba0a32ed0daa755251e57"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_1p7b/pointer_chase/fsi.json",
+      "bytes": 2447,
+      "sha256": "ee668c3a47dcbf83ce2b690683cb29211722eb0982d6fb7319fc8e7db4e9dac8"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_1p7b/pointer_chase/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "a832ecc190b6e8e643cd20847d8a25df43297fa0b08c8da93a3280259b2c02ce"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_1p7b/pointer_chase/fsi_registration.json",
+      "bytes": 417,
+      "sha256": "f63dba7c5e82d932d410590b3934a305ebedcf21aae08e017c4ed472836cd626"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_1p7b/pointer_chase/pilot.json",
+      "bytes": 13539,
+      "sha256": "3d07e840e758678f60554f559e1f3b1d1645340425454256b47a4193e21872ea"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_1p7b/pointer_chase/pilot_hybrid.json",
+      "bytes": 13452,
+      "sha256": "a63743e8cb2142e851387a11fb087524215d07d234d3c864cc207795ab045f17"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_1p7b/pointer_chase/pilot_hybrid_preflight.json",
+      "bytes": 1645,
+      "sha256": "b4f8605fa9f45d9b2c0433a676267ebb9bb9b6f6fda88800732a3ba09ea1d1e3"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_1p7b/pointer_chase/preflight.json",
+      "bytes": 1614,
+      "sha256": "268a23203718a87b6a78c8419f576b2cbdd642aca29863bcf0032c89fa9a349b"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_1p7b/pointer_chase/summary.json",
+      "bytes": 28252,
+      "sha256": "219ec780fc729cfe35486d7d6f99af9c939a0fa7daa0637fc5e1b47276d5b846"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_1p7b/quantized_gradient_audit.json",
+      "bytes": 914,
+      "sha256": "d1002d25aec0d4db976d511b8b87d5939d22ddd3e262995071ae145c41e9d1ad"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_1p7b/register_overwrite/cases.jsonl",
+      "bytes": 312390,
+      "sha256": "5f035432f1a25f09b786819e0638c2c33d9387d082f7f51d262065d42dc2b4c5"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_1p7b/register_overwrite/fsi.json",
+      "bytes": 2388,
+      "sha256": "136af51fef36056f125ef8b842e3fca0cf8a37ffcbaa53a67b036cc46d7cdf4e"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_1p7b/register_overwrite/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "f758525de8ebee0b5cab307a20651074a98ffa0a7137a0b677f6b73b0387c86f"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_1p7b/register_overwrite/fsi_registration.json",
+      "bytes": 427,
+      "sha256": "b070bbf15ba0396bf7e4054dc5a2597aff1e0b87f0f42d53ab56b65aeb5b36a9"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_1p7b/register_overwrite/pilot.json",
+      "bytes": 13844,
+      "sha256": "416c7c597781a8a227c3ed5ed721b85b10ace001fe47f872be3753f4653cf343"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_1p7b/register_overwrite/pilot_hybrid.json",
+      "bytes": 13905,
+      "sha256": "ab29e0c771f5b7d6bfe9f1347f26d0d2bb1716705a45d71fe7e937fd3bc2170e"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_1p7b/register_overwrite/pilot_hybrid_preflight.json",
+      "bytes": 1668,
+      "sha256": "8498935f5b3820d83fe825d6ee9b46db9cd9b1d9b5d0c08910381332a178bf1e"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_1p7b/register_overwrite/preflight.json",
+      "bytes": 1637,
+      "sha256": "3d7971df521791bbd2de573c761f5979769ece56c74eb6aed584f55b81d44973"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_1p7b/register_overwrite/summary.json",
+      "bytes": 28661,
+      "sha256": "a7b2f399eee8fc36bc40ad04039b506c1f71a3ba78ec930f096974dc98192511"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_1p7b/two_hop_factual/cases.jsonl",
+      "bytes": 314171,
+      "sha256": "e2feeb3d1ed491845404aff6ccc2d3943f5b042aa560ff0fe73888f1e04a8f21"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_1p7b/two_hop_factual/fsi.json",
+      "bytes": 2451,
+      "sha256": "9ff7a4c48983cb20bed0af1a47beb32ff50f100228ba17ed8a495cd6c842bbce"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_1p7b/two_hop_factual/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "105ee05c2265076a8bec80ae2489fc5d958d7c7e1b2a2e1e8f6babe4321c0b4b"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_1p7b/two_hop_factual/fsi_registration.json",
+      "bytes": 421,
+      "sha256": "725b29b6906fa88413727e2add335c91519692d08cf12ed03bb278c46280d928"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_1p7b/two_hop_factual/pilot.json",
+      "bytes": 14192,
+      "sha256": "ef0b9e8835fe6407a2cc40ba458f77f2012eb24a30465026598af21587f9d9c1"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_1p7b/two_hop_factual/pilot_hybrid.json",
+      "bytes": 14199,
+      "sha256": "85dd62fcc48eceaf5e96b466ff6669cba4879003514fe2e74c341fe4afa8aeff"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_1p7b/two_hop_factual/pilot_hybrid_preflight.json",
+      "bytes": 1744,
+      "sha256": "9116bd713d3fcd3a5fc7f164203641ac37b069df1ac0d70de69fdaa8942cd316"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_1p7b/two_hop_factual/preflight.json",
+      "bytes": 1713,
+      "sha256": "4e5ebd2e29841ab3eae067137fe629664e3d843981336819c3c1222da2403e62"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_1p7b/two_hop_factual/summary.json",
+      "bytes": 29877,
+      "sha256": "3ff16d32e69b63039fa86722f63bff3137f6a5f9bb1cd9ca9efaecb897878c90"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_4b/boolean_two_write/cases.jsonl",
+      "bytes": 310833,
+      "sha256": "1baff6d6a757fbbdd943d97f2e69d114f0638e059d100ca75aac4b8ec1a66a15"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_4b/boolean_two_write/fsi.json",
+      "bytes": 2368,
+      "sha256": "748bc71316e9ef74000861f72b0d913803440b38fe971e3bb9d81ee9fbeed9e7"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_4b/boolean_two_write/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "f9bcd5baf699b051377e2051307e72c9faccc951f109f2627c14c37a57e33664"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_4b/boolean_two_write/fsi_registration.json",
+      "bytes": 421,
+      "sha256": "ec772ead02675ea22f671bf28ed488de82423300f077a6aabcde57eb78351f57"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_4b/boolean_two_write/pilot.json",
+      "bytes": 13398,
+      "sha256": "ff983c19c5e458daf76d4bbc72dcc989c968dd0c73ec2020fc37f8fdada65fea"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_4b/boolean_two_write/pilot_hybrid.json",
+      "bytes": 13170,
+      "sha256": "08122edd42225cd5302948ab1c5eb662d9d2cbb5cd64b2f4c159b22d167a0166"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_4b/boolean_two_write/pilot_hybrid_preflight.json",
+      "bytes": 1666,
+      "sha256": "7d1cda8ab09a34290344a64374f720657e2379e853fedea5b118d17448988300"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_4b/boolean_two_write/preflight.json",
+      "bytes": 1634,
+      "sha256": "d10b033e43f61c881be16c8c5cbaf58001660159c9113205e6ee6d27451e6fb1"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_4b/boolean_two_write/summary.json",
+      "bytes": 29632,
+      "sha256": "d6875764e006b6ed5614fc9dbca1cc80610e90767f3e0303e363efac9fa86526"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_4b/model_summary.json",
+      "bytes": 102607,
+      "sha256": "ecffed98609c21196993ca506d2e7b1ebe63b5be35e94c225e073ce80a62c891"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_4b/quantized_gradient_audit.json",
+      "bytes": 913,
+      "sha256": "a968c28c534aba6d8106a48f0124858b1d20828ec5db11e72d068f38f1106bef"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_4b/register_overwrite/cases.jsonl",
+      "bytes": 311175,
+      "sha256": "1d6ce7b25bae1a40147d92bfe1cd5af3d64eec6fadfce7e7a8786c83e2e2bb76"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_4b/register_overwrite/fsi.json",
+      "bytes": 2370,
+      "sha256": "f12eb16eb0752cb47368251091873bdb54124d52e38eea1a7bbed75f5dd65141"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_4b/register_overwrite/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "813a3074b2181ad570cbf0c3fc799a0d39c92645c2c5cc2bd35159be5d150aa5"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_4b/register_overwrite/fsi_registration.json",
+      "bytes": 423,
+      "sha256": "2c08e497bfc62cd22e4e395e1478374763e057c64158fc510c390713c78e1a2d"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_4b/register_overwrite/pilot.json",
+      "bytes": 13545,
+      "sha256": "8802aac8ed0553d662d61fe7ffb71d405d8181e084ab1e687ecd12a7107d1214"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_4b/register_overwrite/pilot_hybrid.json",
+      "bytes": 13512,
+      "sha256": "ab54fae93dffdfed94bc03742ee73d7aaac1d0dde314f60ee59274569fb56e7a"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_4b/register_overwrite/pilot_hybrid_preflight.json",
+      "bytes": 1667,
+      "sha256": "fa3fef6f72a9e2805e7613ad7027e6e3761ad2ce7ed18b646bd6033dcd857714"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_4b/register_overwrite/preflight.json",
+      "bytes": 1636,
+      "sha256": "5782737f96c38a4b866476c128597a8e757d59d09d87dfadd929139cd1c4ef69"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_4b/register_overwrite/summary.json",
+      "bytes": 28610,
+      "sha256": "c63950668b73dd0c74fc5e4caa5b15c2e7b945ffa710489a4218aedc7761cb50"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_4b/two_hop_factual/cases.jsonl",
+      "bytes": 314037,
+      "sha256": "15f4069b7d470addc72ca372dcf9c6fa129d2e633cb2dcceb225a7e91d6dadbb"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_4b/two_hop_factual/fsi.json",
+      "bytes": 2418,
+      "sha256": "086c32f6c6c9344092febaab04139b844294297cf9555c2211e2264654661a66"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_4b/two_hop_factual/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "5f1695edf3ec3d9d598cbd5ae52a055ce76ec5e33284c6c9e3557d5e9d6c475a"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_4b/two_hop_factual/fsi_registration.json",
+      "bytes": 417,
+      "sha256": "bde13306fdd5ed5c3338ff71835ba378f4afe81acba8944ceed05b45c149828a"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_4b/two_hop_factual/pilot.json",
+      "bytes": 14208,
+      "sha256": "91434330ed149514d821b3b4ba7cc78cb6441105a53b27d90f391b5738d8160f"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_4b/two_hop_factual/pilot_hybrid.json",
+      "bytes": 14186,
+      "sha256": "6a1b840e1bac6d6a2e5ea6dfe3d38c5f592986f4f4bb86d8ad04e0b359b6e046"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_4b/two_hop_factual/pilot_hybrid_preflight.json",
+      "bytes": 1738,
+      "sha256": "80802cdc578bfe2a918ec6a59cead989313b70527a5a513b907d6424ba3102f7"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_4b/two_hop_factual/preflight.json",
+      "bytes": 1709,
+      "sha256": "17d751f309f68a3c11236083ce11b0f891cbf5d9059c8cdf08c60556cf6605c9"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/qwen3_4b/two_hop_factual/summary.json",
+      "bytes": 30149,
+      "sha256": "7185f14771d990d5b912e4623ce7fd75c7a31d4603ca5434daa2219c6c7982e6"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_135m/boolean_two_write/cases.jsonl",
+      "bytes": 392549,
+      "sha256": "54082641eff8a96f6d95bbd89677a7ae9062da68c60db9c9f8134281ecde0667"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_135m/boolean_two_write/fsi.json",
+      "bytes": 2462,
+      "sha256": "0680e50bbe5087570711b3c961a75651d9684d45e60b3144722e8eb62551adc6"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_135m/boolean_two_write/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "f981995ebd4e177e78fd7866f29218e002a67d453e4f87f513ec9841a05345e6"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_135m/boolean_two_write/fsi_registration.json",
+      "bytes": 429,
+      "sha256": "dade24b871a87345d824b25d5410bf00402a1d3bbb37b867bc98e731407d8522"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_135m/boolean_two_write/pilot.json",
+      "bytes": 13817,
+      "sha256": "05aed50f6bd5ada9696ca75a2b4d1b1ab69176b841d24654b2e286df6a226a74"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_135m/boolean_two_write/pilot_hybrid.json",
+      "bytes": 13603,
+      "sha256": "0ff8e58e8963ec391d537e4153b2a1eefd32b8ec58804af5b71807bd97bdb0ae"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_135m/boolean_two_write/pilot_hybrid_preflight.json",
+      "bytes": 1674,
+      "sha256": "84073b962d7607c61bed9bf6f8968852aee83c204b21d36755ff230545d77716"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_135m/boolean_two_write/preflight.json",
+      "bytes": 1642,
+      "sha256": "350cca65f76aefd0d7d4d95aa84fe27ad2704b649267b2301acab24240514da7"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_135m/boolean_two_write/summary.json",
+      "bytes": 32605,
+      "sha256": "eb5fee09a93e817d0bd32c16f9907b75d8885f93e482a53a34a93acffc9f7248"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_135m/context_routing/cases.jsonl",
+      "bytes": 390508,
+      "sha256": "39f8afebe9edbd80becc0b3ca531e93cdfb80c28d78465dffb4dec15eff00ad9"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_135m/context_routing/fsi.json",
+      "bytes": 2442,
+      "sha256": "525346c51496979650f8f790403443a842b24a7617c838b1afec4fa7ff60a90e"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_135m/context_routing/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "f35cad1223bfeadfa9c4f2f0a0d8302eda778036334214bc9cf1a80dde23d96c"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_135m/context_routing/fsi_registration.json",
+      "bytes": 425,
+      "sha256": "79c07678ef0a3738e19f3ab93c865e9e909774308c45f8f4633954048088b254"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_135m/context_routing/pilot.json",
+      "bytes": 13652,
+      "sha256": "d8a617a234efccdac4e3246caec793f4deff85475f3265fecefcf0e75b792f64"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_135m/context_routing/pilot_hybrid.json",
+      "bytes": 13467,
+      "sha256": "aa5acbffca77110b5196eb4a72a22022df7329845d711caeaafb24b5ac2d5775"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_135m/context_routing/pilot_hybrid_preflight.json",
+      "bytes": 1668,
+      "sha256": "85b2509711448e9d7133d2b706aa1e154b770c5c419a8e080564e914458bf42e"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_135m/context_routing/preflight.json",
+      "bytes": 1635,
+      "sha256": "c68546b8c968e39f13e1d25953926ad21c3802b301b26a195c094e6632133027"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_135m/context_routing/summary.json",
+      "bytes": 32353,
+      "sha256": "64e74477b610f67bf65ee9abf45db17cecc1e34380305afab9eaf68f8f82f964"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_135m/model_summary.json",
+      "bytes": 222183,
+      "sha256": "9923101b15fb68fe7603b56f7f1e3ab288f3c27ac020c4c17a01c57165fda405"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_135m/multi_slot_binding/cases.jsonl",
+      "bytes": 389633,
+      "sha256": "a7548260d064446b9eb4d533a17fd9066eb8001c69d9a0bfa83ebce9174de568"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_135m/multi_slot_binding/fsi.json",
+      "bytes": 2392,
+      "sha256": "878b0b155add5e58e49d7947a3d39cf002220f72a42a1d82c164c556b02a4892"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_135m/multi_slot_binding/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "4f1935c92f1a4e730001cba3ecf05de776b848e63a108fc29bc8daea22d4fed0"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_135m/multi_slot_binding/fsi_registration.json",
+      "bytes": 431,
+      "sha256": "9426d33ea4d0fca268859a133be0583d850483ad4c7cc1b4954c405370b9b85c"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_135m/multi_slot_binding/pilot.json",
+      "bytes": 13564,
+      "sha256": "8d549d468dfcacf76d4932849e4da01b4ebadd950ddb6c61fba3ca20e6d94f86"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_135m/multi_slot_binding/pilot_hybrid.json",
+      "bytes": 13448,
+      "sha256": "fa43302f7a957a31201d66dffc0b115198628e8e0a18a8718b0171e785deb4fe"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_135m/multi_slot_binding/pilot_hybrid_preflight.json",
+      "bytes": 1675,
+      "sha256": "84571eb8b3af94e88106a9dfc0eda0a58557f537177b9e5b5494201ebcce5d63"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_135m/multi_slot_binding/preflight.json",
+      "bytes": 1643,
+      "sha256": "f01ac5f29be43268be5358bb237789e41bfc33d47dc89729ab623aff2183298d"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_135m/multi_slot_binding/summary.json",
+      "bytes": 32230,
+      "sha256": "96a12503537027031ca850e73cf63031589abe5fc396d40652c2b9eb6c027379"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_135m/pointer_chase/cases.jsonl",
+      "bytes": 389985,
+      "sha256": "c6ae665ac48a8829d7a2464c0b2c35682ea5dd5968bc976a69c3619555f7ab2e"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_135m/pointer_chase/fsi.json",
+      "bytes": 2443,
+      "sha256": "514b950f72a72962966c0ed4c87102f69e0706a7fca62460ab5aa9d626a6995e"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_135m/pointer_chase/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "ef9aceefa5cc1294c607e0488f2f2594929f9026eec06ef4890454581cf36eb7"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_135m/pointer_chase/fsi_registration.json",
+      "bytes": 421,
+      "sha256": "47d57678e0398dcbb006458523be53cca20014dfeaabebe08ba77221e77d6724"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_135m/pointer_chase/pilot.json",
+      "bytes": 13463,
+      "sha256": "281656bce6425f8b7651a67c587696c31cc0267aee690d52fbcfa60f92381988"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_135m/pointer_chase/pilot_hybrid.json",
+      "bytes": 13292,
+      "sha256": "f9eac646c287f61512f72d64d7b170d9b09e6841bc9b3d4c722c893384bb52e8"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_135m/pointer_chase/pilot_hybrid_preflight.json",
+      "bytes": 1647,
+      "sha256": "b9345a3dfc885b231d615ccd0717221a289b54031d652c974e105e2c55c1ff17"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_135m/pointer_chase/preflight.json",
+      "bytes": 1618,
+      "sha256": "6f0c5d4413f17a88e5d9b838907a81635a941d8c6ccf754e7037967a71e769af"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_135m/pointer_chase/summary.json",
+      "bytes": 32336,
+      "sha256": "c410ffdc0989dd96d7942472a677ddc9a4fd82b076ee614e62fe4cc2347ac8c3"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_135m/register_overwrite/cases.jsonl",
+      "bytes": 389192,
+      "sha256": "45f03a12eaa3212fb323077b2abd187ecccf9cbc5ea095d201937bffb1da4b6a"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_135m/register_overwrite/fsi.json",
+      "bytes": 2428,
+      "sha256": "38b7f0feb4097439864fe6d6b0793a727fb07a2b9844b3b14ef480fed2c56ca5"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_135m/register_overwrite/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "f0665933374ba6afc21d7769c77d2157bc204d134c3432837a19d200ae22a60d"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_135m/register_overwrite/fsi_registration.json",
+      "bytes": 431,
+      "sha256": "30677edd956d42adb1a6be11482639c990bb3aef4445a7ced3a98c4ffd228ed7"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_135m/register_overwrite/pilot.json",
+      "bytes": 13541,
+      "sha256": "3b5e9f21c8a19b822eb42598b777a2fde2c913b4cfe66cad3855316d91e8df04"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_135m/register_overwrite/pilot_hybrid.json",
+      "bytes": 13312,
+      "sha256": "2a7d40cf8e0a5a65400986de7bc875a3c94bf45a5ba90ff158e844eca45e37cd"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_135m/register_overwrite/pilot_hybrid_preflight.json",
+      "bytes": 1660,
+      "sha256": "f34b062459bf17a3abaabc971dc0a4b85888fb6c0dbc6e23b39c1647b363e369"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_135m/register_overwrite/preflight.json",
+      "bytes": 1629,
+      "sha256": "6cb5a0faddd9108cb78e19c8959bdefb019492498e1a506bb1bdb9e59231f77a"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_135m/register_overwrite/summary.json",
+      "bytes": 32126,
+      "sha256": "285978f09614e9b6f418e5993fec4972dc8a7ddc52e219d4eccde232887df8bb"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_135m/two_hop_factual/cases.jsonl",
+      "bytes": 397959,
+      "sha256": "c7e3d0d074e27b273c44ab7b15992ec773c81bf287827cdeca88410861ba0dde"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_135m/two_hop_factual/fsi.json",
+      "bytes": 2386,
+      "sha256": "5912f4490f48e110ce0d11caef847bbcff6429e9fab6be851cd55abe341f7c1f"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_135m/two_hop_factual/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "9ecee35a937cd783d2cf3b43adbc948cb642af8f3c558562cd5e0c3f8a73ae52"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_135m/two_hop_factual/fsi_registration.json",
+      "bytes": 425,
+      "sha256": "f257a2e25ff394b01a26a26a165e8e1c8f831cb92d72037b0a4e750ea0745033"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_135m/two_hop_factual/pilot.json",
+      "bytes": 14278,
+      "sha256": "28b569f0fcf808ce19a91edf662f614d6b7acb5b843b6e25d29e67cf4f408c4b"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_135m/two_hop_factual/pilot_hybrid.json",
+      "bytes": 14255,
+      "sha256": "08c04180e661b25fe5678c5d51b53660b929439047c0ca1a1b1d0bedc5df8784"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_135m/two_hop_factual/pilot_hybrid_preflight.json",
+      "bytes": 1665,
+      "sha256": "b138cfe27e2f41855cfaa3e2f877132abd1804989e502506e90b6036b1f43267"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_135m/two_hop_factual/preflight.json",
+      "bytes": 1635,
+      "sha256": "93a687a16f0494797f49a42a3388ef801d2e22e9179c5610f31c34eebc2c9e16"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_135m/two_hop_factual/summary.json",
+      "bytes": 32885,
+      "sha256": "1f8728926c602e8cf38cc676f959d3eb7b1e9d4c38c0f52e355f1a9114e8fcef"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_1p7b/boolean_two_write/cases.jsonl",
+      "bytes": 310354,
+      "sha256": "6829f11d1a1765f1a93651ea455ba32ea36fd394820bc21d08ef080351a3d8c3"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_1p7b/boolean_two_write/fsi.json",
+      "bytes": 2451,
+      "sha256": "4ef70fa8b1ddbb2202969a2612d9b5513079ed6fe6d9bb244b103d9f07bef7a9"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_1p7b/boolean_two_write/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "94207b254b45d0c762025891a489c9300f100096d7f4a4ddfb6b57fc06cd320d"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_1p7b/boolean_two_write/fsi_registration.json",
+      "bytes": 429,
+      "sha256": "82a86922758620243949d416de55157c2e61eae908737b75b0b318785f59f8fc"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_1p7b/boolean_two_write/pilot.json",
+      "bytes": 13639,
+      "sha256": "9ef215ce0c9c76e4fd6a18ad594e6538eb7e9f04f4ccf898d352436173d211b4"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_1p7b/boolean_two_write/pilot_hybrid.json",
+      "bytes": 13067,
+      "sha256": "1052883695ee81ffba40b5046a86e809204ff24dc580cd7ac578558a240f5937"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_1p7b/boolean_two_write/pilot_hybrid_preflight.json",
+      "bytes": 1657,
+      "sha256": "e19eb0469c371afc3c19d486d7af0ecd9e949ad069f993c7ba0d3dd70e913bbc"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_1p7b/boolean_two_write/preflight.json",
+      "bytes": 1625,
+      "sha256": "8d4e431bca2f1cbda3096dd55919c46c3398f963cc44315fad88c6e39de3776f"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_1p7b/boolean_two_write/summary.json",
+      "bytes": 29771,
+      "sha256": "a394b8850594a999ddc07b478cba3541d0fc40b530ed698e8f3e1d76a1d2c926"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_1p7b/context_routing/cases.jsonl",
+      "bytes": 309659,
+      "sha256": "4b62528e3f211d7f6574848f809f849e108eea35c6f5abd1fb54bd6c1587139a"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_1p7b/context_routing/fsi.json",
+      "bytes": 2449,
+      "sha256": "94c8fdb2fff7e0ba01845d2c2f7fb4ca2f7de0a497066bf185c4a02ccdb8efe2"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_1p7b/context_routing/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "c63622f33e7791990dcab6d263def489f96fca4e6c81cad3727b784ccc4ce315"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_1p7b/context_routing/fsi_registration.json",
+      "bytes": 425,
+      "sha256": "da35b5999f102821ab0932a272354f7e07c6786ffdacb80573acdef3e65fd631"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_1p7b/context_routing/pilot.json",
+      "bytes": 13332,
+      "sha256": "a3a546dff89997bb5f9460fb9cde25ec92fdc7ecb538476b58d3694f47d55843"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_1p7b/context_routing/pilot_hybrid.json",
+      "bytes": 13102,
+      "sha256": "5b9e37fe21eaa65cd4557bc37df09b7ea47dabf8feb5b9f26400d6c7728d23f1"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_1p7b/context_routing/pilot_hybrid_preflight.json",
+      "bytes": 1655,
+      "sha256": "2e37128feebd37e6bba9a0eb1c0578d30fb17ec7428f613cd19b1708d582813c"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_1p7b/context_routing/preflight.json",
+      "bytes": 1623,
+      "sha256": "ef49168588cd0c76fb693734715b2da08e6085096f3d4f1e62b837e1722ba77a"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_1p7b/context_routing/summary.json",
+      "bytes": 28798,
+      "sha256": "695b0896d192fa0a9e0417b314cafe1e863fe74257a7010c76f97a82e6173f06"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_1p7b/model_summary.json",
+      "bytes": 201411,
+      "sha256": "1f20c8803a237214301343d10231169e0c97d6d8d4d9c01e09312722c17c93a1"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_1p7b/multi_slot_binding/cases.jsonl",
+      "bytes": 310864,
+      "sha256": "6067a49d3652f3187e1923606dcaa683487b2e662704a1dd811a00a3bc933b9f"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_1p7b/multi_slot_binding/fsi.json",
+      "bytes": 2428,
+      "sha256": "2e7fe18d4dc86cb0b4382b3fec4ae09cf58d2c8773cfb4602f58bd0fba2b85ca"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_1p7b/multi_slot_binding/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "188b12afda03afd03a9f13f9194a4a906c7489e6134dacd9971d9c13af609d2e"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_1p7b/multi_slot_binding/fsi_registration.json",
+      "bytes": 431,
+      "sha256": "b42f9e2f846f3f7397d3ec4c4e413a64b279d7a0b6d9287c402377279ba722a2"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_1p7b/multi_slot_binding/pilot.json",
+      "bytes": 13647,
+      "sha256": "50d561ecb5619128491822afe5442263104be5b0f5dafd23c488f93286a75881"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_1p7b/multi_slot_binding/pilot_hybrid.json",
+      "bytes": 13490,
+      "sha256": "1b6e53f7031829f660fc18c19848ee4bd9c53902e6d52ee937515e36a9c21cd3"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_1p7b/multi_slot_binding/pilot_hybrid_preflight.json",
+      "bytes": 1676,
+      "sha256": "abaebca063d9680e1d142dc93a5fd083c9a29d02eb9afac41b4c147e1fa22a8b"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_1p7b/multi_slot_binding/preflight.json",
+      "bytes": 1644,
+      "sha256": "6c26293cfe6e7ba9554d493efbfe1b7bcefe0f02cf9737521f88a6d05bfe6215"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_1p7b/multi_slot_binding/summary.json",
+      "bytes": 28607,
+      "sha256": "835ae5ace87b13391fb8e133c6775f3a05046b49319d09a7a10be3bd825b19f6"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_1p7b/pointer_chase/cases.jsonl",
+      "bytes": 310314,
+      "sha256": "2bd37d68a6ee5048c2bb093892c6ac65e878f2476518d0bd42c0feae2f4b19a0"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_1p7b/pointer_chase/fsi.json",
+      "bytes": 2418,
+      "sha256": "86a60cf1809423983c3d14b512b67a6708248989ea0a9f4ca2182bf8476b4400"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_1p7b/pointer_chase/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "4bfc180424d2c68b2efbecd4ddc2badeb77c899181acd9147606523b17b0d1b4"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_1p7b/pointer_chase/fsi_registration.json",
+      "bytes": 421,
+      "sha256": "a4ba12caabc4e8600d630820844b3914be75b7ed09aaaada06a67335c73163eb"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_1p7b/pointer_chase/pilot.json",
+      "bytes": 13318,
+      "sha256": "ac7daa57a98820a8299a0414cdb9ded54f56b1a022e484b6197f5e56bca77b1c"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_1p7b/pointer_chase/pilot_hybrid.json",
+      "bytes": 13248,
+      "sha256": "45af851cb4949bbb84325d27782dd90834365b22ebe08c1ce1a88e0ccdc4d0d5"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_1p7b/pointer_chase/pilot_hybrid_preflight.json",
+      "bytes": 1650,
+      "sha256": "ce93573fc364c224649501a86e40a4ec2bf4e45f953afe1a0c09fa40332aec85"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_1p7b/pointer_chase/preflight.json",
+      "bytes": 1617,
+      "sha256": "aac606a1c79e79dd8253826c7fe1a466574c0a1af7a06efa58edd1d98770ab7e"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_1p7b/pointer_chase/summary.json",
+      "bytes": 29485,
+      "sha256": "d86c922de18be9bac4b6d04af86dbff8909a22d53494a597759b3ce1d9def864"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_1p7b/quantized_gradient_audit.json",
+      "bytes": 918,
+      "sha256": "081d2a1fa4b15fa7dbb4711c7b930b34179eb8cc49ffa3c6c1b4423803440487"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_1p7b/register_overwrite/cases.jsonl",
+      "bytes": 311342,
+      "sha256": "1694b931d743284ed403a8ad9dc751b1a8e50c6217a5f504eab4185edbfce246"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_1p7b/register_overwrite/fsi.json",
+      "bytes": 2392,
+      "sha256": "e2ecfabbc3592f38ae220b0b9593cd60c7a7e16dc568155987fbdb88ed635d00"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_1p7b/register_overwrite/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "f758525de8ebee0b5cab307a20651074a98ffa0a7137a0b677f6b73b0387c86f"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_1p7b/register_overwrite/fsi_registration.json",
+      "bytes": 431,
+      "sha256": "03001d0748287ffa9e7118091a9eebcebc9605b507e11c6e67bcb9dcf07c6a24"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_1p7b/register_overwrite/pilot.json",
+      "bytes": 13561,
+      "sha256": "3225991131ca992e325f6a88496fae77d07e15ea953f67186f8c563e7f53f606"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_1p7b/register_overwrite/pilot_hybrid.json",
+      "bytes": 13478,
+      "sha256": "8a60fffca691eb507ec47cbc79be0442558c8f3ef2b841febceb186c7a4f358c"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_1p7b/register_overwrite/pilot_hybrid_preflight.json",
+      "bytes": 1661,
+      "sha256": "cf59253ac753c3fc0960dba95bfb3894e23a1fe532ab14283576fcbc9afe3b97"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_1p7b/register_overwrite/preflight.json",
+      "bytes": 1627,
+      "sha256": "7c2d33714ebe86d8c00af004ee289eba2f8455465667545585977f71d680ab40"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_1p7b/register_overwrite/summary.json",
+      "bytes": 28695,
+      "sha256": "4cc7314a60c45441a4d4888f3e40e29d996d98e2b9a8a97ccc9429ccc7a549eb"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_1p7b/two_hop_factual/cases.jsonl",
+      "bytes": 314093,
+      "sha256": "29cbc09ca1edaa12ff160206afe77d90af1adf15e7b1ece9d0cb5756ea9f8513"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_1p7b/two_hop_factual/fsi.json",
+      "bytes": 2386,
+      "sha256": "7042ac4befb6b11fb79ad3dd1d1f298e5f2c5bc3dea0406c9c4b3f4a6c2568b4"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_1p7b/two_hop_factual/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "9ecee35a937cd783d2cf3b43adbc948cb642af8f3c558562cd5e0c3f8a73ae52"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_1p7b/two_hop_factual/fsi_registration.json",
+      "bytes": 425,
+      "sha256": "536d9dc0b6688c88782a94d668821de4d19cf46bfa86b9cf0f65f03bbd7a1577"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_1p7b/two_hop_factual/pilot.json",
+      "bytes": 14131,
+      "sha256": "d9f1e231c0630ac47ca261b5568890ba4530d35813d7af4d395b2e3615af1b26"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_1p7b/two_hop_factual/pilot_hybrid.json",
+      "bytes": 14107,
+      "sha256": "1a005e07dafbd663c929001598ff2b114f3a59eb55d9cb6aa7b1cc2f8d7920c6"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_1p7b/two_hop_factual/pilot_hybrid_preflight.json",
+      "bytes": 1650,
+      "sha256": "81916dcd6bfa48f9d9f7323888225d80e22a6b7abe7eb6ed9a6294c592361a3b"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_1p7b/two_hop_factual/preflight.json",
+      "bytes": 1620,
+      "sha256": "ffa9a0c7e38ad02c0d52d18f23f3f2622c621ed9a98f3ec3f2db7cc721941150"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_1p7b/two_hop_factual/summary.json",
+      "bytes": 28915,
+      "sha256": "b478a36f443abd111fabf496c33d385866cea72096b3ca1d1ed23a5f83c8e991"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_360m/boolean_two_write/cases.jsonl",
+      "bytes": 389600,
+      "sha256": "ef5a218e34f02b4d3109fd3eea7b3f0a16c502e667472ffaca127c007568b8e0"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_360m/boolean_two_write/fsi.json",
+      "bytes": 2456,
+      "sha256": "c6d65ba566d742915b04998d124803ba7516d4623ac0e954e9b846230a45674a"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_360m/boolean_two_write/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "bc1035573107050323a389af48f0e52d270d50ddc28f22d62932ebc3a053ca98"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_360m/boolean_two_write/fsi_registration.json",
+      "bytes": 429,
+      "sha256": "71dd30c63a9181293cc5f5128f1a971e096b2863f42dfee0ab619462142b742c"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_360m/boolean_two_write/pilot.json",
+      "bytes": 13729,
+      "sha256": "5c49e7176149d35b33da79ee3ce21b1139f90e89bd4c156e886a8b3d1407a911"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_360m/boolean_two_write/pilot_hybrid.json",
+      "bytes": 13502,
+      "sha256": "4cfd0f5491c6bec478fb7e5b9a4957372038973663861cb92ab5feb3b2b3a677"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_360m/boolean_two_write/pilot_hybrid_preflight.json",
+      "bytes": 1673,
+      "sha256": "17e315b75fd87754e5a0719ce08325da3f4d51e02349e61bd7c918da6de2bfdf"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_360m/boolean_two_write/preflight.json",
+      "bytes": 1641,
+      "sha256": "edea5f5fb3259777d80ec64c94addc13f3cd31caea6be45c8bebe0f4757dbb73"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_360m/boolean_two_write/summary.json",
+      "bytes": 32308,
+      "sha256": "617793567d7302dc2e93c163c55703e89c860d2c0af44d4058358407be29ed74"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_360m/context_routing/cases.jsonl",
+      "bytes": 388330,
+      "sha256": "b479811c27604e5e45e23a69f2ec443d0f76ea9172a6e826ef4399110ad5872c"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_360m/context_routing/fsi.json",
+      "bytes": 2442,
+      "sha256": "2726c8b123d2b73c7f9428e67b52f635a2be7261b2dc72a5d1f8004192512f4f"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_360m/context_routing/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "ca824d35b69111238dfe1babac2dfe27e0fd5dd71cc73fed9deb50b777cb966d"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_360m/context_routing/fsi_registration.json",
+      "bytes": 425,
+      "sha256": "5a788af5727de56e9befe0e52643f0b0222f998ee0af9da3011276c6c34c2e04"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_360m/context_routing/pilot.json",
+      "bytes": 13392,
+      "sha256": "50390af2374339032cbab3d893e82698db8ae352580e891fdda243610ed8aa3d"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_360m/context_routing/pilot_hybrid.json",
+      "bytes": 13289,
+      "sha256": "b0f238a861af3bbd1cbd4241fea913b57583ecaea0090d5f54aaf1efe165401b"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_360m/context_routing/pilot_hybrid_preflight.json",
+      "bytes": 1654,
+      "sha256": "8f3621f33b384742d744934ecc6a5a32ad36b00e6424338739881801bb019395"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_360m/context_routing/preflight.json",
+      "bytes": 1623,
+      "sha256": "98fa4e4632941256b9c92d4c85a658bfd81e727efc5b65845ad0a689e7e93966"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_360m/context_routing/summary.json",
+      "bytes": 32565,
+      "sha256": "2416f102e017f064b184f2769132a1c59d98610849b31e6ec37d4be101f3e094"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_360m/model_summary.json",
+      "bytes": 219025,
+      "sha256": "5a3622ffd695ba76977cf0fcd69921e7e015bea6966865c6577c264b22dde0b9"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_360m/multi_slot_binding/cases.jsonl",
+      "bytes": 389631,
+      "sha256": "96b38745a3ccac80ac91e543728d32e248c98ba8f818bdddb20ec2a4d4df7982"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_360m/multi_slot_binding/fsi.json",
+      "bytes": 2455,
+      "sha256": "e84f2dc1d88a6f4034e9fa176e195dce06a6e698b7a1b8e747e799d1f96645e7"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_360m/multi_slot_binding/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "717ec5cc3e4dc3b7010aeaf07db109d615c84d3c69161cdf29f719a5cf1670fd"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_360m/multi_slot_binding/fsi_registration.json",
+      "bytes": 431,
+      "sha256": "75b97d35a0d4f030a8c3573080326b5bcb9561d5c7284bd103fd2f052f1af2a3"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_360m/multi_slot_binding/pilot.json",
+      "bytes": 13527,
+      "sha256": "b5d17dae92aad9360a249d80f4382e223e314749a965b50525af33c9abdf860f"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_360m/multi_slot_binding/pilot_hybrid.json",
+      "bytes": 13451,
+      "sha256": "3204d7e95bc1b5cf046e882128b67257d7ae0af551716f639e043420f1a08072"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_360m/multi_slot_binding/pilot_hybrid_preflight.json",
+      "bytes": 1675,
+      "sha256": "facb102891c88549c24ffe50efc36b8e18329486861c1f2ad924f6c4d4e654a4"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_360m/multi_slot_binding/preflight.json",
+      "bytes": 1645,
+      "sha256": "50e0a1047026a1e06c93d97d7a4e3236697cb66a01a49cb471cc06861734677a"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_360m/multi_slot_binding/summary.json",
+      "bytes": 32555,
+      "sha256": "7278d66ee2817aa25029784aa2cf0c14952bbd47dd72004196eb6402f65b6882"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_360m/pointer_chase/cases.jsonl",
+      "bytes": 388188,
+      "sha256": "8c031b742f33d37d7d858e8abe9cfe7e37380b842db0d63416581466eade2279"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_360m/pointer_chase/fsi.json",
+      "bytes": 2444,
+      "sha256": "20ff0e8c1d31055b5fd5b2879ceb88e3f33b674dc3d772b3ee95caa81389d75a"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_360m/pointer_chase/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "c91ab5d8fb0b9c7bc483c153407fa9a92f1354116db97301e4e00f5e39e839ea"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_360m/pointer_chase/fsi_registration.json",
+      "bytes": 421,
+      "sha256": "f6723ab140bfebba8375d6940ffe9de8786a5bfea28078d58d8dea678c67ab8a"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_360m/pointer_chase/pilot.json",
+      "bytes": 13420,
+      "sha256": "b9080222315e06cfe0e7513edf180831f5cbf1eaca402ed5743242b4375df354"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_360m/pointer_chase/pilot_hybrid.json",
+      "bytes": 13388,
+      "sha256": "945fc62f8a17b7a81651751d5486c9991b9799dfe015333f09086115b748270f"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_360m/pointer_chase/pilot_hybrid_preflight.json",
+      "bytes": 1650,
+      "sha256": "e6201e348b384265280f14be710b0a710f967ec3f849748b525161c025ef66a7"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_360m/pointer_chase/preflight.json",
+      "bytes": 1618,
+      "sha256": "c58bf5ed2db449c5117fed70cabab9af39288909c68387ce9ef11c996b7f33f2"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_360m/pointer_chase/summary.json",
+      "bytes": 31647,
+      "sha256": "adf0479a130ef007758581c349031cc7c80b4bd41e947d80f85826951d91c92c"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_360m/register_overwrite/cases.jsonl",
+      "bytes": 388927,
+      "sha256": "50bd603cd318faa2cb77656e325f5fc75e2ce4c379d21aa2178cd6f2febd6ce5"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_360m/register_overwrite/fsi.json",
+      "bytes": 2392,
+      "sha256": "8fdeb30d971d29bbcddf65f9374aa07dd2679a5a69823db7d2af418e02b63a04"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_360m/register_overwrite/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "f758525de8ebee0b5cab307a20651074a98ffa0a7137a0b677f6b73b0387c86f"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_360m/register_overwrite/fsi_registration.json",
+      "bytes": 431,
+      "sha256": "720d46ae0f5a79cfc1949c6e60a7d5004555c274b7c93d524cb4bd56a2d2317a"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_360m/register_overwrite/pilot.json",
+      "bytes": 13323,
+      "sha256": "c2c35ac294158794b8dde622b2cb8ca9ab42662b4032d425b2b4bff39d70790f"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_360m/register_overwrite/pilot_hybrid.json",
+      "bytes": 13376,
+      "sha256": "982f234da1bca65e777cba644b64e1cdeff8fc0128832634542825b854ba5cce"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_360m/register_overwrite/pilot_hybrid_preflight.json",
+      "bytes": 1676,
+      "sha256": "57ae9826fc7774c47f342858b81d6304c546ac4336e1c468d1932683086fb0a4"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_360m/register_overwrite/preflight.json",
+      "bytes": 1644,
+      "sha256": "4133b2177a1726afd8806ea49e7885d9947505d3d32d59cacd475331a3e51a3e"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_360m/register_overwrite/summary.json",
+      "bytes": 30993,
+      "sha256": "2996aa07f1d6b95289de6c62ed5e53eede814d1744d34a1ff201555ba03eb4ac"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_360m/two_hop_factual/cases.jsonl",
+      "bytes": 394146,
+      "sha256": "35c289e5a91516d153b4c3ff2be7090741e2098ccb27399389e05fc5ee17f035"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_360m/two_hop_factual/fsi.json",
+      "bytes": 2386,
+      "sha256": "508f79e706b14ff34b00a139c30e1021d5ca13c2fae29cfcdca35e040655b8e5"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_360m/two_hop_factual/fsi_cases.jsonl",
+      "bytes": 13184,
+      "sha256": "9ecee35a937cd783d2cf3b43adbc948cb642af8f3c558562cd5e0c3f8a73ae52"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_360m/two_hop_factual/fsi_registration.json",
+      "bytes": 425,
+      "sha256": "96cdb9cd350d552bc35232ca2e3ed7ee1bc8ce105881e3ac690d3abf7f4dcadc"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_360m/two_hop_factual/pilot.json",
+      "bytes": 14080,
+      "sha256": "2a1bc42a5eb94a4be586126ccf610843db015854a2d8336546f0987ac71008b7"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_360m/two_hop_factual/pilot_hybrid.json",
+      "bytes": 14062,
+      "sha256": "0b12760195ee3ff45c48fba21e10c5801cc21f13b7b3b9e507deaebce7fa3bc6"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_360m/two_hop_factual/pilot_hybrid_preflight.json",
+      "bytes": 1668,
+      "sha256": "2ac131d2dfed435c28a99b1b0308e9d20ee03b379ad209f2b994b6e6c7110504"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_360m/two_hop_factual/preflight.json",
+      "bytes": 1634,
+      "sha256": "a62c8a269f4d713257830e91f08f3e227fd0188b558be735a4946d81c6572d7f"
+    },
+    {
+      "path": "experiments/lt_rlens_03/scale_dense/smollm2_360m/two_hop_factual/summary.json",
+      "bytes": 31309,
+      "sha256": "5b84386e03d930623551e32f0b42166005f5c1c22010c5388469aedca0c2dc8e"
+    },
+    {
+      "path": "experiments/lt_rlens_03/srt_integration/evalmath_srt.json",
+      "bytes": 5177,
+      "sha256": "96af2cfc4065afe6769cd7b874f7e93aa089cb691c73bbe979d97d1347a77885"
+    },
+    {
+      "path": "experiments/lt_rlens_03/srt_integration/smoke/cases.jsonl",
+      "bytes": 13479,
+      "sha256": "0547be8f720fe309bc991beba63477e8ef4da9a97cf1491eb30d869f3d5170df"
+    },
+    {
+      "path": "experiments/lt_rlens_03/srt_integration/smoke/pilot.json",
+      "bytes": 1359,
+      "sha256": "70586d1110e9748a17a880b8bf26496cac8821adee019a3eea5a30bc99b56bfb"
+    },
+    {
+      "path": "experiments/lt_rlens_03/srt_integration/smoke/preflight.json",
+      "bytes": 1593,
+      "sha256": "b2bb16a749dc98b8a77f1575029c9941080b0ee8bbddc8a0dd05dec426ecffdc"
+    },
+    {
+      "path": "experiments/lt_rlens_03/srt_integration/smoke/registration.json",
+      "bytes": 6589,
+      "sha256": "648ac1111c6021eb384eb1dde441876ec4c9d20a335c72192453834778a7a641"
+    },
+    {
+      "path": "experiments/lt_rlens_03/srt_integration/smoke/summary.json",
+      "bytes": 1117,
+      "sha256": "9651d58b383e91a7b27439f4d7ba8ec52bbf67bc6c19261f0b3742056d458fb9"
+    },
+    {
+      "path": "experiments/lt_rlens_03/srt_integration/srt_T16/cases.jsonl",
+      "bytes": 336943,
+      "sha256": "eac9ad62d9efde34ea82045bc01caf9bc72cba4cf66747582f9047d58cec9abe"
+    },
+    {
+      "path": "experiments/lt_rlens_03/srt_integration/srt_T16/pilot.json",
+      "bytes": 14456,
+      "sha256": "48b928299e84b590970617540108e9f4ef20bc412f05c16d393e183c6338224e"
+    },
+    {
+      "path": "experiments/lt_rlens_03/srt_integration/srt_T16/preflight.json",
+      "bytes": 1545,
+      "sha256": "d4dc98798a1aff409a86f297badc27ebe21516d88109e229311939de62f1bdf8"
+    },
+    {
+      "path": "experiments/lt_rlens_03/srt_integration/srt_T16/registration.json",
+      "bytes": 78406,
+      "sha256": "f31501be545356474d31661ad934f2965253469e0df296d21395dde7d3d996a2"
+    },
+    {
+      "path": "experiments/lt_rlens_03/srt_integration/srt_T16/summary.json",
+      "bytes": 1141,
+      "sha256": "48697b9d8fa527db042dcfac02978eabf8dc53c333c69877628214cb9c33546b"
+    },
+    {
+      "path": "experiments/lt_rlens_03/srt_integration/srt_T2/cases.jsonl",
+      "bytes": 195844,
+      "sha256": "830f638f5c2af3a67a62468228e3f8645af9c400df85aa52588879f8737d02f0"
+    },
+    {
+      "path": "experiments/lt_rlens_03/srt_integration/srt_T2/pilot.json",
+      "bytes": 14287,
+      "sha256": "53cc5d5c92505a9ed83ffb6fbdb379e73c3b9d8d2e19b51f9944c0a7ebc23f33"
+    },
+    {
+      "path": "experiments/lt_rlens_03/srt_integration/srt_T2/preflight.json",
+      "bytes": 1557,
+      "sha256": "0b53750164eb496a99ee1aadca68e621fe11ece780451ccd279a1402d0e5fbd5"
+    },
+    {
+      "path": "experiments/lt_rlens_03/srt_integration/srt_T2/registration.json",
+      "bytes": 61751,
+      "sha256": "3c24178aa62ecd173a0cdc9ca7de7cf1643a06dc263e12bcff3b16e5960497e9"
+    },
+    {
+      "path": "experiments/lt_rlens_03/srt_integration/srt_T2/summary.json",
+      "bytes": 1114,
+      "sha256": "69a60fb44abe55d16b8fac0f265fde29e3ba167a4d0a05d43e0da2d05ada83d1"
+    },
+    {
+      "path": "experiments/lt_rlens_03/srt_integration/srt_T4/cases.jsonl",
+      "bytes": 216319,
+      "sha256": "a03264ef18aa0ed75fc5c2dd4fc062d9639125c53484abf8d196d4a90054c1ab"
+    },
+    {
+      "path": "experiments/lt_rlens_03/srt_integration/srt_T4/pilot.json",
+      "bytes": 14254,
+      "sha256": "ee7cac3239d8b584aa7ab085fb04663accddaceef1eced1ad1b584dbc68ac0c4"
+    },
+    {
+      "path": "experiments/lt_rlens_03/srt_integration/srt_T4/preflight.json",
+      "bytes": 1454,
+      "sha256": "12e76d4802e7a6b975a622bb1a6b1e2460d74cfb2e1dd4fcb3c3db5391643bc6"
+    },
+    {
+      "path": "experiments/lt_rlens_03/srt_integration/srt_T4/registration.json",
+      "bytes": 64136,
+      "sha256": "969cc7adcb6bb25146c397b8110428df2e58df0d441e7886297df770700c8846"
+    },
+    {
+      "path": "experiments/lt_rlens_03/srt_integration/srt_T4/summary.json",
+      "bytes": 1121,
+      "sha256": "fc554cb5456008c0b61d0dc3fce30afc691ea3614d9045c0e050f9ab58825baa"
+    },
+    {
+      "path": "experiments/lt_rlens_03/srt_integration/srt_T8/cases.jsonl",
+      "bytes": 256949,
+      "sha256": "b778678fb0f4ab35f169a9917b4504485926161b67381c203647c5a7999f181f"
+    },
+    {
+      "path": "experiments/lt_rlens_03/srt_integration/srt_T8/pilot.json",
+      "bytes": 14344,
+      "sha256": "ceafba8a1ada3c3930d2f2a12aecdce1dcb91992d097abc4fe3d08274995cc20"
+    },
+    {
+      "path": "experiments/lt_rlens_03/srt_integration/srt_T8/preflight.json",
+      "bytes": 1545,
+      "sha256": "01e1eab2ebaf0daa980107dd018b4d16085e98b8df1fbf781e1273630d153d09"
+    },
+    {
+      "path": "experiments/lt_rlens_03/srt_integration/srt_T8/registration.json",
+      "bytes": 68893,
+      "sha256": "80fe18677369fa2e1ca02cda61afda562f9a815b123090e783b18109978e6847"
+    },
+    {
+      "path": "experiments/lt_rlens_03/srt_integration/srt_T8/summary.json",
+      "bytes": 1131,
+      "sha256": "03926f5de1054804f3aabfdb8bab04a0f1e2c8e8ca62859bd7e7554ead48ecc5"
+    }
+  ]
+}

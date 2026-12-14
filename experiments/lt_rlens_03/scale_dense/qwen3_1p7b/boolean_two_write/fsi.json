@@ -1,0 +1,69 @@
+{
+  "accuracy_intervals": {
+    "baseline": [
+      0.031772613525390625,
+      0.2507057189941406
+    ],
+    "candidate": [
+      0.0050048828125,
+      0.16439056396484375
+    ],
+    "method": "outward_exact_Clopper_Pearson_iid_cases"
+  },
+  "alpha": 0.05,
+  "baseline_accuracy": 0.109375,
+  "baseline_correct": 7,
+  "baseline_only": 4,
+  "candidate_accuracy": 0.046875,
+  "candidate_correct": 3,
+  "candidate_only": 0,
+  "case_effect_exact": "-1/16",
+  "case_weighted_effect": -0.0625,
+  "cluster_bootstrap_interval": [
+    -0.15625,
+    0.0
+  ],
+  "cluster_bootstrap_method": "approximate_equal_cluster_percentile_resampling",
+  "cluster_bootstrap_resamples": 4096,
+  "cluster_effect_exact": "-1/16",
+  "cluster_macro_effect": -0.0625,
+  "clusters_independent": true,
+  "discordant": 4,
+  "evaluation_mode": "sampled",
+  "exchangeable_pair_labels": false,
+  "experiment_id": "SCALE01-bin-Qwen3-1.7B-boolean_two_write-L2",
+  "familywise_alpha": 0.008333333333333333,
+  "gate_reasons": [
+    "readout_used_in_selection_or_unsealed",
+    "paired_label_exchangeability_unattested",
+    "cluster_interval_crosses_effect_floor",
+    "nonasymptotic_effect_floor_bound_not_met"
+  ],
+  "hoeffding_one_sided_effect_bounds": [
+    -0.44929337760869037,
+    0.32429337760869037
+  ],
+  "hypothesis_preregistered": true,
+  "input_filenames": [
+    "fsi_cases.jsonl",
+    "fsi_registration.json"
+  ],
+  "min_independent_clusters": 20,
+  "minimum_effect": 0.05,
+  "n_cases": 64,
+  "n_clusters": 64,
+  "outcomes_sha256": "4d3d1d8fa6180cfc389838f3b4b321275a4c5f1803573a2ae35c5b437f72844d",
+  "p_bonferroni": null,
+  "p_exact_fraction": null,
+  "p_unadjusted": null,
+  "planned_comparisons": 6,
+  "registration_sha256": "d90c5961a3eebf3d4b86e5cc6e1ec27ec131cb23be3d6f0bb80872081d09a3ce",
+  "resample_seed": 20261117,
+  "schema_version": 1,
+  "scope_note": "Independent representative clusters and symmetric paired-label null are declared assumptions; clustered bootstrap has weak small-G coverage. Floors above zero require conservative Hoeffding lower bounds. Bonferroni covers the stated preplanned family only. Reuse requires an untouched sealed confirmation readout.",
+  "sealed_readout": false,
+  "target_population": "synthetic boolean_two_write roots on frozen Qwen3-1.7B",
+  "test": "unavailable_without_independence_and_exchangeability",
+  "ties": 60,
+  "verdict": "inconclusive"
+}
