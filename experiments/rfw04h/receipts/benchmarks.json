@@ -1,0 +1,45 @@
+{
+  "cpu_1thread": {
+    "smoke_total_s": 8.56,
+    "smoke_peak_rss_mib": 590.63,
+    "writer_4steps_s": 2.74,
+    "editor_4steps_s": 0.44,
+    "audit_1root_3horizons_s": 0.32,
+    "full_dev_grid_actual_s": 342.43,
+    "full_dev_grid_session_s": 335.61,
+    "frozen_editor_12calls_s": 0.004557
+  },
+  "cpu_4threads": {
+    "writer_4steps_s": 0.25,
+    "editor_4steps_s": 0.39,
+    "audit_1root_3horizons_s": 0.31,
+    "estimated_full_dev_grid_s": 192.0
+  },
+  "npu_xdna2_mm_bf16": {
+    "smoke_backend_init_s": 0.206,
+    "smoke_weight_pack_sync_s": 0.0107,
+    "smoke_transfer_inclusive_12calls_s": 0.046,
+    "dev_6checkpoints_init_s": 0.1661,
+    "dev_6checkpoints_pack_sync_s": [
+      0.0089,
+      0.0051,
+      0.0047,
+      0.0053,
+      0.0048,
+      0.0058
+    ],
+    "dev_6checkpoints_transfer_inclusive_12calls_s": [
+      0.035,
+      0.03,
+      0.0326,
+      0.0302,
+      0.0302,
+      0.0319
+    ],
+    "speed_ratio_vs_cpu_1thread": "CPU ~6.6x-10.1x faster on 12x64x25 MLP forward pass due to host-NPU DMA sync & 256x512x512 tile padding overhead"
+  },
+  "gpu_5080_lease": {
+    "invoked": false,
+    "reason": "GPU_LEASE_BLOCKED (no owner permit); additionally, CPU 4-step chunks take 0.25-2.74 s so Python/CUDA subprocess startup + tensor serialization + 20 s lease cooldown overhead dominates."
+  }
+}
