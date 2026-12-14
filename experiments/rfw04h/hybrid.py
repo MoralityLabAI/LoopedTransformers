@@ -109,7 +109,7 @@ def worker(args):
     result=train_group(states,args.stop,args.batch,'cuda:0');torch.cuda.synchronize()
     peak=torch.cuda.max_memory_reserved(0)
     if peak>args.cap_mib*M: raise RuntimeError('PyTorch reserve cap exceeded')
-    atomic_torch(args.result,dict(states=result,peak_reserved=peak,device=props.name,torch=torch.__version__))
+    atomic_torch(args.result,dict(states=result,peak_reserved=peak,device=props.name,torch=str(torch.__version__)))
 
 
 def gpu_snapshot(gpu_uuid):

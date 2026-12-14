@@ -39,7 +39,20 @@
     "speed_ratio_vs_cpu_1thread": "CPU ~6.6x-10.1x faster on 12x64x25 MLP forward pass due to host-NPU DMA sync & 256x512x512 tile padding overhead"
   },
   "gpu_5080_lease": {
-    "invoked": false,
-    "reason": "GPU_LEASE_BLOCKED (no owner permit); additionally, CPU 4-step chunks take 0.25-2.74 s so Python/CUDA subprocess startup + tensor serialization + 20 s lease cooldown overhead dominates."
+    "invoked": true,
+    "status": "GPU_LEASE_QUALIFIED",
+    "writers_stop1_worker_s": 6.359,
+    "writers_stop1_inproc_gpu_s": 2.607,
+    "writers_stop1_cpu_s": 0.778,
+    "writers_stop4_inproc_gpu_s": 0.648,
+    "writers_stop4_cpu_s": 0.32,
+    "editors_stop1_worker_s": 7.766,
+    "editors_stop1_inproc_gpu_s": 4.528,
+    "editors_stop1_cpu_s": 0.09,
+    "editors_stop4_inproc_gpu_s": 1.111,
+    "editors_stop4_cpu_s": 0.483,
+    "peak_pytorch_reserved_mib": 24.0,
+    "peak_whole_gpu_used_mib": 262,
+    "conclusion": "CPU is 2.0x-3.3x faster even excluding CUDA worker startup/serialization (~6.4-7.8s/lease) and 200s 10x cooldown."
   }
 }

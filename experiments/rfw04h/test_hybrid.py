@@ -49,7 +49,7 @@ class LeaseTests(unittest.TestCase):
             returncode=0
             def poll(self):return 0
         def fake(cmd,**kwargs):
-            result=train_group(self.states,1,4,'cpu');atomic_torch(self.out/'gpu_result.pt',dict(states=result,peak_reserved=1024,torch='mock'))
+            result=train_group(self.states,1,4,'cpu');atomic_torch(self.out/'gpu_result.pt',dict(states=result,peak_reserved=1024,torch=str(torch.__version__)))
             return Ok()
         with patch('hybrid.gpu_snapshot',return_value=snap),patch('hybrid.subprocess.Popen',side_effect=fake):
             mgr=Manager(self.args);got=mgr.chunk(self.states,1,4)
@@ -57,6 +57,10 @@ class LeaseTests(unittest.TestCase):
         self.assertIsNone(mgr.grant());mgr.next=0;self.assertIsNone(mgr.grant()) # consumed grant
         self.write(dict(self.g,lease_id=str(uuid.uuid4()),previous_lease_id=self.g['lease_id']));self.assertIsNotNone(mgr.grant())
         mgr.used=1200;self.assertIsNone(mgr.grant())
+    def test_torch_version_weights_only_roundtrip(self):
+        p=self.out/'ver.pt';atomic_torch(p,dict(states=self.states,peak_reserved=0,device='mock',torch=str(torch.__version__)))
+        got=torch.load(p,map_location='cpu',weights_only=True)
+        self.assertEqual(type(got['torch']),str)
     def test_optimizer_copy_and_shadow(self):
         first=train_group(self.states,1,4,'cpu');second=train_group(first,2,4,'cpu');repeat=train_group(first,2,4,'cpu')
         self.assertTrue(shadow_compare(second,repeat)[0])
