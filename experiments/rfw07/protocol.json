@@ -1,0 +1,19 @@
+{
+  "id": "RFW-07A-shadow-codebook-dev-v1",
+  "stage": "development_only",
+  "parent_commit": "0cde05aa8f0e8f45d9c43bc826d11d49da3ff372",
+  "fits": [19, 29, 39],
+  "fresh_roots": [87000, 87063],
+  "cases_per_root": 16,
+  "horizons": [1, 3, 6, 12, 24],
+  "primary_horizon": 6,
+  "logical_payload_ceiling_bytes": 776,
+  "primary": "shadow_u8 strict original/edited chained XOR output correctness versus maximum of three code-change-count matched shams per dictionary root",
+  "engineering": "shadow_u8 minus plain matrix strict paired output >= 0.05; within-policy and total gross unrelated loss <= 0.02 in each fit",
+  "scientific_min_effect": 0.10,
+  "target_effect": 0.30,
+  "planned_comparisons": 4,
+  "confirmation_roots_planned": 128,
+  "confirmation_authorized": false,
+  "notes": "Reuse frozen RFW-06A ordinary ridge weights and per-fit calibration dose. No new fit. Primary discrete intervention shams matched by changed code byte count; latent proposal norm recorded separately. Dynamic output tags use supplied operand parity and a program-owned pair of addresses; prior output tag expires, all program-owned addresses excluded from unrelated endpoints. Shadow writes follow unedited original matrix computation, overlay writes never feed shadow. Report additional consumer compute and distinction from general noninterference. Separate exact finite tag release audit. Compare isolated full-width matrix, continuous shadow diagnostic over budget, plain matrix, wrong-route control. No GPU or NPU. No sealed data."
+}
