@@ -1,0 +1,75 @@
+# LMT-02: gradient noise and transferable weight-space priors
+
+**Development-only verdict: primary spectral increment below the .05 scientific floor.** A stronger gradient estimate improves the observed local maximin advantage, but does not establish a production Muon or recurrent mechanism benefit. The local historical-gradient tangent replicates; naive cross-checkpoint transfer does not. A source-audited native Theta derivative preflight is ready for an authorized local checkpoint, with synthetic adapter checks only.
+
+Parent: [LMT-01, commit 67ff69266efee4ec90d6f18fa8c4d3e1aca5b44c](https://github.com/MoralityLabAI/LoopedTransformers/tree/67ff69266efee4ec90d6f18fa8c4d3e1aca5b44c/research/loop_muon_theta_01). See [frozen protocol](PROTOCOL.md), [review receipt](receipt_eval_v1.csv), [runner](pilot02.py), [receipt validator](summarize.py), [native preflight](theta_preflight.py). All 24 new roots are public development; no protected readout, GPU or native checkpoint was accessed. The protocol was written before the pilot. An initial serial execution timed out after 12 roots without saving a receipt; the execution wrapper was amended to use four workers and write-once fragments. Scientific choices were unchanged. Both completed fresh runs replayed identically.
+
+## 1. Perturbation theorem for estimated depth gradients
+
+Let `g_l` and `g_hat_l` be population and estimated normalized gradients (with any specified positive scales, including differing estimated scales). On the common spectral unit ball define `F_g(D) = min_l <g_l,D>` and `rho_g = max_D F_g(D)`. If `epsilon = max_l ||g_l - g_hat_l||_*`, then
+
+    |F_g(D) - F_hat(D)| <= epsilon,
+    |rho_g - rho_hat| <= epsilon.
+
+Indeed the minimum of finitely many numbers is 1-Lipschitz in the infinity norm, and spectral/nuclear duality bounds each inner-product error. Maximizing preserves the uniform bound. If `D_hat` is feasible and achieves `F_hat(D_hat) >= rho_hat - delta`,
+
+    0 <= rho_g - F_g(D_hat) <= 2 epsilon + delta.
+
+Combine the lower inequality for `F_g(D_hat)` with `rho_hat >= rho_g-epsilon`. An estimated feasible direction with score greater than `epsilon` is a positive first-order common descent direction for all target gradients. For actual finite step gains, apply the LMT-01 Hessian remainder bound as well. The same uniform argument works for any fixed norm ball and its dual. This is an analytical deterministic inequality, not a finite-sample confidence statement. The experiment's independent reference gradient has finite sampling error; its measured discrepancy is not a valid upper confidence bound on population epsilon. The solver's numerical gap is also not a directed-rounding certificate.
+
+## 2. Gradient noise pilot
+
+Unit: independent initialized and trained checkpoint, n=24 new roots (2200..2223). Each has two independent nested gradient streams A/B, both measured at the same frozen checkpoint. Each arm at a specified budget gets the same examples in a stream. Eval: 2048 independently drawn examples per root, 49,152 total, possible repeats under the finite graph generator; all depths and arms in a root are correlated. A/B are averaged within each root, then root means are averaged. Dose .01, edit only `out.weight` (16x16); spectral cap 1; normalized candidate gradient scales are each estimate's per-depth nuclear norm. Evaluation score divides actual per-depth loss improvement by .01 times the common per-root reference gradient nuclear norm and takes the minimum over depths. The reference uses evaluation data only for scoring. This fixed score differs from LMT-01's estimated-denominator score. No direct numerical pooling across studies. All results are dimensionless normalized loss gains, not accuracy or percentage points. The half-shrink direction is the convex midpoint of the mean polar and maximin directions. The EMA holds the checkpoint fixed and uses normalized geometric weights with alpha=.2 over the same 16 gradient blocks; ESS=8.507 blocks versus 16 uniform. It is not stale training-time momentum or production Muon.
+
+| Gradient samples | Mean polar | Maximin spectral | Half-shrink | Maximin - mean | Mean absolute baseline A/B variation |
+|---|---:|---:|---:|---:|---:|
+| 128 | .430708 | .443863 | .439076 | +.013154 | .101791 |
+| 512 | .556377 | .581107 | .577693 | +.024730 | .057661 |
+| 2048 | .607719 | .639211 | .634948 | +.031492 | .038745 |
+| 2048 fixed-checkpoint EMA | .590492 | .622282 | .614805 | +.031790 | .053308 |
+
+The registered development primary contrast is +.031492 (root SD .046489; positive 17/24 roots), under .05. Relative to mean polar it is 5.18%. Maximin's in-estimate first-order score at 2048 is .725268 vs .642036 (+.083232); separate eval linear scores .665585 vs .623790 (+.041795); actual +.031492. Mean max depth normalized nuclear discrepancy to the independent finite reference decreases from 1.002450 (128) to .684272 (512) to .475557 (2048), while mean numerical game gap stays small (.007037/.008088/.009445). The trend supports a gradient-estimation bottleneck as a development hypothesis. It does not isolate sampling from training bias or prove a population trend. Equal-draw EMA has a smaller absolute gain for both mean and robust directions than uniform accumulation, with larger mean A/B variation. Half-shrink at 2048 adds .027229 (SD .025848; positive 21/24), a useful stability diagnostic; it was not selected for confirmation.
+
+Matched noise comparator: mean absolute A/B baseline difference .038745 at 2048, median .028615, max .213496. This is descriptive sampling variation, not a causal sham tolerance bound. No independent 95%/95% sham calibration (at least 59 roots needed for the maximum order statistic under that contract), no sealed readout, and no pre-data power claim. Ten specified development comparisons, with additional diagnostics all exposed; no familywise claim. Primary verdict `PILOT_EFFECT_BELOW_FLOOR` describes the observed development increment; the EvalMath formal confirmation gate was not executed and confirmation is unauthorized. Do not scale the same design or promote a DataGoblin lane from these results. Need redesign/calibrate, matched intervention controls, and fresh roots before confirmation.
+
+## 3. Transfer of a low-dimensional tangent
+
+Learn a raw 16-vector orthonormal basis and an SVD-frame basis from 64 normalized warmup gradients of each of 12 old LMT-01 roots. The latter rotates gradients by the final W's U and V and aligns the paired SVD signs by the largest absolute U coordinate. The new checkpoint uses its own SVD to transport the basis. This is a heuristic for cross-checkpoint chart transport; sign convention and near-degenerate singular subspaces prevent a general gauge invariance claim. Compare to per-root history, singular diagonal directions, and matched 16-dimensional random basis. All arms use A2048 gradients and the same Frobenius cap (distinct from spectral). The 16 coordinates describe the direction; basis storage is additional.
+
+| Chart | Actual worst-depth gain | Fraction of full Frobenius gain | Increment vs random |
+|---|---:|---:|---:|
+| Full 256 | .315311 | 100% | +.241792 |
+| Root-local history16 | .260265 | 82.54% | +.186746 |
+| Cross-root raw16 | .070001 | 22.20% | -.003518 |
+| Cross-root SVD-aligned16 | .088621 | 28.11% | +.015102 |
+| Singular diagonal16 | .067829 | 21.51% | -.005690 |
+| Random16 | .073519 | 23.32% | 0 |
+
+Local history beats random in 23/24 roots. Raw transfer beats random in 10/24; aligned in 17/24 (SD of paired increment .038421). The aligned increment is small and exploratory. The result preserves the negative raw-transfer finding and the large local-versus-transferred gap. A useful Theta prior must condition on the current checkpoint, its architecture and learned functional history, or rapidly adapt to it. This is a hypothesis motivated by the data; a pretrained Theta decoder was not evaluated. The correct native contrast is against root-local history and matched random/weight-conditioned bases, not just full Adam or a random chart.
+
+## 4. Native Theta source audit and local-only preflight
+
+Inspected public upstream source at [c9470aa79ac184383f16e84f5997c61d884c8668](https://github.com/weightspacelabs/theta/tree/c9470aa79ac184383f16e84f5997c61d884c8668). The [high-level pipeline](https://github.com/weightspacelabs/theta/blob/c9470aa79ac184383f16e84f5997c61d884c8668/src/theta/pipeline_weight_space.py#L145-L182) decorates `decode` with inference mode. Use the underlying [batch decoder](https://github.com/weightspacelabs/theta/blob/c9470aa79ac184383f16e84f5997c61d884c8668/src/theta/model/autoencoder.py#L153-L182), which has no inference-mode decorator, and preserve frozen positions and conditioning. `theta_preflight.py` selects a single target's tokens via a precomputed mask, freezes other and padding latents, and checks parity against public decode, nonzero JVP/VJP, adjoint identity, central finite differences, deterministic decode, exact zero-anchored original weight, and aliases. It uses the math SDPA backend for derivative checks, with no guarantee of support on the native installed version or hardware. The one-window FP32 test requires caller-provided checkpoint file manifest (every file SHA-256), local safetensors-only files, and exact-name/shape LAPE vectors for every floating state key in a separately SHA-verified safetensors cache. LAPE provenance must be audited by the operator; the script validates keys, vector lengths, finiteness and file hash, not text-encoder semantics. Verify the installed Theta source matches the inspected revision before execution. No automatic downloads, no external inference calls. The synthetic mask/decoder check passed; the real package and checkpoint were absent, and no GPU is available in this container. Native gates, memory costs, and exact low-level/high-level parity remain unverified. A 16x16 target can occupy 16 weight tokens of 256 values, each with 128 latent coordinates: this is padding-heavy and not a compression claim. Full 2048-token windows may be costly even for a tiny target.
+
+Theta's paper already uses anchored latent edits, so we treat the anchor as upstream practice rather than novelty: https://weightspacelabs.ai/theta/. The contribution is the recurrent-depth maximin objective and the target-specific derivative/cost audit. Native execution requires an operator hard resource-cap wrapper; do not assume the 3050 fits a full FP32 padded window. Start with Theta-200M on the 5080 or another authorized larger device after measuring memory. Run `python theta_preflight.py --test-only` offline. For native use, generate a verified manifest outside the checkpoint directory and a separate LAPE safetensors cache with provenance, then invoke `python theta_preflight.py --checkpoint LOCAL_DIR --manifest HASHES.json --lape LAPE.safetensors --lape-sha256 SHA --device cuda` only under the operator wrapper. Gate failure is a retained result; do not silently relax tolerances or substitute random LAPE. Use the cached LMT-01 tangent solver only after native derivative gates pass. Compare anchored actual edits under a matched Frobenius dose, charge decoder differentiation and frozen context, and test meaningful recurrent transfer with EvalMath before making a mechanism claim.
+
+## 5. Reproduction and limitations
+
+Environment: Python 3.13.5, torch 2.10.0+cpu, Linux x86_64, one thread per worker. Synthetic only. All standalone checks passed. Fresh four-worker runs finished in 29.81 and 28.47 seconds including process startup; maximum RSS reported by `/usr/bin/time` for the parent process about 422 MiB (not total worker memory). These are end-to-end CPU times, not isolated optimizer latency, GPU throughput, or equal-compute training-time Muon benchmarks. The full repository suite was blocked because github.com cannot resolve from the container; connector used for publication. No full production Muon, actual momentum at changing weights, native Theta, GPU, Lean, or DataGoblin GDK run. Read DataGoblin AGENTS and the hillclimb skill; future live integration must use the allowlisted lane/recipe/ledger path and resource lease, retaining existing nonmatrix optimizer groups. This branch changes no DataGoblin or production model code. The public offline result is not a lane promotion.
+
+From `research/loop_muon_theta_02/` (with sibling LMT-01 present, or the download bundle's baseline directory):
+
+    python pilot02.py --test-only
+    python theta_preflight.py --test-only
+    python pilot02.py --workers 4 > pilot_v1.json
+    python summarize.py pilot_v1.json reproduced.csv
+    cmp reproduced.csv receipt_eval_v1.csv
+    sha256sum pilot_v1.json
+
+Expected raw JSON SHA-256: `b5b984c1df39dc63414940455dac060310c0a24fd3456db0ddc1024beace0817` (byte-identical same-environment replay). All 24 roots, 30 arms/root (24 spectral and 6 latent), 2,160 depth-specific actual gains, reference losses, estimation errors, directions' norms and numerical bounds are in the full raw JSON. CSV contains all 720 root/arm worst-depth scores rounded to six decimals; it is sufficient to review the stated contrasts, and the validator checks shape, dose, finite outputs, all norm caps and loss-derived scores on the full JSON. Cross-host bitwise equality is not guaranteed. Optional fragments are write-once; only resume from the exact same run, source and environment. Do not reuse another run's fragments. Source/receipt SHA-256 and Git object IDs are in the manifest. Full exact raw receipt and baseline code are in the reproducibility zip.
+
+## 6. LMT-03 worker priorities
+
+1. Native Theta-200M preflight first; freeze exact package source, model manifest, LAPE generation, deterministic runtime and actual resource ceiling. Stop on unsupported forward-mode AD, mismatch or OOM; consider a VJP-only finite-difference tangent diagnostic as a separately registered fallback rather than claiming the cached solver ran. Check wall clock and physical edit norm; use the full Frobenius, per-checkpoint history, random and weight-conditioned bases as controls.
+2. For Muon, test actual moving-weight momentum versus sample-matched accumulation, and measure depth-gradient covariance on independent development checkpoints. Cost-match optimizer compute (including multiple backward passes), preserve the same optimizer state/weight decay and nonmatrix groups. The 2048 sample local gain remains below floor; preflight new controls instead of launching a large run. If using a DataGoblin lane, follow the GDK skill and use existing recipes or an independently reviewed new offline recipe. Do not claim promotion from this synthetic result.
+3. For cross-checkpoint priors, predict a tangent conditional on weights/activations and use a short history adaptation with strictly disjoint train and development checkpoints. Evaluate incremental gain versus local history of the same size, including cost of encoding/decoding and chart storage. Preserve all negative controls. No protected roots or confirmation authorization.
