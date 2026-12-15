@@ -83,3 +83,7 @@ Use Z_pre, Z_mid and Z_post for respectively before incremental loop work, after
 ## 5. Evidence classes
 
 Endpoint displacement, norm, cosine, Jacobian and Fourier summaries are forward-state measurements, distinct from kappa_g and from proof of improved reasoning. Paired outcome differences measure behavioral intervention effects under a fixed protocol. A calibrated predictor of such effects is observational unless a separately registered matched causal intervention supports mediation. Certified external answer verification has its own stated soundness/completeness conditions. The above propositions and exact finite witnesses establish algebraic laws, not empirical predictability or neural reliability. The new protocol leaves every existing sealed cohort untouched.
+
+## 6. Addendum LSA-02U v1: Controller Object and Three-Clock Extension (2026-12-15)
+
+See [LSA-02U v1 inference-time controller algebra](lsa_inference_controller_v1.md) and [`lsa/retrofit.py`](../lsa/retrofit.py). It retains $A=(S,\Phi,w,\rho,g,\sigma,\pi)$ and all existing architecture hashes untouched while adding the controller object $\mathcal K=(\mathcal Z,\mathcal A,\nu,d,\ell)$, transactional branching/rollback semantics, stage-0 anchor reuse, three orthogonal clocks $(t_{\mathrm{rec}},t_{\mathrm{obs}},t_{\mathrm{ver}})$, certified candidate-state preservation, Blackwell/VoI bounds, and a finite-horizon budgeted Bellman DP formulation (kernel-verified in [`research/loop_utility_01/lean/LoopUtility01.lean`](../research/loop_utility_01/lean/LoopUtility01.lean)).
