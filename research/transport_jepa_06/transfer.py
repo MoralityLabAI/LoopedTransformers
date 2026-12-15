@@ -48,15 +48,16 @@ class Recurrent(nn.Module):
         )
         a = F.scaled_dot_product_attention(q, k, v)
         z = x + self.out(a.transpose(1, 2).reshape(b, n, d))
-        return self.norm(z + self.mlp(z)), z
+        residual = z + self.mlp(z)
+        return self.norm(residual), z, residual
 
-    def forward(self, init, x):
+    def forward(self, init, x, pre_norm=False):
         h = self.init(init)
         hs, mid = [], []
         for t in x:
-            h, z = self.block(h, t)
+            h, z, residual = self.block(h, t)
             hs.append(h)
-            mid.append(z)
+            mid.append(residual if pre_norm else z)
         return hs, mid
 
 
@@ -65,6 +66,8 @@ def transfer_penalty(
 ):
     if name == "1" or (name == "early" and step > steps // 3):
         return None
+    if name == "pre":
+        return torch.stack(mid).square().mean()
     if name == "l2":
         # Post-normalization L2 has little freedom. Keep it as registered.
         return torch.stack(hs).square().mean()
@@ -201,7 +204,7 @@ def run(seed, width, arm, steps, device, folder, panels, interval=50, interrupt=
         tick = clock(device)
         model.zero_grad(set_to_none=True)
         init, x, y = m.move(world(g, 4, 6, 3), device)
-        hs, mid = model(init, x)
+        hs, mid = model(init, x, pre_norm=name == "pre")
         logits = model.head(torch.stack(hs))
         loss = F.cross_entropy(logits.reshape(-1, 5), y.flatten())
         aux = transfer_penalty(
@@ -293,6 +296,8 @@ def main():
             panels = panel_set(seed)
             arms = ["A1", "B1", "C1", chosen]
             random.Random(seed).shuffle(arms)
+            if width in (96, 288):
+                arms.extend(["Cpre", "C2"] if seed % 2 else ["C2", "Cpre"])
             for arm in arms:
                 path = args.out / f"{width}-{seed}-{arm}.json.gz"
                 if path.exists():

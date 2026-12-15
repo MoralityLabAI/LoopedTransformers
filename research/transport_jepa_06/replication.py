@@ -44,6 +44,8 @@ def transfer(data, chosen, group):
     width = group["width"]
     seeds = group["seeds"]
     arms = ["A1", "B1", "C1", chosen]
+    if width in (96, 288):
+        arms.extend(["Cpre", "C2"])
     check(data, arms, seeds, width, group["steps"])
     records = pair_rows(data, arms, seeds, group["steps"] // 2)
     summary = summarize(records)
