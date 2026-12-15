@@ -1,5 +1,7 @@
 # TraceFixer Interface Contract for Resource-Aware Inference Recurrence Control (Phase H)
 
+> **Publication scope amendment (2026-12-15):** [PUBLICATION_SCOPE.md](PUBLICATION_SCOPE.md) supersedes broader mathematical, empirical and verifier-economic interpretations in this historical document. Original receipts are preserved.
+
 **Target downstream integration:** [`MoralityLabAI/TraceFixer`](https://github.com/MoralityLabAI/TraceFixer) (offline, deterministic workflow mapping, bounded specification coverage, and authorization-enforced small-model safety).  
 **Companion algebra:** [`docs/lsa_inference_controller_v1.md`](../../docs/lsa_inference_controller_v1.md) (`K = (Z, A, nu, d, ell)`) and [`lsa/retrofit.py`](../../lsa/retrofit.py).  
 **Companion executable demo:** [`research/loop_utility_01/tracefixer_demo.py`](tracefixer_demo.py).
