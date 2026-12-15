@@ -5,6 +5,8 @@ on:
       - 'research/evalsa10/**'
       - '.github/workflows/evalsa10.yml'
   workflow_dispatch:
+permissions:
+  contents: read
 jobs:
   exact:
     runs-on: ubuntu-latest
