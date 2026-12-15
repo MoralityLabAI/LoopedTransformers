@@ -37,4 +37,18 @@ For a fixed list of proposal actions with independent success probabilities p_i 
 
 The cheap-check condition is empirical: verify a supplied witness substantially faster than the strongest qualified construction baseline at relevant sizes. If a verifier computes the solution, include its direct solver as a baseline. Even polynomial verification and NP-complete search in worst case imply no per-instance economic advantage. Never infer recurrence utility from the existence of a checker.
 
-Status: definitions and ordinary paper argument. No new Lean proof, native execution, timing or claim of superiority. Finite engineering tests are separately recorded in LU02.
+## Phase A Lean 4 Formalization Addendum (`LOOP-UTILITY-02`)
+
+The following general finite-domain theorems and exact counterexamples are kernel-verified in Lean 4.36.0 (`research/loop_utility_02/lean/LoopUtility02.lean`, core `Init` only, 0 `sorry`, 0 custom axioms; receipt at `research/loop_utility_02/lean/lean_compile_receipt.txt`) and paired with the strictly additive Python contract module `lsa/certificate_search.py` (leaving `lsa/canonical.py` and `lsa/retrofit.py` hashes untouched):
+
+1. **Sound acceptance (`sound_acceptance_cascade`):** Under `CheckerSound P V`, every `CERTIFIED` candidate satisfies `P`.
+2. **No-refund resource conservation (`cascade_resource_conservation`):** `spent` and all three clocks `(recSteps, obsCalls, verCalls)` are monotonically non-decreasing, and `spent <= budget` is preserved inductively.
+3. **Baseline preservation vs incomplete-verifier abstention (`baseline_preserved_when_checker_accepts`, `incomplete_verifier_abstention_obstruction`):** Baseline-first search certifies `b0` immediately when `V b0 = pass` and budget suffices; soundness alone does NOT prevent baseline regression under an incomplete verifier (`V b0 = unknown`) if abstention is scored as failure, so the unverified `baselineDiagnostic` must be tracked separately from `certifiedCand`.
+4. **Definitive-REJECT no-refund dedup vs UNKNOWN retry (`reject_dedup_no_refund_and_unknown_uncached`):** Verified operationally in Lean.
+5. **Independent swap optimality (`independent_adjacent_swap_iff`):** Under independent successes with positive costs and absorbing `PASS`, ordering `(i, j)` beats `(j, i)` in expected cost iff `p_i c_j >= p_j c_i` for any residual tail `R_tail`.
+6. **Exact greedy counterexamples (`correlated_greedy_counterexample`, `binding_budget_greedy_counterexample`):** Strict marginal `p/c` ordering fails under correlated successes (`costACB = 11 < costABC = 14`, budget-2 solves `8/8 > 5/8`) and under binding finite budgets (`7/10 > 5/10` at `B = 3`).
+7. **Value of rejection history & switching criterion (`conditional_history_value_dominates_static`, `marginal_switch_vs_resample_iff`):** Conditioning next-action choice on authoritative rejection history `H` dominates every history-blind static order; switching from mechanism `a` to `b` wins iff `R (p_b(H) - p_a(H)) > lambda (c_b - c_a)`.
+8. **Monitorability bounds & certified search Bellman DP (`monitorability_bounds`, `search_bellman_optimality`):** Proves `M_lambda(Z) <= 1`, negativity when `obsCost > V_Z - V_static`, and exact finite-budget Bellman optimality with absorbing `PASS` and abstention dominance.
+9. **Dyadic RK2 counterexample (`rk2_lipschitz_counterexample`, 0 axioms):** Disproves any universal `||RK2 - U|| >= ||Euler - U||` inequality.
+
+Status: Class I Lean 4 theorems and Class II exact finite witnesses verified; neural execution and timing receipts remain strictly Class V empirical development evidence.
