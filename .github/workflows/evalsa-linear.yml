@@ -5,6 +5,8 @@ on:
       - 'research/evalsa_linear/**'
       - '.github/workflows/evalsa-linear.yml'
   workflow_dispatch:
+permissions:
+  contents: read
 jobs:
   exact:
     runs-on: ubuntu-latest
