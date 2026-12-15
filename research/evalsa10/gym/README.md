@@ -1,0 +1,7 @@
+# EVALSA-10 architecture synthesis teacher gym
+
+Task file: tasks.json. Keys: answer_key.json (do not expose to teacher). Each task provides graph edges, available communication edges, root, target rows (lists of constraint edge indices), upper budgets (null=unbounded), nonnegative scalar weights. Edge and node indices zero-based; first constraintEdges.length communication edges are local, remaining edges shortcuts. See parent README for the exact fixed upward tree, single-owner and simultaneous-level clock model.
+
+Return JSON:
+{"id":"...", "feasible":true, "treeEdges":[communication edge indices], "owners":[one node index per constraint edge, -1 for zero target column], "resources":{"depth":0,"bits":0,"links":0,"shortcuts":0,"peakWidth":0},"cost":0,"explanation":"derive the cut ranks and show optimality in the declared finite grammar"}.
+If infeasible return {"id":"...","feasible":false,"explanation":"prove infeasibility under the caps"}. For feasible designs cost is weighted sum of the five resources; no other resources counted. Compute each subtree contribution rank over F2, exclude zero-active-input nonroot subtrees, depth=1+tree height, peakWidth=max nonroot cut rank or 0 if no links. Use exact integer arithmetic. The scorer accepts all valid optimal witnesses, not only the canonical key. Review explanation quality separately, including negative examples. Public size-based split: n<=5 train, n=6 dev, n=7 test; no blind evaluation claim.
