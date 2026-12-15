@@ -326,6 +326,36 @@ class FrozenRecurrenceWrapper:
         logits = self.apply_lm_head_candidates(normed_last, cand_ids)  # [B, C]
         return logits[0].detach().cpu().float(), n_coda
 
+    @torch.no_grad()
+    def run_coda_batched(
+        self,
+        h_list: Sequence[torch.Tensor],
+        ctx: PrefillContext,
+        window_end: int,
+        cand_ids: torch.Tensor | None = None,
+    ) -> tuple[torch.Tensor, int]:
+        """Run suffix layers ONCE on a batch of M post-window states [M, S, d] for the same prompt."""
+        cur = torch.cat(list(h_list), dim=0)  # [M, S, d]
+        M = cur.shape[0]
+        # Expand position_ids if needed (causal mask & RoPE broadcast across batch dim M)
+        pos_ids = ctx.position_ids.expand(M, -1) if ctx.position_ids.shape[0] == 1 else ctx.position_ids
+        pos_emb = ctx.position_embeddings
+        b_ctx = PrefillContext(
+            input_ids=ctx.input_ids,
+            position_ids=pos_ids,
+            cache_position=ctx.cache_position,
+            causal_mask_mapping=ctx.causal_mask_mapping,
+            position_embeddings=pos_emb,
+            embed_hidden=ctx.embed_hidden,
+        )
+        n_coda = 0
+        for idx in range(window_end + 1, self.n_layers):
+            cur = self._call_layer(idx, cur, b_ctx, past_key_values=None, use_cache=False)
+            n_coda += 1
+        normed_last = self.core.norm(cur[:, -1, :])  # [M, d]
+        logits = self.apply_lm_head_candidates(normed_last, cand_ids)  # [M, C]
+        return logits.detach().cpu().float(), n_coda
+
     @staticmethod
     def _logits_stats(logits_1d: torch.Tensor) -> tuple[int, float, float]:
         probs = torch.softmax(logits_1d.double(), dim=-1)

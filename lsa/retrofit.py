@@ -469,11 +469,11 @@ def recurrent_extension_registry() -> tuple[InstanceExtraction, ...]:
             {
                 "S": Cell("{stream, per_iteration_kv_O(T*L)}", _v(fern_src, "src/baselines.py:SandwichCausalRoPELayer(sandwich_mode='huginn')", fern_base_sha)),
                 "Phi": Cell("tied CausalQKNormRoPELayer core with post-residual sandwich RMSNorm", _v(fern_src, "src/baselines.py:37-85", fern_base_sha)),
-                "w": Cell("prelude . core^T . coda (O(T*L) KV growth across iterations)", _v(fern_src, "src/baselines.py:1-10", fern_base_sha)),
-                "input": Cell("FILL: confirm prelude injection weight in HuginnRecurrentLM class", _f("inspect remaining lines of src/baselines.py if needed")),
+                "w": Cell("prelude . core^T . coda (O(T*n_core*L) KV growth across iterations)", _v(fern_src, "src/baselines.py:HuginnStyleLoopedLM", fern_base_sha)),
+                "input": Cell("adapter(cat(RMSNorm(h), RMSNorm(x0))) injecting static prelude x0 at every core step", _v(fern_src, "src/baselines.py:HuginnStyleLoopedLM._step_core", fern_base_sha)),
                 "g": Cell("FILL: training truncation schedule per experiment script", _f("configured per run in experiments/")),
-                "sigma": Cell("final coda LM head CE", _v(fern_src, "src/baselines.py", fern_base_sha)),
-                "pi": Cell("per-step KV cache O(T*L)", _v(fern_src, "src/baselines.py:1", fern_base_sha)),
+                "sigma": Cell("final coda LM head CE", _v(fern_src, "src/baselines.py:HuginnStyleLoopedLM._run_coda", fern_base_sha)),
+                "pi": Cell("HuginnCache: conv + prelude + per-step rec[T][n_core] O(T*n_core*L) + coda", _v(fern_src, "src/baselines.py:HuginnCache", fern_base_sha)),
                 "rho": Cell("post-residual sandwich norm: x <- post_attn_norm(x + attn_out); x <- post_ff_norm(x + mlp(norm_ff(x)))", _v(fern_src, "src/baselines.py:78-80", fern_base_sha)),
             },
         )
@@ -490,6 +490,39 @@ def recurrent_extension_registry() -> tuple[InstanceExtraction, ...]:
                 "sigma": Cell("final coda LM head CE", _v(fern_src, "src/baselines.py", fern_base_sha)),
                 "pi": Cell("FILL: KV policy per Ouro baseline config", _f("verify KV sharing across T in src/baselines.py")),
                 "rho": Cell("branch sandwich norm: x <- x + post_attn_norm(attn_out); x <- x + post_ff_norm(mlp(norm_ff(x)))", _v(fern_src, "src/baselines.py:82-84", fern_base_sha)),
+            },
+        )
+    )
+    basil_tsd_src = "hf://Rhine-AI/basil-1b-tsd@d7b35d413d3fcb9c174b7e52e7dcd61f161af283"
+    rows.append(
+        InstanceExtraction(
+            "Basil-1B-TSD (Rhine-AI DuoDiT Loophole TSD)",
+            {
+                "S": Cell("{hidden, prelude_anchor, block_kv_cache, noise_cond}", _v(basil_tsd_src, "config.json:dim=2048,block_size=32,loop_input_injection=prelude", "config.json:d7b35d41")),
+                "Phi": Cell("14 DiT layers: 2 prelude (0..1), 5 tied core (2..6), 7 coda (7..13); adaLN + centered LayerNorm + GELU(tanh)", _v(basil_tsd_src, "config.json:n_layers=14,loop_layers=[2..6]", "config.json:d7b35d41")),
+                "w": Cell("P0.P1.(C2.C3.C4.C5.C6)^K.D7..D13 (train K<=4, inference default K=4)", _v(basil_tsd_src, "config.json:loop_train_max_loops=4,loop_inference_loops=4", "config.json:d7b35d41")),
+                "input": Cell("prelude injection into loop state; loop_state_init=noise", _v(basil_tsd_src, "config.json:loop_input_injection=prelude,loop_state_init=noise", "config.json:d7b35d41")),
+                "g": Cell("FILL: training truncation mask not released in checkpoint config", _f("checkpoint config omits training autograd truncation mask")),
+                "sigma": Cell("block-diffusion denoising loss (TSD variant)", _v(basil_tsd_src, "config.json:model_type=basil_duodit,name=basil-1b-tsd", "config.json:d7b35d41")),
+                "pi": Cell("blockwise X0KVCache across 32-token blocks", _v(basil_tsd_src, "config.json:block_size=32,align_prompt_to_block=true", "config.json:d7b35d41")),
+                "rho": Cell("adaLN-gated residual updates + centered LayerNorm", _v(basil_tsd_src, "config.json:adaLN=true", "config.json:d7b35d41")),
+            },
+        )
+    )
+    trm_foundry_src = "local://E:/trm-foundry-01/checkpoints/foundry_5m_pc_C4_error_repair/step_000250.pt"
+    trm_foundry_sha = "00bc798bd0c5695dd1fa55b04374de5ed909d2a9d9f844982caa242743966223"
+    rows.append(
+        InstanceExtraction(
+            "Foundry-5M Faithful-TRM (local error-repair checkpoint)",
+            {
+                "S": Cell("{y_answer, z_latent, halting_logit} (d_model=448, vocab=64, max_seq=128)", _v(trm_foundry_src, "model_spec:arch_family=faithful_trm,d_model=448,use_halting_head=True", trm_foundry_sha)),
+                "Phi": Cell("2-layer 8-head Transformer core (ffn_dim=1240, split_answer_net=False)", _v(trm_foundry_src, "model_spec:n_layers=2,n_heads=8,ffn_dim=1240", trm_foundry_sha)),
+                "w": Cell("((core^n_inner . answer_update)^t_cycles)^supervision_steps with n_inner=2, t_cycles=1, supervision_steps=4", _v(trm_foundry_src, "model_spec:n_inner=2,t_cycles=1,supervision_steps=4", trm_foundry_sha)),
+                "input": Cell("direct feedback_mode into tied TRM core", _v(trm_foundry_src, "model_spec:feedback_mode=direct", trm_foundry_sha)),
+                "g": Cell("full_bptt across grad_cycles=1 (recipe R14_full_bptt)", _v(trm_foundry_src, "recipe:grad_schedule=full_bptt,grad_cycles=1", trm_foundry_sha)),
+                "sigma": Cell("uniform deep supervision across 4 steps + halting loss (weight 0.2)", _v(trm_foundry_src, "recipe:deep_supervision_mode=uniform,halting_loss_weight=0.2", trm_foundry_sha)),
+                "pi": Cell("FILL: confirm carry detach across supervision segments in training code", _f("checkpoint metadata records recipe only, not source file")),
+                "rho": Cell("FILL: confirm norm placement inside faithful_trm block source", _f("checkpoint metadata records dimensions only")),
             },
         )
     )

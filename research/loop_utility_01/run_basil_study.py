@@ -64,34 +64,46 @@ def _import_basil():
 
 
 @torch.no_grad()
-def prepare_basil_prompt(inf, X0KVCache, prompt: str, seed: int, device: str) -> dict[str, Any]:
-    torch.manual_seed(seed)
-    torch.cuda.manual_seed_all(seed)
+def prepare_basil_prompt(inf, prompt: str, seed: int, device: str) -> dict[str, Any]:
     prompt_ids = inf.build_prompt(prompt, reserve=inf.block_size, think=False)
     p_len = len(prompt_ids)
     assert p_len % inf.block_size == 0, f"unaligned prompt length {p_len}"
     x0 = torch.tensor([prompt_ids], dtype=torch.long, device=device)
-    cache = X0KVCache()
-    inf.extend_x0_cache(x0, p_len, cache)
     block_idx = p_len // inf.block_size
     g_xt = torch.Generator(device="cpu").manual_seed(seed + 424242)
-    xt = torch.randint(2, inf.vocab_size, (1, inf.block_size), generator=g_xt).to(device)
+    xt = torch.randint(0, inf.vocab_size, (1, inf.block_size), generator=g_xt).to(device)
     alpha_t = inf.noise.alpha_t(torch.tensor([[1.0]], device=device))
     return {
+        "x0": x0,
         "prompt_len": p_len,
         "block_idx": block_idx,
-        "past_kvs": cache.past(),
         "xt": xt,
         "alpha_t": alpha_t,
-        "noise_seed": seed + 999111,
+        "prompt_noise_seed": seed + 777111,
+        "block_noise_seed": seed + 999111,
     }
 
 
 @torch.no_grad()
-def run_basil_at_k(inf, prepared: dict[str, Any], cand_ids: torch.Tensor, n_loops: int) -> dict[str, Any]:
-    """Run Basil-1B at native loop count `n_loops`, capturing per-loop boundary states and logits."""
+def run_basil_at_k(inf, X0KVCache, prepared: dict[str, Any], cand_ids: torch.Tensor, n_loops: int) -> dict[str, Any]:
+    """Run Basil-1B natively at loop count `n_loops` with exact schedule-aligned X0KVCache."""
     t0 = time.perf_counter()
     backbone = inf.model.backbone
+    prev_loops = backbone.inference_loops
+    backbone.inference_loops = int(n_loops)
+
+    # 1. Prefill clean prompt prefix at the SAME loop count n_loops so X0KVCache slots
+    #    (2 prelude + 5*n_loops core + 7 coda) align 1-to-1 with the noisy block schedule.
+    torch.manual_seed(prepared["prompt_noise_seed"])
+    torch.cuda.manual_seed_all(prepared["prompt_noise_seed"])
+    cache = X0KVCache()
+    inf.extend_x0_cache(prepared["x0"], prepared["prompt_len"], cache)
+    past_kvs = cache.past()
+    expected_steps = 2 + len(backbone.loop_layers) * n_loops + (len(backbone.layers) - 2 - len(backbone.loop_layers))
+    assert past_kvs is not None and len(past_kvs) == expected_steps, (
+        f"KV slot mismatch: {len(past_kvs) if past_kvs else 0} != {expected_steps}"
+    )
+
     last_core_idx = str(backbone.loop_layers[-1])
     core_states: list[torch.Tensor] = []
 
@@ -106,9 +118,9 @@ def run_basil_at_k(inf, prepared: dict[str, Any], cand_ids: torch.Tensor, n_loop
     positions = torch.arange(lo, lo + length, device=inf.device).unsqueeze(0)
     sigma = -torch.log(prepared["alpha_t"].clamp(min=1e-12)).reshape(())
 
-    # Identical deterministic s_0 noise across all K!
-    torch.manual_seed(prepared["noise_seed"])
-    torch.cuda.manual_seed_all(prepared["noise_seed"])
+    # 2. Identical deterministic s_0 noise across all K on the noisy answer block
+    torch.manual_seed(prepared["block_noise_seed"])
+    torch.cuda.manual_seed_all(prepared["block_noise_seed"])
 
     handle = backbone.layers[last_core_idx].register_forward_hook(hook)
     try:
@@ -121,7 +133,7 @@ def run_basil_at_k(inf, prepared: dict[str, Any], cand_ids: torch.Tensor, n_loop
                 cond,
                 attn_mask=None,
                 cond_index=None,
-                past_kvs=prepared["past_kvs"],
+                past_kvs=past_kvs,
                 collect_kvs=False,
                 return_latent=False,
                 n_loops=n_loops,
@@ -130,6 +142,7 @@ def run_basil_at_k(inf, prepared: dict[str, Any], cand_ids: torch.Tensor, n_loop
             cand_logits = logits_full[0, 0, :].index_select(0, cand_ids).detach().cpu().float()
     finally:
         handle.remove()
+        backbone.inference_loops = prev_loops
 
     assert len(core_states) == n_loops, f"Expected {n_loops} core states, got {len(core_states)}"
     wall_ms = (time.perf_counter() - t0) * 1000.0
@@ -138,15 +151,13 @@ def run_basil_at_k(inf, prepared: dict[str, Any], cand_ids: torch.Tensor, n_loop
     pred_idx = int(top2.indices[0].item())
     margin = float((top2.values[0] - top2.values[1]).item())
     entropy = float((-(probs * probs.clamp_min(1e-12).log())).sum().item())
-    # P2 + C5^K + D7 = 2 + 5*K + 7 = 9 + 5*K logical layer visits
-    total_layers = 2 + len(backbone.loop_layers) * n_loops + (len(backbone.layers) - 2 - len(backbone.loop_layers))
     return {
         "cand_logits": cand_logits,
         "pred_idx": pred_idx,
         "margin": margin,
         "entropy": entropy,
         "core_states": core_states,
-        "total_layer_visits": total_layers,
+        "total_layer_visits": expected_steps,
         "wall_ms": wall_ms,
     }
 
@@ -227,7 +238,10 @@ def main() -> None:
     model = BasilModel(cfg)
     sd = load_file(str(snap / "model.safetensors"))
     model.load_state_dict(sd, strict=True)
-    model.to(device=device, dtype=torch.bfloat16).eval().requires_grad_(False)
+    model.to(device=device, dtype=torch.bfloat16)
+    if hasattr(model.backbone, "rotary_emb") and hasattr(model.backbone.rotary_emb, "inv_freq"):
+        model.backbone.rotary_emb.inv_freq.data = model.backbone.rotary_emb.inv_freq.data.float()
+    model.eval().requires_grad_(False)
     inf = BasilInference(model, tokenizer, device=device)
     load_s = time.perf_counter() - t_load0
 
@@ -240,13 +254,24 @@ def main() -> None:
     man = suite_manifest(items)
     loop_ks = [1, 2, 3, 4, 6, 8]
 
-    # Double-replay determinism check at K=4
-    prep0 = prepare_basil_prompt(inf, X0KVCache, items[0].prompt, seed=20261215, device=device)
-    r_chk1 = run_basil_at_k(inf, prep0, cand_ids, n_loops=4)
-    r_chk2 = run_basil_at_k(inf, prep0, cand_ids, n_loops=4)
+    # Native K=4 parity + double-replay determinism check
+    prep0 = prepare_basil_prompt(inf, items[0].prompt, seed=20261215, device=device)
+    r_chk1 = run_basil_at_k(inf, X0KVCache, prep0, cand_ids, n_loops=4)
+    r_chk2 = run_basil_at_k(inf, X0KVCache, prep0, cand_ids, n_loops=4)
     replay_diff = float((r_chk1["cand_logits"] - r_chk2["cand_logits"]).abs().max().item())
     assert replay_diff == 0.0, f"Basil replay not deterministic: {replay_diff}"
-    del prep0
+    # Parity against BasilInference.block_hidden directly at native K=4
+    torch.manual_seed(prep0["prompt_noise_seed"])
+    torch.cuda.manual_seed_all(prep0["prompt_noise_seed"])
+    ref_cache = X0KVCache()
+    inf.extend_x0_cache(prep0["x0"], prep0["prompt_len"], ref_cache)
+    torch.manual_seed(prep0["block_noise_seed"])
+    torch.cuda.manual_seed_all(prep0["block_noise_seed"])
+    ref_out = inf.block_hidden(prep0["xt"], prep0["block_idx"], prep0["alpha_t"], ref_cache)
+    ref_cand = inf.logits(ref_out[:, 0:1, :]).float()[0, 0, :].index_select(0, cand_ids).detach().cpu().float()
+    native_k4_diff = float((r_chk1["cand_logits"] - ref_cand).abs().max().item())
+    assert native_k4_diff <= 1e-4, f"Basil native K=4 parity mismatch: {native_k4_diff}"
+    del prep0, ref_cache
     torch.cuda.empty_cache()
 
     t0 = time.perf_counter()
@@ -254,8 +279,8 @@ def main() -> None:
     for i, it in enumerate(items):
         # Format concisely for Basil's direct-answer no-think block
         basil_prompt = f"Respond with only a single uppercase letter (A, B, C, or D).\n{it.prompt}"
-        prep = prepare_basil_prompt(inf, X0KVCache, basil_prompt, seed=20261215 + i, device=device)
-        out_by_k = {k: run_basil_at_k(inf, prep, cand_ids, n_loops=k) for k in loop_ks}
+        prep = prepare_basil_prompt(inf, basil_prompt, seed=20261215 + i, device=device)
+        out_by_k = {k: run_basil_at_k(inf, X0KVCache, prep, cand_ids, n_loops=k) for k in loop_ks}
         del prep
 
         r1 = out_by_k[1]
@@ -336,6 +361,7 @@ def main() -> None:
         "train_max_loops": cfg.loop_train_max_loops,
         "default_inference_loops": cfg.loop_inference_loops,
         "replay_k4_max_abs_diff": replay_diff,
+        "native_k4_parity_max_abs_diff": native_k4_diff,
         "suite_manifest": man,
         "gpu_preflight_before": smi_before,
         "gpu_after": query_nvidia_smi(),

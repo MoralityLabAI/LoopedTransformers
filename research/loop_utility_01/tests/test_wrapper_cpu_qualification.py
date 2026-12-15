@@ -151,3 +151,20 @@ def test_int8_wo_quantization_wrapper_parity_on_cpu():
     q_logits = wrapper.run_arm(input_ids, RetrofitSpec(2, 3, 1, "window", "baseline"), cand_ids).cand_logits
     # Quantization error vs FP32 reference is small and finite
     assert float((q_logits - ref_logits).abs().max()) < 0.25
+
+
+def test_batched_coda_matches_single_coda_exactly_on_cpu():
+    model = _tiny_qwen3_cpu(seed=73)
+    wrapper = FrozenRecurrenceWrapper(model)
+    input_ids = torch.tensor([[1, 6, 11, 16, 21]], dtype=torch.long)
+    cand_ids = torch.tensor([2, 3, 4, 5], dtype=torch.long)
+    ctx = wrapper.prepare_prefill(input_ids)
+    h1, n_pre = wrapper.run_prelude(ctx, window_start=2)
+    assert n_pre == 2
+    h2 = h1 + 0.05 * torch.randn_like(h1)
+    s1, n1 = wrapper.run_coda(h1, ctx, 3, cand_ids)
+    s2, n2 = wrapper.run_coda(h2, ctx, 3, cand_ids)
+    batched, visits = wrapper.run_coda_batched([h1, h2], ctx, 3, cand_ids)
+    assert visits == n1 == n2 == 2
+    assert float((batched[0] - s1).abs().max()) <= 1e-5
+    assert float((batched[1] - s2).abs().max()) <= 1e-5

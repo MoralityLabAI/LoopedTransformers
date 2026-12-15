@@ -23,24 +23,40 @@ from research.loop_utility_01.run_prediction_tournament import (
 )
 
 
-def analyze_basil_file(jsonl_path: Path, target_arm: str = "native_k4", out_dir: Path | None = None) -> dict[str, Any]:
+def analyze_basil_file(
+    jsonl_path: Path,
+    target_arm: str = "native_k4",
+    out_dir: Path | None = None,
+    baseline_arm: str = "native_k1",
+) -> dict[str, Any]:
     rows = [json.loads(line) for line in jsonl_path.read_text(encoding="utf-8").splitlines() if line.strip()]
     n = len(rows)
-    base_correct = np.array([int(r["base_correct"]) for r in rows], dtype=np.int64)
-    u_signed = np.array([int(r["arms"][target_arm]["signed_u_vs_k1"]) for r in rows], dtype=np.int64)
+    if baseline_arm == "native_k1":
+        base_correct = np.array([int(r["base_correct"]) for r in rows], dtype=np.int64)
+        u_signed = np.array([int(r["arms"][target_arm]["signed_u_vs_k1"]) for r in rows], dtype=np.int64)
+        conf_key = "confidence_k1"
+        base_layers = int(rows[0]["base_layer_visits"])
+    elif baseline_arm == "native_k4":
+        base_correct = np.array([int(r["base_k4_correct"]) for r in rows], dtype=np.int64)
+        u_signed = np.array([int(r["arms"][target_arm]["signed_u_vs_k4"]) for r in rows], dtype=np.int64)
+        conf_key = "confidence_k4"
+        base_layers = int(rows[0]["arms"]["native_k4"]["total_layer_visits"])
+    else:
+        raise ValueError(f"Unsupported baseline_arm: {baseline_arm}")
     y_pos = (u_signed == 1).astype(np.int64)
     y_neg = (u_signed == -1).astype(np.int64)
     groups = np.array([r["root_id"] for r in rows])
     fams = np.array([r["family"] for r in rows])
 
     # Feature matrices:
-    # 1. K=1 confidence (pre-incremental relative to K=1 -> K=4)
-    c1_keys = sorted(rows[0]["features"]["confidence_k1"].keys())
-    X_conf_k1 = np.array([[float(r["features"]["confidence_k1"][k]) for k in c1_keys] for r in rows], dtype=np.float64)
+    # 1. Baseline confidence (pre-incremental relative to baseline_arm -> target_arm)
+    c1_keys = sorted(rows[0]["features"][conf_key].keys())
+    X_conf_base = np.array([[float(r["features"][conf_key][k]) for k in c1_keys] for r in rows], dtype=np.float64)
 
-    # 2. K=2 trajectory + confidence (mid-rollout Z_mid at K=2 predicting K=4 utility)
-    t2_keys = sorted(rows[0]["features"]["trajectory_by_k"]["native_k2"].keys())
-    X_traj_k2 = np.array([[float(r["features"]["trajectory_by_k"]["native_k2"][k]) for k in t2_keys] for r in rows], dtype=np.float64)
+    # 2. Mid-rollout trajectory + confidence (K=2 when baseline=K=1; K=4 trajectory when baseline=K=4)
+    mid_arm = "native_k2" if baseline_arm == "native_k1" else "native_k4"
+    t_mid_keys = sorted(rows[0]["features"]["trajectory_by_k"][mid_arm].keys())
+    X_traj_mid = np.array([[float(r["features"]["trajectory_by_k"][mid_arm][k]) for k in t_mid_keys] for r in rows], dtype=np.float64)
 
     # 3. Target-arm full trajectory + spectral/Transcendgram descriptors (Z_post)
     tk_keys = sorted(rows[0]["features"]["trajectory_by_k"][target_arm].keys())
@@ -51,15 +67,15 @@ def analyze_basil_file(jsonl_path: Path, target_arm: str = "native_k4", out_dir:
     uniq_fams = sorted(set(fams.tolist()))
     lofo_splits = [(np.where(fams != f)[0], np.where(fams == f)[0]) for f in uniq_fams]
 
-    base_layers = int(rows[0]["base_layer_visits"])  # 14 layers at K=1 (P2 + C5*1 + D7)
     target_layers = int(rows[0]["arms"][target_arm]["total_layer_visits"])
-    loop_extra = target_layers - base_layers
+    loop_extra = max(0, target_layers - base_layers)
     coda_layers = 7  # D7 coda in Basil-1B
+    mid_obs_layers = 5 if baseline_arm == "native_k1" else 0
 
     feature_sets = {
-        "k1_confidence": (X_conf_k1, "Z_pre_with_k1_coda", 0, False),
-        "k2_mid_trajectory": (np.hstack([X_conf_k1, X_traj_k2]), "Z_mid_k2", 5, False),
-        "target_post_trajectory_spectral": (np.hstack([X_conf_k1, X_traj_k]), "Z_post_spectral", loop_extra, True),
+        "base_confidence": (X_conf_base, f"Z_pre_with_{baseline_arm}_coda", 0, False),
+        f"{mid_arm}_trajectory": (np.hstack([X_conf_base, X_traj_mid]), f"Z_mid_{mid_arm}", mid_obs_layers, False),
+        "target_post_trajectory_spectral": (np.hstack([X_conf_base, X_traj_k]), "Z_post_spectral", loop_extra, True),
     }
 
     cv_out: dict[str, Any] = {}
@@ -126,6 +142,7 @@ def analyze_basil_file(jsonl_path: Path, target_arm: str = "native_k4", out_dir:
 
     report = {
         "source_jsonl": jsonl_path.name,
+        "baseline_arm": baseline_arm,
         "target_arm": target_arm,
         "n_cases": n,
         "root_grouped_cv8": cv_out,
@@ -134,7 +151,8 @@ def analyze_basil_file(jsonl_path: Path, target_arm: str = "native_k4", out_dir:
         "adaptive_stopping_k1_to_k4": adaptive_stopping,
     }
     if out_dir is not None:
-        out_path = out_dir / f"tournament_{jsonl_path.stem}_{target_arm}.json"
+        suffix = "" if baseline_arm == "native_k1" else f"_vs_{baseline_arm}"
+        out_path = out_dir / f"tournament_{jsonl_path.stem}_{target_arm}{suffix}.json"
         out_path.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     return report
 
@@ -143,9 +161,10 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cases-jsonl", type=Path, required=True)
     parser.add_argument("--target-arm", type=str, default="native_k4")
+    parser.add_argument("--baseline-arm", type=str, default="native_k1", choices=["native_k1", "native_k4"])
     parser.add_argument("--out-dir", type=Path, default=Path(__file__).resolve().parent / "receipts")
     args = parser.parse_args()
-    rep = analyze_basil_file(args.cases_jsonl, args.target_arm, args.out_dir)
+    rep = analyze_basil_file(args.cases_jsonl, args.target_arm, args.out_dir, args.baseline_arm)
     print(json.dumps(rep, indent=2, sort_keys=True))
 
 

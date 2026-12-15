@@ -141,10 +141,12 @@ def test_finite_bellman_mdp_beats_static_policies():
 def test_recurrent_extension_registry_marks_fill_honestly():
     reg = recurrent_extension_registry()
     names = {r.name for r in reg}
-    assert any("Basil-1B" in n for n in names)
+    assert any("Basil-1B (" in n for n in names)
+    assert any("Basil-1B-TSD" in n for n in names)
     assert any("FERN-125M" in n for n in names)
     assert any("Huginn-125M" in n for n in names)
     assert any("Ouro-125M" in n for n in names)
+    assert any("Foundry-5M Faithful-TRM" in n for n in names)
     for row in reg:
         assert set(row.cells) == {"S", "Phi", "w", "input", "g", "sigma", "pi", "rho"}
         # Every cell is explicitly VERIFIED or FILL
