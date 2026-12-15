@@ -1,5 +1,7 @@
 # LOOP-UTILITY-01: Resolving the Training-Free Recurrence Lottery
 
+> **Publication scope amendment (2026-12-15):** [PUBLICATION_SCOPE.md](PUBLICATION_SCOPE.md) supersedes broader mathematical, empirical and verifier-economic interpretations in this historical document. Original receipts are preserved.
+
 **Consolidated Technical Report (Phases A–H)**  
 **Repository:** `MoralityLabAI/LoopedTransformers` | **Branch:** `research/loop-utility-01` | **Draft PR:** `#502`  
 **Starting Commit:** `21eec8939c21b5acdf2a6973e62b246822667e1a`  
