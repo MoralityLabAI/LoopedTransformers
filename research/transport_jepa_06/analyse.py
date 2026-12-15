@@ -46,13 +46,16 @@ def rate(mask):
     if isinstance(mask, dict):
         assert len(mask) == 6 and all(len(x) == 16 for x in mask.values())
         mask = "".join(mask.values())
-    assert len(mask) in (1024 // 8, 96)
+    # Hex digits for one 64-case task, the six-task macro or 512 mixer cases.
+    assert len(mask) in (16, 96, 128)
     return sum(x.bit_count() for x in bytes.fromhex(mask)) / (4 * len(mask))
 
 
 def score(row, key="native", panel="dev"):
     data = row[panel]
-    return rate(data[key] if isinstance(data, dict) else data)
+    mask = data[key] if isinstance(data, dict) else data
+    assert isinstance(mask, dict) or len(mask) == 128
+    return rate(mask)
 
 
 def time_pair(a, b, mid):
