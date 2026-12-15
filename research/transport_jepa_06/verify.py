@@ -67,6 +67,18 @@ def verify(folder, mixer_only=False):
         selected = result["selected"]
         total = len(data)
         config = json.loads(Path("transfer.json").read_text())
+        if not mixer_only:
+            partial = a.read(folder / "interrupted.jsonl.gz")
+            assert set(partial) == {
+                (729, "Cl2"),
+                (730, "Cl2"),
+                (731, "B1"),
+                (732, "C1"),
+            }
+            assert all(
+                doc["rows"][-1]["step"] in range(100, 600, 100)
+                for doc in partial.values()
+            )
         if mixer_only:
             config = []
         for group in [None, *config]:

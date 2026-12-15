@@ -43,6 +43,10 @@ def check(data, arms, seeds, width, steps):
 def transfer(data, chosen, group):
     width = group["width"]
     seeds = group["seeds"]
+    # Early wrap-up cut. Only the first eight complete 288 blocks were available.
+    if width == 288 and len(data) == 48:
+        assert seeds[:8] == list(range(721, 729))
+        seeds = seeds[:8]
     arms = ["A1", "B1", "C1", chosen]
     if width in (96, 288):
         arms.extend(["Cpre", "C2"])

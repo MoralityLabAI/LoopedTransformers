@@ -7,10 +7,13 @@ Start with [REPORT.md](REPORT.md), [mixer results](MIXER.md), [execution journal
 Run from `research/transport_jepa_06` in this checkout or the extracted bundle. Keep Python assertions enabled. The stdlib-only check uses Python 3.12.10. It replays analysis of all masks and contracts without installing PyTorch. It also checks both TJ05 replays against sibling TJ05 evidence. No model checkpoints are loaded.
 
 ```sh
+python bundle.py
 python verify.py
 python replays.py evidence
 python audit05.py evidence/tj05-1.json.gz
 ```
+
+The bundle checker normalizes text to LF and verifies SHA-256 against the included manifest. Use `python bundle.py --zip ../../TJ06.zip` to rebuild and recheck the portable ZIP. To check a distribution, keep its manifest unchanged.
 
 An original TJ05 JSON, if recovered, can be passed directly to audit05.py. Require `original_bytes` true to establish historical byte identity. An exit of zero alone means the published compact outcomes reproduced.
 
