@@ -1,0 +1,96 @@
+{
+  "evidence_class": "exact_synthetic_mathematical_witness; no_neural_claim",
+  "nonnormal_jordan3_witness": {
+    "by_k": {
+      "K=1": {
+        "euler_disp_from_base": 0.0,
+        "exact_nonnormal_formula": 0.0,
+        "naive_disp_from_base": 0.0,
+        "rk2_disp_from_base": 8.0,
+        "rk2_err_from_continuous_ode": 0.0,
+        "transcend_traj_width": 4.0
+      },
+      "K=2": {
+        "euler_disp_from_base": 4.0,
+        "exact_nonnormal_formula": 4.0,
+        "naive_disp_from_base": 16.492423,
+        "rk2_disp_from_base": 8.0,
+        "rk2_err_from_continuous_ode": 0.0,
+        "transcend_traj_width": 6.324555
+      },
+      "K=3": {
+        "euler_disp_from_base": 5.333333,
+        "exact_nonnormal_formula": 5.333333,
+        "naive_disp_from_base": 48.6621,
+        "rk2_disp_from_base": 8.0,
+        "rk2_err_from_continuous_ode": 0.0,
+        "transcend_traj_width": 5.722604
+      },
+      "K=4": {
+        "euler_disp_from_base": 6.0,
+        "exact_nonnormal_formula": 6.0,
+        "naive_disp_from_base": 96.747093,
+        "rk2_disp_from_base": 8.0,
+        "rk2_err_from_continuous_ode": 0.0,
+        "transcend_traj_width": 5.190787
+      },
+      "K=8": {
+        "euler_disp_from_base": 7.0,
+        "exact_nonnormal_formula": 7.0,
+        "naive_disp_from_base": 448.874147,
+        "rk2_disp_from_base": 8.0,
+        "rk2_err_from_continuous_ode": 0.0,
+        "transcend_traj_width": 3.915683
+      }
+    },
+    "finding": "Spectral radius rho(J)=0 is blind to quadratic non-normal amplification ((K-1)/(2K))*gamma^2; RK2 matches exp(J) exactly at K=1 (increasing displacement from trained U(z) to 0.5*gamma^2=8.0!).",
+    "henrici_nonnormality_J": 5.656854,
+    "matrix": "3x3 nilpotent Jordan shear (gamma=4)",
+    "spectral_radius_J": 0.0
+  },
+  "observable_subspace_blindness": {
+    "d_obs": 2,
+    "d_state": 6,
+    "dark_displacement_norm": 10.0,
+    "dark_readout_shift": 0.0,
+    "finding": "A 20x larger latent displacement in ker(O) produces zero logit change while a small displacement in range(O^T) shifts logits directly; unprojected norm/Fourier energy conflates dark and observable motion.",
+    "null_dimension": 4,
+    "observable_displacement_norm": 0.5,
+    "observable_readout_shift": 0.5
+  },
+  "short_trajectory_aliasing_limit": {
+    "by_k": {
+      "K=2": {
+        "non_dc_spectral_bins": 1,
+        "nyquist_resolves_multi_mode_oscillation": false,
+        "rfft_bins": 2,
+        "trajectory_points_T": 3
+      },
+      "K=3": {
+        "non_dc_spectral_bins": 2,
+        "nyquist_resolves_multi_mode_oscillation": true,
+        "rfft_bins": 3,
+        "trajectory_points_T": 4
+      },
+      "K=4": {
+        "non_dc_spectral_bins": 2,
+        "nyquist_resolves_multi_mode_oscillation": true,
+        "rfft_bins": 3,
+        "trajectory_points_T": 5
+      },
+      "K=6": {
+        "non_dc_spectral_bins": 3,
+        "nyquist_resolves_multi_mode_oscillation": true,
+        "rfft_bins": 4,
+        "trajectory_points_T": 7
+      },
+      "K=8": {
+        "non_dc_spectral_bins": 4,
+        "nyquist_resolves_multi_mode_oscillation": true,
+        "rfft_bins": 5,
+        "trajectory_points_T": 9
+      }
+    },
+    "finding": "At K=2 (T=3 points), centered DFT has only ONE non-DC frequency bin (trivially 100% energy, zero spectral shape information beyond scalar curvature!). Even at K=3,4 (T=4,5), there are only 2 non-DC bins (fundamental vs Nyquist), severely limiting Fourier resolution relative to measurement cost."
+  }
+}
