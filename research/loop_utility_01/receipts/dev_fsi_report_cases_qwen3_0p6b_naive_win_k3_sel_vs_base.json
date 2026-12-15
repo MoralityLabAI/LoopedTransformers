@@ -1,0 +1,70 @@
+{
+  "accuracy_intervals": {
+    "baseline": [
+      0.3479194641113281,
+      0.4807548522949219
+    ],
+    "candidate": [
+      0.3345603942871094,
+      0.4667015075683594
+    ],
+    "method": "outward_exact_Clopper_Pearson_iid_cases"
+  },
+  "alpha": 0.05,
+  "baseline_accuracy": 0.4131944444444444,
+  "baseline_correct": 119,
+  "baseline_only": 20,
+  "candidate_accuracy": 0.3993055555555556,
+  "candidate_correct": 115,
+  "candidate_only": 16,
+  "case_effect_exact": "-1/72",
+  "case_weighted_effect": -0.013888888888888888,
+  "cluster_bootstrap_interval": [
+    -0.059027777777777776,
+    0.027777777777777776
+  ],
+  "cluster_bootstrap_method": "approximate_equal_cluster_percentile_resampling",
+  "cluster_bootstrap_resamples": 1024,
+  "cluster_effect_exact": "-1/72",
+  "cluster_macro_effect": -0.013888888888888888,
+  "clusters_independent": true,
+  "discordant": 36,
+  "evaluation_mode": "sampled",
+  "exchangeable_pair_labels": true,
+  "experiment_id": "cases_qwen3_0p6b_naive_win_k3_sel_vs_base",
+  "familywise_alpha": 0.025,
+  "gate_reasons": [
+    "hypothesis_not_preregistered",
+    "readout_used_in_selection_or_unsealed",
+    "adjusted_test_not_significant",
+    "cluster_interval_crosses_effect_floor",
+    "nonasymptotic_effect_floor_bound_not_met"
+  ],
+  "hoeffding_one_sided_effect_bounds": [
+    -0.173942687442209,
+    0.14616490966443121
+  ],
+  "hypothesis_preregistered": false,
+  "input_filenames": [
+    "dev_fsi_cases_cases_qwen3_0p6b_naive_win_k3_sel_vs_base.jsonl",
+    "dev_fsi_reg_cases_qwen3_0p6b_naive_win_k3_sel_vs_base.json"
+  ],
+  "min_independent_clusters": 64,
+  "minimum_effect": 0.02,
+  "n_cases": 288,
+  "n_clusters": 288,
+  "outcomes_sha256": "d4481d6a0976b03d6ddbbaac301a9b94b90c59628a25de50f23f7150f89ac1eb",
+  "p_bonferroni": 1.0,
+  "p_exact_fraction": "10612337059/17179869184",
+  "p_unadjusted": 0.617719317029696,
+  "planned_comparisons": 2,
+  "registration_sha256": "a5df2a3e38d237cae53630a6d77b0bc1dc6a6d3f166605710fedd3eb1c848ef0",
+  "resample_seed": 20261215,
+  "schema_version": 1,
+  "scope_note": "Independent representative clusters and symmetric paired-label null are declared assumptions; clustered bootstrap has weak small-G coverage. Floors above zero require conservative Hoeffding lower bounds. Bonferroni covers the stated preplanned family only. Reuse requires an untouched sealed confirmation readout.",
+  "sealed_readout": false,
+  "target_population": "development_only_benign_3family_roots",
+  "test": "exact_McNemar_independent_pairs",
+  "ties": 252,
+  "verdict": "inconclusive"
+}
