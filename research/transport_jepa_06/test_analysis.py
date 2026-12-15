@@ -1,9 +1,21 @@
+import itertools
 import unittest
 
 import analyse as a
 
 
 class Arithmetic(unittest.TestCase):
+    def test_balance(self):
+        from interaction import ARMS, order
+
+        for start in (0, 4, 8):
+            block = [order(i) for i in range(start, start + 4)]
+            for slot in zip(*block, strict=True):
+                self.assertEqual(set(slot), set(ARMS))
+            self.assertEqual(
+                len({edge for row in block for edge in itertools.pairwise(row)}), 12
+            )
+
     def test_masks(self):
         mask = "55" * 8
         self.assertEqual(a.rate(mask), 0.5)

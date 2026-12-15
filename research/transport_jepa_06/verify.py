@@ -9,6 +9,7 @@ from tempfile import TemporaryDirectory
 
 import analyse as a
 from diagnostics import compute
+from interaction import STARTS, summary
 from replays import compare
 from replication import check, replication, transfer
 
@@ -86,6 +87,21 @@ def verify(folder, mixer_only=False):
                 folder / (key + ".csv")
             ).read_text()
             total += len(docs)
+        if not mixer_only:
+            for width in STARTS:
+                key = f"interaction-{width}"
+                path = folder / (key + ".jsonl.gz")
+                if not path.exists():
+                    print(f"Optional {key} absent")
+                    continue
+                docs = a.read(path)
+                obj, records = summary(docs, width)
+                assert obj == get(key + ".json")
+                a.export_csv(scratch / (key + ".csv"), records)
+                assert (scratch / (key + ".csv")).read_text() == (
+                    folder / (key + ".csv")
+                ).read_text()
+                total += len(docs)
     print(f"Validated {total} TJ06 fits and two complete TJ05 replays")
 
 

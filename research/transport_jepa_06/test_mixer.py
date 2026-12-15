@@ -1,3 +1,4 @@
+import copy
 import tempfile
 import unittest
 from pathlib import Path
@@ -39,12 +40,46 @@ def exercise(device):
             assert abs(row["rms"] / row["adam"] - 1) < 1e-5
 
 
+def split_dose(device):
+    m.configure(device)
+    torch.manual_seed(112)
+    base = m.p.Mixer().to(device)
+    other = copy.deepcopy(base)
+    matrices = m.old.matrix_weights(base)
+    joint = LAMuon(base, matrices, "C", 4.309)
+    split = LAMuon(other, m.old.matrix_weights(other), "C", 4.309, split=True)
+    for step in range(3):
+        for x, y in zip(base.parameters(), other.parameters(), strict=True):
+            x.grad = torch.randn_like(x) if step else torch.zeros_like(x)
+            y.grad = x.grad.clone()
+        aux = [torch.randn_like(w) if step else torch.zeros_like(w) for w in matrices]
+        u, _ = joint.step(record=True)
+        v, _ = split.step(split=aux, record=True)
+        for first, second in zip(u, v, strict=True):
+            torch.testing.assert_close(
+                first["rms"], second["rms"], atol=1e-8, rtol=2e-5
+            )
+            if not step:
+                assert first["rms"] == 0
+    assert not torch.equal(matrices[0], m.old.matrix_weights(other)[0])
+
+
 class Checks(unittest.TestCase):
     def setUp(self):
         m.configure(CPU)
 
     def test_adaptive(self):
         exercise(CPU)
+
+    def test_split_dose(self):
+        split_dose(CPU)
+
+    @unittest.skipUnless(
+        torch.cuda.is_available() and "3050" in torch.cuda.get_device_name(),
+        "requires authorized RTX 3050",
+    )
+    def test_cuda_split(self):
+        split_dose(torch.device("cuda"))
 
     @unittest.skipUnless(
         torch.cuda.is_available() and "3050" in torch.cuda.get_device_name(),
