@@ -1,5 +1,7 @@
 # Independent Mathematical Audit of LSA-02U (Phase A)
 
+> **Publication scope amendment (2026-12-15):** [PUBLICATION_SCOPE.md](PUBLICATION_SCOPE.md) supersedes broader mathematical, empirical and verifier-economic interpretations in this historical document. Original receipts are preserved.
+
 **Target audited:** [`docs/lsa_training_free_utility_v0.md`](../../docs/lsa_training_free_utility_v0.md) at starting commit `21eec8939c21b5acdf2a6973e62b246822667e1a`.  
 **Lean 4 formalization:** [`research/loop_utility_01/lean/LoopUtility01.lean`](lean/LoopUtility01.lean) (Lean 4.36.0, 24 theorems, `LEAN_EXIT=0`, zero `sorry`, zero custom axioms; see [`lean_compile_receipt.txt`](lean/lean_compile_receipt.txt)).  
 **Extended exact witness:** [`research/loop_utility_01/exact_witness_extended.py`](exact_witness_extended.py) (exact `fractions.Fraction` replay + multi-action / Blackwell / TV / Bellman checks; see [`exact_witness_extended_receipt.json`](exact_witness_extended_receipt.json)).
