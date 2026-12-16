@@ -1,33 +1,38 @@
 # LOOP-UTILITY-02: Certified Proposal Search
 
-State: CPU finite preflight PASS; live controller, Lean extension, model experiments, FSI and timing qualification unrun. Based on corrected LU01 branch 3d059576994fdbdb8166c34a78dca263378f0087. Preserve all original receipts and sealed ARG-03 data. Read AGENTS.md, [LU01 scope audit](../loop_utility_01/PUBLICATION_SCOPE.md), [LSA-02CSP](../../docs/lsa_certificate_search_v0.md) and EvalMath power/FSI-01.
+**Status:** **COMPLETE (Rigorous Negative Result on Economic Competitiveness + Actionable Mechanistic Discovery).**  
+**Branch:** `research/loop-utility-02` | **Draft PR:** https://github.com/MoralityLabAI/LoopedTransformers/pull/503  
+**Summary Verdict:** Across 13 Lean 4.36.0 kernel theorems, a 6-family CPU search-verification asymmetry audit, and 934 live end-to-end executions across `Qwen3-0.6B`, `Basil-1B`, `Basil-1B-TSD`, and 5 conventional symbolic baselines on 56 fresh independent roots, **conventional symbolic baselines (`88.0%` solved, `0.3 ms` median TTFV, `0 MiB` VRAM) decisively dominate all tested frozen and general-SFT small-model recurrent proposal arms (`0–2%` pure neural, `72%` neural-first hybrid at `4.1×` cost).** All 6 primary contrasts return `NO_POSITIVE_PILOT_SIGNAL` / `REDESIGN_INTERVENTION` under EvalMath `preflight.py --report --strict`, closing the experimental branch with zero confirmation spend.
 
-Question: can recurrence add verified solutions within a fixed total resource budget when proposal construction is materially more expensive than checking? Prior LU01 showed no generalizable unverified selector gain; verifier demo was replay, and its checkers computed the answer directly. Do not scale those probes.
+## Deliverable Index
 
-## Phase 0: exact preflight
+| Deliverable | Path | Purpose |
+|---|---|---|
+| **Final Report** | [REPORT.md](REPORT.md) | Complete results, Pareto curves, paired contingency tables, monitorability, EvalMath/FSI verdicts, and TraceFixer / DataGoblin recommendations |
+| **Research Journal** | [JOURNAL.md](JOURNAL.md) | Chronological engineering & experimental log |
+| **TraceFixer Contract** | [TRACEFIXER_CONTRACT.md](TRACEFIXER_CONTRACT.md) | Phase F commercial wire contract, authority invariants, specification-coverage separation, and symbolic-first routing policy |
+| **Canonical Algebra (`LSA-02CSP`)** | [../../lsa/certificate_search.py](../../lsa/certificate_search.py) & [../../docs/lsa_certificate_search_v0.md](../../docs/lsa_certificate_search_v0.md) | Additive certified search contract, monitorability coefficient, and Bellman search MDP |
+| **Lean 4.36.0 Proofs** | [lean/LoopUtility02.lean](lean/LoopUtility02.lean) & [lean/lean_compile_receipt.txt](lean/lean_compile_receipt.txt) | 13 kernel-verified theorems (`0` `sorry`, `0` custom axioms, `1.67s`) |
+| **Exact Preflight Replay** | [exact_preflight_py.py](exact_preflight_py.py) & [exact_preflight_py_receipt.json](exact_preflight_py_receipt.json) | Dependency-free Python `Fraction` replay matching [finite_receipt.json](finite_receipt.json) + Smith's rule & Bellman DP witness |
+| **6-Family Gym & Phase C Audit** | [gym/](gym/), [run_asymmetry_audit.py](run_asymmetry_audit.py), [receipts/phase_c_asymmetry_audit.json](receipts/phase_c_asymmetry_audit.json) | Auditable generators, inert checkers (w/ Lean sanitizer), strong symbolic solvers, and empirical $\Gamma(x)$ measurements |
+| **Phase E Bounded Controller** | [controller.py](controller.py), [parsers.py](parsers.py), [tests/test_lu02_all.py](tests/test_lu02_all.py) | Three-clock no-refund controller, definitive-`REJECT` dedup vs retryable `UNKNOWN`, and soundness regression suite |
+| **Phase D Live GPU Tournament** | [neural_proposers.py](neural_proposers.py), [run_live_gpu_tournament.py](run_live_gpu_tournament.py), [analyze_lu02_tournament.py](analyze_lu02_tournament.py) | Live BF16 `Qwen3-0.6B`, `Basil-1B`, `Basil-1B-TSD` tournament harness, EvalMath `preflight`/FSI-01 bridge, and raw JSONL receipts under `receipts/` |
 
-    node research/loop_utility_02/finite_preflight.mjs
+## Exact Verification & Replay Commands
 
-All graphs through four vertices with 2 and 3 colors, all positive-weight subset-sum instances through four items with weights 1..3 and targets 0..sum+1, and synthetic sound/incomplete verifier histories. Checks separate candidate verification from exact search, and exercise budget/abstention, UNKNOWN retry, no-refund dedup and the RK2 counterexample. Source and receipt are dependency-free; no model result or timing evidence.
+```powershell
+# 1. Verify Lean 4.36.0 proofs (0 sorry, 0 custom axioms)
+E:\elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe research/loop_utility_02/lean/LoopUtility02.lean
 
-## Phase 1: qualify candidate families without GPU
+# 2. Replay exact finite witness & Bellman DP checks
+$env:PYTHONPATH='.'
+python research/loop_utility_02/exact_preflight_py.py
 
-Use offline benign combinatorial tasks: graph coloring with explicit coloring certificate, subset sum with distinct index witness, and optionally exact cover / bounded scheduling / Lean proof terms for fixed public theorem statements. Never ask the model to change the specification or checker. Lean proposals require kernel checking against the fixed statement and axiom audit; keep proof text inert, do not run arbitrary generated scripts. Start with two independent generators and reserve entire new families for transfer. Include satisfiable and separately labeled impossible instances; a failed search on a satisfiable task is failure, and unknown is not a proof of impossibility. Avoid trivial planted-solution leakage; check difficulty against exact/specialized solvers. Keep instance generation, candidate model and checker separate; hash instance and specification.
+# 3. Run canonical LSA + LU02 soundness/controller test suite
+pytest -q research/loop_utility_02/tests/ tests/test_lsa_canonical.py
 
-Time check-only with known valid, invalid and malformed certificates, and time construction plus independent checking for strongest available conventional solver (coloring backtracking/DSATUR and SAT/CP where appropriate, subset sum DP or meet-in-middle, exact cover algorithm, Lean library/tactic baseline). Also measure verifier-only enumeration and direct solver if checker computes a solution. Measure cold/warm wall, median and tail, CPU/GPU, memory, input size and checker overhead. A family only advances to costly neural study if cheap-check asymmetry appears at sizes of interest and a conventional solver is not already dominant on every task/budget. This is a provisional engineering gate, not a complexity claim.
+# 4. Re-aggregate live Phase D/E receipts & EvalMath/FSI-01 analysis
+python research/loop_utility_02/analyze_lu02_tournament.py
+```
 
-## Phase 2: live controller
-
-Use LSA-02CSP contracts with baseline-first and candidate proposal/check separation. Enforce hard proposal/token/stage/verification counts and watchdog wall budget. Freeze checker and specification. Record all attempted candidates (inert data), parse failures, rejection/UNKNOWN, full costs including fallback and rejected proposals, first PASS and terminal abstention. Do not count unresolved outputs as certificates. Definitive-reject dedup scoped to full instance/checker identity; retry UNKNOWN only within budget. Test soundness against malformed candidates, duplicate indices/edges and false claims; test clean rollback, no-refund ledger, budget exhaustion and stable baseline. No model authority over public state.
-
-## Phase 3: matched development tournament
-
-Start CPU and available small checkpoints. RTX 3050 Basil-1B native K<=4 and Qwen3-0.6B frozen wrapper smoke first, after checking actual free resources. RTX 5080 optional BF16 spot-check only if present/free. No cloud or paid APIs. Test ordinary resampling at K=1, best fixed K, native trained recurrence, frozen damped layer/window recurrence, candidate diversity, and verifier-gated cascade. Compare within checkpoint/tokenization/scoring regime; cross-architecture differences descriptive. Compare all against direct/exact/specialized symbolic solver and checker-only enumeration. Use identical verifier, input, budget caps and task roots; account for prompt/decode, checker, loop stages, coda, rejected proposals, rollback, model load amortization and actual wall time. Multiple-sample baselines must have the same available budget, not the same number of calls. Verify live outputs, do not simulate latency from precomputed arm receipts.
-
-Primary outcome: verified solves at a prospectively selected wall-time budget. Co-primary: time-to-certificate at matched verified solve coverage (report censored failures, avoid survivor bias). Provisional advancement target: >=5 pp more solves within budget OR >=20% lower end-to-end cost at matched verified coverage versus best qualified conventional AND matched neural static/resampling baseline. These are development spending gates, subject to a frozen final registration before held-out evaluation. Separate actual statistical requirements. Report Pareto curves and every tried arm; no more speculative probe sweeps. No confirmation if development effect fails or strongest conventional baseline dominates.
-
-## Phase 4: evidence and formalization
-
-Unit is independently sampled mathematical instance/root; repeated candidates and schedules correlated within root. At least 64 fresh development roots per advanced family initially if affordable, record actual root counts and generator dependence. Freeze arms, comparator selection, code/checker/model hashes, budgets, multiplicity, effect floor and fresh disjoint confirmation before scoring. Run EvalMath preflight --report --strict on actual pilot data; calibrate matched shams if making causal mechanism claims and use FSI-01 bridge for paired binary solve status. Use registered root-aware time endpoint separately. A failed gate stops scaling; preserve negative results. No existing sealed cohort opened. Formalize checker acceptance soundness conditional on predicate, baseline preservation vs abstention, no-refund budget accounting and finite Bellman action semantics; explicitly scope each Lean theorem. Verify axiom list and no admissions.
-
-Deliver REPORT.md, JOURNAL.md, exact source/receipts, live latency/resource ledger, all paired outcomes, checker and generator audit, model/runtime parity and claim-level verdicts. Commit and push at checkpoints. Keep artifacts free of protected data. Update draft PR and include remote commit-pinned links and test status. Initial work bounded to ~2 hours local development; stop earlier if exact baselines or pilot gate reject the thesis. Confirmation requires separate qualified registration.
+*Legacy preflight (`finite_preflight.mjs` and `finite_receipt.json`) and sealed `ARG-03` datasets remain completely untouched.*

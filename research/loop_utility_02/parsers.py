@@ -25,13 +25,19 @@ def parse_inert_certificate(family: str, raw_text: str) -> tuple[bool, Any, str]
     text = raw_text.strip()
 
     if family == "lean_proofs":
-        # Strip markdown fences or leading `:= by` if present; keep inert tactic lines only
+        # Strip markdown fences or leading `:= by` / standalone `by` if present; keep inert tactic lines only
         m = _CODE_FENCE_RE.search(text)
         body = m.group(1).strip() if m else text
         if ":= by" in body:
             body = body.split(":= by", 1)[1].strip()
-        # Drop leading "Proof:" or explanation preamble if a single tactic block follows
         lines = [ln.rstrip() for ln in body.splitlines() if ln.strip()]
+        if lines and lines[0].strip() == "by":
+            lines = lines[1:]
+        elif lines and lines[0].lstrip().startswith("by "):
+            lines[0] = lines[0].lstrip()[3:]
+        # Drop common leading prose labels like "Proof:" if present
+        if lines and lines[0].strip().lower() in ("proof:", "tactics:", "answer:"):
+            lines = lines[1:]
         if not lines:
             return False, None, "empty_lean_body"
         # Cap at 16 lines so runaway text stays bounded

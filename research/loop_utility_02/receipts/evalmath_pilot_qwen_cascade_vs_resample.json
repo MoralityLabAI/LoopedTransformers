@@ -1,0 +1,370 @@
+{
+  "schema_version": 1,
+  "experiment_id": "lu02_dev_qwen_cascade_vs_resample",
+  "independent_unit": "fresh_generator_instance_root",
+  "alpha": "0.05",
+  "scientific_min_effect": "0.02",
+  "target_effect": "0.05",
+  "measurement_resolution": "0.01",
+  "sham_quantile": "0.95",
+  "sham_confidence": "0.95",
+  "external_sham_floor": "0.02",
+  "external_sham_source": "lu02_deterministic_replay_and_provisional_dev_floor",
+  "planned_comparisons": 6,
+  "confirm_units_planned": 120,
+  "pilot_from_development_only": true,
+  "heldout_sealed": true,
+  "units_independent": true,
+  "pilot": [
+    {
+      "unit_id": "graph_coloring_small_000",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "graph_coloring_small_001",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "graph_coloring_small_002",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "graph_coloring_small_003",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "graph_coloring_small_004",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "graph_coloring_small_005",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "graph_coloring_small_006",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "graph_coloring_small_007",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "graph_coloring_small_008",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "graph_coloring_small_009",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "graph_coloring_small_010",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "graph_coloring_small_011",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "graph_coloring_small_012",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "graph_coloring_small_013",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "graph_coloring_small_014",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "graph_coloring_small_015",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "lean_proofs_hard_000",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "lean_proofs_hard_001",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "lean_proofs_hard_002",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "lean_proofs_hard_003",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "lean_proofs_hard_004",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "lean_proofs_hard_005",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "lean_proofs_medium_000",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "lean_proofs_medium_001",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "lean_proofs_medium_002",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "lean_proofs_medium_003",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "lean_proofs_medium_004",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "lean_proofs_medium_005",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "lean_proofs_small_000",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "lean_proofs_small_001",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "lean_proofs_small_002",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "lean_proofs_small_003",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "subset_sum_medium_000",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "subset_sum_medium_001",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "subset_sum_medium_002",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "subset_sum_medium_003",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "subset_sum_medium_004",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "subset_sum_medium_005",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "subset_sum_small_000",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "subset_sum_small_001",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "subset_sum_small_002",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "subset_sum_small_003",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "subset_sum_small_004",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "subset_sum_small_005",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "subset_sum_small_006",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "subset_sum_small_007",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "subset_sum_small_008",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "subset_sum_small_009",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "subset_sum_small_010",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    },
+    {
+      "unit_id": "subset_sum_small_011",
+      "paired_effect": "0",
+      "sham_effects": [
+        "0"
+      ]
+    }
+  ]
+}

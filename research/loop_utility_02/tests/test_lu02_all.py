@@ -186,6 +186,10 @@ def test_parsers_and_monitorability_and_bellman_search_mdp():
     assert ok_s and cs == [[0, 0], [1, 2]]
     ok_l, cl, _ = parse_inert_certificate("lean_proofs", "```lean\ntheorem foo : True := by\n  trivial\n```")
     assert ok_l and cl == "trivial"
+    ok_l2, cl2, _ = parse_inert_certificate("lean_proofs", "by\n  omega\n")
+    assert ok_l2 and cl2 == "  omega"
+    ok_l3, cl3, _ = parse_inert_certificate("lean_proofs", "by simp [List.length_append]")
+    assert ok_l3 and cl3 == "simp [List.length_append]"
 
     assert monitorability_coefficient(0.8, 0.5, 0.9, lam=0.1, obs_cost=1.0) == pytest.approx(0.5)
     assert monitorability_coefficient(0.5, 0.5, 0.5) is None
