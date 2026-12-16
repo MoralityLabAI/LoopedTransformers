@@ -1,0 +1,73 @@
+{
+  "lane": "qwen",
+  "model": "Qwen3-0.6B-BF16",
+  "load_ms": 3690.63,
+  "lean_warmup_ms": 1061.02,
+  "parity": {
+    "prefill_k1_parity": {
+      "passed": true,
+      "atol": 0.15,
+      "max_native_abs_diff": 0.0625,
+      "max_replay_abs_diff": 0.0,
+      "native_pred": 73594,
+      "wrapper_pred_run1": 73594,
+      "wrapper_pred_run2": 73594,
+      "actual_total_layer_visits": 28,
+      "expected_layers": 28
+    },
+    "gen_8tok_native_ids": [
+      73594,
+      2236,
+      198,
+      1183,
+      15,
+      497,
+      330,
+      16
+    ],
+    "gen_8tok_wrapper_ids": [
+      73594,
+      2236,
+      198,
+      1183,
+      15,
+      497,
+      330,
+      16
+    ],
+    "gen_8tok_exact_match": true,
+    "gen_step0_exact_match": true,
+    "kv_length_exact": true,
+    "passed": true
+  },
+  "provenance": {
+    "model_dir": "E:\\Research_Engine\\models\\Qwen3-0.6B",
+    "model_class": "Qwen3ForCausalLM",
+    "num_layers": 28,
+    "hidden_size": 1024,
+    "vocab_size": 151936,
+    "dtype": "torch.bfloat16",
+    "device": "cuda",
+    "quant_mode": "bf16_native",
+    "torch_version": "2.7.1+cu126",
+    "transformers_version": "5.2.0",
+    "cuda_available": true,
+    "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "files": {
+      "config.json": "660db3b73d788119c04535e48cf9be5f55bc3100841a718637ae695b442f27dd",
+      "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+      "generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+      "safetensors_files": [
+        {
+          "name": "model.safetensors",
+          "bytes": 1503300328,
+          "head_4mb_sha256": "0150fe418c377c9b68926eb9abf6326b57081b821a9cfec93e3bad16cba48281"
+        }
+      ]
+    }
+  },
+  "peak_vram_mb": 1592.47,
+  "n_rows": 280,
+  "elapsed_s": 1595.92
+}
