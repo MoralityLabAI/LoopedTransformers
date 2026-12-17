@@ -1,0 +1,67 @@
+{
+  "study": "LMT-03",
+  "branch": "research/loop-muon-theta-03",
+  "starting_commit": "250ceb3520d0a0f0fe1b4655a02fbcfe2796bfc6",
+  "base_commit_at_audit": "250ceb3520d0a0f0fe1b4655a02fbcfe2796bfc6",
+  "theta_upstream_pinned_commit": "c9470aa79ac184383f16e84f5997c61d884c8668",
+  "theta_checkpoint": "weightspacelabs/theta-200M@0c0c5ffcf657ee1239c92edbdcfc9d912e87f8b5",
+  "theta_model_safetensors_sha256": "b0cf54a408762e83673edb3308c3c2f752a840911eecf8090d5d78cdd1c12bbc",
+  "lape_producer": "Qwen/Qwen3-Embedding-8B@1d8ad4ca9b3dd8059ad90a75d4983776a23d44af (AMD XDNA2 NPU + 1 exact official LAPEStore hit)",
+  "lape_file_sha256": "7dc5d67856a6af9c70a3863b042d8381a12d48950ca4fb700a75c91a25c1c1e2",
+  "evalmath_preflight_blob_sha1": "bc45006d675378ab963aae42dd3270939e25e150",
+  "evidence_tier": "development_only_protected_data_sealed",
+  "confirmation_authorized": false,
+  "protected_cohorts_accessed": false,
+  "evalmath_verdicts": {
+    "phase_a_charts_primary_24roots": {
+      "exit_code": 2,
+      "verdict": "PILOT_EFFECT_BELOW_FLOOR",
+      "statistical_gate": "BLOCKED",
+      "mean_pilot_effect": 0.004324333333333334,
+      "mechanistic_variation_floor": 0.05,
+      "minimum_exact_sign_test_roots": 7,
+      "reasons": [
+        "heldout_unsealed",
+        "sham_quantile_uncalibrated",
+        "pilot_effect_not_above_mechanistic_variation_floor"
+      ]
+    },
+    "phase_b_moving_primary_24roots": {
+      "exit_code": 2,
+      "verdict": "NO_POSITIVE_PILOT_SIGNAL",
+      "statistical_gate": "BLOCKED",
+      "mean_pilot_effect": -0.021661208333333334,
+      "mechanistic_variation_floor": 0.02,
+      "minimum_exact_sign_test_roots": 8,
+      "reasons": [
+        "heldout_unsealed",
+        "sham_quantile_uncalibrated",
+        "pilot_effect_not_above_mechanistic_variation_floor"
+      ]
+    },
+    "phase_d_native_theta_pb_vs_random": {
+      "exit_code": 2,
+      "verdict": "CALIBRATE_SHAMS",
+      "statistical_gate": "BLOCKED",
+      "mean_pilot_effect": 0.23479704166666668,
+      "mechanistic_variation_floor": 0.05,
+      "minimum_exact_sign_test_roots": 8,
+      "reasons": [
+        "heldout_unsealed",
+        "sham_quantile_uncalibrated"
+      ]
+    },
+    "phase_e_phi_k4_vs_short_random_24roots": {
+      "exit_code": 2,
+      "verdict": "CALIBRATE_SHAMS",
+      "statistical_gate": "BLOCKED",
+      "mean_pilot_effect": 0.07488404166666666,
+      "mechanistic_variation_floor": 0.05,
+      "minimum_exact_sign_test_roots": 8,
+      "reasons": [
+        "heldout_unsealed",
+        "sham_quantile_uncalibrated"
+      ]
+    }
+  }
+}
