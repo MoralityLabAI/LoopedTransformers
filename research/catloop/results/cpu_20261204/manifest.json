@@ -1,0 +1,133 @@
+{
+  "artifacts_sha256": {
+    "benchmark/benchmark.json": "38b34d3515ac81026c8c8c84c471b9e80e2bb0f1fff28850be9d61c6e3f2f0d1",
+    "benchmark/step_forward.json": "518c29c32bc1a82d9593d5cae06ccba864ec29881f3a0ad82663d38a00a84a83",
+    "benchmark/step_reverse.json": "97a0ab943126dc1c291ae45970731149608b8429202ceb6b80a9c1c030baf619",
+    "gym/summary.json": "0f759ab89c3ffe6d97eea841fef0c811ba679975638c1efd6ec999f982412335",
+    "gym/trajectories.jsonl": "2f71756b3c1382705675c62a0d76b2c58b95936bad53bd483edb90782650ca93",
+    "inkling/summary.json": "739e42e65e5212d668d87b2f2382329b7cc764ac0e3e9cf175a2d1125fe9f341",
+    "inkling/trajectories.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "intake/candidates.jsonl": "9bce58751f993418bfc372228634d898188738107b4cefc1b082f00a58d738da",
+    "intake/curated/admitted.jsonl": "04e7c341877486766c5981c418b94388d0e9016ccbc005a62944ade9eeef9fd4",
+    "intake/curated/manifest.json": "e31849f32857e6e34cc536e54433daa453ff0a8937d67ca62637034f16c69fe8",
+    "intake/curated/rejected.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "intake/failure_attempts.jsonl": "36e8a7b509818736b442046591e6e35a55ae853a4c60121213a8ae1d5cec420d",
+    "intake/manifest.json": "73d0bc8e568d79ec2daa2bcae2198283066844c8ff59d63fb218125635bcc17e",
+    "intake/rejected.jsonl": "01e9e7aa077e8f2ebb48a834c8f6e0ae2da5df0d3cafb379fd23e4aa47aa7cff",
+    "pilot/pilot.json": "83dc7af072be4dc43277e4e46b60e87fc7245197c808f0fe47cdff09bc1d2b94"
+  },
+  "attention_cases": 4,
+  "external_sources": {
+    "DataGoblin_base": "1e6b1ab5abb07e460ad60cfefff491f12dcd5104",
+    "curator_sha256": "109c918833369a4092344423ce752803ecf04df45f26c6187d0331763e06b28a",
+    "intake_sha256": "9dc353a286928ae7f26e1e9e864ad4d99bad38e9f55eda3863b59092f2e695b9"
+  },
+  "gym": {
+    "accepted": 90,
+    "all_records_sha256": "dcddd7cee9211313fcd0cee8070d5b5d8b5c1928b21c93e405a96c1d6215f596",
+    "counts_by_split": {
+      "dev": 30,
+      "test": 30,
+      "train": 30
+    },
+    "evidence_class": "public_synthetic_development_fixture",
+    "fixture_roots": 90,
+    "independent_sampling_units": null,
+    "model_calls": 0,
+    "records": 180,
+    "rejected": 90,
+    "sampling_scope": "fixed deterministic templates",
+    "schema": "catloop.gym.receipt.v1",
+    "shared_family_count": 5,
+    "split_depths": {
+      "dev": [
+        2,
+        3
+      ],
+      "test": [
+        4,
+        5
+      ],
+      "train": [
+        0,
+        1
+      ]
+    },
+    "training_ready": false,
+    "verifier_source_sha256": "d743b2db130cb3acd97d921edcf415e4b2573330513860a47a458ef197482974",
+    "wrapper_depth_disjoint": true
+  },
+  "inkling": {
+    "accepted": 0,
+    "capture_errors": 0,
+    "max_calls": 10,
+    "max_tokens_per_call": 1024,
+    "model_calls": 0,
+    "parsed_proposals": 0,
+    "requested_tasks": 5,
+    "schema": "catloop.proposer.receipt.v1",
+    "split": "train",
+    "status": "blocked_missing_inkling_route",
+    "training_ready": false
+  },
+  "intake": {
+    "admitted_train_roots": 30,
+    "baby_goblin_fit_executed": false,
+    "curated": {
+      "families": {
+        "add_zero_right": 6,
+        "compose_identity_right": 6,
+        "schedule_segment": 6,
+        "tied_parameter_sum": 6,
+        "transpose_involution": 6
+      },
+      "roots": 30,
+      "rows": 30
+    },
+    "failed_attempts_retained": 90,
+    "input_records": 180,
+    "input_sha256": "2f71756b3c1382705675c62a0d76b2c58b95936bad53bd483edb90782650ca93",
+    "rejected": {
+      "independent_verifier_rejected": 90,
+      "non_train_split": 60
+    },
+    "schema": "datagoblin.catloop.ingest.v1",
+    "training_ready": false,
+    "verifier_source_sha256": "d743b2db130cb3acd97d921edcf415e4b2573330513860a47a458ef197482974"
+  },
+  "lean_theorems": 20,
+  "loop_cases": 14,
+  "plan_sha256": "2bdd1990b9d903a025c5e762713f74088b0aa4ff848f1e73ae990ec823a4e420",
+  "schema": "catloop.execution.v1",
+  "source_sha256": {
+    "__init__.py": "b3ac05883c7344d03570d352e9219f4115e623c5c640f105dfe8bb6b822dfcc6",
+    "attention.py": "c06341c7f8bab0ded2c6ba8e256da0147c04b8bc42bfaf3d6d1f66aec0f78fe0",
+    "benchmark.py": "1a078fd4ed15d0cba3eb30fcb17d0feb1005e934daf4dd05e8bcdc14ddcaffd0",
+    "checkpoint.py": "be5048f6f678e1d6cbb31515b657c2e0466301ea103456015dd7189a98b403f3",
+    "continual.py": "7170eedd13dd76c1c5778a511ef81155da9d589347d7065cc02aae5219b98fb3",
+    "examples.py": "c67d9401008a8e11b493cf497b8730f51290404d2e9d2639a821e6d237524cfd",
+    "gym.py": "d743b2db130cb3acd97d921edcf415e4b2573330513860a47a458ef197482974",
+    "ir.py": "50006470a9842c9ce6ebdf380a95f3f19c42af49fa3f7212a9616632361fe06c",
+    "lean/verify_proofs.py": "8d52a4c9d004f613f3b729a06886fb830e761977f5845d7202e1c147ddb05e94",
+    "proposer.py": "dfa3dc3d7b9577ca4cce23872622ce93c433df38cce21c1fbd476a7bd2f11566",
+    "tests/__init__.py": "4b6cd642a708d2eda263b4d7e8efbecb1f602f1611e25a55f3747263b329944a",
+    "tests/test_attention.py": "18107feaaebeab87638313c4cfbd778ccdd8d105465317fde381b546da559484",
+    "tests/test_checkpoint.py": "f93c89b9b8e7bb4ba8a9105a4d48aab05bef16642df694d1e62e9bff678e38b1",
+    "tests/test_continual.py": "ffdf2ed3ca8c3246a40c681b14c0df4247e44d9a01a5d9d8b9fdfb3b1a6a5af3",
+    "tests/test_gym.py": "d069ffe0ea662f9e117ddce45e90b915bc6ba595982243a50d4121f58c28da31",
+    "tests/test_integration.py": "a38eadee9aae6ba990c6252fc5232a575cc459693ce3e56f0c5a84984e683fcf",
+    "tests/test_ir.py": "10fa01eb148b49adacaa813637cb903e21deac679adbca2780450d10a56a18bb",
+    "tests/test_proposer.py": "22b615c6f251fe50a5110d0dcdd7804f2b6bc7dcf0443c76c990704b280f569c"
+  },
+  "student": {
+    "mean_adaptive_minus_fixed": 0,
+    "paired_seeds": 5,
+    "real_baby_goblin_fit": false
+  },
+  "tests": {
+    "passed": 41,
+    "ruff": "passed E,F,I excluding E501",
+    "subtests_passed": 139,
+    "suite": "research/catloop/tests"
+  }
+}

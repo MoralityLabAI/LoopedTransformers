@@ -1,0 +1,51 @@
+name: CATLOOP latent supervision transfer
+on:
+  pull_request:
+    paths:
+      - 'research/catloop/transfer.mjs'
+      - 'research/catloop/TRANSFER.md'
+      - 'research/catloop/transfer_summary.json'
+      - '.github/workflows/catloop-transfer.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: looped
+      - uses: actions/checkout@v4
+        with:
+          repository: MoralityLabAI/BPD
+          ref: 40ddac122c44e782351a624908219bce198d0f71
+          path: bpd
+          sparse-checkout: mechinterp/bpd/experiments/catloop_invariant
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Replay six paired teacher-student fits per arm
+        run: |
+          node looped/research/catloop/transfer.mjs looped/research/catloop/quotient_summary.json bpd/mechinterp/bpd/experiments/catloop_invariant/direct_readout_summary.json > "$RUNNER_TEMP/transfer.json"
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const a=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+'/transfer.json'));
+          const b=JSON.parse(fs.readFileSync('looped/research/catloop/transfer_summary.json'));
+          assert.deepEqual(a.cfg,b.cfg);
+          assert.deepEqual(a.paired,b.paired);
+          assert.equal(a.results.length,36);
+          assert(Object.values(a.gradientErrors).every(x=>x<1e-7));
+          for(let i=0;i<a.results.length;i++){
+            const x=a.results[i],y=b.results[i];
+            for(const k of ['seed','teacherSeed','arm','selectedWords','selectedTokens','terminalLabels','auxiliaryLabels']) assert.equal(x[k],y[k]);
+            for(let j=0;j<x.stages.length;j++) for(const s of ['ordinary','long']) assert.deepEqual(x.stages[j][s].outcomes,y.stages[j][s].outcomes);
+          }
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: catloop-transfer
+          path: ${{ runner.temp }}/transfer.json
+          retention-days: 14

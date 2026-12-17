@@ -1,0 +1,48 @@
+name: CATLOOP counterexample acquisition
+on:
+  pull_request:
+    paths:
+      - 'research/catloop/counterexample.mjs'
+      - 'research/catloop/COUNTEREXAMPLE.md'
+      - 'research/catloop/counterexample_summary.json'
+      - 'research/catloop/counterexample_extended.mjs'
+      - 'research/catloop/counterexample_extended.json'
+      - '.github/workflows/catloop-counterexample.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  counterexample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Replay exact counterexamples and paired acquisition
+        run: |
+          node research/catloop/counterexample.mjs > "$RUNNER_TEMP/counterexample.json"
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const a=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+'/counterexample.json'));
+          const b=JSON.parse(fs.readFileSync('research/catloop/counterexample_summary.json'));
+          assert.deepEqual(a.config,b.config);
+          assert.deepEqual(a.paired,b.paired);
+          assert(a.gradientMaxAbsError<1e-7);
+          assert.equal(a.results.length,32);
+          assert(a.paired.every(r=>r.tokenMatch));
+          for(let i=0;i<a.results.length;i++){
+            for(const k of ['depth','firstFailure','endpoints','certifiedAtDepth','outcomes','longOutcomes','stressOutcomes','trace','adaptiveTokens','selectedLabels']) assert.deepEqual(a.results[i][k],b.results[i][k]);
+          }
+          JS
+      - name: Replay the post-hoc extended finite certificate
+        run: |
+          node research/catloop/counterexample_extended.mjs > "$RUNNER_TEMP/catloop11_extended.json"
+          node --input-type=module -e "import fs from 'node:fs'; import assert from 'node:assert/strict'; assert.deepEqual(JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+'/catloop11_extended.json')),JSON.parse(fs.readFileSync('research/catloop/counterexample_extended.json')))"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: catloop-counterexample
+          path: ${{ runner.temp }}/counterexample.json
+          retention-days: 14

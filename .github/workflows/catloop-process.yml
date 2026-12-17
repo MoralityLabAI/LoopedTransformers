@@ -1,0 +1,43 @@
+name: CATLOOP process certificates
+on:
+  pull_request:
+    paths:
+      - 'research/catloop/process.mjs'
+      - 'research/catloop/PROCESS.md'
+      - 'research/catloop/process_summary.json'
+      - '.github/workflows/catloop-process.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  process:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Replay the learned transition certificate
+        run: |
+          node research/catloop/process.mjs > "$RUNNER_TEMP/process.json"
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const a=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+'/process.json'));
+          const b=JSON.parse(fs.readFileSync('research/catloop/process_summary.json'));
+          assert.deepEqual(a.config,b.config);
+          assert.equal(a.results.length,20);
+          assert(Object.values(a.gradientErrors).every(e=>e<1e-7));
+          for(let i=0;i<a.results.length;i++){
+            assert.deepEqual(a.results[i].quantizedTransitions,b.results[i].quantizedTransitions);
+            assert.deepEqual(a.results[i].cert,b.results[i].cert);
+            assert.deepEqual(a.results[i].outcomes,b.results[i].outcomes);
+            assert.deepEqual(a.results[i].oodOutcomes,b.results[i].oodOutcomes);
+          }
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: catloop-process
+          path: ${{ runner.temp }}/process.json
+          retention-days: 14

@@ -1,0 +1,48 @@
+{
+  "schema_version": "catloop.upstream.v1",
+  "audited_on": "2026-12-04",
+  "evidence": "Primary papers and pinned source files inspected; upstream validators require their own execution receipt.",
+  "repositories": {
+    "pyncd": {
+      "url": "https://github.com/mit-zardini-lab/pyncd",
+      "commit": "55244cbfc801e78774534f8aa6d615af1965635b",
+      "commit_date_utc": "2026-12-03T18:25:55Z",
+      "python_requirement_from_readme": ">=3.13",
+      "inspected_blobs": {
+        "README.md": "515149b68f2462a00d7b6d30a4b4a79bfd5fd11d",
+        "para/processing/backprop.py": "de39629e8a88e255b9df459fb6986b7377e124ec",
+        "para/registries/derivative.py": "5b496587846294089dbc870470cbc4be027506fe",
+        "para/algebra/detape.py": "ef69acc87a178b671b745c97c80251f6616739bd",
+        "para/algebra/tie_tapes.py": "2590e14af8902d8c65a9a5661a0af630c5cecf5f",
+        "para/processing/tape_members.py": "b7c2023a56b5f5c1f2aa6a21023d596826000f4c",
+        "para/algebra/recompute_contraction_slots.py": "6ac46dbbb176cc8a3548f9655370b9a6f98c1c2c",
+        "para/validate_backward.py": "6a977400719bbf924a3c64f0d1ad9c7f3ee2c261",
+        "obsidian/07-para/Recomputing the Exponent in the Backward Pass.md": "c15b9c3db78da16716f8027e136f60fe0367ed2c"
+      }
+    },
+    "tsncd": {
+      "url": "https://github.com/mit-zardini-lab/tsncd",
+      "commit": "cd73ba23edcfd425fcde832b0a825806eef87d77",
+      "commit_date_utc": "2026-12-02T01:22:59Z",
+      "role": "Upstream diagram renderer; source revision recorded, renderer execution outside this receipt"
+    }
+  },
+  "papers": [
+    {"id": "S1", "arxiv": "2604.07242v3", "title": "Weaves, Wires, and Morphisms: Formalizing and Implementing the Algebra of Deep Learning"},
+    {"id": "S2", "arxiv": "1804.00746v4", "title": "The simple essence of automatic differentiation"},
+    {"id": "S3", "arxiv": "1910.07065v1", "title": "Reverse derivative categories"},
+    {"id": "S4", "arxiv": "2404.00408v1", "title": "Deep Learning with Parametric Lenses"},
+    {"id": "S5", "arxiv": "2205.14135v2", "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness"},
+    {"id": "S6", "arxiv": "1604.06174v2", "title": "Training Deep Nets with Sublinear Memory Cost"},
+    {"id": "S7", "arxiv": "2412.03317v2", "title": "FlashAttention on a Napkin: A Diagrammatic Approach to Deep Learning IO-Awareness"},
+    {"id": "S8", "arxiv": "2402.05424", "title": "Neural Circuit Diagrams: Robust Diagrams for the Communication, Implementation, and Analysis of Deep Learning Architectures"}
+  ],
+  "proof_toolchain": "leanprover/lean4:v4.34.1",
+  "claim_boundary": {
+    "categorical_transform": "source-transformation automatic differentiation",
+    "scheduling": "optimality restricted to the implemented search family and cost model",
+    "lean": "Exact integer tangent algebra, finite integer matrices, typed lens composition, deterministic replay",
+    "numerical": "Local floating-point parity and resource receipts carry independent evidence",
+    "continual_learning": "State-transition formalization; trained-model performance and convergence require further evidence"
+  }
+}

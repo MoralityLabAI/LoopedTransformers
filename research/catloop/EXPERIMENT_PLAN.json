@@ -1,0 +1,57 @@
+{
+  "schema": "catloop.development_plan.v1",
+  "date": "2026-12-04",
+  "frozen_before_authoritative_replay": true,
+  "pre_data_registration": false,
+  "selection_exposure": "Implementation tests and development preflight were inspected before this replay plan.",
+  "evidence_class": "numerical_reproduction_and_public_synthetic_development",
+  "numerical": {
+    "loop_depths": [16, 64, 128],
+    "dtypes": ["float64", "float32"],
+    "batch": 4,
+    "width": 32,
+    "keep_probability": 0.8,
+    "strategies": ["full", "budgeted_uniform_segments", "prefix_at_depth_16"],
+    "attention_shape": [257, 513, 32, 24],
+    "attention_tiles": [32, 64],
+    "oracle": "CPU PyTorch 2.9.1; independent autograd gradients",
+    "float64_absolute_and_relative_tolerance": 3e-11,
+    "float32_absolute_and_relative_tolerance": 8e-5,
+    "speedup_claim": false,
+    "memory_metric": "retained_state_snapshots_and_persistent_attention_tensor_bytes"
+  },
+  "gym": {
+    "tasks_per_split": 30,
+    "splits": ["train", "dev", "test"],
+    "attempts_per_task": 2,
+    "sampling": "deterministic_public_fixture",
+    "families_shared_across_splits": true,
+    "wrapper_depths_disjoint": true
+  },
+  "student": {
+    "kind": "linear_family_router_with_exact_action_executor",
+    "seeds": [7, 19, 43, 67, 97],
+    "arms": ["fixed_uniform", "development_guided"],
+    "updates": 30,
+    "examples_per_update": 10,
+    "tasks_per_split": 100,
+    "independent_unit": "initialization_seed_conditional_on_shared_public_fixture_corpus",
+    "test_used_for_acquisition": false,
+    "minimum_meaningful_effect": null,
+    "matched_sham_floor": null,
+    "confirmation_claim": false,
+    "actual_baby_goblin_checkpoint_fit": false
+  },
+  "live_inkling": {
+    "execute_only_with_configured_approved_route": true,
+    "maximum_tasks": 5,
+    "maximum_calls": 10,
+    "paid_fallback": false
+  },
+  "proofs": {
+    "toolchain": "leanprover/lean4:v4.34.1",
+    "expected_theorems": 20,
+    "allowed_foundations": ["propext", "Quot.sound"],
+    "domain": "integer_tangent_algebra_typed_lenses_and_deterministic_replay"
+  }
+}

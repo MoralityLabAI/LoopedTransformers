@@ -1,0 +1,164 @@
+{
+  "gradients": {
+    "W": "@r6",
+    "b": "@r2",
+    "h": "@r7",
+    "mask": "@r8",
+    "x": "@r1"
+  },
+  "instructions": [
+    {
+      "attrs": {},
+      "inputs": [
+        "@p:step_out"
+      ],
+      "name": "@r0",
+      "op": "one_minus_square",
+      "type": {
+        "dtype": "float64",
+        "shape": [
+          4,
+          32
+        ]
+      }
+    },
+    {
+      "attrs": {},
+      "inputs": [
+        "@seed",
+        "@r0"
+      ],
+      "name": "@r1",
+      "op": "multiply",
+      "type": {
+        "dtype": "float64",
+        "shape": [
+          4,
+          32
+        ]
+      }
+    },
+    {
+      "attrs": {
+        "shape": [
+          32
+        ]
+      },
+      "inputs": [
+        "@r1"
+      ],
+      "name": "@r2",
+      "op": "sum_to_shape",
+      "type": {
+        "dtype": "float64",
+        "shape": [
+          32
+        ]
+      }
+    },
+    {
+      "attrs": {},
+      "inputs": [
+        "@p:step_masked"
+      ],
+      "name": "@r3",
+      "op": "transpose",
+      "type": {
+        "dtype": "float64",
+        "shape": [
+          32,
+          4
+        ]
+      }
+    },
+    {
+      "attrs": {},
+      "inputs": [
+        "@p:W"
+      ],
+      "name": "@r4",
+      "op": "transpose",
+      "type": {
+        "dtype": "float64",
+        "shape": [
+          32,
+          32
+        ]
+      }
+    },
+    {
+      "attrs": {},
+      "inputs": [
+        "@r1",
+        "@r4"
+      ],
+      "name": "@r5",
+      "op": "matmul",
+      "type": {
+        "dtype": "float64",
+        "shape": [
+          4,
+          32
+        ]
+      }
+    },
+    {
+      "attrs": {},
+      "inputs": [
+        "@r3",
+        "@r1"
+      ],
+      "name": "@r6",
+      "op": "matmul",
+      "type": {
+        "dtype": "float64",
+        "shape": [
+          32,
+          32
+        ]
+      }
+    },
+    {
+      "attrs": {},
+      "inputs": [
+        "@r5",
+        "@p:mask"
+      ],
+      "name": "@r7",
+      "op": "multiply",
+      "type": {
+        "dtype": "float64",
+        "shape": [
+          4,
+          32
+        ]
+      }
+    },
+    {
+      "attrs": {},
+      "inputs": [
+        "@r5",
+        "@p:h"
+      ],
+      "name": "@r8",
+      "op": "multiply",
+      "type": {
+        "dtype": "float64",
+        "shape": [
+          4,
+          32
+        ]
+      }
+    }
+  ],
+  "primal_sha256": "fc0f022dc5092761541d6ac770f96dcbe58b6cbaf7752653aa6cb03be9ae34bb",
+  "saved_primals": [
+    "W",
+    "h",
+    "mask",
+    "step_masked",
+    "step_out"
+  ],
+  "schema": "catloop.reverse.v1",
+  "seed": "@seed"
+}

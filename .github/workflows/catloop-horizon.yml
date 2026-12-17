@@ -1,0 +1,62 @@
+name: CATLOOP temporal value
+on:
+  pull_request:
+    paths:
+      - 'research/catloop/horizon.mjs'
+      - 'research/catloop/HORIZON*.md'
+      - 'research/catloop/horizon_summary.json'
+      - '.github/workflows/catloop-horizon.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  horizon:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: looped
+      - uses: actions/checkout@v4
+        with:
+          repository: MoralityLabAI/BPD
+          ref: 40ddac122c44e782351a624908219bce198d0f71
+          path: bpd
+          sparse-checkout: mechinterp/bpd/experiments/catloop_invariant
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Replay matched optimizer forks
+        run: |
+          node looped/research/catloop/horizon.mjs looped/research/catloop/quotient_summary.json bpd/mechinterp/bpd/experiments/catloop_invariant/direct_readout_summary.json > "$RUNNER_TEMP/horizon.json"
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const a=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+'/horizon.json'));
+          const b=JSON.parse(fs.readFileSync('looped/research/catloop/horizon_summary.json'));
+          assert.deepEqual(a.cfg,b.cfg);
+          assert.equal(a.forks.length,24);
+          assert.deepEqual(a.primary,b.primary);
+          assert(Object.values(a.gradientErrors).every(x=>x<1e-7));
+          for(let i=0;i<a.forks.length;i++){
+            const x=a.forks[i],y=b.forks[i];
+            assert.equal(x.seed,y.seed); assert.equal(x.start,y.start); assert.equal(x.tokens,y.tokens); assert.equal(x.arms.length,11);
+            for(let j=0;j<x.arms.length;j++){
+              assert.equal(x.arms[j].mode,y.arms[j].mode); assert.equal(x.arms[j].target,y.arms[j].target);
+              for(let k=0;k<x.arms[j].stages.length;k++){
+                const u=x.arms[j].stages[k],v=y.arms[j].stages[k];
+                assert.equal(u.auxLabels,v.auxLabels); assert.deepEqual(u.test.bits,v.test.bits);
+                for(const s of ['cal','test']) for(const m of ['accuracy','semantic','ce']) assert(Math.abs(u[s][m]-v[s][m])<1e-9);
+              }
+            }
+            for(let j=0;j<x.rankings.length;j++) for(let k=0;k<x.rankings[j].forecasts.length;k++){
+              const u=x.rankings[j].forecasts[k],v=y.rankings[j].forecasts[k];
+              assert.equal(u.selected,v.selected); assert(Math.abs(u.regret-v.regret)<1e-9);
+            }
+          }
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: catloop-horizon
+          path: ${{ runner.temp }}/horizon.json
+          retention-days: 14

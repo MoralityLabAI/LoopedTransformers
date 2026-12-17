@@ -1,0 +1,44 @@
+name: CATLOOP alignment diagnostic
+on:
+  pull_request:
+    paths:
+      - 'research/catloop/alignment.mjs'
+      - 'research/catloop/ALIGNMENT.md'
+      - 'research/catloop/alignment_summary.json'
+      - '.github/workflows/catloop-alignment.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  alignment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Replay finite audit and recurrent learning diagnostic
+        run: |
+          node research/catloop/alignment.mjs > "$RUNNER_TEMP/alignment.json"
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const a=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+'/alignment.json'));
+          const b=JSON.parse(fs.readFileSync('research/catloop/alignment_summary.json'));
+          assert.equal(a.oracleExhaustiveWords,b.oracleExhaustiveWords);
+          assert(a.gradientMaxAbsError<1e-7);
+          assert.deepEqual(a.config,b.config);
+          assert.deepEqual(a.paired,b.paired);
+          assert.equal(a.results.length,20);
+          for(let i=0;i<a.results.length;i++){
+            assert.deepEqual(a.results[i].outcomes,b.results[i].outcomes);
+            assert.deepEqual(a.results[i].oodOutcomes,b.results[i].oodOutcomes);
+            assert.deepEqual(a.results[i].trace.map(t=>t.selected),b.results[i].selectedFamilies);
+          }
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: catloop-alignment
+          path: ${{ runner.temp }}/alignment.json
+          retention-days: 14

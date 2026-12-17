@@ -1,0 +1,48 @@
+name: CATLOOP learned quotient refinement
+on:
+  pull_request:
+    paths:
+      - 'research/catloop/quotient.mjs'
+      - 'research/catloop/QUOTIENT.md'
+      - 'research/catloop/quotient_summary.json'
+      - '.github/workflows/catloop-quotient.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  quotient:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Replay neural training and quotient refinement
+        run: |
+          node research/catloop/quotient.mjs > "$RUNNER_TEMP/quotient.json"
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const a=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+'/quotient.json'));
+          const b=JSON.parse(fs.readFileSync('research/catloop/quotient_summary.json'));
+          assert.deepEqual(a.cfg,b.cfg);
+          assert.equal(a.exactWords,b.exactWords);
+          assert.equal(a.results.length,18);
+          assert(Object.values(a.gradErrors).every(e=>e<1e-7));
+          for(let i=0;i<a.results.length;i++){
+            const x=a.results[i],y=b.results[i];
+            for(const k of ['seed','arm','ref','base','refined','longBase','longRefined','decoder','table']) assert.deepEqual(x[k],y[k]);
+            assert.equal(x.training.labels,y.training.labels);
+            assert.equal(x.training.tokens,y.training.tokens);
+            for(const row of x.patch.rows) for(const e of row.edits){
+              assert(e.gap<1e-10);
+              assert(Math.abs(e.dose-a.cfg.dose)<1e-10);
+            }
+          }
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: catloop-quotient
+          path: ${{ runner.temp }}/quotient.json
+          retention-days: 14
