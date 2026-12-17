@@ -1,0 +1,3923 @@
+{
+  "arm": "arm3b_mathlib_local_v2",
+  "split_policy": "development_only",
+  "seeds": [
+    17,
+    29
+  ],
+  "epochs": 5,
+  "retriever_stride": 3,
+  "global_vocab": 10000,
+  "device": "cpu_fp32_2threads_passive_0vram",
+  "peak_python_rss_mb": 1399.8,
+  "total_runtime_seconds": 4184.52,
+  "dataset": {
+    "split_policy": "development_only (train.jsonl.gz + val.jsonl.gz ONLY; all test_* splits sealed & untouched)",
+    "retriever": {
+      "train_rows_indexed": 69424,
+      "vocab_size": 10000,
+      "raw_unique_lemmas": 36732,
+      "cooc_pairs": 5290
+    },
+    "train_n": 10000,
+    "train_unique_files": 2915,
+    "train_hard_adapt_n": 1500,
+    "train_hard_adapt_unique_files": 459,
+    "val_n": 1200,
+    "val_unique_files": 141,
+    "train_adapt_file_overlap": 0,
+    "train_val_file_overlap": 0,
+    "adapt_val_file_overlap": 0,
+    "train_vis_prem_rate": 0.6452,
+    "train_vis_infile_rate": 0.2014,
+    "val_vis_prem_rate_arm3b_full": 0.5975,
+    "val_vis_prem_rate_local_plus_global_only": 0.5333,
+    "val_vis_infile_rate": 0.1375,
+    "val_vis_jump_from_infile_pp": 6.42,
+    "val_vis_jump_vs_arm3_52p4_pp": 7.35,
+    "val_non_simp_prem_n": 716,
+    "val_infile_prem_n": 165,
+    "val_hard_multihop_n": 379,
+    "val_plain_auto_n": 83,
+    "val_mean_edge_density": 0.3854,
+    "val_family_counts": {
+      "simp_auto": 64,
+      "simp_prem": 225,
+      "rw": 216,
+      "exact_apply": 184,
+      "rfl_trivial": 22,
+      "arith_alg": 31,
+      "instance_prop": 9,
+      "structural": 281,
+      "other": 168
+    }
+  },
+  "architecture_comparison": {
+    "seed_mean": {
+      "flat": {
+        "params": 218346,
+        "default_K": 4,
+        "fam_acc": 0.2904,
+        "macro_f1": 0.2399,
+        "simp_auto_pred_rate": 0.0445,
+        "non_simp_prem_r1": 0.5091,
+        "non_simp_prem_r4": 0.8492,
+        "non_simp_prem_mrr": 0.6636,
+        "infile_prem_r1": 0.1879,
+        "infile_prem_mrr": 0.3613,
+        "hard_multihop_r1": 0.5475,
+        "hard_multihop_mrr": 0.7037
+      },
+      "lcgrt_v3_haar": {
+        "params": 218162,
+        "default_K": 6,
+        "fam_acc": 0.2737,
+        "macro_f1": 0.2004,
+        "simp_auto_pred_rate": 0.0238,
+        "non_simp_prem_r1": 0.5,
+        "non_simp_prem_r4": 0.8492,
+        "non_simp_prem_mrr": 0.6612,
+        "infile_prem_r1": 0.2061,
+        "infile_prem_mrr": 0.3884,
+        "hard_multihop_r1": 0.537,
+        "hard_multihop_mrr": 0.6997
+      },
+      "lcgrt_v3b_loop": {
+        "params": 218162,
+        "default_K": 6,
+        "fam_acc": 0.2808,
+        "macro_f1": 0.2022,
+        "simp_auto_pred_rate": 0.0379,
+        "non_simp_prem_r1": 0.5035,
+        "non_simp_prem_r4": 0.8478,
+        "non_simp_prem_mrr": 0.6645,
+        "infile_prem_r1": 0.194,
+        "infile_prem_mrr": 0.3805,
+        "hard_multihop_r1": 0.5395,
+        "hard_multihop_mrr": 0.7027
+      }
+    },
+    "per_seed": {
+      "seed_17": {
+        "flat": {
+          "arch": "flat",
+          "seed": 17,
+          "params": 218346,
+          "train_seconds": 260.52,
+          "eval_k_default": 4,
+          "history": [
+            {
+              "epoch": 1,
+              "train_loss": 4.7547,
+              "val_fam_acc": 0.2292,
+              "val_macro_f1": 0.1061,
+              "val_non_simp_mrr": 0.6383,
+              "val_infile_mrr": 0.4083,
+              "val_hard_mrr": 0.687
+            },
+            {
+              "epoch": 2,
+              "train_loss": 4.3685,
+              "val_fam_acc": 0.2575,
+              "val_macro_f1": 0.1574,
+              "val_non_simp_mrr": 0.6576,
+              "val_infile_mrr": 0.3758,
+              "val_hard_mrr": 0.6994
+            },
+            {
+              "epoch": 4,
+              "train_loss": 4.1531,
+              "val_fam_acc": 0.2767,
+              "val_macro_f1": 0.2139,
+              "val_non_simp_mrr": 0.6633,
+              "val_infile_mrr": 0.3797,
+              "val_hard_mrr": 0.7035
+            },
+            {
+              "epoch": 5,
+              "train_loss": 4.068,
+              "val_fam_acc": 0.295,
+              "val_macro_f1": 0.233,
+              "val_non_simp_mrr": 0.6629,
+              "val_infile_mrr": 0.3831,
+              "val_hard_mrr": 0.7005
+            }
+          ],
+          "val_default": {
+            "n": 1200,
+            "fam_acc": 0.295,
+            "macro_f1": 0.233,
+            "simp_auto_pred_rate": 0.0383,
+            "prem_r1": 0.5077,
+            "prem_r4": 0.855,
+            "prem_mrr": 0.6633,
+            "prem_mean_margin": -0.0827,
+            "infile_prem": {
+              "n": 165,
+              "prem_r1": 0.2121,
+              "prem_r4": 0.5152,
+              "prem_mrr": 0.3831
+            },
+            "non_simp_prem": {
+              "n": 716,
+              "fam_acc": 0.2905,
+              "non_simp_pred_rate": 0.9763,
+              "prem_r1": 0.507,
+              "prem_r4": 0.8547,
+              "prem_mrr": 0.6629
+            },
+            "hard_multihop": {
+              "n": 379,
+              "fam_acc": 0.2691,
+              "non_simp_pred_rate": 0.9868,
+              "prem_r1": 0.5409,
+              "prem_r4": 0.9077,
+              "prem_mrr": 0.7005
+            },
+            "plain_auto": {
+              "n": 83,
+              "fam_acc": 0.0964,
+              "non_simp_pred_rate": 0.8795,
+              "prem_r1": 0.0,
+              "prem_r4": 0.0,
+              "prem_mrr": 0.0
+            }
+          }
+        },
+        "lcgrt_v3_haar": {
+          "arch": "lcgrt_v3_haar",
+          "seed": 17,
+          "params": 218162,
+          "train_seconds": 514.94,
+          "eval_k_default": 6,
+          "history": [
+            {
+              "epoch": 1,
+              "train_loss": 4.797,
+              "val_fam_acc": 0.2008,
+              "val_macro_f1": 0.0703,
+              "val_non_simp_mrr": 0.6458,
+              "val_infile_mrr": 0.3205,
+              "val_hard_mrr": 0.7034
+            },
+            {
+              "epoch": 2,
+              "train_loss": 4.4183,
+              "val_fam_acc": 0.2642,
+              "val_macro_f1": 0.1317,
+              "val_non_simp_mrr": 0.6576,
+              "val_infile_mrr": 0.3573,
+              "val_hard_mrr": 0.7029
+            },
+            {
+              "epoch": 4,
+              "train_loss": 4.2182,
+              "val_fam_acc": 0.2908,
+              "val_macro_f1": 0.1736,
+              "val_non_simp_mrr": 0.6661,
+              "val_infile_mrr": 0.3624,
+              "val_hard_mrr": 0.7136
+            },
+            {
+              "epoch": 5,
+              "train_loss": 4.1544,
+              "val_fam_acc": 0.2858,
+              "val_macro_f1": 0.2337,
+              "val_non_simp_mrr": 0.6626,
+              "val_infile_mrr": 0.3637,
+              "val_hard_mrr": 0.7006
+            }
+          ],
+          "val_default": {
+            "n": 1200,
+            "fam_acc": 0.2858,
+            "macro_f1": 0.2337,
+            "simp_auto_pred_rate": 0.04,
+            "prem_r1": 0.5049,
+            "prem_r4": 0.8508,
+            "prem_mrr": 0.663,
+            "prem_mean_margin": -0.1087,
+            "infile_prem": {
+              "n": 165,
+              "prem_r1": 0.1758,
+              "prem_r4": 0.5333,
+              "prem_mrr": 0.3637
+            },
+            "non_simp_prem": {
+              "n": 716,
+              "fam_acc": 0.2807,
+              "non_simp_pred_rate": 0.9777,
+              "prem_r1": 0.5042,
+              "prem_r4": 0.8506,
+              "prem_mrr": 0.6626
+            },
+            "hard_multihop": {
+              "n": 379,
+              "fam_acc": 0.2797,
+              "non_simp_pred_rate": 0.9894,
+              "prem_r1": 0.5409,
+              "prem_r4": 0.905,
+              "prem_mrr": 0.7006
+            },
+            "plain_auto": {
+              "n": 83,
+              "fam_acc": 0.1205,
+              "non_simp_pred_rate": 0.8554,
+              "prem_r1": 0.0,
+              "prem_r4": 0.0,
+              "prem_mrr": 0.0
+            }
+          }
+        },
+        "lcgrt_v3b_loop": {
+          "arch": "lcgrt_v3b_loop",
+          "seed": 17,
+          "params": 218162,
+          "train_seconds": 616.81,
+          "eval_k_default": 6,
+          "history": [
+            {
+              "epoch": 1,
+              "train_loss": 4.7968,
+              "val_fam_acc": 0.2367,
+              "val_macro_f1": 0.111,
+              "val_non_simp_mrr": 0.6503,
+              "val_infile_mrr": 0.4145,
+              "val_hard_mrr": 0.7041
+            },
+            {
+              "epoch": 2,
+              "train_loss": 4.4267,
+              "val_fam_acc": 0.2583,
+              "val_macro_f1": 0.1189,
+              "val_non_simp_mrr": 0.6624,
+              "val_infile_mrr": 0.3488,
+              "val_hard_mrr": 0.7086
+            },
+            {
+              "epoch": 4,
+              "train_loss": 4.2067,
+              "val_fam_acc": 0.2708,
+              "val_macro_f1": 0.1669,
+              "val_non_simp_mrr": 0.6645,
+              "val_infile_mrr": 0.3647,
+              "val_hard_mrr": 0.706
+            },
+            {
+              "epoch": 5,
+              "train_loss": 4.1414,
+              "val_fam_acc": 0.2875,
+              "val_macro_f1": 0.2078,
+              "val_non_simp_mrr": 0.6684,
+              "val_infile_mrr": 0.3699,
+              "val_hard_mrr": 0.7043
+            }
+          ],
+          "val_default": {
+            "n": 1200,
+            "fam_acc": 0.2875,
+            "macro_f1": 0.2078,
+            "simp_auto_pred_rate": 0.0542,
+            "prem_r1": 0.5119,
+            "prem_r4": 0.8452,
+            "prem_mrr": 0.6689,
+            "prem_mean_margin": -0.1061,
+            "infile_prem": {
+              "n": 165,
+              "prem_r1": 0.1879,
+              "prem_r4": 0.5212,
+              "prem_mrr": 0.3699
+            },
+            "non_simp_prem": {
+              "n": 716,
+              "fam_acc": 0.2849,
+              "non_simp_pred_rate": 0.9679,
+              "prem_r1": 0.5112,
+              "prem_r4": 0.845,
+              "prem_mrr": 0.6684
+            },
+            "hard_multihop": {
+              "n": 379,
+              "fam_acc": 0.2639,
+              "non_simp_pred_rate": 0.9815,
+              "prem_r1": 0.5435,
+              "prem_r4": 0.8997,
+              "prem_mrr": 0.7043
+            },
+            "plain_auto": {
+              "n": 83,
+              "fam_acc": 0.1205,
+              "non_simp_pred_rate": 0.8554,
+              "prem_r1": 0.0,
+              "prem_r4": 0.0,
+              "prem_mrr": 0.0
+            }
+          }
+        }
+      },
+      "seed_29": {
+        "flat": {
+          "arch": "flat",
+          "seed": 29,
+          "params": 218346,
+          "train_seconds": 323.28,
+          "eval_k_default": 4,
+          "history": [
+            {
+              "epoch": 1,
+              "train_loss": 4.7088,
+              "val_fam_acc": 0.2592,
+              "val_macro_f1": 0.1272,
+              "val_non_simp_mrr": 0.6442,
+              "val_infile_mrr": 0.4355,
+              "val_hard_mrr": 0.6848
+            },
+            {
+              "epoch": 2,
+              "train_loss": 4.3676,
+              "val_fam_acc": 0.25,
+              "val_macro_f1": 0.1699,
+              "val_non_simp_mrr": 0.6507,
+              "val_infile_mrr": 0.3149,
+              "val_hard_mrr": 0.7047
+            },
+            {
+              "epoch": 4,
+              "train_loss": 4.1351,
+              "val_fam_acc": 0.2767,
+              "val_macro_f1": 0.1887,
+              "val_non_simp_mrr": 0.6702,
+              "val_infile_mrr": 0.3672,
+              "val_hard_mrr": 0.7146
+            },
+            {
+              "epoch": 5,
+              "train_loss": 4.0701,
+              "val_fam_acc": 0.2858,
+              "val_macro_f1": 0.2468,
+              "val_non_simp_mrr": 0.6642,
+              "val_infile_mrr": 0.3395,
+              "val_hard_mrr": 0.707
+            }
+          ],
+          "val_default": {
+            "n": 1200,
+            "fam_acc": 0.2858,
+            "macro_f1": 0.2468,
+            "simp_auto_pred_rate": 0.0508,
+            "prem_r1": 0.5119,
+            "prem_r4": 0.8438,
+            "prem_mrr": 0.6647,
+            "prem_mean_margin": -0.0778,
+            "infile_prem": {
+              "n": 165,
+              "prem_r1": 0.1636,
+              "prem_r4": 0.4667,
+              "prem_mrr": 0.3395
+            },
+            "non_simp_prem": {
+              "n": 716,
+              "fam_acc": 0.2961,
+              "non_simp_pred_rate": 0.9693,
+              "prem_r1": 0.5112,
+              "prem_r4": 0.8436,
+              "prem_mrr": 0.6642
+            },
+            "hard_multihop": {
+              "n": 379,
+              "fam_acc": 0.2982,
+              "non_simp_pred_rate": 0.9815,
+              "prem_r1": 0.5541,
+              "prem_r4": 0.8945,
+              "prem_mrr": 0.707
+            },
+            "plain_auto": {
+              "n": 83,
+              "fam_acc": 0.1205,
+              "non_simp_pred_rate": 0.8434,
+              "prem_r1": 0.0,
+              "prem_r4": 0.0,
+              "prem_mrr": 0.0
+            }
+          }
+        },
+        "lcgrt_v3_haar": {
+          "arch": "lcgrt_v3_haar",
+          "seed": 29,
+          "params": 218162,
+          "train_seconds": 428.72,
+          "eval_k_default": 6,
+          "history": [
+            {
+              "epoch": 1,
+              "train_loss": 4.7658,
+              "val_fam_acc": 0.2525,
+              "val_macro_f1": 0.1122,
+              "val_non_simp_mrr": 0.6514,
+              "val_infile_mrr": 0.3098,
+              "val_hard_mrr": 0.6982
+            },
+            {
+              "epoch": 2,
+              "train_loss": 4.4279,
+              "val_fam_acc": 0.2275,
+              "val_macro_f1": 0.0874,
+              "val_non_simp_mrr": 0.6455,
+              "val_infile_mrr": 0.4355,
+              "val_hard_mrr": 0.686
+            },
+            {
+              "epoch": 4,
+              "train_loss": 4.2469,
+              "val_fam_acc": 0.2617,
+              "val_macro_f1": 0.1671,
+              "val_non_simp_mrr": 0.6598,
+              "val_infile_mrr": 0.4131,
+              "val_hard_mrr": 0.6988
+            },
+            {
+              "epoch": 5,
+              "train_loss": 4.1833,
+              "val_fam_acc": 0.28,
+              "val_macro_f1": 0.1814,
+              "val_non_simp_mrr": 0.6654,
+              "val_infile_mrr": 0.3471,
+              "val_hard_mrr": 0.7063
+            }
+          ],
+          "val_default": {
+            "n": 1200,
+            "fam_acc": 0.2617,
+            "macro_f1": 0.1671,
+            "simp_auto_pred_rate": 0.0075,
+            "prem_r1": 0.4965,
+            "prem_r4": 0.848,
+            "prem_mrr": 0.6603,
+            "prem_mean_margin": -0.1261,
+            "infile_prem": {
+              "n": 165,
+              "prem_r1": 0.2364,
+              "prem_r4": 0.5455,
+              "prem_mrr": 0.4131
+            },
+            "non_simp_prem": {
+              "n": 716,
+              "fam_acc": 0.2919,
+              "non_simp_pred_rate": 0.9986,
+              "prem_r1": 0.4958,
+              "prem_r4": 0.8478,
+              "prem_mrr": 0.6598
+            },
+            "hard_multihop": {
+              "n": 379,
+              "fam_acc": 0.2902,
+              "non_simp_pred_rate": 0.9974,
+              "prem_r1": 0.533,
+              "prem_r4": 0.9103,
+              "prem_mrr": 0.6988
+            },
+            "plain_auto": {
+              "n": 83,
+              "fam_acc": 0.0241,
+              "non_simp_pred_rate": 0.9639,
+              "prem_r1": 0.0,
+              "prem_r4": 0.0,
+              "prem_mrr": 0.0
+            }
+          }
+        },
+        "lcgrt_v3b_loop": {
+          "arch": "lcgrt_v3b_loop",
+          "seed": 29,
+          "params": 218162,
+          "train_seconds": 430.28,
+          "eval_k_default": 6,
+          "history": [
+            {
+              "epoch": 1,
+              "train_loss": 4.7426,
+              "val_fam_acc": 0.2467,
+              "val_macro_f1": 0.1029,
+              "val_non_simp_mrr": 0.6389,
+              "val_infile_mrr": 0.4605,
+              "val_hard_mrr": 0.6775
+            },
+            {
+              "epoch": 2,
+              "train_loss": 4.4135,
+              "val_fam_acc": 0.2608,
+              "val_macro_f1": 0.1426,
+              "val_non_simp_mrr": 0.652,
+              "val_infile_mrr": 0.4361,
+              "val_hard_mrr": 0.6928
+            },
+            {
+              "epoch": 4,
+              "train_loss": 4.2112,
+              "val_fam_acc": 0.2742,
+              "val_macro_f1": 0.1966,
+              "val_non_simp_mrr": 0.6607,
+              "val_infile_mrr": 0.3912,
+              "val_hard_mrr": 0.7012
+            },
+            {
+              "epoch": 5,
+              "train_loss": 4.1502,
+              "val_fam_acc": 0.2767,
+              "val_macro_f1": 0.2115,
+              "val_non_simp_mrr": 0.6671,
+              "val_infile_mrr": 0.3561,
+              "val_hard_mrr": 0.7064
+            }
+          ],
+          "val_default": {
+            "n": 1200,
+            "fam_acc": 0.2742,
+            "macro_f1": 0.1966,
+            "simp_auto_pred_rate": 0.0217,
+            "prem_r1": 0.4965,
+            "prem_r4": 0.8508,
+            "prem_mrr": 0.6612,
+            "prem_mean_margin": -0.1236,
+            "infile_prem": {
+              "n": 165,
+              "prem_r1": 0.2,
+              "prem_r4": 0.5636,
+              "prem_mrr": 0.3912
+            },
+            "non_simp_prem": {
+              "n": 716,
+              "fam_acc": 0.2989,
+              "non_simp_pred_rate": 0.9888,
+              "prem_r1": 0.4958,
+              "prem_r4": 0.8506,
+              "prem_mrr": 0.6607
+            },
+            "hard_multihop": {
+              "n": 379,
+              "fam_acc": 0.3008,
+              "non_simp_pred_rate": 0.9894,
+              "prem_r1": 0.5356,
+              "prem_r4": 0.9129,
+              "prem_mrr": 0.7012
+            },
+            "plain_auto": {
+              "n": 83,
+              "fam_acc": 0.1325,
+              "non_simp_pred_rate": 0.8795,
+              "prem_r1": 0.0,
+              "prem_r4": 0.0,
+              "prem_mrr": 0.0
+            }
+          }
+        }
+      }
+    }
+  },
+  "loop_scaling_K": {
+    "lcgrt_v3_haar_seed_mean": {
+      "1": {
+        "fam_acc": 0.2725,
+        "macro_f1": 0.1977,
+        "non_simp_r1": 0.493,
+        "non_simp_mrr": 0.6567,
+        "infile_r1": 0.2273,
+        "infile_mrr": 0.4059,
+        "hard_r1": 0.5356,
+        "hard_mrr": 0.6988
+      },
+      "2": {
+        "fam_acc": 0.2771,
+        "macro_f1": 0.2029,
+        "non_simp_r1": 0.4986,
+        "non_simp_mrr": 0.661,
+        "infile_r1": 0.191,
+        "infile_mrr": 0.3751,
+        "hard_r1": 0.537,
+        "hard_mrr": 0.7017
+      },
+      "4": {
+        "fam_acc": 0.2733,
+        "macro_f1": 0.1994,
+        "non_simp_r1": 0.5007,
+        "non_simp_mrr": 0.6618,
+        "infile_r1": 0.2061,
+        "infile_mrr": 0.388,
+        "hard_r1": 0.5383,
+        "hard_mrr": 0.7007
+      },
+      "6": {
+        "fam_acc": 0.2737,
+        "macro_f1": 0.2004,
+        "non_simp_r1": 0.5,
+        "non_simp_mrr": 0.6612,
+        "infile_r1": 0.2061,
+        "infile_mrr": 0.3884,
+        "hard_r1": 0.537,
+        "hard_mrr": 0.6997
+      },
+      "8": {
+        "fam_acc": 0.2729,
+        "macro_f1": 0.1979,
+        "non_simp_r1": 0.4993,
+        "non_simp_mrr": 0.6609,
+        "infile_r1": 0.2061,
+        "infile_mrr": 0.3884,
+        "hard_r1": 0.537,
+        "hard_mrr": 0.6999
+      },
+      "12": {
+        "fam_acc": 0.2729,
+        "macro_f1": 0.1979,
+        "non_simp_r1": 0.4993,
+        "non_simp_mrr": 0.6609,
+        "infile_r1": 0.2061,
+        "infile_mrr": 0.3885,
+        "hard_r1": 0.537,
+        "hard_mrr": 0.6999
+      },
+      "16": {
+        "fam_acc": 0.2729,
+        "macro_f1": 0.1979,
+        "non_simp_r1": 0.4993,
+        "non_simp_mrr": 0.6609,
+        "infile_r1": 0.2061,
+        "infile_mrr": 0.3885,
+        "hard_r1": 0.537,
+        "hard_mrr": 0.6999
+      }
+    },
+    "lcgrt_v3b_loop_seed_mean": {
+      "1": {
+        "fam_acc": 0.2792,
+        "macro_f1": 0.2052,
+        "non_simp_r1": 0.5084,
+        "non_simp_mrr": 0.6658,
+        "infile_r1": 0.1879,
+        "infile_mrr": 0.3755,
+        "hard_r1": 0.5489,
+        "hard_mrr": 0.7077
+      },
+      "2": {
+        "fam_acc": 0.2787,
+        "macro_f1": 0.2011,
+        "non_simp_r1": 0.5042,
+        "non_simp_mrr": 0.6643,
+        "infile_r1": 0.1909,
+        "infile_mrr": 0.3766,
+        "hard_r1": 0.5422,
+        "hard_mrr": 0.7043
+      },
+      "4": {
+        "fam_acc": 0.2792,
+        "macro_f1": 0.2001,
+        "non_simp_r1": 0.5035,
+        "non_simp_mrr": 0.6644,
+        "infile_r1": 0.194,
+        "infile_mrr": 0.38,
+        "hard_r1": 0.5395,
+        "hard_mrr": 0.703
+      },
+      "6": {
+        "fam_acc": 0.2808,
+        "macro_f1": 0.2022,
+        "non_simp_r1": 0.5035,
+        "non_simp_mrr": 0.6645,
+        "infile_r1": 0.194,
+        "infile_mrr": 0.3805,
+        "hard_r1": 0.5395,
+        "hard_mrr": 0.7027
+      },
+      "8": {
+        "fam_acc": 0.2808,
+        "macro_f1": 0.2022,
+        "non_simp_r1": 0.5035,
+        "non_simp_mrr": 0.6645,
+        "infile_r1": 0.194,
+        "infile_mrr": 0.3805,
+        "hard_r1": 0.5395,
+        "hard_mrr": 0.7027
+      },
+      "12": {
+        "fam_acc": 0.2808,
+        "macro_f1": 0.2022,
+        "non_simp_r1": 0.5035,
+        "non_simp_mrr": 0.6645,
+        "infile_r1": 0.194,
+        "infile_mrr": 0.3805,
+        "hard_r1": 0.5395,
+        "hard_mrr": 0.7027
+      },
+      "16": {
+        "fam_acc": 0.2808,
+        "macro_f1": 0.2022,
+        "non_simp_r1": 0.5035,
+        "non_simp_mrr": 0.6645,
+        "infile_r1": 0.194,
+        "infile_mrr": 0.3805,
+        "hard_r1": 0.5395,
+        "hard_mrr": 0.7027
+      }
+    },
+    "per_seed": {
+      "lcgrt_v3_haar": {
+        "seed_17": {
+          "1": {
+            "fam_acc": 0.2883,
+            "macro_f1": 0.2186,
+            "non_simp_r1": 0.4972,
+            "non_simp_mrr": 0.6588,
+            "infile_r1": 0.2061,
+            "infile_mrr": 0.3884,
+            "hard_r1": 0.5462,
+            "hard_mrr": 0.7038
+          },
+          "2": {
+            "fam_acc": 0.2892,
+            "macro_f1": 0.2347,
+            "non_simp_r1": 0.5056,
+            "non_simp_mrr": 0.6631,
+            "infile_r1": 0.1758,
+            "infile_mrr": 0.3623,
+            "hard_r1": 0.5409,
+            "hard_mrr": 0.7014
+          },
+          "4": {
+            "fam_acc": 0.2858,
+            "macro_f1": 0.2336,
+            "non_simp_r1": 0.5056,
+            "non_simp_mrr": 0.6634,
+            "infile_r1": 0.1758,
+            "infile_mrr": 0.3635,
+            "hard_r1": 0.5435,
+            "hard_mrr": 0.7022
+          },
+          "6": {
+            "fam_acc": 0.2858,
+            "macro_f1": 0.2337,
+            "non_simp_r1": 0.5042,
+            "non_simp_mrr": 0.6626,
+            "infile_r1": 0.1758,
+            "infile_mrr": 0.3637,
+            "hard_r1": 0.5409,
+            "hard_mrr": 0.7006
+          },
+          "8": {
+            "fam_acc": 0.2858,
+            "macro_f1": 0.2337,
+            "non_simp_r1": 0.5028,
+            "non_simp_mrr": 0.6618,
+            "infile_r1": 0.1758,
+            "infile_mrr": 0.3637,
+            "hard_r1": 0.5409,
+            "hard_mrr": 0.7006
+          },
+          "12": {
+            "fam_acc": 0.2858,
+            "macro_f1": 0.2337,
+            "non_simp_r1": 0.5028,
+            "non_simp_mrr": 0.6618,
+            "infile_r1": 0.1758,
+            "infile_mrr": 0.3637,
+            "hard_r1": 0.5409,
+            "hard_mrr": 0.7006
+          },
+          "16": {
+            "fam_acc": 0.2858,
+            "macro_f1": 0.2337,
+            "non_simp_r1": 0.5028,
+            "non_simp_mrr": 0.6618,
+            "infile_r1": 0.1758,
+            "infile_mrr": 0.3637,
+            "hard_r1": 0.5409,
+            "hard_mrr": 0.7006
+          }
+        },
+        "seed_29": {
+          "1": {
+            "fam_acc": 0.2567,
+            "macro_f1": 0.1769,
+            "non_simp_r1": 0.4888,
+            "non_simp_mrr": 0.6547,
+            "infile_r1": 0.2485,
+            "infile_mrr": 0.4234,
+            "hard_r1": 0.5251,
+            "hard_mrr": 0.6939
+          },
+          "2": {
+            "fam_acc": 0.265,
+            "macro_f1": 0.1712,
+            "non_simp_r1": 0.4916,
+            "non_simp_mrr": 0.6588,
+            "infile_r1": 0.2061,
+            "infile_mrr": 0.388,
+            "hard_r1": 0.533,
+            "hard_mrr": 0.7021
+          },
+          "4": {
+            "fam_acc": 0.2608,
+            "macro_f1": 0.1652,
+            "non_simp_r1": 0.4958,
+            "non_simp_mrr": 0.6601,
+            "infile_r1": 0.2364,
+            "infile_mrr": 0.4124,
+            "hard_r1": 0.533,
+            "hard_mrr": 0.6992
+          },
+          "6": {
+            "fam_acc": 0.2617,
+            "macro_f1": 0.1671,
+            "non_simp_r1": 0.4958,
+            "non_simp_mrr": 0.6598,
+            "infile_r1": 0.2364,
+            "infile_mrr": 0.4131,
+            "hard_r1": 0.533,
+            "hard_mrr": 0.6988
+          },
+          "8": {
+            "fam_acc": 0.26,
+            "macro_f1": 0.1621,
+            "non_simp_r1": 0.4958,
+            "non_simp_mrr": 0.66,
+            "infile_r1": 0.2364,
+            "infile_mrr": 0.4131,
+            "hard_r1": 0.533,
+            "hard_mrr": 0.6992
+          },
+          "12": {
+            "fam_acc": 0.26,
+            "macro_f1": 0.1621,
+            "non_simp_r1": 0.4958,
+            "non_simp_mrr": 0.66,
+            "infile_r1": 0.2364,
+            "infile_mrr": 0.4132,
+            "hard_r1": 0.533,
+            "hard_mrr": 0.6992
+          },
+          "16": {
+            "fam_acc": 0.26,
+            "macro_f1": 0.1621,
+            "non_simp_r1": 0.4958,
+            "non_simp_mrr": 0.66,
+            "infile_r1": 0.2364,
+            "infile_mrr": 0.4132,
+            "hard_r1": 0.533,
+            "hard_mrr": 0.6992
+          }
+        }
+      },
+      "lcgrt_v3b_loop": {
+        "seed_17": {
+          "1": {
+            "fam_acc": 0.2817,
+            "macro_f1": 0.2155,
+            "non_simp_r1": 0.514,
+            "non_simp_mrr": 0.6676,
+            "infile_r1": 0.1879,
+            "infile_mrr": 0.3748,
+            "hard_r1": 0.5515,
+            "hard_mrr": 0.7076
+          },
+          "2": {
+            "fam_acc": 0.2842,
+            "macro_f1": 0.2039,
+            "non_simp_r1": 0.5084,
+            "non_simp_mrr": 0.666,
+            "infile_r1": 0.1939,
+            "infile_mrr": 0.3734,
+            "hard_r1": 0.5409,
+            "hard_mrr": 0.7029
+          },
+          "4": {
+            "fam_acc": 0.2867,
+            "macro_f1": 0.2065,
+            "non_simp_r1": 0.5112,
+            "non_simp_mrr": 0.6681,
+            "infile_r1": 0.1879,
+            "infile_mrr": 0.3697,
+            "hard_r1": 0.5435,
+            "hard_mrr": 0.7049
+          },
+          "6": {
+            "fam_acc": 0.2875,
+            "macro_f1": 0.2078,
+            "non_simp_r1": 0.5112,
+            "non_simp_mrr": 0.6684,
+            "infile_r1": 0.1879,
+            "infile_mrr": 0.3699,
+            "hard_r1": 0.5435,
+            "hard_mrr": 0.7043
+          },
+          "8": {
+            "fam_acc": 0.2875,
+            "macro_f1": 0.2078,
+            "non_simp_r1": 0.5112,
+            "non_simp_mrr": 0.6684,
+            "infile_r1": 0.1879,
+            "infile_mrr": 0.3699,
+            "hard_r1": 0.5435,
+            "hard_mrr": 0.7043
+          },
+          "12": {
+            "fam_acc": 0.2875,
+            "macro_f1": 0.2078,
+            "non_simp_r1": 0.5112,
+            "non_simp_mrr": 0.6684,
+            "infile_r1": 0.1879,
+            "infile_mrr": 0.3699,
+            "hard_r1": 0.5435,
+            "hard_mrr": 0.7043
+          },
+          "16": {
+            "fam_acc": 0.2875,
+            "macro_f1": 0.2078,
+            "non_simp_r1": 0.5112,
+            "non_simp_mrr": 0.6684,
+            "infile_r1": 0.1879,
+            "infile_mrr": 0.3699,
+            "hard_r1": 0.5435,
+            "hard_mrr": 0.7043
+          }
+        },
+        "seed_29": {
+          "1": {
+            "fam_acc": 0.2767,
+            "macro_f1": 0.1949,
+            "non_simp_r1": 0.5028,
+            "non_simp_mrr": 0.6639,
+            "infile_r1": 0.1879,
+            "infile_mrr": 0.3761,
+            "hard_r1": 0.5462,
+            "hard_mrr": 0.7077
+          },
+          "2": {
+            "fam_acc": 0.2733,
+            "macro_f1": 0.1982,
+            "non_simp_r1": 0.5,
+            "non_simp_mrr": 0.6627,
+            "infile_r1": 0.1879,
+            "infile_mrr": 0.3798,
+            "hard_r1": 0.5435,
+            "hard_mrr": 0.7057
+          },
+          "4": {
+            "fam_acc": 0.2717,
+            "macro_f1": 0.1937,
+            "non_simp_r1": 0.4958,
+            "non_simp_mrr": 0.6607,
+            "infile_r1": 0.2,
+            "infile_mrr": 0.3903,
+            "hard_r1": 0.5356,
+            "hard_mrr": 0.7011
+          },
+          "6": {
+            "fam_acc": 0.2742,
+            "macro_f1": 0.1966,
+            "non_simp_r1": 0.4958,
+            "non_simp_mrr": 0.6607,
+            "infile_r1": 0.2,
+            "infile_mrr": 0.3912,
+            "hard_r1": 0.5356,
+            "hard_mrr": 0.7012
+          },
+          "8": {
+            "fam_acc": 0.2742,
+            "macro_f1": 0.1966,
+            "non_simp_r1": 0.4958,
+            "non_simp_mrr": 0.6607,
+            "infile_r1": 0.2,
+            "infile_mrr": 0.3912,
+            "hard_r1": 0.5356,
+            "hard_mrr": 0.7012
+          },
+          "12": {
+            "fam_acc": 0.2742,
+            "macro_f1": 0.1966,
+            "non_simp_r1": 0.4958,
+            "non_simp_mrr": 0.6607,
+            "infile_r1": 0.2,
+            "infile_mrr": 0.3912,
+            "hard_r1": 0.5356,
+            "hard_mrr": 0.7012
+          },
+          "16": {
+            "fam_acc": 0.2742,
+            "macro_f1": 0.1966,
+            "non_simp_r1": 0.4958,
+            "non_simp_mrr": 0.6607,
+            "infile_r1": 0.2,
+            "infile_mrr": 0.3912,
+            "hard_r1": 0.5356,
+            "hard_mrr": 0.7012
+          }
+        }
+      }
+    }
+  },
+  "mechinterp_diagnostics": {
+    "lcgrt_v3b_loop": {
+      "init_mode": "identity",
+      "adapter_spectral_audit": {
+        "ws_sigma1": 0.9200005531311035,
+        "we_sigma1": 1.8301446437835693,
+        "ws_we_sigma1_ratio": 0.5026928186416626,
+        "ws_sv_gt1": 0,
+        "we_sv_gt1": 6,
+        "ws_median_sv": 0.733971357345581,
+        "we_median_sv": 0.5278849601745605,
+        "ws_frob": 7.159165859222412,
+        "we_frob": 6.101404190063477,
+        "ws_erank": 89.26380920410156,
+        "we_erank": 62.6541862487793,
+        "top_k_subspace_overlap": 0.2552988827228546,
+        "k": 8
+      },
+      "contraction_audit": {
+        "state_norm_by_K": {
+          "1": 9.7841,
+          "2": 9.8286,
+          "4": 9.8437,
+          "6": 9.8457,
+          "8": 9.8455,
+          "12": 9.8453,
+          "16": 9.8453
+        },
+        "perturbation_gain_by_K": {
+          "1": 0.5407,
+          "2": 0.5381,
+          "4": 0.5385,
+          "6": 0.5378,
+          "8": 0.5389,
+          "12": 0.5394,
+          "16": 0.5393
+        },
+        "cos_to_s16_by_r": {
+          "1": 0.95606,
+          "2": 0.99035,
+          "3": 0.99756,
+          "4": 0.9991,
+          "5": 0.99957,
+          "6": 0.99982,
+          "7": 0.99994,
+          "8": 0.99998,
+          "9": 0.99999,
+          "10": 1.0,
+          "11": 1.0,
+          "12": 1.0,
+          "13": 1.0,
+          "14": 1.0,
+          "15": 1.0,
+          "16": 1.0
+        },
+        "cos_adjacent_by_r": {
+          "1_2": 0.98108,
+          "2_3": 0.99597,
+          "3_4": 0.999,
+          "4_5": 0.99975,
+          "5_6": 0.9999,
+          "6_7": 0.99995,
+          "7_8": 0.99998,
+          "8_9": 0.99999,
+          "9_10": 1.0,
+          "10_11": 1.0,
+          "11_12": 1.0,
+          "12_13": 1.0,
+          "13_14": 1.0,
+          "14_15": 1.0,
+          "15_16": 1.0
+        }
+      },
+      "bpd_pass_audit_core_attn_qkv": {
+        "n_loops": 12,
+        "rank": 16,
+        "early_late_profile_cos": 0.9997427463531494,
+        "per_loop_total_energy": [
+          50.69838,
+          49.12735,
+          48.8014,
+          48.83958,
+          48.88934,
+          48.8923,
+          48.87431,
+          48.85759,
+          48.84904,
+          48.84753,
+          48.84906,
+          48.85106
+        ],
+        "max_late_to_early_ratio": 1.1543222665786743,
+        "min_late_to_early_ratio": 0.9503872394561768,
+        "late_specialized_components": [
+          7,
+          6,
+          11,
+          9
+        ],
+        "early_specialized_components": [
+          8,
+          1,
+          10,
+          4
+        ]
+      },
+      "bpd_pass_audit_core_attn_o": {
+        "n_loops": 12,
+        "rank": 16,
+        "early_late_profile_cos": 0.9999607801437378,
+        "per_loop_total_energy": [
+          16.15863,
+          14.10501,
+          13.82241,
+          13.80308,
+          13.8177,
+          13.82564,
+          13.82484,
+          13.82133,
+          13.81896,
+          13.81831,
+          13.81864,
+          13.81924
+        ],
+        "max_late_to_early_ratio": 1.029338002204895,
+        "min_late_to_early_ratio": 0.9228618741035461,
+        "late_specialized_components": [
+          10,
+          8,
+          15,
+          13
+        ],
+        "early_specialized_components": [
+          9,
+          3,
+          14,
+          2
+        ]
+      },
+      "bpd_pass_audit_core_mlp_w3": {
+        "n_loops": 12,
+        "rank": 16,
+        "early_late_profile_cos": 0.9998615384101868,
+        "per_loop_total_energy": [
+          3.287,
+          2.90841,
+          2.83281,
+          2.82455,
+          2.82881,
+          2.83163,
+          2.83212,
+          2.8317,
+          2.83122,
+          2.83095,
+          2.83087,
+          2.83086
+        ],
+        "max_late_to_early_ratio": 1.0063947439193726,
+        "min_late_to_early_ratio": 0.8987159132957458,
+        "late_specialized_components": [
+          3,
+          10,
+          14,
+          12
+        ],
+        "early_specialized_components": [
+          13,
+          11,
+          0,
+          7
+        ]
+      },
+      "lmt03_depth_gradient_cosines_core": {
+        "depths": [
+          1,
+          2,
+          4,
+          6,
+          8,
+          12
+        ],
+        "grad_norms": {
+          "1": 0.45605,
+          "2": 0.39809,
+          "4": 0.40626,
+          "6": 0.40964,
+          "8": 0.40987,
+          "12": 0.41044
+        },
+        "pair_cos": {
+          "cos_1_2": 0.8337,
+          "cos_1_4": 0.7081,
+          "cos_1_6": 0.6961,
+          "cos_1_8": 0.6947,
+          "cos_1_12": 0.695,
+          "cos_2_4": 0.9546,
+          "cos_2_6": 0.9418,
+          "cos_2_8": 0.9396,
+          "cos_2_12": 0.9393,
+          "cos_4_6": 0.9977,
+          "cos_4_8": 0.9966,
+          "cos_4_12": 0.9962,
+          "cos_6_8": 0.9998,
+          "cos_6_12": 0.9996,
+          "cos_8_12": 0.9999
+        }
+      }
+    },
+    "lcgrt_v3_haar": {
+      "init_mode": "orthogonal",
+      "adapter_spectral_audit": {
+        "ws_sigma1": 1.1630834341049194,
+        "we_sigma1": 2.0747969150543213,
+        "ws_we_sigma1_ratio": 0.5605769753456116,
+        "ws_sv_gt1": 2,
+        "we_sv_gt1": 10,
+        "ws_median_sv": 0.6459205150604248,
+        "we_median_sv": 0.7928628325462341,
+        "ws_frob": 6.498196125030518,
+        "we_frob": 8.570928573608398,
+        "ws_erank": 89.85090637207031,
+        "we_erank": 80.74406433105469,
+        "top_k_subspace_overlap": 0.3451445698738098,
+        "k": 8
+      },
+      "contraction_audit": {
+        "state_norm_by_K": {
+          "1": 9.7046,
+          "2": 9.7381,
+          "4": 9.7428,
+          "6": 9.743,
+          "8": 9.7454,
+          "12": 9.7458,
+          "16": 9.7458
+        },
+        "perturbation_gain_by_K": {
+          "1": 0.5979,
+          "2": 0.5454,
+          "4": 0.5524,
+          "6": 0.5638,
+          "8": 0.5577,
+          "12": 0.551,
+          "16": 0.5513
+        },
+        "cos_to_s16_by_r": {
+          "1": 0.90724,
+          "2": 0.97406,
+          "3": 0.98941,
+          "4": 0.99457,
+          "5": 0.99672,
+          "6": 0.99826,
+          "7": 0.99933,
+          "8": 0.99978,
+          "9": 0.99992,
+          "10": 0.99996,
+          "11": 0.99997,
+          "12": 0.99998,
+          "13": 0.99999,
+          "14": 1.0,
+          "15": 1.0,
+          "16": 1.0
+        },
+        "cos_adjacent_by_r": {
+          "1_2": 0.91571,
+          "2_3": 0.98329,
+          "3_4": 0.99444,
+          "4_5": 0.99782,
+          "5_6": 0.99909,
+          "6_7": 0.99948,
+          "7_8": 0.99974,
+          "8_9": 0.9999,
+          "9_10": 0.99996,
+          "10_11": 0.99999,
+          "11_12": 0.99999,
+          "12_13": 1.0,
+          "13_14": 1.0,
+          "14_15": 1.0,
+          "15_16": 1.0
+        }
+      },
+      "bpd_pass_audit_core_attn_qkv": {
+        "n_loops": 12,
+        "rank": 16,
+        "early_late_profile_cos": 0.9998347163200378,
+        "per_loop_total_energy": [
+          48.78672,
+          50.60283,
+          51.06106,
+          51.08156,
+          51.1246,
+          50.95772,
+          50.95513,
+          50.98946,
+          51.0022,
+          50.99762,
+          51.00439,
+          51.01547
+        ],
+        "max_late_to_early_ratio": 1.0867314338684082,
+        "min_late_to_early_ratio": 0.9030026793479919,
+        "late_specialized_components": [
+          6,
+          13,
+          9,
+          7
+        ],
+        "early_specialized_components": [
+          15,
+          14,
+          10,
+          11
+        ]
+      },
+      "bpd_pass_audit_core_attn_o": {
+        "n_loops": 12,
+        "rank": 16,
+        "early_late_profile_cos": 0.9999560713768005,
+        "per_loop_total_energy": [
+          16.28128,
+          15.30816,
+          15.14542,
+          15.13317,
+          15.0735,
+          15.03712,
+          15.05507,
+          15.08467,
+          15.09384,
+          15.09089,
+          15.08964,
+          15.08954
+        ],
+        "max_late_to_early_ratio": 1.054400086402893,
+        "min_late_to_early_ratio": 0.9497703909873962,
+        "late_specialized_components": [
+          14,
+          7,
+          10,
+          5
+        ],
+        "early_specialized_components": [
+          13,
+          3,
+          6,
+          4
+        ]
+      },
+      "bpd_pass_audit_core_mlp_w3": {
+        "n_loops": 12,
+        "rank": 16,
+        "early_late_profile_cos": 0.9997037053108215,
+        "per_loop_total_energy": [
+          3.84082,
+          3.24443,
+          3.33205,
+          3.28879,
+          3.26629,
+          3.27031,
+          3.2843,
+          3.29896,
+          3.30852,
+          3.31235,
+          3.3144,
+          3.31327
+        ],
+        "max_late_to_early_ratio": 1.053824782371521,
+        "min_late_to_early_ratio": 0.8677462935447693,
+        "late_specialized_components": [
+          15,
+          12,
+          2,
+          4
+        ],
+        "early_specialized_components": [
+          14,
+          6,
+          10,
+          8
+        ]
+      },
+      "lmt03_depth_gradient_cosines_core": {
+        "depths": [
+          1,
+          2,
+          4,
+          6,
+          8,
+          12
+        ],
+        "grad_norms": {
+          "1": 0.34508,
+          "2": 0.29968,
+          "4": 0.2996,
+          "6": 0.29911,
+          "8": 0.2986,
+          "12": 0.29832
+        },
+        "pair_cos": {
+          "cos_1_2": 0.668,
+          "cos_1_4": 0.6176,
+          "cos_1_6": 0.6327,
+          "cos_1_8": 0.6354,
+          "cos_1_12": 0.6362,
+          "cos_2_4": 0.9118,
+          "cos_2_6": 0.91,
+          "cos_2_8": 0.9096,
+          "cos_2_12": 0.9095,
+          "cos_4_6": 0.9905,
+          "cos_4_8": 0.9895,
+          "cos_4_12": 0.989,
+          "cos_6_8": 0.9992,
+          "cos_6_12": 0.9988,
+          "cos_8_12": 1.0
+        }
+      }
+    }
+  },
+  "lsa_dark_fiber": {
+    "lcgrt_v3b_loop": {
+      "init_mode": "identity",
+      "K": 12,
+      "mid_step": 6,
+      "chord_frac": 0.25,
+      "head_rank": 16,
+      "d_model": 96,
+      "dark_fiber_dim": 80,
+      "contrast_im_P_head_energy_frac": 0.7415,
+      "contrast_ker_P_head_energy_frac": 0.2585,
+      "mid_dark_to_sham_fam_ratio": 2.141,
+      "mid_dark_to_sham_prem_ratio": 1.851,
+      "baseline": {
+        "n": 1200,
+        "fam_acc": 0.2875,
+        "macro_f1": 0.2078,
+        "simp_auto_pred_rate": 0.0542,
+        "prem_r1": 0.5119,
+        "prem_r4": 0.8452,
+        "prem_mrr": 0.6689,
+        "prem_mean_margin": -0.1063,
+        "infile_prem": {
+          "n": 165,
+          "prem_r1": 0.1879,
+          "prem_r4": 0.5212,
+          "prem_mrr": 0.3699
+        },
+        "non_simp_prem": {
+          "n": 716,
+          "fam_acc": 0.2849,
+          "non_simp_pred_rate": 0.9679,
+          "prem_r1": 0.5112,
+          "prem_r4": 0.845,
+          "prem_mrr": 0.6684
+        },
+        "hard_multihop": {
+          "n": 379,
+          "fam_acc": 0.2639,
+          "non_simp_pred_rate": 0.9815,
+          "prem_r1": 0.5435,
+          "prem_r4": 0.8997,
+          "prem_mrr": 0.7043
+        },
+        "plain_auto": {
+          "n": 83,
+          "fam_acc": 0.1205,
+          "non_simp_pred_rate": 0.8554,
+          "prem_r1": 0.0,
+          "prem_r4": 0.0,
+          "prem_mrr": 0.0
+        },
+        "collateral_corruption": 0.0,
+        "orig_auto_correct_n": 10,
+        "hard_fam_recovery": 0.0,
+        "orig_hard_wrong_n": 512
+      },
+      "by_position": {
+        "mid_loop": {
+          "dark_fiber_exact": {
+            "mean_abs_fam_logit_delta": 0.000319,
+            "mean_abs_prem_logit_delta": 0.000696,
+            "prem_margin_delta": 0.0,
+            "non_simp_prem_r1": 0.5112,
+            "non_simp_prem_mrr": 0.6684,
+            "infile_prem_r1": 0.1879,
+            "infile_prem_mrr": 0.3702,
+            "hard_multihop_mrr": 0.7043,
+            "collateral_corruption": 0.0,
+            "max_radius_rel_err": 2.89e-07,
+            "max_head_invariance_err": 9.59e-07
+          },
+          "obs_fiber": {
+            "mean_abs_fam_logit_delta": 0.000413,
+            "mean_abs_prem_logit_delta": 0.000717,
+            "prem_margin_delta": 0.0,
+            "non_simp_prem_r1": 0.5112,
+            "non_simp_prem_mrr": 0.6684,
+            "infile_prem_r1": 0.1879,
+            "infile_prem_mrr": 0.3696,
+            "hard_multihop_mrr": 0.7043,
+            "collateral_corruption": 0.0,
+            "max_radius_rel_err": 2.89e-07,
+            "max_head_invariance_err": 0.0
+          },
+          "full_tangent": {
+            "mean_abs_fam_logit_delta": 0.000568,
+            "mean_abs_prem_logit_delta": 0.001135,
+            "prem_margin_delta": 0.0,
+            "non_simp_prem_r1": 0.5112,
+            "non_simp_prem_mrr": 0.6684,
+            "infile_prem_r1": 0.1879,
+            "infile_prem_mrr": 0.3696,
+            "hard_multihop_mrr": 0.7043,
+            "collateral_corruption": 0.0,
+            "max_radius_rel_err": 2.89e-07,
+            "max_head_invariance_err": 0.0
+          },
+          "matched_dark_sham_mean3": {
+            "mean_abs_fam_logit_delta": 0.000149,
+            "mean_abs_prem_logit_delta": 0.000376,
+            "prem_margin_delta": 0.0,
+            "non_simp_prem_r1": 0.5112,
+            "non_simp_prem_mrr": 0.6684,
+            "infile_prem_r1": 0.1879,
+            "infile_prem_mrr": 0.3699,
+            "hard_multihop_mrr": 0.7043,
+            "collateral_corruption": 0.0,
+            "max_radius_rel_err": 1.96e-07,
+            "max_head_invariance_err": 3.66e-07
+          },
+          "matched_tangent_sham_mean3": {
+            "mean_abs_fam_logit_delta": 0.000246,
+            "mean_abs_prem_logit_delta": 0.000604,
+            "prem_margin_delta": 3.3e-05,
+            "non_simp_prem_r1": 0.5112,
+            "non_simp_prem_mrr": 0.668433,
+            "infile_prem_r1": 0.1879,
+            "infile_prem_mrr": 0.369967,
+            "hard_multihop_mrr": 0.7043,
+            "collateral_corruption": 0.0,
+            "max_radius_rel_err": 1.96e-07,
+            "max_head_invariance_err": 0.0
+          },
+          "pure_radial_control": {
+            "mean_abs_fam_logit_delta": 0.000137,
+            "mean_abs_prem_logit_delta": 0.000285,
+            "prem_margin_delta": 0.0,
+            "non_simp_prem_r1": 0.5112,
+            "non_simp_prem_mrr": 0.6684,
+            "infile_prem_r1": 0.1879,
+            "infile_prem_mrr": 0.3702,
+            "hard_multihop_mrr": 0.7043,
+            "collateral_corruption": 0.0,
+            "max_radius_rel_err": 0.0,
+            "max_head_invariance_err": 0.0
+          }
+        },
+        "final_loop": {
+          "dark_fiber_exact": {
+            "mean_abs_fam_logit_delta": 0.0,
+            "mean_abs_prem_logit_delta": 0.0,
+            "prem_margin_delta": 0.0,
+            "non_simp_prem_r1": 0.5112,
+            "non_simp_prem_mrr": 0.6684,
+            "infile_prem_r1": 0.1879,
+            "infile_prem_mrr": 0.3699,
+            "hard_multihop_mrr": 0.7043,
+            "collateral_corruption": 0.0,
+            "max_radius_rel_err": 1.96e-07,
+            "max_head_invariance_err": 1.01e-06
+          },
+          "obs_fiber": {
+            "mean_abs_fam_logit_delta": 0.380053,
+            "mean_abs_prem_logit_delta": 0.868782,
+            "prem_margin_delta": -0.027,
+            "non_simp_prem_r1": 0.5098,
+            "non_simp_prem_mrr": 0.6665,
+            "infile_prem_r1": 0.1576,
+            "infile_prem_mrr": 0.339,
+            "hard_multihop_mrr": 0.7097,
+            "collateral_corruption": 0.9,
+            "max_radius_rel_err": 1.96e-07,
+            "max_head_invariance_err": 0.0
+          },
+          "full_tangent": {
+            "mean_abs_fam_logit_delta": 0.337,
+            "mean_abs_prem_logit_delta": 0.726234,
+            "prem_margin_delta": -0.0365,
+            "non_simp_prem_r1": 0.5098,
+            "non_simp_prem_mrr": 0.6667,
+            "infile_prem_r1": 0.1576,
+            "infile_prem_mrr": 0.3396,
+            "hard_multihop_mrr": 0.7096,
+            "collateral_corruption": 0.9,
+            "max_radius_rel_err": 2.9e-07,
+            "max_head_invariance_err": 0.0
+          },
+          "matched_dark_sham_mean3": {
+            "mean_abs_fam_logit_delta": 0.0,
+            "mean_abs_prem_logit_delta": 0.0,
+            "prem_margin_delta": 0.0,
+            "non_simp_prem_r1": 0.5112,
+            "non_simp_prem_mrr": 0.6684,
+            "infile_prem_r1": 0.1879,
+            "infile_prem_mrr": 0.3699,
+            "hard_multihop_mrr": 0.7043,
+            "collateral_corruption": 0.0,
+            "max_radius_rel_err": 1.97e-07,
+            "max_head_invariance_err": 4.41e-07
+          },
+          "matched_tangent_sham_mean3": {
+            "mean_abs_fam_logit_delta": 0.070218,
+            "mean_abs_prem_logit_delta": 0.114233,
+            "prem_margin_delta": -0.0071,
+            "non_simp_prem_r1": 0.499533,
+            "non_simp_prem_mrr": 0.661033,
+            "infile_prem_r1": 0.185833,
+            "infile_prem_mrr": 0.3654,
+            "hard_multihop_mrr": 0.6979,
+            "collateral_corruption": 0.033333,
+            "max_radius_rel_err": 1.96e-07,
+            "max_head_invariance_err": 0.0
+          },
+          "pure_radial_control": {
+            "mean_abs_fam_logit_delta": 3e-06,
+            "mean_abs_prem_logit_delta": 5e-06,
+            "prem_margin_delta": 0.0,
+            "non_simp_prem_r1": 0.5112,
+            "non_simp_prem_mrr": 0.6684,
+            "infile_prem_r1": 0.1879,
+            "infile_prem_mrr": 0.3699,
+            "hard_multihop_mrr": 0.7043,
+            "collateral_corruption": 0.0,
+            "max_radius_rel_err": 0.0,
+            "max_head_invariance_err": 0.0
+          }
+        }
+      }
+    },
+    "lcgrt_v3_haar": {
+      "init_mode": "orthogonal",
+      "K": 12,
+      "mid_step": 6,
+      "chord_frac": 0.25,
+      "head_rank": 16,
+      "d_model": 96,
+      "dark_fiber_dim": 80,
+      "contrast_im_P_head_energy_frac": 0.7327,
+      "contrast_ker_P_head_energy_frac": 0.2673,
+      "mid_dark_to_sham_fam_ratio": 2.108,
+      "mid_dark_to_sham_prem_ratio": 1.462,
+      "baseline": {
+        "n": 1200,
+        "fam_acc": 0.2858,
+        "macro_f1": 0.2337,
+        "simp_auto_pred_rate": 0.04,
+        "prem_r1": 0.5035,
+        "prem_r4": 0.8508,
+        "prem_mrr": 0.6623,
+        "prem_mean_margin": -0.1088,
+        "infile_prem": {
+          "n": 165,
+          "prem_r1": 0.1758,
+          "prem_r4": 0.5333,
+          "prem_mrr": 0.3637
+        },
+        "non_simp_prem": {
+          "n": 716,
+          "fam_acc": 0.2807,
+          "non_simp_pred_rate": 0.9777,
+          "prem_r1": 0.5028,
+          "prem_r4": 0.8506,
+          "prem_mrr": 0.6618
+        },
+        "hard_multihop": {
+          "n": 379,
+          "fam_acc": 0.2797,
+          "non_simp_pred_rate": 0.9894,
+          "prem_r1": 0.5409,
+          "prem_r4": 0.905,
+          "prem_mrr": 0.7006
+        },
+        "plain_auto": {
+          "n": 83,
+          "fam_acc": 0.1205,
+          "non_simp_pred_rate": 0.8554,
+          "prem_r1": 0.0,
+          "prem_r4": 0.0,
+          "prem_mrr": 0.0
+        },
+        "collateral_corruption": 0.0,
+        "orig_auto_correct_n": 10,
+        "hard_fam_recovery": 0.0,
+        "orig_hard_wrong_n": 515
+      },
+      "by_position": {
+        "mid_loop": {
+          "dark_fiber_exact": {
+            "mean_abs_fam_logit_delta": 0.000156,
+            "mean_abs_prem_logit_delta": 0.000209,
+            "prem_margin_delta": 0.0,
+            "non_simp_prem_r1": 0.5028,
+            "non_simp_prem_mrr": 0.6618,
+            "infile_prem_r1": 0.1758,
+            "infile_prem_mrr": 0.3638,
+            "hard_multihop_mrr": 0.7006,
+            "collateral_corruption": 0.0,
+            "max_radius_rel_err": 1.97e-07,
+            "max_head_invariance_err": 8.35e-07
+          },
+          "obs_fiber": {
+            "mean_abs_fam_logit_delta": 0.000199,
+            "mean_abs_prem_logit_delta": 0.000213,
+            "prem_margin_delta": 0.0,
+            "non_simp_prem_r1": 0.5028,
+            "non_simp_prem_mrr": 0.6618,
+            "infile_prem_r1": 0.1758,
+            "infile_prem_mrr": 0.3638,
+            "hard_multihop_mrr": 0.7006,
+            "collateral_corruption": 0.0,
+            "max_radius_rel_err": 2.93e-07,
+            "max_head_invariance_err": 0.0
+          },
+          "full_tangent": {
+            "mean_abs_fam_logit_delta": 0.000258,
+            "mean_abs_prem_logit_delta": 0.0003,
+            "prem_margin_delta": 0.0,
+            "non_simp_prem_r1": 0.5028,
+            "non_simp_prem_mrr": 0.6618,
+            "infile_prem_r1": 0.1758,
+            "infile_prem_mrr": 0.3638,
+            "hard_multihop_mrr": 0.7006,
+            "collateral_corruption": 0.0,
+            "max_radius_rel_err": 2.93e-07,
+            "max_head_invariance_err": 0.0
+          },
+          "matched_dark_sham_mean3": {
+            "mean_abs_fam_logit_delta": 7.4e-05,
+            "mean_abs_prem_logit_delta": 0.000143,
+            "prem_margin_delta": 0.0,
+            "non_simp_prem_r1": 0.5028,
+            "non_simp_prem_mrr": 0.6618,
+            "infile_prem_r1": 0.1758,
+            "infile_prem_mrr": 0.363733,
+            "hard_multihop_mrr": 0.7006,
+            "collateral_corruption": 0.0,
+            "max_radius_rel_err": 1.98e-07,
+            "max_head_invariance_err": 3.58e-07
+          },
+          "matched_tangent_sham_mean3": {
+            "mean_abs_fam_logit_delta": 0.000103,
+            "mean_abs_prem_logit_delta": 0.00019,
+            "prem_margin_delta": 0.0,
+            "non_simp_prem_r1": 0.5028,
+            "non_simp_prem_mrr": 0.6618,
+            "infile_prem_r1": 0.1758,
+            "infile_prem_mrr": 0.3637,
+            "hard_multihop_mrr": 0.7006,
+            "collateral_corruption": 0.0,
+            "max_radius_rel_err": 1.98e-07,
+            "max_head_invariance_err": 0.0
+          },
+          "pure_radial_control": {
+            "mean_abs_fam_logit_delta": 9.7e-05,
+            "mean_abs_prem_logit_delta": 0.000183,
+            "prem_margin_delta": 0.0,
+            "non_simp_prem_r1": 0.5028,
+            "non_simp_prem_mrr": 0.6618,
+            "infile_prem_r1": 0.1758,
+            "infile_prem_mrr": 0.3637,
+            "hard_multihop_mrr": 0.7006,
+            "collateral_corruption": 0.0,
+            "max_radius_rel_err": 0.0,
+            "max_head_invariance_err": 0.0
+          }
+        },
+        "final_loop": {
+          "dark_fiber_exact": {
+            "mean_abs_fam_logit_delta": 0.0,
+            "mean_abs_prem_logit_delta": 0.0,
+            "prem_margin_delta": 0.0,
+            "non_simp_prem_r1": 0.5028,
+            "non_simp_prem_mrr": 0.6618,
+            "infile_prem_r1": 0.1758,
+            "infile_prem_mrr": 0.3637,
+            "hard_multihop_mrr": 0.7006,
+            "collateral_corruption": 0.0,
+            "max_radius_rel_err": 1.98e-07,
+            "max_head_invariance_err": 8.33e-07
+          },
+          "obs_fiber": {
+            "mean_abs_fam_logit_delta": 0.33409,
+            "mean_abs_prem_logit_delta": 0.87705,
+            "prem_margin_delta": -0.0189,
+            "non_simp_prem_r1": 0.5126,
+            "non_simp_prem_mrr": 0.6669,
+            "infile_prem_r1": 0.1394,
+            "infile_prem_mrr": 0.3326,
+            "hard_multihop_mrr": 0.7105,
+            "collateral_corruption": 1.0,
+            "max_radius_rel_err": 2.94e-07,
+            "max_head_invariance_err": 0.0
+          },
+          "full_tangent": {
+            "mean_abs_fam_logit_delta": 0.287388,
+            "mean_abs_prem_logit_delta": 0.733648,
+            "prem_margin_delta": -0.025,
+            "non_simp_prem_r1": 0.514,
+            "non_simp_prem_mrr": 0.6664,
+            "infile_prem_r1": 0.1455,
+            "infile_prem_mrr": 0.3355,
+            "hard_multihop_mrr": 0.7078,
+            "collateral_corruption": 0.9,
+            "max_radius_rel_err": 2.94e-07,
+            "max_head_invariance_err": 0.0
+          },
+          "matched_dark_sham_mean3": {
+            "mean_abs_fam_logit_delta": 0.0,
+            "mean_abs_prem_logit_delta": 0.0,
+            "prem_margin_delta": 0.0,
+            "non_simp_prem_r1": 0.5028,
+            "non_simp_prem_mrr": 0.6618,
+            "infile_prem_r1": 0.1758,
+            "infile_prem_mrr": 0.3637,
+            "hard_multihop_mrr": 0.7006,
+            "collateral_corruption": 0.0,
+            "max_radius_rel_err": 1.98e-07,
+            "max_head_invariance_err": 3.64e-07
+          },
+          "matched_tangent_sham_mean3": {
+            "mean_abs_fam_logit_delta": 0.069222,
+            "mean_abs_prem_logit_delta": 0.114481,
+            "prem_margin_delta": -0.0042,
+            "non_simp_prem_r1": 0.499067,
+            "non_simp_prem_mrr": 0.659033,
+            "infile_prem_r1": 0.171733,
+            "infile_prem_mrr": 0.36,
+            "hard_multihop_mrr": 0.6986,
+            "collateral_corruption": 0.1,
+            "max_radius_rel_err": 1.98e-07,
+            "max_head_invariance_err": 0.0
+          },
+          "pure_radial_control": {
+            "mean_abs_fam_logit_delta": 2e-06,
+            "mean_abs_prem_logit_delta": 5e-06,
+            "prem_margin_delta": 0.0,
+            "non_simp_prem_r1": 0.5028,
+            "non_simp_prem_mrr": 0.6618,
+            "infile_prem_r1": 0.1758,
+            "infile_prem_mrr": 0.3637,
+            "hard_multihop_mrr": 0.7006,
+            "collateral_corruption": 0.0,
+            "max_radius_rel_err": 0.0,
+            "max_head_invariance_err": 0.0
+          }
+        }
+      }
+    }
+  },
+  "visit_decoupled_steering": {
+    "rank": 8,
+    "K_easy": 6,
+    "K_eval": 12,
+    "adapt_rows_n": 1500,
+    "selected_mode_on_adapt_cv": "early_only",
+    "baseline_K6": {
+      "n": 1200,
+      "fam_acc": 0.2875,
+      "macro_f1": 0.2078,
+      "simp_auto_pred_rate": 0.0542,
+      "prem_r1": 0.5119,
+      "prem_r4": 0.8452,
+      "prem_mrr": 0.6689,
+      "prem_mean_margin": -0.1061,
+      "infile_prem": {
+        "n": 165,
+        "prem_r1": 0.1879,
+        "prem_r4": 0.5212,
+        "prem_mrr": 0.3699
+      },
+      "non_simp_prem": {
+        "n": 716,
+        "fam_acc": 0.2849,
+        "non_simp_pred_rate": 0.9679,
+        "prem_r1": 0.5112,
+        "prem_r4": 0.845,
+        "prem_mrr": 0.6684
+      },
+      "hard_multihop": {
+        "n": 379,
+        "fam_acc": 0.2639,
+        "non_simp_pred_rate": 0.9815,
+        "prem_r1": 0.5435,
+        "prem_r4": 0.8997,
+        "prem_mrr": 0.7043
+      },
+      "plain_auto": {
+        "n": 83,
+        "fam_acc": 0.1205,
+        "non_simp_pred_rate": 0.8554,
+        "prem_r1": 0.0,
+        "prem_r4": 0.0,
+        "prem_mrr": 0.0
+      },
+      "collateral_corruption": 0.0,
+      "orig_auto_correct_n": 10
+    },
+    "baseline_K12": {
+      "n": 1200,
+      "fam_acc": 0.2875,
+      "macro_f1": 0.2078,
+      "simp_auto_pred_rate": 0.0542,
+      "prem_r1": 0.5119,
+      "prem_r4": 0.8452,
+      "prem_mrr": 0.6689,
+      "prem_mean_margin": -0.1063,
+      "infile_prem": {
+        "n": 165,
+        "prem_r1": 0.1879,
+        "prem_r4": 0.5212,
+        "prem_mrr": 0.3699
+      },
+      "non_simp_prem": {
+        "n": 716,
+        "fam_acc": 0.2849,
+        "non_simp_pred_rate": 0.9679,
+        "prem_r1": 0.5112,
+        "prem_r4": 0.845,
+        "prem_mrr": 0.6684
+      },
+      "hard_multihop": {
+        "n": 379,
+        "fam_acc": 0.2639,
+        "non_simp_pred_rate": 0.9815,
+        "prem_r1": 0.5435,
+        "prem_r4": 0.8997,
+        "prem_mrr": 0.7043
+      },
+      "plain_auto": {
+        "n": 83,
+        "fam_acc": 0.1205,
+        "non_simp_pred_rate": 0.8554,
+        "prem_r1": 0.0,
+        "prem_r4": 0.0,
+        "prem_mrr": 0.0
+      },
+      "collateral_corruption": 0.0,
+      "orig_auto_correct_n": 10,
+      "all_fam_collateral_corruption": 0.0,
+      "orig_all_correct_n": 345,
+      "prem_r1_collateral_corruption": 0.0,
+      "orig_prem_r1_correct_n": 367,
+      "hard_fam_recovery": 0.0,
+      "orig_hard_wrong_n": 512
+    },
+    "modes": {
+      "early_only": {
+        "params": 1536,
+        "adapt_holdout_select_score": 0.4918,
+        "val_K6_auto_collateral": 0.4,
+        "val_K6_auto_logit_drift": 0.14959,
+        "val_K12_fam_acc": 0.285,
+        "val_K12_macro_f1": 0.2066,
+        "val_K12_non_simp_prem_r1": 0.5084,
+        "val_K12_non_simp_prem_mrr": 0.6673,
+        "val_K12_infile_prem_r1": 0.1879,
+        "val_K12_infile_prem_mrr": 0.3695,
+        "val_K12_hard_multihop_r1": 0.5409,
+        "val_K12_hard_multihop_mrr": 0.7033,
+        "val_K12_prem_r1_collateral": 0.0054,
+        "val_K12_delta_non_simp_r1": -0.0028,
+        "val_K12_delta_infile_r1": 0.0,
+        "val_K12_delta_hard_mrr": -0.001
+      },
+      "late_only": {
+        "params": 1536,
+        "adapt_holdout_select_score": 0.4687,
+        "val_K6_auto_collateral": 1.0,
+        "val_K6_auto_logit_drift": 0.894,
+        "val_K12_fam_acc": 0.2367,
+        "val_K12_macro_f1": 0.1067,
+        "val_K12_non_simp_prem_r1": 0.5112,
+        "val_K12_non_simp_prem_mrr": 0.6674,
+        "val_K12_infile_prem_r1": 0.1758,
+        "val_K12_infile_prem_mrr": 0.3591,
+        "val_K12_hard_multihop_r1": 0.5646,
+        "val_K12_hard_multihop_mrr": 0.7163,
+        "val_K12_prem_r1_collateral": 0.0436,
+        "val_K12_delta_non_simp_r1": 0.0,
+        "val_K12_delta_infile_r1": -0.0121,
+        "val_K12_delta_hard_mrr": 0.012
+      },
+      "shared_all": {
+        "params": 1536,
+        "adapt_holdout_select_score": 0.4692,
+        "val_K6_auto_collateral": 1.0,
+        "val_K6_auto_logit_drift": 0.89753,
+        "val_K12_fam_acc": 0.2392,
+        "val_K12_macro_f1": 0.1095,
+        "val_K12_non_simp_prem_r1": 0.5112,
+        "val_K12_non_simp_prem_mrr": 0.6677,
+        "val_K12_infile_prem_r1": 0.1758,
+        "val_K12_infile_prem_mrr": 0.3602,
+        "val_K12_hard_multihop_r1": 0.5646,
+        "val_K12_hard_multihop_mrr": 0.7167,
+        "val_K12_prem_r1_collateral": 0.0436,
+        "val_K12_delta_non_simp_r1": 0.0,
+        "val_K12_delta_infile_r1": -0.0121,
+        "val_K12_delta_hard_mrr": 0.0124
+      }
+    }
+  },
+  "cgrt_v3_reranking": {
+    "contexts": [
+      "ctx1_base_K6",
+      "ctx2_deep_radial_K12_r1.25",
+      "ctx3_dark_bpd_K12"
+    ],
+    "adapt_disagreement": {
+      "fam_top1_disagreement_rate": 0.0453,
+      "prem_top1_disagreement_rate": 0.0213,
+      "mean_abs_prem_logit_ctx2_vs_ctx1": 0.0551,
+      "mean_abs_prem_logit_ctx3_vs_ctx1": 0.022
+    },
+    "val_disagreement": {
+      "fam_top1_disagreement_rate": 0.0442,
+      "prem_top1_disagreement_rate": 0.015,
+      "mean_abs_prem_logit_ctx2_vs_ctx1": 0.0544,
+      "mean_abs_prem_logit_ctx3_vs_ctx1": 0.0214
+    },
+    "prem_reranker": {
+      "n_cand_rows": 30951,
+      "n_pos": 1926,
+      "cv_5fold_file_grouped_auc": 0.8458,
+      "train_auc": 0.8477,
+      "weights_std": {
+        "p1": 0.2355,
+        "p2": 0.2357,
+        "p3": 0.2398,
+        "p2_minus_p1": 0.0072,
+        "p3_minus_p1": 0.2308,
+        "p3_minus_p2": 0.1138,
+        "p_max": 0.2326,
+        "p_min": 0.2402,
+        "p_std": -0.2824,
+        "agree_top1": 0.0415,
+        "is_local": 0.2465,
+        "is_infile": -0.0953,
+        "is_global": -0.1339,
+        "bias": -3.5869
+      }
+    },
+    "fam_blend_weights": {
+      "ctx1": 0.3333,
+      "ctx2": 0.3333,
+      "ctx3": 0.3334
+    },
+    "val_evals": {
+      "ctx1_base_K6": {
+        "n": 1200,
+        "fam_acc": 0.2875,
+        "macro_f1": 0.2078,
+        "simp_auto_pred_rate": 0.0542,
+        "prem_r1": 0.5119,
+        "prem_r4": 0.8452,
+        "prem_mrr": 0.6689,
+        "prem_mean_margin": -0.1061,
+        "infile_prem": {
+          "n": 165,
+          "prem_r1": 0.1879,
+          "prem_r4": 0.5212,
+          "prem_mrr": 0.3699
+        },
+        "non_simp_prem": {
+          "n": 716,
+          "fam_acc": 0.2849,
+          "non_simp_pred_rate": 0.9679,
+          "prem_r1": 0.5112,
+          "prem_r4": 0.845,
+          "prem_mrr": 0.6684
+        },
+        "hard_multihop": {
+          "n": 379,
+          "fam_acc": 0.2639,
+          "non_simp_pred_rate": 0.9815,
+          "prem_r1": 0.5435,
+          "prem_r4": 0.8997,
+          "prem_mrr": 0.7043
+        },
+        "plain_auto": {
+          "n": 83,
+          "fam_acc": 0.1205,
+          "non_simp_pred_rate": 0.8554,
+          "prem_r1": 0.0,
+          "prem_r4": 0.0,
+          "prem_mrr": 0.0
+        }
+      },
+      "ctx2_deep_radial_K12_r1.25": {
+        "n": 1200,
+        "fam_acc": 0.2892,
+        "macro_f1": 0.2097,
+        "simp_auto_pred_rate": 0.0567,
+        "prem_r1": 0.5091,
+        "prem_r4": 0.8466,
+        "prem_mrr": 0.6673,
+        "prem_mean_margin": -0.1051,
+        "infile_prem": {
+          "n": 165,
+          "prem_r1": 0.1818,
+          "prem_r4": 0.5212,
+          "prem_mrr": 0.3645
+        },
+        "non_simp_prem": {
+          "n": 716,
+          "fam_acc": 0.2849,
+          "non_simp_pred_rate": 0.9651,
+          "prem_r1": 0.5084,
+          "prem_r4": 0.8464,
+          "prem_mrr": 0.6668
+        },
+        "hard_multihop": {
+          "n": 379,
+          "fam_acc": 0.2665,
+          "non_simp_pred_rate": 0.9815,
+          "prem_r1": 0.5409,
+          "prem_r4": 0.9024,
+          "prem_mrr": 0.7038
+        },
+        "plain_auto": {
+          "n": 83,
+          "fam_acc": 0.1205,
+          "non_simp_pred_rate": 0.8554,
+          "prem_r1": 0.0,
+          "prem_r4": 0.0,
+          "prem_mrr": 0.0
+        }
+      },
+      "ctx3_dark_bpd_K12": {
+        "n": 1200,
+        "fam_acc": 0.2867,
+        "macro_f1": 0.2073,
+        "simp_auto_pred_rate": 0.0525,
+        "prem_r1": 0.5091,
+        "prem_r4": 0.848,
+        "prem_mrr": 0.6676,
+        "prem_mean_margin": -0.1051,
+        "infile_prem": {
+          "n": 165,
+          "prem_r1": 0.1879,
+          "prem_r4": 0.5212,
+          "prem_mrr": 0.3699
+        },
+        "non_simp_prem": {
+          "n": 716,
+          "fam_acc": 0.2807,
+          "non_simp_pred_rate": 0.9693,
+          "prem_r1": 0.5084,
+          "prem_r4": 0.8478,
+          "prem_mrr": 0.6672
+        },
+        "hard_multihop": {
+          "n": 379,
+          "fam_acc": 0.2586,
+          "non_simp_pred_rate": 0.9815,
+          "prem_r1": 0.5409,
+          "prem_r4": 0.9024,
+          "prem_mrr": 0.7031
+        },
+        "plain_auto": {
+          "n": 83,
+          "fam_acc": 0.1205,
+          "non_simp_pred_rate": 0.8554,
+          "prem_r1": 0.0,
+          "prem_r4": 0.0,
+          "prem_mrr": 0.0
+        }
+      },
+      "flop_matched_K16": {
+        "n": 1200,
+        "fam_acc": 0.2875,
+        "macro_f1": 0.2078,
+        "simp_auto_pred_rate": 0.0542,
+        "prem_r1": 0.5119,
+        "prem_r4": 0.8452,
+        "prem_mrr": 0.6689,
+        "prem_mean_margin": -0.1063,
+        "infile_prem": {
+          "n": 165,
+          "prem_r1": 0.1879,
+          "prem_r4": 0.5212,
+          "prem_mrr": 0.3699
+        },
+        "non_simp_prem": {
+          "n": 716,
+          "fam_acc": 0.2849,
+          "non_simp_pred_rate": 0.9679,
+          "prem_r1": 0.5112,
+          "prem_r4": 0.845,
+          "prem_mrr": 0.6684
+        },
+        "hard_multihop": {
+          "n": 379,
+          "fam_acc": 0.2639,
+          "non_simp_pred_rate": 0.9815,
+          "prem_r1": 0.5435,
+          "prem_r4": 0.8997,
+          "prem_mrr": 0.7043
+        },
+        "plain_auto": {
+          "n": 83,
+          "fam_acc": 0.1205,
+          "non_simp_pred_rate": 0.8554,
+          "prem_r1": 0.0,
+          "prem_r4": 0.0,
+          "prem_mrr": 0.0
+        }
+      },
+      "cgrt_v3": {
+        "n": 1200,
+        "fam_acc": 0.2875,
+        "macro_f1": 0.2085,
+        "simp_auto_pred_rate": 0.0542,
+        "prem_r1": 0.4951,
+        "prem_r4": 0.8536,
+        "prem_mrr": 0.6574,
+        "prem_mean_margin": -0.1221,
+        "infile_prem": {
+          "n": 165,
+          "prem_r1": 0.1152,
+          "prem_r4": 0.4788,
+          "prem_mrr": 0.3102
+        },
+        "non_simp_prem": {
+          "n": 716,
+          "fam_acc": 0.2835,
+          "non_simp_pred_rate": 0.9679,
+          "prem_r1": 0.4944,
+          "prem_r4": 0.8534,
+          "prem_mrr": 0.6569
+        },
+        "hard_multihop": {
+          "n": 379,
+          "fam_acc": 0.2639,
+          "non_simp_pred_rate": 0.9815,
+          "prem_r1": 0.5435,
+          "prem_r4": 0.905,
+          "prem_mrr": 0.703
+        },
+        "plain_auto": {
+          "n": 83,
+          "fam_acc": 0.1205,
+          "non_simp_pred_rate": 0.8554,
+          "prem_r1": 0.0,
+          "prem_r4": 0.0,
+          "prem_mrr": 0.0
+        }
+      },
+      "cgrt_shuf": {
+        "n": 1200,
+        "fam_acc": 0.1125,
+        "macro_f1": 0.0944,
+        "simp_auto_pred_rate": 0.1092,
+        "prem_r1": 0.0921,
+        "prem_r4": 0.3347,
+        "prem_mrr": 0.2524,
+        "prem_mean_margin": -18.736,
+        "infile_prem": {
+          "n": 165,
+          "prem_r1": 0.0242,
+          "prem_r4": 0.1576,
+          "prem_mrr": 0.1596
+        },
+        "non_simp_prem": {
+          "n": 716,
+          "fam_acc": 0.1089,
+          "non_simp_pred_rate": 0.8869,
+          "prem_r1": 0.0922,
+          "prem_r4": 0.3338,
+          "prem_mrr": 0.2524
+        },
+        "hard_multihop": {
+          "n": 379,
+          "fam_acc": 0.1108,
+          "non_simp_pred_rate": 0.8997,
+          "prem_r1": 0.1161,
+          "prem_r4": 0.4195,
+          "prem_mrr": 0.3003
+        },
+        "plain_auto": {
+          "n": 83,
+          "fam_acc": 0.1084,
+          "non_simp_pred_rate": 0.8916,
+          "prem_r1": 0.0,
+          "prem_r4": 0.0,
+          "prem_mrr": 0.0
+        }
+      }
+    }
+  },
+  "bpd_nullspace_steering": {
+    "K": 6,
+    "d_in": 96,
+    "ridge_rel": 0.01,
+    "train_keep_full_n": 130,
+    "train_keep_exact_n": 64,
+    "train_keep_prem_exact_n": 64,
+    "adapt_fail_fam_n": 671,
+    "adapt_fail_prem_pairs_n": 500,
+    "baseline": {
+      "n": 1200,
+      "fam_acc": 0.2875,
+      "macro_f1": 0.2078,
+      "simp_auto_pred_rate": 0.0542,
+      "prem_r1": 0.5119,
+      "prem_r4": 0.8452,
+      "prem_mrr": 0.6689,
+      "prem_mean_margin": -0.1061,
+      "infile_prem": {
+        "n": 165,
+        "prem_r1": 0.1879,
+        "prem_r4": 0.5212,
+        "prem_mrr": 0.3699
+      },
+      "non_simp_prem": {
+        "n": 716,
+        "fam_acc": 0.2849,
+        "non_simp_pred_rate": 0.9679,
+        "prem_r1": 0.5112,
+        "prem_r4": 0.845,
+        "prem_mrr": 0.6684
+      },
+      "hard_multihop": {
+        "n": 379,
+        "fam_acc": 0.2639,
+        "non_simp_pred_rate": 0.9815,
+        "prem_r1": 0.5435,
+        "prem_r4": 0.8997,
+        "prem_mrr": 0.7043
+      },
+      "plain_auto": {
+        "n": 83,
+        "fam_acc": 0.1205,
+        "non_simp_pred_rate": 0.8554,
+        "prem_r1": 0.0,
+        "prem_r4": 0.0,
+        "prem_mrr": 0.0
+      },
+      "collateral_corruption": 0.0,
+      "orig_auto_correct_n": 10,
+      "all_fam_collateral_corruption": 0.0,
+      "orig_all_correct_n": 345,
+      "prem_r1_collateral_corruption": 0.0,
+      "orig_prem_r1_correct_n": 367,
+      "hard_fam_recovery": 0.0,
+      "orig_hard_wrong_n": 512
+    },
+    "bpd_nullspace_exact": {
+      "n": 1200,
+      "fam_acc": 0.2758,
+      "macro_f1": 0.2126,
+      "simp_auto_pred_rate": 0.0592,
+      "prem_r1": 0.5105,
+      "prem_r4": 0.8438,
+      "prem_mrr": 0.6679,
+      "prem_mean_margin": -0.0906,
+      "infile_prem": {
+        "n": 165,
+        "prem_r1": 0.1939,
+        "prem_r4": 0.5273,
+        "prem_mrr": 0.3729
+      },
+      "non_simp_prem": {
+        "n": 716,
+        "fam_acc": 0.2765,
+        "non_simp_pred_rate": 0.9637,
+        "prem_r1": 0.5098,
+        "prem_r4": 0.8436,
+        "prem_mrr": 0.6674
+      },
+      "hard_multihop": {
+        "n": 379,
+        "fam_acc": 0.2665,
+        "non_simp_pred_rate": 0.9815,
+        "prem_r1": 0.5462,
+        "prem_r4": 0.8971,
+        "prem_mrr": 0.7062
+      },
+      "plain_auto": {
+        "n": 83,
+        "fam_acc": 0.1325,
+        "non_simp_pred_rate": 0.8313,
+        "prem_r1": 0.0,
+        "prem_r4": 0.0,
+        "prem_mrr": 0.0
+      },
+      "collateral_corruption": 0.0,
+      "orig_auto_correct_n": 10,
+      "all_fam_collateral_corruption": 0.1362,
+      "orig_all_correct_n": 345,
+      "prem_r1_collateral_corruption": 0.0136,
+      "orig_prem_r1_correct_n": 367,
+      "hard_fam_recovery": 0.0449,
+      "orig_hard_wrong_n": 512,
+      "train_fam_keep_leak": 8.681e-17,
+      "train_prem_keep_leak": 7.123e-17,
+      "fam_edit_frob": 1.207,
+      "prem_edit_frob": 0.355,
+      "fam_edit_info": {
+        "d_in": 96,
+        "keep_rank": 64,
+        "null_dim": 32,
+        "keep_leak": 8.681e-17,
+        "edit_frob": 1.207,
+        "raw_frob": 4.0916,
+        "target_resid_rel": 0.9562
+      },
+      "prem_edit_info": {
+        "d_in": 96,
+        "keep_rank": 64,
+        "null_dim": 32,
+        "keep_leak": 7.123e-17,
+        "edit_frob": 0.355,
+        "raw_frob": 4.4765,
+        "target_resid_rel": 0.9537
+      }
+    },
+    "bpd_nullspace_energy90": {
+      "n": 1200,
+      "fam_acc": 0.2125,
+      "macro_f1": 0.1712,
+      "simp_auto_pred_rate": 0.0517,
+      "prem_r1": 0.5091,
+      "prem_r4": 0.8438,
+      "prem_mrr": 0.6645,
+      "prem_mean_margin": -0.0616,
+      "infile_prem": {
+        "n": 165,
+        "prem_r1": 0.2242,
+        "prem_r4": 0.5091,
+        "prem_mrr": 0.3857
+      },
+      "non_simp_prem": {
+        "n": 716,
+        "fam_acc": 0.2402,
+        "non_simp_pred_rate": 0.9707,
+        "prem_r1": 0.5084,
+        "prem_r4": 0.8436,
+        "prem_mrr": 0.664
+      },
+      "hard_multihop": {
+        "n": 379,
+        "fam_acc": 0.2375,
+        "non_simp_pred_rate": 0.9868,
+        "prem_r1": 0.5462,
+        "prem_r4": 0.8997,
+        "prem_mrr": 0.7067
+      },
+      "plain_auto": {
+        "n": 83,
+        "fam_acc": 0.1566,
+        "non_simp_pred_rate": 0.8193,
+        "prem_r1": 0.0,
+        "prem_r4": 0.0,
+        "prem_mrr": 0.0
+      },
+      "collateral_corruption": 0.0,
+      "orig_auto_correct_n": 10,
+      "all_fam_collateral_corruption": 0.7826,
+      "orig_all_correct_n": 345,
+      "prem_r1_collateral_corruption": 0.0436,
+      "orig_prem_r1_correct_n": 367,
+      "hard_fam_recovery": 0.2598,
+      "orig_hard_wrong_n": 512,
+      "train_fam_keep_leak": 0.06038,
+      "train_prem_keep_leak": 0.03182,
+      "fam_edit_frob": 0.6443,
+      "prem_edit_frob": 0.355,
+      "fam_edit_info": {
+        "d_in": 96,
+        "keep_rank": 2,
+        "null_dim": 94,
+        "keep_leak": 0.06038,
+        "edit_frob": 0.6443,
+        "raw_frob": 0.6443,
+        "target_resid_rel": 0.8702
+      },
+      "prem_edit_info": {
+        "d_in": 96,
+        "keep_rank": 4,
+        "null_dim": 92,
+        "keep_leak": 0.03182,
+        "edit_frob": 0.355,
+        "raw_frob": 1.4338,
+        "target_resid_rel": 0.848
+      }
+    },
+    "unprotected_svd": {
+      "n": 1200,
+      "fam_acc": 0.2233,
+      "macro_f1": 0.1602,
+      "simp_auto_pred_rate": 0.0,
+      "prem_r1": 0.2859,
+      "prem_r4": 0.6806,
+      "prem_mrr": 0.4758,
+      "prem_mean_margin": -0.0984,
+      "infile_prem": {
+        "n": 165,
+        "prem_r1": 0.2667,
+        "prem_r4": 0.497,
+        "prem_mrr": 0.4164
+      },
+      "non_simp_prem": {
+        "n": 716,
+        "fam_acc": 0.264,
+        "non_simp_pred_rate": 1.0,
+        "prem_r1": 0.2863,
+        "prem_r4": 0.6802,
+        "prem_mrr": 0.4758
+      },
+      "hard_multihop": {
+        "n": 379,
+        "fam_acc": 0.2639,
+        "non_simp_pred_rate": 1.0,
+        "prem_r1": 0.3483,
+        "prem_r4": 0.7942,
+        "prem_mrr": 0.5487
+      },
+      "plain_auto": {
+        "n": 83,
+        "fam_acc": 0.0361,
+        "non_simp_pred_rate": 1.0,
+        "prem_r1": 0.0,
+        "prem_r4": 0.0,
+        "prem_mrr": 0.0
+      },
+      "collateral_corruption": 0.9,
+      "orig_auto_correct_n": 10,
+      "all_fam_collateral_corruption": 0.771,
+      "orig_all_correct_n": 345,
+      "prem_r1_collateral_corruption": 0.6104,
+      "orig_prem_r1_correct_n": 367,
+      "hard_fam_recovery": 0.2734,
+      "orig_hard_wrong_n": 512,
+      "train_fam_keep_leak": 0.1962,
+      "train_prem_keep_leak": 0.1706,
+      "fam_edit_frob": 0.4362,
+      "prem_edit_frob": 0.355,
+      "fam_edit_info": {
+        "edit_frob": 0.4362,
+        "raw_frob": 0.4362
+      },
+      "prem_edit_info": {
+        "edit_frob": 0.355,
+        "raw_frob": 0.6514
+      }
+    },
+    "label_shuffled_nullspace_sham": {
+      "n": 1200,
+      "fam_acc": 0.2725,
+      "macro_f1": 0.2059,
+      "simp_auto_pred_rate": 0.0533,
+      "prem_r1": 0.5049,
+      "prem_r4": 0.8424,
+      "prem_mrr": 0.6638,
+      "prem_mean_margin": -0.1109,
+      "infile_prem": {
+        "n": 165,
+        "prem_r1": 0.1758,
+        "prem_r4": 0.5394,
+        "prem_mrr": 0.3676
+      },
+      "non_simp_prem": {
+        "n": 716,
+        "fam_acc": 0.2821,
+        "non_simp_pred_rate": 0.9679,
+        "prem_r1": 0.5042,
+        "prem_r4": 0.8422,
+        "prem_mrr": 0.6634
+      },
+      "hard_multihop": {
+        "n": 379,
+        "fam_acc": 0.2665,
+        "non_simp_pred_rate": 0.9842,
+        "prem_r1": 0.533,
+        "prem_r4": 0.8971,
+        "prem_mrr": 0.6981
+      },
+      "plain_auto": {
+        "n": 83,
+        "fam_acc": 0.1205,
+        "non_simp_pred_rate": 0.8554,
+        "prem_r1": 0.0,
+        "prem_r4": 0.0,
+        "prem_mrr": 0.0
+      },
+      "collateral_corruption": 0.0,
+      "orig_auto_correct_n": 10,
+      "all_fam_collateral_corruption": 0.1246,
+      "orig_all_correct_n": 345,
+      "prem_r1_collateral_corruption": 0.0191,
+      "orig_prem_r1_correct_n": 367,
+      "hard_fam_recovery": 0.043,
+      "orig_hard_wrong_n": 512,
+      "train_fam_keep_leak": 3.676e-17,
+      "train_prem_keep_leak": 4.416e-17,
+      "fam_edit_frob": 1.207,
+      "prem_edit_frob": 0.355,
+      "fam_edit_info": {
+        "d_in": 96,
+        "keep_rank": 64,
+        "null_dim": 32,
+        "keep_leak": 3.676e-17,
+        "edit_frob": 1.207,
+        "raw_frob": 2.2981,
+        "target_resid_rel": 0.9676
+      },
+      "prem_edit_info": {
+        "d_in": 96,
+        "keep_rank": 64,
+        "null_dim": 32,
+        "keep_leak": 4.416e-17,
+        "edit_frob": 0.355,
+        "raw_frob": 1.2236,
+        "target_resid_rel": 0.9972
+      }
+    }
+  },
+  "live_lean_certification": {
+    "split_policy": "development_only (val.jsonl.gz ONLY)",
+    "lean_version": "4.19.0",
+    "mathlib_tag": "v4.19.0",
+    "workers": 1,
+    "heartbeats_k": 5000,
+    "cohort_info": {
+      "total_val_files_with_terminal": 159,
+      "intact_olean_val_files_n": 6,
+      "corrupt_disk_oleans_detected": 18,
+      "selected_files": [
+        "Mathlib/Order/Monotone/Defs.lean",
+        "Mathlib/Algebra/Group/Pi/Basic.lean",
+        "Mathlib/Data/Quot.lean",
+        "Mathlib/Control/Traversable/Lemmas.lean",
+        "Mathlib/Logic/Function/Iterate.lean"
+      ],
+      "requested_states": 63
+    },
+    "files_evaluated": 5,
+    "states_requested": 63,
+    "states_reached": 63,
+    "states_certifiable": 60,
+    "human_close8_validity": 0.9667,
+    "non_auto_states_n": 22,
+    "non_auto_pure_states_n": 36,
+    "elapsed_seconds": 128.6,
+    "file_logs": [
+      {
+        "file": "Mathlib/Algebra/Group/Pi/Basic.lean",
+        "selected": 15,
+        "ok": true,
+        "seconds": 39.0,
+        "elab_ms": 24376,
+        "failure": null,
+        "n_errors": 0
+      },
+      {
+        "file": "Mathlib/Control/Traversable/Lemmas.lean",
+        "selected": 13,
+        "ok": true,
+        "seconds": 16.0,
+        "elab_ms": 6595,
+        "failure": null,
+        "n_errors": 0
+      },
+      {
+        "file": "Mathlib/Data/Quot.lean",
+        "selected": 14,
+        "ok": true,
+        "seconds": 24.5,
+        "elab_ms": 15215,
+        "failure": null,
+        "n_errors": 0
+      },
+      {
+        "file": "Mathlib/Logic/Function/Iterate.lean",
+        "selected": 15,
+        "ok": true,
+        "seconds": 21.2,
+        "elab_ms": 10995,
+        "failure": null,
+        "n_errors": 0
+      },
+      {
+        "file": "Mathlib/Order/Monotone/Defs.lean",
+        "selected": 6,
+        "ok": true,
+        "seconds": 27.8,
+        "elab_ms": 15817,
+        "failure": null,
+        "n_errors": 0
+      }
+    ],
+    "policies": {
+      "auto": {
+        "close@1": 0.0,
+        "close@4": 0.6333,
+        "close@8": 0.6333,
+        "close@8_count": 38,
+        "valid@1": 0.0,
+        "non_auto_close@8_count": 0,
+        "non_auto_close@8_rate": 0.0,
+        "non_auto_pure_close@8_count": 14,
+        "non_auto_pure_close@8_rate": 0.3889
+      },
+      "auto_no_exactq": {
+        "close@1": 0.0,
+        "close@4": 0.3667,
+        "close@8": 0.4,
+        "close@8_count": 24,
+        "valid@1": 0.0,
+        "non_auto_close@8_count": 0,
+        "non_auto_close@8_rate": 0.0,
+        "non_auto_pure_close@8_count": 0,
+        "non_auto_pure_close@8_rate": 0.0
+      },
+      "human": {
+        "close@1": 0.9667,
+        "close@4": 0.9667,
+        "close@8": 0.9667,
+        "close@8_count": 58,
+        "valid@1": 1.0,
+        "non_auto_close@8_count": 20,
+        "non_auto_close@8_rate": 0.9091,
+        "non_auto_pure_close@8_count": 34,
+        "non_auto_pure_close@8_rate": 0.9444
+      },
+      "Flat-Struct": {
+        "close@1": 0.2333,
+        "close@4": 0.2833,
+        "close@8": 0.4167,
+        "close@8_count": 25,
+        "valid@1": 0.45,
+        "non_auto_close@8_count": 2,
+        "non_auto_close@8_rate": 0.0909,
+        "non_auto_pure_close@8_count": 4,
+        "non_auto_pure_close@8_rate": 0.1111
+      },
+      "LCGRT-v3-Haar_K6": {
+        "close@1": 0.2833,
+        "close@4": 0.3833,
+        "close@8": 0.4333,
+        "close@8_count": 26,
+        "valid@1": 0.5667,
+        "non_auto_close@8_count": 1,
+        "non_auto_close@8_rate": 0.0455,
+        "non_auto_pure_close@8_count": 3,
+        "non_auto_pure_close@8_rate": 0.0833
+      },
+      "LCGRT-v3B-Loop_K2": {
+        "close@1": 0.2333,
+        "close@4": 0.35,
+        "close@8": 0.4333,
+        "close@8_count": 26,
+        "valid@1": 0.5,
+        "non_auto_close@8_count": 1,
+        "non_auto_close@8_rate": 0.0455,
+        "non_auto_pure_close@8_count": 3,
+        "non_auto_pure_close@8_rate": 0.0833
+      },
+      "LCGRT-v3B-Loop_K6": {
+        "close@1": 0.25,
+        "close@4": 0.35,
+        "close@8": 0.4333,
+        "close@8_count": 26,
+        "valid@1": 0.5167,
+        "non_auto_close@8_count": 1,
+        "non_auto_close@8_rate": 0.0455,
+        "non_auto_pure_close@8_count": 3,
+        "non_auto_pure_close@8_rate": 0.0833
+      },
+      "LCGRT-v3B-Loop_K12": {
+        "close@1": 0.25,
+        "close@4": 0.35,
+        "close@8": 0.4333,
+        "close@8_count": 26,
+        "valid@1": 0.5167,
+        "non_auto_close@8_count": 1,
+        "non_auto_close@8_rate": 0.0455,
+        "non_auto_pure_close@8_count": 3,
+        "non_auto_pure_close@8_rate": 0.0833
+      },
+      "LCGRT-v3B-BPD": {
+        "close@1": 0.25,
+        "close@4": 0.3333,
+        "close@8": 0.4333,
+        "close@8_count": 26,
+        "valid@1": 0.5167,
+        "non_auto_close@8_count": 1,
+        "non_auto_close@8_rate": 0.0455,
+        "non_auto_pure_close@8_count": 3,
+        "non_auto_pure_close@8_rate": 0.0833
+      },
+      "LCGRT-v3B-CGRT": {
+        "close@1": 0.2167,
+        "close@4": 0.35,
+        "close@8": 0.4333,
+        "close@8_count": 26,
+        "valid@1": 0.4333,
+        "non_auto_close@8_count": 1,
+        "non_auto_close@8_rate": 0.0455,
+        "non_auto_pure_close@8_count": 3,
+        "non_auto_pure_close@8_rate": 0.0833
+      },
+      "Flat-Struct+auto": {
+        "close@1": 0.2333,
+        "close@4": 0.6167,
+        "close@8": 0.65,
+        "close@8_count": 39,
+        "valid@1": 0.45,
+        "non_auto_close@8_count": 1,
+        "non_auto_close@8_rate": 0.0455,
+        "non_auto_pure_close@8_count": 15,
+        "non_auto_pure_close@8_rate": 0.4167
+      },
+      "LCGRT-v3-Haar_K6+auto": {
+        "close@1": 0.2833,
+        "close@4": 0.65,
+        "close@8": 0.65,
+        "close@8_count": 39,
+        "valid@1": 0.5667,
+        "non_auto_close@8_count": 1,
+        "non_auto_close@8_rate": 0.0455,
+        "non_auto_pure_close@8_count": 15,
+        "non_auto_pure_close@8_rate": 0.4167
+      },
+      "LCGRT-v3B-Loop_K6+auto": {
+        "close@1": 0.25,
+        "close@4": 0.6333,
+        "close@8": 0.65,
+        "close@8_count": 39,
+        "valid@1": 0.5167,
+        "non_auto_close@8_count": 1,
+        "non_auto_close@8_rate": 0.0455,
+        "non_auto_pure_close@8_count": 15,
+        "non_auto_pure_close@8_rate": 0.4167
+      },
+      "LCGRT-v3B-Loop_K12+auto": {
+        "close@1": 0.25,
+        "close@4": 0.6333,
+        "close@8": 0.65,
+        "close@8_count": 39,
+        "valid@1": 0.5167,
+        "non_auto_close@8_count": 1,
+        "non_auto_close@8_rate": 0.0455,
+        "non_auto_pure_close@8_count": 15,
+        "non_auto_pure_close@8_rate": 0.4167
+      },
+      "LCGRT-v3B-CGRT+auto": {
+        "close@1": 0.2167,
+        "close@4": 0.6,
+        "close@8": 0.65,
+        "close@8_count": 39,
+        "valid@1": 0.4333,
+        "non_auto_close@8_count": 1,
+        "non_auto_close@8_rate": 0.0455,
+        "non_auto_pure_close@8_count": 15,
+        "non_auto_pure_close@8_rate": 0.4167
+      },
+      "LCGRT-v3B-BPD+auto": {
+        "close@1": 0.25,
+        "close@4": 0.6333,
+        "close@8": 0.65,
+        "close@8_count": 39,
+        "valid@1": 0.5167,
+        "non_auto_close@8_count": 1,
+        "non_auto_close@8_rate": 0.0455,
+        "non_auto_pure_close@8_count": 15,
+        "non_auto_pure_close@8_rate": 0.4167
+      }
+    },
+    "h2_paired_tests_vs_auto": {
+      "Flat-Struct+auto": {
+        "delta_close8": 0.0167,
+        "ci95_low": 0.0,
+        "ci95_high": 0.05,
+        "paired_wins_over_auto": 1,
+        "paired_losses_vs_auto": 0,
+        "mcnemar_p_exact_2sided": 1.0
+      },
+      "LCGRT-v3-Haar_K6+auto": {
+        "delta_close8": 0.0167,
+        "ci95_low": 0.0,
+        "ci95_high": 0.05,
+        "paired_wins_over_auto": 1,
+        "paired_losses_vs_auto": 0,
+        "mcnemar_p_exact_2sided": 1.0
+      },
+      "LCGRT-v3B-Loop_K6+auto": {
+        "delta_close8": 0.0167,
+        "ci95_low": 0.0,
+        "ci95_high": 0.05,
+        "paired_wins_over_auto": 1,
+        "paired_losses_vs_auto": 0,
+        "mcnemar_p_exact_2sided": 1.0
+      },
+      "LCGRT-v3B-Loop_K12+auto": {
+        "delta_close8": 0.0167,
+        "ci95_low": 0.0,
+        "ci95_high": 0.05,
+        "paired_wins_over_auto": 1,
+        "paired_losses_vs_auto": 0,
+        "mcnemar_p_exact_2sided": 1.0
+      },
+      "LCGRT-v3B-CGRT+auto": {
+        "delta_close8": 0.0167,
+        "ci95_low": 0.0,
+        "ci95_high": 0.05,
+        "paired_wins_over_auto": 1,
+        "paired_losses_vs_auto": 0,
+        "mcnemar_p_exact_2sided": 1.0
+      },
+      "LCGRT-v3B-BPD+auto": {
+        "delta_close8": 0.0167,
+        "ci95_low": 0.0,
+        "ci95_high": 0.05,
+        "paired_wins_over_auto": 1,
+        "paired_losses_vs_auto": 0,
+        "mcnemar_p_exact_2sided": 1.0
+      }
+    },
+    "non_auto_kernel_verified_wins": {
+      "Flat-Struct": [
+        {
+          "file": "Mathlib/Algebra/Group/Pi/Basic.lean",
+          "decl": "Pi.divInvMonoid",
+          "line": 76,
+          "winning_tactic": "rw [div_eq_mul_inv]",
+          "human_tactic": "exact div_eq_mul_inv _ _"
+        },
+        {
+          "file": "Mathlib/Control/Traversable/Lemmas.lean",
+          "decl": "Traversable.traverse_map'",
+          "line": 111,
+          "winning_tactic": "simp [traverse_comp, traverse_map]",
+          "human_tactic": "rw [comp_apply, traverse_map]"
+        }
+      ],
+      "LCGRT-v3-Haar_K6": [
+        {
+          "file": "Mathlib/Algebra/Group/Pi/Basic.lean",
+          "decl": "Pi.divInvMonoid",
+          "line": 76,
+          "winning_tactic": "rw [div_eq_mul_inv]",
+          "human_tactic": "exact div_eq_mul_inv _ _"
+        }
+      ],
+      "LCGRT-v3B-Loop_K2": [
+        {
+          "file": "Mathlib/Algebra/Group/Pi/Basic.lean",
+          "decl": "Pi.divInvMonoid",
+          "line": 76,
+          "winning_tactic": "rw [div_eq_mul_inv]",
+          "human_tactic": "exact div_eq_mul_inv _ _"
+        }
+      ],
+      "LCGRT-v3B-Loop_K6": [
+        {
+          "file": "Mathlib/Algebra/Group/Pi/Basic.lean",
+          "decl": "Pi.divInvMonoid",
+          "line": 76,
+          "winning_tactic": "rw [div_eq_mul_inv]",
+          "human_tactic": "exact div_eq_mul_inv _ _"
+        }
+      ],
+      "LCGRT-v3B-Loop_K12": [
+        {
+          "file": "Mathlib/Algebra/Group/Pi/Basic.lean",
+          "decl": "Pi.divInvMonoid",
+          "line": 76,
+          "winning_tactic": "rw [div_eq_mul_inv]",
+          "human_tactic": "exact div_eq_mul_inv _ _"
+        }
+      ],
+      "LCGRT-v3B-BPD": [
+        {
+          "file": "Mathlib/Algebra/Group/Pi/Basic.lean",
+          "decl": "Pi.divInvMonoid",
+          "line": 76,
+          "winning_tactic": "simp [div_eq_mul_inv]",
+          "human_tactic": "exact div_eq_mul_inv _ _"
+        }
+      ],
+      "LCGRT-v3B-CGRT": [
+        {
+          "file": "Mathlib/Algebra/Group/Pi/Basic.lean",
+          "decl": "Pi.divInvMonoid",
+          "line": 76,
+          "winning_tactic": "rw [div_eq_mul_inv]",
+          "human_tactic": "exact div_eq_mul_inv _ _"
+        }
+      ],
+      "Flat-Struct+auto": [
+        {
+          "file": "Mathlib/Algebra/Group/Pi/Basic.lean",
+          "decl": "Pi.divInvMonoid",
+          "line": 76,
+          "winning_tactic": "rw [div_eq_mul_inv]",
+          "human_tactic": "exact div_eq_mul_inv _ _"
+        }
+      ],
+      "LCGRT-v3-Haar_K6+auto": [
+        {
+          "file": "Mathlib/Algebra/Group/Pi/Basic.lean",
+          "decl": "Pi.divInvMonoid",
+          "line": 76,
+          "winning_tactic": "rw [div_eq_mul_inv]",
+          "human_tactic": "exact div_eq_mul_inv _ _"
+        }
+      ],
+      "LCGRT-v3B-Loop_K6+auto": [
+        {
+          "file": "Mathlib/Algebra/Group/Pi/Basic.lean",
+          "decl": "Pi.divInvMonoid",
+          "line": 76,
+          "winning_tactic": "rw [div_eq_mul_inv]",
+          "human_tactic": "exact div_eq_mul_inv _ _"
+        }
+      ],
+      "LCGRT-v3B-Loop_K12+auto": [
+        {
+          "file": "Mathlib/Algebra/Group/Pi/Basic.lean",
+          "decl": "Pi.divInvMonoid",
+          "line": 76,
+          "winning_tactic": "rw [div_eq_mul_inv]",
+          "human_tactic": "exact div_eq_mul_inv _ _"
+        }
+      ],
+      "LCGRT-v3B-CGRT+auto": [
+        {
+          "file": "Mathlib/Algebra/Group/Pi/Basic.lean",
+          "decl": "Pi.divInvMonoid",
+          "line": 76,
+          "winning_tactic": "rw [div_eq_mul_inv]",
+          "human_tactic": "exact div_eq_mul_inv _ _"
+        }
+      ],
+      "LCGRT-v3B-BPD+auto": [
+        {
+          "file": "Mathlib/Algebra/Group/Pi/Basic.lean",
+          "decl": "Pi.divInvMonoid",
+          "line": 76,
+          "winning_tactic": "simp [div_eq_mul_inv]",
+          "human_tactic": "exact div_eq_mul_inv _ _"
+        }
+      ]
+    },
+    "non_auto_pure_kernel_verified_wins": {
+      "Flat-Struct": [
+        {
+          "file": "Mathlib/Algebra/Group/Pi/Basic.lean",
+          "decl": "Pi.divInvMonoid",
+          "line": 76,
+          "winning_tactic": "rw [div_eq_mul_inv]",
+          "human_tactic": "exact div_eq_mul_inv _ _"
+        },
+        {
+          "file": "Mathlib/Data/Quot.lean",
+          "decl": "Quotient.eval",
+          "line": 402,
+          "winning_tactic": "apply h",
+          "human_tactic": "exact h i"
+        },
+        {
+          "file": "Mathlib/Data/Quot.lean",
+          "decl": "Quotient.induction_on_pi",
+          "line": 426,
+          "winning_tactic": "apply h",
+          "human_tactic": "apply h"
+        },
+        {
+          "file": "Mathlib/Control/Traversable/Lemmas.lean",
+          "decl": "Traversable.traverse_map'",
+          "line": 111,
+          "winning_tactic": "simp [traverse_comp, traverse_map]",
+          "human_tactic": "rw [comp_apply, traverse_map]"
+        }
+      ],
+      "LCGRT-v3-Haar_K6": [
+        {
+          "file": "Mathlib/Algebra/Group/Pi/Basic.lean",
+          "decl": "Pi.divInvMonoid",
+          "line": 76,
+          "winning_tactic": "rw [div_eq_mul_inv]",
+          "human_tactic": "exact div_eq_mul_inv _ _"
+        },
+        {
+          "file": "Mathlib/Data/Quot.lean",
+          "decl": "Quotient.eval",
+          "line": 402,
+          "winning_tactic": "apply h",
+          "human_tactic": "exact h i"
+        },
+        {
+          "file": "Mathlib/Data/Quot.lean",
+          "decl": "Quotient.induction_on_pi",
+          "line": 426,
+          "winning_tactic": "apply h",
+          "human_tactic": "apply h"
+        }
+      ],
+      "LCGRT-v3B-Loop_K2": [
+        {
+          "file": "Mathlib/Algebra/Group/Pi/Basic.lean",
+          "decl": "Pi.divInvMonoid",
+          "line": 76,
+          "winning_tactic": "rw [div_eq_mul_inv]",
+          "human_tactic": "exact div_eq_mul_inv _ _"
+        },
+        {
+          "file": "Mathlib/Data/Quot.lean",
+          "decl": "Quotient.eval",
+          "line": 402,
+          "winning_tactic": "apply h",
+          "human_tactic": "exact h i"
+        },
+        {
+          "file": "Mathlib/Data/Quot.lean",
+          "decl": "Quotient.induction_on_pi",
+          "line": 426,
+          "winning_tactic": "apply h",
+          "human_tactic": "apply h"
+        }
+      ],
+      "LCGRT-v3B-Loop_K6": [
+        {
+          "file": "Mathlib/Algebra/Group/Pi/Basic.lean",
+          "decl": "Pi.divInvMonoid",
+          "line": 76,
+          "winning_tactic": "rw [div_eq_mul_inv]",
+          "human_tactic": "exact div_eq_mul_inv _ _"
+        },
+        {
+          "file": "Mathlib/Data/Quot.lean",
+          "decl": "Quotient.eval",
+          "line": 402,
+          "winning_tactic": "apply h",
+          "human_tactic": "exact h i"
+        },
+        {
+          "file": "Mathlib/Data/Quot.lean",
+          "decl": "Quotient.induction_on_pi",
+          "line": 426,
+          "winning_tactic": "apply h",
+          "human_tactic": "apply h"
+        }
+      ],
+      "LCGRT-v3B-Loop_K12": [
+        {
+          "file": "Mathlib/Algebra/Group/Pi/Basic.lean",
+          "decl": "Pi.divInvMonoid",
+          "line": 76,
+          "winning_tactic": "rw [div_eq_mul_inv]",
+          "human_tactic": "exact div_eq_mul_inv _ _"
+        },
+        {
+          "file": "Mathlib/Data/Quot.lean",
+          "decl": "Quotient.eval",
+          "line": 402,
+          "winning_tactic": "apply h",
+          "human_tactic": "exact h i"
+        },
+        {
+          "file": "Mathlib/Data/Quot.lean",
+          "decl": "Quotient.induction_on_pi",
+          "line": 426,
+          "winning_tactic": "apply h",
+          "human_tactic": "apply h"
+        }
+      ],
+      "LCGRT-v3B-BPD": [
+        {
+          "file": "Mathlib/Algebra/Group/Pi/Basic.lean",
+          "decl": "Pi.divInvMonoid",
+          "line": 76,
+          "winning_tactic": "simp [div_eq_mul_inv]",
+          "human_tactic": "exact div_eq_mul_inv _ _"
+        },
+        {
+          "file": "Mathlib/Data/Quot.lean",
+          "decl": "Quotient.eval",
+          "line": 402,
+          "winning_tactic": "apply h",
+          "human_tactic": "exact h i"
+        },
+        {
+          "file": "Mathlib/Data/Quot.lean",
+          "decl": "Quotient.induction_on_pi",
+          "line": 426,
+          "winning_tactic": "apply h",
+          "human_tactic": "apply h"
+        }
+      ],
+      "LCGRT-v3B-CGRT": [
+        {
+          "file": "Mathlib/Algebra/Group/Pi/Basic.lean",
+          "decl": "Pi.divInvMonoid",
+          "line": 76,
+          "winning_tactic": "rw [div_eq_mul_inv]",
+          "human_tactic": "exact div_eq_mul_inv _ _"
+        },
+        {
+          "file": "Mathlib/Data/Quot.lean",
+          "decl": "Quotient.eval",
+          "line": 402,
+          "winning_tactic": "apply h",
+          "human_tactic": "exact h i"
+        },
+        {
+          "file": "Mathlib/Data/Quot.lean",
+          "decl": "Quotient.induction_on_pi",
+          "line": 426,
+          "winning_tactic": "apply h",
+          "human_tactic": "apply h"
+        }
+      ],
+      "Flat-Struct+auto": [
+        {
+          "file": "Mathlib/Order/Monotone/Defs.lean",
+          "decl": "monotone_iff_apply\u2082",
+          "line": 513,
+          "winning_tactic": "exact?",
+          "human_tactic": "simp [Monotone, Pi.le_def, @forall_swap \u03b9]"
+        },
+        {
+          "file": "Mathlib/Order/Monotone/Defs.lean",
+          "decl": "antitone_iff_apply\u2082",
+          "line": 516,
+          "winning_tactic": "exact?",
+          "human_tactic": "simp [Antitone, Pi.le_def, @forall_swap \u03b9]"
+        },
+        {
+          "file": "Mathlib/Algebra/Group/Pi/Basic.lean",
+          "decl": "Pi.divInvMonoid",
+          "line": 76,
+          "winning_tactic": "rw [div_eq_mul_inv]",
+          "human_tactic": "exact div_eq_mul_inv _ _"
+        },
+        {
+          "file": "Mathlib/Algebra/Group/Pi/Basic.lean",
+          "decl": "Pi.mulSingle_comm",
+          "line": 194,
+          "winning_tactic": "exact?",
+          "human_tactic": "simp [mulSingle_apply, eq_comm]"
+        },
+        {
+          "file": "Mathlib/Algebra/Group/Pi/Basic.lean",
+          "decl": "Function.extend_mul",
+          "line": 262,
+          "winning_tactic": "exact?",
+          "human_tactic": "classical\nfunext x\nsimp only [not_exists, extend_def, Pi.mul_apply, apply_dite\u2082, dite_eq_ite, ite_self]"
+        },
+        {
+          "file": "Mathlib/Data/Quot.lean",
+          "decl": "Quotient.eval",
+          "line": 402,
+          "winning_tactic": "exact?",
+          "human_tactic": "exact h i"
+        },
+        {
+          "file": "Mathlib/Data/Quot.lean",
+          "decl": "Quotient.induction_on_pi",
+          "line": 426,
+          "winning_tactic": "exact?",
+          "human_tactic": "apply h"
+        },
+        {
+          "file": "Mathlib/Control/Traversable/Lemmas.lean",
+          "decl": "Traversable.map_traverse",
+          "line": 67,
+          "winning_tactic": "exact?",
+          "human_tactic": "apply Comp.applicative_comp_id"
+        },
+        {
+          "file": "Mathlib/Control/Traversable/Lemmas.lean",
+          "decl": "Traversable.traverse_map",
+          "line": 73,
+          "winning_tactic": "exact?",
+          "human_tactic": "apply Comp.applicative_id_comp"
+        },
+        {
+          "file": "Mathlib/Control/Traversable/Lemmas.lean",
+          "decl": "Traversable.id_sequence",
+          "line": 81,
+          "winning_tactic": "exact?",
+          "human_tactic": "simp [sequence, traverse_map, id_traverse]"
+        },
+        {
+          "file": "Mathlib/Control/Traversable/Lemmas.lean",
+          "decl": "Traversable.naturality'",
+          "line": 88,
+          "winning_tactic": "exact?",
+          "human_tactic": "simp [sequence, naturality, traverse_map]"
+        },
+        {
+          "file": "Mathlib/Logic/Function/Iterate.lean",
+          "decl": "Function.Commute.iterate_eq_of_map_eq",
+          "line": 132,
+          "winning_tactic": "exact?",
+          "human_tactic": "simp only [iterate_succ_apply, hx, (h.iterate_left n).eq, ihn, ((refl g).iterate_right n).eq]"
+        },
+        {
+          "file": "Mathlib/Logic/Function/Iterate.lean",
+          "decl": "Function.LeftInverse.iterate",
+          "line": 190,
+          "winning_tactic": "exact?",
+          "human_tactic": "exact ihn.comp hg"
+        },
+        {
+          "file": "Mathlib/Logic/Function/Iterate.lean",
+          "decl": "Function.iterate_cancel",
+          "line": 209,
+          "winning_tactic": "exact?",
+          "human_tactic": "simp [Nat.sub_eq_zero_of_le h]"
+        },
+        {
+          "file": "Mathlib/Logic/Function/Iterate.lean",
+          "decl": "List.foldr_const",
+          "line": 229,
+          "winning_tactic": "exact?",
+          "human_tactic": "rw [length_cons, foldr, foldr_const f b l, iterate_succ_apply']"
+        }
+      ],
+      "LCGRT-v3-Haar_K6+auto": [
+        {
+          "file": "Mathlib/Order/Monotone/Defs.lean",
+          "decl": "monotone_iff_apply\u2082",
+          "line": 513,
+          "winning_tactic": "exact?",
+          "human_tactic": "simp [Monotone, Pi.le_def, @forall_swap \u03b9]"
+        },
+        {
+          "file": "Mathlib/Order/Monotone/Defs.lean",
+          "decl": "antitone_iff_apply\u2082",
+          "line": 516,
+          "winning_tactic": "exact?",
+          "human_tactic": "simp [Antitone, Pi.le_def, @forall_swap \u03b9]"
+        },
+        {
+          "file": "Mathlib/Algebra/Group/Pi/Basic.lean",
+          "decl": "Pi.divInvMonoid",
+          "line": 76,
+          "winning_tactic": "rw [div_eq_mul_inv]",
+          "human_tactic": "exact div_eq_mul_inv _ _"
+        },
+        {
+          "file": "Mathlib/Algebra/Group/Pi/Basic.lean",
+          "decl": "Pi.mulSingle_comm",
+          "line": 194,
+          "winning_tactic": "exact?",
+          "human_tactic": "simp [mulSingle_apply, eq_comm]"
+        },
+        {
+          "file": "Mathlib/Algebra/Group/Pi/Basic.lean",
+          "decl": "Function.extend_mul",
+          "line": 262,
+          "winning_tactic": "exact?",
+          "human_tactic": "classical\nfunext x\nsimp only [not_exists, extend_def, Pi.mul_apply, apply_dite\u2082, dite_eq_ite, ite_self]"
+        },
+        {
+          "file": "Mathlib/Data/Quot.lean",
+          "decl": "Quotient.eval",
+          "line": 402,
+          "winning_tactic": "exact?",
+          "human_tactic": "exact h i"
+        },
+        {
+          "file": "Mathlib/Data/Quot.lean",
+          "decl": "Quotient.induction_on_pi",
+          "line": 426,
+          "winning_tactic": "exact?",
+          "human_tactic": "apply h"
+        },
+        {
+          "file": "Mathlib/Control/Traversable/Lemmas.lean",
+          "decl": "Traversable.map_traverse",
+          "line": 67,
+          "winning_tactic": "exact?",
+          "human_tactic": "apply Comp.applicative_comp_id"
+        },
+        {
+          "file": "Mathlib/Control/Traversable/Lemmas.lean",
+          "decl": "Traversable.traverse_map",
+          "line": 73,
+          "winning_tactic": "exact?",
+          "human_tactic": "apply Comp.applicative_id_comp"
+        },
+        {
+          "file": "Mathlib/Control/Traversable/Lemmas.lean",
+          "decl": "Traversable.id_sequence",
+          "line": 81,
+          "winning_tactic": "exact?",
+          "human_tactic": "simp [sequence, traverse_map, id_traverse]"
+        },
+        {
+          "file": "Mathlib/Control/Traversable/Lemmas.lean",
+          "decl": "Traversable.naturality'",
+          "line": 88,
+          "winning_tactic": "exact?",
+          "human_tactic": "simp [sequence, naturality, traverse_map]"
+        },
+        {
+          "file": "Mathlib/Logic/Function/Iterate.lean",
+          "decl": "Function.Commute.iterate_eq_of_map_eq",
+          "line": 132,
+          "winning_tactic": "exact?",
+          "human_tactic": "simp only [iterate_succ_apply, hx, (h.iterate_left n).eq, ihn, ((refl g).iterate_right n).eq]"
+        },
+        {
+          "file": "Mathlib/Logic/Function/Iterate.lean",
+          "decl": "Function.LeftInverse.iterate",
+          "line": 190,
+          "winning_tactic": "exact?",
+          "human_tactic": "exact ihn.comp hg"
+        },
+        {
+          "file": "Mathlib/Logic/Function/Iterate.lean",
+          "decl": "Function.iterate_cancel",
+          "line": 209,
+          "winning_tactic": "exact?",
+          "human_tactic": "simp [Nat.sub_eq_zero_of_le h]"
+        },
+        {
+          "file": "Mathlib/Logic/Function/Iterate.lean",
+          "decl": "List.foldr_const",
+          "line": 229,
+          "winning_tactic": "exact?",
+          "human_tactic": "rw [length_cons, foldr, foldr_const f b l, iterate_succ_apply']"
+        }
+      ],
+      "LCGRT-v3B-Loop_K6+auto": [
+        {
+          "file": "Mathlib/Order/Monotone/Defs.lean",
+          "decl": "monotone_iff_apply\u2082",
+          "line": 513,
+          "winning_tactic": "exact?",
+          "human_tactic": "simp [Monotone, Pi.le_def, @forall_swap \u03b9]"
+        },
+        {
+          "file": "Mathlib/Order/Monotone/Defs.lean",
+          "decl": "antitone_iff_apply\u2082",
+          "line": 516,
+          "winning_tactic": "exact?",
+          "human_tactic": "simp [Antitone, Pi.le_def, @forall_swap \u03b9]"
+        },
+        {
+          "file": "Mathlib/Algebra/Group/Pi/Basic.lean",
+          "decl": "Pi.divInvMonoid",
+          "line": 76,
+          "winning_tactic": "rw [div_eq_mul_inv]",
+          "human_tactic": "exact div_eq_mul_inv _ _"
+        },
+        {
+          "file": "Mathlib/Algebra/Group/Pi/Basic.lean",
+          "decl": "Pi.mulSingle_comm",
+          "line": 194,
+          "winning_tactic": "exact?",
+          "human_tactic": "simp [mulSingle_apply, eq_comm]"
+        },
+        {
+          "file": "Mathlib/Algebra/Group/Pi/Basic.lean",
+          "decl": "Function.extend_mul",
+          "line": 262,
+          "winning_tactic": "exact?",
+          "human_tactic": "classical\nfunext x\nsimp only [not_exists, extend_def, Pi.mul_apply, apply_dite\u2082, dite_eq_ite, ite_self]"
+        },
+        {
+          "file": "Mathlib/Data/Quot.lean",
+          "decl": "Quotient.eval",
+          "line": 402,
+          "winning_tactic": "exact?",
+          "human_tactic": "exact h i"
+        },
+        {
+          "file": "Mathlib/Data/Quot.lean",
+          "decl": "Quotient.induction_on_pi",
+          "line": 426,
+          "winning_tactic": "exact?",
+          "human_tactic": "apply h"
+        },
+        {
+          "file": "Mathlib/Control/Traversable/Lemmas.lean",
+          "decl": "Traversable.map_traverse",
+          "line": 67,
+          "winning_tactic": "exact?",
+          "human_tactic": "apply Comp.applicative_comp_id"
+        },
+        {
+          "file": "Mathlib/Control/Traversable/Lemmas.lean",
+          "decl": "Traversable.traverse_map",
+          "line": 73,
+          "winning_tactic": "exact?",
+          "human_tactic": "apply Comp.applicative_id_comp"
+        },
+        {
+          "file": "Mathlib/Control/Traversable/Lemmas.lean",
+          "decl": "Traversable.id_sequence",
+          "line": 81,
+          "winning_tactic": "exact?",
+          "human_tactic": "simp [sequence, traverse_map, id_traverse]"
+        },
+        {
+          "file": "Mathlib/Control/Traversable/Lemmas.lean",
+          "decl": "Traversable.naturality'",
+          "line": 88,
+          "winning_tactic": "exact?",
+          "human_tactic": "simp [sequence, naturality, traverse_map]"
+        },
+        {
+          "file": "Mathlib/Logic/Function/Iterate.lean",
+          "decl": "Function.Commute.iterate_eq_of_map_eq",
+          "line": 132,
+          "winning_tactic": "exact?",
+          "human_tactic": "simp only [iterate_succ_apply, hx, (h.iterate_left n).eq, ihn, ((refl g).iterate_right n).eq]"
+        },
+        {
+          "file": "Mathlib/Logic/Function/Iterate.lean",
+          "decl": "Function.LeftInverse.iterate",
+          "line": 190,
+          "winning_tactic": "exact?",
+          "human_tactic": "exact ihn.comp hg"
+        },
+        {
+          "file": "Mathlib/Logic/Function/Iterate.lean",
+          "decl": "Function.iterate_cancel",
+          "line": 209,
+          "winning_tactic": "exact?",
+          "human_tactic": "simp [Nat.sub_eq_zero_of_le h]"
+        },
+        {
+          "file": "Mathlib/Logic/Function/Iterate.lean",
+          "decl": "List.foldr_const",
+          "line": 229,
+          "winning_tactic": "exact?",
+          "human_tactic": "rw [length_cons, foldr, foldr_const f b l, iterate_succ_apply']"
+        }
+      ],
+      "LCGRT-v3B-Loop_K12+auto": [
+        {
+          "file": "Mathlib/Order/Monotone/Defs.lean",
+          "decl": "monotone_iff_apply\u2082",
+          "line": 513,
+          "winning_tactic": "exact?",
+          "human_tactic": "simp [Monotone, Pi.le_def, @forall_swap \u03b9]"
+        },
+        {
+          "file": "Mathlib/Order/Monotone/Defs.lean",
+          "decl": "antitone_iff_apply\u2082",
+          "line": 516,
+          "winning_tactic": "exact?",
+          "human_tactic": "simp [Antitone, Pi.le_def, @forall_swap \u03b9]"
+        },
+        {
+          "file": "Mathlib/Algebra/Group/Pi/Basic.lean",
+          "decl": "Pi.divInvMonoid",
+          "line": 76,
+          "winning_tactic": "rw [div_eq_mul_inv]",
+          "human_tactic": "exact div_eq_mul_inv _ _"
+        },
+        {
+          "file": "Mathlib/Algebra/Group/Pi/Basic.lean",
+          "decl": "Pi.mulSingle_comm",
+          "line": 194,
+          "winning_tactic": "exact?",
+          "human_tactic": "simp [mulSingle_apply, eq_comm]"
+        },
+        {
+          "file": "Mathlib/Algebra/Group/Pi/Basic.lean",
+          "decl": "Function.extend_mul",
+          "line": 262,
+          "winning_tactic": "exact?",
+          "human_tactic": "classical\nfunext x\nsimp only [not_exists, extend_def, Pi.mul_apply, apply_dite\u2082, dite_eq_ite, ite_self]"
+        },
+        {
+          "file": "Mathlib/Data/Quot.lean",
+          "decl": "Quotient.eval",
+          "line": 402,
+          "winning_tactic": "exact?",
+          "human_tactic": "exact h i"
+        },
+        {
+          "file": "Mathlib/Data/Quot.lean",
+          "decl": "Quotient.induction_on_pi",
+          "line": 426,
+          "winning_tactic": "exact?",
+          "human_tactic": "apply h"
+        },
+        {
+          "file": "Mathlib/Control/Traversable/Lemmas.lean",
+          "decl": "Traversable.map_traverse",
+          "line": 67,
+          "winning_tactic": "exact?",
+          "human_tactic": "apply Comp.applicative_comp_id"
+        },
+        {
+          "file": "Mathlib/Control/Traversable/Lemmas.lean",
+          "decl": "Traversable.traverse_map",
+          "line": 73,
+          "winning_tactic": "exact?",
+          "human_tactic": "apply Comp.applicative_id_comp"
+        },
+        {
+          "file": "Mathlib/Control/Traversable/Lemmas.lean",
+          "decl": "Traversable.id_sequence",
+          "line": 81,
+          "winning_tactic": "exact?",
+          "human_tactic": "simp [sequence, traverse_map, id_traverse]"
+        },
+        {
+          "file": "Mathlib/Control/Traversable/Lemmas.lean",
+          "decl": "Traversable.naturality'",
+          "line": 88,
+          "winning_tactic": "exact?",
+          "human_tactic": "simp [sequence, naturality, traverse_map]"
+        },
+        {
+          "file": "Mathlib/Logic/Function/Iterate.lean",
+          "decl": "Function.Commute.iterate_eq_of_map_eq",
+          "line": 132,
+          "winning_tactic": "exact?",
+          "human_tactic": "simp only [iterate_succ_apply, hx, (h.iterate_left n).eq, ihn, ((refl g).iterate_right n).eq]"
+        },
+        {
+          "file": "Mathlib/Logic/Function/Iterate.lean",
+          "decl": "Function.LeftInverse.iterate",
+          "line": 190,
+          "winning_tactic": "exact?",
+          "human_tactic": "exact ihn.comp hg"
+        },
+        {
+          "file": "Mathlib/Logic/Function/Iterate.lean",
+          "decl": "Function.iterate_cancel",
+          "line": 209,
+          "winning_tactic": "exact?",
+          "human_tactic": "simp [Nat.sub_eq_zero_of_le h]"
+        },
+        {
+          "file": "Mathlib/Logic/Function/Iterate.lean",
+          "decl": "List.foldr_const",
+          "line": 229,
+          "winning_tactic": "exact?",
+          "human_tactic": "rw [length_cons, foldr, foldr_const f b l, iterate_succ_apply']"
+        }
+      ],
+      "LCGRT-v3B-CGRT+auto": [
+        {
+          "file": "Mathlib/Order/Monotone/Defs.lean",
+          "decl": "monotone_iff_apply\u2082",
+          "line": 513,
+          "winning_tactic": "exact?",
+          "human_tactic": "simp [Monotone, Pi.le_def, @forall_swap \u03b9]"
+        },
+        {
+          "file": "Mathlib/Order/Monotone/Defs.lean",
+          "decl": "antitone_iff_apply\u2082",
+          "line": 516,
+          "winning_tactic": "exact?",
+          "human_tactic": "simp [Antitone, Pi.le_def, @forall_swap \u03b9]"
+        },
+        {
+          "file": "Mathlib/Algebra/Group/Pi/Basic.lean",
+          "decl": "Pi.divInvMonoid",
+          "line": 76,
+          "winning_tactic": "rw [div_eq_mul_inv]",
+          "human_tactic": "exact div_eq_mul_inv _ _"
+        },
+        {
+          "file": "Mathlib/Algebra/Group/Pi/Basic.lean",
+          "decl": "Pi.mulSingle_comm",
+          "line": 194,
+          "winning_tactic": "exact?",
+          "human_tactic": "simp [mulSingle_apply, eq_comm]"
+        },
+        {
+          "file": "Mathlib/Algebra/Group/Pi/Basic.lean",
+          "decl": "Function.extend_mul",
+          "line": 262,
+          "winning_tactic": "exact?",
+          "human_tactic": "classical\nfunext x\nsimp only [not_exists, extend_def, Pi.mul_apply, apply_dite\u2082, dite_eq_ite, ite_self]"
+        },
+        {
+          "file": "Mathlib/Data/Quot.lean",
+          "decl": "Quotient.eval",
+          "line": 402,
+          "winning_tactic": "exact?",
+          "human_tactic": "exact h i"
+        },
+        {
+          "file": "Mathlib/Data/Quot.lean",
+          "decl": "Quotient.induction_on_pi",
+          "line": 426,
+          "winning_tactic": "exact?",
+          "human_tactic": "apply h"
+        },
+        {
+          "file": "Mathlib/Control/Traversable/Lemmas.lean",
+          "decl": "Traversable.map_traverse",
+          "line": 67,
+          "winning_tactic": "exact?",
+          "human_tactic": "apply Comp.applicative_comp_id"
+        },
+        {
+          "file": "Mathlib/Control/Traversable/Lemmas.lean",
+          "decl": "Traversable.traverse_map",
+          "line": 73,
+          "winning_tactic": "exact?",
+          "human_tactic": "apply Comp.applicative_id_comp"
+        },
+        {
+          "file": "Mathlib/Control/Traversable/Lemmas.lean",
+          "decl": "Traversable.id_sequence",
+          "line": 81,
+          "winning_tactic": "exact?",
+          "human_tactic": "simp [sequence, traverse_map, id_traverse]"
+        },
+        {
+          "file": "Mathlib/Control/Traversable/Lemmas.lean",
+          "decl": "Traversable.naturality'",
+          "line": 88,
+          "winning_tactic": "exact?",
+          "human_tactic": "simp [sequence, naturality, traverse_map]"
+        },
+        {
+          "file": "Mathlib/Logic/Function/Iterate.lean",
+          "decl": "Function.Commute.iterate_eq_of_map_eq",
+          "line": 132,
+          "winning_tactic": "exact?",
+          "human_tactic": "simp only [iterate_succ_apply, hx, (h.iterate_left n).eq, ihn, ((refl g).iterate_right n).eq]"
+        },
+        {
+          "file": "Mathlib/Logic/Function/Iterate.lean",
+          "decl": "Function.LeftInverse.iterate",
+          "line": 190,
+          "winning_tactic": "exact?",
+          "human_tactic": "exact ihn.comp hg"
+        },
+        {
+          "file": "Mathlib/Logic/Function/Iterate.lean",
+          "decl": "Function.iterate_cancel",
+          "line": 209,
+          "winning_tactic": "exact?",
+          "human_tactic": "simp [Nat.sub_eq_zero_of_le h]"
+        },
+        {
+          "file": "Mathlib/Logic/Function/Iterate.lean",
+          "decl": "List.foldr_const",
+          "line": 229,
+          "winning_tactic": "exact?",
+          "human_tactic": "rw [length_cons, foldr, foldr_const f b l, iterate_succ_apply']"
+        }
+      ],
+      "LCGRT-v3B-BPD+auto": [
+        {
+          "file": "Mathlib/Order/Monotone/Defs.lean",
+          "decl": "monotone_iff_apply\u2082",
+          "line": 513,
+          "winning_tactic": "exact?",
+          "human_tactic": "simp [Monotone, Pi.le_def, @forall_swap \u03b9]"
+        },
+        {
+          "file": "Mathlib/Order/Monotone/Defs.lean",
+          "decl": "antitone_iff_apply\u2082",
+          "line": 516,
+          "winning_tactic": "exact?",
+          "human_tactic": "simp [Antitone, Pi.le_def, @forall_swap \u03b9]"
+        },
+        {
+          "file": "Mathlib/Algebra/Group/Pi/Basic.lean",
+          "decl": "Pi.divInvMonoid",
+          "line": 76,
+          "winning_tactic": "simp [div_eq_mul_inv]",
+          "human_tactic": "exact div_eq_mul_inv _ _"
+        },
+        {
+          "file": "Mathlib/Algebra/Group/Pi/Basic.lean",
+          "decl": "Pi.mulSingle_comm",
+          "line": 194,
+          "winning_tactic": "exact?",
+          "human_tactic": "simp [mulSingle_apply, eq_comm]"
+        },
+        {
+          "file": "Mathlib/Algebra/Group/Pi/Basic.lean",
+          "decl": "Function.extend_mul",
+          "line": 262,
+          "winning_tactic": "exact?",
+          "human_tactic": "classical\nfunext x\nsimp only [not_exists, extend_def, Pi.mul_apply, apply_dite\u2082, dite_eq_ite, ite_self]"
+        },
+        {
+          "file": "Mathlib/Data/Quot.lean",
+          "decl": "Quotient.eval",
+          "line": 402,
+          "winning_tactic": "exact?",
+          "human_tactic": "exact h i"
+        },
+        {
+          "file": "Mathlib/Data/Quot.lean",
+          "decl": "Quotient.induction_on_pi",
+          "line": 426,
+          "winning_tactic": "exact?",
+          "human_tactic": "apply h"
+        },
+        {
+          "file": "Mathlib/Control/Traversable/Lemmas.lean",
+          "decl": "Traversable.map_traverse",
+          "line": 67,
+          "winning_tactic": "exact?",
+          "human_tactic": "apply Comp.applicative_comp_id"
+        },
+        {
+          "file": "Mathlib/Control/Traversable/Lemmas.lean",
+          "decl": "Traversable.traverse_map",
+          "line": 73,
+          "winning_tactic": "exact?",
+          "human_tactic": "apply Comp.applicative_id_comp"
+        },
+        {
+          "file": "Mathlib/Control/Traversable/Lemmas.lean",
+          "decl": "Traversable.id_sequence",
+          "line": 81,
+          "winning_tactic": "exact?",
+          "human_tactic": "simp [sequence, traverse_map, id_traverse]"
+        },
+        {
+          "file": "Mathlib/Control/Traversable/Lemmas.lean",
+          "decl": "Traversable.naturality'",
+          "line": 88,
+          "winning_tactic": "exact?",
+          "human_tactic": "simp [sequence, naturality, traverse_map]"
+        },
+        {
+          "file": "Mathlib/Logic/Function/Iterate.lean",
+          "decl": "Function.Commute.iterate_eq_of_map_eq",
+          "line": 132,
+          "winning_tactic": "exact?",
+          "human_tactic": "simp only [iterate_succ_apply, hx, (h.iterate_left n).eq, ihn, ((refl g).iterate_right n).eq]"
+        },
+        {
+          "file": "Mathlib/Logic/Function/Iterate.lean",
+          "decl": "Function.LeftInverse.iterate",
+          "line": 190,
+          "winning_tactic": "exact?",
+          "human_tactic": "exact ihn.comp hg"
+        },
+        {
+          "file": "Mathlib/Logic/Function/Iterate.lean",
+          "decl": "Function.iterate_cancel",
+          "line": 209,
+          "winning_tactic": "exact?",
+          "human_tactic": "simp [Nat.sub_eq_zero_of_le h]"
+        },
+        {
+          "file": "Mathlib/Logic/Function/Iterate.lean",
+          "decl": "List.foldr_const",
+          "line": 229,
+          "winning_tactic": "exact?",
+          "human_tactic": "rw [length_cons, foldr, foldr_const f b l, iterate_succ_apply']"
+        }
+      ]
+    }
+  }
+}

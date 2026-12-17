@@ -120,20 +120,52 @@ class ContractiveAdapter(nn.Module):
     """No-skip concat adapter A([s, e]) = W_s s + W_e e (Huginn Finding 3).
 
     Initialized so ||W_s||_2 < 1 (strict contraction on recurrent state) and
-    ||W_e||_2 ~ 0.8 (strong prelude anchor). Exposes a pre-adapter radial_scale
-    dial (Huginn Probe 3) and optional spectral-norm cap on W_s.
+    ||W_e||_2 ~ 0.5-0.8 (prelude anchor).
+      - init_mode="orthogonal": Haar-random orthogonal blocks (fast contraction).
+      - init_mode="identity": identity-centered contraction (W_s = ws_init_scale * I + 0.02 eps,
+        W_e = we_init_scale * I + 0.02 eps), avoiding coordinate-basis spinning across loops
+        and unlocking OOD depth extrapolation + mid-loop dark-fiber rotation (Arm 2 finding).
+    Exposes a pre-adapter radial_scale dial (Huginn Probe 3) and `enforce_ws_cap(max_sigma)`.
     """
-    def __init__(self, d: int, ws_init_scale: float = 0.65, we_init_scale: float = 0.80):
+    def __init__(
+        self,
+        d: int,
+        ws_init_scale: float = 0.65,
+        we_init_scale: float = 0.80,
+        *,
+        init_mode: str = "orthogonal",
+    ):
         super().__init__()
         self.d = d
+        self.init_mode = init_mode
         self.weight = nn.Parameter(torch.empty(d, 2 * d))
         with torch.no_grad():
-            ws = torch.empty(d, d)
-            we = torch.empty(d, d)
-            nn.init.orthogonal_(ws)
-            nn.init.orthogonal_(we)
-            self.weight[:, :d].copy_(ws * ws_init_scale)
-            self.weight[:, d:].copy_(we * we_init_scale)
+            if init_mode == "identity":
+                eye = torch.eye(d)
+                ws = eye * ws_init_scale + torch.randn(d, d) * 0.02
+                we = eye * we_init_scale + torch.randn(d, d) * 0.02
+            elif init_mode == "orthogonal":
+                ws = torch.empty(d, d)
+                we = torch.empty(d, d)
+                nn.init.orthogonal_(ws)
+                nn.init.orthogonal_(we)
+                ws.mul_(ws_init_scale)
+                we.mul_(we_init_scale)
+            else:
+                raise ValueError(f"unknown init_mode={init_mode!r}")
+            self.weight[:, :d].copy_(ws)
+            self.weight[:, d:].copy_(we)
+
+    @torch.no_grad()
+    def enforce_ws_cap(self, max_sigma: float = 0.92) -> float:
+        """Project singular values of W_s to <= max_sigma in place; returns pre-cap sigma1."""
+        ws = self.weight.data[:, : self.d].float()
+        u, s, vh = torch.linalg.svd(ws, full_matrices=False)
+        s1 = float(s[0].item()) if s.numel() else 0.0
+        if s1 > max_sigma:
+            s_clamped = s.clamp(max=max_sigma)
+            self.weight.data[:, : self.d].copy_((u * s_clamped) @ vh)
+        return s1
 
     @property
     def w_s(self) -> torch.Tensor:
@@ -263,6 +295,70 @@ def matched_tangent_sham(
 def pure_radial_control(s: torch.Tensor, chord_frac: float) -> torch.Tensor:
     """Pure radial scaling s * (1 + chord_frac), matching L2 displacement ||delta|| = |c| ||s||."""
     return s * (1.0 + float(chord_frac))
+
+
+def fiber_preserving_dark_patch(
+    s: torch.Tensor,
+    direction: torch.Tensor,
+    head_weight: torch.Tensor,
+    chord_frac: float,
+    eps: float = 1e-8,
+) -> tuple[torch.Tensor, dict]:
+    """Rotate ONLY the ker(P_head) component of `s` while keeping P_head(s) and ||s||_2 invariant.
+
+    Decomposes s = s_obs + s_dark via `split_head_fiber`, rotates s_dark along the dark
+    component of `direction` on the s_dark sphere, and recombines s_obs + s_dark_patched.
+    Guarantees both ||s_patched||_2 == ||s||_2 AND P_head(s_patched) == P_head(s).
+    """
+    s_obs, s_dark = split_head_fiber(s, head_weight)
+    _, d_dark = split_head_fiber(direction, head_weight)
+    s_dark_patched, pinfo = sphere_preserving_patch(s_dark, d_dark, chord_frac, eps=eps)
+    patched = s_obs + s_dark_patched
+    with torch.no_grad():
+        r0 = s.float().norm(dim=-1).clamp(min=eps)
+        r1 = patched.float().norm(dim=-1)
+        rad_err = float(((r1 - r0).abs() / r0).max().item())
+        w = head_weight.detach().float().to(s.device)
+        if w.ndim == 1:
+            w = w[None, :]
+        head_err = float(((patched.float() - s.float()) @ w.T).abs().max().item())
+    return patched.to(s.dtype), {
+        "radius_rel_err": rad_err,
+        "head_invariance_err": head_err,
+        "dark_chord_frac": pinfo["mean_chord_frac"],
+    }
+
+
+class VisitDecoupledAdapter(nn.Module):
+    """Tiny BPD visit-decoupled low-rank residual adapter (zero-init identity).
+
+    mode:
+      - 'late_only': active only for loop r >= max(1, K // 2)
+      - 'early_only': active only for loop r < max(1, K // 2)
+      - 'shared_all': active on all loops 0 <= r < K
+    """
+    def __init__(self, d: int, rank: int = 8, mode: str = "late_only"):
+        super().__init__()
+        if mode not in ("late_only", "early_only", "shared_all"):
+            raise ValueError(f"unknown mode={mode!r}")
+        self.mode = mode
+        self.down = nn.Linear(d, rank, bias=False)
+        self.up = nn.Linear(rank, d, bias=False)
+        nn.init.normal_(self.down.weight, std=0.05)
+        nn.init.zeros_(self.up.weight)
+
+    def active(self, r: int, K: int) -> bool:
+        mid = max(1, K // 2)
+        if self.mode == "late_only":
+            return r >= mid
+        if self.mode == "early_only":
+            return r < mid
+        return True
+
+    def forward(self, s: torch.Tensor, r: int, K: int) -> torch.Tensor:
+        if not self.active(r, K):
+            return s
+        return s + self.up(F.silu(self.down(s)))
 
 
 # ---------------------------------------------------------------------------

@@ -1,53 +1,54 @@
 # Lean-CGRT v3 Campaign Summary: LSA-Principled Looped Reasoning + BPD/LSA Steering
 
-**Date:** `2026-12-17`
+**Date:** `2026-12-17` – `2026-12-18`
 **Branch:** `research/lean-cgrt-v3-20261217` (from `origin/main` `f1b62fba`)
 **Evidence Tier:** `development_only` — all sealed cohorts (`LSA-02K` `SUITE_SEED=20261204` `ordinary_test`/`ood_family`, `lcgrt-v1`/`lcgrt-mirror` test splits, and `mathlib-c3` `test_file`/`test_long`/`test_family`) remained strictly sealed and untouched.
-**Compute:** 100% CPU FP32 (`0 MiB` GPU VRAM), **19/19 unit tests passing**, **264/264 unique Lean 4.19.0 standalone/live proofs kernel-certified axiom-free** (`Arm 1`: 134/134 standalone + 24/24 `lgym.exe`; `Arm 2`: 112/112 standalone + 324/324 verified theorems; `Arm 3`: 18/18 live Mathlib `lgym_cert.exe` slice).
+**Compute & Verification:** 100% CPU FP32 (`0 MiB` GPU VRAM), **30/30 unit tests passing** across all 5 arms (`arm1`, `arm2`, `arm3`, `arm1b`, `arm3b`), **691/691 unique Lean 4.19.0 standalone/live proofs kernel-certified axiom-free** (`Arm 1`: 134/134 + 24/24 `lgym`; `Arm 2`: 112/112 + 324/324 verified; `Arm 3`: 18/18 live `lgym_cert`; `Arm 1B`: 367/367 + 24/24 `lgym`; `Arm 3B`: 60/60 live `lgym_cert` `val` slice, `human = 58/60 = 96.67%`).
 
 ---
 
-## 1. Cross-Arm Scorecard
+## 1. Round 1 vs Round 2 Executive Scorecard (All 5 Arms, 2-Seed Means)
 
-| Dimension | Arm 1: `LSA-02K` Equality Transport ([REPORT](arm1_eq_transport/REPORT.md)) | Arm 2: Deep Proof Graphs, Cross-Step Carry & CGRT v3 ([REPORT](arm2_cross_step_cgrt/REPORT.md)) | Arm 3: Structured Mathlib Premise-Graph ([REPORT](arm3_mathlib_structured/REPORT.md)) |
-|---|---|---|---|
-| **Core Bottleneck Fixed** | Non-Horn reversible rewrite planning (`dist 9–12` OOD) | Exceeds `Flat-4L` hop horizon (`depth 10–14`), $S_5$-automorphic POMDP carry, non-trivial CGRT | Structured goal/hyp/instance/premise graph eliminates blind byte-level `simp` collapse (`1.35%` `simp_auto`) |
-| **Norm & Contraction vs Legacy (`x = blk(x+x0)`)** | **PASS:** `LCGRT-v3` `8.29 → 8.32` (`cos_16 = 0.99938`) vs `Legacy` **`16.23 → 138.21`** (`8.5×`, OOD acc `0.609 → 0.545`) | **PASS:** Strict `||W_s||_2 ≤ 0.92` (`0` SVs > 1), identity-centered adapter init unlocks `K=4 → 24` extrapolation | **PASS:** `LCGRT-v3` `8.45 → 8.48` (gain `0.557 < 1`) vs `Legacy` **`15.05 → 236.53`** (`15.7×`, gain `16.30`) |
-| **Looped vs Param-Matched Flat** | **Mixed:** Beats `Flat` on `val_id` (`0.7265` vs `0.7044`), ties on `val_ood` (`8.5/32` vs `9.0/32` @64; `2.8×` BiBFS `3/32`, below Hamming `14/32`) | **STRONG PASS:** `Flat-4L` blind (`28.7/33.8%`) vs `Naive-WarmStart` **`86.2/92.5%`**, `Reset-Loop` **`56.2/71.2%`**, `LCGRT-v3-Carry` **`56.2/63.7%`** (`s17`: **`100/100%`**) | **PASS on multi-hop:** `LCGRT-v3` beats `Flat` on Hard Multi-Hop Premise R@1 (`0.5620` vs `0.5465`) & MRR (`0.7224` vs `0.7137`); live Lean `K=6` (`5/18`) > `K=2` (`4/18`) |
-| **Cross-Step Carry (Huginn Probe 5)** | — | **STRONG PASS:** `LCGRT-v3-Carry` holds **`100.0%`** True-Hub Recall & Multi-Dead-Hub Avoidance across `K=4..24` (`Zeroed` collapses **`-82.5pp / -42.5pp`**); `Naive-WarmStart` (`||W_s||_2=0.917`) decays **`-22.5pp`** (`100% → 77.5%`) at `K=24` | — |
-| **Real CGRT v3 vs FLOP-Matched & Sham** | — | **STRONG PASS:** `cgrt_v3` **`60.0/76.2%`** on `val_deep_ood` beats `best_K8` (`22.5/43.8%`), `best_K16` (`52.5/60.0%`), **FLOP-matched `best_K24` (`55.0/66.2%`, `+5.0/+10.0pp`)**, & `cgrt_shuf` (`5.0/25.0%`); `val_id` **`76.6/100.0%`** vs `best_K24` `51.6/85.9%` | — |
-| **LSA Dark-Fiber & Radial Steering** | **Diagnostic Null:** `rad_err ≤ 3.5e-7`, `ΔOOD = 0.0` — fast contraction (`cos_4 = 0.999`) erases mid-loop patches over `r=5..8` | **PASS:** Exact `ker(P_head)` patch (`rad_err ≤ 3.2e-7`) has `2e-6` direct delta at `r=15`, rotates into `im(P_head)` with **`0.4286` logit delta (`6.2×` dark sham `0.0688`)** from `r=7` | **Modest / Clean:** `rad_err ≤ 2.3e-7`, `0.00%` auto collateral; `im(P_head)` `0.3098` vs `tangent_sham` `0.3059` (already `98.3%` non-`simp`) |
-| **BPD Visit-Decoupled & Null-Space Steering** | **PASS:** Exact `keep_leak = 6.95e-17`; `full95` **`+1.64pp` OOD acc (`0.87%` collat)** vs dose-matched `unprotected_svd` (**`11.74%` collat, `0/32` search crash**) & shuffled sham (`-0.15pp`) | **STRONG PASS:** Visit-decoupled `late_only` **`+34.4pp` `val_id`**, `early_only` **`+17.5/+28.7pp` `val_deep_ood`** (fixing `s29` `cos_12_16 = -0.507` conflict); BPD null-space (`keep_leak = 3.6e-17`, **`36×`** lower empirical leak) **`+25.0 / +9.4 / +8.8pp`** vs `unprotected_svd` (`0 / +3.1 / +3.8pp`) & sham (`0 / 0 / +2.5pp`) | **PASS on protection:** Exact `keep_leak = 3.77e-17`, **`2.47%` prem-R@1 collat** (`0.0%` auto collat) vs dose-matched `unprotected_svd` (**`91.87%` catastrophic prem-R@1 collapse**, `R@1: 0.539 → 0.111`) |
+| Arm | Task & Core Upgrade | Primary Lean-Certified Outcome | Looped vs Flat / Classical | LSA Dark-Fiber & Radial Steering | BPD Visit-Decoupled & Null-Space Steering |
+|---|---|---|---|---|---|
+| **Arm 1** ([REPORT](arm1_eq_transport/REPORT.md)) | `LSA-02K` equality transport (`dist 9–12` OOD), Haar-orthogonal `W_s`, raw `dist_pred` | `134/134` axiom-free; `LCGRT-v3` **`8.5/32`** @64 (`2.8×` BiBFS `3/32`, below Hamming `14/32`) | Cures `Legacy` `8.5×` norm explosion; beats `Flat` ID (`0.727` vs `0.704`), ties OOD (`8.5` vs `9.0`) | Diagnostic null (`ΔOOD = 0`): Haar `W_s` froze by `r=4` (`cos_4 = 0.999`) | Exact `leak = 6.95e-17`; `full95` `+1.64pp` OOD acc (`0.87%` collat) vs dose-matched `unprotected_svd` (`11.74%` collat, `0/32` search crash) |
+| **Arm 2** ([REPORT](arm2_cross_step_cgrt/REPORT.md)) | Deep mirrors (`d10–14` > `Flat-4L`) + $S_5$-POMDP carry + **identity-centered `W_s` (`0.75 I`, cap `0.92`) + Real CGRT v3** | `112/112` axiom-free; `LCGRT-v3-Carry` **`100%`** carry recall/avoid across `K=4..24`; **`cgrt_v3` `60.0/76.2%`** OOD (`76.6/100%` ID) | `Flat-4L` blind (`28.7/33.8%`) vs `Naive-WarmStart` **`86.2/92.5%`**, `LCGRT-v3-Carry` `56.2/63.7%` (`s17`: **`100/100%`**); `cgrt_v3` beats **FLOP-matched `best_K24`** (`+5/+10pp`) & `cgrt_shuf` (`+55/+51pp`) | **Strong win:** Exact `ker(P_head)` patch (`rad_err ≤ 3.2e-7`) has `2e-6` direct delta at `r=15`, rotates **`0.4286` logit delta (`6.2×` dark sham)** from `r=7` | **Strong win:** `late_only` **`+34.4pp`** ID, `early_only` **`+17.5/+28.7pp`** OOD (`s29` `cos_12_16 = -0.507`); null-space (`leak = 3.6e-17`, **`36×`** lower empirical leak) **`+25/+9.4/+8.8pp`** vs `unprotected_svd` & sham |
+| **Arm 3** ([REPORT](arm3_mathlib_structured/REPORT.md)) | Structured Mathlib graph (4.5k global train retriever, Haar `W_s`) | `18/18` live `lgym_cert` (`human 18/18`); `LCGRT-v3` `K=6` `5/18` (`27.8%`) > `K=2` `4/18`, `0/5` outside `auto` | Cures `Legacy` `15.7×` norm explosion; beats `Flat` Hard Multi-Hop R@1 (`0.562` vs `0.547`); kills `simp` collapse (`1.35%`) | Clean (`rad_err ≤ 2.3e-7`, `0%` auto collat); small edge `im(P_head)` `0.310` vs sham `0.306` | Exact `leak = 3.77e-17`; **`2.47%`** prem-R@1 collat vs **`91.87%` catastrophic collapse** for norm-matched `unprotected_svd` |
+| **Arm 1B** ([REPORT](arm1b_eq_transport_v2/REPORT.md)) | **Arm 2 stack ported onto `LSA-02K`** (identity-centered `W_s`, `m_step` carry, Hamming-residual detour head, CGRT v3) on exact Arm 1 `val_ood` | **`367/367` axiom-free** + 24/24 `lgym`; `LCGRT-v3B-Loop` **`24.0/32`** (`75.0%`); **`+Radial Dial (r=1.25)` `24.5/32`** (`76.6%`, s17 **`26/32`**) | **Decisively clears Hamming Best-First (`14/32`, `+10.5` proofs / `+32.8pp`), Hamming A* (`0/32`), & BiBFS (`3/32`, `8.2×`)**; beats `Flat` (`23.0/32`); `Carry` beats `Carry_Zeroed` `+3.0` proofs on Pure Policy BF (`11` vs `8/32`) & `+7.8pp` backtrack avoid | **Unlocked vs Arm 1:** Exact `ker(P_head)` (`|Δ|=0.000000` at `r=15`, `head_err=1.08e-6`) rotates **`4.0×` over dark sham** (`1.44×` over Haar) from `r=12`; **Radial Dial `r=1.25` achieves overall best `24.5/32`** (`26/32` s17) | **Strong win:** `late_only` cuts OOD MAE `2.03 → 1.72` (`-0.313`) & lifts OOD acc **`+1.78pp`** (`0.729 → 0.747`); null-space (`leak = 9.90e-17`) **`1.23%`** ID collat (`4.3×` < matched SVD, `31×` < raw), OOD cert **`23.5/32`** vs `21.5/32` matched & `11.0/32` raw |
+| **Arm 3B** ([REPORT](arm3b_mathlib_local_v2/REPORT.md)) | **Arm 2 stack + Causal In-File Preceding-Lemma Retrieval (`< row["line"]`) + 10k global + expanded synth** on Mathlib `val` | **`60` certifiable live `lgym_cert` states (`human 58/60 = 96.7%`)**: standalone `close@8` surged `27.8% → 43.3%` (`26/60`); **first closes outside `auto@8`** (`Pi.divInvMonoid`, `Traversable.traverse_map'` via 2 in-file lemmas); **directional H2 pass `39/60 (65.0%)` vs `auto 38/60 (63.3%)`** (`+1` win / `0` losses) | Visibility `+7.35pp` (`52.4% → 59.8%`); `LCGRT-v3B` beats `Flat` on live Lean (`26/60` vs `25/60`, `close@4 35.0%` vs `28.3%`, `valid@1 51.7%` vs `45.0%`) & In-File Premise R@1/MRR (`+0.6–1.8pp` / `+1.9–2.7pp`), beats `Haar` on Fam/F1/Hard with `SVs>1 = 0` | Exact `ker(P_head)` (`head_err=1.01e-6`, `|Δ|=0` at final loop) rotates **`2.14×` (fam) / `1.85×` (prem) over dark sham** (`3.3×` stronger prem rotation than Haar) | **Strong win:** `late_only` boosts Hard Multi-Hop R@1 **`+2.11pp`** (`0.544 → 0.565`); null-space (`leak = 7.12e-17`) **`0.00%`** auto / **`1.36%`** prem-R@1 collat vs **`61.04%` dose-matched `unprotected_svd` collapse (`44.9×` better)**, positive In-File R@1 **`+0.60pp`** vs sham, `100%` Lean close retention (`26/60`, `39/60 +auto`) |
 
 ---
 
-## 2. Three Unified Mechanistic Discoveries Across All 3 Arms
+## 2. Four Unified Scientific Takeaways
 
-1. **Contraction Speed Governs Both Extrapolation AND Steerability:**
-   - Replacing `lcgrt/tactic_lm.py`'s pre-LN `x = core(x + x0)` with `SandwichBlock` + `ContractiveAdapter` cured the `8.5×–15.7×` norm explosion across every single arm (`Arm 1`, `Arm 2`, `Arm 3`).
-   - **Critical architectural discovery from Arm 1 vs Arm 2:** Haar-random orthogonal initialization of `W_s` (Arm 1, `cos_4 = 0.999`) contracts to a static fixed point by loop 4 — killing both `K=8 → 16` OOD scaling *and* mid-loop sphere-preserving steering (`ΔOOD = 0.0`). Switching to **identity-centered contraction (`W_s = 0.75 I`, `W_e = 0.50 I`, capped `||W_s||_2 ≤ 0.92`)** in Arm 2 avoided coordinate-basis spinning across passes and unlocked **dramatic OOD extrapolation (`20–32% → 56–100%` from `K=4 → 24`) AND `6.2×` over-sham dark-fiber rotation (`r=7 → r=15`)**!
-2. **Refined Huginn Probe 5 + True Cross-Step Memory:**
-   - Arm 2 proved on an exact $S_5$-automorphic POMDP (`0` transient shortcuts) that contractive warm-start (`||W_s||_2 = 0.917`) **does** lose multi-item dead-branch memory as inner loops grow (`100% → 77.5%`, `-22.5pp` at `K=24`), while a **protected near-unitary slow carry register (`m_step`, learned keep gate `1 - g = 0.925`)** holds **`100.0%` flat across `K=4..24`** and collapses `-82.5pp / -42.5pp` when zeroed.
-3. **BPD Null-Space & Visit-Decoupled Steering Works Across All Three Domains:**
-   - Across equality transport, deep proof graphs, and real Mathlib premise graphs, exact float64 BPD null-space updates (`keep_leak ~ 10^-17`) completely prevented the catastrophic collateral destruction inflicted by dose-matched unprotected SVD (`11.7%` + `0/32` search crash in Arm 1; `36×` higher leak in Arm 2; `91.9%` premise-R@1 collapse in Arm 3).
-   - When LMT-03 depth-gradient conflict appears (Arm 2 seed 29: `cos_12_16 = -0.5068`), **tiny 1,280-param BPD visit-decoupled adapters (`early_only` / `late_only`)** broke the weight-tying trade-off (`+17.5/+28.7pp` OOD and `+34.4pp` ID) — and combining `(base, deep/radial, dark-fiber + BPD late_only)` made **CGRT v3 genuinely beat FLOP-matched single-context search (`+5.0/+10.0pp`) and shuffled controls (`+55.0/+51.2pp`)** for the first time in `lean-cgrt` history.
-
----
-
-## 3. Honest Limits & Next Step
-
-- **Arm 1 (`LSA-02K`):** Identity-centered `W_s = 0.75 I` + multi-hop value training (instead of Haar-random `W_s` + linear distance head) is the immediate next fix to make `LCGRT-v3` beat Hamming best-first (`14/32`) on OOD distances `9–12`.
-- **Arm 2 (Deep Horn + POMDP):** Classical forward-chaining still solves fully observable Horn at 100% (per `LSA-02J`), so the next step is porting Arm 2's **identity-centered `ContractiveAdapter` + protected `m_step` carry + CGRT v3 + BPD visit-decoupled steering** directly onto **Arm 1's `LSA-02K` equality transport** and **Arm 3's Mathlib multi-step search**.
-- **Arm 3 (Mathlib):** Structured premise graphs eliminated `simp` collapse and closed explicit premise-bound tactics in live Lean 4.19.0 (`5/18` at `K=6` vs `4/18` at `K=2`), but `0/5` standalone closes were outside `auto@8` (`exact?`) — expanding the retriever beyond 4,500 train lemmas to include in-file/imported local declarations + multi-step tactic generation is required to pass H2 on Mathlib.
+1. **Identity-Centered Contractive Loops (`W_s = 0.75 I`, `W_e = 0.50 I`, `||W_s||_2 ≤ 0.92`) Solve Both Stability and Steerability:**
+   - Across all 5 arms, replacing `lcgrt/tactic_lm.py`'s pre-LN `x = core(x + x0)` with `SandwichBlock` + `ContractiveAdapter` cured the `8.5×–15.7×` norm explosion permanently (`SVs > 1 = 0`, bounded norms across `K=1..24`).
+   - Replacing Haar-random orthogonal `W_s` with **identity-centered contraction** prevented coordinate-basis spinning across passes — unlocking `K=4 → 24` depth extrapolation (`Arm 2`), **`4.0×` over-sham dark-fiber rotation (`Arm 1B`, `1.44×` > Haar)**, **`3.3×` stronger Mathlib dark-fiber premise rotation (`Arm 3B`)**, and **`6.2×` over-sham dark-fiber rotation (`Arm 2`)**.
+   - In `Arm 1B`, Huginn Probe 3's **Pre-Adapter Radial Dial (`radial_scale = 1.25`)** produced the single highest Lean-certified OOD score in the entire equality-transport benchmark (**`24.5/32`**, Seed 17 **`26/32 = 81.25%`**, beating Hamming Best-First `14/32` by `+10.5` proofs and BiBFS `3/32` by `8.2×`).
+2. **Protected Cross-Step Carry (`m_step`) Solves Huginn Probe 5's Contraction-Memory Trade-Off:**
+   - Contractive warm-start (`||W_s||_2 = 0.917 < 1`) loses multi-item dead-branch memory across inner loops (`100% → 77.5%` at `K=24`, `Arm 2`), while a gated near-unitary carry register (`m_step`, `1 - g ≈ 0.90–0.925`) injected via `W_e` retains **`100.0%` across `K=4..24`** (`-82.5pp / -42.5pp` when zeroed in `Arm 2`) and transfers cleanly to `LSA-02K` (`+7.8pp` backtrack avoidance, `+3.0` proofs on Pure Policy BF in `Arm 1B`).
+3. **BPD Exact Null-Space Protection & Visit-Decoupled Adapters Work Across Every Domain Tested:**
+   - Across equality transport (`Arm 1`/`1B`), deep proof graphs (`Arm 2`), and real Mathlib (`Arm 3`/`3B`), float64 Tikhonov null-space edits (`keep_leak ~ 10^-17`) prevented catastrophic collateral collapse (`4.3×` to `44.9×` lower collateral than dose-matched `unprotected_svd`) while yielding consistent OOD / hard / in-file recovery gains that beat label-shuffled null-space shams.
+   - Tiny `rank=8` BPD visit-decoupled adapters (`1.2k–1.5k` params) cleanly resolved shallow-vs-deep trade-offs (`+17.5/+28.7pp` OOD in `Arm 2`, `-0.313` OOD MAE / `+1.78pp` OOD acc in `Arm 1B`, `+2.11pp` Hard Multi-Hop R@1 in `Arm 3B`).
+4. **Honest Remaining Gaps (Where Scaling / Next Stage Is Needed):**
+   - **Real CGRT v3** beats FLOP-matched `best_K24` cleanly when contexts have high genuine disagreement (`Arm 2`: `73.6%` disagreement → `+5/+10pp`), but trails single-context `K=16/24` when disagreement is low (`Arm 1B`: `8.8%`; `Arm 3B`: `1.5%`) — proving CGRT needs *high-diversity* contexts (e.g. distinct reasoning regimes or calibrated uncertainty) rather than near-identical trajectories.
+   - **Mathlib H2 (`Arm 3B`)** reached its first directional win (`39/60` vs `38/60`, `+1` win / `0` losses, with two genuine non-`auto` standalone rescues including a 2-lemma causal in-file close), but statistical power at `n=60` (`p = 1.0`, only 5 intact uncorrupted `val` `.olean` files on disk) requires repairing the `18` zeroed `.olean` files in the local Mathlib 4.19.0 cache (`lake exe cache get`) and scaling to a multi-hundred-state prospective `val` cohort (plus multi-step search) before opening any sealed `test_*` split.
 
 ---
 
-## 4. Reproduce
+## 3. Reproduce All 30 Unit Tests (~25 s, CPU FP32, `0 MiB` GPU VRAM)
 
 ```powershell
-# All 19 unit tests across Arms 1, 2, and 3 (~14s on CPU, 0 MiB GPU VRAM)
 $env:LCGRT_LEAN_HOME = "D:\lean_cgrt\toolchains\lean-4.19.0-windows"
 $env:PATH = "$env:LCGRT_LEAN_HOME\bin;$env:PATH"
+$env:OMP_NUM_THREADS = "2"
+$env:OMP_WAIT_POLICY = "PASSIVE"
+$env:KMP_BLOCKTIME = "0"
 $env:CUDA_VISIBLE_DEVICES = ""
-python -m unittest lcgrt_v3.arm1_eq_transport.test_arm1 lcgrt_v3.arm2_cross_step_cgrt.test_arm2 lcgrt_v3.arm3_mathlib_structured.test_arm3 -v
+python -m unittest `
+  lcgrt_v3.arm1_eq_transport.test_arm1 `
+  lcgrt_v3.arm2_cross_step_cgrt.test_arm2 `
+  lcgrt_v3.arm3_mathlib_structured.test_arm3 `
+  lcgrt_v3.arm1b_eq_transport_v2.test_arm1b `
+  lcgrt_v3.arm3b_mathlib_local_v2.test_arm3b -v
 ```
