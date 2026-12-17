@@ -1,0 +1,5925 @@
+{
+  "scope": "fixed upward tree, single owner per active input, exact binary linear outputs; no trainable weights",
+  "caseCount": 36,
+  "treeChecks": 5760,
+  "designCount": 269500,
+  "profiles": 1411,
+  "paretoCount": 97,
+  "rankChecks": 4192,
+  "simulationChecks": 12928,
+  "improvedLocal": 21,
+  "improvedBfs": 32,
+  "depthImproved": 24,
+  "rawSaved": 33,
+  "rawTotal": 160,
+  "commTotal": 99,
+  "meanCost": 15.694444,
+  "meanLocal": 17.166667,
+  "gym": {
+    "tasks": 180,
+    "infeasible": 24,
+    "localFastInfeasible": 24,
+    "narrowInfeasible": 0,
+    "splits": {
+      "train": 80,
+      "dev": 50,
+      "test": 50
+    },
+    "scorerChecks": 360
+  },
+  "cases": [
+    {
+      "id": "cycle-4-r0-all",
+      "n": 4,
+      "root": 0,
+      "kind": "cycle",
+      "target": "all",
+      "targetRank": 1,
+      "treeCandidates": 19,
+      "designs": 97,
+      "profiles": 9,
+      "pareto": [
+        {
+          "depth": 2,
+          "bits": 2,
+          "links": 2,
+          "shortcuts": 0,
+          "peakWidth": 1,
+          "rawBits": 3,
+          "treeEdges": [
+            0,
+            3
+          ],
+          "owners": [
+            0,
+            1,
+            3,
+            3
+          ],
+          "cost": 12
+        },
+        {
+          "depth": 2,
+          "bits": 1,
+          "links": 1,
+          "shortcuts": 1,
+          "peakWidth": 1,
+          "rawBits": 2,
+          "treeEdges": [
+            4
+          ],
+          "owners": [
+            0,
+            2,
+            2,
+            0
+          ],
+          "cost": 13
+        }
+      ],
+      "best": {
+        "depth": 2,
+        "bits": 2,
+        "links": 2,
+        "shortcuts": 0,
+        "peakWidth": 1,
+        "rawBits": 3,
+        "treeEdges": [
+          0,
+          3
+        ],
+        "owners": [
+          0,
+          1,
+          3,
+          3
+        ],
+        "cost": 12
+      },
+      "local": {
+        "depth": 2,
+        "bits": 2,
+        "links": 2,
+        "shortcuts": 0,
+        "peakWidth": 1,
+        "rawBits": 3,
+        "treeEdges": [
+          0,
+          3
+        ],
+        "owners": [
+          0,
+          1,
+          3,
+          3
+        ],
+        "cost": 12
+      },
+      "hubBfs": {
+        "depth": 2,
+        "bits": 2,
+        "links": 2,
+        "shortcuts": 1,
+        "peakWidth": 1,
+        "rawBits": 2,
+        "treeEdges": [
+          0,
+          4
+        ],
+        "owners": [
+          0,
+          1,
+          2,
+          0
+        ],
+        "cost": 15
+      },
+      "localBfs": {
+        "depth": 2,
+        "bits": 2,
+        "links": 2,
+        "shortcuts": 0,
+        "peakWidth": 1,
+        "rawBits": 2,
+        "treeEdges": [
+          0,
+          3
+        ],
+        "owners": [
+          0,
+          1,
+          3,
+          0
+        ],
+        "cost": 12
+      }
+    },
+    {
+      "id": "cycle-4-r3-all",
+      "n": 4,
+      "root": 3,
+      "kind": "cycle",
+      "target": "all",
+      "targetRank": 1,
+      "treeCandidates": 19,
+      "designs": 97,
+      "profiles": 9,
+      "pareto": [
+        {
+          "depth": 2,
+          "bits": 2,
+          "links": 2,
+          "shortcuts": 0,
+          "peakWidth": 1,
+          "rawBits": 3,
+          "treeEdges": [
+            2,
+            3
+          ],
+          "owners": [
+            0,
+            2,
+            2,
+            3
+          ],
+          "cost": 12
+        },
+        {
+          "depth": 2,
+          "bits": 1,
+          "links": 1,
+          "shortcuts": 1,
+          "peakWidth": 1,
+          "rawBits": 2,
+          "treeEdges": [
+            4
+          ],
+          "owners": [
+            1,
+            1,
+            3,
+            3
+          ],
+          "cost": 13
+        }
+      ],
+      "best": {
+        "depth": 2,
+        "bits": 2,
+        "links": 2,
+        "shortcuts": 0,
+        "peakWidth": 1,
+        "rawBits": 3,
+        "treeEdges": [
+          2,
+          3
+        ],
+        "owners": [
+          0,
+          2,
+          2,
+          3
+        ],
+        "cost": 12
+      },
+      "local": {
+        "depth": 2,
+        "bits": 2,
+        "links": 2,
+        "shortcuts": 0,
+        "peakWidth": 1,
+        "rawBits": 3,
+        "treeEdges": [
+          2,
+          3
+        ],
+        "owners": [
+          0,
+          2,
+          2,
+          3
+        ],
+        "cost": 12
+      },
+      "hubBfs": {
+        "depth": 2,
+        "bits": 2,
+        "links": 2,
+        "shortcuts": 1,
+        "peakWidth": 1,
+        "rawBits": 2,
+        "treeEdges": [
+          3,
+          4
+        ],
+        "owners": [
+          0,
+          1,
+          3,
+          3
+        ],
+        "cost": 15
+      },
+      "localBfs": {
+        "depth": 2,
+        "bits": 2,
+        "links": 2,
+        "shortcuts": 0,
+        "peakWidth": 1,
+        "rawBits": 2,
+        "treeEdges": [
+          2,
+          3
+        ],
+        "owners": [
+          0,
+          2,
+          3,
+          3
+        ],
+        "cost": 12
+      }
+    },
+    {
+      "id": "theta-4-r0-all",
+      "n": 4,
+      "root": 0,
+      "kind": "theta",
+      "target": "all",
+      "targetRank": 2,
+      "treeCandidates": 19,
+      "designs": 202,
+      "profiles": 12,
+      "pareto": [
+        {
+          "depth": 2,
+          "bits": 2,
+          "links": 2,
+          "shortcuts": 0,
+          "peakWidth": 1,
+          "rawBits": 3,
+          "treeEdges": [
+            0,
+            3
+          ],
+          "owners": [
+            0,
+            1,
+            3,
+            3,
+            0
+          ],
+          "cost": 12
+        },
+        {
+          "depth": 2,
+          "bits": 2,
+          "links": 1,
+          "shortcuts": 0,
+          "peakWidth": 2,
+          "rawBits": 2,
+          "treeEdges": [
+            4
+          ],
+          "owners": [
+            0,
+            2,
+            2,
+            0,
+            0
+          ],
+          "cost": 11
+        }
+      ],
+      "best": {
+        "depth": 2,
+        "bits": 2,
+        "links": 1,
+        "shortcuts": 0,
+        "peakWidth": 2,
+        "rawBits": 2,
+        "treeEdges": [
+          4
+        ],
+        "owners": [
+          0,
+          2,
+          2,
+          0,
+          0
+        ],
+        "cost": 11
+      },
+      "local": {
+        "depth": 2,
+        "bits": 2,
+        "links": 1,
+        "shortcuts": 0,
+        "peakWidth": 2,
+        "rawBits": 2,
+        "treeEdges": [
+          4
+        ],
+        "owners": [
+          0,
+          2,
+          2,
+          0,
+          0
+        ],
+        "cost": 11
+      },
+      "hubBfs": {
+        "depth": 2,
+        "bits": 2,
+        "links": 2,
+        "shortcuts": 0,
+        "peakWidth": 1,
+        "rawBits": 2,
+        "treeEdges": [
+          0,
+          4
+        ],
+        "owners": [
+          0,
+          1,
+          2,
+          0,
+          0
+        ],
+        "cost": 12
+      },
+      "localBfs": {
+        "depth": 2,
+        "bits": 2,
+        "links": 2,
+        "shortcuts": 0,
+        "peakWidth": 1,
+        "rawBits": 2,
+        "treeEdges": [
+          0,
+          4
+        ],
+        "owners": [
+          0,
+          1,
+          2,
+          0,
+          0
+        ],
+        "cost": 12
+      }
+    },
+    {
+      "id": "theta-4-r0-xor",
+      "n": 4,
+      "root": 0,
+      "kind": "theta",
+      "target": "xor",
+      "targetRank": 1,
+      "treeCandidates": 19,
+      "designs": 97,
+      "profiles": 6,
+      "pareto": [
+        {
+          "depth": 2,
+          "bits": 1,
+          "links": 1,
+          "shortcuts": 0,
+          "peakWidth": 1,
+          "rawBits": 2,
+          "treeEdges": [
+            4
+          ],
+          "owners": [
+            0,
+            2,
+            2,
+            0,
+            -1
+          ],
+          "cost": 10
+        }
+      ],
+      "best": {
+        "depth": 2,
+        "bits": 1,
+        "links": 1,
+        "shortcuts": 0,
+        "peakWidth": 1,
+        "rawBits": 2,
+        "treeEdges": [
+          4
+        ],
+        "owners": [
+          0,
+          2,
+          2,
+          0,
+          -1
+        ],
+        "cost": 10
+      },
+      "local": {
+        "depth": 2,
+        "bits": 1,
+        "links": 1,
+        "shortcuts": 0,
+        "peakWidth": 1,
+        "rawBits": 2,
+        "treeEdges": [
+          4
+        ],
+        "owners": [
+          0,
+          2,
+          2,
+          0,
+          -1
+        ],
+        "cost": 10
+      },
+      "hubBfs": {
+        "depth": 2,
+        "bits": 2,
+        "links": 2,
+        "shortcuts": 0,
+        "peakWidth": 1,
+        "rawBits": 2,
+        "treeEdges": [
+          0,
+          4
+        ],
+        "owners": [
+          0,
+          1,
+          2,
+          0,
+          -1
+        ],
+        "cost": 12
+      },
+      "localBfs": {
+        "depth": 2,
+        "bits": 2,
+        "links": 2,
+        "shortcuts": 0,
+        "peakWidth": 1,
+        "rawBits": 2,
+        "treeEdges": [
+          0,
+          4
+        ],
+        "owners": [
+          0,
+          1,
+          2,
+          0,
+          -1
+        ],
+        "cost": 12
+      }
+    },
+    {
+      "id": "theta-4-r3-all",
+      "n": 4,
+      "root": 3,
+      "kind": "theta",
+      "target": "all",
+      "targetRank": 2,
+      "treeCandidates": 29,
+      "designs": 416,
+      "profiles": 24,
+      "pareto": [
+        {
+          "depth": 2,
+          "bits": 3,
+          "links": 2,
+          "shortcuts": 0,
+          "peakWidth": 2,
+          "rawBits": 4,
+          "treeEdges": [
+            2,
+            3
+          ],
+          "owners": [
+            0,
+            2,
+            2,
+            3,
+            2
+          ],
+          "cost": 13
+        },
+        {
+          "depth": 3,
+          "bits": 3,
+          "links": 3,
+          "shortcuts": 0,
+          "peakWidth": 1,
+          "rawBits": 4,
+          "treeEdges": [
+            0,
+            2,
+            3
+          ],
+          "owners": [
+            0,
+            1,
+            3,
+            3,
+            2
+          ],
+          "cost": 18
+        },
+        {
+          "depth": 2,
+          "bits": 2,
+          "links": 2,
+          "shortcuts": 1,
+          "peakWidth": 1,
+          "rawBits": 3,
+          "treeEdges": [
+            2,
+            5
+          ],
+          "owners": [
+            1,
+            1,
+            3,
+            3,
+            2
+          ],
+          "cost": 15
+        }
+      ],
+      "best": {
+        "depth": 2,
+        "bits": 3,
+        "links": 2,
+        "shortcuts": 0,
+        "peakWidth": 2,
+        "rawBits": 4,
+        "treeEdges": [
+          2,
+          3
+        ],
+        "owners": [
+          0,
+          2,
+          2,
+          3,
+          2
+        ],
+        "cost": 13
+      },
+      "local": {
+        "depth": 2,
+        "bits": 3,
+        "links": 2,
+        "shortcuts": 0,
+        "peakWidth": 2,
+        "rawBits": 4,
+        "treeEdges": [
+          2,
+          3
+        ],
+        "owners": [
+          0,
+          2,
+          2,
+          3,
+          2
+        ],
+        "cost": 13
+      },
+      "hubBfs": {
+        "depth": 2,
+        "bits": 3,
+        "links": 2,
+        "shortcuts": 1,
+        "peakWidth": 2,
+        "rawBits": 3,
+        "treeEdges": [
+          3,
+          5
+        ],
+        "owners": [
+          0,
+          1,
+          3,
+          3,
+          0
+        ],
+        "cost": 16
+      },
+      "localBfs": {
+        "depth": 2,
+        "bits": 3,
+        "links": 2,
+        "shortcuts": 0,
+        "peakWidth": 2,
+        "rawBits": 3,
+        "treeEdges": [
+          2,
+          3
+        ],
+        "owners": [
+          0,
+          2,
+          3,
+          3,
+          0
+        ],
+        "cost": 13
+      }
+    },
+    {
+      "id": "theta-4-r3-xor",
+      "n": 4,
+      "root": 3,
+      "kind": "theta",
+      "target": "xor",
+      "targetRank": 1,
+      "treeCandidates": 29,
+      "designs": 185,
+      "profiles": 10,
+      "pareto": [
+        {
+          "depth": 2,
+          "bits": 2,
+          "links": 2,
+          "shortcuts": 0,
+          "peakWidth": 1,
+          "rawBits": 3,
+          "treeEdges": [
+            2,
+            3
+          ],
+          "owners": [
+            0,
+            2,
+            2,
+            3,
+            -1
+          ],
+          "cost": 12
+        },
+        {
+          "depth": 2,
+          "bits": 1,
+          "links": 1,
+          "shortcuts": 1,
+          "peakWidth": 1,
+          "rawBits": 2,
+          "treeEdges": [
+            5
+          ],
+          "owners": [
+            1,
+            1,
+            3,
+            3,
+            -1
+          ],
+          "cost": 13
+        }
+      ],
+      "best": {
+        "depth": 2,
+        "bits": 2,
+        "links": 2,
+        "shortcuts": 0,
+        "peakWidth": 1,
+        "rawBits": 3,
+        "treeEdges": [
+          2,
+          3
+        ],
+        "owners": [
+          0,
+          2,
+          2,
+          3,
+          -1
+        ],
+        "cost": 12
+      },
+      "local": {
+        "depth": 2,
+        "bits": 2,
+        "links": 2,
+        "shortcuts": 0,
+        "peakWidth": 1,
+        "rawBits": 3,
+        "treeEdges": [
+          2,
+          3
+        ],
+        "owners": [
+          0,
+          2,
+          2,
+          3,
+          -1
+        ],
+        "cost": 12
+      },
+      "hubBfs": {
+        "depth": 2,
+        "bits": 2,
+        "links": 2,
+        "shortcuts": 1,
+        "peakWidth": 1,
+        "rawBits": 2,
+        "treeEdges": [
+          3,
+          5
+        ],
+        "owners": [
+          0,
+          1,
+          3,
+          3,
+          -1
+        ],
+        "cost": 15
+      },
+      "localBfs": {
+        "depth": 2,
+        "bits": 2,
+        "links": 2,
+        "shortcuts": 0,
+        "peakWidth": 1,
+        "rawBits": 2,
+        "treeEdges": [
+          2,
+          3
+        ],
+        "owners": [
+          0,
+          2,
+          3,
+          3,
+          -1
+        ],
+        "cost": 12
+      }
+    },
+    {
+      "id": "cycle-5-r0-all",
+      "n": 5,
+      "root": 0,
+      "kind": "cycle",
+      "target": "all",
+      "targetRank": 1,
+      "treeCandidates": 60,
+      "designs": 462,
+      "profiles": 17,
+      "pareto": [
+        {
+          "depth": 3,
+          "bits": 3,
+          "links": 3,
+          "shortcuts": 0,
+          "peakWidth": 1,
+          "rawBits": 5,
+          "treeEdges": [
+            0,
+            1,
+            4
+          ],
+          "owners": [
+            0,
+            1,
+            2,
+            4,
+            4
+          ],
+          "cost": 18
+        },
+        {
+          "depth": 2,
+          "bits": 2,
+          "links": 2,
+          "shortcuts": 1,
+          "peakWidth": 1,
+          "rawBits": 4,
+          "treeEdges": [
+            4,
+            5
+          ],
+          "owners": [
+            0,
+            2,
+            2,
+            4,
+            4
+          ],
+          "cost": 15
+        }
+      ],
+      "best": {
+        "depth": 2,
+        "bits": 2,
+        "links": 2,
+        "shortcuts": 1,
+        "peakWidth": 1,
+        "rawBits": 4,
+        "treeEdges": [
+          4,
+          5
+        ],
+        "owners": [
+          0,
+          2,
+          2,
+          4,
+          4
+        ],
+        "cost": 15
+      },
+      "local": {
+        "depth": 3,
+        "bits": 3,
+        "links": 3,
+        "shortcuts": 0,
+        "peakWidth": 1,
+        "rawBits": 5,
+        "treeEdges": [
+          0,
+          1,
+          4
+        ],
+        "owners": [
+          0,
+          1,
+          2,
+          4,
+          4
+        ],
+        "cost": 18
+      },
+      "hubBfs": {
+        "depth": 2,
+        "bits": 3,
+        "links": 3,
+        "shortcuts": 2,
+        "peakWidth": 1,
+        "rawBits": 3,
+        "treeEdges": [
+          0,
+          5,
+          6
+        ],
+        "owners": [
+          0,
+          1,
+          2,
+          3,
+          0
+        ],
+        "cost": 20
+      },
+      "localBfs": {
+        "depth": 3,
+        "bits": 3,
+        "links": 3,
+        "shortcuts": 0,
+        "peakWidth": 1,
+        "rawBits": 4,
+        "treeEdges": [
+          0,
+          1,
+          4
+        ],
+        "owners": [
+          0,
+          1,
+          2,
+          4,
+          0
+        ],
+        "cost": 18
+      }
+    },
+    {
+      "id": "cycle-5-r4-all",
+      "n": 5,
+      "root": 4,
+      "kind": "cycle",
+      "target": "all",
+      "targetRank": 1,
+      "treeCandidates": 60,
+      "designs": 462,
+      "profiles": 17,
+      "pareto": [
+        {
+          "depth": 3,
+          "bits": 3,
+          "links": 3,
+          "shortcuts": 0,
+          "peakWidth": 1,
+          "rawBits": 5,
+          "treeEdges": [
+            0,
+            3,
+            4
+          ],
+          "owners": [
+            0,
+            1,
+            3,
+            3,
+            4
+          ],
+          "cost": 18
+        },
+        {
+          "depth": 2,
+          "bits": 2,
+          "links": 2,
+          "shortcuts": 1,
+          "peakWidth": 1,
+          "rawBits": 4,
+          "treeEdges": [
+            3,
+            5
+          ],
+          "owners": [
+            1,
+            1,
+            3,
+            3,
+            4
+          ],
+          "cost": 15
+        }
+      ],
+      "best": {
+        "depth": 2,
+        "bits": 2,
+        "links": 2,
+        "shortcuts": 1,
+        "peakWidth": 1,
+        "rawBits": 4,
+        "treeEdges": [
+          3,
+          5
+        ],
+        "owners": [
+          1,
+          1,
+          3,
+          3,
+          4
+        ],
+        "cost": 15
+      },
+      "local": {
+        "depth": 3,
+        "bits": 3,
+        "links": 3,
+        "shortcuts": 0,
+        "peakWidth": 1,
+        "rawBits": 5,
+        "treeEdges": [
+          0,
+          3,
+          4
+        ],
+        "owners": [
+          0,
+          1,
+          3,
+          3,
+          4
+        ],
+        "cost": 18
+      },
+      "hubBfs": {
+        "depth": 2,
+        "bits": 3,
+        "links": 3,
+        "shortcuts": 2,
+        "peakWidth": 1,
+        "rawBits": 3,
+        "treeEdges": [
+          4,
+          5,
+          6
+        ],
+        "owners": [
+          0,
+          1,
+          2,
+          4,
+          4
+        ],
+        "cost": 20
+      },
+      "localBfs": {
+        "depth": 3,
+        "bits": 3,
+        "links": 3,
+        "shortcuts": 0,
+        "peakWidth": 1,
+        "rawBits": 4,
+        "treeEdges": [
+          0,
+          3,
+          4
+        ],
+        "owners": [
+          0,
+          1,
+          3,
+          4,
+          4
+        ],
+        "cost": 18
+      }
+    },
+    {
+      "id": "theta-5-r0-all",
+      "n": 5,
+      "root": 0,
+      "kind": "theta",
+      "target": "all",
+      "targetRank": 2,
+      "treeCandidates": 60,
+      "designs": 968,
+      "profiles": 38,
+      "pareto": [
+        {
+          "depth": 2,
+          "bits": 3,
+          "links": 2,
+          "shortcuts": 0,
+          "peakWidth": 2,
+          "rawBits": 4,
+          "treeEdges": [
+            4,
+            5
+          ],
+          "owners": [
+            0,
+            2,
+            2,
+            4,
+            4,
+            0
+          ],
+          "cost": 13
+        },
+        {
+          "depth": 2,
+          "bits": 3,
+          "links": 3,
+          "shortcuts": 0,
+          "peakWidth": 1,
+          "rawBits": 4,
+          "treeEdges": [
+            0,
+            4,
+            5
+          ],
+          "owners": [
+            0,
+            1,
+            2,
+            4,
+            4,
+            0
+          ],
+          "cost": 14
+        },
+        {
+          "depth": 2,
+          "bits": 2,
+          "links": 2,
+          "shortcuts": 1,
+          "peakWidth": 1,
+          "rawBits": 3,
+          "treeEdges": [
+            0,
+            6
+          ],
+          "owners": [
+            0,
+            1,
+            3,
+            3,
+            0,
+            0
+          ],
+          "cost": 15
+        }
+      ],
+      "best": {
+        "depth": 2,
+        "bits": 3,
+        "links": 2,
+        "shortcuts": 0,
+        "peakWidth": 2,
+        "rawBits": 4,
+        "treeEdges": [
+          4,
+          5
+        ],
+        "owners": [
+          0,
+          2,
+          2,
+          4,
+          4,
+          0
+        ],
+        "cost": 13
+      },
+      "local": {
+        "depth": 2,
+        "bits": 3,
+        "links": 2,
+        "shortcuts": 0,
+        "peakWidth": 2,
+        "rawBits": 4,
+        "treeEdges": [
+          4,
+          5
+        ],
+        "owners": [
+          0,
+          2,
+          2,
+          4,
+          4,
+          0
+        ],
+        "cost": 13
+      },
+      "hubBfs": {
+        "depth": 2,
+        "bits": 3,
+        "links": 3,
+        "shortcuts": 1,
+        "peakWidth": 1,
+        "rawBits": 3,
+        "treeEdges": [
+          0,
+          5,
+          6
+        ],
+        "owners": [
+          0,
+          1,
+          2,
+          3,
+          0,
+          0
+        ],
+        "cost": 17
+      },
+      "localBfs": {
+        "depth": 2,
+        "bits": 3,
+        "links": 3,
+        "shortcuts": 0,
+        "peakWidth": 1,
+        "rawBits": 3,
+        "treeEdges": [
+          0,
+          4,
+          5
+        ],
+        "owners": [
+          0,
+          1,
+          2,
+          4,
+          0,
+          0
+        ],
+        "cost": 14
+      }
+    },
+    {
+      "id": "theta-5-r0-xor",
+      "n": 5,
+      "root": 0,
+      "kind": "theta",
+      "target": "xor",
+      "targetRank": 1,
+      "treeCandidates": 60,
+      "designs": 462,
+      "profiles": 16,
+      "pareto": [
+        {
+          "depth": 2,
+          "bits": 2,
+          "links": 2,
+          "shortcuts": 0,
+          "peakWidth": 1,
+          "rawBits": 4,
+          "treeEdges": [
+            4,
+            5
+          ],
+          "owners": [
+            0,
+            2,
+            2,
+            4,
+            4,
+            -1
+          ],
+          "cost": 12
+        }
+      ],
+      "best": {
+        "depth": 2,
+        "bits": 2,
+        "links": 2,
+        "shortcuts": 0,
+        "peakWidth": 1,
+        "rawBits": 4,
+        "treeEdges": [
+          4,
+          5
+        ],
+        "owners": [
+          0,
+          2,
+          2,
+          4,
+          4,
+          -1
+        ],
+        "cost": 12
+      },
+      "local": {
+        "depth": 2,
+        "bits": 2,
+        "links": 2,
+        "shortcuts": 0,
+        "peakWidth": 1,
+        "rawBits": 4,
+        "treeEdges": [
+          4,
+          5
+        ],
+        "owners": [
+          0,
+          2,
+          2,
+          4,
+          4,
+          -1
+        ],
+        "cost": 12
+      },
+      "hubBfs": {
+        "depth": 2,
+        "bits": 3,
+        "links": 3,
+        "shortcuts": 1,
+        "peakWidth": 1,
+        "rawBits": 3,
+        "treeEdges": [
+          0,
+          5,
+          6
+        ],
+        "owners": [
+          0,
+          1,
+          2,
+          3,
+          0,
+          -1
+        ],
+        "cost": 17
+      },
+      "localBfs": {
+        "depth": 2,
+        "bits": 3,
+        "links": 3,
+        "shortcuts": 0,
+        "peakWidth": 1,
+        "rawBits": 3,
+        "treeEdges": [
+          0,
+          4,
+          5
+        ],
+        "owners": [
+          0,
+          1,
+          2,
+          4,
+          0,
+          -1
+        ],
+        "cost": 14
+      }
+    },
+    {
+      "id": "theta-5-r4-all",
+      "n": 5,
+      "root": 4,
+      "kind": "theta",
+      "target": "all",
+      "targetRank": 2,
+      "treeCandidates": 94,
+      "designs": 1884,
+      "profiles": 52,
+      "pareto": [
+        {
+          "depth": 3,
+          "bits": 4,
+          "links": 2,
+          "shortcuts": 0,
+          "peakWidth": 2,
+          "rawBits": 6,
+          "treeEdges": [
+            4,
+            5
+          ],
+          "owners": [
+            0,
+            2,
+            2,
+            4,
+            4,
+            0
+          ],
+          "cost": 18
+        },
+        {
+          "depth": 2,
+          "bits": 3,
+          "links": 3,
+          "shortcuts": 1,
+          "peakWidth": 1,
+          "rawBits": 5,
+          "treeEdges": [
+            3,
+            4,
+            6
+          ],
+          "owners": [
+            1,
+            1,
+            3,
+            3,
+            4,
+            0
+          ],
+          "cost": 17
+        },
+        {
+          "depth": 2,
+          "bits": 3,
+          "links": 2,
+          "shortcuts": 1,
+          "peakWidth": 2,
+          "rawBits": 4,
+          "treeEdges": [
+            4,
+            7
+          ],
+          "owners": [
+            0,
+            2,
+            2,
+            4,
+            4,
+            2
+          ],
+          "cost": 16
+        }
+      ],
+      "best": {
+        "depth": 2,
+        "bits": 3,
+        "links": 2,
+        "shortcuts": 1,
+        "peakWidth": 2,
+        "rawBits": 4,
+        "treeEdges": [
+          4,
+          7
+        ],
+        "owners": [
+          0,
+          2,
+          2,
+          4,
+          4,
+          2
+        ],
+        "cost": 16
+      },
+      "local": {
+        "depth": 3,
+        "bits": 4,
+        "links": 2,
+        "shortcuts": 0,
+        "peakWidth": 2,
+        "rawBits": 6,
+        "treeEdges": [
+          4,
+          5
+        ],
+        "owners": [
+          0,
+          2,
+          2,
+          4,
+          4,
+          0
+        ],
+        "cost": 18
+      },
+      "hubBfs": {
+        "depth": 2,
+        "bits": 4,
+        "links": 3,
+        "shortcuts": 2,
+        "peakWidth": 2,
+        "rawBits": 4,
+        "treeEdges": [
+          4,
+          6,
+          7
+        ],
+        "owners": [
+          0,
+          1,
+          2,
+          4,
+          4,
+          0
+        ],
+        "cost": 21
+      },
+      "localBfs": {
+        "depth": 3,
+        "bits": 4,
+        "links": 3,
+        "shortcuts": 0,
+        "peakWidth": 2,
+        "rawBits": 5,
+        "treeEdges": [
+          0,
+          3,
+          4
+        ],
+        "owners": [
+          0,
+          1,
+          3,
+          4,
+          4,
+          0
+        ],
+        "cost": 19
+      }
+    },
+    {
+      "id": "theta-5-r4-xor",
+      "n": 5,
+      "root": 4,
+      "kind": "theta",
+      "target": "xor",
+      "targetRank": 1,
+      "treeCandidates": 94,
+      "designs": 852,
+      "profiles": 19,
+      "pareto": [
+        {
+          "depth": 3,
+          "bits": 2,
+          "links": 2,
+          "shortcuts": 0,
+          "peakWidth": 1,
+          "rawBits": 5,
+          "treeEdges": [
+            4,
+            5
+          ],
+          "owners": [
+            0,
+            2,
+            2,
+            4,
+            4,
+            -1
+          ],
+          "cost": 16
+        },
+        {
+          "depth": 2,
+          "bits": 2,
+          "links": 2,
+          "shortcuts": 1,
+          "peakWidth": 1,
+          "rawBits": 4,
+          "treeEdges": [
+            3,
+            6
+          ],
+          "owners": [
+            1,
+            1,
+            3,
+            3,
+            4,
+            -1
+          ],
+          "cost": 15
+        }
+      ],
+      "best": {
+        "depth": 2,
+        "bits": 2,
+        "links": 2,
+        "shortcuts": 1,
+        "peakWidth": 1,
+        "rawBits": 4,
+        "treeEdges": [
+          3,
+          6
+        ],
+        "owners": [
+          1,
+          1,
+          3,
+          3,
+          4,
+          -1
+        ],
+        "cost": 15
+      },
+      "local": {
+        "depth": 3,
+        "bits": 2,
+        "links": 2,
+        "shortcuts": 0,
+        "peakWidth": 1,
+        "rawBits": 5,
+        "treeEdges": [
+          4,
+          5
+        ],
+        "owners": [
+          0,
+          2,
+          2,
+          4,
+          4,
+          -1
+        ],
+        "cost": 16
+      },
+      "hubBfs": {
+        "depth": 2,
+        "bits": 3,
+        "links": 3,
+        "shortcuts": 2,
+        "peakWidth": 1,
+        "rawBits": 3,
+        "treeEdges": [
+          4,
+          6,
+          7
+        ],
+        "owners": [
+          0,
+          1,
+          2,
+          4,
+          4,
+          -1
+        ],
+        "cost": 20
+      },
+      "localBfs": {
+        "depth": 3,
+        "bits": 3,
+        "links": 3,
+        "shortcuts": 0,
+        "peakWidth": 1,
+        "rawBits": 4,
+        "treeEdges": [
+          0,
+          3,
+          4
+        ],
+        "owners": [
+          0,
+          1,
+          3,
+          4,
+          4,
+          -1
+        ],
+        "cost": 18
+      }
+    },
+    {
+      "id": "bowtie-5-r0-all",
+      "n": 5,
+      "root": 0,
+      "kind": "bowtie",
+      "target": "all",
+      "targetRank": 2,
+      "treeCandidates": 36,
+      "designs": 400,
+      "profiles": 5,
+      "pareto": [
+        {
+          "depth": 2,
+          "bits": 2,
+          "links": 2,
+          "shortcuts": 0,
+          "peakWidth": 1,
+          "rawBits": 2,
+          "treeEdges": [
+            0,
+            3
+          ],
+          "owners": [
+            0,
+            1,
+            0,
+            0,
+            3,
+            0
+          ],
+          "cost": 12
+        }
+      ],
+      "best": {
+        "depth": 2,
+        "bits": 2,
+        "links": 2,
+        "shortcuts": 0,
+        "peakWidth": 1,
+        "rawBits": 2,
+        "treeEdges": [
+          0,
+          3
+        ],
+        "owners": [
+          0,
+          1,
+          0,
+          0,
+          3,
+          0
+        ],
+        "cost": 12
+      },
+      "local": {
+        "depth": 2,
+        "bits": 2,
+        "links": 2,
+        "shortcuts": 0,
+        "peakWidth": 1,
+        "rawBits": 2,
+        "treeEdges": [
+          0,
+          3
+        ],
+        "owners": [
+          0,
+          1,
+          0,
+          0,
+          3,
+          0
+        ],
+        "cost": 12
+      },
+      "hubBfs": {
+        "depth": 2,
+        "bits": 2,
+        "links": 2,
+        "shortcuts": 0,
+        "peakWidth": 1,
+        "rawBits": 2,
+        "treeEdges": [
+          0,
+          3
+        ],
+        "owners": [
+          0,
+          1,
+          0,
+          0,
+          3,
+          0
+        ],
+        "cost": 12
+      },
+      "localBfs": {
+        "depth": 2,
+        "bits": 2,
+        "links": 2,
+        "shortcuts": 0,
+        "peakWidth": 1,
+        "rawBits": 2,
+        "treeEdges": [
+          0,
+          3
+        ],
+        "owners": [
+          0,
+          1,
+          0,
+          0,
+          3,
+          0
+        ],
+        "cost": 12
+      }
+    },
+    {
+      "id": "bowtie-5-r0-xor",
+      "n": 5,
+      "root": 0,
+      "kind": "bowtie",
+      "target": "xor",
+      "targetRank": 1,
+      "treeCandidates": 36,
+      "designs": 400,
+      "profiles": 5,
+      "pareto": [
+        {
+          "depth": 2,
+          "bits": 2,
+          "links": 2,
+          "shortcuts": 0,
+          "peakWidth": 1,
+          "rawBits": 2,
+          "treeEdges": [
+            0,
+            3
+          ],
+          "owners": [
+            0,
+            1,
+            0,
+            0,
+            3,
+            0
+          ],
+          "cost": 12
+        }
+      ],
+      "best": {
+        "depth": 2,
+        "bits": 2,
+        "links": 2,
+        "shortcuts": 0,
+        "peakWidth": 1,
+        "rawBits": 2,
+        "treeEdges": [
+          0,
+          3
+        ],
+        "owners": [
+          0,
+          1,
+          0,
+          0,
+          3,
+          0
+        ],
+        "cost": 12
+      },
+      "local": {
+        "depth": 2,
+        "bits": 2,
+        "links": 2,
+        "shortcuts": 0,
+        "peakWidth": 1,
+        "rawBits": 2,
+        "treeEdges": [
+          0,
+          3
+        ],
+        "owners": [
+          0,
+          1,
+          0,
+          0,
+          3,
+          0
+        ],
+        "cost": 12
+      },
+      "hubBfs": {
+        "depth": 2,
+        "bits": 2,
+        "links": 2,
+        "shortcuts": 0,
+        "peakWidth": 1,
+        "rawBits": 2,
+        "treeEdges": [
+          0,
+          3
+        ],
+        "owners": [
+          0,
+          1,
+          0,
+          0,
+          3,
+          0
+        ],
+        "cost": 12
+      },
+      "localBfs": {
+        "depth": 2,
+        "bits": 2,
+        "links": 2,
+        "shortcuts": 0,
+        "peakWidth": 1,
+        "rawBits": 2,
+        "treeEdges": [
+          0,
+          3
+        ],
+        "owners": [
+          0,
+          1,
+          0,
+          0,
+          3,
+          0
+        ],
+        "cost": 12
+      }
+    },
+    {
+      "id": "bowtie-5-r4-all",
+      "n": 5,
+      "root": 4,
+      "kind": "bowtie",
+      "target": "all",
+      "targetRank": 2,
+      "treeCandidates": 94,
+      "designs": 1804,
+      "profiles": 41,
+      "pareto": [
+        {
+          "depth": 3,
+          "bits": 3,
+          "links": 2,
+          "shortcuts": 0,
+          "peakWidth": 2,
+          "rawBits": 5,
+          "treeEdges": [
+            0,
+            5
+          ],
+          "owners": [
+            0,
+            1,
+            0,
+            0,
+            4,
+            4
+          ],
+          "cost": 17
+        },
+        {
+          "depth": 3,
+          "bits": 3,
+          "links": 3,
+          "shortcuts": 0,
+          "peakWidth": 1,
+          "rawBits": 6,
+          "treeEdges": [
+            0,
+            4,
+            5
+          ],
+          "owners": [
+            0,
+            1,
+            0,
+            3,
+            3,
+            4
+          ],
+          "cost": 18
+        },
+        {
+          "depth": 2,
+          "bits": 3,
+          "links": 2,
+          "shortcuts": 1,
+          "peakWidth": 2,
+          "rawBits": 4,
+          "treeEdges": [
+            5,
+            6
+          ],
+          "owners": [
+            0,
+            1,
+            0,
+            0,
+            4,
+            4
+          ],
+          "cost": 16
+        },
+        {
+          "depth": 2,
+          "bits": 3,
+          "links": 3,
+          "shortcuts": 1,
+          "peakWidth": 1,
+          "rawBits": 5,
+          "treeEdges": [
+            4,
+            5,
+            6
+          ],
+          "owners": [
+            0,
+            1,
+            0,
+            3,
+            3,
+            4
+          ],
+          "cost": 17
+        }
+      ],
+      "best": {
+        "depth": 2,
+        "bits": 3,
+        "links": 2,
+        "shortcuts": 1,
+        "peakWidth": 2,
+        "rawBits": 4,
+        "treeEdges": [
+          5,
+          6
+        ],
+        "owners": [
+          0,
+          1,
+          0,
+          0,
+          4,
+          4
+        ],
+        "cost": 16
+      },
+      "local": {
+        "depth": 3,
+        "bits": 3,
+        "links": 2,
+        "shortcuts": 0,
+        "peakWidth": 2,
+        "rawBits": 5,
+        "treeEdges": [
+          0,
+          5
+        ],
+        "owners": [
+          0,
+          1,
+          0,
+          0,
+          4,
+          4
+        ],
+        "cost": 17
+      },
+      "hubBfs": {
+        "depth": 2,
+        "bits": 3,
+        "links": 2,
+        "shortcuts": 1,
+        "peakWidth": 2,
+        "rawBits": 4,
+        "treeEdges": [
+          5,
+          6
+        ],
+        "owners": [
+          0,
+          1,
+          0,
+          0,
+          4,
+          4
+        ],
+        "cost": 16
+      },
+      "localBfs": {
+        "depth": 3,
+        "bits": 3,
+        "links": 2,
+        "shortcuts": 0,
+        "peakWidth": 2,
+        "rawBits": 5,
+        "treeEdges": [
+          0,
+          5
+        ],
+        "owners": [
+          0,
+          1,
+          0,
+          0,
+          4,
+          4
+        ],
+        "cost": 17
+      }
+    },
+    {
+      "id": "bowtie-5-r4-xor",
+      "n": 5,
+      "root": 4,
+      "kind": "bowtie",
+      "target": "xor",
+      "targetRank": 1,
+      "treeCandidates": 94,
+      "designs": 1804,
+      "profiles": 19,
+      "pareto": [
+        {
+          "depth": 3,
+          "bits": 2,
+          "links": 2,
+          "shortcuts": 0,
+          "peakWidth": 1,
+          "rawBits": 5,
+          "treeEdges": [
+            0,
+            5
+          ],
+          "owners": [
+            0,
+            1,
+            0,
+            0,
+            4,
+            4
+          ],
+          "cost": 16
+        },
+        {
+          "depth": 2,
+          "bits": 2,
+          "links": 2,
+          "shortcuts": 1,
+          "peakWidth": 1,
+          "rawBits": 4,
+          "treeEdges": [
+            5,
+            6
+          ],
+          "owners": [
+            0,
+            1,
+            0,
+            0,
+            4,
+            4
+          ],
+          "cost": 15
+        }
+      ],
+      "best": {
+        "depth": 2,
+        "bits": 2,
+        "links": 2,
+        "shortcuts": 1,
+        "peakWidth": 1,
+        "rawBits": 4,
+        "treeEdges": [
+          5,
+          6
+        ],
+        "owners": [
+          0,
+          1,
+          0,
+          0,
+          4,
+          4
+        ],
+        "cost": 15
+      },
+      "local": {
+        "depth": 3,
+        "bits": 2,
+        "links": 2,
+        "shortcuts": 0,
+        "peakWidth": 1,
+        "rawBits": 5,
+        "treeEdges": [
+          0,
+          5
+        ],
+        "owners": [
+          0,
+          1,
+          0,
+          0,
+          4,
+          4
+        ],
+        "cost": 16
+      },
+      "hubBfs": {
+        "depth": 2,
+        "bits": 2,
+        "links": 2,
+        "shortcuts": 1,
+        "peakWidth": 1,
+        "rawBits": 4,
+        "treeEdges": [
+          5,
+          6
+        ],
+        "owners": [
+          0,
+          1,
+          0,
+          0,
+          4,
+          4
+        ],
+        "cost": 15
+      },
+      "localBfs": {
+        "depth": 3,
+        "bits": 2,
+        "links": 2,
+        "shortcuts": 0,
+        "peakWidth": 1,
+        "rawBits": 5,
+        "treeEdges": [
+          0,
+          5
+        ],
+        "owners": [
+          0,
+          1,
+          0,
+          0,
+          4,
+          4
+        ],
+        "cost": 16
+      }
+    },
+    {
+      "id": "cycle-6-r0-all",
+      "n": 6,
+      "root": 0,
+      "kind": "cycle",
+      "target": "all",
+      "targetRank": 1,
+      "treeCandidates": 189,
+      "designs": 2190,
+      "profiles": 28,
+      "pareto": [
+        {
+          "depth": 3,
+          "bits": 4,
+          "links": 4,
+          "shortcuts": 0,
+          "peakWidth": 1,
+          "rawBits": 8,
+          "treeEdges": [
+            0,
+            1,
+            4,
+            5
+          ],
+          "owners": [
+            0,
+            1,
+            2,
+            4,
+            4,
+            5
+          ],
+          "cost": 20
+        },
+        {
+          "depth": 2,
+          "bits": 3,
+          "links": 3,
+          "shortcuts": 1,
+          "peakWidth": 1,
+          "rawBits": 5,
+          "treeEdges": [
+            0,
+            5,
+            7
+          ],
+          "owners": [
+            0,
+            1,
+            3,
+            3,
+            5,
+            5
+          ],
+          "cost": 17
+        },
+        {
+          "depth": 2,
+          "bits": 2,
+          "links": 2,
+          "shortcuts": 2,
+          "peakWidth": 1,
+          "rawBits": 4,
+          "treeEdges": [
+            6,
+            8
+          ],
+          "owners": [
+            0,
+            2,
+            2,
+            4,
+            4,
+            0
+          ],
+          "cost": 18
+        }
+      ],
+      "best": {
+        "depth": 2,
+        "bits": 3,
+        "links": 3,
+        "shortcuts": 1,
+        "peakWidth": 1,
+        "rawBits": 5,
+        "treeEdges": [
+          0,
+          5,
+          7
+        ],
+        "owners": [
+          0,
+          1,
+          3,
+          3,
+          5,
+          5
+        ],
+        "cost": 17
+      },
+      "local": {
+        "depth": 3,
+        "bits": 4,
+        "links": 4,
+        "shortcuts": 0,
+        "peakWidth": 1,
+        "rawBits": 8,
+        "treeEdges": [
+          0,
+          1,
+          4,
+          5
+        ],
+        "owners": [
+          0,
+          1,
+          2,
+          4,
+          4,
+          5
+        ],
+        "cost": 20
+      },
+      "hubBfs": {
+        "depth": 2,
+        "bits": 4,
+        "links": 4,
+        "shortcuts": 3,
+        "peakWidth": 1,
+        "rawBits": 4,
+        "treeEdges": [
+          0,
+          6,
+          7,
+          8
+        ],
+        "owners": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          0
+        ],
+        "cost": 25
+      },
+      "localBfs": {
+        "depth": 3,
+        "bits": 4,
+        "links": 4,
+        "shortcuts": 0,
+        "peakWidth": 1,
+        "rawBits": 6,
+        "treeEdges": [
+          0,
+          1,
+          4,
+          5
+        ],
+        "owners": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          0
+        ],
+        "cost": 20
+      }
+    },
+    {
+      "id": "cycle-6-r5-all",
+      "n": 6,
+      "root": 5,
+      "kind": "cycle",
+      "target": "all",
+      "targetRank": 1,
+      "treeCandidates": 189,
+      "designs": 2190,
+      "profiles": 28,
+      "pareto": [
+        {
+          "depth": 3,
+          "bits": 4,
+          "links": 4,
+          "shortcuts": 0,
+          "peakWidth": 1,
+          "rawBits": 8,
+          "treeEdges": [
+            0,
+            3,
+            4,
+            5
+          ],
+          "owners": [
+            0,
+            1,
+            3,
+            3,
+            4,
+            5
+          ],
+          "cost": 20
+        },
+        {
+          "depth": 2,
+          "bits": 3,
+          "links": 3,
+          "shortcuts": 1,
+          "peakWidth": 1,
+          "rawBits": 5,
+          "treeEdges": [
+            4,
+            5,
+            7
+          ],
+          "owners": [
+            0,
+            2,
+            2,
+            4,
+            4,
+            5
+          ],
+          "cost": 17
+        },
+        {
+          "depth": 2,
+          "bits": 2,
+          "links": 2,
+          "shortcuts": 2,
+          "peakWidth": 1,
+          "rawBits": 4,
+          "treeEdges": [
+            6,
+            8
+          ],
+          "owners": [
+            1,
+            1,
+            3,
+            3,
+            5,
+            5
+          ],
+          "cost": 18
+        }
+      ],
+      "best": {
+        "depth": 2,
+        "bits": 3,
+        "links": 3,
+        "shortcuts": 1,
+        "peakWidth": 1,
+        "rawBits": 5,
+        "treeEdges": [
+          4,
+          5,
+          7
+        ],
+        "owners": [
+          0,
+          2,
+          2,
+          4,
+          4,
+          5
+        ],
+        "cost": 17
+      },
+      "local": {
+        "depth": 3,
+        "bits": 4,
+        "links": 4,
+        "shortcuts": 0,
+        "peakWidth": 1,
+        "rawBits": 8,
+        "treeEdges": [
+          0,
+          3,
+          4,
+          5
+        ],
+        "owners": [
+          0,
+          1,
+          3,
+          3,
+          4,
+          5
+        ],
+        "cost": 20
+      },
+      "hubBfs": {
+        "depth": 2,
+        "bits": 4,
+        "links": 4,
+        "shortcuts": 3,
+        "peakWidth": 1,
+        "rawBits": 4,
+        "treeEdges": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "owners": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          5
+        ],
+        "cost": 25
+      },
+      "localBfs": {
+        "depth": 3,
+        "bits": 4,
+        "links": 4,
+        "shortcuts": 0,
+        "peakWidth": 1,
+        "rawBits": 6,
+        "treeEdges": [
+          0,
+          3,
+          4,
+          5
+        ],
+        "owners": [
+          0,
+          1,
+          3,
+          4,
+          5,
+          5
+        ],
+        "cost": 20
+      }
+    },
+    {
+      "id": "theta-6-r0-all",
+      "n": 6,
+      "root": 0,
+      "kind": "theta",
+      "target": "all",
+      "targetRank": 2,
+      "treeCandidates": 189,
+      "designs": 4596,
+      "profiles": 72,
+      "pareto": [
+        {
+          "depth": 3,
+          "bits": 4,
+          "links": 3,
+          "shortcuts": 0,
+          "peakWidth": 2,
+          "rawBits": 6,
+          "treeEdges": [
+            2,
+            5,
+            6
+          ],
+          "owners": [
+            0,
+            2,
+            2,
+            3,
+            5,
+            5,
+            0
+          ],
+          "cost": 19
+        },
+        {
+          "depth": 3,
+          "bits": 4,
+          "links": 4,
+          "shortcuts": 0,
+          "peakWidth": 1,
+          "rawBits": 6,
+          "treeEdges": [
+            0,
+            2,
+            5,
+            6
+          ],
+          "owners": [
+            0,
+            1,
+            2,
+            3,
+            5,
+            5,
+            0
+          ],
+          "cost": 20
+        },
+        {
+          "depth": 2,
+          "bits": 3,
+          "links": 3,
+          "shortcuts": 1,
+          "peakWidth": 1,
+          "rawBits": 5,
+          "treeEdges": [
+            0,
+            5,
+            7
+          ],
+          "owners": [
+            0,
+            1,
+            3,
+            3,
+            5,
+            5,
+            0
+          ],
+          "cost": 17
+        },
+        {
+          "depth": 2,
+          "bits": 3,
+          "links": 2,
+          "shortcuts": 1,
+          "peakWidth": 2,
+          "rawBits": 4,
+          "treeEdges": [
+            6,
+            8
+          ],
+          "owners": [
+            0,
+            2,
+            2,
+            4,
+            4,
+            0,
+            0
+          ],
+          "cost": 16
+        }
+      ],
+      "best": {
+        "depth": 2,
+        "bits": 3,
+        "links": 2,
+        "shortcuts": 1,
+        "peakWidth": 2,
+        "rawBits": 4,
+        "treeEdges": [
+          6,
+          8
+        ],
+        "owners": [
+          0,
+          2,
+          2,
+          4,
+          4,
+          0,
+          0
+        ],
+        "cost": 16
+      },
+      "local": {
+        "depth": 3,
+        "bits": 4,
+        "links": 3,
+        "shortcuts": 0,
+        "peakWidth": 2,
+        "rawBits": 6,
+        "treeEdges": [
+          2,
+          5,
+          6
+        ],
+        "owners": [
+          0,
+          2,
+          2,
+          3,
+          5,
+          5,
+          0
+        ],
+        "cost": 19
+      },
+      "hubBfs": {
+        "depth": 2,
+        "bits": 4,
+        "links": 4,
+        "shortcuts": 2,
+        "peakWidth": 1,
+        "rawBits": 4,
+        "treeEdges": [
+          0,
+          6,
+          7,
+          8
+        ],
+        "owners": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          0,
+          0
+        ],
+        "cost": 22
+      },
+      "localBfs": {
+        "depth": 3,
+        "bits": 4,
+        "links": 4,
+        "shortcuts": 0,
+        "peakWidth": 1,
+        "rawBits": 5,
+        "treeEdges": [
+          0,
+          2,
+          5,
+          6
+        ],
+        "owners": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          0,
+          0
+        ],
+        "cost": 20
+      }
+    },
+    {
+      "id": "theta-6-r0-xor",
+      "n": 6,
+      "root": 0,
+      "kind": "theta",
+      "target": "xor",
+      "targetRank": 1,
+      "treeCandidates": 189,
+      "designs": 2190,
+      "profiles": 28,
+      "pareto": [
+        {
+          "depth": 3,
+          "bits": 3,
+          "links": 3,
+          "shortcuts": 0,
+          "peakWidth": 1,
+          "rawBits": 6,
+          "treeEdges": [
+            2,
+            5,
+            6
+          ],
+          "owners": [
+            0,
+            2,
+            2,
+            3,
+            5,
+            5,
+            -1
+          ],
+          "cost": 18
+        },
+        {
+          "depth": 2,
+          "bits": 2,
+          "links": 2,
+          "shortcuts": 1,
+          "peakWidth": 1,
+          "rawBits": 4,
+          "treeEdges": [
+            6,
+            8
+          ],
+          "owners": [
+            0,
+            2,
+            2,
+            4,
+            4,
+            0,
+            -1
+          ],
+          "cost": 15
+        }
+      ],
+      "best": {
+        "depth": 2,
+        "bits": 2,
+        "links": 2,
+        "shortcuts": 1,
+        "peakWidth": 1,
+        "rawBits": 4,
+        "treeEdges": [
+          6,
+          8
+        ],
+        "owners": [
+          0,
+          2,
+          2,
+          4,
+          4,
+          0,
+          -1
+        ],
+        "cost": 15
+      },
+      "local": {
+        "depth": 3,
+        "bits": 3,
+        "links": 3,
+        "shortcuts": 0,
+        "peakWidth": 1,
+        "rawBits": 6,
+        "treeEdges": [
+          2,
+          5,
+          6
+        ],
+        "owners": [
+          0,
+          2,
+          2,
+          3,
+          5,
+          5,
+          -1
+        ],
+        "cost": 18
+      },
+      "hubBfs": {
+        "depth": 2,
+        "bits": 4,
+        "links": 4,
+        "shortcuts": 2,
+        "peakWidth": 1,
+        "rawBits": 4,
+        "treeEdges": [
+          0,
+          6,
+          7,
+          8
+        ],
+        "owners": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          0,
+          -1
+        ],
+        "cost": 22
+      },
+      "localBfs": {
+        "depth": 3,
+        "bits": 4,
+        "links": 4,
+        "shortcuts": 0,
+        "peakWidth": 1,
+        "rawBits": 5,
+        "treeEdges": [
+          0,
+          2,
+          5,
+          6
+        ],
+        "owners": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          0,
+          -1
+        ],
+        "cost": 20
+      }
+    },
+    {
+      "id": "theta-6-r5-all",
+      "n": 6,
+      "root": 5,
+      "kind": "theta",
+      "target": "all",
+      "targetRank": 2,
+      "treeCandidates": 295,
+      "designs": 8932,
+      "profiles": 99,
+      "pareto": [
+        {
+          "depth": 3,
+          "bits": 5,
+          "links": 3,
+          "shortcuts": 0,
+          "peakWidth": 2,
+          "rawBits": 8,
+          "treeEdges": [
+            4,
+            5,
+            6
+          ],
+          "owners": [
+            0,
+            2,
+            2,
+            4,
+            4,
+            5,
+            0
+          ],
+          "cost": 20
+        },
+        {
+          "depth": 3,
+          "bits": 4,
+          "links": 4,
+          "shortcuts": 1,
+          "peakWidth": 1,
+          "rawBits": 8,
+          "treeEdges": [
+            3,
+            4,
+            5,
+            7
+          ],
+          "owners": [
+            1,
+            1,
+            3,
+            3,
+            4,
+            5,
+            0
+          ],
+          "cost": 23
+        },
+        {
+          "depth": 2,
+          "bits": 4,
+          "links": 3,
+          "shortcuts": 1,
+          "peakWidth": 2,
+          "rawBits": 6,
+          "treeEdges": [
+            4,
+            5,
+            8
+          ],
+          "owners": [
+            0,
+            2,
+            2,
+            4,
+            4,
+            5,
+            2
+          ],
+          "cost": 18
+        },
+        {
+          "depth": 2,
+          "bits": 3,
+          "links": 3,
+          "shortcuts": 2,
+          "peakWidth": 1,
+          "rawBits": 5,
+          "treeEdges": [
+            5,
+            7,
+            9
+          ],
+          "owners": [
+            1,
+            1,
+            3,
+            3,
+            5,
+            5,
+            0
+          ],
+          "cost": 20
+        }
+      ],
+      "best": {
+        "depth": 2,
+        "bits": 4,
+        "links": 3,
+        "shortcuts": 1,
+        "peakWidth": 2,
+        "rawBits": 6,
+        "treeEdges": [
+          4,
+          5,
+          8
+        ],
+        "owners": [
+          0,
+          2,
+          2,
+          4,
+          4,
+          5,
+          2
+        ],
+        "cost": 18
+      },
+      "local": {
+        "depth": 3,
+        "bits": 5,
+        "links": 3,
+        "shortcuts": 0,
+        "peakWidth": 2,
+        "rawBits": 8,
+        "treeEdges": [
+          4,
+          5,
+          6
+        ],
+        "owners": [
+          0,
+          2,
+          2,
+          4,
+          4,
+          5,
+          0
+        ],
+        "cost": 20
+      },
+      "hubBfs": {
+        "depth": 2,
+        "bits": 5,
+        "links": 4,
+        "shortcuts": 3,
+        "peakWidth": 2,
+        "rawBits": 5,
+        "treeEdges": [
+          5,
+          7,
+          8,
+          9
+        ],
+        "owners": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          5,
+          0
+        ],
+        "cost": 26
+      },
+      "localBfs": {
+        "depth": 3,
+        "bits": 5,
+        "links": 4,
+        "shortcuts": 0,
+        "peakWidth": 2,
+        "rawBits": 7,
+        "treeEdges": [
+          0,
+          4,
+          5,
+          6
+        ],
+        "owners": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          5,
+          0
+        ],
+        "cost": 21
+      }
+    },
+    {
+      "id": "theta-6-r5-xor",
+      "n": 6,
+      "root": 5,
+      "kind": "theta",
+      "target": "xor",
+      "targetRank": 1,
+      "treeCandidates": 295,
+      "designs": 4010,
+      "profiles": 32,
+      "pareto": [
+        {
+          "depth": 3,
+          "bits": 3,
+          "links": 3,
+          "shortcuts": 0,
+          "peakWidth": 1,
+          "rawBits": 7,
+          "treeEdges": [
+            4,
+            5,
+            6
+          ],
+          "owners": [
+            0,
+            2,
+            2,
+            4,
+            4,
+            5,
+            -1
+          ],
+          "cost": 18
+        },
+        {
+          "depth": 2,
+          "bits": 3,
+          "links": 3,
+          "shortcuts": 1,
+          "peakWidth": 1,
+          "rawBits": 5,
+          "treeEdges": [
+            4,
+            5,
+            8
+          ],
+          "owners": [
+            0,
+            2,
+            2,
+            4,
+            4,
+            5,
+            -1
+          ],
+          "cost": 17
+        },
+        {
+          "depth": 2,
+          "bits": 2,
+          "links": 2,
+          "shortcuts": 2,
+          "peakWidth": 1,
+          "rawBits": 4,
+          "treeEdges": [
+            7,
+            9
+          ],
+          "owners": [
+            1,
+            1,
+            3,
+            3,
+            5,
+            5,
+            -1
+          ],
+          "cost": 18
+        }
+      ],
+      "best": {
+        "depth": 2,
+        "bits": 3,
+        "links": 3,
+        "shortcuts": 1,
+        "peakWidth": 1,
+        "rawBits": 5,
+        "treeEdges": [
+          4,
+          5,
+          8
+        ],
+        "owners": [
+          0,
+          2,
+          2,
+          4,
+          4,
+          5,
+          -1
+        ],
+        "cost": 17
+      },
+      "local": {
+        "depth": 3,
+        "bits": 3,
+        "links": 3,
+        "shortcuts": 0,
+        "peakWidth": 1,
+        "rawBits": 7,
+        "treeEdges": [
+          4,
+          5,
+          6
+        ],
+        "owners": [
+          0,
+          2,
+          2,
+          4,
+          4,
+          5,
+          -1
+        ],
+        "cost": 18
+      },
+      "hubBfs": {
+        "depth": 2,
+        "bits": 4,
+        "links": 4,
+        "shortcuts": 3,
+        "peakWidth": 1,
+        "rawBits": 4,
+        "treeEdges": [
+          5,
+          7,
+          8,
+          9
+        ],
+        "owners": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          5,
+          -1
+        ],
+        "cost": 25
+      },
+      "localBfs": {
+        "depth": 3,
+        "bits": 4,
+        "links": 4,
+        "shortcuts": 0,
+        "peakWidth": 1,
+        "rawBits": 6,
+        "treeEdges": [
+          0,
+          4,
+          5,
+          6
+        ],
+        "owners": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          5,
+          -1
+        ],
+        "cost": 20
+      }
+    },
+    {
+      "id": "bowtie-6-r0-all",
+      "n": 6,
+      "root": 0,
+      "kind": "bowtie",
+      "target": "all",
+      "targetRank": 2,
+      "treeCandidates": 114,
+      "designs": 1940,
+      "profiles": 14,
+      "pareto": [
+        {
+          "depth": 2,
+          "bits": 3,
+          "links": 3,
+          "shortcuts": 0,
+          "peakWidth": 1,
+          "rawBits": 4,
+          "treeEdges": [
+            0,
+            3,
+            6
+          ],
+          "owners": [
+            0,
+            1,
+            0,
+            0,
+            3,
+            5,
+            5
+          ],
+          "cost": 14
+        },
+        {
+          "depth": 2,
+          "bits": 2,
+          "links": 2,
+          "shortcuts": 1,
+          "peakWidth": 1,
+          "rawBits": 3,
+          "treeEdges": [
+            0,
+            7
+          ],
+          "owners": [
+            0,
+            1,
+            0,
+            0,
+            4,
+            4,
+            0
+          ],
+          "cost": 15
+        }
+      ],
+      "best": {
+        "depth": 2,
+        "bits": 3,
+        "links": 3,
+        "shortcuts": 0,
+        "peakWidth": 1,
+        "rawBits": 4,
+        "treeEdges": [
+          0,
+          3,
+          6
+        ],
+        "owners": [
+          0,
+          1,
+          0,
+          0,
+          3,
+          5,
+          5
+        ],
+        "cost": 14
+      },
+      "local": {
+        "depth": 2,
+        "bits": 3,
+        "links": 3,
+        "shortcuts": 0,
+        "peakWidth": 1,
+        "rawBits": 4,
+        "treeEdges": [
+          0,
+          3,
+          6
+        ],
+        "owners": [
+          0,
+          1,
+          0,
+          0,
+          3,
+          5,
+          5
+        ],
+        "cost": 14
+      },
+      "hubBfs": {
+        "depth": 2,
+        "bits": 3,
+        "links": 3,
+        "shortcuts": 1,
+        "peakWidth": 1,
+        "rawBits": 3,
+        "treeEdges": [
+          0,
+          3,
+          7
+        ],
+        "owners": [
+          0,
+          1,
+          0,
+          0,
+          3,
+          4,
+          0
+        ],
+        "cost": 17
+      },
+      "localBfs": {
+        "depth": 2,
+        "bits": 3,
+        "links": 3,
+        "shortcuts": 0,
+        "peakWidth": 1,
+        "rawBits": 3,
+        "treeEdges": [
+          0,
+          3,
+          6
+        ],
+        "owners": [
+          0,
+          1,
+          0,
+          0,
+          3,
+          5,
+          0
+        ],
+        "cost": 14
+      }
+    },
+    {
+      "id": "bowtie-6-r0-xor",
+      "n": 6,
+      "root": 0,
+      "kind": "bowtie",
+      "target": "xor",
+      "targetRank": 1,
+      "treeCandidates": 114,
+      "designs": 1940,
+      "profiles": 14,
+      "pareto": [
+        {
+          "depth": 2,
+          "bits": 3,
+          "links": 3,
+          "shortcuts": 0,
+          "peakWidth": 1,
+          "rawBits": 4,
+          "treeEdges": [
+            0,
+            3,
+            6
+          ],
+          "owners": [
+            0,
+            1,
+            0,
+            0,
+            3,
+            5,
+            5
+          ],
+          "cost": 14
+        },
+        {
+          "depth": 2,
+          "bits": 2,
+          "links": 2,
+          "shortcuts": 1,
+          "peakWidth": 1,
+          "rawBits": 3,
+          "treeEdges": [
+            0,
+            7
+          ],
+          "owners": [
+            0,
+            1,
+            0,
+            0,
+            4,
+            4,
+            0
+          ],
+          "cost": 15
+        }
+      ],
+      "best": {
+        "depth": 2,
+        "bits": 3,
+        "links": 3,
+        "shortcuts": 0,
+        "peakWidth": 1,
+        "rawBits": 4,
+        "treeEdges": [
+          0,
+          3,
+          6
+        ],
+        "owners": [
+          0,
+          1,
+          0,
+          0,
+          3,
+          5,
+          5
+        ],
+        "cost": 14
+      },
+      "local": {
+        "depth": 2,
+        "bits": 3,
+        "links": 3,
+        "shortcuts": 0,
+        "peakWidth": 1,
+        "rawBits": 4,
+        "treeEdges": [
+          0,
+          3,
+          6
+        ],
+        "owners": [
+          0,
+          1,
+          0,
+          0,
+          3,
+          5,
+          5
+        ],
+        "cost": 14
+      },
+      "hubBfs": {
+        "depth": 2,
+        "bits": 3,
+        "links": 3,
+        "shortcuts": 1,
+        "peakWidth": 1,
+        "rawBits": 3,
+        "treeEdges": [
+          0,
+          3,
+          7
+        ],
+        "owners": [
+          0,
+          1,
+          0,
+          0,
+          3,
+          4,
+          0
+        ],
+        "cost": 17
+      },
+      "localBfs": {
+        "depth": 2,
+        "bits": 3,
+        "links": 3,
+        "shortcuts": 0,
+        "peakWidth": 1,
+        "rawBits": 3,
+        "treeEdges": [
+          0,
+          3,
+          6
+        ],
+        "owners": [
+          0,
+          1,
+          0,
+          0,
+          3,
+          5,
+          0
+        ],
+        "cost": 14
+      }
+    },
+    {
+      "id": "bowtie-6-r5-all",
+      "n": 6,
+      "root": 5,
+      "kind": "bowtie",
+      "target": "all",
+      "targetRank": 2,
+      "treeCandidates": 295,
+      "designs": 8570,
+      "profiles": 76,
+      "pareto": [
+        {
+          "depth": 3,
+          "bits": 4,
+          "links": 3,
+          "shortcuts": 0,
+          "peakWidth": 2,
+          "rawBits": 7,
+          "treeEdges": [
+            0,
+            3,
+            6
+          ],
+          "owners": [
+            0,
+            1,
+            0,
+            0,
+            3,
+            5,
+            5
+          ],
+          "cost": 19
+        },
+        {
+          "depth": 3,
+          "bits": 4,
+          "links": 4,
+          "shortcuts": 0,
+          "peakWidth": 1,
+          "rawBits": 9,
+          "treeEdges": [
+            0,
+            4,
+            5,
+            6
+          ],
+          "owners": [
+            0,
+            1,
+            0,
+            3,
+            3,
+            4,
+            5
+          ],
+          "cost": 20
+        },
+        {
+          "depth": 2,
+          "bits": 4,
+          "links": 3,
+          "shortcuts": 1,
+          "peakWidth": 2,
+          "rawBits": 6,
+          "treeEdges": [
+            5,
+            6,
+            7
+          ],
+          "owners": [
+            0,
+            1,
+            0,
+            0,
+            4,
+            4,
+            5
+          ],
+          "cost": 18
+        },
+        {
+          "depth": 3,
+          "bits": 3,
+          "links": 3,
+          "shortcuts": 1,
+          "peakWidth": 1,
+          "rawBits": 6,
+          "treeEdges": [
+            0,
+            6,
+            9
+          ],
+          "owners": [
+            0,
+            1,
+            0,
+            3,
+            3,
+            5,
+            5
+          ],
+          "cost": 21
+        },
+        {
+          "depth": 2,
+          "bits": 3,
+          "links": 3,
+          "shortcuts": 2,
+          "peakWidth": 1,
+          "rawBits": 5,
+          "treeEdges": [
+            6,
+            7,
+            9
+          ],
+          "owners": [
+            0,
+            1,
+            0,
+            3,
+            3,
+            5,
+            5
+          ],
+          "cost": 20
+        }
+      ],
+      "best": {
+        "depth": 2,
+        "bits": 4,
+        "links": 3,
+        "shortcuts": 1,
+        "peakWidth": 2,
+        "rawBits": 6,
+        "treeEdges": [
+          5,
+          6,
+          7
+        ],
+        "owners": [
+          0,
+          1,
+          0,
+          0,
+          4,
+          4,
+          5
+        ],
+        "cost": 18
+      },
+      "local": {
+        "depth": 3,
+        "bits": 4,
+        "links": 3,
+        "shortcuts": 0,
+        "peakWidth": 2,
+        "rawBits": 7,
+        "treeEdges": [
+          0,
+          3,
+          6
+        ],
+        "owners": [
+          0,
+          1,
+          0,
+          0,
+          3,
+          5,
+          5
+        ],
+        "cost": 19
+      },
+      "hubBfs": {
+        "depth": 2,
+        "bits": 4,
+        "links": 3,
+        "shortcuts": 2,
+        "peakWidth": 2,
+        "rawBits": 5,
+        "treeEdges": [
+          6,
+          7,
+          9
+        ],
+        "owners": [
+          0,
+          1,
+          0,
+          0,
+          3,
+          5,
+          5
+        ],
+        "cost": 21
+      },
+      "localBfs": {
+        "depth": 3,
+        "bits": 4,
+        "links": 3,
+        "shortcuts": 0,
+        "peakWidth": 2,
+        "rawBits": 6,
+        "treeEdges": [
+          0,
+          5,
+          6
+        ],
+        "owners": [
+          0,
+          1,
+          0,
+          0,
+          4,
+          5,
+          5
+        ],
+        "cost": 19
+      }
+    },
+    {
+      "id": "bowtie-6-r5-xor",
+      "n": 6,
+      "root": 5,
+      "kind": "bowtie",
+      "target": "xor",
+      "targetRank": 1,
+      "treeCandidates": 295,
+      "designs": 8570,
+      "profiles": 31,
+      "pareto": [
+        {
+          "depth": 3,
+          "bits": 3,
+          "links": 3,
+          "shortcuts": 0,
+          "peakWidth": 1,
+          "rawBits": 7,
+          "treeEdges": [
+            0,
+            3,
+            6
+          ],
+          "owners": [
+            0,
+            1,
+            0,
+            0,
+            3,
+            5,
+            5
+          ],
+          "cost": 18
+        },
+        {
+          "depth": 2,
+          "bits": 3,
+          "links": 3,
+          "shortcuts": 1,
+          "peakWidth": 1,
+          "rawBits": 6,
+          "treeEdges": [
+            5,
+            6,
+            7
+          ],
+          "owners": [
+            0,
+            1,
+            0,
+            0,
+            4,
+            4,
+            5
+          ],
+          "cost": 17
+        }
+      ],
+      "best": {
+        "depth": 2,
+        "bits": 3,
+        "links": 3,
+        "shortcuts": 1,
+        "peakWidth": 1,
+        "rawBits": 6,
+        "treeEdges": [
+          5,
+          6,
+          7
+        ],
+        "owners": [
+          0,
+          1,
+          0,
+          0,
+          4,
+          4,
+          5
+        ],
+        "cost": 17
+      },
+      "local": {
+        "depth": 3,
+        "bits": 3,
+        "links": 3,
+        "shortcuts": 0,
+        "peakWidth": 1,
+        "rawBits": 7,
+        "treeEdges": [
+          0,
+          3,
+          6
+        ],
+        "owners": [
+          0,
+          1,
+          0,
+          0,
+          3,
+          5,
+          5
+        ],
+        "cost": 18
+      },
+      "hubBfs": {
+        "depth": 2,
+        "bits": 3,
+        "links": 3,
+        "shortcuts": 2,
+        "peakWidth": 1,
+        "rawBits": 5,
+        "treeEdges": [
+          6,
+          7,
+          9
+        ],
+        "owners": [
+          0,
+          1,
+          0,
+          0,
+          3,
+          5,
+          5
+        ],
+        "cost": 20
+      },
+      "localBfs": {
+        "depth": 3,
+        "bits": 3,
+        "links": 3,
+        "shortcuts": 0,
+        "peakWidth": 1,
+        "rawBits": 6,
+        "treeEdges": [
+          0,
+          5,
+          6
+        ],
+        "owners": [
+          0,
+          1,
+          0,
+          0,
+          4,
+          5,
+          5
+        ],
+        "cost": 18
+      }
+    },
+    {
+      "id": "cycle-7-r0-all",
+      "n": 7,
+      "root": 0,
+      "kind": "cycle",
+      "target": "all",
+      "targetRank": 1,
+      "treeCandidates": 595,
+      "designs": 10368,
+      "profiles": 42,
+      "pareto": [
+        {
+          "depth": 4,
+          "bits": 5,
+          "links": 5,
+          "shortcuts": 0,
+          "peakWidth": 1,
+          "rawBits": 11,
+          "treeEdges": [
+            0,
+            1,
+            2,
+            5,
+            6
+          ],
+          "owners": [
+            0,
+            1,
+            2,
+            3,
+            5,
+            5,
+            6
+          ],
+          "cost": 26
+        },
+        {
+          "depth": 3,
+          "bits": 4,
+          "links": 4,
+          "shortcuts": 1,
+          "peakWidth": 1,
+          "rawBits": 9,
+          "treeEdges": [
+            2,
+            5,
+            6,
+            7
+          ],
+          "owners": [
+            0,
+            2,
+            2,
+            3,
+            5,
+            5,
+            6
+          ],
+          "cost": 23
+        },
+        {
+          "depth": 2,
+          "bits": 3,
+          "links": 3,
+          "shortcuts": 2,
+          "peakWidth": 1,
+          "rawBits": 6,
+          "treeEdges": [
+            6,
+            7,
+            9
+          ],
+          "owners": [
+            0,
+            2,
+            2,
+            4,
+            4,
+            6,
+            6
+          ],
+          "cost": 20
+        }
+      ],
+      "best": {
+        "depth": 2,
+        "bits": 3,
+        "links": 3,
+        "shortcuts": 2,
+        "peakWidth": 1,
+        "rawBits": 6,
+        "treeEdges": [
+          6,
+          7,
+          9
+        ],
+        "owners": [
+          0,
+          2,
+          2,
+          4,
+          4,
+          6,
+          6
+        ],
+        "cost": 20
+      },
+      "local": {
+        "depth": 4,
+        "bits": 5,
+        "links": 5,
+        "shortcuts": 0,
+        "peakWidth": 1,
+        "rawBits": 11,
+        "treeEdges": [
+          0,
+          1,
+          2,
+          5,
+          6
+        ],
+        "owners": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          5,
+          6
+        ],
+        "cost": 26
+      },
+      "hubBfs": {
+        "depth": 2,
+        "bits": 5,
+        "links": 5,
+        "shortcuts": 4,
+        "peakWidth": 1,
+        "rawBits": 5,
+        "treeEdges": [
+          0,
+          7,
+          8,
+          9,
+          10
+        ],
+        "owners": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          0
+        ],
+        "cost": 30
+      },
+      "localBfs": {
+        "depth": 4,
+        "bits": 5,
+        "links": 5,
+        "shortcuts": 0,
+        "peakWidth": 1,
+        "rawBits": 9,
+        "treeEdges": [
+          0,
+          1,
+          2,
+          5,
+          6
+        ],
+        "owners": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          6,
+          0
+        ],
+        "cost": 26
+      }
+    },
+    {
+      "id": "cycle-7-r6-all",
+      "n": 7,
+      "root": 6,
+      "kind": "cycle",
+      "target": "all",
+      "targetRank": 1,
+      "treeCandidates": 595,
+      "designs": 10368,
+      "profiles": 42,
+      "pareto": [
+        {
+          "depth": 4,
+          "bits": 5,
+          "links": 5,
+          "shortcuts": 0,
+          "peakWidth": 1,
+          "rawBits": 11,
+          "treeEdges": [
+            0,
+            1,
+            4,
+            5,
+            6
+          ],
+          "owners": [
+            0,
+            1,
+            2,
+            4,
+            4,
+            5,
+            6
+          ],
+          "cost": 26
+        },
+        {
+          "depth": 3,
+          "bits": 4,
+          "links": 4,
+          "shortcuts": 1,
+          "peakWidth": 1,
+          "rawBits": 9,
+          "treeEdges": [
+            1,
+            4,
+            5,
+            7
+          ],
+          "owners": [
+            1,
+            1,
+            2,
+            4,
+            4,
+            5,
+            6
+          ],
+          "cost": 23
+        },
+        {
+          "depth": 2,
+          "bits": 3,
+          "links": 3,
+          "shortcuts": 2,
+          "peakWidth": 1,
+          "rawBits": 6,
+          "treeEdges": [
+            5,
+            7,
+            9
+          ],
+          "owners": [
+            1,
+            1,
+            3,
+            3,
+            5,
+            5,
+            6
+          ],
+          "cost": 20
+        }
+      ],
+      "best": {
+        "depth": 2,
+        "bits": 3,
+        "links": 3,
+        "shortcuts": 2,
+        "peakWidth": 1,
+        "rawBits": 6,
+        "treeEdges": [
+          5,
+          7,
+          9
+        ],
+        "owners": [
+          1,
+          1,
+          3,
+          3,
+          5,
+          5,
+          6
+        ],
+        "cost": 20
+      },
+      "local": {
+        "depth": 4,
+        "bits": 5,
+        "links": 5,
+        "shortcuts": 0,
+        "peakWidth": 1,
+        "rawBits": 11,
+        "treeEdges": [
+          0,
+          1,
+          4,
+          5,
+          6
+        ],
+        "owners": [
+          0,
+          1,
+          2,
+          4,
+          4,
+          5,
+          6
+        ],
+        "cost": 26
+      },
+      "hubBfs": {
+        "depth": 2,
+        "bits": 5,
+        "links": 5,
+        "shortcuts": 4,
+        "peakWidth": 1,
+        "rawBits": 5,
+        "treeEdges": [
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "owners": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          6,
+          6
+        ],
+        "cost": 30
+      },
+      "localBfs": {
+        "depth": 4,
+        "bits": 5,
+        "links": 5,
+        "shortcuts": 0,
+        "peakWidth": 1,
+        "rawBits": 9,
+        "treeEdges": [
+          0,
+          1,
+          4,
+          5,
+          6
+        ],
+        "owners": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6,
+          6
+        ],
+        "cost": 26
+      }
+    },
+    {
+      "id": "theta-7-r0-all",
+      "n": 7,
+      "root": 0,
+      "kind": "theta",
+      "target": "all",
+      "targetRank": 2,
+      "treeCandidates": 595,
+      "designs": 21768,
+      "profiles": 121,
+      "pareto": [
+        {
+          "depth": 3,
+          "bits": 5,
+          "links": 4,
+          "shortcuts": 0,
+          "peakWidth": 2,
+          "rawBits": 9,
+          "treeEdges": [
+            2,
+            5,
+            6,
+            7
+          ],
+          "owners": [
+            0,
+            2,
+            2,
+            3,
+            5,
+            5,
+            6,
+            0
+          ],
+          "cost": 21
+        },
+        {
+          "depth": 3,
+          "bits": 5,
+          "links": 5,
+          "shortcuts": 0,
+          "peakWidth": 1,
+          "rawBits": 9,
+          "treeEdges": [
+            0,
+            2,
+            5,
+            6,
+            7
+          ],
+          "owners": [
+            0,
+            1,
+            2,
+            3,
+            5,
+            5,
+            6,
+            0
+          ],
+          "cost": 22
+        },
+        {
+          "depth": 2,
+          "bits": 4,
+          "links": 3,
+          "shortcuts": 1,
+          "peakWidth": 2,
+          "rawBits": 6,
+          "treeEdges": [
+            6,
+            7,
+            9
+          ],
+          "owners": [
+            0,
+            2,
+            2,
+            4,
+            4,
+            6,
+            6,
+            0
+          ],
+          "cost": 18
+        },
+        {
+          "depth": 2,
+          "bits": 4,
+          "links": 4,
+          "shortcuts": 1,
+          "peakWidth": 1,
+          "rawBits": 6,
+          "treeEdges": [
+            0,
+            6,
+            7,
+            9
+          ],
+          "owners": [
+            0,
+            1,
+            2,
+            4,
+            4,
+            6,
+            6,
+            0
+          ],
+          "cost": 19
+        },
+        {
+          "depth": 2,
+          "bits": 3,
+          "links": 3,
+          "shortcuts": 2,
+          "peakWidth": 1,
+          "rawBits": 5,
+          "treeEdges": [
+            0,
+            8,
+            10
+          ],
+          "owners": [
+            0,
+            1,
+            3,
+            3,
+            5,
+            5,
+            0,
+            0
+          ],
+          "cost": 20
+        }
+      ],
+      "best": {
+        "depth": 2,
+        "bits": 4,
+        "links": 3,
+        "shortcuts": 1,
+        "peakWidth": 2,
+        "rawBits": 6,
+        "treeEdges": [
+          6,
+          7,
+          9
+        ],
+        "owners": [
+          0,
+          2,
+          2,
+          4,
+          4,
+          6,
+          6,
+          0
+        ],
+        "cost": 18
+      },
+      "local": {
+        "depth": 3,
+        "bits": 5,
+        "links": 4,
+        "shortcuts": 0,
+        "peakWidth": 2,
+        "rawBits": 9,
+        "treeEdges": [
+          2,
+          5,
+          6,
+          7
+        ],
+        "owners": [
+          0,
+          2,
+          2,
+          3,
+          5,
+          5,
+          6,
+          0
+        ],
+        "cost": 21
+      },
+      "hubBfs": {
+        "depth": 2,
+        "bits": 5,
+        "links": 5,
+        "shortcuts": 3,
+        "peakWidth": 1,
+        "rawBits": 5,
+        "treeEdges": [
+          0,
+          7,
+          8,
+          9,
+          10
+        ],
+        "owners": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          0,
+          0
+        ],
+        "cost": 27
+      },
+      "localBfs": {
+        "depth": 3,
+        "bits": 5,
+        "links": 5,
+        "shortcuts": 0,
+        "peakWidth": 1,
+        "rawBits": 7,
+        "treeEdges": [
+          0,
+          2,
+          5,
+          6,
+          7
+        ],
+        "owners": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          6,
+          0,
+          0
+        ],
+        "cost": 22
+      }
+    },
+    {
+      "id": "theta-7-r0-xor",
+      "n": 7,
+      "root": 0,
+      "kind": "theta",
+      "target": "xor",
+      "targetRank": 1,
+      "treeCandidates": 595,
+      "designs": 10368,
+      "profiles": 45,
+      "pareto": [
+        {
+          "depth": 3,
+          "bits": 4,
+          "links": 4,
+          "shortcuts": 0,
+          "peakWidth": 1,
+          "rawBits": 9,
+          "treeEdges": [
+            2,
+            5,
+            6,
+            7
+          ],
+          "owners": [
+            0,
+            2,
+            2,
+            3,
+            5,
+            5,
+            6,
+            -1
+          ],
+          "cost": 20
+        },
+        {
+          "depth": 2,
+          "bits": 3,
+          "links": 3,
+          "shortcuts": 1,
+          "peakWidth": 1,
+          "rawBits": 6,
+          "treeEdges": [
+            6,
+            7,
+            9
+          ],
+          "owners": [
+            0,
+            2,
+            2,
+            4,
+            4,
+            6,
+            6,
+            -1
+          ],
+          "cost": 17
+        }
+      ],
+      "best": {
+        "depth": 2,
+        "bits": 3,
+        "links": 3,
+        "shortcuts": 1,
+        "peakWidth": 1,
+        "rawBits": 6,
+        "treeEdges": [
+          6,
+          7,
+          9
+        ],
+        "owners": [
+          0,
+          2,
+          2,
+          4,
+          4,
+          6,
+          6,
+          -1
+        ],
+        "cost": 17
+      },
+      "local": {
+        "depth": 3,
+        "bits": 4,
+        "links": 4,
+        "shortcuts": 0,
+        "peakWidth": 1,
+        "rawBits": 9,
+        "treeEdges": [
+          2,
+          5,
+          6,
+          7
+        ],
+        "owners": [
+          0,
+          2,
+          2,
+          3,
+          5,
+          5,
+          6,
+          -1
+        ],
+        "cost": 20
+      },
+      "hubBfs": {
+        "depth": 2,
+        "bits": 5,
+        "links": 5,
+        "shortcuts": 3,
+        "peakWidth": 1,
+        "rawBits": 5,
+        "treeEdges": [
+          0,
+          7,
+          8,
+          9,
+          10
+        ],
+        "owners": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          0,
+          -1
+        ],
+        "cost": 27
+      },
+      "localBfs": {
+        "depth": 3,
+        "bits": 5,
+        "links": 5,
+        "shortcuts": 0,
+        "peakWidth": 1,
+        "rawBits": 7,
+        "treeEdges": [
+          0,
+          2,
+          5,
+          6,
+          7
+        ],
+        "owners": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          6,
+          0,
+          -1
+        ],
+        "cost": 22
+      }
+    },
+    {
+      "id": "theta-7-r6-all",
+      "n": 7,
+      "root": 6,
+      "kind": "theta",
+      "target": "all",
+      "targetRank": 2,
+      "treeCandidates": 927,
+      "designs": 42288,
+      "profiles": 174,
+      "pareto": [
+        {
+          "depth": 3,
+          "bits": 6,
+          "links": 4,
+          "shortcuts": 0,
+          "peakWidth": 2,
+          "rawBits": 11,
+          "treeEdges": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "owners": [
+            0,
+            2,
+            2,
+            4,
+            4,
+            5,
+            6,
+            0
+          ],
+          "cost": 22
+        },
+        {
+          "depth": 4,
+          "bits": 5,
+          "links": 5,
+          "shortcuts": 1,
+          "peakWidth": 1,
+          "rawBits": 12,
+          "treeEdges": [
+            3,
+            4,
+            5,
+            6,
+            8
+          ],
+          "owners": [
+            1,
+            1,
+            3,
+            3,
+            4,
+            5,
+            6,
+            0
+          ],
+          "cost": 29
+        },
+        {
+          "depth": 2,
+          "bits": 4,
+          "links": 4,
+          "shortcuts": 2,
+          "peakWidth": 1,
+          "rawBits": 7,
+          "treeEdges": [
+            5,
+            6,
+            8,
+            10
+          ],
+          "owners": [
+            1,
+            1,
+            3,
+            3,
+            5,
+            5,
+            6,
+            0
+          ],
+          "cost": 22
+        },
+        {
+          "depth": 3,
+          "bits": 5,
+          "links": 3,
+          "shortcuts": 1,
+          "peakWidth": 2,
+          "rawBits": 8,
+          "treeEdges": [
+            6,
+            7,
+            11
+          ],
+          "owners": [
+            0,
+            2,
+            2,
+            4,
+            4,
+            6,
+            6,
+            0
+          ],
+          "cost": 23
+        },
+        {
+          "depth": 2,
+          "bits": 4,
+          "links": 3,
+          "shortcuts": 2,
+          "peakWidth": 2,
+          "rawBits": 6,
+          "treeEdges": [
+            6,
+            9,
+            11
+          ],
+          "owners": [
+            0,
+            2,
+            2,
+            4,
+            4,
+            6,
+            6,
+            2
+          ],
+          "cost": 21
+        }
+      ],
+      "best": {
+        "depth": 2,
+        "bits": 4,
+        "links": 3,
+        "shortcuts": 2,
+        "peakWidth": 2,
+        "rawBits": 6,
+        "treeEdges": [
+          6,
+          9,
+          11
+        ],
+        "owners": [
+          0,
+          2,
+          2,
+          4,
+          4,
+          6,
+          6,
+          2
+        ],
+        "cost": 21
+      },
+      "local": {
+        "depth": 3,
+        "bits": 6,
+        "links": 4,
+        "shortcuts": 0,
+        "peakWidth": 2,
+        "rawBits": 11,
+        "treeEdges": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "owners": [
+          0,
+          2,
+          2,
+          4,
+          4,
+          5,
+          6,
+          0
+        ],
+        "cost": 22
+      },
+      "hubBfs": {
+        "depth": 2,
+        "bits": 6,
+        "links": 5,
+        "shortcuts": 4,
+        "peakWidth": 2,
+        "rawBits": 6,
+        "treeEdges": [
+          6,
+          8,
+          9,
+          10,
+          11
+        ],
+        "owners": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          6,
+          6,
+          0
+        ],
+        "cost": 31
+      },
+      "localBfs": {
+        "depth": 3,
+        "bits": 6,
+        "links": 5,
+        "shortcuts": 0,
+        "peakWidth": 2,
+        "rawBits": 9,
+        "treeEdges": [
+          0,
+          4,
+          5,
+          6,
+          7
+        ],
+        "owners": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6,
+          6,
+          0
+        ],
+        "cost": 23
+      }
+    },
+    {
+      "id": "theta-7-r6-xor",
+      "n": 7,
+      "root": 6,
+      "kind": "theta",
+      "target": "xor",
+      "targetRank": 1,
+      "treeCandidates": 927,
+      "designs": 18948,
+      "profiles": 48,
+      "pareto": [
+        {
+          "depth": 3,
+          "bits": 4,
+          "links": 4,
+          "shortcuts": 0,
+          "peakWidth": 1,
+          "rawBits": 10,
+          "treeEdges": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "owners": [
+            0,
+            2,
+            2,
+            4,
+            4,
+            5,
+            6,
+            -1
+          ],
+          "cost": 20
+        },
+        {
+          "depth": 2,
+          "bits": 3,
+          "links": 3,
+          "shortcuts": 2,
+          "peakWidth": 1,
+          "rawBits": 6,
+          "treeEdges": [
+            5,
+            8,
+            10
+          ],
+          "owners": [
+            1,
+            1,
+            3,
+            3,
+            5,
+            5,
+            6,
+            -1
+          ],
+          "cost": 20
+        },
+        {
+          "depth": 3,
+          "bits": 3,
+          "links": 3,
+          "shortcuts": 1,
+          "peakWidth": 1,
+          "rawBits": 7,
+          "treeEdges": [
+            6,
+            7,
+            11
+          ],
+          "owners": [
+            0,
+            2,
+            2,
+            4,
+            4,
+            6,
+            6,
+            -1
+          ],
+          "cost": 21
+        }
+      ],
+      "best": {
+        "depth": 2,
+        "bits": 3,
+        "links": 3,
+        "shortcuts": 2,
+        "peakWidth": 1,
+        "rawBits": 6,
+        "treeEdges": [
+          5,
+          8,
+          10
+        ],
+        "owners": [
+          1,
+          1,
+          3,
+          3,
+          5,
+          5,
+          6,
+          -1
+        ],
+        "cost": 20
+      },
+      "local": {
+        "depth": 3,
+        "bits": 4,
+        "links": 4,
+        "shortcuts": 0,
+        "peakWidth": 1,
+        "rawBits": 10,
+        "treeEdges": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "owners": [
+          0,
+          2,
+          2,
+          4,
+          4,
+          5,
+          6,
+          -1
+        ],
+        "cost": 20
+      },
+      "hubBfs": {
+        "depth": 2,
+        "bits": 5,
+        "links": 5,
+        "shortcuts": 4,
+        "peakWidth": 1,
+        "rawBits": 5,
+        "treeEdges": [
+          6,
+          8,
+          9,
+          10,
+          11
+        ],
+        "owners": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          6,
+          6,
+          -1
+        ],
+        "cost": 30
+      },
+      "localBfs": {
+        "depth": 3,
+        "bits": 5,
+        "links": 5,
+        "shortcuts": 0,
+        "peakWidth": 1,
+        "rawBits": 8,
+        "treeEdges": [
+          0,
+          4,
+          5,
+          6,
+          7
+        ],
+        "owners": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6,
+          6,
+          -1
+        ],
+        "cost": 22
+      }
+    },
+    {
+      "id": "bowtie-7-r0-all",
+      "n": 7,
+      "root": 0,
+      "kind": "bowtie",
+      "target": "all",
+      "targetRank": 2,
+      "treeCandidates": 360,
+      "designs": 9240,
+      "profiles": 25,
+      "pareto": [
+        {
+          "depth": 3,
+          "bits": 4,
+          "links": 4,
+          "shortcuts": 0,
+          "peakWidth": 1,
+          "rawBits": 6,
+          "treeEdges": [
+            0,
+            3,
+            4,
+            7
+          ],
+          "owners": [
+            0,
+            1,
+            0,
+            0,
+            3,
+            4,
+            6,
+            6
+          ],
+          "cost": 20
+        },
+        {
+          "depth": 2,
+          "bits": 3,
+          "links": 3,
+          "shortcuts": 1,
+          "peakWidth": 1,
+          "rawBits": 5,
+          "treeEdges": [
+            0,
+            7,
+            8
+          ],
+          "owners": [
+            0,
+            1,
+            0,
+            0,
+            4,
+            4,
+            6,
+            6
+          ],
+          "cost": 17
+        }
+      ],
+      "best": {
+        "depth": 2,
+        "bits": 3,
+        "links": 3,
+        "shortcuts": 1,
+        "peakWidth": 1,
+        "rawBits": 5,
+        "treeEdges": [
+          0,
+          7,
+          8
+        ],
+        "owners": [
+          0,
+          1,
+          0,
+          0,
+          4,
+          4,
+          6,
+          6
+        ],
+        "cost": 17
+      },
+      "local": {
+        "depth": 3,
+        "bits": 4,
+        "links": 4,
+        "shortcuts": 0,
+        "peakWidth": 1,
+        "rawBits": 6,
+        "treeEdges": [
+          0,
+          3,
+          4,
+          7
+        ],
+        "owners": [
+          0,
+          1,
+          0,
+          0,
+          3,
+          4,
+          6,
+          6
+        ],
+        "cost": 20
+      },
+      "hubBfs": {
+        "depth": 2,
+        "bits": 4,
+        "links": 4,
+        "shortcuts": 2,
+        "peakWidth": 1,
+        "rawBits": 4,
+        "treeEdges": [
+          0,
+          3,
+          8,
+          9
+        ],
+        "owners": [
+          0,
+          1,
+          0,
+          0,
+          3,
+          4,
+          5,
+          0
+        ],
+        "cost": 22
+      },
+      "localBfs": {
+        "depth": 3,
+        "bits": 4,
+        "links": 4,
+        "shortcuts": 0,
+        "peakWidth": 1,
+        "rawBits": 5,
+        "treeEdges": [
+          0,
+          3,
+          4,
+          7
+        ],
+        "owners": [
+          0,
+          1,
+          0,
+          0,
+          3,
+          4,
+          6,
+          0
+        ],
+        "cost": 20
+      }
+    },
+    {
+      "id": "bowtie-7-r0-xor",
+      "n": 7,
+      "root": 0,
+      "kind": "bowtie",
+      "target": "xor",
+      "targetRank": 1,
+      "treeCandidates": 360,
+      "designs": 9240,
+      "profiles": 25,
+      "pareto": [
+        {
+          "depth": 3,
+          "bits": 4,
+          "links": 4,
+          "shortcuts": 0,
+          "peakWidth": 1,
+          "rawBits": 6,
+          "treeEdges": [
+            0,
+            3,
+            4,
+            7
+          ],
+          "owners": [
+            0,
+            1,
+            0,
+            0,
+            3,
+            4,
+            6,
+            6
+          ],
+          "cost": 20
+        },
+        {
+          "depth": 2,
+          "bits": 3,
+          "links": 3,
+          "shortcuts": 1,
+          "peakWidth": 1,
+          "rawBits": 5,
+          "treeEdges": [
+            0,
+            7,
+            8
+          ],
+          "owners": [
+            0,
+            1,
+            0,
+            0,
+            4,
+            4,
+            6,
+            6
+          ],
+          "cost": 17
+        }
+      ],
+      "best": {
+        "depth": 2,
+        "bits": 3,
+        "links": 3,
+        "shortcuts": 1,
+        "peakWidth": 1,
+        "rawBits": 5,
+        "treeEdges": [
+          0,
+          7,
+          8
+        ],
+        "owners": [
+          0,
+          1,
+          0,
+          0,
+          4,
+          4,
+          6,
+          6
+        ],
+        "cost": 17
+      },
+      "local": {
+        "depth": 3,
+        "bits": 4,
+        "links": 4,
+        "shortcuts": 0,
+        "peakWidth": 1,
+        "rawBits": 6,
+        "treeEdges": [
+          0,
+          3,
+          4,
+          7
+        ],
+        "owners": [
+          0,
+          1,
+          0,
+          0,
+          3,
+          4,
+          6,
+          6
+        ],
+        "cost": 20
+      },
+      "hubBfs": {
+        "depth": 2,
+        "bits": 4,
+        "links": 4,
+        "shortcuts": 2,
+        "peakWidth": 1,
+        "rawBits": 4,
+        "treeEdges": [
+          0,
+          3,
+          8,
+          9
+        ],
+        "owners": [
+          0,
+          1,
+          0,
+          0,
+          3,
+          4,
+          5,
+          0
+        ],
+        "cost": 22
+      },
+      "localBfs": {
+        "depth": 3,
+        "bits": 4,
+        "links": 4,
+        "shortcuts": 0,
+        "peakWidth": 1,
+        "rawBits": 5,
+        "treeEdges": [
+          0,
+          3,
+          4,
+          7
+        ],
+        "owners": [
+          0,
+          1,
+          0,
+          0,
+          3,
+          4,
+          6,
+          0
+        ],
+        "cost": 20
+      }
+    },
+    {
+      "id": "bowtie-7-r6-all",
+      "n": 7,
+      "root": 6,
+      "kind": "bowtie",
+      "target": "all",
+      "targetRank": 2,
+      "treeCandidates": 927,
+      "designs": 40596,
+      "profiles": 120,
+      "pareto": [
+        {
+          "depth": 3,
+          "bits": 5,
+          "links": 4,
+          "shortcuts": 0,
+          "peakWidth": 2,
+          "rawBits": 9,
+          "treeEdges": [
+            0,
+            3,
+            6,
+            7
+          ],
+          "owners": [
+            0,
+            1,
+            0,
+            0,
+            3,
+            5,
+            5,
+            6
+          ],
+          "cost": 21
+        },
+        {
+          "depth": 4,
+          "bits": 5,
+          "links": 5,
+          "shortcuts": 0,
+          "peakWidth": 1,
+          "rawBits": 13,
+          "treeEdges": [
+            0,
+            4,
+            5,
+            6,
+            7
+          ],
+          "owners": [
+            0,
+            1,
+            0,
+            3,
+            3,
+            4,
+            5,
+            6
+          ],
+          "cost": 26
+        },
+        {
+          "depth": 3,
+          "bits": 4,
+          "links": 4,
+          "shortcuts": 1,
+          "peakWidth": 1,
+          "rawBits": 8,
+          "treeEdges": [
+            0,
+            4,
+            7,
+            10
+          ],
+          "owners": [
+            0,
+            1,
+            0,
+            3,
+            3,
+            4,
+            6,
+            6
+          ],
+          "cost": 23
+        },
+        {
+          "depth": 2,
+          "bits": 4,
+          "links": 4,
+          "shortcuts": 2,
+          "peakWidth": 1,
+          "rawBits": 7,
+          "treeEdges": [
+            6,
+            7,
+            8,
+            10
+          ],
+          "owners": [
+            0,
+            1,
+            0,
+            3,
+            3,
+            5,
+            5,
+            6
+          ],
+          "cost": 22
+        },
+        {
+          "depth": 3,
+          "bits": 4,
+          "links": 3,
+          "shortcuts": 1,
+          "peakWidth": 2,
+          "rawBits": 7,
+          "treeEdges": [
+            0,
+            7,
+            11
+          ],
+          "owners": [
+            0,
+            1,
+            0,
+            0,
+            4,
+            4,
+            6,
+            6
+          ],
+          "cost": 22
+        },
+        {
+          "depth": 2,
+          "bits": 4,
+          "links": 3,
+          "shortcuts": 2,
+          "peakWidth": 2,
+          "rawBits": 6,
+          "treeEdges": [
+            7,
+            8,
+            11
+          ],
+          "owners": [
+            0,
+            1,
+            0,
+            0,
+            4,
+            4,
+            6,
+            6
+          ],
+          "cost": 21
+        }
+      ],
+      "best": {
+        "depth": 2,
+        "bits": 4,
+        "links": 3,
+        "shortcuts": 2,
+        "peakWidth": 2,
+        "rawBits": 6,
+        "treeEdges": [
+          7,
+          8,
+          11
+        ],
+        "owners": [
+          0,
+          1,
+          0,
+          0,
+          4,
+          4,
+          6,
+          6
+        ],
+        "cost": 21
+      },
+      "local": {
+        "depth": 3,
+        "bits": 5,
+        "links": 4,
+        "shortcuts": 0,
+        "peakWidth": 2,
+        "rawBits": 9,
+        "treeEdges": [
+          0,
+          3,
+          6,
+          7
+        ],
+        "owners": [
+          0,
+          1,
+          0,
+          0,
+          3,
+          5,
+          5,
+          6
+        ],
+        "cost": 21
+      },
+      "hubBfs": {
+        "depth": 2,
+        "bits": 5,
+        "links": 4,
+        "shortcuts": 3,
+        "peakWidth": 2,
+        "rawBits": 6,
+        "treeEdges": [
+          7,
+          8,
+          10,
+          11
+        ],
+        "owners": [
+          0,
+          1,
+          0,
+          0,
+          3,
+          4,
+          6,
+          6
+        ],
+        "cost": 26
+      },
+      "localBfs": {
+        "depth": 3,
+        "bits": 5,
+        "links": 4,
+        "shortcuts": 0,
+        "peakWidth": 2,
+        "rawBits": 8,
+        "treeEdges": [
+          0,
+          3,
+          6,
+          7
+        ],
+        "owners": [
+          0,
+          1,
+          0,
+          0,
+          3,
+          5,
+          6,
+          6
+        ],
+        "cost": 21
+      }
+    },
+    {
+      "id": "bowtie-7-r6-xor",
+      "n": 7,
+      "root": 6,
+      "kind": "bowtie",
+      "target": "xor",
+      "targetRank": 1,
+      "treeCandidates": 927,
+      "designs": 40596,
+      "profiles": 48,
+      "pareto": [
+        {
+          "depth": 3,
+          "bits": 4,
+          "links": 4,
+          "shortcuts": 0,
+          "peakWidth": 1,
+          "rawBits": 9,
+          "treeEdges": [
+            0,
+            3,
+            6,
+            7
+          ],
+          "owners": [
+            0,
+            1,
+            0,
+            0,
+            3,
+            5,
+            5,
+            6
+          ],
+          "cost": 20
+        },
+        {
+          "depth": 3,
+          "bits": 3,
+          "links": 3,
+          "shortcuts": 1,
+          "peakWidth": 1,
+          "rawBits": 7,
+          "treeEdges": [
+            0,
+            7,
+            11
+          ],
+          "owners": [
+            0,
+            1,
+            0,
+            0,
+            4,
+            4,
+            6,
+            6
+          ],
+          "cost": 21
+        },
+        {
+          "depth": 2,
+          "bits": 3,
+          "links": 3,
+          "shortcuts": 2,
+          "peakWidth": 1,
+          "rawBits": 6,
+          "treeEdges": [
+            7,
+            8,
+            11
+          ],
+          "owners": [
+            0,
+            1,
+            0,
+            0,
+            4,
+            4,
+            6,
+            6
+          ],
+          "cost": 20
+        }
+      ],
+      "best": {
+        "depth": 2,
+        "bits": 3,
+        "links": 3,
+        "shortcuts": 2,
+        "peakWidth": 1,
+        "rawBits": 6,
+        "treeEdges": [
+          7,
+          8,
+          11
+        ],
+        "owners": [
+          0,
+          1,
+          0,
+          0,
+          4,
+          4,
+          6,
+          6
+        ],
+        "cost": 20
+      },
+      "local": {
+        "depth": 3,
+        "bits": 4,
+        "links": 4,
+        "shortcuts": 0,
+        "peakWidth": 1,
+        "rawBits": 9,
+        "treeEdges": [
+          0,
+          3,
+          6,
+          7
+        ],
+        "owners": [
+          0,
+          1,
+          0,
+          0,
+          3,
+          5,
+          5,
+          6
+        ],
+        "cost": 20
+      },
+      "hubBfs": {
+        "depth": 2,
+        "bits": 4,
+        "links": 4,
+        "shortcuts": 3,
+        "peakWidth": 1,
+        "rawBits": 6,
+        "treeEdges": [
+          7,
+          8,
+          10,
+          11
+        ],
+        "owners": [
+          0,
+          1,
+          0,
+          0,
+          3,
+          4,
+          6,
+          6
+        ],
+        "cost": 25
+      },
+      "localBfs": {
+        "depth": 3,
+        "bits": 4,
+        "links": 4,
+        "shortcuts": 0,
+        "peakWidth": 1,
+        "rawBits": 8,
+        "treeEdges": [
+          0,
+          3,
+          6,
+          7
+        ],
+        "owners": [
+          0,
+          1,
+          0,
+          0,
+          3,
+          5,
+          6,
+          6
+        ],
+        "cost": 20
+      }
+    }
+  ]
+}
