@@ -238,6 +238,72 @@ class TorchInstrumentTests(unittest.TestCase):
                 self.assertTrue(arm_stats["all_dose_within_1pct"])
                 self.assertEqual(arm_stats["max_prewrite_abs"], 0.0)
 
+    def test_phase3_internal_state_gates_and_multi_visit_hook(self):
+        from gated_and_early_steering import (
+            _forward_multi_visit,
+            collect_gated_calibration_panel,
+            eval_gate_score,
+            fit_phase3_artifacts,
+        )
+        from mini_inkling import MiniInklingConfig, MiniInklingModel
+
+        cfg = MiniInklingConfig(hidden_size=48, num_heads=2)
+        torch.manual_seed(11)
+        model = MiniInklingModel(cfg).eval()
+
+        # Verify _forward_multi_visit unedited parity with forward_with_trace
+        x = torch.tensor([[11, 12, 3, 14, 1, 2, 3, 4, 14, 15]], dtype=torch.long)
+        with torch.no_grad():
+            a = model.forward_with_trace(x, capture_visits=(17, 29, 41))
+            b = _forward_multi_visit(model, x, capture_visits=(17, 29, 41, 42))
+        self.assertTrue(torch.allclose(a["logits"], b["logits"], atol=1e-5))
+        for v in (17, 29, 41):
+            self.assertTrue(torch.allclose(a["captured_states"][v], b["captured_states"][v], atol=1e-5))
+
+        # Verify simultaneous multi-visit edit hook at (17, 29)
+        def _bump(st, bk):
+            out = st.clone()
+            out[:, -1, :] = out[:, -1, :] + 0.1
+            return out
+
+        with torch.no_grad():
+            bm = _forward_multi_visit(model, x, visit_edit_fns={17: _bump, 29: _bump})
+        self.assertIn(17, bm["prewrites"])
+        self.assertIn(29, bm["postwrites"])
+
+        # Fit Phase 3 internal-state gates on tiny 32-root fixture (v41 & v42)
+        _, fit_orc = generate(801, 32, "fit")
+        cal_pub, cal_orc = generate(802, 4, "calibration")
+        # Keep only mod10 roots for calibration panel fixture
+        cal_m_pub = {**cal_pub, "roots": [r for r in cal_pub["roots"] if r["family"] == "mod10"]}
+        cal_m_orc = {**cal_orc, "roots": [r for r in cal_orc["roots"] if r["family"] == "mod10"]}
+        from gym import digest
+        cal_m_orc["public_sha256"] = digest(cal_m_pub)
+
+        artifacts, geom = fit_phase3_artifacts(
+            model, fit_orc, rank=4, seed=11, runon_steps=4, gate_steps=40, visits_for_gates=(41, 42),
+        )
+        for sname in ("v41_act_in", "v42_coda_in_mix"):
+            self.assertIn("angle_w_binary_echo_vs_Jfin_deg", geom["sites"][sname])
+            for gname, gate in artifacts["sites"][sname]["gates"].items():
+                score_val = eval_gate_score(gate, torch.randn(cfg.hidden_size))
+                self.assertTrue(0.0 <= float(score_val.item()) <= 1.0, f"bad gate score for {gname}")
+
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            pub_p, orc_p = tmp / "pub.json", tmp / "orc.json"
+            pub_p.write_text(json.dumps(cal_m_pub), encoding="utf-8")
+            orc_p.write_text(json.dumps(cal_m_orc), encoding="utf-8")
+            rec = collect_gated_calibration_panel(
+                model, artifacts, pub_p, orc_p, None, tmp / "p3_cal",
+                site="v42_coda_in_mix", gate_name="gate_positive_manifold_ood", dose_fraction=0.5, seed=11,
+            )
+            self.assertEqual(rec["n_failed"], 0)
+            self.assertEqual(rec["max_clean_sham_gap"], 0.0)
+            self.assertFalse(rec["confirmation_authorized"])
+            for arm_stats in rec["arms"].values():
+                self.assertEqual(arm_stats["max_prewrite_abs"], 0.0)
+
 
 if __name__ == "__main__":
     unittest.main()

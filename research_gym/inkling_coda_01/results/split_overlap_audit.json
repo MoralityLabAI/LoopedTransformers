@@ -3,6 +3,9 @@
   "overlaps": {
     "all_2step_96_pairwise_prompts": 0,
     "all_2step_96_pairwise_roots": 0,
+    "all_2step_splits_including_192_pairwise_prompts": 0,
+    "all_2step_splits_including_192_pairwise_roots": 0,
+    "calibration_mod10_128_vs_all_prior_4step_and_train": 0,
     "calibration_mod10_96_vs_all_prior_4step_and_train": 0,
     "dev_vs_calibration_prompts": 0,
     "dev_vs_calibration_roots": 0,
@@ -40,6 +43,18 @@
       "public_file_sha256": "76f3c46eab8c5bf0123d07354095525d75622bf3f5f752a8e016d83e9bf432b0",
       "public_sha256": "1ffdc652fe2781c1d42579c125aa4286f633121e06327e896e9d9a8304b96f4e",
       "seed": 9121206
+    },
+    "calibration_mod10_128": {
+      "disjoint_from_all_prior_splits_and_train": true,
+      "families": {
+        "mod10": 128
+      },
+      "n_prompts": 256,
+      "n_roots": 128,
+      "oracle_file_sha256": "484e803706894102ba0397157add1a925d76d0cf5b4a0b8276e4c96379fb7516",
+      "public_file_sha256": "d4337491cf6aeef2cc8dcb5f304607504d12ba7620d39a51690cc8b22b4bcbce",
+      "public_sha256": "c3bb84309beeede095db5b2abcd2882f7a68842d474a22bf89b5e0a5a2709183",
+      "seed": 9121208
     },
     "calibration_mod10_96": {
       "disjoint_from_all_prior_splits_and_train": true,
@@ -79,6 +94,17 @@
     }
   },
   "splits_2step_mod10": {
+    "cal_2step_192": {
+      "families": {
+        "mod10_2step": 192
+      },
+      "n_prompts": 384,
+      "n_roots": 192,
+      "oracle_file_sha256": "eee8bec56062d770b765acefd3268ae7a9938e7d074a8d22b578899701882040",
+      "public_file_sha256": "992683924734b752b86f967d4bf06224315ce37ce26ff3b851882447e8e0919f",
+      "public_sha256": "465ac4b7d00f4073b3e561ac2c7db5c62bd68b0470293f62316d06811d150386",
+      "seed": 9121304
+    },
     "cal_2step_96": {
       "families": {
         "mod10_2step": 96
@@ -113,9 +139,9 @@
       "seed": 9121301
     }
   },
-  "total_unique_2step_eval_roots": 288,
-  "total_unique_4step_eval_roots": 352,
+  "total_unique_2step_eval_roots": 480,
+  "total_unique_4step_eval_roots": 480,
   "total_unique_prompts": 384,
   "total_unique_roots": 192,
-  "unused_2step_structures_remaining": 441
+  "unused_2step_structures_remaining": 249
 }

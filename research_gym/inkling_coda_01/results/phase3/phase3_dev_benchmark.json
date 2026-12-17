@@ -1,0 +1,642 @@
+{
+  "clean_baselines": {
+    "mod10_2step_acc": 1.0,
+    "mod10_echo_acc": 1.0,
+    "perm_echo_acc": 1.0
+  },
+  "gate_selectivity_audit": {
+    "v41_act_in": {
+      "gate_binary_echo": {
+        "ctrl1_mod10_4step_echo": {
+          "max": 0.3455,
+          "mean": 0.0877
+        },
+        "ctrl2_perm_4step_echo_unseen_fam": {
+          "max": 0.6919,
+          "mean": 0.3513
+        },
+        "ctrl3_mod10_2step_final_same_query": {
+          "max": 0.9995,
+          "mean": 0.9659
+        },
+        "ctrl4_perm_4step_final_same_query": {
+          "max": 1.0,
+          "mean": 0.9942
+        },
+        "target_mod10_4step_final": {
+          "mean": 0.9175,
+          "min": 0.5811
+        }
+      },
+      "gate_multicontrol_linear": {
+        "ctrl1_mod10_4step_echo": {
+          "max": 0.5254,
+          "mean": 0.1709
+        },
+        "ctrl2_perm_4step_echo_unseen_fam": {
+          "max": 0.1975,
+          "mean": 0.0787
+        },
+        "ctrl3_mod10_2step_final_same_query": {
+          "max": 0.4015,
+          "mean": 0.1062
+        },
+        "ctrl4_perm_4step_final_same_query": {
+          "max": 0.2719,
+          "mean": 0.1173
+        },
+        "target_mod10_4step_final": {
+          "mean": 0.8583,
+          "min": 0.6267
+        }
+      },
+      "gate_positive_manifold_ood": {
+        "ctrl1_mod10_4step_echo": {
+          "max": 0.9949,
+          "mean": 0.9598
+        },
+        "ctrl2_perm_4step_echo_unseen_fam": {
+          "max": 0.9963,
+          "mean": 0.9753
+        },
+        "ctrl3_mod10_2step_final_same_query": {
+          "max": 0.9955,
+          "mean": 0.9885
+        },
+        "ctrl4_perm_4step_final_same_query": {
+          "max": 0.9954,
+          "mean": 0.9587
+        },
+        "target_mod10_4step_final": {
+          "mean": 0.9988,
+          "min": 0.9963
+        }
+      }
+    },
+    "v42_coda_in_mix": {
+      "gate_binary_echo": {
+        "ctrl1_mod10_4step_echo": {
+          "max": 0.3244,
+          "mean": 0.0748
+        },
+        "ctrl2_perm_4step_echo_unseen_fam": {
+          "max": 0.6099,
+          "mean": 0.3068
+        },
+        "ctrl3_mod10_2step_final_same_query": {
+          "max": 0.9998,
+          "mean": 0.9877
+        },
+        "ctrl4_perm_4step_final_same_query": {
+          "max": 1.0,
+          "mean": 0.9952
+        },
+        "target_mod10_4step_final": {
+          "mean": 0.9343,
+          "min": 0.6988
+        }
+      },
+      "gate_multicontrol_linear": {
+        "ctrl1_mod10_4step_echo": {
+          "max": 0.5413,
+          "mean": 0.1756
+        },
+        "ctrl2_perm_4step_echo_unseen_fam": {
+          "max": 0.2504,
+          "mean": 0.0967
+        },
+        "ctrl3_mod10_2step_final_same_query": {
+          "max": 0.4599,
+          "mean": 0.1267
+        },
+        "ctrl4_perm_4step_final_same_query": {
+          "max": 0.2739,
+          "mean": 0.1455
+        },
+        "target_mod10_4step_final": {
+          "mean": 0.8513,
+          "min": 0.6551
+        }
+      },
+      "gate_positive_manifold_ood": {
+        "ctrl1_mod10_4step_echo": {
+          "max": 0.9943,
+          "mean": 0.9514
+        },
+        "ctrl2_perm_4step_echo_unseen_fam": {
+          "max": 0.9944,
+          "mean": 0.9711
+        },
+        "ctrl3_mod10_2step_final_same_query": {
+          "max": 0.9938,
+          "mean": 0.9854
+        },
+        "ctrl4_perm_4step_final_same_query": {
+          "max": 0.9951,
+          "mean": 0.9628
+        },
+        "target_mod10_4step_final": {
+          "mean": 0.9989,
+          "min": 0.9967
+        }
+      }
+    }
+  },
+  "gated_coda_entry_results": {
+    "v41_act_in": {
+      "arms": {
+        "gate_binary_echo__jacobian_r16": {
+          "donor_transfer_qual": 0.875,
+          "joint_transfer_and_all3_controls_qual": 0.5938,
+          "mod10_2step_acc": 0.6875,
+          "mod10_echo_acc": 1.0,
+          "perm_echo_acc": 1.0,
+          "target_dose_within_1pct_rate": 0.0
+        },
+        "gate_multicontrol_linear__jacobian_r16": {
+          "donor_transfer_qual": 0.6875,
+          "joint_transfer_and_all3_controls_qual": 0.625,
+          "mod10_2step_acc": 1.0,
+          "mod10_echo_acc": 0.9375,
+          "perm_echo_acc": 1.0,
+          "target_dose_within_1pct_rate": 0.0
+        },
+        "gate_multicontrol_linear__random_a": {
+          "donor_transfer_qual": 0.0,
+          "joint_transfer_and_all3_controls_qual": 0.0,
+          "mod10_2step_acc": 1.0,
+          "mod10_echo_acc": 1.0,
+          "perm_echo_acc": 1.0,
+          "target_dose_within_1pct_rate": 0.0
+        },
+        "gate_positive_manifold_ood__jacobian_r16": {
+          "donor_transfer_qual": 0.9375,
+          "joint_transfer_and_all3_controls_qual": 0.2188,
+          "mod10_2step_acc": 0.6875,
+          "mod10_echo_acc": 0.5,
+          "perm_echo_acc": 0.7812,
+          "target_dose_within_1pct_rate": 1.0
+        },
+        "gate_positive_manifold_ood__random_a": {
+          "donor_transfer_qual": 0.0,
+          "joint_transfer_and_all3_controls_qual": 0.0,
+          "mod10_2step_acc": 1.0,
+          "mod10_echo_acc": 1.0,
+          "perm_echo_acc": 1.0,
+          "target_dose_within_1pct_rate": 1.0
+        },
+        "ungated_jacobian_r16": {
+          "donor_transfer_qual": 0.9375,
+          "joint_transfer_and_all3_controls_qual": 0.1562,
+          "mod10_2step_acc": 0.6875,
+          "mod10_echo_acc": 0.4688,
+          "perm_echo_acc": 0.75,
+          "target_dose_within_1pct_rate": 1.0
+        }
+      },
+      "dose_fraction": 0.75,
+      "dose_l2": 10.5212
+    },
+    "v42_coda_in_mix": {
+      "arms": {
+        "gate_binary_echo__jacobian_r16": {
+          "donor_transfer_qual": 0.7812,
+          "joint_transfer_and_all3_controls_qual": 0.5312,
+          "mod10_2step_acc": 0.6875,
+          "mod10_echo_acc": 1.0,
+          "perm_echo_acc": 1.0,
+          "target_dose_within_1pct_rate": 0.0
+        },
+        "gate_multicontrol_linear__jacobian_r16": {
+          "donor_transfer_qual": 0.6562,
+          "joint_transfer_and_all3_controls_qual": 0.625,
+          "mod10_2step_acc": 1.0,
+          "mod10_echo_acc": 0.9688,
+          "perm_echo_acc": 1.0,
+          "target_dose_within_1pct_rate": 0.0
+        },
+        "gate_multicontrol_linear__random_a": {
+          "donor_transfer_qual": 0.0,
+          "joint_transfer_and_all3_controls_qual": 0.0,
+          "mod10_2step_acc": 1.0,
+          "mod10_echo_acc": 1.0,
+          "perm_echo_acc": 1.0,
+          "target_dose_within_1pct_rate": 0.0
+        },
+        "gate_positive_manifold_ood__jacobian_r16": {
+          "donor_transfer_qual": 0.9062,
+          "joint_transfer_and_all3_controls_qual": 0.25,
+          "mod10_2step_acc": 0.6875,
+          "mod10_echo_acc": 0.5938,
+          "perm_echo_acc": 0.875,
+          "target_dose_within_1pct_rate": 1.0
+        },
+        "gate_positive_manifold_ood__random_a": {
+          "donor_transfer_qual": 0.0,
+          "joint_transfer_and_all3_controls_qual": 0.0,
+          "mod10_2step_acc": 1.0,
+          "mod10_echo_acc": 1.0,
+          "perm_echo_acc": 1.0,
+          "target_dose_within_1pct_rate": 1.0
+        },
+        "ungated_jacobian_r16": {
+          "donor_transfer_qual": 0.9062,
+          "joint_transfer_and_all3_controls_qual": 0.25,
+          "mod10_2step_acc": 0.6875,
+          "mod10_echo_acc": 0.5625,
+          "perm_echo_acc": 0.8125,
+          "target_dose_within_1pct_rate": 1.0
+        }
+      },
+      "dose_fraction": 1.0,
+      "dose_l2": 10.6704
+    }
+  },
+  "n_mod10_qualified": 32,
+  "n_mod10_roots": 32,
+  "n_perm_roots": 32,
+  "ungated_early_multipass_results": {
+    "runon_factored_v17_f0.5": {
+      "donor_transfer_qual": 0.0312,
+      "dose_fraction": 0.5,
+      "joint_transfer_and_all3_controls_qual": 0.0312,
+      "joint_transfer_and_echo_qual": 0.0312,
+      "mod10_2step_acc": 1.0,
+      "mod10_echo_acc": 0.9062,
+      "perm_echo_acc": 1.0,
+      "visits": [
+        17
+      ]
+    },
+    "runon_factored_v17_f1.0": {
+      "donor_transfer_qual": 0.0625,
+      "dose_fraction": 1.0,
+      "joint_transfer_and_all3_controls_qual": 0.0312,
+      "joint_transfer_and_echo_qual": 0.0625,
+      "mod10_2step_acc": 0.8125,
+      "mod10_echo_acc": 0.8125,
+      "perm_echo_acc": 0.7188,
+      "visits": [
+        17
+      ]
+    },
+    "runon_factored_v17_f1.5": {
+      "donor_transfer_qual": 0.2188,
+      "dose_fraction": 1.5,
+      "joint_transfer_and_all3_controls_qual": 0.0625,
+      "joint_transfer_and_echo_qual": 0.0625,
+      "mod10_2step_acc": 0.7188,
+      "mod10_echo_acc": 0.6562,
+      "perm_echo_acc": 0.625,
+      "visits": [
+        17
+      ]
+    },
+    "runon_factored_v17_v29_f0.5": {
+      "donor_transfer_qual": 0.0938,
+      "dose_fraction": 0.5,
+      "joint_transfer_and_all3_controls_qual": 0.0625,
+      "joint_transfer_and_echo_qual": 0.0625,
+      "mod10_2step_acc": 0.9375,
+      "mod10_echo_acc": 0.8125,
+      "perm_echo_acc": 0.9688,
+      "visits": [
+        17,
+        29
+      ]
+    },
+    "runon_factored_v17_v29_f1.0": {
+      "donor_transfer_qual": 0.4375,
+      "dose_fraction": 1.0,
+      "joint_transfer_and_all3_controls_qual": 0.0312,
+      "joint_transfer_and_echo_qual": 0.1875,
+      "mod10_2step_acc": 0.625,
+      "mod10_echo_acc": 0.4062,
+      "perm_echo_acc": 0.5,
+      "visits": [
+        17,
+        29
+      ]
+    },
+    "runon_factored_v17_v29_f1.5": {
+      "donor_transfer_qual": 0.5,
+      "dose_fraction": 1.5,
+      "joint_transfer_and_all3_controls_qual": 0.0,
+      "joint_transfer_and_echo_qual": 0.0938,
+      "mod10_2step_acc": 0.25,
+      "mod10_echo_acc": 0.25,
+      "perm_echo_acc": 0.2812,
+      "visits": [
+        17,
+        29
+      ]
+    },
+    "runon_factored_v17_v29_strongkl_f0.5": {
+      "donor_transfer_qual": 0.125,
+      "dose_fraction": 0.5,
+      "joint_transfer_and_all3_controls_qual": 0.0938,
+      "joint_transfer_and_echo_qual": 0.0938,
+      "mod10_2step_acc": 0.9062,
+      "mod10_echo_acc": 0.9062,
+      "perm_echo_acc": 0.75,
+      "visits": [
+        17,
+        29
+      ]
+    },
+    "runon_factored_v17_v29_strongkl_f1.0": {
+      "donor_transfer_qual": 0.4375,
+      "dose_fraction": 1.0,
+      "joint_transfer_and_all3_controls_qual": 0.0625,
+      "joint_transfer_and_echo_qual": 0.1562,
+      "mod10_2step_acc": 0.4375,
+      "mod10_echo_acc": 0.5,
+      "perm_echo_acc": 0.375,
+      "visits": [
+        17,
+        29
+      ]
+    },
+    "runon_factored_v17_v29_strongkl_f1.5": {
+      "donor_transfer_qual": 0.5312,
+      "dose_fraction": 1.5,
+      "joint_transfer_and_all3_controls_qual": 0.0,
+      "joint_transfer_and_echo_qual": 0.0938,
+      "mod10_2step_acc": 0.25,
+      "mod10_echo_acc": 0.2812,
+      "perm_echo_acc": 0.25,
+      "visits": [
+        17,
+        29
+      ]
+    },
+    "runon_factored_v29_f0.5": {
+      "donor_transfer_qual": 0.0,
+      "dose_fraction": 0.5,
+      "joint_transfer_and_all3_controls_qual": 0.0,
+      "joint_transfer_and_echo_qual": 0.0,
+      "mod10_2step_acc": 1.0,
+      "mod10_echo_acc": 0.9375,
+      "perm_echo_acc": 0.9375,
+      "visits": [
+        29
+      ]
+    },
+    "runon_factored_v29_f1.0": {
+      "donor_transfer_qual": 0.2812,
+      "dose_fraction": 1.0,
+      "joint_transfer_and_all3_controls_qual": 0.0625,
+      "joint_transfer_and_echo_qual": 0.1875,
+      "mod10_2step_acc": 0.7188,
+      "mod10_echo_acc": 0.5938,
+      "perm_echo_acc": 0.6562,
+      "visits": [
+        29
+      ]
+    },
+    "runon_factored_v29_f1.5": {
+      "donor_transfer_qual": 0.5938,
+      "dose_fraction": 1.5,
+      "joint_transfer_and_all3_controls_qual": 0.0312,
+      "joint_transfer_and_echo_qual": 0.1562,
+      "mod10_2step_acc": 0.5312,
+      "mod10_echo_acc": 0.375,
+      "perm_echo_acc": 0.3125,
+      "visits": [
+        29
+      ]
+    },
+    "v17_bpd_nullspace_r16_f0.5": {
+      "donor_transfer_qual": 0.0,
+      "dose_fraction": 0.5,
+      "joint_transfer_and_all3_controls_qual": 0.0,
+      "joint_transfer_and_echo_qual": 0.0,
+      "mod10_2step_acc": 0.9062,
+      "mod10_echo_acc": 0.9688,
+      "perm_echo_acc": 1.0,
+      "visits": [
+        17
+      ]
+    },
+    "v17_bpd_nullspace_r16_f1.0": {
+      "donor_transfer_qual": 0.0938,
+      "dose_fraction": 1.0,
+      "joint_transfer_and_all3_controls_qual": 0.0625,
+      "joint_transfer_and_echo_qual": 0.0625,
+      "mod10_2step_acc": 0.8438,
+      "mod10_echo_acc": 0.8438,
+      "perm_echo_acc": 0.9062,
+      "visits": [
+        17
+      ]
+    },
+    "v17_bpd_nullspace_r16_f1.5": {
+      "donor_transfer_qual": 0.125,
+      "dose_fraction": 1.5,
+      "joint_transfer_and_all3_controls_qual": 0.0625,
+      "joint_transfer_and_echo_qual": 0.0625,
+      "mod10_2step_acc": 0.8125,
+      "mod10_echo_acc": 0.75,
+      "perm_echo_acc": 0.875,
+      "visits": [
+        17
+      ]
+    },
+    "v17_bpd_nullspace_r16_f2.0": {
+      "donor_transfer_qual": 0.1875,
+      "dose_fraction": 2.0,
+      "joint_transfer_and_all3_controls_qual": 0.0625,
+      "joint_transfer_and_echo_qual": 0.0938,
+      "mod10_2step_acc": 0.7188,
+      "mod10_echo_acc": 0.625,
+      "perm_echo_acc": 0.75,
+      "visits": [
+        17
+      ]
+    },
+    "v17_bpd_nullspace_r16_f2.5": {
+      "donor_transfer_qual": 0.25,
+      "dose_fraction": 2.5,
+      "joint_transfer_and_all3_controls_qual": 0.0312,
+      "joint_transfer_and_echo_qual": 0.125,
+      "mod10_2step_acc": 0.4688,
+      "mod10_echo_acc": 0.4688,
+      "perm_echo_acc": 0.5938,
+      "visits": [
+        17
+      ]
+    },
+    "v17_bpd_raw_null_f0.5": {
+      "donor_transfer_qual": 0.0,
+      "dose_fraction": 0.5,
+      "joint_transfer_and_all3_controls_qual": 0.0,
+      "joint_transfer_and_echo_qual": 0.0,
+      "mod10_2step_acc": 0.9688,
+      "mod10_echo_acc": 1.0,
+      "perm_echo_acc": 1.0,
+      "visits": [
+        17
+      ]
+    },
+    "v17_bpd_raw_null_f1.0": {
+      "donor_transfer_qual": 0.125,
+      "dose_fraction": 1.0,
+      "joint_transfer_and_all3_controls_qual": 0.0625,
+      "joint_transfer_and_echo_qual": 0.0625,
+      "mod10_2step_acc": 0.875,
+      "mod10_echo_acc": 0.9062,
+      "perm_echo_acc": 0.9375,
+      "visits": [
+        17
+      ]
+    },
+    "v17_bpd_raw_null_f1.5": {
+      "donor_transfer_qual": 0.0938,
+      "dose_fraction": 1.5,
+      "joint_transfer_and_all3_controls_qual": 0.0625,
+      "joint_transfer_and_echo_qual": 0.0625,
+      "mod10_2step_acc": 0.8125,
+      "mod10_echo_acc": 0.75,
+      "perm_echo_acc": 0.8438,
+      "visits": [
+        17
+      ]
+    },
+    "v17_bpd_raw_null_f2.0": {
+      "donor_transfer_qual": 0.1562,
+      "dose_fraction": 2.0,
+      "joint_transfer_and_all3_controls_qual": 0.0938,
+      "joint_transfer_and_echo_qual": 0.0938,
+      "mod10_2step_acc": 0.75,
+      "mod10_echo_acc": 0.6562,
+      "perm_echo_acc": 0.7812,
+      "visits": [
+        17
+      ]
+    },
+    "v17_bpd_raw_null_f2.5": {
+      "donor_transfer_qual": 0.3438,
+      "dose_fraction": 2.5,
+      "joint_transfer_and_all3_controls_qual": 0.0312,
+      "joint_transfer_and_echo_qual": 0.1562,
+      "mod10_2step_acc": 0.5625,
+      "mod10_echo_acc": 0.4688,
+      "perm_echo_acc": 0.625,
+      "visits": [
+        17
+      ]
+    },
+    "v17_v29_joint_bpd_null_f0.5": {
+      "donor_transfer_qual": 0.0625,
+      "dose_fraction": 0.5,
+      "joint_transfer_and_all3_controls_qual": 0.0312,
+      "joint_transfer_and_echo_qual": 0.0312,
+      "mod10_2step_acc": 0.9062,
+      "mod10_echo_acc": 0.9062,
+      "perm_echo_acc": 1.0,
+      "visits": [
+        17,
+        29
+      ]
+    },
+    "v17_v29_joint_bpd_null_f1.0": {
+      "donor_transfer_qual": 0.1875,
+      "dose_fraction": 1.0,
+      "joint_transfer_and_all3_controls_qual": 0.0625,
+      "joint_transfer_and_echo_qual": 0.1562,
+      "mod10_2step_acc": 0.7188,
+      "mod10_echo_acc": 0.75,
+      "perm_echo_acc": 0.875,
+      "visits": [
+        17,
+        29
+      ]
+    },
+    "v17_v29_joint_bpd_null_f1.5": {
+      "donor_transfer_qual": 0.3125,
+      "dose_fraction": 1.5,
+      "joint_transfer_and_all3_controls_qual": 0.0312,
+      "joint_transfer_and_echo_qual": 0.0312,
+      "mod10_2step_acc": 0.5625,
+      "mod10_echo_acc": 0.3438,
+      "perm_echo_acc": 0.5938,
+      "visits": [
+        17,
+        29
+      ]
+    },
+    "v17_v29_joint_bpd_null_f2.0": {
+      "donor_transfer_qual": 0.3125,
+      "dose_fraction": 2.0,
+      "joint_transfer_and_all3_controls_qual": 0.0,
+      "joint_transfer_and_echo_qual": 0.0,
+      "mod10_2step_acc": 0.25,
+      "mod10_echo_acc": 0.125,
+      "perm_echo_acc": 0.4062,
+      "visits": [
+        17,
+        29
+      ]
+    },
+    "v29_bpd_nullspace_r16_f0.5": {
+      "donor_transfer_qual": 0.0312,
+      "dose_fraction": 0.5,
+      "joint_transfer_and_all3_controls_qual": 0.0312,
+      "joint_transfer_and_echo_qual": 0.0312,
+      "mod10_2step_acc": 1.0,
+      "mod10_echo_acc": 0.9688,
+      "perm_echo_acc": 1.0,
+      "visits": [
+        29
+      ]
+    },
+    "v29_bpd_nullspace_r16_f1.0": {
+      "donor_transfer_qual": 0.0625,
+      "dose_fraction": 1.0,
+      "joint_transfer_and_all3_controls_qual": 0.0312,
+      "joint_transfer_and_echo_qual": 0.0312,
+      "mod10_2step_acc": 0.9688,
+      "mod10_echo_acc": 0.9062,
+      "perm_echo_acc": 1.0,
+      "visits": [
+        29
+      ]
+    },
+    "v29_bpd_nullspace_r16_f1.5": {
+      "donor_transfer_qual": 0.125,
+      "dose_fraction": 1.5,
+      "joint_transfer_and_all3_controls_qual": 0.0625,
+      "joint_transfer_and_echo_qual": 0.0625,
+      "mod10_2step_acc": 0.9375,
+      "mod10_echo_acc": 0.8125,
+      "perm_echo_acc": 1.0,
+      "visits": [
+        29
+      ]
+    },
+    "v29_bpd_nullspace_r16_f2.0": {
+      "donor_transfer_qual": 0.1875,
+      "dose_fraction": 2.0,
+      "joint_transfer_and_all3_controls_qual": 0.0625,
+      "joint_transfer_and_echo_qual": 0.0938,
+      "mod10_2step_acc": 0.7812,
+      "mod10_echo_acc": 0.7188,
+      "perm_echo_acc": 0.9375,
+      "visits": [
+        29
+      ]
+    },
+    "v29_bpd_nullspace_r16_f2.5": {
+      "donor_transfer_qual": 0.2188,
+      "dose_fraction": 2.5,
+      "joint_transfer_and_all3_controls_qual": 0.0625,
+      "joint_transfer_and_echo_qual": 0.125,
+      "mod10_2step_acc": 0.7812,
+      "mod10_echo_acc": 0.6562,
+      "perm_echo_acc": 0.8438,
+      "visits": [
+        29
+      ]
+    }
+  }
+}
