@@ -1,0 +1,257 @@
+{
+  "tasks": 412,
+  "suiteCounts": {
+    "core": 169,
+    "topology": 63,
+    "synthesis": 180
+  },
+  "splitCounts": {
+    "train": 152,
+    "dev": 124,
+    "test": 136
+  },
+  "rootGroups": 86,
+  "splitChanges": 14,
+  "programs": 156,
+  "assignments": 17440,
+  "basisChecks": 1150,
+  "negativePrograms": 936,
+  "scorerChecks": 1236,
+  "totalAccumulatorBits": 650,
+  "totalPayloadBits": 433,
+  "totalXorUpdatesUpperBound": 1676,
+  "example": {
+    "id": "synthesis:cycle-7-r0-all-balanced",
+    "input": {
+      "vertices": 7,
+      "root": 0,
+      "constraintEdges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          0
+        ]
+      ],
+      "communicationEdges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ]
+      ],
+      "targetRows": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      ],
+      "budget": {
+        "depth": null,
+        "shortcuts": null,
+        "peakWidth": null
+      },
+      "weights": {
+        "depth": 4,
+        "bits": 1,
+        "links": 1,
+        "shortcuts": 3,
+        "peakWidth": 0
+      }
+    },
+    "program": {
+      "schema": "evalsa11.tree_program.v1",
+      "root": 0,
+      "inputCount": 7,
+      "targetCount": 1,
+      "treeEdges": [
+        6,
+        7,
+        9
+      ],
+      "owners": [
+        0,
+        2,
+        2,
+        4,
+        4,
+        6,
+        6
+      ],
+      "nodes": [
+        {
+          "id": 0,
+          "basis": [
+            1
+          ],
+          "width": 1,
+          "inject": [
+            {
+              "input": 0,
+              "code": 1
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "basis": [
+            1
+          ],
+          "width": 1,
+          "inject": [
+            {
+              "input": 1,
+              "code": 1
+            },
+            {
+              "input": 2,
+              "code": 1
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "basis": [
+            1
+          ],
+          "width": 1,
+          "inject": [
+            {
+              "input": 3,
+              "code": 1
+            },
+            {
+              "input": 4,
+              "code": 1
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "basis": [
+            1
+          ],
+          "width": 1,
+          "inject": [
+            {
+              "input": 5,
+              "code": 1
+            },
+            {
+              "input": 6,
+              "code": 1
+            }
+          ]
+        }
+      ],
+      "sends": [
+        {
+          "round": 2,
+          "from": 2,
+          "to": 0,
+          "edge": 7,
+          "width": 1,
+          "map": [
+            1
+          ]
+        },
+        {
+          "round": 2,
+          "from": 4,
+          "to": 0,
+          "edge": 9,
+          "width": 1,
+          "map": [
+            1
+          ]
+        },
+        {
+          "round": 2,
+          "from": 6,
+          "to": 0,
+          "edge": 6,
+          "width": 1,
+          "map": [
+            1
+          ]
+        }
+      ],
+      "resources": {
+        "depth": 2,
+        "bits": 3,
+        "links": 3,
+        "shortcuts": 2,
+        "peakWidth": 1
+      },
+      "cost": 20,
+      "accumulatorBits": 4,
+      "xorUpdatesUpperBound": 11
+    }
+  }
+}

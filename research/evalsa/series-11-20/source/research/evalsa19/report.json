@@ -1,0 +1,2823 @@
+{
+  "totals": {
+    "configs": 164,
+    "feasible": 122,
+    "prefixes": 4535,
+    "suffixStates": 38250,
+    "viable": 3601,
+    "pairs": 2624,
+    "pareto": 350,
+    "multiple": 92,
+    "upstreamChecks": 242,
+    "gridRegret": 35258,
+    "robustChecks": 118218,
+    "planReplays": 8400,
+    "rawVisits": 11040,
+    "approxVisits": 26568,
+    "replayVisits": 6384,
+    "checkpointSaves": 11040,
+    "testCases": 50,
+    "trainCases": 48,
+    "devCases": 24
+  },
+  "learning": {
+    "truth": [
+      64,
+      256,
+      768,
+      960
+    ],
+    "shift": [
+      384,
+      448,
+      576,
+      640
+    ],
+    "reverse": [
+      960,
+      768,
+      256,
+      64
+    ],
+    "P": [
+      48,
+      265,
+      752,
+      954
+    ],
+    "raw": [
+      48,
+      265,
+      752,
+      954
+    ],
+    "prior": 505,
+    "tab": [
+      46,
+      264,
+      753,
+      956
+    ],
+    "shamP": [
+      515,
+      498,
+      493,
+      513
+    ],
+    "T": 1,
+    "weights": [
+      -0.10595959,
+      0.88665706,
+      1.92096544,
+      -0.08784268
+    ],
+    "counts": [
+      1024,
+      1024,
+      1024,
+      1024
+    ],
+    "train": 4096,
+    "dev": 1024,
+    "test": 2048,
+    "evaluation": {
+      "test": {
+        "learned": {
+          "brier": 0.12330651,
+          "nll": 0.40206796
+        },
+        "raw": {
+          "brier": 0.12330651,
+          "nll": 0.40206796
+        },
+        "tabular": {
+          "brier": 0.12330651,
+          "nll": 0.40229561
+        },
+        "prior": {
+          "brier": 0.25016022,
+          "nll": 0.69346764
+        },
+        "sham": {
+          "brier": 0.25108123,
+          "nll": 0.69531107
+        }
+      },
+      "weak": {
+        "learned": {
+          "brier": 0.29237103,
+          "nll": 0.89218803
+        },
+        "raw": {
+          "brier": 0.29237103,
+          "nll": 0.89218803
+        },
+        "tabular": {
+          "brier": 0.29310346,
+          "nll": 0.89812443
+        },
+        "prior": {
+          "brier": 0.25016022,
+          "nll": 0.69346764
+        },
+        "sham": {
+          "brier": 0.25050998,
+          "nll": 0.69416767
+        }
+      },
+      "flipped": {
+        "learned": {
+          "brier": 0.63062787,
+          "nll": 1.88751522
+        },
+        "raw": {
+          "brier": 0.63062787,
+          "nll": 1.88751522
+        },
+        "tabular": {
+          "brier": 0.6328299,
+          "nll": 1.90535124
+        },
+        "prior": {
+          "brier": 0.25013351,
+          "nll": 0.69341423
+        },
+        "sham": {
+          "brier": 0.249295,
+          "nll": 0.6917361
+        }
+      }
+    }
+  },
+  "results": {
+    "id/0.25": {
+      "cases": 50,
+      "buys": 30,
+      "robustBuys": 26,
+      "boundChecks": 200,
+      "gross": 43232,
+      "costs": {
+        "prior": 1119232,
+        "oracleBlind": 1119232,
+        "oracleSignal": 1088800,
+        "learnedAlways": 1088928,
+        "learnedGate": 1083680,
+        "tabularAlways": 1088928,
+        "shamAlways": 1132032,
+        "robustGate": 1087936,
+        "oracleGate": 1083680
+      },
+      "improve": 30,
+      "worse": 0,
+      "meanGross": 0.844375,
+      "means": {
+        "prior": 21.86,
+        "oracleBlind": 21.86,
+        "oracleSignal": 21.265625,
+        "learnedAlways": 21.268125,
+        "learnedGate": 21.165625,
+        "tabularAlways": 21.268125,
+        "shamAlways": 22.11,
+        "robustGate": 21.24875,
+        "oracleGate": 21.165625
+      }
+    },
+    "id/1": {
+      "cases": 50,
+      "buys": 20,
+      "robustBuys": 16,
+      "boundChecks": 200,
+      "gross": 43232,
+      "costs": {
+        "prior": 1119232,
+        "oracleBlind": 1119232,
+        "oracleSignal": 1127200,
+        "learnedAlways": 1127328,
+        "learnedGate": 1103168,
+        "tabularAlways": 1127328,
+        "shamAlways": 1170432,
+        "robustGate": 1105216,
+        "oracleGate": 1103168
+      },
+      "improve": 20,
+      "worse": 0,
+      "meanGross": 0.844375,
+      "means": {
+        "prior": 21.86,
+        "oracleBlind": 21.86,
+        "oracleSignal": 22.015625,
+        "learnedAlways": 22.018125,
+        "learnedGate": 21.54625,
+        "tabularAlways": 22.018125,
+        "shamAlways": 22.86,
+        "robustGate": 21.58625,
+        "oracleGate": 21.54625
+      }
+    },
+    "weak/0.25": {
+      "cases": 50,
+      "buys": 30,
+      "robustBuys": 26,
+      "boundChecks": 200,
+      "gross": 5760,
+      "costs": {
+        "prior": 1119232,
+        "oracleBlind": 1119232,
+        "oracleSignal": 1126272,
+        "learnedAlways": 1165248,
+        "learnedGate": 1138880,
+        "tabularAlways": 1165248,
+        "shamAlways": 1132032,
+        "robustGate": 1130304,
+        "oracleGate": 1117440
+      },
+      "improve": 8,
+      "worse": 22,
+      "meanGross": 0.1125,
+      "means": {
+        "prior": 21.86,
+        "oracleBlind": 21.86,
+        "oracleSignal": 21.9975,
+        "learnedAlways": 22.75875,
+        "learnedGate": 22.24375,
+        "tabularAlways": 22.75875,
+        "shamAlways": 22.11,
+        "robustGate": 22.07625,
+        "oracleGate": 21.825
+      }
+    },
+    "weak/1": {
+      "cases": 50,
+      "buys": 20,
+      "robustBuys": 16,
+      "boundChecks": 200,
+      "gross": 5760,
+      "costs": {
+        "prior": 1119232,
+        "oracleBlind": 1119232,
+        "oracleSignal": 1164672,
+        "learnedAlways": 1203648,
+        "learnedGate": 1144576,
+        "tabularAlways": 1203648,
+        "shamAlways": 1170432,
+        "robustGate": 1139136,
+        "oracleGate": 1119232
+      },
+      "improve": 0,
+      "worse": 20,
+      "meanGross": 0.1125,
+      "means": {
+        "prior": 21.86,
+        "oracleBlind": 21.86,
+        "oracleSignal": 22.7475,
+        "learnedAlways": 23.50875,
+        "learnedGate": 22.355,
+        "tabularAlways": 23.50875,
+        "shamAlways": 22.86,
+        "robustGate": 22.24875,
+        "oracleGate": 21.86
+      }
+    },
+    "reversed/0.25": {
+      "cases": 50,
+      "buys": 30,
+      "robustBuys": 26,
+      "boundChecks": 200,
+      "gross": 43232,
+      "costs": {
+        "prior": 1119232,
+        "oracleBlind": 1119232,
+        "oracleSignal": 1088800,
+        "learnedAlways": 1300576,
+        "learnedGate": 1236192,
+        "tabularAlways": 1300576,
+        "shamAlways": 1132032,
+        "robustGate": 1204800,
+        "oracleGate": 1083680
+      },
+      "improve": 0,
+      "worse": 30,
+      "meanGross": 0.844375,
+      "means": {
+        "prior": 21.86,
+        "oracleBlind": 21.86,
+        "oracleSignal": 21.265625,
+        "learnedAlways": 25.401875,
+        "learnedGate": 24.144375,
+        "tabularAlways": 25.401875,
+        "shamAlways": 22.11,
+        "robustGate": 23.53125,
+        "oracleGate": 21.165625
+      }
+    },
+    "reversed/1": {
+      "cases": 50,
+      "buys": 20,
+      "robustBuys": 16,
+      "boundChecks": 200,
+      "gross": 43232,
+      "costs": {
+        "prior": 1119232,
+        "oracleBlind": 1119232,
+        "oracleSignal": 1127200,
+        "learnedAlways": 1338976,
+        "learnedGate": 1217216,
+        "tabularAlways": 1338976,
+        "shamAlways": 1170432,
+        "robustGate": 1198784,
+        "oracleGate": 1103168
+      },
+      "improve": 0,
+      "worse": 20,
+      "meanGross": 0.844375,
+      "means": {
+        "prior": 21.86,
+        "oracleBlind": 21.86,
+        "oracleSignal": 22.015625,
+        "learnedAlways": 26.151875,
+        "learnedGate": 23.77375,
+        "tabularAlways": 26.151875,
+        "shamAlways": 22.86,
+        "robustGate": 23.41375,
+        "oracleGate": 21.54625
+      }
+    }
+  },
+  "witnesses": [
+    {
+      "name": "id",
+      "B": 32,
+      "truth": [
+        64,
+        256,
+        768,
+        960
+      ],
+      "fee": 0.25,
+      "frontier": [
+        [
+          18,
+          35
+        ],
+        [
+          25,
+          34
+        ],
+        [
+          32,
+          32
+        ]
+      ],
+      "buy": true,
+      "net": {
+        "prior": 26.5,
+        "oracleBlind": 26.5,
+        "oracleSignal": 26.265625,
+        "learnedAlways": 26.265625,
+        "learnedGate": 26.265625,
+        "tabularAlways": 26.265625,
+        "shamAlways": 26.75,
+        "robustGate": 26.5,
+        "oracleGate": 26.265625
+      },
+      "pred": [
+        [
+          18,
+          35
+        ],
+        [
+          18,
+          35
+        ],
+        [
+          18,
+          35
+        ],
+        [
+          32,
+          32
+        ]
+      ],
+      "robust": [
+        [
+          18,
+          35
+        ],
+        [
+          18,
+          35
+        ],
+        [
+          18,
+          35
+        ],
+        [
+          25,
+          34
+        ]
+      ]
+    },
+    {
+      "name": "weak",
+      "B": 32,
+      "truth": [
+        384,
+        448,
+        576,
+        640
+      ],
+      "fee": 0.25,
+      "frontier": [
+        [
+          18,
+          35
+        ],
+        [
+          25,
+          34
+        ],
+        [
+          32,
+          32
+        ]
+      ],
+      "buy": true,
+      "net": {
+        "prior": 26.5,
+        "oracleBlind": 26.5,
+        "oracleSignal": 26.75,
+        "learnedAlways": 27.59375,
+        "learnedGate": 27.59375,
+        "tabularAlways": 27.59375,
+        "shamAlways": 26.75,
+        "robustGate": 26.5,
+        "oracleGate": 26.5
+      },
+      "pred": [
+        [
+          18,
+          35
+        ],
+        [
+          18,
+          35
+        ],
+        [
+          18,
+          35
+        ],
+        [
+          32,
+          32
+        ]
+      ],
+      "robust": [
+        [
+          18,
+          35
+        ],
+        [
+          18,
+          35
+        ],
+        [
+          18,
+          35
+        ],
+        [
+          25,
+          34
+        ]
+      ]
+    },
+    {
+      "name": "reversed",
+      "B": 32,
+      "truth": [
+        960,
+        768,
+        256,
+        64
+      ],
+      "fee": 0.25,
+      "frontier": [
+        [
+          18,
+          35
+        ],
+        [
+          25,
+          34
+        ],
+        [
+          32,
+          32
+        ]
+      ],
+      "buy": true,
+      "net": {
+        "prior": 26.5,
+        "oracleBlind": 26.5,
+        "oracleSignal": 26.265625,
+        "learnedAlways": 29.984375,
+        "learnedGate": 29.984375,
+        "tabularAlways": 29.984375,
+        "shamAlways": 26.75,
+        "robustGate": 26.5,
+        "oracleGate": 26.265625
+      },
+      "pred": [
+        [
+          18,
+          35
+        ],
+        [
+          18,
+          35
+        ],
+        [
+          18,
+          35
+        ],
+        [
+          32,
+          32
+        ]
+      ],
+      "robust": [
+        [
+          18,
+          35
+        ],
+        [
+          18,
+          35
+        ],
+        [
+          18,
+          35
+        ],
+        [
+          25,
+          34
+        ]
+      ]
+    }
+  ],
+  "frontiers": [
+    {
+      "name": "checkpoint witness",
+      "B": 32,
+      "split": "test",
+      "frontier": [
+        [
+          18,
+          35
+        ],
+        [
+          25,
+          34
+        ],
+        [
+          32,
+          32
+        ]
+      ]
+    },
+    {
+      "name": "checkpoint witness",
+      "B": 48,
+      "split": "test",
+      "frontier": [
+        [
+          18,
+          35
+        ],
+        [
+          25,
+          34
+        ],
+        [
+          32,
+          32
+        ]
+      ]
+    },
+    {
+      "name": "111111/000000/false/false",
+      "B": 16,
+      "split": "train",
+      "frontier": [
+        [
+          8,
+          11
+        ]
+      ]
+    },
+    {
+      "name": "111111/000000/false/false",
+      "B": 24,
+      "split": "train",
+      "frontier": [
+        [
+          8,
+          11
+        ]
+      ]
+    },
+    {
+      "name": "111111/000000/false/false",
+      "B": 32,
+      "split": "train",
+      "frontier": [
+        [
+          7,
+          30
+        ],
+        [
+          8,
+          11
+        ]
+      ]
+    },
+    {
+      "name": "111111/000000/false/false",
+      "B": 48,
+      "split": "train",
+      "frontier": [
+        [
+          7,
+          30
+        ],
+        [
+          8,
+          11
+        ]
+      ]
+    },
+    {
+      "name": "111111/000000/false/true",
+      "B": 16,
+      "split": "train",
+      "frontier": [
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "111111/000000/false/true",
+      "B": 24,
+      "split": "train",
+      "frontier": [
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "111111/000000/false/true",
+      "B": 32,
+      "split": "train",
+      "frontier": [
+        [
+          7,
+          30
+        ],
+        [
+          11,
+          28
+        ],
+        [
+          15,
+          27
+        ],
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "111111/000000/false/true",
+      "B": 48,
+      "split": "train",
+      "frontier": [
+        [
+          7,
+          30
+        ],
+        [
+          11,
+          28
+        ],
+        [
+          15,
+          27
+        ],
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "111111/000000/true/false",
+      "B": 16,
+      "split": "train",
+      "frontier": [
+        [
+          12,
+          15
+        ]
+      ]
+    },
+    {
+      "name": "111111/000000/true/false",
+      "B": 24,
+      "split": "train",
+      "frontier": [
+        [
+          12,
+          15
+        ]
+      ]
+    },
+    {
+      "name": "111111/000000/true/false",
+      "B": 32,
+      "split": "train",
+      "frontier": [
+        [
+          11,
+          35
+        ],
+        [
+          12,
+          15
+        ]
+      ]
+    },
+    {
+      "name": "111111/000000/true/false",
+      "B": 48,
+      "split": "train",
+      "frontier": [
+        [
+          11,
+          35
+        ],
+        [
+          12,
+          15
+        ]
+      ]
+    },
+    {
+      "name": "111111/000000/true/true",
+      "B": 16,
+      "split": "train",
+      "frontier": [
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "111111/000000/true/true",
+      "B": 24,
+      "split": "train",
+      "frontier": [
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "111111/000000/true/true",
+      "B": 32,
+      "split": "train",
+      "frontier": [
+        [
+          11,
+          35
+        ],
+        [
+          13,
+          31
+        ],
+        [
+          15,
+          27
+        ],
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "111111/000000/true/true",
+      "B": 48,
+      "split": "train",
+      "frontier": [
+        [
+          11,
+          35
+        ],
+        [
+          13,
+          31
+        ],
+        [
+          15,
+          27
+        ],
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "111111/121212/false/false",
+      "B": 32,
+      "split": "train",
+      "frontier": [
+        [
+          9,
+          36
+        ],
+        [
+          13,
+          33
+        ],
+        [
+          18,
+          31
+        ],
+        [
+          24,
+          30
+        ],
+        [
+          25,
+          29
+        ],
+        [
+          28,
+          28
+        ]
+      ]
+    },
+    {
+      "name": "111111/121212/false/false",
+      "B": 48,
+      "split": "train",
+      "frontier": [
+        [
+          9,
+          36
+        ],
+        [
+          13,
+          33
+        ],
+        [
+          18,
+          31
+        ],
+        [
+          24,
+          30
+        ],
+        [
+          25,
+          29
+        ],
+        [
+          28,
+          28
+        ]
+      ]
+    },
+    {
+      "name": "111111/121212/false/true",
+      "B": 32,
+      "split": "train",
+      "frontier": [
+        [
+          9,
+          36
+        ],
+        [
+          13,
+          33
+        ],
+        [
+          18,
+          31
+        ],
+        [
+          24,
+          30
+        ],
+        [
+          28,
+          28
+        ]
+      ]
+    },
+    {
+      "name": "111111/121212/false/true",
+      "B": 48,
+      "split": "train",
+      "frontier": [
+        [
+          9,
+          36
+        ],
+        [
+          13,
+          33
+        ],
+        [
+          18,
+          31
+        ],
+        [
+          24,
+          30
+        ],
+        [
+          28,
+          28
+        ]
+      ]
+    },
+    {
+      "name": "111111/121212/true/false",
+      "B": 32,
+      "split": "train",
+      "frontier": [
+        [
+          18,
+          31
+        ],
+        [
+          24,
+          30
+        ],
+        [
+          25,
+          29
+        ],
+        [
+          28,
+          28
+        ]
+      ]
+    },
+    {
+      "name": "111111/121212/true/false",
+      "B": 48,
+      "split": "train",
+      "frontier": [
+        [
+          18,
+          31
+        ],
+        [
+          24,
+          30
+        ],
+        [
+          25,
+          29
+        ],
+        [
+          28,
+          28
+        ]
+      ]
+    },
+    {
+      "name": "111111/121212/true/true",
+      "B": 32,
+      "split": "train",
+      "frontier": [
+        [
+          18,
+          31
+        ],
+        [
+          24,
+          30
+        ],
+        [
+          28,
+          28
+        ]
+      ]
+    },
+    {
+      "name": "111111/121212/true/true",
+      "B": 48,
+      "split": "train",
+      "frontier": [
+        [
+          18,
+          31
+        ],
+        [
+          24,
+          30
+        ],
+        [
+          28,
+          28
+        ]
+      ]
+    },
+    {
+      "name": "222222/000000/false/false",
+      "B": 16,
+      "split": "train",
+      "frontier": [
+        [
+          14,
+          18
+        ],
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "222222/000000/false/false",
+      "B": 24,
+      "split": "train",
+      "frontier": [
+        [
+          14,
+          18
+        ],
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "222222/000000/false/false",
+      "B": 32,
+      "split": "train",
+      "frontier": [
+        [
+          12,
+          33
+        ],
+        [
+          13,
+          32
+        ],
+        [
+          14,
+          18
+        ],
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "222222/000000/false/false",
+      "B": 48,
+      "split": "train",
+      "frontier": [
+        [
+          12,
+          33
+        ],
+        [
+          13,
+          32
+        ],
+        [
+          14,
+          18
+        ],
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "222222/000000/false/true",
+      "B": 16,
+      "split": "train",
+      "frontier": [
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "222222/000000/false/true",
+      "B": 24,
+      "split": "train",
+      "frontier": [
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "222222/000000/false/true",
+      "B": 32,
+      "split": "train",
+      "frontier": [
+        [
+          12,
+          33
+        ],
+        [
+          13,
+          32
+        ],
+        [
+          14,
+          31
+        ],
+        [
+          15,
+          30
+        ],
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "222222/000000/false/true",
+      "B": 48,
+      "split": "train",
+      "frontier": [
+        [
+          12,
+          33
+        ],
+        [
+          13,
+          32
+        ],
+        [
+          14,
+          31
+        ],
+        [
+          15,
+          30
+        ],
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "222222/000000/true/false",
+      "B": 16,
+      "split": "train",
+      "frontier": [
+        [
+          14,
+          18
+        ],
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "222222/000000/true/false",
+      "B": 24,
+      "split": "train",
+      "frontier": [
+        [
+          14,
+          18
+        ],
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "222222/000000/true/false",
+      "B": 32,
+      "split": "train",
+      "frontier": [
+        [
+          14,
+          18
+        ],
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "222222/000000/true/false",
+      "B": 48,
+      "split": "train",
+      "frontier": [
+        [
+          14,
+          18
+        ],
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "222222/000000/true/true",
+      "B": 16,
+      "split": "train",
+      "frontier": [
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "222222/000000/true/true",
+      "B": 24,
+      "split": "train",
+      "frontier": [
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "222222/000000/true/true",
+      "B": 32,
+      "split": "train",
+      "frontier": [
+        [
+          14,
+          35
+        ],
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "222222/000000/true/true",
+      "B": 48,
+      "split": "train",
+      "frontier": [
+        [
+          14,
+          35
+        ],
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "222222/121212/false/false",
+      "B": 32,
+      "split": "train",
+      "frontier": [
+        [
+          20,
+          45
+        ],
+        [
+          22,
+          37
+        ],
+        [
+          24,
+          33
+        ],
+        [
+          25,
+          31
+        ],
+        [
+          26,
+          30
+        ],
+        [
+          28,
+          28
+        ]
+      ]
+    },
+    {
+      "name": "222222/121212/false/false",
+      "B": 48,
+      "split": "train",
+      "frontier": [
+        [
+          20,
+          45
+        ],
+        [
+          22,
+          37
+        ],
+        [
+          24,
+          33
+        ],
+        [
+          25,
+          31
+        ],
+        [
+          26,
+          30
+        ],
+        [
+          28,
+          28
+        ]
+      ]
+    },
+    {
+      "name": "222222/121212/false/true",
+      "B": 32,
+      "split": "train",
+      "frontier": [
+        [
+          20,
+          45
+        ],
+        [
+          22,
+          37
+        ],
+        [
+          24,
+          33
+        ],
+        [
+          25,
+          31
+        ],
+        [
+          26,
+          30
+        ],
+        [
+          28,
+          28
+        ]
+      ]
+    },
+    {
+      "name": "222222/121212/false/true",
+      "B": 48,
+      "split": "train",
+      "frontier": [
+        [
+          20,
+          45
+        ],
+        [
+          22,
+          37
+        ],
+        [
+          24,
+          33
+        ],
+        [
+          25,
+          31
+        ],
+        [
+          26,
+          30
+        ],
+        [
+          28,
+          28
+        ]
+      ]
+    },
+    {
+      "name": "222222/121212/true/false",
+      "B": 32,
+      "split": "train",
+      "frontier": [
+        [
+          22,
+          37
+        ],
+        [
+          24,
+          33
+        ],
+        [
+          25,
+          31
+        ],
+        [
+          26,
+          30
+        ],
+        [
+          28,
+          28
+        ]
+      ]
+    },
+    {
+      "name": "222222/121212/true/false",
+      "B": 48,
+      "split": "train",
+      "frontier": [
+        [
+          22,
+          37
+        ],
+        [
+          24,
+          33
+        ],
+        [
+          25,
+          31
+        ],
+        [
+          26,
+          30
+        ],
+        [
+          28,
+          28
+        ]
+      ]
+    },
+    {
+      "name": "222222/121212/true/true",
+      "B": 32,
+      "split": "train",
+      "frontier": [
+        [
+          22,
+          37
+        ],
+        [
+          24,
+          33
+        ],
+        [
+          25,
+          31
+        ],
+        [
+          26,
+          30
+        ],
+        [
+          28,
+          28
+        ]
+      ]
+    },
+    {
+      "name": "222222/121212/true/true",
+      "B": 48,
+      "split": "train",
+      "frontier": [
+        [
+          22,
+          37
+        ],
+        [
+          24,
+          33
+        ],
+        [
+          25,
+          31
+        ],
+        [
+          26,
+          30
+        ],
+        [
+          28,
+          28
+        ]
+      ]
+    },
+    {
+      "name": "444444/000000/false/false",
+      "B": 16,
+      "split": "test",
+      "frontier": [
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "444444/000000/false/false",
+      "B": 24,
+      "split": "test",
+      "frontier": [
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "444444/000000/false/false",
+      "B": 32,
+      "split": "test",
+      "frontier": [
+        [
+          14,
+          47
+        ],
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "444444/000000/false/false",
+      "B": 48,
+      "split": "test",
+      "frontier": [
+        [
+          14,
+          47
+        ],
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "444444/000000/false/true",
+      "B": 16,
+      "split": "test",
+      "frontier": [
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "444444/000000/false/true",
+      "B": 24,
+      "split": "test",
+      "frontier": [
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "444444/000000/false/true",
+      "B": 32,
+      "split": "test",
+      "frontier": [
+        [
+          14,
+          47
+        ],
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "444444/000000/false/true",
+      "B": 48,
+      "split": "test",
+      "frontier": [
+        [
+          14,
+          47
+        ],
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "444444/000000/true/false",
+      "B": 16,
+      "split": "test",
+      "frontier": [
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "444444/000000/true/false",
+      "B": 24,
+      "split": "test",
+      "frontier": [
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "444444/000000/true/false",
+      "B": 32,
+      "split": "test",
+      "frontier": [
+        [
+          14,
+          47
+        ],
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "444444/000000/true/false",
+      "B": 48,
+      "split": "test",
+      "frontier": [
+        [
+          14,
+          47
+        ],
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "444444/000000/true/true",
+      "B": 16,
+      "split": "test",
+      "frontier": [
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "444444/000000/true/true",
+      "B": 24,
+      "split": "test",
+      "frontier": [
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "444444/000000/true/true",
+      "B": 32,
+      "split": "test",
+      "frontier": [
+        [
+          14,
+          47
+        ],
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "444444/000000/true/true",
+      "B": 48,
+      "split": "test",
+      "frontier": [
+        [
+          14,
+          47
+        ],
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "444444/121212/false/false",
+      "B": 32,
+      "split": "test",
+      "frontier": [
+        [
+          31,
+          41
+        ],
+        [
+          36,
+          36
+        ]
+      ]
+    },
+    {
+      "name": "444444/121212/false/false",
+      "B": 48,
+      "split": "test",
+      "frontier": [
+        [
+          31,
+          41
+        ],
+        [
+          36,
+          36
+        ]
+      ]
+    },
+    {
+      "name": "444444/121212/false/true",
+      "B": 32,
+      "split": "test",
+      "frontier": [
+        [
+          31,
+          41
+        ],
+        [
+          36,
+          36
+        ]
+      ]
+    },
+    {
+      "name": "444444/121212/false/true",
+      "B": 48,
+      "split": "test",
+      "frontier": [
+        [
+          31,
+          41
+        ],
+        [
+          36,
+          36
+        ]
+      ]
+    },
+    {
+      "name": "444444/121212/true/false",
+      "B": 32,
+      "split": "test",
+      "frontier": [
+        [
+          31,
+          41
+        ],
+        [
+          36,
+          36
+        ]
+      ]
+    },
+    {
+      "name": "444444/121212/true/false",
+      "B": 48,
+      "split": "test",
+      "frontier": [
+        [
+          31,
+          41
+        ],
+        [
+          36,
+          36
+        ]
+      ]
+    },
+    {
+      "name": "444444/121212/true/true",
+      "B": 32,
+      "split": "test",
+      "frontier": [
+        [
+          31,
+          41
+        ],
+        [
+          36,
+          36
+        ]
+      ]
+    },
+    {
+      "name": "444444/121212/true/true",
+      "B": 48,
+      "split": "test",
+      "frontier": [
+        [
+          31,
+          41
+        ],
+        [
+          36,
+          36
+        ]
+      ]
+    },
+    {
+      "name": "414141/000000/false/false",
+      "B": 16,
+      "split": "test",
+      "frontier": [
+        [
+          14,
+          18
+        ],
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "414141/000000/false/false",
+      "B": 24,
+      "split": "test",
+      "frontier": [
+        [
+          14,
+          18
+        ],
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "414141/000000/false/false",
+      "B": 32,
+      "split": "test",
+      "frontier": [
+        [
+          9,
+          35
+        ],
+        [
+          10,
+          34
+        ],
+        [
+          14,
+          18
+        ],
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "414141/000000/false/false",
+      "B": 48,
+      "split": "test",
+      "frontier": [
+        [
+          9,
+          35
+        ],
+        [
+          10,
+          34
+        ],
+        [
+          14,
+          18
+        ],
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "414141/000000/false/true",
+      "B": 16,
+      "split": "test",
+      "frontier": [
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "414141/000000/false/true",
+      "B": 24,
+      "split": "test",
+      "frontier": [
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "414141/000000/false/true",
+      "B": 32,
+      "split": "test",
+      "frontier": [
+        [
+          9,
+          35
+        ],
+        [
+          10,
+          34
+        ],
+        [
+          15,
+          33
+        ],
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "414141/000000/false/true",
+      "B": 48,
+      "split": "test",
+      "frontier": [
+        [
+          9,
+          35
+        ],
+        [
+          10,
+          34
+        ],
+        [
+          15,
+          33
+        ],
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "414141/000000/true/false",
+      "B": 16,
+      "split": "test",
+      "frontier": [
+        [
+          14,
+          18
+        ],
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "414141/000000/true/false",
+      "B": 24,
+      "split": "test",
+      "frontier": [
+        [
+          14,
+          18
+        ],
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "414141/000000/true/false",
+      "B": 32,
+      "split": "test",
+      "frontier": [
+        [
+          12,
+          39
+        ],
+        [
+          14,
+          18
+        ],
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "414141/000000/true/false",
+      "B": 48,
+      "split": "test",
+      "frontier": [
+        [
+          12,
+          39
+        ],
+        [
+          14,
+          18
+        ],
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "414141/000000/true/true",
+      "B": 16,
+      "split": "test",
+      "frontier": [
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "414141/000000/true/true",
+      "B": 24,
+      "split": "test",
+      "frontier": [
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "414141/000000/true/true",
+      "B": 32,
+      "split": "test",
+      "frontier": [
+        [
+          12,
+          39
+        ],
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "414141/000000/true/true",
+      "B": 48,
+      "split": "test",
+      "frontier": [
+        [
+          12,
+          39
+        ],
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "414141/121212/false/false",
+      "B": 32,
+      "split": "test",
+      "frontier": [
+        [
+          18,
+          45
+        ],
+        [
+          19,
+          44
+        ],
+        [
+          23,
+          41
+        ],
+        [
+          24,
+          36
+        ],
+        [
+          26,
+          35
+        ],
+        [
+          30,
+          34
+        ],
+        [
+          32,
+          32
+        ]
+      ]
+    },
+    {
+      "name": "414141/121212/false/false",
+      "B": 48,
+      "split": "test",
+      "frontier": [
+        [
+          18,
+          45
+        ],
+        [
+          19,
+          44
+        ],
+        [
+          23,
+          41
+        ],
+        [
+          24,
+          36
+        ],
+        [
+          26,
+          35
+        ],
+        [
+          30,
+          34
+        ],
+        [
+          32,
+          32
+        ]
+      ]
+    },
+    {
+      "name": "414141/121212/false/true",
+      "B": 32,
+      "split": "test",
+      "frontier": [
+        [
+          18,
+          45
+        ],
+        [
+          19,
+          44
+        ],
+        [
+          23,
+          41
+        ],
+        [
+          24,
+          36
+        ],
+        [
+          26,
+          35
+        ],
+        [
+          30,
+          34
+        ],
+        [
+          32,
+          32
+        ]
+      ]
+    },
+    {
+      "name": "414141/121212/false/true",
+      "B": 48,
+      "split": "test",
+      "frontier": [
+        [
+          18,
+          45
+        ],
+        [
+          19,
+          44
+        ],
+        [
+          23,
+          41
+        ],
+        [
+          24,
+          36
+        ],
+        [
+          26,
+          35
+        ],
+        [
+          30,
+          34
+        ],
+        [
+          32,
+          32
+        ]
+      ]
+    },
+    {
+      "name": "414141/121212/true/false",
+      "B": 32,
+      "split": "test",
+      "frontier": [
+        [
+          24,
+          36
+        ],
+        [
+          26,
+          35
+        ],
+        [
+          30,
+          34
+        ],
+        [
+          32,
+          32
+        ]
+      ]
+    },
+    {
+      "name": "414141/121212/true/false",
+      "B": 48,
+      "split": "test",
+      "frontier": [
+        [
+          24,
+          36
+        ],
+        [
+          26,
+          35
+        ],
+        [
+          30,
+          34
+        ],
+        [
+          32,
+          32
+        ]
+      ]
+    },
+    {
+      "name": "414141/121212/true/true",
+      "B": 32,
+      "split": "test",
+      "frontier": [
+        [
+          24,
+          36
+        ],
+        [
+          26,
+          35
+        ],
+        [
+          30,
+          34
+        ],
+        [
+          32,
+          32
+        ]
+      ]
+    },
+    {
+      "name": "414141/121212/true/true",
+      "B": 48,
+      "split": "test",
+      "frontier": [
+        [
+          24,
+          36
+        ],
+        [
+          26,
+          35
+        ],
+        [
+          30,
+          34
+        ],
+        [
+          32,
+          32
+        ]
+      ]
+    },
+    {
+      "name": "141414/000000/false/false",
+      "B": 16,
+      "split": "dev",
+      "frontier": [
+        [
+          13,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "141414/000000/false/false",
+      "B": 24,
+      "split": "dev",
+      "frontier": [
+        [
+          13,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "141414/000000/false/false",
+      "B": 32,
+      "split": "dev",
+      "frontier": [
+        [
+          11,
+          38
+        ],
+        [
+          12,
+          37
+        ],
+        [
+          13,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "141414/000000/false/false",
+      "B": 48,
+      "split": "dev",
+      "frontier": [
+        [
+          11,
+          38
+        ],
+        [
+          12,
+          37
+        ],
+        [
+          13,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "141414/000000/false/true",
+      "B": 16,
+      "split": "dev",
+      "frontier": [
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "141414/000000/false/true",
+      "B": 24,
+      "split": "dev",
+      "frontier": [
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "141414/000000/false/true",
+      "B": 32,
+      "split": "dev",
+      "frontier": [
+        [
+          11,
+          38
+        ],
+        [
+          12,
+          37
+        ],
+        [
+          13,
+          34
+        ],
+        [
+          14,
+          33
+        ],
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "141414/000000/false/true",
+      "B": 48,
+      "split": "dev",
+      "frontier": [
+        [
+          11,
+          38
+        ],
+        [
+          12,
+          37
+        ],
+        [
+          13,
+          34
+        ],
+        [
+          14,
+          33
+        ],
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "141414/000000/true/false",
+      "B": 16,
+      "split": "dev",
+      "frontier": [
+        [
+          14,
+          17
+        ],
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "141414/000000/true/false",
+      "B": 24,
+      "split": "dev",
+      "frontier": [
+        [
+          14,
+          17
+        ],
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "141414/000000/true/false",
+      "B": 32,
+      "split": "dev",
+      "frontier": [
+        [
+          13,
+          40
+        ],
+        [
+          14,
+          17
+        ],
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "141414/000000/true/false",
+      "B": 48,
+      "split": "dev",
+      "frontier": [
+        [
+          13,
+          40
+        ],
+        [
+          14,
+          17
+        ],
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "141414/000000/true/true",
+      "B": 16,
+      "split": "dev",
+      "frontier": [
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "141414/000000/true/true",
+      "B": 24,
+      "split": "dev",
+      "frontier": [
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "141414/000000/true/true",
+      "B": 32,
+      "split": "dev",
+      "frontier": [
+        [
+          13,
+          40
+        ],
+        [
+          14,
+          39
+        ],
+        [
+          15,
+          36
+        ],
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "141414/000000/true/true",
+      "B": 48,
+      "split": "dev",
+      "frontier": [
+        [
+          13,
+          40
+        ],
+        [
+          14,
+          39
+        ],
+        [
+          15,
+          36
+        ],
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "141414/121212/false/false",
+      "B": 32,
+      "split": "dev",
+      "frontier": [
+        [
+          17,
+          46
+        ],
+        [
+          18,
+          40
+        ],
+        [
+          23,
+          36
+        ],
+        [
+          26,
+          34
+        ],
+        [
+          27,
+          31
+        ]
+      ]
+    },
+    {
+      "name": "141414/121212/false/false",
+      "B": 48,
+      "split": "dev",
+      "frontier": [
+        [
+          17,
+          46
+        ],
+        [
+          18,
+          40
+        ],
+        [
+          23,
+          36
+        ],
+        [
+          26,
+          34
+        ],
+        [
+          27,
+          31
+        ]
+      ]
+    },
+    {
+      "name": "141414/121212/false/true",
+      "B": 32,
+      "split": "dev",
+      "frontier": [
+        [
+          17,
+          46
+        ],
+        [
+          18,
+          40
+        ],
+        [
+          23,
+          36
+        ],
+        [
+          26,
+          34
+        ],
+        [
+          32,
+          32
+        ]
+      ]
+    },
+    {
+      "name": "141414/121212/false/true",
+      "B": 48,
+      "split": "dev",
+      "frontier": [
+        [
+          17,
+          46
+        ],
+        [
+          18,
+          40
+        ],
+        [
+          23,
+          36
+        ],
+        [
+          26,
+          34
+        ],
+        [
+          32,
+          32
+        ]
+      ]
+    },
+    {
+      "name": "141414/121212/true/false",
+      "B": 32,
+      "split": "dev",
+      "frontier": [
+        [
+          23,
+          36
+        ],
+        [
+          26,
+          34
+        ],
+        [
+          27,
+          31
+        ]
+      ]
+    },
+    {
+      "name": "141414/121212/true/false",
+      "B": 48,
+      "split": "dev",
+      "frontier": [
+        [
+          23,
+          36
+        ],
+        [
+          26,
+          34
+        ],
+        [
+          27,
+          31
+        ]
+      ]
+    },
+    {
+      "name": "141414/121212/true/true",
+      "B": 32,
+      "split": "dev",
+      "frontier": [
+        [
+          23,
+          36
+        ],
+        [
+          26,
+          34
+        ],
+        [
+          32,
+          32
+        ]
+      ]
+    },
+    {
+      "name": "141414/121212/true/true",
+      "B": 48,
+      "split": "dev",
+      "frontier": [
+        [
+          23,
+          36
+        ],
+        [
+          26,
+          34
+        ],
+        [
+          32,
+          32
+        ]
+      ]
+    }
+  ]
+}

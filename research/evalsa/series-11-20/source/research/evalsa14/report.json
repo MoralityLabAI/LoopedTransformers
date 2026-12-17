@@ -1,0 +1,1052 @@
+{
+  "semantic": {
+    "graphs": 243,
+    "assignments": 3646,
+    "invariants": 32480,
+    "rankChecks": 4498,
+    "localWire": 966,
+    "reachableWire": 664,
+    "localState": 1279,
+    "reachableState": 946,
+    "localTicks": 1146,
+    "reachableTicks": 981,
+    "strictWire": 99,
+    "strictState": 114,
+    "strictObjective": 114,
+    "reachableZero": 30,
+    "deleteCases": 63,
+    "subsets": 1746,
+    "equivalentSubsets": 470,
+    "deleteBetter": 7,
+    "greedyMiss": 7,
+    "deleteBaseCost": 852,
+    "deleteOptimalCost": 782,
+    "deleteGreedyCost": 852,
+    "deleteAssignments": 1018
+  },
+  "examples": [
+    {
+      "name": "zero diamond",
+      "g": {
+        "inputs": 1,
+        "nodes": [
+          {
+            "width": 1,
+            "local": [
+              1
+            ],
+            "period": 1,
+            "phase": 0
+          },
+          {
+            "width": 1,
+            "local": [
+              0
+            ],
+            "period": 1,
+            "phase": 0
+          },
+          {
+            "width": 1,
+            "local": [
+              0
+            ],
+            "period": 1,
+            "phase": 0
+          },
+          {
+            "width": 1,
+            "local": [
+              0
+            ],
+            "period": 1,
+            "phase": 0
+          }
+        ],
+        "edges": [
+          {
+            "from": 0,
+            "to": 1,
+            "rows": [
+              1
+            ]
+          },
+          {
+            "from": 0,
+            "to": 2,
+            "rows": [
+              1
+            ]
+          },
+          {
+            "from": 1,
+            "to": 3,
+            "rows": [
+              1
+            ]
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "rows": [
+              1
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "node": 3,
+            "rows": [
+              1
+            ]
+          }
+        ]
+      },
+      "local": {
+        "wire": 4,
+        "state": 4,
+        "ticks": 3,
+        "nodes": 4,
+        "edges": 4
+      },
+      "reachable": {
+        "wire": 0,
+        "state": 0,
+        "ticks": 0,
+        "nodes": 0,
+        "edges": 0
+      },
+      "output": [
+        [
+          0
+        ]
+      ],
+      "deletion": {
+        "mask": 0,
+        "resources": {
+          "wire": 0,
+          "state": 0,
+          "ticks": 0,
+          "nodes": 0,
+          "edges": 0
+        },
+        "greedyMask": 15,
+        "greedy": {
+          "wire": 0,
+          "state": 0,
+          "ticks": 0,
+          "nodes": 0,
+          "edges": 0
+        },
+        "equivalent": 10
+      },
+      "program": {
+        "reachable": true,
+        "nodes": [
+          {
+            "id": 0,
+            "width": 0,
+            "rows": [],
+            "global": [],
+            "local": [],
+            "tick": 0
+          },
+          {
+            "id": 1,
+            "width": 0,
+            "rows": [],
+            "global": [],
+            "local": [],
+            "tick": 0
+          },
+          {
+            "id": 2,
+            "width": 0,
+            "rows": [],
+            "global": [],
+            "local": [],
+            "tick": 0
+          },
+          {
+            "id": 3,
+            "width": 0,
+            "rows": [],
+            "global": [],
+            "local": [],
+            "tick": 0
+          }
+        ],
+        "edges": [],
+        "outputs": [
+          {
+            "node": 3,
+            "rows": [
+              0
+            ]
+          }
+        ],
+        "resources": {
+          "wire": 0,
+          "state": 0,
+          "ticks": 0,
+          "nodes": 0,
+          "edges": 0
+        },
+        "rankChecks": 8
+      }
+    },
+    {
+      "name": "nonzero diamond",
+      "g": {
+        "inputs": 2,
+        "nodes": [
+          {
+            "width": 1,
+            "local": [
+              1
+            ],
+            "period": 1,
+            "phase": 0
+          },
+          {
+            "width": 1,
+            "local": [
+              0
+            ],
+            "period": 1,
+            "phase": 0
+          },
+          {
+            "width": 1,
+            "local": [
+              0
+            ],
+            "period": 1,
+            "phase": 0
+          },
+          {
+            "width": 1,
+            "local": [
+              2
+            ],
+            "period": 1,
+            "phase": 0
+          }
+        ],
+        "edges": [
+          {
+            "from": 0,
+            "to": 1,
+            "rows": [
+              1
+            ]
+          },
+          {
+            "from": 0,
+            "to": 2,
+            "rows": [
+              1
+            ]
+          },
+          {
+            "from": 1,
+            "to": 3,
+            "rows": [
+              1
+            ]
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "rows": [
+              1
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "node": 3,
+            "rows": [
+              1
+            ]
+          }
+        ]
+      },
+      "local": {
+        "wire": 4,
+        "state": 4,
+        "ticks": 3,
+        "nodes": 4,
+        "edges": 4
+      },
+      "reachable": {
+        "wire": 4,
+        "state": 4,
+        "ticks": 3,
+        "nodes": 4,
+        "edges": 4
+      },
+      "output": [
+        [
+          2
+        ]
+      ],
+      "deletion": {
+        "mask": 0,
+        "resources": {
+          "wire": 0,
+          "state": 1,
+          "ticks": 1,
+          "nodes": 1,
+          "edges": 0
+        },
+        "greedyMask": 15,
+        "greedy": {
+          "wire": 4,
+          "state": 4,
+          "ticks": 3,
+          "nodes": 4,
+          "edges": 4
+        },
+        "equivalent": 10
+      },
+      "program": {
+        "reachable": true,
+        "nodes": [
+          {
+            "id": 0,
+            "width": 1,
+            "rows": [
+              1
+            ],
+            "global": [
+              1
+            ],
+            "local": [
+              1
+            ],
+            "tick": 1
+          },
+          {
+            "id": 1,
+            "width": 1,
+            "rows": [
+              1
+            ],
+            "global": [
+              1
+            ],
+            "local": [
+              0
+            ],
+            "tick": 2
+          },
+          {
+            "id": 2,
+            "width": 1,
+            "rows": [
+              1
+            ],
+            "global": [
+              1
+            ],
+            "local": [
+              0
+            ],
+            "tick": 2
+          },
+          {
+            "id": 3,
+            "width": 1,
+            "rows": [
+              1
+            ],
+            "global": [
+              2
+            ],
+            "local": [
+              2
+            ],
+            "tick": 3
+          }
+        ],
+        "edges": [
+          {
+            "from": 0,
+            "to": 1,
+            "need": [
+              1
+            ],
+            "rows": [
+              1
+            ],
+            "sig": [
+              1
+            ],
+            "decode": [
+              1
+            ],
+            "width": 1,
+            "encode": [
+              1
+            ]
+          },
+          {
+            "from": 0,
+            "to": 2,
+            "need": [
+              1
+            ],
+            "rows": [
+              1
+            ],
+            "sig": [
+              1
+            ],
+            "decode": [
+              1
+            ],
+            "width": 1,
+            "encode": [
+              1
+            ]
+          },
+          {
+            "from": 1,
+            "to": 3,
+            "need": [
+              1
+            ],
+            "rows": [
+              1
+            ],
+            "sig": [
+              1
+            ],
+            "decode": [
+              1
+            ],
+            "width": 1,
+            "encode": [
+              1
+            ]
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "need": [
+              1
+            ],
+            "rows": [
+              1
+            ],
+            "sig": [
+              1
+            ],
+            "decode": [
+              1
+            ],
+            "width": 1,
+            "encode": [
+              1
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "node": 3,
+            "rows": [
+              1
+            ]
+          }
+        ],
+        "resources": {
+          "wire": 4,
+          "state": 4,
+          "ticks": 3,
+          "nodes": 4,
+          "edges": 4
+        },
+        "rankChecks": 8
+      }
+    },
+    {
+      "name": "correlated coordinates",
+      "g": {
+        "inputs": 2,
+        "nodes": [
+          {
+            "width": 3,
+            "local": [
+              1,
+              1,
+              2
+            ],
+            "period": 1,
+            "phase": 0
+          },
+          {
+            "width": 2,
+            "local": [
+              0,
+              0
+            ],
+            "period": 1,
+            "phase": 0
+          }
+        ],
+        "edges": [
+          {
+            "from": 0,
+            "to": 1,
+            "rows": [
+              1,
+              2
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "node": 1,
+            "rows": [
+              1,
+              2
+            ]
+          }
+        ]
+      },
+      "local": {
+        "wire": 2,
+        "state": 4,
+        "ticks": 2,
+        "nodes": 2,
+        "edges": 1
+      },
+      "reachable": {
+        "wire": 1,
+        "state": 2,
+        "ticks": 2,
+        "nodes": 2,
+        "edges": 1
+      },
+      "output": [
+        [
+          1,
+          1
+        ]
+      ],
+      "deletion": {
+        "mask": 1,
+        "resources": {
+          "wire": 1,
+          "state": 2,
+          "ticks": 2,
+          "nodes": 2,
+          "edges": 1
+        },
+        "greedyMask": 1,
+        "greedy": {
+          "wire": 1,
+          "state": 2,
+          "ticks": 2,
+          "nodes": 2,
+          "edges": 1
+        },
+        "equivalent": 1
+      },
+      "program": {
+        "reachable": true,
+        "nodes": [
+          {
+            "id": 0,
+            "width": 1,
+            "rows": [
+              1
+            ],
+            "global": [
+              1
+            ],
+            "local": [
+              1
+            ],
+            "tick": 1
+          },
+          {
+            "id": 1,
+            "width": 1,
+            "rows": [
+              1
+            ],
+            "global": [
+              1
+            ],
+            "local": [
+              0
+            ],
+            "tick": 2
+          }
+        ],
+        "edges": [
+          {
+            "from": 0,
+            "to": 1,
+            "need": [
+              1
+            ],
+            "rows": [
+              1
+            ],
+            "sig": [
+              1
+            ],
+            "decode": [
+              1
+            ],
+            "width": 1,
+            "encode": [
+              1
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "node": 1,
+            "rows": [
+              1,
+              1
+            ]
+          }
+        ],
+        "resources": {
+          "wire": 1,
+          "state": 2,
+          "ticks": 2,
+          "nodes": 2,
+          "edges": 1
+        },
+        "rankChecks": 3
+      }
+    }
+  ],
+  "pebble": {
+    "graphs": 49,
+    "cases": 524,
+    "feasible": 166,
+    "oneShotFeasible": 150,
+    "onlyRecompute": 16,
+    "expanded": 9444,
+    "relaxRounds": 3992,
+    "recomputePlans": 16,
+    "monotoneChecks": 475,
+    "fullCostChecks": 49,
+    "examples": [
+      {
+        "name": "recompute bottleneck",
+        "s": {
+          "widths": [
+            2,
+            1,
+            3,
+            1,
+            1
+          ],
+          "preds": [
+            0,
+            1,
+            2,
+            4,
+            9
+          ],
+          "costs": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "goal": 16
+        },
+        "B": 4,
+        "cost": 6,
+        "oneShot": null,
+        "plan": [
+          {
+            "compute": 0
+          },
+          {
+            "compute": 1
+          },
+          {
+            "drop": 0
+          },
+          {
+            "compute": 2
+          },
+          {
+            "drop": 1
+          },
+          {
+            "compute": 3
+          },
+          {
+            "drop": 2
+          },
+          {
+            "compute": 0
+          },
+          {
+            "compute": 4
+          }
+        ],
+        "peak": 4,
+        "compute": 6,
+        "recompute": 1
+      },
+      {
+        "name": "recompute bottleneck",
+        "s": {
+          "widths": [
+            2,
+            1,
+            3,
+            1,
+            1
+          ],
+          "preds": [
+            0,
+            1,
+            2,
+            4,
+            9
+          ],
+          "costs": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "goal": 16
+        },
+        "B": 5,
+        "cost": 6,
+        "oneShot": null,
+        "plan": [
+          {
+            "compute": 0
+          },
+          {
+            "compute": 1
+          },
+          {
+            "drop": 0
+          },
+          {
+            "compute": 2
+          },
+          {
+            "drop": 1
+          },
+          {
+            "compute": 3
+          },
+          {
+            "drop": 2
+          },
+          {
+            "compute": 0
+          },
+          {
+            "compute": 4
+          }
+        ],
+        "peak": 4,
+        "compute": 6,
+        "recompute": 1
+      },
+      {
+        "name": "4-5",
+        "s": {
+          "widths": [
+            1,
+            2,
+            2,
+            1
+          ],
+          "preds": [
+            0,
+            1,
+            2,
+            5
+          ],
+          "costs": [
+            5,
+            3,
+            4,
+            3
+          ],
+          "goal": 8
+        },
+        "B": 4,
+        "cost": 20,
+        "oneShot": null,
+        "plan": [
+          {
+            "compute": 0
+          },
+          {
+            "compute": 1
+          },
+          {
+            "drop": 0
+          },
+          {
+            "compute": 2
+          },
+          {
+            "drop": 1
+          },
+          {
+            "compute": 0
+          },
+          {
+            "compute": 3
+          }
+        ],
+        "peak": 4,
+        "compute": 5,
+        "recompute": 1
+      },
+      {
+        "name": "5-11",
+        "s": {
+          "widths": [
+            1,
+            2,
+            2,
+            3,
+            1
+          ],
+          "preds": [
+            0,
+            1,
+            2,
+            6,
+            9
+          ],
+          "costs": [
+            4,
+            3,
+            2,
+            4,
+            5
+          ],
+          "goal": 16
+        },
+        "B": 7,
+        "cost": 22,
+        "oneShot": null,
+        "plan": [
+          {
+            "compute": 0
+          },
+          {
+            "compute": 1
+          },
+          {
+            "drop": 0
+          },
+          {
+            "compute": 2
+          },
+          {
+            "compute": 3
+          },
+          {
+            "drop": 2
+          },
+          {
+            "drop": 1
+          },
+          {
+            "compute": 0
+          },
+          {
+            "compute": 4
+          }
+        ],
+        "peak": 7,
+        "compute": 6,
+        "recompute": 1
+      },
+      {
+        "name": "6-1",
+        "s": {
+          "widths": [
+            1,
+            1,
+            2,
+            3,
+            2,
+            2
+          ],
+          "preds": [
+            0,
+            1,
+            2,
+            4,
+            12,
+            21
+          ],
+          "costs": [
+            2,
+            3,
+            4,
+            5,
+            4,
+            3
+          ],
+          "goal": 32
+        },
+        "B": 7,
+        "cost": 23,
+        "oneShot": null,
+        "plan": [
+          {
+            "compute": 0
+          },
+          {
+            "compute": 1
+          },
+          {
+            "drop": 0
+          },
+          {
+            "compute": 2
+          },
+          {
+            "drop": 1
+          },
+          {
+            "compute": 3
+          },
+          {
+            "compute": 4
+          },
+          {
+            "drop": 3
+          },
+          {
+            "compute": 0
+          },
+          {
+            "compute": 5
+          }
+        ],
+        "peak": 7,
+        "compute": 7,
+        "recompute": 1
+      }
+    ],
+    "curves": [
+      {
+        "name": "recompute bottleneck",
+        "s": {
+          "widths": [
+            2,
+            1,
+            3,
+            1,
+            1
+          ],
+          "preds": [
+            0,
+            1,
+            2,
+            4,
+            9
+          ],
+          "costs": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "goal": 16
+        },
+        "row": [
+          {
+            "B": 1,
+            "optimal": null,
+            "oneShot": null
+          },
+          {
+            "B": 2,
+            "optimal": null,
+            "oneShot": null
+          },
+          {
+            "B": 3,
+            "optimal": null,
+            "oneShot": null
+          },
+          {
+            "B": 4,
+            "optimal": 6,
+            "oneShot": null,
+            "plan": [
+              {
+                "compute": 0
+              },
+              {
+                "compute": 1
+              },
+              {
+                "drop": 0
+              },
+              {
+                "compute": 2
+              },
+              {
+                "drop": 1
+              },
+              {
+                "compute": 3
+              },
+              {
+                "drop": 2
+              },
+              {
+                "compute": 0
+              },
+              {
+                "compute": 4
+              }
+            ]
+          },
+          {
+            "B": 5,
+            "optimal": 6,
+            "oneShot": null
+          },
+          {
+            "B": 6,
+            "optimal": 5,
+            "oneShot": 5
+          },
+          {
+            "B": 7,
+            "optimal": 5,
+            "oneShot": 5
+          },
+          {
+            "B": 8,
+            "optimal": 5,
+            "oneShot": 5
+          }
+        ]
+      }
+    ]
+  }
+}
