@@ -1,0 +1,766 @@
+{
+  "confirmation_authorized": false,
+  "evalmath_commit": "814bc8f4bdac895f13c2811a204ba711503b8516",
+  "evidence_class": "trained_mini_inkling_topology_control",
+  "fsi_01": {
+    "cal96_locked_v42_runon_025x_vs_randA": {
+      "accuracy_intervals": {
+        "baseline": [
+          0.0,
+          0.059722900390625
+        ],
+        "candidate": [
+          0.00106048583984375,
+          0.10233688354492188
+        ],
+        "method": "outward_exact_Clopper_Pearson_iid_cases"
+      },
+      "alpha": 0.05,
+      "baseline_accuracy": 0.0,
+      "baseline_correct": 0,
+      "baseline_only": 0,
+      "candidate_accuracy": 0.02247191011235955,
+      "candidate_correct": 2,
+      "candidate_only": 2,
+      "case_effect_exact": "2/89",
+      "case_weighted_effect": 0.02247191011235955,
+      "cluster_bootstrap_interval": [
+        0.0,
+        0.06741573033707865
+      ],
+      "cluster_bootstrap_method": "approximate_equal_cluster_percentile_resampling",
+      "cluster_bootstrap_resamples": 4096,
+      "cluster_effect_exact": "2/89",
+      "cluster_macro_effect": 0.02247191011235955,
+      "clusters_independent": true,
+      "discordant": 2,
+      "evaluation_mode": "sampled",
+      "exchangeable_pair_labels": true,
+      "experiment_id": "INK-CODA-01-P2-LOCKED-V42-RUNON-025X-FSI",
+      "familywise_alpha": 0.008333333333333333,
+      "gate_reasons": [
+        "hypothesis_not_preregistered",
+        "readout_used_in_selection_or_unsealed",
+        "adjusted_test_not_significant",
+        "cluster_interval_crosses_effect_floor",
+        "nonasymptotic_effect_floor_bound_not_met"
+      ],
+      "hoeffding_one_sided_effect_bounds": [
+        -0.30552821810020947,
+        0.35047203832492857
+      ],
+      "hypothesis_preregistered": false,
+      "input_filenames": [
+        "fsi_cal96_locked_v42_runon_025x_cases.jsonl",
+        "fsi_cal96_locked_v42_runon_025x_reg.json"
+      ],
+      "min_independent_clusters": 20,
+      "minimum_effect": 0.05,
+      "n_cases": 89,
+      "n_clusters": 89,
+      "outcomes_sha256": "6ae1435f7a916c509e4e844203e69a32585b9dc47eaaddb2d5b5e7e8d5bc8a80",
+      "p_bonferroni": 1.0,
+      "p_exact_fraction": "1/2",
+      "p_unadjusted": 0.5,
+      "planned_comparisons": 6,
+      "registration_sha256": "0a3a5b3f707282c03cfb132367552779001816141b738015b34675a36d5d1d12",
+      "resample_seed": 20261117,
+      "schema_version": 1,
+      "scope_note": "Independent representative clusters and symmetric paired-label null are declared assumptions; clustered bootstrap has weak small-G coverage. Floors above zero require conservative Hoeffding lower bounds. Bonferroni covers the stated preplanned family only. Reuse requires an untouched sealed confirmation readout.",
+      "sealed_readout": false,
+      "target_population": "89 qualified disjoint calibration_mod10_96 roots (v42_coda_in_mix/runon_native_r16)",
+      "test": "exact_McNemar_independent_pairs",
+      "ties": 87,
+      "verdict": "inconclusive"
+    },
+    "cal96_v41_jacobian_075x_vs_randA": {
+      "accuracy_intervals": {
+        "baseline": [
+          4.57763671875e-05,
+          0.08267974853515625
+        ],
+        "candidate": [
+          0.8154487609863281,
+          0.9773635864257812
+        ],
+        "method": "outward_exact_Clopper_Pearson_iid_cases"
+      },
+      "alpha": 0.05,
+      "baseline_accuracy": 0.011235955056179775,
+      "baseline_correct": 1,
+      "baseline_only": 1,
+      "candidate_accuracy": 0.9213483146067416,
+      "candidate_correct": 82,
+      "candidate_only": 82,
+      "case_effect_exact": "81/89",
+      "case_weighted_effect": 0.9101123595505618,
+      "cluster_bootstrap_interval": [
+        0.8089887640449438,
+        0.9887640449438202
+      ],
+      "cluster_bootstrap_method": "approximate_equal_cluster_percentile_resampling",
+      "cluster_bootstrap_resamples": 4096,
+      "cluster_effect_exact": "81/89",
+      "cluster_macro_effect": 0.9101123595505618,
+      "clusters_independent": true,
+      "discordant": 83,
+      "evaluation_mode": "sampled",
+      "exchangeable_pair_labels": true,
+      "experiment_id": "INK-CODA-01-P2-V41-JACOBIAN-075X-FSI",
+      "familywise_alpha": 0.008333333333333333,
+      "gate_reasons": [
+        "hypothesis_not_preregistered",
+        "readout_used_in_selection_or_unsealed"
+      ],
+      "hoeffding_one_sided_effect_bounds": [
+        0.5821122313379927,
+        1.0
+      ],
+      "hypothesis_preregistered": false,
+      "input_filenames": [
+        "fsi_cal96_v41_jacobian_075x_cases.jsonl",
+        "fsi_cal96_v41_jacobian_075x_reg.json"
+      ],
+      "min_independent_clusters": 20,
+      "minimum_effect": 0.05,
+      "n_cases": 89,
+      "n_clusters": 89,
+      "outcomes_sha256": "86455c59dede747d4402e336502bb3e7a275e61f2b5839f5ec89e9fc3c7719e3",
+      "p_bonferroni": 1.0422475718168149e-22,
+      "p_exact_fraction": "21/1208925819614629174706176",
+      "p_unadjusted": 1.737079286361358e-23,
+      "planned_comparisons": 6,
+      "registration_sha256": "da3c89ecb8c5bc159405d91e9f32eb69b04056970af8f6a7baa2085e107ae42b",
+      "resample_seed": 20261117,
+      "schema_version": 1,
+      "scope_note": "Independent representative clusters and symmetric paired-label null are declared assumptions; clustered bootstrap has weak small-G coverage. Floors above zero require conservative Hoeffding lower bounds. Bonferroni covers the stated preplanned family only. Reuse requires an untouched sealed confirmation readout.",
+      "sealed_readout": false,
+      "target_population": "89 qualified disjoint calibration_mod10_96 roots (v41_act_in/jacobian_native_r16)",
+      "test": "exact_McNemar_independent_pairs",
+      "ties": 6,
+      "verdict": "suggestive"
+    },
+    "cal96_v41_runon_025x_vs_randA": {
+      "accuracy_intervals": {
+        "baseline": [
+          0.0,
+          0.059722900390625
+        ],
+        "candidate": [
+          0.0035858154296875,
+          0.12036895751953125
+        ],
+        "method": "outward_exact_Clopper_Pearson_iid_cases"
+      },
+      "alpha": 0.05,
+      "baseline_accuracy": 0.0,
+      "baseline_correct": 0,
+      "baseline_only": 0,
+      "candidate_accuracy": 0.033707865168539325,
+      "candidate_correct": 3,
+      "candidate_only": 3,
+      "case_effect_exact": "3/89",
+      "case_weighted_effect": 0.033707865168539325,
+      "cluster_bootstrap_interval": [
+        0.0,
+        0.0898876404494382
+      ],
+      "cluster_bootstrap_method": "approximate_equal_cluster_percentile_resampling",
+      "cluster_bootstrap_resamples": 4096,
+      "cluster_effect_exact": "3/89",
+      "cluster_macro_effect": 0.033707865168539325,
+      "clusters_independent": true,
+      "discordant": 3,
+      "evaluation_mode": "sampled",
+      "exchangeable_pair_labels": true,
+      "experiment_id": "INK-CODA-01-P2-V41-RUNON-025X-FSI",
+      "familywise_alpha": 0.008333333333333333,
+      "gate_reasons": [
+        "hypothesis_not_preregistered",
+        "readout_used_in_selection_or_unsealed",
+        "adjusted_test_not_significant",
+        "cluster_interval_crosses_effect_floor",
+        "nonasymptotic_effect_floor_bound_not_met"
+      ],
+      "hoeffding_one_sided_effect_bounds": [
+        -0.29429226304402967,
+        0.3617079933811084
+      ],
+      "hypothesis_preregistered": false,
+      "input_filenames": [
+        "fsi_cal96_v41_runon_025x_cases.jsonl",
+        "fsi_cal96_v41_runon_025x_reg.json"
+      ],
+      "min_independent_clusters": 20,
+      "minimum_effect": 0.05,
+      "n_cases": 89,
+      "n_clusters": 89,
+      "outcomes_sha256": "f5a529611637d0b0a3a2b09f8206bcaa7f5a8bde595ac73b2f41710eacc0ef2e",
+      "p_bonferroni": 1.0,
+      "p_exact_fraction": "1/4",
+      "p_unadjusted": 0.25,
+      "planned_comparisons": 6,
+      "registration_sha256": "75556027a3fa28868ba5171b3e137e3db05c890464b6632b9339ca7375fd513b",
+      "resample_seed": 20261117,
+      "schema_version": 1,
+      "scope_note": "Independent representative clusters and symmetric paired-label null are declared assumptions; clustered bootstrap has weak small-G coverage. Floors above zero require conservative Hoeffding lower bounds. Bonferroni covers the stated preplanned family only. Reuse requires an untouched sealed confirmation readout.",
+      "sealed_readout": false,
+      "target_population": "89 qualified disjoint calibration_mod10_96 roots (v41_act_in/runon_native_r16)",
+      "test": "exact_McNemar_independent_pairs",
+      "ties": 86,
+      "verdict": "inconclusive"
+    },
+    "cal96_v41_runon_factored_1x_vs_randA": {
+      "accuracy_intervals": {
+        "baseline": [
+          0.00106048583984375,
+          0.10233688354492188
+        ],
+        "candidate": [
+          0.6268539428710938,
+          0.8707504272460938
+        ],
+        "method": "outward_exact_Clopper_Pearson_iid_cases"
+      },
+      "alpha": 0.05,
+      "baseline_accuracy": 0.02247191011235955,
+      "baseline_correct": 2,
+      "baseline_only": 1,
+      "candidate_accuracy": 0.7640449438202247,
+      "candidate_correct": 68,
+      "candidate_only": 67,
+      "case_effect_exact": "66/89",
+      "case_weighted_effect": 0.7415730337078652,
+      "cluster_bootstrap_interval": [
+        0.5955056179775281,
+        0.8651685393258427
+      ],
+      "cluster_bootstrap_method": "approximate_equal_cluster_percentile_resampling",
+      "cluster_bootstrap_resamples": 4096,
+      "cluster_effect_exact": "66/89",
+      "cluster_macro_effect": 0.7415730337078652,
+      "clusters_independent": true,
+      "discordant": 68,
+      "evaluation_mode": "sampled",
+      "exchangeable_pair_labels": true,
+      "experiment_id": "INK-CODA-01-P2-V41-RUNON-FACTORED-1X-FSI",
+      "familywise_alpha": 0.008333333333333333,
+      "gate_reasons": [
+        "hypothesis_not_preregistered",
+        "readout_used_in_selection_or_unsealed"
+      ],
+      "hoeffding_one_sided_effect_bounds": [
+        0.4135729054952962,
+        1.0
+      ],
+      "hypothesis_preregistered": false,
+      "input_filenames": [
+        "fsi_cal96_v41_runon_factored_1x_cases.jsonl",
+        "fsi_cal96_v41_runon_factored_1x_reg.json"
+      ],
+      "min_independent_clusters": 20,
+      "minimum_effect": 0.05,
+      "n_cases": 89,
+      "n_clusters": 89,
+      "outcomes_sha256": "336c8a942b5b1fd1a13e1595d70233f5a02f57dcbda99c4edc98a192a6b9064f",
+      "p_bonferroni": 2.8053731213062427e-18,
+      "p_exact_fraction": "69/147573952589676412928",
+      "p_unadjusted": 4.675621868843738e-19,
+      "planned_comparisons": 6,
+      "registration_sha256": "f55b05224b7a3bb624d5f72b93cf31f41f87f501a638bb705576061a47cc6d79",
+      "resample_seed": 20261117,
+      "schema_version": 1,
+      "scope_note": "Independent representative clusters and symmetric paired-label null are declared assumptions; clustered bootstrap has weak small-G coverage. Floors above zero require conservative Hoeffding lower bounds. Bonferroni covers the stated preplanned family only. Reuse requires an untouched sealed confirmation readout.",
+      "sealed_readout": false,
+      "target_population": "89 qualified disjoint calibration_mod10_96 roots (v41_act_in/runon_factored_r16)",
+      "test": "exact_McNemar_independent_pairs",
+      "ties": 21,
+      "verdict": "suggestive"
+    },
+    "cal96_v42_bpd_nullspace_1x_vs_randA": {
+      "accuracy_intervals": {
+        "baseline": [
+          0.0,
+          0.059722900390625
+        ],
+        "candidate": [
+          0.0,
+          0.059722900390625
+        ],
+        "method": "outward_exact_Clopper_Pearson_iid_cases"
+      },
+      "alpha": 0.05,
+      "baseline_accuracy": 0.0,
+      "baseline_correct": 0,
+      "baseline_only": 0,
+      "candidate_accuracy": 0.0,
+      "candidate_correct": 0,
+      "candidate_only": 0,
+      "case_effect_exact": "0",
+      "case_weighted_effect": 0.0,
+      "cluster_bootstrap_interval": [
+        0.0,
+        0.0
+      ],
+      "cluster_bootstrap_method": "approximate_equal_cluster_percentile_resampling",
+      "cluster_bootstrap_resamples": 4096,
+      "cluster_effect_exact": "0",
+      "cluster_macro_effect": 0.0,
+      "clusters_independent": true,
+      "discordant": 0,
+      "evaluation_mode": "sampled",
+      "exchangeable_pair_labels": true,
+      "experiment_id": "INK-CODA-01-P2-V42-BPD-NULLSPACE-1X-FSI",
+      "familywise_alpha": 0.008333333333333333,
+      "gate_reasons": [
+        "hypothesis_not_preregistered",
+        "readout_used_in_selection_or_unsealed",
+        "adjusted_test_not_significant",
+        "cluster_interval_crosses_effect_floor",
+        "nonasymptotic_effect_floor_bound_not_met"
+      ],
+      "hoeffding_one_sided_effect_bounds": [
+        -0.328000128212569,
+        0.328000128212569
+      ],
+      "hypothesis_preregistered": false,
+      "input_filenames": [
+        "fsi_cal96_v42_bpd_nullspace_1x_cases.jsonl",
+        "fsi_cal96_v42_bpd_nullspace_1x_reg.json"
+      ],
+      "min_independent_clusters": 20,
+      "minimum_effect": 0.05,
+      "n_cases": 89,
+      "n_clusters": 89,
+      "outcomes_sha256": "c87359673301e9863733596cc91143972c450a3e583e20873a2f97da660c96b7",
+      "p_bonferroni": 1.0,
+      "p_exact_fraction": "1",
+      "p_unadjusted": 1.0,
+      "planned_comparisons": 6,
+      "registration_sha256": "5506991a9039889feabe9e573de0175636faf4caf81c4313f66f29d2b35afc8e",
+      "resample_seed": 20261117,
+      "schema_version": 1,
+      "scope_note": "Independent representative clusters and symmetric paired-label null are declared assumptions; clustered bootstrap has weak small-G coverage. Floors above zero require conservative Hoeffding lower bounds. Bonferroni covers the stated preplanned family only. Reuse requires an untouched sealed confirmation readout.",
+      "sealed_readout": false,
+      "target_population": "89 qualified disjoint calibration_mod10_96 roots (v42_coda_in_mix/bpd_jacobian_echo_nullspace_r16)",
+      "test": "exact_McNemar_independent_pairs",
+      "ties": 89,
+      "verdict": "inconclusive"
+    },
+    "cal96_v42_jacobian_1x_vs_randA": {
+      "accuracy_intervals": {
+        "baseline": [
+          0.0,
+          0.059722900390625
+        ],
+        "candidate": [
+          0.7168769836425781,
+          0.9286384582519531
+        ],
+        "method": "outward_exact_Clopper_Pearson_iid_cases"
+      },
+      "alpha": 0.05,
+      "baseline_accuracy": 0.0,
+      "baseline_correct": 0,
+      "baseline_only": 0,
+      "candidate_accuracy": 0.8426966292134831,
+      "candidate_correct": 75,
+      "candidate_only": 75,
+      "case_effect_exact": "75/89",
+      "case_weighted_effect": 0.8426966292134831,
+      "cluster_bootstrap_interval": [
+        0.7303370786516854,
+        0.9325842696629213
+      ],
+      "cluster_bootstrap_method": "approximate_equal_cluster_percentile_resampling",
+      "cluster_bootstrap_resamples": 4096,
+      "cluster_effect_exact": "75/89",
+      "cluster_macro_effect": 0.8426966292134831,
+      "clusters_independent": true,
+      "discordant": 75,
+      "evaluation_mode": "sampled",
+      "exchangeable_pair_labels": true,
+      "experiment_id": "INK-CODA-01-P2-V42-JACOBIAN-1X-FSI",
+      "familywise_alpha": 0.008333333333333333,
+      "gate_reasons": [
+        "hypothesis_not_preregistered",
+        "readout_used_in_selection_or_unsealed"
+      ],
+      "hoeffding_one_sided_effect_bounds": [
+        0.5146965010009141,
+        1.0
+      ],
+      "hypothesis_preregistered": false,
+      "input_filenames": [
+        "fsi_cal96_v42_jacobian_1x_cases.jsonl",
+        "fsi_cal96_v42_jacobian_1x_reg.json"
+      ],
+      "min_independent_clusters": 20,
+      "minimum_effect": 0.05,
+      "n_cases": 89,
+      "n_clusters": 89,
+      "outcomes_sha256": "cf833eb78d6c07c66d6cae7d292e6719f6a4fc592a856a06c28c7db5a7e84139",
+      "p_bonferroni": 3.1763735522036263e-22,
+      "p_exact_fraction": "1/18889465931478580854784",
+      "p_unadjusted": 5.293955920339377e-23,
+      "planned_comparisons": 6,
+      "registration_sha256": "d9280796a1e27c7e84607fe2fbcb740c3a767d5574b9e3d9deb20112d87f3263",
+      "resample_seed": 20261117,
+      "schema_version": 1,
+      "scope_note": "Independent representative clusters and symmetric paired-label null are declared assumptions; clustered bootstrap has weak small-G coverage. Floors above zero require conservative Hoeffding lower bounds. Bonferroni covers the stated preplanned family only. Reuse requires an untouched sealed confirmation readout.",
+      "sealed_readout": false,
+      "target_population": "89 qualified disjoint calibration_mod10_96 roots (v42_coda_in_mix/jacobian_native_r16)",
+      "test": "exact_McNemar_independent_pairs",
+      "ties": 14,
+      "verdict": "suggestive"
+    },
+    "echo_v42_bpd_nullspace_vs_v41_jacobian": {
+      "accuracy_intervals": {
+        "baseline": [
+          0.4856147766113281,
+          0.7510871887207031
+        ],
+        "candidate": [
+          0.9231414794921875,
+          0.9999580383300781
+        ],
+        "method": "outward_exact_Clopper_Pearson_iid_cases"
+      },
+      "alpha": 0.05,
+      "baseline_accuracy": 0.625,
+      "baseline_correct": 60,
+      "baseline_only": 0,
+      "candidate_accuracy": 0.9895833333333334,
+      "candidate_correct": 95,
+      "candidate_only": 35,
+      "case_effect_exact": "35/96",
+      "case_weighted_effect": 0.3645833333333333,
+      "cluster_bootstrap_interval": [
+        0.22916666666666666,
+        0.4993489583333333
+      ],
+      "cluster_bootstrap_method": "approximate_equal_cluster_percentile_resampling",
+      "cluster_bootstrap_resamples": 4096,
+      "cluster_effect_exact": "35/96",
+      "cluster_macro_effect": 0.3645833333333333,
+      "clusters_independent": true,
+      "discordant": 35,
+      "evaluation_mode": "sampled",
+      "exchangeable_pair_labels": true,
+      "experiment_id": "INK-CODA-01-P2-FSI-ECHO-NULL-VS-JAC",
+      "familywise_alpha": 0.008333333333333333,
+      "gate_reasons": [
+        "hypothesis_not_preregistered",
+        "readout_used_in_selection_or_unsealed",
+        "nonasymptotic_effect_floor_bound_not_met"
+      ],
+      "hoeffding_one_sided_effect_bounds": [
+        0.048767862990350797,
+        0.6803988036763158
+      ],
+      "hypothesis_preregistered": false,
+      "input_filenames": [
+        "fsi_echo_v42_bpd_nullspace_vs_v41_jacobian_cases.jsonl",
+        "fsi_echo_v42_bpd_nullspace_vs_v41_jacobian_reg.json"
+      ],
+      "min_independent_clusters": 20,
+      "minimum_effect": 0.05,
+      "n_cases": 96,
+      "n_clusters": 96,
+      "outcomes_sha256": "11e3fc11e4d6a8876b1b2e5b44708bcdb974c00922902de8619a3bd1493ce18d",
+      "p_bonferroni": 3.4924596548080444e-10,
+      "p_exact_fraction": "1/17179869184",
+      "p_unadjusted": 5.820766091346741e-11,
+      "planned_comparisons": 6,
+      "registration_sha256": "a7936bd86d0fa4be44300b5f95262770a3fbed26f207dad68321d90f6fccd68b",
+      "resample_seed": 20261117,
+      "schema_version": 1,
+      "scope_note": "Independent representative clusters and symmetric paired-label null are declared assumptions; clustered bootstrap has weak small-G coverage. Floors above zero require conservative Hoeffding lower bounds. Bonferroni covers the stated preplanned family only. Reuse requires an untouched sealed confirmation readout.",
+      "sealed_readout": false,
+      "target_population": "calibration_mod10_96 roots",
+      "test": "exact_McNemar_independent_pairs",
+      "ties": 61,
+      "verdict": "suggestive"
+    },
+    "xfer_v41_jacobian_vs_v42_bpd_nullspace": {
+      "accuracy_intervals": {
+        "baseline": [
+          0.0,
+          0.059722900390625
+        ],
+        "candidate": [
+          0.8154487609863281,
+          0.9773635864257812
+        ],
+        "method": "outward_exact_Clopper_Pearson_iid_cases"
+      },
+      "alpha": 0.05,
+      "baseline_accuracy": 0.0,
+      "baseline_correct": 0,
+      "baseline_only": 0,
+      "candidate_accuracy": 0.9213483146067416,
+      "candidate_correct": 82,
+      "candidate_only": 82,
+      "case_effect_exact": "82/89",
+      "case_weighted_effect": 0.9213483146067416,
+      "cluster_bootstrap_interval": [
+        0.8314606741573034,
+        0.9887640449438202
+      ],
+      "cluster_bootstrap_method": "approximate_equal_cluster_percentile_resampling",
+      "cluster_bootstrap_resamples": 4096,
+      "cluster_effect_exact": "82/89",
+      "cluster_macro_effect": 0.9213483146067416,
+      "clusters_independent": true,
+      "discordant": 82,
+      "evaluation_mode": "sampled",
+      "exchangeable_pair_labels": true,
+      "experiment_id": "INK-CODA-01-P2-FSI-XFER-JAC-VS-NULL",
+      "familywise_alpha": 0.008333333333333333,
+      "gate_reasons": [
+        "hypothesis_not_preregistered",
+        "readout_used_in_selection_or_unsealed"
+      ],
+      "hoeffding_one_sided_effect_bounds": [
+        0.5933481863941725,
+        1.0
+      ],
+      "hypothesis_preregistered": false,
+      "input_filenames": [
+        "fsi_xfer_v41_jacobian_vs_v42_bpd_nullspace_cases.jsonl",
+        "fsi_xfer_v41_jacobian_vs_v42_bpd_nullspace_reg.json"
+      ],
+      "min_independent_clusters": 20,
+      "minimum_effect": 0.05,
+      "n_cases": 89,
+      "n_clusters": 89,
+      "outcomes_sha256": "9b627be443f48803f9904eacadf9181745ff0a3d66c46d160ef07e97333f189b",
+      "p_bonferroni": 2.481541837659083e-24,
+      "p_exact_fraction": "1/2417851639229258349412352",
+      "p_unadjusted": 4.1359030627651384e-25,
+      "planned_comparisons": 6,
+      "registration_sha256": "0c7b85f6336491a540d746675da036a4f2f5ca595de2753409bda6981967d3ca",
+      "resample_seed": 20261117,
+      "schema_version": 1,
+      "scope_note": "Independent representative clusters and symmetric paired-label null are declared assumptions; clustered bootstrap has weak small-G coverage. Floors above zero require conservative Hoeffding lower bounds. Bonferroni covers the stated preplanned family only. Reuse requires an untouched sealed confirmation readout.",
+      "sealed_readout": false,
+      "target_population": "calibration_mod10_96 roots",
+      "test": "exact_McNemar_independent_pairs",
+      "ties": 7,
+      "verdict": "suggestive"
+    }
+  },
+  "preflights": {
+    "cal96_locked_v42_runon_025x": {
+      "report": {
+        "approx_resolvable_effect": 0.10498033264598758,
+        "approx_worlds_for_80pct_power": 27,
+        "compute_allocation_evidence_ref": null,
+        "compute_allocation_reason": "audit_split_and_root_provenance",
+        "compute_allocation_verdict": null,
+        "confirmation_authorized": false,
+        "experiment_id": "INK-CODA-01-P2-LOCKED-V42-RUNON-025X",
+        "independent_unit": "disjoint_synthetic_root",
+        "limits": "Normal-based power is planning only. A zero-effect zero-variance pilot cannot support extrapolating a hypothetical positive effect. Root and sham independence, symmetry, readout sealing, and the scientific effect floor require independent audits. Repeated outcomes within a root are never additional worlds.",
+        "mean_pilot_effect": 0.02247191011235955,
+        "mechanistic_variation_floor": 0.05,
+        "minimum_exact_sign_test_roots": 7,
+        "next_action": "Preserve the measured effect; test a stronger contrast or improve delivery before adding confirmation roots.",
+        "observed_worst_sham": 0.0,
+        "order_statistic_rank": 89,
+        "pilot_observation": "PILOT_EFFECT_BELOW_FLOOR",
+        "pilot_world_sigma": 0.1490521636791844,
+        "pilot_worlds": 89,
+        "planned_comparisons": 6,
+        "planned_confirmation_worlds": 89,
+        "reasons": [
+          "heldout_unsealed",
+          "pilot_effect_not_above_mechanistic_variation_floor"
+        ],
+        "schema": "EvalMath/mechinterp-power-report/v2",
+        "statistical_gate": "BLOCKED",
+        "target_effect": 0.15,
+        "upper_sham_quantile": 0.0,
+        "verdict": "PILOT_EFFECT_BELOW_FLOOR"
+      },
+      "returncode": 2
+    },
+    "cal96_v41_jacobian_075x": {
+      "report": {
+        "approx_resolvable_effect": 1.119790606191373,
+        "approx_worlds_for_80pct_power": null,
+        "compute_allocation_evidence_ref": null,
+        "compute_allocation_reason": "audit_split_and_root_provenance",
+        "compute_allocation_verdict": null,
+        "confirmation_authorized": false,
+        "experiment_id": "INK-CODA-01-P2-V41-JACOBIAN-075X",
+        "independent_unit": "disjoint_synthetic_root",
+        "limits": "Normal-based power is planning only. A zero-effect zero-variance pilot cannot support extrapolating a hypothetical positive effect. Root and sham independence, symmetry, readout sealing, and the scientific effect floor require independent audits. Repeated outcomes within a root are never additional worlds.",
+        "mean_pilot_effect": 0.9101123595505618,
+        "mechanistic_variation_floor": 1.0,
+        "minimum_exact_sign_test_roots": 7,
+        "next_action": "Choose a scientifically justified resolvable contrast or improve the measurement instrument.",
+        "observed_worst_sham": 1.0,
+        "order_statistic_rank": 89,
+        "pilot_observation": "PILOT_EFFECT_BELOW_FLOOR",
+        "pilot_world_sigma": 0.3247533832912938,
+        "pilot_worlds": 89,
+        "planned_comparisons": 6,
+        "planned_confirmation_worlds": 89,
+        "reasons": [
+          "heldout_unsealed",
+          "target_below_mechanistic_variation_floor",
+          "pilot_effect_not_above_mechanistic_variation_floor",
+          "confirmation_underpowered"
+        ],
+        "schema": "EvalMath/mechinterp-power-report/v2",
+        "statistical_gate": "BLOCKED",
+        "target_effect": 0.15,
+        "upper_sham_quantile": 1.0,
+        "verdict": "TARGET_BELOW_EFFECT_FLOOR"
+      },
+      "returncode": 2
+    },
+    "cal96_v41_runon_025x": {
+      "report": {
+        "approx_resolvable_effect": 0.11694876838199857,
+        "approx_worlds_for_80pct_power": 40,
+        "compute_allocation_evidence_ref": null,
+        "compute_allocation_reason": "audit_split_and_root_provenance",
+        "compute_allocation_verdict": null,
+        "confirmation_authorized": false,
+        "experiment_id": "INK-CODA-01-P2-V41-RUNON-025X",
+        "independent_unit": "disjoint_synthetic_root",
+        "limits": "Normal-based power is planning only. A zero-effect zero-variance pilot cannot support extrapolating a hypothetical positive effect. Root and sham independence, symmetry, readout sealing, and the scientific effect floor require independent audits. Repeated outcomes within a root are never additional worlds.",
+        "mean_pilot_effect": 0.033707865168539325,
+        "mechanistic_variation_floor": 0.05,
+        "minimum_exact_sign_test_roots": 7,
+        "next_action": "Preserve the measured effect; test a stronger contrast or improve delivery before adding confirmation roots.",
+        "observed_worst_sham": 0.0,
+        "order_statistic_rank": 89,
+        "pilot_observation": "PILOT_EFFECT_BELOW_FLOOR",
+        "pilot_world_sigma": 0.18149869785703643,
+        "pilot_worlds": 89,
+        "planned_comparisons": 6,
+        "planned_confirmation_worlds": 89,
+        "reasons": [
+          "heldout_unsealed",
+          "pilot_effect_not_above_mechanistic_variation_floor"
+        ],
+        "schema": "EvalMath/mechinterp-power-report/v2",
+        "statistical_gate": "BLOCKED",
+        "target_effect": 0.15,
+        "upper_sham_quantile": 0.0,
+        "verdict": "PILOT_EFFECT_BELOW_FLOOR"
+      },
+      "returncode": 2
+    },
+    "cal96_v41_runon_factored_1x": {
+      "report": {
+        "approx_resolvable_effect": 1.1716507332376236,
+        "approx_worlds_for_80pct_power": null,
+        "compute_allocation_evidence_ref": null,
+        "compute_allocation_reason": "audit_split_and_root_provenance",
+        "compute_allocation_verdict": null,
+        "confirmation_authorized": false,
+        "experiment_id": "INK-CODA-01-P2-V41-RUNON-FACTORED-1X",
+        "independent_unit": "disjoint_synthetic_root",
+        "limits": "Normal-based power is planning only. A zero-effect zero-variance pilot cannot support extrapolating a hypothetical positive effect. Root and sham independence, symmetry, readout sealing, and the scientific effect floor require independent audits. Repeated outcomes within a root are never additional worlds.",
+        "mean_pilot_effect": 0.7415730337078652,
+        "mechanistic_variation_floor": 1.0,
+        "minimum_exact_sign_test_roots": 7,
+        "next_action": "Choose a scientifically justified resolvable contrast or improve the measurement instrument.",
+        "observed_worst_sham": 1.0,
+        "order_statistic_rank": 89,
+        "pilot_observation": "PILOT_EFFECT_BELOW_FLOOR",
+        "pilot_world_sigma": 0.4653466422425049,
+        "pilot_worlds": 89,
+        "planned_comparisons": 6,
+        "planned_confirmation_worlds": 89,
+        "reasons": [
+          "heldout_unsealed",
+          "target_below_mechanistic_variation_floor",
+          "pilot_effect_not_above_mechanistic_variation_floor",
+          "confirmation_underpowered"
+        ],
+        "schema": "EvalMath/mechinterp-power-report/v2",
+        "statistical_gate": "BLOCKED",
+        "target_effect": 0.15,
+        "upper_sham_quantile": 1.0,
+        "verdict": "TARGET_BELOW_EFFECT_FLOOR"
+      },
+      "returncode": 2
+    },
+    "cal96_v42_bpd_nullspace_1x": {
+      "report": {
+        "approx_resolvable_effect": null,
+        "approx_worlds_for_80pct_power": null,
+        "compute_allocation_evidence_ref": null,
+        "compute_allocation_reason": "audit_split_and_root_provenance",
+        "compute_allocation_verdict": null,
+        "confirmation_authorized": false,
+        "experiment_id": "INK-CODA-01-P2-V42-BPD-NULLSPACE-1X",
+        "independent_unit": "disjoint_synthetic_root",
+        "limits": "Normal-based power is planning only. A zero-effect zero-variance pilot cannot support extrapolating a hypothetical positive effect. Root and sham independence, symmetry, readout sealing, and the scientific effect floor require independent audits. Repeated outcomes within a root are never additional worlds.",
+        "mean_pilot_effect": 0.0,
+        "mechanistic_variation_floor": 0.05,
+        "minimum_exact_sign_test_roots": 7,
+        "next_action": "Preserve the directional pilot; stop scaling this contrast unless a new mechanism or instrument motivates a new test.",
+        "observed_worst_sham": 0.0,
+        "order_statistic_rank": 89,
+        "pilot_observation": "NO_POSITIVE_PILOT_SIGNAL",
+        "pilot_world_sigma": 0.0,
+        "pilot_worlds": 89,
+        "planned_comparisons": 6,
+        "planned_confirmation_worlds": 89,
+        "reasons": [
+          "heldout_unsealed",
+          "pilot_effect_not_above_mechanistic_variation_floor",
+          "zero_variance_pilot_power_uninformative",
+          "confirmation_underpowered"
+        ],
+        "schema": "EvalMath/mechinterp-power-report/v2",
+        "statistical_gate": "BLOCKED",
+        "target_effect": 0.15,
+        "upper_sham_quantile": 0.0,
+        "verdict": "NO_POSITIVE_PILOT_SIGNAL"
+      },
+      "returncode": 2
+    },
+    "cal96_v42_jacobian_1x": {
+      "report": {
+        "approx_resolvable_effect": 0.18506020000369483,
+        "approx_worlds_for_80pct_power": 163,
+        "compute_allocation_evidence_ref": null,
+        "compute_allocation_reason": "audit_split_and_root_provenance",
+        "compute_allocation_verdict": null,
+        "confirmation_authorized": false,
+        "experiment_id": "INK-CODA-01-P2-V42-JACOBIAN-1X",
+        "independent_unit": "disjoint_synthetic_root",
+        "limits": "Normal-based power is planning only. A zero-effect zero-variance pilot cannot support extrapolating a hypothetical positive effect. Root and sham independence, symmetry, readout sealing, and the scientific effect floor require independent audits. Repeated outcomes within a root are never additional worlds.",
+        "mean_pilot_effect": 0.8426966292134831,
+        "mechanistic_variation_floor": 0.05,
+        "minimum_exact_sign_test_roots": 7,
+        "next_action": "Plan enough independent confirmation roots to resolve the declared effect; freeze before readout.",
+        "observed_worst_sham": 0.0,
+        "order_statistic_rank": 89,
+        "pilot_observation": "PILOT_SIGNAL_ABOVE_FLOOR",
+        "pilot_world_sigma": 0.36614938594707186,
+        "pilot_worlds": 89,
+        "planned_comparisons": 6,
+        "planned_confirmation_worlds": 89,
+        "reasons": [
+          "heldout_unsealed",
+          "confirmation_underpowered"
+        ],
+        "schema": "EvalMath/mechinterp-power-report/v2",
+        "statistical_gate": "BLOCKED",
+        "target_effect": 0.15,
+        "upper_sham_quantile": 0.0,
+        "verdict": "ADD_FRESH_ROOTS"
+      },
+      "returncode": 2
+    }
+  },
+  "schema_version": 2
+}

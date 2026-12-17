@@ -1,0 +1,68 @@
+{
+  "clears_evalmath_59_root_sham_threshold": true,
+  "confirmation_authorized": false,
+  "echo_unrelated_metrics": {
+    "exact_greedy_cases": 96,
+    "exact_greedy_rate": 1.0,
+    "n_ok": 96,
+    "n_roots": 96
+  },
+  "elapsed_seconds": 96.67,
+  "endpoint": "https://tinker.thinkingmachines.dev/services/tinker-prod/oai/api/v1",
+  "evidence_class": "live_native_inkling_behavioral_tinker_free",
+  "model": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
+  "paid_spend_usd": 0.0,
+  "public_sha256": "dfbfb645436b9b320687be5487677c7bf99dd7b2eb16652d52dda1584dd4e6ba",
+  "schema_version": 2,
+  "scope": "96-root disjoint dev_2step_96 + aligned echo_start on hosted Inkling-2-Mini ($0.00)",
+  "seed": 9121302,
+  "split": "dev",
+  "task_metrics": {
+    "both_clean_and_donor_rate": 0.6458333333333334,
+    "both_clean_and_donor_roots": 62,
+    "exact_greedy_cases": 151,
+    "exact_greedy_rate": 0.7864583333333334,
+    "families": {
+      "mod10_2step": {
+        "both_clean_and_donor_rate": 0.6458333333333334,
+        "both_clean_and_donor_roots": 62,
+        "exact_greedy_cases": 151,
+        "exact_greedy_rate": 0.7864583333333334,
+        "forced_digit_cases": 149,
+        "forced_digit_rate": 0.7760416666666666,
+        "mean_digit_entropy_nats": 0.9207840685551214,
+        "mean_digit_mass": 0.97595762230678,
+        "mean_target_logp": -0.7265478152160844,
+        "n_cases": 192,
+        "n_roots": 96
+      }
+    },
+    "n_cases": 192,
+    "n_failed": 0,
+    "n_ok": 192,
+    "n_roots": 96,
+    "root_both_eligible": {
+      "descriptive_bootstrap_95": [
+        0.5416666666666666,
+        0.7395833333333334
+      ],
+      "mean": 0.6458333333333334,
+      "n_roots": 96,
+      "negative": 0,
+      "positive": 62,
+      "zero": 34
+    },
+    "root_mean_accuracy": {
+      "descriptive_bootstrap_95": [
+        0.71875,
+        0.84375
+      ],
+      "mean": 0.7864583333333334,
+      "n_roots": 96,
+      "negative": 0,
+      "positive": 89,
+      "zero": 7
+    }
+  },
+  "triple_qualified_clean_donor_and_echo_roots": 62
+}

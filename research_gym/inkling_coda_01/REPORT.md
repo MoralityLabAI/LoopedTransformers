@@ -7,7 +7,7 @@
   - `EvalMath` power & FSI-01: `814bc8f4bdac895f13c2811a204ba711503b8516`
   - Official NDIF starter: `c595881e163230ac91a2503c9505d8c32b72a154`
   - HuggingFace `thinkingmachines/Inkling-2-Mini` config/tokenizer revision: `5703cc202c340ac1bfcaa761345d5fd4cfc1d21c`
-- **API Spend**: `$0.00` (free hosted `thinkingmachines/Inkling-2-Mini:peft:65536:free` via Thinking Machines Tinker + local RTX 3050 Laptop 4 GiB)
+- **API Spend**: `$0.00` (`1,376/1,376` live calls OK across Phase 1 + Phase 2 on free hosted `thinkingmachines/Inkling-2-Mini:peft:65536:free` via Thinking Machines Tinker + local RTX 3050 Laptop 4 GiB)
 - **Confirmation Gate**: `confirmation_authorized = false` across all artifacts (development-only; no sealed confirmation cohort opened)
 
 ---
@@ -218,7 +218,59 @@ Within-coda layers (`v42..v47`, layers 18..23) preserve `100.0%` (`33/33` on `de
 
 ## 8. Reproducibility, Runtime, and Verification
 
-- **Unit & contract tests**: `test_gym.py` (`7/7`) + `test_inkling_coda_suite.py` (`3/3` with PyTorch; `1/1` pure-stdlib in Python 3.11/3.12 CI with torch tests cleanly skipped) pass with zero errors.
-- **Original 8 preparation files**: Unmodified (`SHA256SUMS` lines 1–8 identical to base commit `0de5d99`); all new scripts, `REPORT.md`, and sanitized `results/` receipts are appended to `SHA256SUMS` with LF line endings enforced via `.gitattributes`.
-- **Runtimes**: Retrospective audit `<5s`; 800 live Tinker evaluations `~345s` (`$0.00`); `mini_inkling` training + polish `804s` (RTX 3050 CUDA); 12-arm readout tournament `264s`; each 64-root 7-arm physical panel `~9.5s`; coda localization `~118s`.
-- **Next action**: If BPD later runs local/cloud weight-hook experiments on pretrained `Inkling-2-Mini`, apply the fixed `chat0` `2-step mod10` gym, natural-fraction SWL01 dose calibration, and native-continuation-aligned factored subspace steering on `>= 80` fresh development roots before requesting separate confirmation authorization.
+- **Unit & contract tests**: `test_gym.py` (`7/7`) + `test_inkling_coda_suite.py` (`6/6` with PyTorch; `3/3` pure-stdlib in Python 3.11/3.12 CI with torch tests cleanly skipped) pass with zero errors.
+- **Original 8 preparation files**: Unmodified (`SHA256SUMS` lines 1–8 identical to base commit `0de5d99`); all Phase 1 & Phase 2 scripts, `REPORT.md`, and sanitized `results/` receipts are sealed in `SHA256SUMS` with LF line endings enforced via `.gitattributes`.
+- **Runtimes**: Retrospective audit `<5s`; 800 Phase 1 live Tinker evaluations `~345s` + 576 Phase 2 live Tinker evaluations `~190s` (`$0.00` total); `mini_inkling` training + polish `804s` (RTX 3050 CUDA); 12-arm readout tournament `264s`; Phase 2 Jacobian/Run-On fitting `262s` (`V41`/`V42`) + `192s` (`V17`/`V29`); each 96-root 7-arm physical + echo panel `~31s`.
+- **Next action**: Any future weight-hook campaign on pretrained `Inkling-2-Mini` (or local looped controls) should bypass the coda-entry shared digit-output conservation bound by using **context/query-gated steering** or **earlier-pass (`V17`/`V29`) factored interventions**, paired with the fixed `collect_readouts_v2.py` (`chat0`) `2-step mod10` gym budgeted at `>= 128` roots (or `>= 192` roots for 1-outlier-tolerant 95/95 nonparametric sham calibration) before requesting separate confirmation authorization.
+
+---
+
+## 9. Phase 2: Production `2-Step mod10` `chat0` Gym, Tokenizer Fix, & Native-Continuation Factored Steering
+
+Following Phase 1 (`4ce8d8aa`), Phase 2 executed all three concrete follow-on deliverables on the same development branch (`confirmation_authorized = false`, `$0.00` API spend, zero NDIF): (1) building the production `2-step mod10` `chat0` + unrelated `echo_start` gym (`gym_2step_mod10.py`) and fixing `collect_readouts.py`'s contextual digit tokenizer bug (`collect_readouts_v2.py`), validated live across 192 fresh disjoint roots (`576` calls) on hosted `Inkling-2-Mini`; (2) replacing intermediate-supervised coda rotation with native-continuation analytic Jacobian, Run-On, and BPD echo-nullspace factored steering across `v41_act_in`, `v42_coda_in_mix` (`mlp_in`), `V17`, and `V29` (`native_steering.py`); and (3) expanding the development calibration split to `96` disjoint roots (`calibration_mod10_96`, `n_qual = 89 >= 59`) to clear EvalMath's calibrated 95/95 nonparametric sham threshold.
+
+### 9.1 Tokenizer v2 Verification & Live `$0.00` Hosted `Inkling-2-Mini` `2-Step mod10` Sizing Law (`Lane 2`)
+
+- **Pinned tokenizer verification (`results/phase2/tokenizer_v2_verification.json`)**: Against HF `thinkingmachines/Inkling-2-Mini` (`5703cc202c340ac1bfcaa761345d5fd4cfc1d21c`), `collect_readouts_v2.py` reproduced the exact original `collect_readouts.py` bug (`prompt + " 0"` adds `2` tokens `[220, 15]`) and verified that both `chat0` (`prefix_len = 90`) and `raw_spaced` (`prefix_len = 76`) yield identical single-token contextual digits `[15..24]`.
+- **Disjoint 2-step `mod10` gym (`gym_2step_mod10.py`)**: Uses positive non-multiple-of-10 addends `k1, k2 in {1..29} \ {10, 20}` (`729` unique positive bijective structures, avoiding both the 81-root ceiling of `{1..9}^2` and negative-modulo ambiguity). Three disjoint 96-root splits (`fit_2step_96` seed `9121301`, `dev_2step_96` seed `9121302`, `cal_2step_96` seed `9121303`; `0` pairwise root/prompt overlaps in `results/split_overlap_audit.json`) leave `441` unused structures for future sealed cohorts.
+- **Live hosted `Inkling-2-Mini` (`576/576` OK, `0` failed, `$0.00`, `results/phase2/tinker_p2_pooled_summary.json`)**:
+
+| Live `Inkling-2-Mini` Split (`chat0`) | Roots / Live Calls | `2-step` Exact | Joint Clean+Donor Eligible | Unrelated `echo_start` | Triple Qualified (`>= 59`?) |
+|---|---:|---:|---:|---:|---|
+| `dev_2step_96` (`seed=9121302`) | `96 / 288` | `78.6%` (`151/192`) | **`64.6%` (`62/96`)** | **`100.0%` (`96/96`)** | **`62/96` (`True`)** |
+| `cal_2step_96` (`seed=9121303`) | `96 / 288` | `71.9%` (`138/192`) | `57.3%` (`55/96`) | **`100.0%` (`96/96`)** | `55/96` (`False`) |
+| **Pooled (`dev` + `cal`)** | **`192 / 576`** | **`75.3%` (`289/384`)** | **`60.9%` (`117/192`)** | **`100.0%` (`192/192`)** | `117/192` |
+
+- **Addend-magnitude effect & empirical sizing law**: Pooled across 192 roots, symmetric addend widths outperform mixed widths (`both_2digit`: `82.3%` exact / `72.0%` joint, `n=82`; `both_1digit`: `76.2%` / `66.7%`, `n=21`; `one_2digit`: `68.5%` / `49.4%`, `n=89`). At `p_joint = 0.6094`, a 96-root split has only `50.3%` probability of reaching `>= 59` qualified roots (explaining `62/96` vs `55/96`). Budgeting **`>= 128` roots** gives `P(Bin(128, 0.6094) >= 59) = 99.98%`, while clearing `n >= 93` qualified roots (needed for a 1-outlier-tolerant 95/95 nonparametric sham bound; §9.3) requires **`>= 192` roots** (`P(Bin(192, 0.6094) >= 93) = 99.98%`).
+
+### 9.2 Monotonic Pass-Depth Subspace Convergence & Coda-Entry Conservation Law (`Lane 3`)
+
+On `mini_inkling`, computing exact analytic `10 x 128` digit-logit Jacobians (`J_fin` for `QUERY_FINAL`, `J_echo` for `QUERY_ECHO_START`) on the 32 disjoint `fit` `mod10` roots across all three core loop passes and coda entry (`results/phase2/jacobian_geometry.json`, `results/phase2/early_visit_separability.json`) reveals a **monotonic pass-depth subspace collapse** into a shared 11D digit-output channel:
+
+| Site (Loop Depth) | Median `\|\|Δ\|\|_2` | `k_echo95` | Median `∠(J_fin, J_echo)` | `fit` Δ Energy in `J_fin` (`r=16`) | `fit` Δ Energy in `ker(J_echo)` | `dev` 1× `jacobian_r16` Xfer / Echo | `dev` 1× `bpd_nullspace_r16` Xfer / Echo |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `v17_act_in` (Pass 1) | `6.08` | `9` | **`20.65°`** | `86.2%` | **`39.9%`** (`32.9%` in `r=16`) | `40.6%` / `40.6%` | **`15.6%`** / `84.4%` |
+| `v29_act_in` (Pass 2) | `11.77` | `10` | **`14.17°`** | `91.6%` | **`18.8%`** (`13.5%` in `r=16`) | `93.8%` / `21.9%` | **`9.4%`** / `87.5%` |
+| `v41_act_in` (Pass 3) | `14.03` | `11` | **`9.22°`** | `95.8%` | **`5.5%`** (`3.0%` in `r=16`) | `96.9%` / `31.2%` | **`0.0%`** / `93.8%` |
+| `v42_coda_in_mix` (`mlp_in`) | `10.67` | `11` | **`9.10°`** | `95.6%` | **`5.8%`** (`3.1%` in `r=16`) | `90.6%` / `56.2%` | **`0.0%`** / `100.0%` |
+
+- **Mechanistic conservation law**: From Pass 1 (`V17`) to Coda Entry (`V41`/`V42`), median `∠(J_fin, J_echo)` narrows monotonically from `20.65°` to `9.10°` while donor-recipient displacement energy orthogonal to `J_echo` shrinks **7.3×** (`39.9% -> 5.5%`). Exact `90.0°` BPD echo-nullspace projection (`U_bpd_quotient_r`, verified `min_angle = 90.0°`, `overlap = 0.0`) still transfers `15.6%` at `V17` (while preserving `84.4%` echo), drops to `9.4%` at `V29`, and hits **`0.0%`** at `V41`/`V42`. By coda entry, the final-digit and echo-digit readouts share the same 11D output subspace, imposing an architectural trade-off on **any input-independent additive vector**: removing `span(J_echo)` guarantees echo preservation (`99.0%`) at the cost of `100%` transfer loss, while retaining `span(J_fin)` matches full-128D transfer (`92.1%`) in 16 dimensions (`8×` compression) with inevitable echo interference. Decoupling transfer from unrelated-task interference therefore requires either **context/query-gated steering** or **earlier-pass (`V17`/`V29`) factored interventions**.
+
+### 9.3 96-Root Disjoint Calibration (`n_qual = 89 >= 59`), `gym.py score`, EvalMath, & FSI-01 (`Lane 3`)
+
+All six 96-root `calibration_mod10_96` (`seed=9121207`, `0` overlap with all `4,384` prior roots) panels executed with `0` failed deliveries, `0.0` prewrite drift, `0.0` clean-sham gap, `100%` BF16 dose compliance within `<1%`, and `n_qual = 89/96` (`n_triple = 89/96`, clearing EvalMath's `>= 59` threshold with `order_statistic_rank = 89`; `results/phase2/cal96_panels_summary.json`, `results/phase2/evalmath_p2_summary.json`):
+
+| `cal96` Panel (`site`, `method`, dose) | Cand Xfer (`n=89`) | `rand_a` / `rand_b` | Echo Acc (`n=96`) | Joint (`n=89`) | Raw Comparator Xfer / Echo | FSI-01 `p_bonf` (Hoeff. Lo) | EvalMath `--strict` (`rank=89`, `sham_q95`) |
+|---|---:|---:|---:|---:|---:|---|---|
+| `v42` `runon_native_r16` `0.25×` (`2.67`) *(locked `<=5pp` gate)* | `2.2%` (`2/89`) | `0 / 0` | `100.0%` (`96/96`) | `2.2%` | `4.5%` / `100.0%` | `1.000` (`-30.6 pp`, `inconclusive`) | `PILOT_EFFECT_BELOW_FLOOR` (`q95=0.0`, `floor=0.05`) |
+| `v41` `runon_native_r16` `0.25×` (`3.51`) | `3.4%` (`3/89`) | `0 / 0` | `97.9%` (`94/96`) | `3.4%` | `10.1%` / `97.9%` | `1.000` (`-29.4 pp`, `inconclusive`) | `PILOT_EFFECT_BELOW_FLOOR` (`q95=0.0`, `floor=0.05`) |
+| **`v41` `jacobian_native_r16` `0.75×` (`10.52`)** | **`92.1%` (`82/89`)** | `1 / 0` | `62.5%` (`60/96`) | **`56.2%`** | `92.1%` / `62.5%` | **`1.04e-22` (`+58.2 pp`, `suggestive`)** | `TARGET_BELOW_EFFECT_FLOOR` (`q95=1.0`, `1/89` sham flip!) |
+| **`v42` `jacobian_native_r16` `1.00×` (`10.67`)** | **`84.3%` (`75/89`)** | **`0 / 0`** | `64.6%` (`62/96`) | `52.8%` | `84.3%` / `64.6%` | **`3.18e-22` (`+51.5 pp`, `suggestive`)** | **`ADD_FRESH_ROOTS` (`q95=0.0`, `floor=0.05`, `BLOCKED`: unsealed)** |
+| `v41` `runon_factored_r16` `1.00×` (`14.03`) | `76.4%` (`68/89`) | `2 / 0` | `55.2%` (`53/96`) | `42.7%` | `95.5%` / `52.1%` | **`2.81e-18` (`+41.4 pp`, `suggestive`)** | `TARGET_BELOW_EFFECT_FLOOR` (`q95=1.0`, `2/89` sham flips!) |
+| `v42` `bpd_echo_nullspace_r16` `1.00×` (`10.67`) | **`0.0%` (`0/89`)** | `0 / 0` | **`99.0%` (`95/96`)** | `0.0%` | `84.3%` / `64.6%` | `1.000` (`-32.8 pp`, `inconclusive`) | `NO_POSITIVE_PILOT_SIGNAL` (`q95=0.0`, `floor=0.05`) |
+
+Key Phase 2 statistical & methodological findings:
+1. **`8×`-compressed native Jacobian steering matches full-128D transfer (`+86.9 pp` over Phase 1's coda translator)**: On `gym.py score`-verified `physical_cal96_v41_jacobian_075x.jsonl`, 16D `jacobian_native_r16` hits `92.1%` (`82/89`) transfer (`native_cand_vs_rA = +91.01 pp`, `native_Δ = +5.814 nats`), tying full-128D `raw_donor_comparator` (`92.1%` / `62.5%` echo / `56.2%` joint) while outperforming Phase 1's intermediate-supervised `coda_compatible_translator` (`5.2%`) by `+86.9 pp`.
+2. **Head-to-head FSI-01 verification of the coda-entry conservation law**: Across the same 96 roots, `v41_jacobian_075x` beats `v42_bpd_nullspace_1x` by **`+92.13 pp`** on transfer (`82/89` vs `0/89`, `p_bonf = 2.48e-24`, Hoeffding lower `+59.33 pp`), while `v42_bpd_nullspace_1x` beats `v41_jacobian_075x` by **`+36.46 pp`** on unrelated echo preservation (`95/96` vs `60/96`, `p_bonf = 3.49e-10`, Hoeffding lower `+4.88 pp`).
+3. **Honest negative on strict `<= 5 pp` low-dose lock**: Requiring `<= 5 pp` echo drop on `dev` forced the selector down to `0.25×` dose (`v42_coda_in_mix / runon_native_r16`, `dose = 2.67`), which preserved `100.0%` echo on `cal96` but yielded only `2.2%` (`2/89`) transfer (FSI-01 `inconclusive`, EvalMath `PILOT_EFFECT_BELOW_FLOOR`) — confirming there is no low-dose free lunch at coda entry.
+4. **EvalMath 95/95 binary sham-outlier cliff (`v41` vs `v42` `mlp_in`)**: At `n = 89` qualified roots, the nonparametric 95/95 order statistic is `k = 89` (the sample maximum!). Consequently, **just 1 out of 89** roots having `|random_b - random_a| = 1` on `cal96_v41_jacobian_075x` (and `2/89` on `cal96_v41_runon_factored_1x`) drove `upper_sham_quantile = 1.0`, triggering `TARGET_BELOW_EFFECT_FLOOR`. By contrast, `v42_coda_in_mix` (`mlp_in`) had **0/89** binary sham flips (`upper_sham_quantile = 0.0`, `floor = 0.050`, clearing the sham gate cleanly with `PILOT_SIGNAL_ABOVE_FLOOR`). For binary root metrics, tolerating even a single sham flip (`k = n - 1`) under 95/95 nonparametric calibration requires **`n >= 93` qualified roots** (since `1 - (0.95^n + n * 0.05 * 0.95^(n-1)) >= 0.95` first holds at `n = 93`).

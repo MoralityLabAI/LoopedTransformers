@@ -1,6 +1,9 @@
 {
   "disjoint_verified": true,
   "overlaps": {
+    "all_2step_96_pairwise_prompts": 0,
+    "all_2step_96_pairwise_roots": 0,
+    "calibration_mod10_96_vs_all_prior_4step_and_train": 0,
     "dev_vs_calibration_prompts": 0,
     "dev_vs_calibration_roots": 0,
     "fit_vs_calibration_prompts": 0,
@@ -38,6 +41,18 @@
       "public_sha256": "1ffdc652fe2781c1d42579c125aa4286f633121e06327e896e9d9a8304b96f4e",
       "seed": 9121206
     },
+    "calibration_mod10_96": {
+      "disjoint_from_all_prior_splits_and_train": true,
+      "families": {
+        "mod10": 96
+      },
+      "n_prompts": 192,
+      "n_roots": 96,
+      "oracle_file_sha256": "d4ee4f7b64fe6424f04c85a4599d8069bc65078da5f55d7076b22bca97c8b865",
+      "public_file_sha256": "7c9c421941ebdd59cab2b40e80944692c85e92691414b0d9319f83789805393a",
+      "public_sha256": "a1045c0955f886a07542dd37f0e3ee4c6ee70f25216ed1caba60247f8efb0a3d",
+      "seed": 9121207
+    },
     "dev": {
       "families": {
         "mod10": 32,
@@ -63,6 +78,44 @@
       "seed": 9121201
     }
   },
+  "splits_2step_mod10": {
+    "cal_2step_96": {
+      "families": {
+        "mod10_2step": 96
+      },
+      "n_prompts": 192,
+      "n_roots": 96,
+      "oracle_file_sha256": "7cdaabb3d48d6ce82481c21f7a3951529b8bdc23b1cdef1c3906b6ecfa32b4fd",
+      "public_file_sha256": "2da186e59f326411c8ad6af16f70cd599e5f90f163ebc338f66f4092e3480547",
+      "public_sha256": "e3081b72dfc2431f5ab8100d9b95d2fd6fd5a57763b97d40d80de08eab033bfe",
+      "seed": 9121303
+    },
+    "dev_2step_96": {
+      "families": {
+        "mod10_2step": 96
+      },
+      "n_prompts": 192,
+      "n_roots": 96,
+      "oracle_file_sha256": "07b24504ef68790693982e02251fe72864c55e6d91e2e26898cb341255e16d12",
+      "public_file_sha256": "f0e97b38256eee19e50dbf1b7a9cbec60fa78990c26151d58fd4290e61931894",
+      "public_sha256": "dfbfb645436b9b320687be5487677c7bf99dd7b2eb16652d52dda1584dd4e6ba",
+      "seed": 9121302
+    },
+    "fit_2step_96": {
+      "families": {
+        "mod10_2step": 96
+      },
+      "n_prompts": 192,
+      "n_roots": 96,
+      "oracle_file_sha256": "5bcd07b595ce6d327292081190624eee02ed0309fb53d7ec7d74209c255a20f3",
+      "public_file_sha256": "67c7f1d5628431341a30ea7d2652a0b828e79d295928225d2160586e271ce0cf",
+      "public_sha256": "8d24f2d0cb2d120437954c0e781d2e75bbd3aec2a823897ed05d3e43eda84809",
+      "seed": 9121301
+    }
+  },
+  "total_unique_2step_eval_roots": 288,
+  "total_unique_4step_eval_roots": 352,
   "total_unique_prompts": 384,
-  "total_unique_roots": 192
+  "total_unique_roots": 192,
+  "unused_2step_structures_remaining": 441
 }
