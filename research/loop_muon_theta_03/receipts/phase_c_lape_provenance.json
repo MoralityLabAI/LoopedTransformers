@@ -1,0 +1,46 @@
+{
+  "lape_file": "loop_lape_qwen8b_npu.safetensors",
+  "lape_sha256": "7dc5d67856a6af9c70a3863b042d8381a12d48950ca4fb700a75c91a25c1c1e2",
+  "producer_model": "Qwen/Qwen3-Embedding-8B",
+  "producer_revision": "1d8ad4ca9b3dd8059ad90a75d4983776a23d44af",
+  "backend": "AMD_Ryzen_AI_XDNA2_NPU_aie2p",
+  "discrete_gpu_vram_mib": 0,
+  "cuda_initialized": true,
+  "dim": 512,
+  "elapsed_s": 31.31,
+  "lape_tok_per_sec": 45.1,
+  "official_cache_hits": 1,
+  "key_sources": {
+    "embed.weight": "amd_xdna2_npu_qwen3_embedding_8b_q4_1",
+    "embed.bias": "amd_xdna2_npu_qwen3_embedding_8b_q4_1",
+    "qkv.weight": "amd_xdna2_npu_qwen3_embedding_8b_q4_1",
+    "out.weight": "amd_xdna2_npu_qwen3_embedding_8b_q4_1",
+    "up.weight": "amd_xdna2_npu_qwen3_embedding_8b_q4_1",
+    "up.bias": "amd_xdna2_npu_qwen3_embedding_8b_q4_1",
+    "down.weight": "amd_xdna2_npu_qwen3_embedding_8b_q4_1",
+    "head.weight": "amd_xdna2_npu_qwen3_embedding_8b_q4_1",
+    "head.bias": "official_theta200m_lape_store",
+    "norm1.weight": "amd_xdna2_npu_qwen3_embedding_8b_q4_1",
+    "norm1.bias": "amd_xdna2_npu_qwen3_embedding_8b_q4_1",
+    "norm2.weight": "amd_xdna2_npu_qwen3_embedding_8b_q4_1",
+    "norm2.bias": "amd_xdna2_npu_qwen3_embedding_8b_q4_1"
+  },
+  "parity_vs_official_theta_lape_store": [
+    {
+      "lape_string": "name: act.halting_projections.bias, shape: (1,)",
+      "cos_vs_official_theta_lape": 0.967649
+    },
+    {
+      "lape_string": "name: act.halting_projections.weight, shape: (1, 512)",
+      "cos_vs_official_theta_lape": 0.964251
+    },
+    {
+      "lape_string": "name: act.step_function.bias, shape: (512,)",
+      "cos_vs_official_theta_lape": 0.969311
+    },
+    {
+      "lape_string": "name: act.step_function.weight, shape: (512, 512)",
+      "cos_vs_official_theta_lape": 0.964673
+    }
+  ]
+}

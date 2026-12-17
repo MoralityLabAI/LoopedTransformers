@@ -1,0 +1,17 @@
+# LT-MECHSCALE-01: mechanistic research efficiency calibration
+
+Status: development-only synthetic pilot. Frozen design before executing the pilot; no confirmation roots allocated or opened.
+
+Scientific question: how quickly can a researcher recover an executable recurrent mechanism under a fixed observation budget? This is a calibration of the metric, not evidence about learned transformer circuits or a power-law exponent.
+
+Teacher: a 12-bit recurrent state machine with independently seeded sparse degree-two Boolean updates. Each output XORs two distinct input bits, one AND of two other distinct inputs, and a bias. Shared transition is applied at every step. Researcher gets only queries to its next-state function, not the gates. Hypothesis class is public (all 79 degree <=2 square-free monomials); sparsity pattern and weights are not passed to either learner. Full state observability and unrestricted state assignment are explicit idealizations.
+
+Unit: one generated wiring/root; 64 development roots, 24 paired held-out intervention cases each. Root/case seeds and all arms fixed in code. Both arms exclude the union of all acquisition states from held-out pre/post intervention states. One bit is flipped (Hamming dose 1). Later rollout states can revisit queried states. Same cases across arms and budgets.
+
+Acquisition ladder: 13,25,40,60,79,96 next-state queries per root. Active queries are zero, singletons and unordered pairs then randomly selected unseen states; passive queries uniformly sample distinct states. Both use the same GF(2) elimination with free variables set to zero. Matched sham at 79: cyclically shift teacher response labels across the same active queries. Physical target is exact next-state delta under a single-bit intervention (12-bit equality); secondary endpoints full intervened state after 1 and 4 transitions, and exact polynomial coefficient recovery. Preserve every paired row and rank, query count, elimination and substitution XOR counts. Query counts are not FLOPs, elapsed research time, model tokens or compute dollars. No adaptive selection.
+
+Primary planned contrast: active minus passive at 60 queries, meaningful causal effect >= 0.10 root-macro exact-delta rate. Other budgets and sham descriptive; primary contrast selected before pilot. Matched-sham envelope is uncalibrated prospectively; estimate only from development roots. No significance or confirmation claim; do not infer a scaling law from this small bounded ladder. Root-level effect and resolution planning only. For any future confirmation, freeze independent new root seeds, obtain matched null/sham calibration per EvalMath, power analysis and a sealed readout. 
+
+Finite audit: in this known degree-two class, zero, each singleton, and each pair uniquely determine all coefficients by finite differences (79 queries). Verify exact coefficients and exhaustively verify all 4096 states for each generated root at the 79-query arm. This finite domain certificate is separate from sampled pilot comparisons; it depends on the degree-two and complete-state access assumptions.
+
+References: repository AGENTS.md, EvalMath skills/evalmath-mechinterp-power/SKILL.md and paper/finite_sample_inference.md. Motivation: Goodfire's mechanistic reverse-engineering agenda and Anthropic's December 2026 priorities discussion. No external model, proprietary checkpoint or protected data needed.
