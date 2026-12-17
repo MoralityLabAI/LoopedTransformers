@@ -1,0 +1,287 @@
+{
+  "schema": "lsa.huginn_0125_analysis.v1",
+  "model": "tomg-group-umd/huginn-0125",
+  "commit": "bb6621b65e90b6a4b9b29ef88dc83866d450470c",
+  "source_sha256": {
+    "config.json": "e9fe79df06a783ca33a76038c59a715b6a62f15c4a5b17b9681e697fea46c79c",
+    "raven_config_minimal.py": "98d6bf35eeef7314adbc471e82e44131c511b0de9eb76ef101720ea05d2de363",
+    "raven_modeling_minimal.py": "10dfdb4a7eba2e631a62ca611fbd175cbea76f54f4315ca23b02818e6388ec2b"
+  },
+  "extraction_complete": true,
+  "extraction": {
+    "S": {
+      "value": "{e, s, h, kv}",
+      "status": "VERIFIED",
+      "source": "https://huggingface.co/tomg-group-umd/huginn-0125/tree/bb6621b65e90b6a4b9b29ef88dc83866d450470c",
+      "locator": "raven_modeling_minimal.py:148-159,666-700,736-779",
+      "sha256": "10dfdb4a7eba2e631a62ca611fbd175cbea76f54f4315ca23b02818e6388ec2b",
+      "note": "e=prelude anchor, s=recurrent latent, h=coda stream, kv=indexed cache bank KV_{stage,r,i}"
+    },
+    "Phi": {
+      "value": "2 prelude + 4 tied core + 2 coda SandwichBlocks (J=2 each, 4 RMSNorms/block), 1 linear concat adapter (2E->E), 1 shared ln_f (used twice), tied wte/lm_head",
+      "status": "VERIFIED",
+      "source": "https://huggingface.co/tomg-group-umd/huginn-0125/tree/bb6621b65e90b6a4b9b29ef88dc83866d450470c",
+      "locator": "raven_modeling_minimal.py:512-576; raven_config_minimal.py:14-41",
+      "sha256": "10dfdb4a7eba2e631a62ca611fbd175cbea76f54f4315ca23b02818e6388ec2b",
+      "note": ""
+    },
+    "w": {
+      "value": "P0.P1.(A.R0.R1.R2.R3)^r.N_mid.C0.C1.N_out (r ~ Poisson-LogNormal(mean=32) in train; elastic r in eval)",
+      "status": "VERIFIED",
+      "source": "https://huggingface.co/tomg-group-umd/huginn-0125/tree/bb6621b65e90b6a4b9b29ef88dc83866d450470c",
+      "locator": "raven_modeling_minimal.py:677-700,749-780,782-800",
+      "sha256": "10dfdb4a7eba2e631a62ca611fbd175cbea76f54f4315ca23b02818e6388ec2b",
+      "note": ""
+    },
+    "input": {
+      "value": "e = P1(P0(sqrt(E)*wte(x))); s_0 ~ trunc_normal(0, sqrt(2/(5E)))*sqrt(E) (or carried s_{t-1} under continuous_compute); e concatenated into adapter([s, e]) at every recurrent visit",
+      "status": "VERIFIED",
+      "source": "https://huggingface.co/tomg-group-umd/huginn-0125/tree/bb6621b65e90b6a4b9b29ef88dc83866d450470c",
+      "locator": "raven_modeling_minimal.py:665-680,736,774,802-811",
+      "sha256": "10dfdb4a7eba2e631a62ca611fbd175cbea76f54f4315ca23b02818e6388ec2b",
+      "note": ""
+    },
+    "g": {
+      "value": "non-contiguous: {P0, P1} live via non-detached e fanout + last k=min(8, r) core cycles (A,R0..R3) + N_mid,C0,C1,N_out; first n=max(r-8, 0) core cycles under torch.no_grad() (s-edges cut, e-edges live)",
+      "status": "VERIFIED",
+      "source": "https://huggingface.co/tomg-group-umd/huginn-0125/tree/bb6621b65e90b6a4b9b29ef88dc83866d450470c",
+      "locator": "raven_modeling_minimal.py:677-680,744-760,774,784-800; raven_config_minimal.py:36",
+      "sha256": "10dfdb4a7eba2e631a62ca611fbd175cbea76f54f4315ca23b02818e6388ec2b",
+      "note": ""
+    },
+    "sigma": {
+      "value": "final N_out(C1(C0(N_mid(s_r)))) -> lm_head token CE (no intermediate deep supervision)",
+      "status": "VERIFIED",
+      "source": "https://huggingface.co/tomg-group-umd/huginn-0125/tree/bb6621b65e90b6a4b9b29ef88dc83866d450470c",
+      "locator": "raven_modeling_minimal.py:695-710",
+      "sha256": "10dfdb4a7eba2e631a62ca611fbd175cbea76f54f4315ca23b02818e6388ec2b",
+      "note": ""
+    },
+    "pi": {
+      "value": "default: kv carried across tokens per (stage,r,i) slot, s re-sampled from noise; continuous_compute=True: s carried and detached (latent_states = x.clone().detach()) across tokens",
+      "status": "VERIFIED",
+      "source": "https://huggingface.co/tomg-group-umd/huginn-0125/tree/bb6621b65e90b6a4b9b29ef88dc83866d450470c",
+      "locator": "raven_modeling_minimal.py:148-274,692,1179-1204",
+      "sha256": "10dfdb4a7eba2e631a62ca611fbd175cbea76f54f4315ca23b02818e6388ec2b",
+      "note": ""
+    },
+    "rho": {
+      "value": "SandwichBlock: norm_2(attn(norm_1(x)) + x), norm_4(mlp(norm_3(x)) + x) (unit alpha=1, beta=1 with Post-RMSNorm ellipsoid projection; Takase out_proj init std/sqrt(2*132))",
+      "status": "VERIFIED",
+      "source": "https://huggingface.co/tomg-group-umd/huginn-0125/tree/bb6621b65e90b6a4b9b29ef88dc83866d450470c",
+      "locator": "raven_modeling_minimal.py:26-34,94-112,512-537; raven_config_minimal.py:24-30,83-91",
+      "sha256": "98d6bf35eeef7314adbc471e82e44131c511b0de9eb76ef101720ea05d2de363",
+      "note": ""
+    }
+  },
+  "parameter_breakdown": {
+    "sandwich_block_norms": 21120,
+    "sandwich_block_attn": 111524160,
+    "sandwich_block_mlp": 283852800,
+    "sandwich_block_total": 395398080,
+    "wte": 346030080,
+    "prelude_2blocks": 790796160,
+    "adapter": 55756800,
+    "core_4blocks": 1581592320,
+    "coda_2blocks": 790796160,
+    "ln_f_shared_twice": 5280,
+    "unique_parameters_tied": 3564976800,
+    "lm_head_stored_copy": 346030080,
+    "freqs_cis_persistent_buffer": 393216,
+    "reconstructed_safetensors_elements": 3911400096,
+    "safetensors_exact_residual": 0
+  },
+  "recurrence_sweep": [
+    {
+      "r": 1,
+      "k_live": 1,
+      "executed_sandwich_blocks": 8,
+      "expanded_visits_incl_adapter_lnf": 11,
+      "gradient_visible_visits_incl_adapter_lnf": 11,
+      "M_residual_sublayers": 16,
+      "M_g_grad_residual_sublayers": 16,
+      "kv_slots_per_loop": 8,
+      "P_unique_tied": 3564976800,
+      "P_applied_total": 3564982080,
+      "P_grad_applied_total": 3564982080,
+      "fwd_gflops_per_token_S4096": 7.82,
+      "B_decorrelated": 16.0,
+      "B_lsa_v0_1_kappa": 16.0,
+      "B_max_aligned": 16.0,
+      "B_decorrelated_takase_init": 0.0606
+    },
+    {
+      "r": 4,
+      "k_live": 4,
+      "executed_sandwich_blocks": 20,
+      "expanded_visits_incl_adapter_lnf": 26,
+      "gradient_visible_visits_incl_adapter_lnf": 26,
+      "M_residual_sublayers": 40,
+      "M_g_grad_residual_sublayers": 40,
+      "kv_slots_per_loop": 20,
+      "P_unique_tied": 3564976800,
+      "P_applied_total": 8477029440,
+      "P_grad_applied_total": 8477029440,
+      "fwd_gflops_per_token_S4096": 18.68,
+      "B_decorrelated": 40.0,
+      "B_lsa_v0_1_kappa": 65.513,
+      "B_max_aligned": 136.0,
+      "B_decorrelated_takase_init": 0.1515
+    },
+    {
+      "r": 8,
+      "k_live": 8,
+      "executed_sandwich_blocks": 36,
+      "expanded_visits_incl_adapter_lnf": 46,
+      "gradient_visible_visits_incl_adapter_lnf": 46,
+      "M_residual_sublayers": 72,
+      "M_g_grad_residual_sublayers": 72,
+      "kv_slots_per_loop": 36,
+      "P_unique_tied": 3564976800,
+      "P_applied_total": 15026425920,
+      "P_grad_applied_total": 15026425920,
+      "fwd_gflops_per_token_S4096": 33.16,
+      "B_decorrelated": 72.0,
+      "B_lsa_v0_1_kappa": 164.202,
+      "B_max_aligned": 520.0,
+      "B_decorrelated_takase_init": 0.2727
+    },
+    {
+      "r": 16,
+      "k_live": 8,
+      "executed_sandwich_blocks": 68,
+      "expanded_visits_incl_adapter_lnf": 86,
+      "gradient_visible_visits_incl_adapter_lnf": 46,
+      "M_residual_sublayers": 136,
+      "M_g_grad_residual_sublayers": 72,
+      "kv_slots_per_loop": 68,
+      "P_unique_tied": 3564976800,
+      "P_applied_total": 28125218880,
+      "P_grad_applied_total": 15026425920,
+      "fwd_gflops_per_token_S4096": 62.13,
+      "B_decorrelated": 72.0,
+      "B_lsa_v0_1_kappa": 164.202,
+      "B_max_aligned": 520.0,
+      "B_decorrelated_takase_init": 0.2727
+    },
+    {
+      "r": 32,
+      "k_live": 8,
+      "executed_sandwich_blocks": 132,
+      "expanded_visits_incl_adapter_lnf": 166,
+      "gradient_visible_visits_incl_adapter_lnf": 46,
+      "M_residual_sublayers": 264,
+      "M_g_grad_residual_sublayers": 72,
+      "kv_slots_per_loop": 132,
+      "P_unique_tied": 3564976800,
+      "P_applied_total": 54322804800,
+      "P_grad_applied_total": 15026425920,
+      "fwd_gflops_per_token_S4096": 120.06,
+      "B_decorrelated": 72.0,
+      "B_lsa_v0_1_kappa": 164.202,
+      "B_max_aligned": 520.0,
+      "B_decorrelated_takase_init": 0.2727
+    },
+    {
+      "r": 64,
+      "k_live": 8,
+      "executed_sandwich_blocks": 260,
+      "expanded_visits_incl_adapter_lnf": 326,
+      "gradient_visible_visits_incl_adapter_lnf": 46,
+      "M_residual_sublayers": 520,
+      "M_g_grad_residual_sublayers": 72,
+      "kv_slots_per_loop": 260,
+      "P_unique_tied": 3564976800,
+      "P_applied_total": 106717976640,
+      "P_grad_applied_total": 15026425920,
+      "fwd_gflops_per_token_S4096": 235.91,
+      "B_decorrelated": 72.0,
+      "B_lsa_v0_1_kappa": 164.202,
+      "B_max_aligned": 520.0,
+      "B_decorrelated_takase_init": 0.2727
+    }
+  ],
+  "partition_lattice_r32": {
+    "total_visits": 166,
+    "unique_modules_tied_ln_f": 10,
+    "unique_modules_decoupled_ln_f": 11,
+    "decoupled_ln_f_refines_huginn": true,
+    "untied_refines_huginn": true,
+    "tied_pair_distance_vs_untied": 2481,
+    "tied_pair_distance_ln_f_tie": 1
+  },
+  "schedule_descriptors": {
+    "huginn_0125_r32_blocks": {
+      "length": 132,
+      "physical_modules": 8,
+      "minimal_period": 132,
+      "transition_entropy": 0.708075,
+      "transition_spectral_gap": 0.195258,
+      "adjacent_repeat_fraction": 0.0,
+      "return_gap_cv": 2.741378,
+      "reversal_symmetry": 1.0,
+      "boundary_repeat": 0.0,
+      "module_balance": 0.03125
+    },
+    "huginn_0125_r32_with_adapter": {
+      "length": 164,
+      "physical_modules": 9,
+      "minimal_period": 164,
+      "transition_entropy": 0.758189,
+      "transition_spectral_gap": 0.193105,
+      "adjacent_repeat_fraction": 0.0,
+      "return_gap_cv": 2.724143,
+      "reversal_symmetry": 1.0,
+      "boundary_repeat": 0.0,
+      "module_balance": 0.03125
+    },
+    "basil_1b_R4_blocks": {
+      "length": 29,
+      "physical_modules": 14,
+      "minimal_period": 29,
+      "transition_entropy": 0.919035,
+      "transition_spectral_gap": 0.06039,
+      "adjacent_repeat_fraction": 0.0,
+      "return_gap_cv": 0.754997,
+      "reversal_symmetry": 0.482759,
+      "boundary_repeat": 0.0,
+      "module_balance": 0.25
+    },
+    "aleph_a_1b_R2_blocks": {
+      "length": 24,
+      "physical_modules": 14,
+      "minimal_period": 24,
+      "transition_entropy": 0.981589,
+      "transition_spectral_gap": 0.091875,
+      "adjacent_repeat_fraction": 0.0,
+      "return_gap_cv": 0.345033,
+      "reversal_symmetry": 0.916667,
+      "boundary_repeat": 0.0,
+      "module_balance": 0.5
+    }
+  },
+  "comparative_invariants": {
+    "aleph_a_1b_R2": {
+      "M": 48,
+      "M_g": 48,
+      "unique_blocks": 14,
+      "executed_blocks": 24,
+      "B_decorrelated": 48.0
+    },
+    "basil_1b_R4": {
+      "M": 58,
+      "M_g": 58,
+      "unique_blocks": 14,
+      "executed_blocks": 29,
+      "B_decorrelated": 58.0
+    },
+    "huginn_0125_r32_k8": {
+      "M": 264,
+      "M_g": 72,
+      "unique_blocks": 8,
+      "executed_blocks": 132,
+      "B_decorrelated": 72.0
+    }
+  },
+  "payload_digest_sha256": "d9d6f51e1850501d59ebde851ac07ca9a2bdcbdb23643857cf36a1d9debf07a6"
+}
