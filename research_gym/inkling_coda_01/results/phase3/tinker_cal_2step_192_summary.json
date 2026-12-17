@@ -1,0 +1,87 @@
+{
+  "addend_magnitude_breakdown": {
+    "both_1digit": {
+      "joint_eligible_rate": 0.7037,
+      "joint_eligible_roots": 19,
+      "n_roots": 27,
+      "task_cases": 54,
+      "task_exact_cases": 46,
+      "task_exact_rate": 0.8519
+    },
+    "both_2digit": {
+      "joint_eligible_rate": 0.6543,
+      "joint_eligible_roots": 53,
+      "n_roots": 81,
+      "task_cases": 162,
+      "task_exact_cases": 126,
+      "task_exact_rate": 0.7778
+    },
+    "one_2digit": {
+      "joint_eligible_rate": 0.5595,
+      "joint_eligible_roots": 47,
+      "n_roots": 84,
+      "task_cases": 168,
+      "task_exact_cases": 119,
+      "task_exact_rate": 0.7083
+    }
+  },
+  "clears_evalmath_59_root_sham_threshold": true,
+  "clears_evalmath_93_root_1outlier_sham_threshold": true,
+  "confirmation_authorized": false,
+  "echo_step2_units_control_metrics": {
+    "exact_greedy_cases": 2,
+    "exact_greedy_rate": 0.0312,
+    "n_ok": 64,
+    "n_roots": 64
+  },
+  "echo_unrelated_metrics": {
+    "exact_greedy_cases": 192,
+    "exact_greedy_rate": 1.0,
+    "n_ok": 192,
+    "n_roots": 192
+  },
+  "elapsed_seconds": 58.27,
+  "endpoint": "https://tinker.thinkingmachines.dev/services/tinker-prod/oai/api/v1",
+  "evidence_class": "live_native_inkling_behavioral_tinker_free",
+  "model": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
+  "paid_spend_usd": 0.0,
+  "public_sha256": "465ac4b7d00f4073b3e561ac2c7db5c62bd68b0470293f62316d06811d150386",
+  "schema_version": 3,
+  "scope": "Prospective 192-root 2-step mod10 sizing-law validation + dual unrelated controls on hosted Inkling-2-Mini ($0.00)",
+  "seed": 9121304,
+  "split": "calibration",
+  "task_metrics": {
+    "both_clean_and_donor_rate": 0.6198,
+    "both_clean_and_donor_roots": 119,
+    "exact_greedy_cases": 291,
+    "exact_greedy_rate": 0.7578,
+    "n_cases": 384,
+    "n_ok": 384,
+    "n_roots": 192,
+    "root_both_eligible": {
+      "descriptive_bootstrap_95": [
+        0.546875,
+        0.6875
+      ],
+      "mean": 0.6197916666666666,
+      "n_roots": 192,
+      "negative": 0,
+      "positive": 119,
+      "zero": 73
+    },
+    "root_mean_accuracy": {
+      "descriptive_bootstrap_95": [
+        0.7057291666666666,
+        0.8046875
+      ],
+      "mean": 0.7578125,
+      "n_roots": 192,
+      "negative": 0,
+      "positive": 172,
+      "zero": 20
+    }
+  },
+  "total_calls": 640,
+  "total_failed": 0,
+  "triple_qualified_clean_donor_and_echo_roots": 119
+}
