@@ -252,4 +252,163 @@ def extraction_registry() -> tuple[InstanceExtraction, ...]:
         "rho": Cell("TRM GRU has no residual alpha/beta; membrane is symbolic", _verified(gym_hybrid, "neural/trm.py:61,92-100; lines 257-330", gym_hybrid_sha)),
     }
     rows.append(InstanceExtraction("Gym Hybrid TRM/LDT", hybrid_cells))
+
+    basil_src = "https://github.com/Rhine-AI-Lab/basil@e3a743a21e294576e3daacb8799cbf51a4f2185c"
+    basil_sha = "6de4d8a5f77c4c9dcd3ea210d21dc51c39626ec64b863f559763ff7ec31f0b92"
+    rows.append(
+        InstanceExtraction(
+            "Basil-1B (Rhine-AI/basil-1b)",
+            _cells(
+                basil_src,
+                basil_sha,
+                {
+                    "S": ("{prefix_kv, xt_block, commit_mask, s_core, loophole_latent}", "src/basil_infer/model.py:188-256; dit.py:745-835"),
+                    "Phi": ("14 physical DDiTBlocks (P2 + C5 + D7), DiagonalWrite, LoopholeNorm, untied embed/output; 1,000,251,648 params", "src/basil_infer/dit.py:545-642"),
+                    "w": ("(P2.C5^r.D7)^T_denoise (r=4 default => 29 executed blocks/pass)", "src/basil_infer/dit.py:688-722; samplers.py:60-121"),
+                    "input": ("tok_embeddings(x_t) + LoopholeNorm(L_{t-1}); prelude output written into noise-init core via DiagonalWrite each visit", "src/basil_infer/dit.py:456-543,774-789"),
+                    "g": ("full within denoising pass; detached across loophole passes", "src/basil_infer/dit.py:699-703,750-755"),
+                    "sigma": ("FinalNorm + untied LM head logits per denoising pass over B=32 block", "src/basil_infer/model.py:173-176; dit.py:587-591"),
+                    "pi": ("pre-FinalNorm coda output carried via LoopholeNorm across passes; prefix KV cache stored per schedule step (2+5r+7 slots)", "src/basil_infer/dit.py:739-763"),
+                    "rho": ("adaLN-modulated residual stream (scale/shift/gate from sigma, no loop clock) + DiagonalWrite exponential decay/write", "src/basil_infer/dit.py:274-373,456-508"),
+                },
+            ),
+        )
+    )
+    inkling_src = "https://thinkingmachines.ai/news/inkling-2-mini/"
+    rows.append(
+        InstanceExtraction(
+            "Inkling-2-Mini (P6 C12^3 D6)",
+            {
+                "S": Cell("{stream, block_history_messages}", _verified(inkling_src, "architecture report", "literature")),
+                "Phi": Cell("24 stored layers in 4x6-layer blocks (P6, C12, D6) + Attention-Residual cross-loop readers", _verified(inkling_src, "architecture report", "literature")),
+                "w": Cell("P6.C12^3.D6 (48 executed layers/token)", _verified(inkling_src, "architecture report", "literature")),
+                "input": Cell("Attention-Residual weighted mix of previous block outputs and prior-loop messages", _verified(inkling_src, "architecture report", "literature")),
+                "g": Cell("variable-loop midtrain 1..5, post-train at 3", _verified(inkling_src, "varloop model card", "literature")),
+                "sigma": Cell("final coda readout to causal LM head", _verified(inkling_src, "architecture report", "literature")),
+                "pi": Cell("standard causal KV cache + cross-loop block messages", _verified(inkling_src, "architecture report", "literature")),
+                "rho": Cell("Attention-Residual learned convex/gated depth routing (kappa*x + gamma*m)", _verified(inkling_src, "Goodfire/TML reports", "literature")),
+            },
+        )
+    )
+    aleph_src = "DataGoblin/docs/one_billion_pretraining_recipe.md@f76c5ada1a2f85c92c60a29e611965652faa1c94"
+    rows.append(
+        InstanceExtraction(
+            "DG Aleph-1B (P1 (A5 B5)^r Y2^s D1)",
+            _cells(
+                aleph_src,
+                "f76c5ada1a2f85c92c60a29e611965652faa1c94",
+                {
+                    "S": ("{reasoning_state, soft_answer_state, causal_kv}", "docs/one_billion_pretraining_recipe.md:16-42"),
+                    "Phi": ("14 physical blocks (1 input shell, 10 shared reasoning A5+B5, 2 shared answer Y2, 1 output shell), tied 49,152 vocab; 999,352,320 unique params", "docs/one_billion_pretraining_recipe.md:16-31"),
+                    "w": ("P1.(A5.B5)^r.Y2^s.D1 (r=2, s=1 => 24 executed blocks default)", "docs/one_billion_pretraining_recipe.md:28-31"),
+                    "input": ("causal token context in P1; reasoning state + previous soft answer into Y2", "docs/one_billion_pretraining_recipe.md:18-22"),
+                    "g": ("direct feedback default; RLT boundary interpolation alternative", "docs/one_billion_pretraining_recipe.md:5-9,32-41"),
+                    "sigma": ("final output shell D1 to tied vocabulary / typed proposal readout", "docs/one_billion_pretraining_recipe.md:18-23"),
+                    "pi": ("soft answer carry across visits; new epoch clears committed proof state", "docs/one_billion_pretraining_recipe.md:36-41"),
+                    "rho": ("direct residual default or RLT endpoint interpolation (endpoint - state)/(planned_depth - visit_index)", "docs/one_billion_pretraining_recipe.md:34-36"),
+                },
+            ),
+        )
+    )
     return tuple(rows)
+
+
+def basil_architecture_instance(loops: int = 4) -> ArchitectureInstance:
+    """Build a typed LSA ``ArchitectureInstance`` for one Basil-1B denoising pass ``P2.C5^r.D7``."""
+    from .schedule import FullGradient, VisitSymbol, parse_word
+
+    block_params = 51_931_136  # exact per-DDiTBlock parameter count (d=2048, mlp_ratio=4, adaLN=128)
+    flops_per_tok_block = 2 * 12 * 2048 * 2048
+    modules = {
+        "P2": ModuleSpec("P2", 4, 2 * block_params, 2 * flops_per_tok_block, ResidualSpec(1.0, 1.0)),
+        "C5": ModuleSpec("C5", 10, 5 * block_params, 5 * flops_per_tok_block, ResidualSpec(1.0, 1.0)),
+        "D7": ModuleSpec("D7", 14, 7 * block_params, 7 * flops_per_tok_block, ResidualSpec(1.0, 1.0)),
+    }
+    symbols = {
+        "P2": VisitSymbol("P2", "P2", frozenset({"xt_block", "loophole_latent", "prefix_kv"}), "prelude_out"),
+        "C5": VisitSymbol("C5", "C5", frozenset({"s_core", "prelude_out", "prefix_kv"}), "s_core"),
+        "D7": VisitSymbol("D7", "D7", frozenset({"s_core", "prefix_kv"}), "loophole_latent"),
+    }
+    word = parse_word(f"P2.C5^{int(loops)}.D7", symbols)
+    n_visits = len(word.expand())
+    return ArchitectureInstance(
+        name=f"Basil-1B-R{loops}",
+        states=frozenset({"prefix_kv", "xt_block", "commit_mask", "prelude_out", "s_core", "loophole_latent"}),
+        modules=modules,
+        word=word,
+        gradient_mask=FullGradient(),
+        supervision=(SupervisionPoint(n_visits - 1, name="denoising_ce"),),
+        carry=CarrySpec(
+            persistent_registers=frozenset({"prefix_kv", "xt_block", "commit_mask"}),
+            detached_registers=frozenset({"loophole_latent"}),
+        ),
+        metadata={
+            "stored_parameters": 1_000_251_648,
+            "physical_blocks": 14,
+            "executed_blocks": 2 + 5 * int(loops) + 7,
+            "block_size": 32,
+            "checkpoint_revision": "4a6f256d268118832c62fa6e27aa2df9c3d3bd75",
+        },
+    )
+
+
+def inkling_architecture_instance(loops: int = 3) -> ArchitectureInstance:
+    """Build a typed LSA ``ArchitectureInstance`` for Inkling-2-Mini ``P6.C12^3.D6``."""
+    from .schedule import FullGradient, VisitSymbol, parse_word
+
+    modules = {
+        "P6": ModuleSpec("P6", 12, None, None, ResidualSpec(1.0, 1.0)),
+        "C12": ModuleSpec("C12", 24, None, None, ResidualSpec(1.0, 1.0)),
+        "D6": ModuleSpec("D6", 12, None, None, ResidualSpec(1.0, 1.0)),
+    }
+    symbols = {
+        "P6": VisitSymbol("P6", "P6", frozenset({"stream"}), "stream"),
+        "C12": VisitSymbol("C12", "C12", frozenset({"stream", "block_messages"}), "stream"),
+        "D6": VisitSymbol("D6", "D6", frozenset({"stream", "block_messages"}), "stream"),
+    }
+    word = parse_word(f"P6.C12^{int(loops)}.D6", symbols)
+    return ArchitectureInstance(
+        name=f"Inkling-2-Mini-R{loops}",
+        states=frozenset({"stream", "block_messages"}),
+        modules=modules,
+        word=word,
+        gradient_mask=FullGradient(),
+        supervision=(SupervisionPoint(len(word.expand()) - 1, name="ar_ce"),),
+        metadata={"physical_blocks": 24, "executed_blocks": 6 + 12 * int(loops) + 6, "hidden_dim": 2304},
+    )
+
+
+def aleph_architecture_instance(r: int = 2, s: int = 1) -> ArchitectureInstance:
+    """Build a typed LSA ``ArchitectureInstance`` for DG Aleph-1B ``P1.(A5.B5)^r.Y2^s.D1``."""
+    from .schedule import FullGradient, VisitSymbol, parse_word
+
+    shell_block_params = 60_821_504
+    modules = {
+        "P1": ModuleSpec("P1", 2, shell_block_params, None, ResidualSpec(1.0, 1.0)),
+        "A5": ModuleSpec("A5", 10, 5 * shell_block_params, None, ResidualSpec(1.0, 1.0)),
+        "B5": ModuleSpec("B5", 10, 5 * shell_block_params, None, ResidualSpec(1.0, 1.0)),
+        "Y2": ModuleSpec("Y2", 4, 2 * shell_block_params, None, ResidualSpec(1.0, 1.0)),
+        "D1": ModuleSpec("D1", 2, shell_block_params, None, ResidualSpec(1.0, 1.0)),
+    }
+    symbols = {
+        "P1": VisitSymbol("P1", "P1", frozenset({"stream"}), "reasoning_state"),
+        "A5": VisitSymbol("A5", "A5", frozenset({"reasoning_state"}), "reasoning_state"),
+        "B5": VisitSymbol("B5", "B5", frozenset({"reasoning_state"}), "reasoning_state"),
+        "Y2": VisitSymbol("Y2", "Y2", frozenset({"reasoning_state", "soft_answer"}), "soft_answer"),
+        "D1": VisitSymbol("D1", "D1", frozenset({"soft_answer"}), "stream"),
+    }
+    word = parse_word(f"P1.(A5.B5)^{int(r)}.Y2^{int(s)}.D1", symbols)
+    return ArchitectureInstance(
+        name=f"Aleph-1B-R{r}-S{s}",
+        states=frozenset({"stream", "reasoning_state", "soft_answer"}),
+        modules=modules,
+        word=word,
+        gradient_mask=FullGradient(),
+        supervision=(SupervisionPoint(len(word.expand()) - 1, name="typed_ce"),),
+        metadata={
+            "stored_parameters": 999_352_320,
+            "physical_blocks": 14,
+            "executed_blocks": 1 + 10 * int(r) + 2 * int(s) + 1,
+            "hidden_dim": 2048,
+        },
+    )
