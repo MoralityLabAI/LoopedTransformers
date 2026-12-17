@@ -1,0 +1,486 @@
+{
+  "by_operation": {
+    "add": {
+      "pair_ids": 12,
+      "prompt_cases": 24,
+      "unique_prompt_strings": 18
+    },
+    "copy": {
+      "pair_ids": 8,
+      "prompt_cases": 16,
+      "unique_prompt_strings": 9
+    },
+    "subtract": {
+      "pair_ids": 12,
+      "prompt_cases": 24,
+      "unique_prompt_strings": 23
+    }
+  },
+  "calibration_prompt_overlap": {
+    "calibration": {
+      "calibration_pair_ids": 4,
+      "calibration_unique_prompts": 8,
+      "pilot_occurrences": [
+        {
+          "case_id": "bc01-dev-s20261210-r003/clean",
+          "prompt": "Copy this digit: 6. Reply with one digit."
+        },
+        {
+          "case_id": "bc01-dev-s20261210-r015/clean",
+          "prompt": "Copy this digit: 9. Reply with one digit."
+        },
+        {
+          "case_id": "bc01-dev-s20261210-r015/corrupt",
+          "prompt": "Copy this digit: 6. Reply with one digit."
+        },
+        {
+          "case_id": "bc01-dev-s20261210-r016/clean",
+          "prompt": "What is 2 + 4? Reply with one digit."
+        },
+        {
+          "case_id": "bc01-dev-s20261210-r019/corrupt",
+          "prompt": "Copy this digit: 9. Reply with one digit."
+        },
+        {
+          "case_id": "bc01-dev-s20261210-r025/clean",
+          "prompt": "What is 8 - 1? Reply with one digit."
+        }
+      ],
+      "shared_prompt_count": 4,
+      "shared_prompt_strings": [
+        "Copy this digit: 6. Reply with one digit.",
+        "Copy this digit: 9. Reply with one digit.",
+        "What is 2 + 4? Reply with one digit.",
+        "What is 8 - 1? Reply with one digit."
+      ]
+    },
+    "calibration_prefix": {
+      "calibration_pair_ids": 4,
+      "calibration_unique_prompts": 8,
+      "pilot_occurrences": [
+        {
+          "case_id": "bc01-dev-s20261210-r003/clean",
+          "prompt": "Copy this digit: 6. Reply with one digit."
+        },
+        {
+          "case_id": "bc01-dev-s20261210-r015/clean",
+          "prompt": "Copy this digit: 9. Reply with one digit."
+        },
+        {
+          "case_id": "bc01-dev-s20261210-r015/corrupt",
+          "prompt": "Copy this digit: 6. Reply with one digit."
+        },
+        {
+          "case_id": "bc01-dev-s20261210-r016/clean",
+          "prompt": "What is 2 + 4? Reply with one digit."
+        },
+        {
+          "case_id": "bc01-dev-s20261210-r019/corrupt",
+          "prompt": "Copy this digit: 9. Reply with one digit."
+        },
+        {
+          "case_id": "bc01-dev-s20261210-r025/clean",
+          "prompt": "What is 8 - 1? Reply with one digit."
+        }
+      ],
+      "shared_prompt_count": 4,
+      "shared_prompt_strings": [
+        "Copy this digit: 6. Reply with one digit.",
+        "Copy this digit: 9. Reply with one digit.",
+        "What is 2 + 4? Reply with one digit.",
+        "What is 8 - 1? Reply with one digit."
+      ]
+    }
+  },
+  "calibration_selection_note": "Both calibration runs use the same eight prompt strings; four of these also occur in the elementary pilot. Separate run identifiers do not establish a disjoint calibration/readout split. Every suite remains exposed development.",
+  "components": [
+    {
+      "component_id": "bc01-prompt-component-00",
+      "n_pair_ids": 2,
+      "pair_ids": [
+        "bc01-dev-s20261210-r000",
+        "bc01-dev-s20261210-r008"
+      ]
+    },
+    {
+      "component_id": "bc01-prompt-component-01",
+      "n_pair_ids": 1,
+      "pair_ids": [
+        "bc01-dev-s20261210-r001"
+      ]
+    },
+    {
+      "component_id": "bc01-prompt-component-02",
+      "n_pair_ids": 1,
+      "pair_ids": [
+        "bc01-dev-s20261210-r002"
+      ]
+    },
+    {
+      "component_id": "bc01-prompt-component-03",
+      "n_pair_ids": 8,
+      "pair_ids": [
+        "bc01-dev-s20261210-r003",
+        "bc01-dev-s20261210-r007",
+        "bc01-dev-s20261210-r011",
+        "bc01-dev-s20261210-r015",
+        "bc01-dev-s20261210-r019",
+        "bc01-dev-s20261210-r023",
+        "bc01-dev-s20261210-r027",
+        "bc01-dev-s20261210-r031"
+      ]
+    },
+    {
+      "component_id": "bc01-prompt-component-04",
+      "n_pair_ids": 2,
+      "pair_ids": [
+        "bc01-dev-s20261210-r004",
+        "bc01-dev-s20261210-r022"
+      ]
+    },
+    {
+      "component_id": "bc01-prompt-component-05",
+      "n_pair_ids": 2,
+      "pair_ids": [
+        "bc01-dev-s20261210-r005",
+        "bc01-dev-s20261210-r013"
+      ]
+    },
+    {
+      "component_id": "bc01-prompt-component-06",
+      "n_pair_ids": 1,
+      "pair_ids": [
+        "bc01-dev-s20261210-r006"
+      ]
+    },
+    {
+      "component_id": "bc01-prompt-component-07",
+      "n_pair_ids": 1,
+      "pair_ids": [
+        "bc01-dev-s20261210-r009"
+      ]
+    },
+    {
+      "component_id": "bc01-prompt-component-08",
+      "n_pair_ids": 1,
+      "pair_ids": [
+        "bc01-dev-s20261210-r010"
+      ]
+    },
+    {
+      "component_id": "bc01-prompt-component-09",
+      "n_pair_ids": 1,
+      "pair_ids": [
+        "bc01-dev-s20261210-r012"
+      ]
+    },
+    {
+      "component_id": "bc01-prompt-component-10",
+      "n_pair_ids": 1,
+      "pair_ids": [
+        "bc01-dev-s20261210-r014"
+      ]
+    },
+    {
+      "component_id": "bc01-prompt-component-11",
+      "n_pair_ids": 2,
+      "pair_ids": [
+        "bc01-dev-s20261210-r016",
+        "bc01-dev-s20261210-r018"
+      ]
+    },
+    {
+      "component_id": "bc01-prompt-component-12",
+      "n_pair_ids": 1,
+      "pair_ids": [
+        "bc01-dev-s20261210-r017"
+      ]
+    },
+    {
+      "component_id": "bc01-prompt-component-13",
+      "n_pair_ids": 1,
+      "pair_ids": [
+        "bc01-dev-s20261210-r020"
+      ]
+    },
+    {
+      "component_id": "bc01-prompt-component-14",
+      "n_pair_ids": 2,
+      "pair_ids": [
+        "bc01-dev-s20261210-r021",
+        "bc01-dev-s20261210-r026"
+      ]
+    },
+    {
+      "component_id": "bc01-prompt-component-15",
+      "n_pair_ids": 2,
+      "pair_ids": [
+        "bc01-dev-s20261210-r024",
+        "bc01-dev-s20261210-r029"
+      ]
+    },
+    {
+      "component_id": "bc01-prompt-component-16",
+      "n_pair_ids": 1,
+      "pair_ids": [
+        "bc01-dev-s20261210-r025"
+      ]
+    },
+    {
+      "component_id": "bc01-prompt-component-17",
+      "n_pair_ids": 1,
+      "pair_ids": [
+        "bc01-dev-s20261210-r028"
+      ]
+    },
+    {
+      "component_id": "bc01-prompt-component-18",
+      "n_pair_ids": 1,
+      "pair_ids": [
+        "bc01-dev-s20261210-r030"
+      ]
+    }
+  ],
+  "duplicate_or_reversed_prompt_pairs": [
+    {
+      "orientations": [
+        {
+          "clean_prompt": "What is 3 + 4? Reply with one digit.",
+          "corrupt_prompt": "What is 3 + 5? Reply with one digit.",
+          "root_id": "bc01-dev-s20261210-r000"
+        },
+        {
+          "clean_prompt": "What is 3 + 5? Reply with one digit.",
+          "corrupt_prompt": "What is 3 + 4? Reply with one digit.",
+          "root_id": "bc01-dev-s20261210-r008"
+        }
+      ],
+      "pair_ids": [
+        "bc01-dev-s20261210-r000",
+        "bc01-dev-s20261210-r008"
+      ],
+      "prompts": [
+        "What is 3 + 4? Reply with one digit.",
+        "What is 3 + 5? Reply with one digit."
+      ],
+      "reversed": true
+    }
+  ],
+  "duplicate_prompt_occurrences": {
+    "Copy this digit: 1. Reply with one digit.": [
+      {
+        "case_id": "bc01-dev-s20261210-r023/clean",
+        "pair_id": "bc01-dev-s20261210-r023",
+        "side": "clean"
+      },
+      {
+        "case_id": "bc01-dev-s20261210-r031/corrupt",
+        "pair_id": "bc01-dev-s20261210-r031",
+        "side": "corrupt"
+      }
+    ],
+    "Copy this digit: 2. Reply with one digit.": [
+      {
+        "case_id": "bc01-dev-s20261210-r011/corrupt",
+        "pair_id": "bc01-dev-s20261210-r011",
+        "side": "corrupt"
+      },
+      {
+        "case_id": "bc01-dev-s20261210-r019/clean",
+        "pair_id": "bc01-dev-s20261210-r019",
+        "side": "clean"
+      }
+    ],
+    "Copy this digit: 4. Reply with one digit.": [
+      {
+        "case_id": "bc01-dev-s20261210-r007/corrupt",
+        "pair_id": "bc01-dev-s20261210-r007",
+        "side": "corrupt"
+      },
+      {
+        "case_id": "bc01-dev-s20261210-r031/clean",
+        "pair_id": "bc01-dev-s20261210-r031",
+        "side": "clean"
+      }
+    ],
+    "Copy this digit: 5. Reply with one digit.": [
+      {
+        "case_id": "bc01-dev-s20261210-r011/clean",
+        "pair_id": "bc01-dev-s20261210-r011",
+        "side": "clean"
+      },
+      {
+        "case_id": "bc01-dev-s20261210-r027/corrupt",
+        "pair_id": "bc01-dev-s20261210-r027",
+        "side": "corrupt"
+      }
+    ],
+    "Copy this digit: 6. Reply with one digit.": [
+      {
+        "case_id": "bc01-dev-s20261210-r003/clean",
+        "pair_id": "bc01-dev-s20261210-r003",
+        "side": "clean"
+      },
+      {
+        "case_id": "bc01-dev-s20261210-r015/corrupt",
+        "pair_id": "bc01-dev-s20261210-r015",
+        "side": "corrupt"
+      }
+    ],
+    "Copy this digit: 8. Reply with one digit.": [
+      {
+        "case_id": "bc01-dev-s20261210-r023/corrupt",
+        "pair_id": "bc01-dev-s20261210-r023",
+        "side": "corrupt"
+      },
+      {
+        "case_id": "bc01-dev-s20261210-r027/clean",
+        "pair_id": "bc01-dev-s20261210-r027",
+        "side": "clean"
+      }
+    ],
+    "Copy this digit: 9. Reply with one digit.": [
+      {
+        "case_id": "bc01-dev-s20261210-r015/clean",
+        "pair_id": "bc01-dev-s20261210-r015",
+        "side": "clean"
+      },
+      {
+        "case_id": "bc01-dev-s20261210-r019/corrupt",
+        "pair_id": "bc01-dev-s20261210-r019",
+        "side": "corrupt"
+      }
+    ],
+    "What is 1 + 4? Reply with one digit.": [
+      {
+        "case_id": "bc01-dev-s20261210-r024/clean",
+        "pair_id": "bc01-dev-s20261210-r024",
+        "side": "clean"
+      },
+      {
+        "case_id": "bc01-dev-s20261210-r029/corrupt",
+        "pair_id": "bc01-dev-s20261210-r029",
+        "side": "corrupt"
+      }
+    ],
+    "What is 2 + 0? Reply with one digit.": [
+      {
+        "case_id": "bc01-dev-s20261210-r016/corrupt",
+        "pair_id": "bc01-dev-s20261210-r016",
+        "side": "corrupt"
+      },
+      {
+        "case_id": "bc01-dev-s20261210-r018/corrupt",
+        "pair_id": "bc01-dev-s20261210-r018",
+        "side": "corrupt"
+      }
+    ],
+    "What is 3 + 4? Reply with one digit.": [
+      {
+        "case_id": "bc01-dev-s20261210-r000/clean",
+        "pair_id": "bc01-dev-s20261210-r000",
+        "side": "clean"
+      },
+      {
+        "case_id": "bc01-dev-s20261210-r008/corrupt",
+        "pair_id": "bc01-dev-s20261210-r008",
+        "side": "corrupt"
+      }
+    ],
+    "What is 3 + 5? Reply with one digit.": [
+      {
+        "case_id": "bc01-dev-s20261210-r000/corrupt",
+        "pair_id": "bc01-dev-s20261210-r000",
+        "side": "corrupt"
+      },
+      {
+        "case_id": "bc01-dev-s20261210-r008/clean",
+        "pair_id": "bc01-dev-s20261210-r008",
+        "side": "clean"
+      }
+    ],
+    "What is 4 + 4? Reply with one digit.": [
+      {
+        "case_id": "bc01-dev-s20261210-r021/corrupt",
+        "pair_id": "bc01-dev-s20261210-r021",
+        "side": "corrupt"
+      },
+      {
+        "case_id": "bc01-dev-s20261210-r026/clean",
+        "pair_id": "bc01-dev-s20261210-r026",
+        "side": "clean"
+      }
+    ],
+    "What is 5 - 0? Reply with one digit.": [
+      {
+        "case_id": "bc01-dev-s20261210-r004/corrupt",
+        "pair_id": "bc01-dev-s20261210-r004",
+        "side": "corrupt"
+      },
+      {
+        "case_id": "bc01-dev-s20261210-r022/corrupt",
+        "pair_id": "bc01-dev-s20261210-r022",
+        "side": "corrupt"
+      }
+    ],
+    "What is 6 + 1? Reply with one digit.": [
+      {
+        "case_id": "bc01-dev-s20261210-r005/corrupt",
+        "pair_id": "bc01-dev-s20261210-r005",
+        "side": "corrupt"
+      },
+      {
+        "case_id": "bc01-dev-s20261210-r013/clean",
+        "pair_id": "bc01-dev-s20261210-r013",
+        "side": "clean"
+      }
+    ]
+  },
+  "exact_prompt_sharing_components": 19,
+  "extra_prompt_occurrences_beyond_unique": 14,
+  "fixtures_sha256": "7357d590b304ffa76f8963d497f5b05deabb44117a9b3d766efe4a55215e6bc7",
+  "independence_attested": false,
+  "interpretation": "Pair IDs count procedural records. Components merge exact repeated prompts across pairs. Neither these IDs nor the components establish independent draws from a broad task population. Every case uses one checkpoint and shared finite arithmetic/copy templates.",
+  "pair_id_to_component": {
+    "bc01-dev-s20261210-r000": "bc01-prompt-component-00",
+    "bc01-dev-s20261210-r001": "bc01-prompt-component-01",
+    "bc01-dev-s20261210-r002": "bc01-prompt-component-02",
+    "bc01-dev-s20261210-r003": "bc01-prompt-component-03",
+    "bc01-dev-s20261210-r004": "bc01-prompt-component-04",
+    "bc01-dev-s20261210-r005": "bc01-prompt-component-05",
+    "bc01-dev-s20261210-r006": "bc01-prompt-component-06",
+    "bc01-dev-s20261210-r007": "bc01-prompt-component-03",
+    "bc01-dev-s20261210-r008": "bc01-prompt-component-00",
+    "bc01-dev-s20261210-r009": "bc01-prompt-component-07",
+    "bc01-dev-s20261210-r010": "bc01-prompt-component-08",
+    "bc01-dev-s20261210-r011": "bc01-prompt-component-03",
+    "bc01-dev-s20261210-r012": "bc01-prompt-component-09",
+    "bc01-dev-s20261210-r013": "bc01-prompt-component-05",
+    "bc01-dev-s20261210-r014": "bc01-prompt-component-10",
+    "bc01-dev-s20261210-r015": "bc01-prompt-component-03",
+    "bc01-dev-s20261210-r016": "bc01-prompt-component-11",
+    "bc01-dev-s20261210-r017": "bc01-prompt-component-12",
+    "bc01-dev-s20261210-r018": "bc01-prompt-component-11",
+    "bc01-dev-s20261210-r019": "bc01-prompt-component-03",
+    "bc01-dev-s20261210-r020": "bc01-prompt-component-13",
+    "bc01-dev-s20261210-r021": "bc01-prompt-component-14",
+    "bc01-dev-s20261210-r022": "bc01-prompt-component-04",
+    "bc01-dev-s20261210-r023": "bc01-prompt-component-03",
+    "bc01-dev-s20261210-r024": "bc01-prompt-component-15",
+    "bc01-dev-s20261210-r025": "bc01-prompt-component-16",
+    "bc01-dev-s20261210-r026": "bc01-prompt-component-14",
+    "bc01-dev-s20261210-r027": "bc01-prompt-component-03",
+    "bc01-dev-s20261210-r028": "bc01-prompt-component-17",
+    "bc01-dev-s20261210-r029": "bc01-prompt-component-15",
+    "bc01-dev-s20261210-r030": "bc01-prompt-component-18",
+    "bc01-dev-s20261210-r031": "bc01-prompt-component-03"
+  },
+  "procedural_pair_ids": 32,
+  "prompt_cases": 64,
+  "repeated_prompt_strings": 14,
+  "sampling_notes": "The generator samples clean arithmetic source tuples without replacement, then chooses counterfactual right operands independently of previously used prompt strings. A changed prompt can duplicate another clean or changed prompt. All copy pairs use a shared nonzero modular offset.",
+  "schema": "BASIL-CODA-BC01/prompt-overlap-audit/v1",
+  "source_fixtures": "results/pilot32/fixtures.json",
+  "unique_prompt_strings": 50,
+  "unique_unordered_prompt_pairs": 31
+}

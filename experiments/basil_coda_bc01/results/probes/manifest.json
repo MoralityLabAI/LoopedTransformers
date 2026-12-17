@@ -1,0 +1,35 @@
+{
+  "checkpoint_weights_loaded_or_changed": false,
+  "class_count": 10,
+  "evidence": "adaptive_development_diagnostic",
+  "experiment_id": "BASIL-CODA-BC01-LINEAR-READOUT",
+  "features": "saved answer-position BF16 hidden states converted to FP32",
+  "fold_assignment": "prompt-sharing connected components, largest first, seeded-hash tie order, least-loaded fold",
+  "fold_count": 4,
+  "hyperparameter_selection_after_outcomes": false,
+  "independence_attested": false,
+  "preprocessing": "train-only feature mean and population standard deviation; std <= 1e-8 replaced by 1",
+  "python": "3.12.16",
+  "ridge": 1.0,
+  "ridge_objective": "sum squared residuals + lambda times squared coefficient norm; intercept unpenalized",
+  "script_sha256": "2762478ac8715246decfc67672a001720bde011240735d2bdd0d39249ea433df",
+  "sealed_readout": false,
+  "seed": 18261210,
+  "shuffle": "one fold-local training-label permutation per fold, shared across stages, counts preserved",
+  "solve_dtype": "float64 dual solve after FP32 feature conversion",
+  "source_files": {
+    "pilot32": {
+      "answer_states.safetensors": "1a82fbe8ef5b7d51815247ad8a019ff2124115779bde8ebe0f2eec5fd86d628a",
+      "fixtures.json": "7357d590b304ffa76f8963d497f5b05deabb44117a9b3d766efe4a55215e6bc7",
+      "manifest.json": "3433e255232fa23d26848ef6305ae54486bb0bde2e89f1d879548f84a52efda9",
+      "raw.jsonl": "8b758227f9031a4c100f90ca18d6e1d33574c98f6bca8f6ead5dc978e6011608"
+    },
+    "stress32": {
+      "answer_states.safetensors": "f7c91d28943f39c13971f9b104c9a4e910be27a1ba2bf32536e1536f8682c24d",
+      "fixtures.json": "2636fc07ea299faff08d9d41b5dd8b66fbe1b50e52eb0abacde5a983ceb66b90",
+      "manifest.json": "7163df08801f73d40c077c443eb7a92271b4b30589f23ff624a528ccf59cf023",
+      "raw.jsonl": "84443862289264d9c9953344588e1c95b85d8d72c08a7ad19d592b9f1972a637"
+    }
+  },
+  "torch": "2.15.0+cpu"
+}

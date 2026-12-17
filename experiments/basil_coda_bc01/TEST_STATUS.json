@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-10",
+  "adapter_unit_tests": {
+    "passed": 5,
+    "failed": 0
+  },
+  "evidence_unit_tests": {
+    "passed": 6,
+    "failed": 0
+  },
+  "python_compileall": "passed",
+  "git_diff_check": "passed",
+  "native_receipt_checks": {
+    "pilot32": {
+      "source_snapshot_hashes_verified": 6,
+      "parity_cases": 2,
+      "identity_patches": 192,
+      "hidden_max_abs": 0,
+      "scored_rows": 1536
+    },
+    "stress32": {
+      "source_snapshot_hashes_verified": 8,
+      "parity_cases": 2,
+      "identity_patches": 192,
+      "hidden_max_abs": 0,
+      "scored_rows": 1536
+    },
+    "rollout_elementary": {
+      "sampler_law_check": "passed",
+      "completed_generation_arms": 96,
+      "paired_noise_checked": true
+    },
+    "rollout_stress": {
+      "sampler_law_check": "passed",
+      "completed_generation_arms": 96,
+      "paired_noise_checked": true
+    }
+  },
+  "gpu_parity": "not_run",
+  "core_or_coda_weight_training": "not_run",
+  "scientific_confirmation": "inconclusive; all data exposed and independence unverified"
+}

@@ -1,0 +1,922 @@
+[
+  {
+    "candidate_digits": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "clean_answer": "7",
+    "clean_prompt": "What is 3 + 4? Reply with one digit.",
+    "corrupt_answer": "8",
+    "corrupt_prompt": "What is 3 + 5? Reply with one digit.",
+    "family": "arithmetic",
+    "fixture_version": 1,
+    "operation": "add",
+    "root_id": "bc01-dev-s20261210-r000",
+    "source": {
+      "a": 3,
+      "b": 4,
+      "changed_b": 5,
+      "changed_slot": "right_operand"
+    },
+    "split": "development"
+  },
+  {
+    "candidate_digits": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "clean_answer": "3",
+    "clean_prompt": "What is 3 - 0? Reply with one digit.",
+    "corrupt_answer": "1",
+    "corrupt_prompt": "What is 3 - 2? Reply with one digit.",
+    "family": "arithmetic",
+    "fixture_version": 1,
+    "operation": "subtract",
+    "root_id": "bc01-dev-s20261210-r001",
+    "source": {
+      "a": 3,
+      "b": 0,
+      "changed_b": 2,
+      "changed_slot": "right_operand"
+    },
+    "split": "development"
+  },
+  {
+    "candidate_digits": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "clean_answer": "7",
+    "clean_prompt": "What is 5 + 2? Reply with one digit.",
+    "corrupt_answer": "8",
+    "corrupt_prompt": "What is 5 + 3? Reply with one digit.",
+    "family": "arithmetic",
+    "fixture_version": 1,
+    "operation": "add",
+    "root_id": "bc01-dev-s20261210-r002",
+    "source": {
+      "a": 5,
+      "b": 2,
+      "changed_b": 3,
+      "changed_slot": "right_operand"
+    },
+    "split": "development"
+  },
+  {
+    "candidate_digits": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "clean_answer": "6",
+    "clean_prompt": "Copy this digit: 6. Reply with one digit.",
+    "corrupt_answer": "3",
+    "corrupt_prompt": "Copy this digit: 3. Reply with one digit.",
+    "family": "copy",
+    "fixture_version": 1,
+    "operation": "copy",
+    "root_id": "bc01-dev-s20261210-r003",
+    "source": {
+      "changed_digit": 3,
+      "changed_slot": "copied_digit",
+      "digit": 6
+    },
+    "split": "development"
+  },
+  {
+    "candidate_digits": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "clean_answer": "0",
+    "clean_prompt": "What is 5 - 5? Reply with one digit.",
+    "corrupt_answer": "5",
+    "corrupt_prompt": "What is 5 - 0? Reply with one digit.",
+    "family": "arithmetic",
+    "fixture_version": 1,
+    "operation": "subtract",
+    "root_id": "bc01-dev-s20261210-r004",
+    "source": {
+      "a": 5,
+      "b": 5,
+      "changed_b": 0,
+      "changed_slot": "right_operand"
+    },
+    "split": "development"
+  },
+  {
+    "candidate_digits": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "clean_answer": "8",
+    "clean_prompt": "What is 6 + 2? Reply with one digit.",
+    "corrupt_answer": "7",
+    "corrupt_prompt": "What is 6 + 1? Reply with one digit.",
+    "family": "arithmetic",
+    "fixture_version": 1,
+    "operation": "add",
+    "root_id": "bc01-dev-s20261210-r005",
+    "source": {
+      "a": 6,
+      "b": 2,
+      "changed_b": 1,
+      "changed_slot": "right_operand"
+    },
+    "split": "development"
+  },
+  {
+    "candidate_digits": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "clean_answer": "0",
+    "clean_prompt": "What is 7 - 7? Reply with one digit.",
+    "corrupt_answer": "2",
+    "corrupt_prompt": "What is 7 - 5? Reply with one digit.",
+    "family": "arithmetic",
+    "fixture_version": 1,
+    "operation": "subtract",
+    "root_id": "bc01-dev-s20261210-r006",
+    "source": {
+      "a": 7,
+      "b": 7,
+      "changed_b": 5,
+      "changed_slot": "right_operand"
+    },
+    "split": "development"
+  },
+  {
+    "candidate_digits": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "clean_answer": "7",
+    "clean_prompt": "Copy this digit: 7. Reply with one digit.",
+    "corrupt_answer": "4",
+    "corrupt_prompt": "Copy this digit: 4. Reply with one digit.",
+    "family": "copy",
+    "fixture_version": 1,
+    "operation": "copy",
+    "root_id": "bc01-dev-s20261210-r007",
+    "source": {
+      "changed_digit": 4,
+      "changed_slot": "copied_digit",
+      "digit": 7
+    },
+    "split": "development"
+  },
+  {
+    "candidate_digits": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "clean_answer": "8",
+    "clean_prompt": "What is 3 + 5? Reply with one digit.",
+    "corrupt_answer": "7",
+    "corrupt_prompt": "What is 3 + 4? Reply with one digit.",
+    "family": "arithmetic",
+    "fixture_version": 1,
+    "operation": "add",
+    "root_id": "bc01-dev-s20261210-r008",
+    "source": {
+      "a": 3,
+      "b": 5,
+      "changed_b": 4,
+      "changed_slot": "right_operand"
+    },
+    "split": "development"
+  },
+  {
+    "candidate_digits": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "clean_answer": "1",
+    "clean_prompt": "What is 7 - 6? Reply with one digit.",
+    "corrupt_answer": "5",
+    "corrupt_prompt": "What is 7 - 2? Reply with one digit.",
+    "family": "arithmetic",
+    "fixture_version": 1,
+    "operation": "subtract",
+    "root_id": "bc01-dev-s20261210-r009",
+    "source": {
+      "a": 7,
+      "b": 6,
+      "changed_b": 2,
+      "changed_slot": "right_operand"
+    },
+    "split": "development"
+  },
+  {
+    "candidate_digits": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "clean_answer": "5",
+    "clean_prompt": "What is 4 + 1? Reply with one digit.",
+    "corrupt_answer": "6",
+    "corrupt_prompt": "What is 4 + 2? Reply with one digit.",
+    "family": "arithmetic",
+    "fixture_version": 1,
+    "operation": "add",
+    "root_id": "bc01-dev-s20261210-r010",
+    "source": {
+      "a": 4,
+      "b": 1,
+      "changed_b": 2,
+      "changed_slot": "right_operand"
+    },
+    "split": "development"
+  },
+  {
+    "candidate_digits": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "clean_answer": "5",
+    "clean_prompt": "Copy this digit: 5. Reply with one digit.",
+    "corrupt_answer": "2",
+    "corrupt_prompt": "Copy this digit: 2. Reply with one digit.",
+    "family": "copy",
+    "fixture_version": 1,
+    "operation": "copy",
+    "root_id": "bc01-dev-s20261210-r011",
+    "source": {
+      "changed_digit": 2,
+      "changed_slot": "copied_digit",
+      "digit": 5
+    },
+    "split": "development"
+  },
+  {
+    "candidate_digits": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "clean_answer": "5",
+    "clean_prompt": "What is 9 - 4? Reply with one digit.",
+    "corrupt_answer": "8",
+    "corrupt_prompt": "What is 9 - 1? Reply with one digit.",
+    "family": "arithmetic",
+    "fixture_version": 1,
+    "operation": "subtract",
+    "root_id": "bc01-dev-s20261210-r012",
+    "source": {
+      "a": 9,
+      "b": 4,
+      "changed_b": 1,
+      "changed_slot": "right_operand"
+    },
+    "split": "development"
+  },
+  {
+    "candidate_digits": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "clean_answer": "7",
+    "clean_prompt": "What is 6 + 1? Reply with one digit.",
+    "corrupt_answer": "6",
+    "corrupt_prompt": "What is 6 + 0? Reply with one digit.",
+    "family": "arithmetic",
+    "fixture_version": 1,
+    "operation": "add",
+    "root_id": "bc01-dev-s20261210-r013",
+    "source": {
+      "a": 6,
+      "b": 1,
+      "changed_b": 0,
+      "changed_slot": "right_operand"
+    },
+    "split": "development"
+  },
+  {
+    "candidate_digits": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "clean_answer": "3",
+    "clean_prompt": "What is 6 - 3? Reply with one digit.",
+    "corrupt_answer": "2",
+    "corrupt_prompt": "What is 6 - 4? Reply with one digit.",
+    "family": "arithmetic",
+    "fixture_version": 1,
+    "operation": "subtract",
+    "root_id": "bc01-dev-s20261210-r014",
+    "source": {
+      "a": 6,
+      "b": 3,
+      "changed_b": 4,
+      "changed_slot": "right_operand"
+    },
+    "split": "development"
+  },
+  {
+    "candidate_digits": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "clean_answer": "9",
+    "clean_prompt": "Copy this digit: 9. Reply with one digit.",
+    "corrupt_answer": "6",
+    "corrupt_prompt": "Copy this digit: 6. Reply with one digit.",
+    "family": "copy",
+    "fixture_version": 1,
+    "operation": "copy",
+    "root_id": "bc01-dev-s20261210-r015",
+    "source": {
+      "changed_digit": 6,
+      "changed_slot": "copied_digit",
+      "digit": 9
+    },
+    "split": "development"
+  },
+  {
+    "candidate_digits": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "clean_answer": "6",
+    "clean_prompt": "What is 2 + 4? Reply with one digit.",
+    "corrupt_answer": "2",
+    "corrupt_prompt": "What is 2 + 0? Reply with one digit.",
+    "family": "arithmetic",
+    "fixture_version": 1,
+    "operation": "add",
+    "root_id": "bc01-dev-s20261210-r016",
+    "source": {
+      "a": 2,
+      "b": 4,
+      "changed_b": 0,
+      "changed_slot": "right_operand"
+    },
+    "split": "development"
+  },
+  {
+    "candidate_digits": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "clean_answer": "0",
+    "clean_prompt": "What is 4 - 4? Reply with one digit.",
+    "corrupt_answer": "4",
+    "corrupt_prompt": "What is 4 - 0? Reply with one digit.",
+    "family": "arithmetic",
+    "fixture_version": 1,
+    "operation": "subtract",
+    "root_id": "bc01-dev-s20261210-r017",
+    "source": {
+      "a": 4,
+      "b": 4,
+      "changed_b": 0,
+      "changed_slot": "right_operand"
+    },
+    "split": "development"
+  },
+  {
+    "candidate_digits": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "clean_answer": "4",
+    "clean_prompt": "What is 2 + 2? Reply with one digit.",
+    "corrupt_answer": "2",
+    "corrupt_prompt": "What is 2 + 0? Reply with one digit.",
+    "family": "arithmetic",
+    "fixture_version": 1,
+    "operation": "add",
+    "root_id": "bc01-dev-s20261210-r018",
+    "source": {
+      "a": 2,
+      "b": 2,
+      "changed_b": 0,
+      "changed_slot": "right_operand"
+    },
+    "split": "development"
+  },
+  {
+    "candidate_digits": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "clean_answer": "2",
+    "clean_prompt": "Copy this digit: 2. Reply with one digit.",
+    "corrupt_answer": "9",
+    "corrupt_prompt": "Copy this digit: 9. Reply with one digit.",
+    "family": "copy",
+    "fixture_version": 1,
+    "operation": "copy",
+    "root_id": "bc01-dev-s20261210-r019",
+    "source": {
+      "changed_digit": 9,
+      "changed_slot": "copied_digit",
+      "digit": 2
+    },
+    "split": "development"
+  },
+  {
+    "candidate_digits": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "clean_answer": "0",
+    "clean_prompt": "What is 9 - 9? Reply with one digit.",
+    "corrupt_answer": "3",
+    "corrupt_prompt": "What is 9 - 6? Reply with one digit.",
+    "family": "arithmetic",
+    "fixture_version": 1,
+    "operation": "subtract",
+    "root_id": "bc01-dev-s20261210-r020",
+    "source": {
+      "a": 9,
+      "b": 9,
+      "changed_b": 6,
+      "changed_slot": "right_operand"
+    },
+    "split": "development"
+  },
+  {
+    "candidate_digits": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "clean_answer": "7",
+    "clean_prompt": "What is 4 + 3? Reply with one digit.",
+    "corrupt_answer": "8",
+    "corrupt_prompt": "What is 4 + 4? Reply with one digit.",
+    "family": "arithmetic",
+    "fixture_version": 1,
+    "operation": "add",
+    "root_id": "bc01-dev-s20261210-r021",
+    "source": {
+      "a": 4,
+      "b": 3,
+      "changed_b": 4,
+      "changed_slot": "right_operand"
+    },
+    "split": "development"
+  },
+  {
+    "candidate_digits": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "clean_answer": "1",
+    "clean_prompt": "What is 5 - 4? Reply with one digit.",
+    "corrupt_answer": "5",
+    "corrupt_prompt": "What is 5 - 0? Reply with one digit.",
+    "family": "arithmetic",
+    "fixture_version": 1,
+    "operation": "subtract",
+    "root_id": "bc01-dev-s20261210-r022",
+    "source": {
+      "a": 5,
+      "b": 4,
+      "changed_b": 0,
+      "changed_slot": "right_operand"
+    },
+    "split": "development"
+  },
+  {
+    "candidate_digits": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "clean_answer": "1",
+    "clean_prompt": "Copy this digit: 1. Reply with one digit.",
+    "corrupt_answer": "8",
+    "corrupt_prompt": "Copy this digit: 8. Reply with one digit.",
+    "family": "copy",
+    "fixture_version": 1,
+    "operation": "copy",
+    "root_id": "bc01-dev-s20261210-r023",
+    "source": {
+      "changed_digit": 8,
+      "changed_slot": "copied_digit",
+      "digit": 1
+    },
+    "split": "development"
+  },
+  {
+    "candidate_digits": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "clean_answer": "5",
+    "clean_prompt": "What is 1 + 4? Reply with one digit.",
+    "corrupt_answer": "7",
+    "corrupt_prompt": "What is 1 + 6? Reply with one digit.",
+    "family": "arithmetic",
+    "fixture_version": 1,
+    "operation": "add",
+    "root_id": "bc01-dev-s20261210-r024",
+    "source": {
+      "a": 1,
+      "b": 4,
+      "changed_b": 6,
+      "changed_slot": "right_operand"
+    },
+    "split": "development"
+  },
+  {
+    "candidate_digits": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "clean_answer": "7",
+    "clean_prompt": "What is 8 - 1? Reply with one digit.",
+    "corrupt_answer": "0",
+    "corrupt_prompt": "What is 8 - 8? Reply with one digit.",
+    "family": "arithmetic",
+    "fixture_version": 1,
+    "operation": "subtract",
+    "root_id": "bc01-dev-s20261210-r025",
+    "source": {
+      "a": 8,
+      "b": 1,
+      "changed_b": 8,
+      "changed_slot": "right_operand"
+    },
+    "split": "development"
+  },
+  {
+    "candidate_digits": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "clean_answer": "8",
+    "clean_prompt": "What is 4 + 4? Reply with one digit.",
+    "corrupt_answer": "9",
+    "corrupt_prompt": "What is 4 + 5? Reply with one digit.",
+    "family": "arithmetic",
+    "fixture_version": 1,
+    "operation": "add",
+    "root_id": "bc01-dev-s20261210-r026",
+    "source": {
+      "a": 4,
+      "b": 4,
+      "changed_b": 5,
+      "changed_slot": "right_operand"
+    },
+    "split": "development"
+  },
+  {
+    "candidate_digits": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "clean_answer": "8",
+    "clean_prompt": "Copy this digit: 8. Reply with one digit.",
+    "corrupt_answer": "5",
+    "corrupt_prompt": "Copy this digit: 5. Reply with one digit.",
+    "family": "copy",
+    "fixture_version": 1,
+    "operation": "copy",
+    "root_id": "bc01-dev-s20261210-r027",
+    "source": {
+      "changed_digit": 5,
+      "changed_slot": "copied_digit",
+      "digit": 8
+    },
+    "split": "development"
+  },
+  {
+    "candidate_digits": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "clean_answer": "5",
+    "clean_prompt": "What is 6 - 1? Reply with one digit.",
+    "corrupt_answer": "1",
+    "corrupt_prompt": "What is 6 - 5? Reply with one digit.",
+    "family": "arithmetic",
+    "fixture_version": 1,
+    "operation": "subtract",
+    "root_id": "bc01-dev-s20261210-r028",
+    "source": {
+      "a": 6,
+      "b": 1,
+      "changed_b": 5,
+      "changed_slot": "right_operand"
+    },
+    "split": "development"
+  },
+  {
+    "candidate_digits": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "clean_answer": "6",
+    "clean_prompt": "What is 1 + 5? Reply with one digit.",
+    "corrupt_answer": "5",
+    "corrupt_prompt": "What is 1 + 4? Reply with one digit.",
+    "family": "arithmetic",
+    "fixture_version": 1,
+    "operation": "add",
+    "root_id": "bc01-dev-s20261210-r029",
+    "source": {
+      "a": 1,
+      "b": 5,
+      "changed_b": 4,
+      "changed_slot": "right_operand"
+    },
+    "split": "development"
+  },
+  {
+    "candidate_digits": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "clean_answer": "9",
+    "clean_prompt": "What is 9 - 0? Reply with one digit.",
+    "corrupt_answer": "2",
+    "corrupt_prompt": "What is 9 - 7? Reply with one digit.",
+    "family": "arithmetic",
+    "fixture_version": 1,
+    "operation": "subtract",
+    "root_id": "bc01-dev-s20261210-r030",
+    "source": {
+      "a": 9,
+      "b": 0,
+      "changed_b": 7,
+      "changed_slot": "right_operand"
+    },
+    "split": "development"
+  },
+  {
+    "candidate_digits": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "clean_answer": "4",
+    "clean_prompt": "Copy this digit: 4. Reply with one digit.",
+    "corrupt_answer": "1",
+    "corrupt_prompt": "Copy this digit: 1. Reply with one digit.",
+    "family": "copy",
+    "fixture_version": 1,
+    "operation": "copy",
+    "root_id": "bc01-dev-s20261210-r031",
+    "source": {
+      "changed_digit": 1,
+      "changed_slot": "copied_digit",
+      "digit": 4
+    },
+    "split": "development"
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "alpha": "0.05",
+  "confirm_units_planned": 32,
+  "contrast_id": "coda3_vs_coda7",
+  "experiment_id": "BASIL-CODA-BC01",
+  "heldout_sealed": false,
+  "independent_unit": "A newly sampled procedural source puzzle; coda depths, patch arms, token noise and loop noise are repeated measurements of that puzzle. Checkpoint replication count is one.",
+  "measurement_resolution": "0",
+  "pilot": [],
+  "pilot_from_development_only": true,
+  "planned_comparisons": 10,
+  "planning_notes": {
+    "confirmation_units_interpretation": "32 is a hypothetical budget scenario required by the planner schema. This development pilot creates no confirmation cohort and authorizes no confirmation run.",
+    "direction": "Positive first-position correctness gain from the shorter coda is the candidate damage signal. This endpoint measures one token, not complete-answer generation.",
+    "independence": "Set units_independent only after auditing source puzzle identifiers and generation provenance. Distinct noise seeds on one puzzle do not create roots.",
+    "initial_state": "One initial-noise snapshot at alpha=0.001. Both paired prompt members are repeated measurements within their source root.",
+    "measurement_resolution_interpretation": "Binary correctness is computed exactly against the procedural oracle. Aggregate score discreteness and sample uncertainty remain explicit in the receipts.",
+    "missing_shams": "An absent measured sham stays absent. A same-state patch is zero-dose delivery parity and cannot calibrate a nonzero-dose donor-patch null. Dose-matched shuffled-coordinate donor-patch shams belong to the patch contrast; they do not calibrate the coda-prefix deletion contrast.",
+    "primary_contrast": "Three-block coda prefix versus the original seven-block coda, with the original final normalization and vocabulary head, for exact first-answer-position full-vocabulary argmax on the same source puzzle and diffusion state.",
+    "scope": "Development-only exploratory pilot; no equivalence, population refutation, coda reasoning mechanism, or trained compactification claim is authorized by this plan.",
+    "target_interpretation": "0.20 is a hypothetical planning effect above the 0.10 scientific floor. It is not an observed effect."
+  },
+  "schema_version": 1,
+  "scientific_min_effect": "0.10",
+  "sham_confidence": "0.95",
+  "sham_quantile": "0.95",
+  "status": "AWAITING_MEASURED_ROOT_EFFECTS_AND_MATCHED_SHAMS",
+  "target_effect": "0.20",
+  "units_independent": false
+}

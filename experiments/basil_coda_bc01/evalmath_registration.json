@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "experiment_id": "BASIL-CODA-BC01-CODA3-VS-CODA7",
+  "contrast_id": "coda3_vs_coda7",
+  "target_population": "The recorded arithmetic and copy-control generator for this single pinned Basil-1B checkpoint; task-level generalization only.",
+  "evaluation_mode": "sampled",
+  "alpha": "0.05",
+  "minimum_effect": "0.10",
+  "planned_comparisons": 17,
+  "hypothesis_preregistered": false,
+  "sealed_readout": false,
+  "clusters_independent": false,
+  "exchangeable_pair_labels": false,
+  "primary_contrast": {
+    "candidate": "Original first three coda blocks, followed by the original final normalization and vocabulary head.",
+    "baseline": "Original seven coda blocks, followed by the original final normalization and vocabulary head.",
+    "endpoint": "Exact first-answer-position full-vocabulary argmax correctness on matched puzzle, token-noise state, recurrent-state initialization and diffusion step. This is a first-token endpoint, not full-answer generation.",
+    "direction": "candidate_correct minus control_correct",
+    "scientific_min_effect": "0.10",
+    "estimand": "Equal-root mean of within-root paired correctness differences."
+  },
+  "family": {
+    "truncation_comparisons": [
+      "coda0_vs_coda7",
+      "coda1_vs_coda7",
+      "coda2_vs_coda7",
+      "coda3_vs_coda7",
+      "coda4_vs_coda7",
+      "coda5_vs_coda7",
+      "coda6_vs_coda7"
+    ],
+    "causal_patch_comparisons": [
+      "answer_patch_at_coda0_vs_matched_sham",
+      "answer_patch_at_coda3_vs_matched_sham",
+      "answer_patch_at_coda5_vs_matched_sham"
+    ],
+    "unrun_arms": "Preserve missing arms as never run. Any additional scored contrast increases the actual family and remains exposed-data exploration.",
+    "single_block_omission_comparisons": [
+      "omit_physical_coda_7_vs_full",
+      "omit_physical_coda_8_vs_full",
+      "omit_physical_coda_9_vs_full",
+      "omit_physical_coda_10_vs_full",
+      "omit_physical_coda_11_vs_full",
+      "omit_physical_coda_12_vs_full",
+      "omit_physical_coda_13_vs_full"
+    ]
+  },
+  "root_plan": {
+    "minimum_development_roots": 24,
+    "maximum_development_roots": 32,
+    "unit": "New procedural source puzzle",
+    "repeated_measures": [
+      "paired prompt member",
+      "coda depth",
+      "patch arm",
+      "token-noise seed",
+      "core-noise seed",
+      "diffusion iteration"
+    ],
+    "initial_diffusion_alpha": "0.001",
+    "initial_snapshots_per_prompt": 1,
+    "bounded_supplements": "Additional development roots or rollout endpoints require separate receipts and an explicit record of their selection exposure and comparison count.",
+    "checkpoint_count": 1,
+    "actual_root_count": null,
+    "actual_case_count": null,
+    "answer_prefix": "The answer is ",
+    "format_selection": "Selected using the same eight calibration prompt strings in two runs; four strings also occur in pilot32. All records remain development."
+  },
+  "controls": {
+    "same_state_patch": "Engineering delivery parity at zero displacement.",
+    "shuffled_coordinate_delta": "For each donor patch at coda stage 0, 3 or 5, shuffle coordinates of the measured donor-minus-recipient delta at the same answer position and preserve its norm. Audit the delivered displacement. This control calibrates the corresponding donor-patch contrast, not prefix deletion.",
+    "copy_tasks": "Check whether output-format and copying behavior explain coda effects on the procedural tasks.",
+    "paired_randomness": "Reuse the same sampled token noise and recurrent initialization across comparisons within each source puzzle."
+  },
+  "evidence_scope": {
+    "classification": "Exploratory development pilot with one checkpoint.",
+    "readout_selection_exposure": "All outcomes are exposed development data.",
+    "adapter_training": "No adapter is trained in the first pass.",
+    "sham_floor": null,
+    "sham_floor_status": "Scientific sham calibration for the primary coda-prefix deletion contrast is absent. Donor-patch shams are a separate contrast. No external bound is assumed.",
+    "test_assumptions": "Independence and paired-label exchangeability remain unverified until source and sampling audits. Set neither flag from row count alone.",
+    "confirmation": "No sealed confirmation cohort exists. A fresh protocol and readout are needed for confirmatory mechanism claims.",
+    "interpretation": "Earlier recoverability through the final head is an observational readout. Coda bypass can change the state distribution. Neither alone establishes destruction of useful information or completion of reasoning."
+  },
+  "source_revisions": {
+    "LoopedTransformers": "68eb6f1c2cca99809e83142f6802c429decb6d3a",
+    "EvalMath": "814bc8f4bdac895f13c2811a204ba711503b8516"
+  }
+}

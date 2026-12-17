@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/3f10ab477f2f/EvalMath/skills/evalmath-mechinterp-power/scripts/preflight.py", line 213, in <module>
+    if __name__=='__main__':raise SystemExit(main())
+                                             ^^^^^^
+  File "/workspace/scratch/3f10ab477f2f/EvalMath/skills/evalmath-mechinterp-power/scripts/preflight.py", line 207, in main
+    a=p.parse_args();result=preflight(json.loads(a.pilot.read_text()))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/3f10ab477f2f/EvalMath/skills/evalmath-mechinterp-power/scripts/preflight.py", line 137, in preflight
+    if not isinstance(rows,list) or not rows:raise ValueError('pilot worlds required')
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: pilot worlds required
