@@ -1,0 +1,451 @@
+{
+  "schema": "bpd-nocot-ci.lt-inventory.v1",
+  "inspected_on": "2026-12-02",
+  "repository": "MoralityLabAI/LoopedTransformers",
+  "source_commit": "68eb6f1c2cca99809e83142f6802c429decb6d3a",
+  "native_bpd_repository": "MoralityLabAI/BPD",
+  "native_bpd_commit": "722613a80d80af0e80bb9f5ac1ce83eef111e4f7",
+  "scope": "CPU native task development diagnostics",
+  "official_nocot_bench": {
+    "eligible": false,
+    "ncri": null,
+    "ncki": null,
+    "reason": "The six task teachers use a symbolic vocabulary and a terminal task head; official language-model capture remains separate."
+  },
+  "run": [
+    {
+      "gym": "lt_rmp_pointer_chase",
+      "family": "pointer_chase",
+      "status": "implemented_and_locally_validated",
+      "model": "research_gym.interp.models.build_model('LOOP-T', hidden_size=32, visits=4)",
+      "task_generator": "research_gym.interp.tasks.FAMILIES",
+      "teacher_training": {
+        "updates": 64,
+        "train_roots": 128,
+        "batch_size": 8,
+        "loss": "terminal-token cross entropy"
+      },
+      "evaluation": {
+        "development_roots": 32,
+        "depths": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "answer_kind": "terminal_class",
+        "text_cot_tokens": 0,
+        "arms": [
+          "lt_loop_t_trained",
+          "lt_native_bpd_clean",
+          "lt_native_bpd_reconstructed",
+          "lt_native_bpd_component_ablation",
+          "lt_native_bpd_sham"
+        ],
+        "root_partition": "source structure SHA256 modulo 5",
+        "physical_hook": "blocks.0"
+      },
+      "bpd": {
+        "native": true,
+        "trainer": "mechinterp.bpd.BPDTrainer",
+        "rollout_adapter": "research_gym.interp.aux_gym_v2_native_bpd.AuxRolloutAdapter",
+        "site": "blocks.0.mlp.2",
+        "components": 8,
+        "updates": 4,
+        "warmup_updates": 2,
+        "source": "722613a80d80af0e80bb9f5ac1ce83eef111e4f7",
+        "extended_from_aux_to_rmp": true
+      },
+      "checkpoint_availability": "Teacher and native factors are trained during the bounded job and persisted in its artifact.",
+      "official_eligible": false
+    },
+    {
+      "gym": "lt_rmp_gated_pointer_chase",
+      "family": "gated_pointer_chase",
+      "status": "implemented_and_locally_validated",
+      "model": "research_gym.interp.models.build_model('LOOP-T', hidden_size=32, visits=4)",
+      "task_generator": "research_gym.interp.tasks.FAMILIES",
+      "teacher_training": {
+        "updates": 64,
+        "train_roots": 128,
+        "batch_size": 8,
+        "loss": "terminal-token cross entropy"
+      },
+      "evaluation": {
+        "development_roots": 32,
+        "depths": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "answer_kind": "terminal_class",
+        "text_cot_tokens": 0,
+        "arms": [
+          "lt_loop_t_trained",
+          "lt_native_bpd_clean",
+          "lt_native_bpd_reconstructed",
+          "lt_native_bpd_component_ablation",
+          "lt_native_bpd_sham"
+        ],
+        "root_partition": "source structure SHA256 modulo 5",
+        "physical_hook": "blocks.0"
+      },
+      "bpd": {
+        "native": true,
+        "trainer": "mechinterp.bpd.BPDTrainer",
+        "rollout_adapter": "research_gym.interp.aux_gym_v2_native_bpd.AuxRolloutAdapter",
+        "site": "blocks.0.mlp.2",
+        "components": 8,
+        "updates": 4,
+        "warmup_updates": 2,
+        "source": "722613a80d80af0e80bb9f5ac1ce83eef111e4f7",
+        "extended_from_aux_to_rmp": true
+      },
+      "checkpoint_availability": "Teacher and native factors are trained during the bounded job and persisted in its artifact.",
+      "official_eligible": false
+    },
+    {
+      "gym": "lt_rmp_reachability",
+      "family": "reachability",
+      "status": "implemented_and_locally_validated",
+      "model": "research_gym.interp.models.build_model('LOOP-T', hidden_size=32, visits=4)",
+      "task_generator": "research_gym.interp.tasks.FAMILIES",
+      "teacher_training": {
+        "updates": 64,
+        "train_roots": 128,
+        "batch_size": 8,
+        "loss": "terminal-token cross entropy"
+      },
+      "evaluation": {
+        "development_roots": 32,
+        "depths": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "answer_kind": "terminal_class",
+        "text_cot_tokens": 0,
+        "arms": [
+          "lt_loop_t_trained",
+          "lt_native_bpd_clean",
+          "lt_native_bpd_reconstructed",
+          "lt_native_bpd_component_ablation",
+          "lt_native_bpd_sham"
+        ],
+        "root_partition": "source structure SHA256 modulo 5",
+        "physical_hook": "blocks.0"
+      },
+      "bpd": {
+        "native": true,
+        "trainer": "mechinterp.bpd.BPDTrainer",
+        "rollout_adapter": "research_gym.interp.aux_gym_v2_native_bpd.AuxRolloutAdapter",
+        "site": "blocks.0.mlp.2",
+        "components": 8,
+        "updates": 4,
+        "warmup_updates": 2,
+        "source": "722613a80d80af0e80bb9f5ac1ce83eef111e4f7",
+        "extended_from_aux_to_rmp": true
+      },
+      "checkpoint_availability": "Teacher and native factors are trained during the bounded job and persisted in its artifact.",
+      "official_eligible": false
+    },
+    {
+      "gym": "lt_rmp_sudoku4",
+      "family": "sudoku4",
+      "status": "implemented_and_locally_validated",
+      "model": "research_gym.interp.models.build_model('LOOP-T', hidden_size=32, visits=4)",
+      "task_generator": "research_gym.interp.tasks.FAMILIES",
+      "teacher_training": {
+        "updates": 64,
+        "train_roots": 128,
+        "batch_size": 8,
+        "loss": "terminal-token cross entropy"
+      },
+      "evaluation": {
+        "development_roots": 32,
+        "depths": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "answer_kind": "terminal_class",
+        "text_cot_tokens": 0,
+        "arms": [
+          "lt_loop_t_trained",
+          "lt_native_bpd_clean",
+          "lt_native_bpd_reconstructed",
+          "lt_native_bpd_component_ablation",
+          "lt_native_bpd_sham"
+        ],
+        "root_partition": "source structure SHA256 modulo 5",
+        "physical_hook": "blocks.0"
+      },
+      "bpd": {
+        "native": true,
+        "trainer": "mechinterp.bpd.BPDTrainer",
+        "rollout_adapter": "research_gym.interp.aux_gym_v2_native_bpd.AuxRolloutAdapter",
+        "site": "blocks.0.mlp.2",
+        "components": 8,
+        "updates": 4,
+        "warmup_updates": 2,
+        "source": "722613a80d80af0e80bb9f5ac1ce83eef111e4f7",
+        "extended_from_aux_to_rmp": true
+      },
+      "checkpoint_availability": "Teacher and native factors are trained during the bounded job and persisted in its artifact.",
+      "official_eligible": false
+    },
+    {
+      "gym": "lt_aux_masked_pointer_chase",
+      "family": "masked_pointer_chase",
+      "status": "implemented_and_locally_validated",
+      "model": "research_gym.interp.models.build_model('LOOP-T', hidden_size=32, visits=4)",
+      "task_generator": "research_gym.interp.tasks.FAMILIES",
+      "teacher_training": {
+        "updates": 64,
+        "train_roots": 128,
+        "batch_size": 8,
+        "loss": "terminal-token cross entropy"
+      },
+      "evaluation": {
+        "development_roots": 32,
+        "depths": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "answer_kind": "terminal_class",
+        "text_cot_tokens": 0,
+        "arms": [
+          "lt_loop_t_trained",
+          "lt_native_bpd_clean",
+          "lt_native_bpd_reconstructed",
+          "lt_native_bpd_component_ablation",
+          "lt_native_bpd_sham"
+        ],
+        "root_partition": "source structure SHA256 modulo 5",
+        "physical_hook": "blocks.0"
+      },
+      "bpd": {
+        "native": true,
+        "trainer": "mechinterp.bpd.BPDTrainer",
+        "rollout_adapter": "research_gym.interp.aux_gym_v2_native_bpd.AuxRolloutAdapter",
+        "site": "blocks.0.mlp.2",
+        "components": 8,
+        "updates": 4,
+        "warmup_updates": 2,
+        "source": "722613a80d80af0e80bb9f5ac1ce83eef111e4f7",
+        "extended_from_aux_to_rmp": false
+      },
+      "checkpoint_availability": "Teacher and native factors are trained during the bounded job and persisted in its artifact.",
+      "official_eligible": false
+    },
+    {
+      "gym": "lt_aux_modular_recurrence",
+      "family": "modular_recurrence",
+      "status": "implemented_and_locally_validated",
+      "model": "research_gym.interp.models.build_model('LOOP-T', hidden_size=32, visits=4)",
+      "task_generator": "research_gym.interp.tasks.FAMILIES",
+      "teacher_training": {
+        "updates": 64,
+        "train_roots": 128,
+        "batch_size": 8,
+        "loss": "terminal-token cross entropy"
+      },
+      "evaluation": {
+        "development_roots": 32,
+        "depths": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "answer_kind": "terminal_class",
+        "text_cot_tokens": 0,
+        "arms": [
+          "lt_loop_t_trained",
+          "lt_native_bpd_clean",
+          "lt_native_bpd_reconstructed",
+          "lt_native_bpd_component_ablation",
+          "lt_native_bpd_sham"
+        ],
+        "root_partition": "source structure SHA256 modulo 5",
+        "physical_hook": "blocks.0"
+      },
+      "bpd": {
+        "native": true,
+        "trainer": "mechinterp.bpd.BPDTrainer",
+        "rollout_adapter": "research_gym.interp.aux_gym_v2_native_bpd.AuxRolloutAdapter",
+        "site": "blocks.0.mlp.2",
+        "components": 8,
+        "updates": 4,
+        "warmup_updates": 2,
+        "source": "722613a80d80af0e80bb9f5ac1ce83eef111e4f7",
+        "extended_from_aux_to_rmp": false
+      },
+      "checkpoint_availability": "Teacher and native factors are trained during the bounded job and persisted in its artifact.",
+      "official_eligible": false
+    }
+  ],
+  "shared_source_paths": [
+    "research_gym/interp/models.py",
+    "research_gym/interp/tasks.py",
+    "research_gym/interp/aux_gym_v2_native_bpd.py",
+    "research_gym/neural/looped_decoder.py",
+    "research_gym/neural/schedule_executor.py",
+    "research_gym/architecture_discovery/tasks.py",
+    "research_gym/envs",
+    "research_gym/core",
+    "lsa"
+  ],
+  "handled_elsewhere": [
+    {
+      "name": "BPD-LOOP-SLM-01",
+      "repository": "MoralityLabAI/BPD",
+      "source_commit": "42ecc8e8dc3675a839167a588767f53fba1224ff",
+      "entrypoint": "mechinterp/bpd/experiments/loop_reinforcement/decoder_pilot.py",
+      "receipt_commit": "2545440e57fbfac4f10eb71331fa49fa46f94ed0",
+      "receipt_path": "mechinterp/bpd/experiments/loop_reinforcement/decoder_ci_receipt.json",
+      "receipt_url": "https://github.com/MoralityLabAI/BPD/blob/2545440e57fbfac4f10eb71331fa49fa46f94ed0/mechinterp/bpd/experiments/loop_reinforcement/decoder_ci_receipt.json",
+      "checkpoint_kind": "Synthetic causal-token SLM trained during its run",
+      "status": "Covered by the separate BPD SLM adapter in this CI campaign.",
+      "official_eligible": false
+    }
+  ],
+  "deferred": [
+    {
+      "name": "ARG-03-N Nanbeige4.2-3B",
+      "kind": "pretrained_language_model",
+      "source_paths": [
+        "mechinterp/dark_fiber_gyms/arg03_nanbeige.py",
+        "mechinterp/dark_fiber_gyms/README.md"
+      ],
+      "source_url": "https://github.com/MoralityLabAI/LoopedTransformers/blob/68eb6f1c2cca99809e83142f6802c429decb6d3a/mechinterp/dark_fiber_gyms/README.md",
+      "checkpoint_availability": "Requires an external local checkpoint lock and pinned model adapter from Compactification-Theory.",
+      "reason": "The existing runner uses BF16 GPU execution and the external language checkpoint; this CPU matrix has neither asset.",
+      "next_requirements": [
+        "Pinned accessible checkpoint and tokenizer",
+        "Compactification-Theory model adapter",
+        "Direct-answer capture on an approved evaluation bank"
+      ],
+      "official_eligible": "Potentially eligible after checkpoint, tokenizer and capture qualification.",
+      "sealed_test_accessed": false
+    },
+    {
+      "name": "LOOPSCOPE-04 pretrained Sudoku TRM",
+      "kind": "task_specific_recurrent_model",
+      "source_paths": [
+        "mechinterp/dark_fiber_gyms/loopscope04_trm.py",
+        "mechinterp/dark_fiber_gyms/sudoku_roster.py"
+      ],
+      "source_url": "https://github.com/MoralityLabAI/LoopedTransformers/blob/68eb6f1c2cca99809e83142f6802c429decb6d3a/mechinterp/dark_fiber_gyms/README.md",
+      "checkpoint_availability": "Existing runner expects external gaoxin492 or yagizdevre 7M Sudoku checkpoints.",
+      "reason": "The campaign's bounded adapters build their own task models. The full checkpoint campaign also binds Sudoku source exclusions and a separate recurrence clock.",
+      "official_eligible": false
+    },
+    {
+      "name": "AUX-V2 attention TRM",
+      "kind": "task_specific_recurrent_model",
+      "source_paths": [
+        "research_gym/interp/aux_gym_v2_trm.py",
+        "experiments/recurrence_monitorability_v0/aux_gym_v2_20261126/MMS_03_CAUSAL_TRM.md"
+      ],
+      "source_url": "https://github.com/MoralityLabAI/LoopedTransformers/blob/68eb6f1c2cca99809e83142f6802c429decb6d3a/experiments/recurrence_monitorability_v0/aux_gym_v2_20261126/MMS_03_CAUSAL_TRM.md",
+      "checkpoint_availability": "Trained from scratch by the existing AUX adapter.",
+      "reason": "The high/low state roles need their own BPD fit and physical visit mapping. Native BPD fitting to these roles is listed as future work in its protocol.",
+      "official_eligible": false
+    },
+    {
+      "name": "AUX-V2 factor memory and native warm start",
+      "kind": "memory_companion",
+      "source_paths": [
+        "research_gym/interp/aux_gym_v2_memory.py",
+        "research_gym/interp/aux_gym_v2_native_bpd.py",
+        "experiments/recurrence_monitorability_v0/aux_gym_v2_20261126/MMS_02_NATIVE_BPD.md"
+      ],
+      "source_url": "https://github.com/MoralityLabAI/LoopedTransformers/blob/68eb6f1c2cca99809e83142f6802c429decb6d3a/experiments/recurrence_monitorability_v0/aux_gym_v2_20261126/MMS_02_NATIVE_BPD.md",
+      "checkpoint_availability": "Requires a teacher checkpoint, paired data manifest and matching learned factor receipt.",
+      "reason": "Current jobs compare recurrence and native component interventions. Memory experiments require MiB budgets, frozen basis controls and task updates with a separate accounting contract.",
+      "native_bpd_role": "Learned output-span initialization for an auxiliary memory loss.",
+      "official_eligible": false
+    },
+    {
+      "name": "AUX-V2 native donor-swap causal evaluator",
+      "kind": "memory_causal_companion",
+      "source_paths": [
+        "research_gym/interp/aux_gym_v2_native_causal.py",
+        "experiments/recurrence_monitorability_v0/aux_gym_v2_20261126/MMS_03_CAUSAL_TRM.md"
+      ],
+      "source_url": "https://github.com/MoralityLabAI/LoopedTransformers/blob/68eb6f1c2cca99809e83142f6802c429decb6d3a/experiments/recurrence_monitorability_v0/aux_gym_v2_20261126/MMS_03_CAUSAL_TRM.md",
+      "checkpoint_availability": "Loads the exact teacher and fitted V/U artifacts.",
+      "reason": "Requires donor pairs, competent clean inputs and matched physical dose controls. The current CI records direct terminal answers and single-component ablation.",
+      "official_eligible": false
+    },
+    {
+      "name": "MOLT-GOBLIN prefix and observer memory gyms",
+      "kind": "memory_companion",
+      "source_paths": [
+        "experiments/molt_goblin_v1/pilot.py",
+        "experiments/molt_goblin_v1/mms_observer.py",
+        "experiments/molt_goblin_v1/README.md",
+        "experiments/molt_goblin_v1/OBSERVER_MEMORY.md"
+      ],
+      "source_url": "https://github.com/MoralityLabAI/LoopedTransformers/blob/68eb6f1c2cca99809e83142f6802c429decb6d3a/experiments/molt_goblin_v1/OBSERVER_MEMORY.md",
+      "checkpoint_availability": "Tiny seven-symbol prefix-sum models are trained by the existing fixtures.",
+      "reason": "Its observer map and cache protocol is separate from native BPD. The README identifies the native BPD component experiment as a proposed protocol.",
+      "official_eligible": false
+    },
+    {
+      "name": "BPD-LOOP-SLM-02 / BPD-LOOP-RL-03 follow-up",
+      "kind": "later_slm_campaign",
+      "repository": "MoralityLabAI/BPD",
+      "checkpoint_availability": "No later source pin or checkpoint receipt was established by this LT inventory.",
+      "reason": "Session continuity names these campaigns; the verified SLM source and receipt available here cover SLM-01. Later campaign status should be reconciled against its exact branch and receipt.",
+      "status": "requires_verified_source_reference",
+      "official_eligible": "Undetermined for the unverified follow-up."
+    }
+  ],
+  "prior_companion": {
+    "name": "Lite Braille Fresco and LBF21 qualification",
+    "source_path": "research/lite_braille_fresco",
+    "status": "Prior work supplies the LBF21 qualification kit; this matrix adds the six RMP/AUX task teachers.",
+    "official_eligible": false
+  },
+  "validation": {
+    "smoke_all_six_families": true,
+    "native_bpd_smoke_all_six_families": true,
+    "rmp_extension_smoke": {
+      "teacher_updates": 2,
+      "native_bpd_updates": 1,
+      "development_roots": 4,
+      "depths": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "rows_per_gym": 80,
+      "clean_and_sham_prediction_parity": true,
+      "physical_visit_counts_match": true,
+      "parameter_hashes_stable": true
+    },
+    "full_aux_modular": {
+      "teacher_updates": 64,
+      "native_bpd_updates": 4,
+      "development_roots": 32,
+      "depths": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "rows": 640,
+      "correct_per_cell": 1,
+      "accuracy_per_cell": 0.03125,
+      "interpretation": "Engineering contract passed; this bounded checkpoint did not establish task competence."
+    }
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "schema": "nocot_source_eligibility/v1",
+  "inspection_date": "2026-12-02",
+  "entries": [
+    {
+      "gym": "bpd_infer_01",
+      "repository": "MoralityLabAI/DataGoblin",
+      "commit": "82b88c8592c69fa209b57ef4dac2040db127f278",
+      "source_url": "https://github.com/MoralityLabAI/DataGoblin/blob/82b88c8592c69fa209b57ef4dac2040db127f278/Agonist/bpd_infer/backend.py",
+      "evidence_class": "native_tiny_trained_task_qualification",
+      "status": "executed_locally_and_contract_verified",
+      "official_nocot_eligible_now": false,
+      "reason": "Actual218016-parameter native Aleph,64 task-training updates, utility-weighted delta-SVD calibration, and matched controls. Language checkpoint absent.",
+      "local_execution": {
+        "seed": 101,
+        "depths": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "arms": 5,
+        "paired_roots": 16,
+        "receipt_rows": 320,
+        "parameter_training_steps": 64,
+        "validation_passed": true
+      }
+    },
+    {
+      "gym": "mms_mod7",
+      "repository": "MoralityLabAI/DataGoblin",
+      "commit": "a97e4af020abc5a6e286255715cb57249395d5c5",
+      "source_url": "https://github.com/MoralityLabAI/DataGoblin/blob/a97e4af020abc5a6e286255715cb57249395d5c5/research/dg_gym/mod7_mms.py",
+      "evidence_class": "auxiliary_terminal_classifier",
+      "status": "source_branch_not_in_ci_checkout",
+      "official_nocot_eligible_now": false,
+      "reason": "Separate PR80 source; seven-class recurrent head. Exported bilinear BPD map provenance must be supplied."
+    },
+    {
+      "gym": "molt_05",
+      "repository": "MoralityLabAI/DataGoblin",
+      "commit": "78f59cee5dbb4c9cce041e3b369e45e74a577550",
+      "source_url": "https://github.com/MoralityLabAI/DataGoblin/blob/78f59cee5dbb4c9cce041e3b369e45e74a577550/src/datagoblin/training_gym/molt_retention_steer_run.py",
+      "evidence_class": "auxiliary_retention_intervention",
+      "status": "inventory_only",
+      "official_nocot_eligible_now": false,
+      "reason": "Final task answer is computed by the host from retained facts; scorer output is retention utility."
+    },
+    {
+      "gym": "molt_04",
+      "repository": "MoralityLabAI/DataGoblin",
+      "commit": "1661b14bd63d2ce47db8d912b24407343a7c22b1",
+      "source_url": "https://github.com/MoralityLabAI/DataGoblin/blob/1661b14bd63d2ce47db8d912b24407343a7c22b1/src/datagoblin/training_gym/molt_retention_train.py",
+      "evidence_class": "auxiliary_retention_policy",
+      "status": "inventory_only",
+      "official_nocot_eligible_now": false,
+      "reason": "Final task answer is computed by the host from retained facts; scorer output is retention utility."
+    },
+    {
+      "gym": "rlt_native_reservoir",
+      "repository": "MoralityLabAI/DataGoblin",
+      "commit": "1661b14bd63d2ce47db8d912b24407343a7c22b1",
+      "source_url": "https://github.com/MoralityLabAI/DataGoblin/blob/1661b14bd63d2ce47db8d912b24407343a7c22b1/src/datagoblin/training_gym/rlt_gym/runner.py",
+      "evidence_class": "auxiliary_candidate_ranker",
+      "status": "inventory_only",
+      "official_nocot_eligible_now": false,
+      "reason": "No live native learned BPD factors in inspected runner."
+    },
+    {
+      "gym": "metta_looped_pointer",
+      "repository": "MoralityLabAI/DataGoblin",
+      "commit": "1661b14bd63d2ce47db8d912b24407343a7c22b1",
+      "source_url": "https://github.com/MoralityLabAI/DataGoblin/blob/1661b14bd63d2ce47db8d912b24407343a7c22b1/metta_research_bench/looped/model.py",
+      "evidence_class": "auxiliary_structured_action_policy",
+      "status": "inventory_only",
+      "official_nocot_eligible_now": false,
+      "reason": "No native BPD decomposition in inspected model; fixed three recurrence passes and external decision loop."
+    },
+    {
+      "gym": "rsi03_bpd_controller",
+      "repository": "MoralityLabAI/DataGoblin",
+      "commit": "b8dbde2a5a9d4cd899f9e63057b61e1543995c53",
+      "source_url": "https://github.com/MoralityLabAI/DataGoblin/blob/b8dbde2a5a9d4cd899f9e63057b61e1543995c53/training/rlt_gym/rsi03/bpd_controller.py",
+      "evidence_class": "language_model_candidate",
+      "status": "awaiting_operator_checkpoint_and_tokenizer",
+      "official_nocot_eligible_now": false,
+      "reason": "Actual Aleph language path; immutable local model bytes and tokenizer are not available."
+    },
+    {
+      "gym": "rsi04_productive_recurrence",
+      "repository": "MoralityLabAI/DataGoblin",
+      "commit": "620c03eb7f4a005eeac3eb332b1c242d146aae63",
+      "source_url": "https://github.com/MoralityLabAI/DataGoblin/blob/620c03eb7f4a005eeac3eb332b1c242d146aae63/training/rlt_gym/rsi04/stage_f_productive_recurrence.py",
+      "evidence_class": "language_model_candidate",
+      "status": "awaiting_operator_checkpoint_and_tokenizer",
+      "official_nocot_eligible_now": false,
+      "reason": "Actual Aleph language path; immutable local model bytes and tokenizer are not available."
+    },
+    {
+      "gym": "pretrained_trm_exit_bridge",
+      "repository": "MoralityLabAI/DataGoblin",
+      "commit": "1661b14bd63d2ce47db8d912b24407343a7c22b1",
+      "source_url": "https://github.com/MoralityLabAI/DataGoblin/blob/1661b14bd63d2ce47db8d912b24407343a7c22b1/src/datagoblin/training_gym/rlt_gym/native_exit_bridge.py",
+      "evidence_class": "auxiliary_sudoku_head",
+      "status": "receipt_bridge_only",
+      "official_nocot_eligible_now": false,
+      "reason": "DataGoblin imports native TRM receipts; live model implementation belongs to BPD source."
+    }
+  ]
+}

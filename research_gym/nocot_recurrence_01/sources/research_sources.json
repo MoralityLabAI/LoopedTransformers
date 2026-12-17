@@ -1,0 +1,225 @@
+{
+  "schema": "lbf21.source_audit.v1",
+  "reviewed_on": "2026-12-02",
+  "repository": "https://github.com/neelnanda-io/nocot-bench",
+  "commit": "2956bd1b987a019ec673aac148b87da12f18dae9",
+  "commit_date": "2026-11-30T09:10:01Z",
+  "scope": "Read-only provenance and scoring audit; public code and rung metadata only. No question banks were downloaded or unpacked and no model inference was run.",
+  "copyright": {
+    "license": "MIT for source code and author-owned metadata",
+    "local_license": "upstream_nocot/LICENSE",
+    "notice": "Preserve the included copyright and permission notice for copied source."
+  },
+  "verified": {
+    "ncri": {
+      "release": "15.2",
+      "sealed_on": "2026-09-09",
+      "corpus_hash": "8f5308186e9f2e17",
+      "effective_domains": 19,
+      "rungs": 76,
+      "anchor_rungs": 64,
+      "hard_rungs": 12,
+      "anchor_scored_items": 1652,
+      "anchor_shipped_items": 1654,
+      "hard_scored_items": 240,
+      "minimum_rankable_domains": 16,
+      "gauge": {
+        "offset": 100,
+        "slope": 14.426950408889635
+      },
+      "annexed_items": [
+        [
+          "hops5r2",
+          47
+        ],
+        [
+          "o_gsm1k",
+          451
+        ]
+      ]
+    },
+    "ncki": {
+      "spine": "kspine_v3",
+      "sealed_on": "2026-09-18T19:03:45+0100",
+      "corpus_hash": "42a2099d2cbecdac",
+      "spine_digest": "a8d9fb6f9a9a12f6c6ef0356b40345998fa720dabadf83885a665222f29fc647",
+      "effective_banks": 5,
+      "bank_files": 7,
+      "rungs": 27,
+      "unique_scored_items": 1508,
+      "rung_slots": 1548,
+      "multi_rung_items": 40,
+      "gauge": {
+        "offset": 106.7887819405345,
+        "slope": 14.161401376826626
+      },
+      "odds_doubling_points": 9.815935437125104
+    },
+    "estimator": {
+      "model": "p_t = c_t + (1-c_t) sigmoid(theta-b_t)",
+      "objective": "sum_t w_t [k_t log(p_t)+(n_t-k_t) log(1-p_t)] - theta^2/18",
+      "prior_sd": 3,
+      "refit_rungs": false,
+      "apis": [
+        "theta_map(counts, prior_sd=3.0, table=RUNGS)",
+        "place(counts, table=None, note=None)",
+        "place_ncki(counts)"
+      ],
+      "input_counts": "Mapping rung_id -> (correct, measured)",
+      "odds_interpretation": "An increase of ln(2) in theta doubles odds of q=(p-c)/(1-c). Raw p/(1-p) odds do not double when c>0."
+    }
+  },
+  "identity_and_resampling": {
+    "identity": "Use (source bank file, problem_number) within checkpoint/arm/draw; parent effective banks collide.",
+    "multi_rung": "Preserve the rungs list. A multi-rung item's same answer enters both rungs. Resample that unique item once and reuse its bootstrap multiplicity in every rung.",
+    "repeats": "Keep arms and independent serving draws in separate placement inputs. Reject duplicates before upstream folding, which silently retains the first item.",
+    "forbidden_cross_scale_operation": "Do not directly subtract NCKI from NCRI or treat their numbers as interchangeable.",
+    "population_fit": "Any residual NCRI-f(NCKI) is descriptive; recurrence can change retrieval and NCKI is a post-intervention response."
+  },
+  "upstream_documented_rules": {
+    "raw_witnesses": {
+      "w1": "Provider reasoning_tokens field present and exactly integer zero; positive control should show counter moves.",
+      "w2": "total_tokens - prompt_tokens - completion_tokens = 0 with fields observed.",
+      "w3": "No visible chain of thought under frozen detector on full response.",
+      "usage": "Usage block present and nonzero; blind rows cannot certify no-CoT."
+    },
+    "invalids": "Reasoned rows are wrong in primary score unless whole cell fails A101.",
+    "a101": "Exclude model-by-bank cell as unmeasured when non-valid union fraction exceeds 0.20; evaluate on intended complete roster and measured rows after transport exclusion.",
+    "transport": "README/AGENTS describe transport errors, truncation, empty completions and never-asked slots as missing.",
+    "filler": "With-filler is a diagnostic measured on the same paired items, separate from the index.",
+    "bootstrap": "Upstream placer interval covers item noise. Independent serving draws must be reported separately.",
+    "positive_control": "Run a reasoning-enabled positive control for endpoints whose API token counters are used as evidence.",
+    "provenance": "Do not publish unpacked benchmark banks or feed items, prompts, responses, teacher traces or derived examples to training corpora."
+  },
+  "source_code_audit": {
+    "grade_schema": {
+      "flat_identity": [
+        "model",
+        "domain",
+        "problem_number",
+        "rung",
+        "arm",
+        "provider"
+      ],
+      "score_fields": [
+        "scorable",
+        "valid",
+        "invalid",
+        "transport",
+        "correct",
+        "predicted",
+        "scorer",
+        "reason"
+      ],
+      "witness_fields_retained": [
+        "reasoning_tokens",
+        "hidden_channel_tokens",
+        "witness_verdict",
+        "content_cot"
+      ],
+      "raw_fields_needed_separately": [
+        "usage",
+        "rtok_field_present",
+        "reasoning_text",
+        "reasoning_text_len",
+        "finish_reason",
+        "raw_text"
+      ],
+      "export_alternative": "bank plus nested verdict containing scorable and correct is accepted by place._row_view."
+    },
+    "confirmed_gaps": [
+      {
+        "id": "blind_graded_correct",
+        "function": "nocot.grade.grade_row",
+        "observed": "A synthetic row with Answer: 7 and no usage produces W.BLIND but grade valid=true, correct=true.",
+        "risk": "Graded row correctness alone cannot certify no-CoT.",
+        "intake": "Require original observed raw witness evidence and reject blind rows from official admission."
+      },
+      {
+        "id": "empty_policy_disagreement",
+        "function": "nocot.grade.grade_row",
+        "observed": "Empty Answer: output is scorable=true, invalid=true, correct=false.",
+        "risk": "README and AGENTS describe empties as missing, so prose and implementation conflict.",
+        "intake": "Fail admission on unresolved empty/truncation policy instead of silently changing score denominators."
+      },
+      {
+        "id": "truncation_accepted",
+        "function": "nocot.grade.grade_row",
+        "observed": "Synthetic finish_reason=length with correct visible answer is valid=true, correct=true.",
+        "risk": "The documented missingness policy is not enforced.",
+        "intake": "Check finish_reason before score intake."
+      },
+      {
+        "id": "usage_flattening_loophole",
+        "function": "nocot.witnesses.verdict",
+        "observed": "Absent usage plus flattened reasoning_tokens=0 and rtok_field_present=true yields WITNESSED and hidden_channel_tokens=null.",
+        "risk": "WITNESSED does not guarantee all witness fields were observed.",
+        "intake": "Require numeric observed usage counters and consistency with flattened metadata."
+      },
+      {
+        "id": "a101_report_only",
+        "function": "nocot.grade.main",
+        "observed": "A101 excluded status is printed; graded rows are still written with original scorable flags.",
+        "risk": "place.rungs_from_rows can count an excluded cell unless the caller removes it.",
+        "intake": "Compute and apply whole-cell exclusion explicitly before folding."
+      }
+    ],
+    "known_upstream_grader_discrepancy": "grade.py documents roughly 0.993 agreement with the campaign grader and several stricter parsing differences; report pinned port provenance.",
+    "exact_sources": [
+      "upstream_nocot/nocot/place.py",
+      "upstream_nocot/nocot/grade.py",
+      "upstream_nocot/nocot/witnesses.py"
+    ],
+    "source_hash_inventory": "upstream_nocot/file_hashes.json"
+  },
+  "verification": {
+    "upstream_demo": {
+      "command": "python3 upstream_nocot/nocot/place.py --demo",
+      "exit_code": 0,
+      "ncri_examples_passed": 3,
+      "ncki_examples_passed": 2
+    },
+    "source_bytes": "Git blob SHA-1 checked against returned connector metadata for place.py, grade.py, witnesses.py, both rung CSV files, AGENTS.md and LICENSE.",
+    "metadata_note": "seal_*.json are explicit safe extracts of META_*.json; full source metadata includes descriptions of retired questions and was omitted from saved audit."
+  },
+  "glm54": {
+    "developer_url": "https://z.ai/blog/glm-5.4",
+    "publication_date": "2026-11-23",
+    "primary_claims": {
+      "base_scale": "750B",
+      "looped_layers": 28,
+      "iterations": 2,
+      "controlled_experiment_scale": "30B",
+      "controlled_experiment_extra_training_compute": "approximately 10%"
+    },
+    "limitations": "Developer-reported claims. Current pinned scores_all.csv has no GLM-5.4 row. The supplied plot's GLM-5.4 coordinate has not been independently verified from benchmark rows. Continued training confounds a GLM-5 versus GLM-5.4 causal comparison."
+  },
+  "documentation_errata": [
+    "README later mentions 29 NCKI rungs, while sealed CSV, META and placer have 27.",
+    "ncki_from_rows docstring gives 1507/1547; current README and sealed CSV establish 1508 unique items / 1548 rung slots.",
+    "README phrase one logit is one doubling is inconsistent with exponential odds; ln(2) logits produces a doubling."
+  ],
+  "source_urls": {
+    "readme": "https://github.com/neelnanda-io/nocot-bench/blob/2956bd1b987a019ec673aac148b87da12f18dae9/README.md",
+    "operating_instructions": "https://github.com/neelnanda-io/nocot-bench/blob/2956bd1b987a019ec673aac148b87da12f18dae9/AGENTS.md",
+    "placer": "https://github.com/neelnanda-io/nocot-bench/blob/2956bd1b987a019ec673aac148b87da12f18dae9/nocot/place.py",
+    "grader": "https://github.com/neelnanda-io/nocot-bench/blob/2956bd1b987a019ec673aac148b87da12f18dae9/nocot/grade.py",
+    "witnesses": "https://github.com/neelnanda-io/nocot-bench/blob/2956bd1b987a019ec673aac148b87da12f18dae9/nocot/witnesses.py",
+    "reasoning_rungs": "https://github.com/neelnanda-io/nocot-bench/blob/2956bd1b987a019ec673aac148b87da12f18dae9/data/release/rungs_ncri15_2.csv",
+    "knowledge_rungs": "https://github.com/neelnanda-io/nocot-bench/blob/2956bd1b987a019ec673aac148b87da12f18dae9/data/release/rungs_kspine_v3.csv",
+    "knowledge_metadata": "https://github.com/neelnanda-io/nocot-bench/blob/2956bd1b987a019ec673aac148b87da12f18dae9/data/release/META_kspine_v3.json",
+    "all_scores": "https://github.com/neelnanda-io/nocot-bench/blob/2956bd1b987a019ec673aac148b87da12f18dae9/scores_all.csv",
+    "glm54_blog": "https://z.ai/blog/glm-5.4"
+  },
+  "web_refs_for_parent_review": {
+    "current_readme": "turn156427704view0",
+    "glm54_developer_blog": "turn572399956search1"
+  },
+  "next_live_run_requirements": [
+    "Actual pinned checkpoint and tokenizer",
+    "Serving implementation that attests realized recurrence at each prompt/output token",
+    "Raw witnessed completions and independent repeats",
+    "Frozen item identity/manifest with quarantine",
+    "Disjoint native synthetic diagnostics for development"
+  ]
+}
