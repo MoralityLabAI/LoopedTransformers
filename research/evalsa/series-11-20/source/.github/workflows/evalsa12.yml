@@ -1,0 +1,72 @@
+name: EVALSA-12 Lean kernel certification
+on:
+  pull_request:
+    paths:
+      - 'research/evalsa12/**'
+      - 'research/evalsa11/**'
+      - 'research/evalsa10/gym/**'
+      - '.github/workflows/evalsa12.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  concrete:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: research/evalsa12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          bash /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Generate and check all concrete certificates
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          node generate.mjs
+          : > concrete.log
+          for f in generated/Concrete*.lean; do
+            lean "$f" | tee -a concrete.log
+          done
+          python3 audit.py concrete concrete.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: evalsa12-concrete-kernel-receipt
+          path: |
+            research/evalsa12/concrete.log
+            research/evalsa12/generated/
+  abstract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: research/evalsa12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          bash /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Mathlib cache
+        run: |
+          lake update
+          lake exe cache get
+      - name: Check algebraic theorems and axioms
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean EvalsaFormal.lean | tee abstract.log
+          python3 audit.py abstract abstract.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: evalsa12-abstract-kernel-receipt
+          path: research/evalsa12/abstract.log
