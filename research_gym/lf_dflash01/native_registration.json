@@ -1,0 +1,35 @@
+{
+  "protocol_base": "f213860b43faf8c6e353c3db4fb74c4c85d38af9",
+  "block_lengths": [2, 4, 8, 16],
+  "primary_block_length": 8,
+  "parameters_target": 1000000,
+  "parameter_relative_tolerance": 0.01,
+  "fit_seeds": [60201, 60203, 60209],
+  "logit_atol": 0.00002,
+  "logit_rtol": 0,
+  "primary_contrast": "ordered fusion minus final-loop normalized accepted prefix at the same verified anchor",
+  "minimum_effect": 0.05,
+  "desired_effect": 0.1,
+  "roots": {"fit": 96, "development": 64, "confirmation": 0},
+  "fit_updates": 128,
+  "fit_batch": 16,
+  "generation_tokens": 36,
+  "context_tokens": 16,
+  "source_families": ["arithmetic", "pointer-chase", "boolean-repair", "proof-like", "storyworld"],
+  "gsf10": {
+    "source_commit": "6a50a934857bab41257acaf5741c09b97fc5f4d2",
+    "source_sha256": "fd65dcf86a519b69d8dce0641e9bbbfe01c8789fc5ecccd1962d9a16923f393d",
+    "checkpoint_sha256": "4bef677157b132368244b7c6e6bf349faae9641939abf401a86da4875d54c8a6",
+    "trained_state_sha256": "079ca861b6cafed70528b1153732fd18044261815db150fc126ce26230bf5368",
+    "initial_state_sha256": "469196350dbe95b9d18b558c76c68596991e2ffe2751072490061cef6dfa1feb",
+    "training_updates": 240,
+    "target_seed": 137,
+    "tokenizer": "native integer token alphabet 0..10; no BOS, EOS or padding ID",
+    "physical_layers": 1,
+    "recurrent_visits": 4
+  },
+  "evalmath": {
+    "commit": "3c9afc089d4e3ef57b876d19952a270fe44944dc",
+    "preflight_sha256": "c2621a7900930f81ed53799ce439ee1c8f2d7006918a04ef57b5381630d15494"
+  }
+}

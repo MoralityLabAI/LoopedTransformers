@@ -1,0 +1,136 @@
+{
+  "status": "failed",
+  "runtime": {
+    "torch": "2.15.0+cpu",
+    "device": "cpu",
+    "intraop": 2,
+    "interop": 1
+  },
+  "parity_receipt_sha256": "d2e89b4285056f3c1cd2dcb5f225c80ab3217656f3d82e4e04be985c02146504",
+  "fits": [
+    {
+      "arm": "first",
+      "seed": 60201,
+      "parameters": 999695,
+      "tokens": 32768,
+      "updates": 128,
+      "loss": 1.235075831413269,
+      "wall_seconds": 2.2526255999982823,
+      "forward_linear_attention_flops": 65898283008,
+      "logical_cache_read_bytes": 13991936,
+      "batch_cache_copy_bytes": 13991936,
+      "forward_backward_matmul_flops_estimate": 197694849024,
+      "matched_anchor_eval": {
+        "draft_linear_attention_flops": 41177579520,
+        "logical_cache_read_bytes": 8683520,
+        "batch_cache_copy_bytes": 8683520,
+        "wall_seconds": 0.37181309997686185
+      }
+    }
+  ],
+  "projections": {
+    "first": {
+      "mean_sha256": "434297718029154d0eaea0760ef2c803063af1ab08e677c5a62fc22463aa8749",
+      "scale_sha256": "8bb4257aa13e1dc37980106e037a5b071cb3121313ec22ddf10bebffb49df12d",
+      "basis_sha256": "e7ffe04021ef9540a325393cc7acf35427d8a45f6fc247b31176647aef15326a",
+      "input_width": 32,
+      "projected_width": 32,
+      "active_rank": 32,
+      "wall_seconds": 0.05134180001914501,
+      "projected_bytes": 409600
+    }
+  },
+  "confirmation_created": false,
+  "fit_capture": {
+    "roots": 96,
+    "fixed_anchors_per_root": 20,
+    "unique_target_tokens": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "unique_16_token_blocks": 1257,
+    "largest_block_fraction": 0.029166666666666667,
+    "target_label_sha256": "b1409ac5561067542e6ab8b4cfcdc4b2c9d8419618e9bad8915dfd4566c5170f",
+    "retained_cache_bytes": 13025280,
+    "retained_feature_bytes": 983040,
+    "retained_label_bytes": 245760,
+    "work": {
+      "forward_calls": 3552,
+      "token_block_visits": 19968,
+      "provisional_token_block_visits": 0,
+      "discarded_token_block_visits": 0,
+      "target_prefix_kv_read_bytes": 118554624,
+      "target_kv_write_bytes": 123666432,
+      "rollback_read_bytes": 0,
+      "rollback_write_bytes": 0,
+      "capture_read_bytes": 983040,
+      "capture_write_bytes": 983040,
+      "draft_cache_read_bytes": 0,
+      "draft_feature_read_bytes": 0,
+      "draft_projection_write_bytes": 0,
+      "draft_linear_flops": 0,
+      "peak_provisional_cache_bytes": 0,
+      "forward_seconds": 2.2704292995331343,
+      "capture_seconds": 0.06559009905322455,
+      "rollback_seconds": 0.0,
+      "draft_seconds": 0.0
+    },
+    "provenance_seconds": 0.24850110098486766,
+    "wall_seconds": 2.6545694999804255
+  },
+  "development_capture": {
+    "roots": 64,
+    "fixed_anchors_per_root": 20,
+    "unique_target_tokens": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "unique_16_token_blocks": 912,
+    "largest_block_fraction": 0.03203125,
+    "target_label_sha256": "c926b4e015edc5c80c1bd12f06a0930b60c56f4f4994781ff223c7b9c25b5f9c",
+    "retained_cache_bytes": 8683520,
+    "retained_feature_bytes": 655360,
+    "retained_label_bytes": 163840,
+    "work": {
+      "forward_calls": 2368,
+      "token_block_visits": 13312,
+      "provisional_token_block_visits": 0,
+      "discarded_token_block_visits": 0,
+      "target_prefix_kv_read_bytes": 79036416,
+      "target_kv_write_bytes": 82444288,
+      "rollback_read_bytes": 0,
+      "rollback_write_bytes": 0,
+      "capture_read_bytes": 655360,
+      "capture_write_bytes": 655360,
+      "draft_cache_read_bytes": 0,
+      "draft_feature_read_bytes": 0,
+      "draft_projection_write_bytes": 0,
+      "draft_linear_flops": 0,
+      "peak_provisional_cache_bytes": 0,
+      "forward_seconds": 1.635342999943532,
+      "capture_seconds": 0.046018900378840044,
+      "rollback_seconds": 0.0,
+      "draft_seconds": 0.0
+    },
+    "provenance_seconds": 0.18359090024023317,
+    "wall_seconds": 1.914314200024819
+  }
+}
