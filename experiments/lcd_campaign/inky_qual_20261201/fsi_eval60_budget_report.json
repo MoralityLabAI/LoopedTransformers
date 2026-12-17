@@ -1,0 +1,66 @@
+{
+  "accuracy_intervals": {
+    "baseline": [
+      0.3201484680175781,
+      0.6174507141113281
+    ],
+    "candidate": [
+      0.5321617126464844,
+      0.810943603515625
+    ],
+    "method": "outward_exact_Clopper_Pearson_iid_cases"
+  },
+  "alpha": 0.05,
+  "baseline_accuracy": 0.4666666666666667,
+  "baseline_correct": 28,
+  "baseline_only": 2,
+  "candidate_accuracy": 0.6833333333333333,
+  "candidate_correct": 41,
+  "candidate_only": 15,
+  "case_effect_exact": "13/60",
+  "case_weighted_effect": 0.21666666666666667,
+  "cluster_bootstrap_interval": [
+    0.08333333333333333,
+    0.35
+  ],
+  "cluster_bootstrap_method": "approximate_equal_cluster_percentile_resampling",
+  "cluster_bootstrap_resamples": 4096,
+  "cluster_effect_exact": "13/60",
+  "cluster_macro_effect": 0.21666666666666667,
+  "clusters_independent": true,
+  "discordant": 17,
+  "evaluation_mode": "sampled",
+  "exchangeable_pair_labels": true,
+  "experiment_id": "lcd12-inky-eval60-budget640-exact",
+  "familywise_alpha": 0.025,
+  "gate_reasons": [
+    "nonasymptotic_effect_floor_bound_not_met"
+  ],
+  "hoeffding_one_sided_effect_bounds": [
+    -0.13399363686149796,
+    0.5673269701948314
+  ],
+  "hypothesis_preregistered": true,
+  "input_filenames": [
+    "fsi_eval60_budget_cases.jsonl",
+    "fsi_eval60_budget_registration.json"
+  ],
+  "min_independent_clusters": 20,
+  "minimum_effect": 0.05,
+  "n_cases": 60,
+  "n_clusters": 60,
+  "outcomes_sha256": "d0c1664f7e8836a6eebc463c97824420e79f8e90b16ff4c629e1425d824bd9be",
+  "p_bonferroni": 0.00469970703125,
+  "p_exact_fraction": "77/32768",
+  "p_unadjusted": 0.002349853515625,
+  "planned_comparisons": 2,
+  "registration_sha256": "9619a3ae817ea64572d57c7532c813f50b2db9a42ec4e2d03d89bbcadfcb4cdc",
+  "resample_seed": 20261117,
+  "schema_version": 1,
+  "scope_note": "Independent representative clusters and symmetric paired-label null are declared assumptions; clustered bootstrap has weak small-G coverage. Floors above zero require conservative Hoeffding lower bounds. Bonferroni covers the stated preplanned family only. Reuse requires an untouched sealed confirmation readout.",
+  "sealed_readout": true,
+  "target_population": "60 fresh independent roots across 6 verified gym families; exact verified completion within <=640 completion tokens",
+  "test": "exact_McNemar_independent_pairs",
+  "ties": 43,
+  "verdict": "suggestive"
+}

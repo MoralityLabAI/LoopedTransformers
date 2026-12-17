@@ -1,0 +1,64 @@
+{
+  "accuracy_intervals": {
+    "baseline": [
+      0.7065887451171875,
+      0.8256988525390625
+    ],
+    "candidate": [
+      0.8472404479980469,
+      0.9346122741699219
+    ],
+    "method": "outward_exact_Clopper_Pearson_iid_cases"
+  },
+  "alpha": 0.05,
+  "baseline_accuracy": 0.77,
+  "baseline_correct": 231,
+  "baseline_only": 7,
+  "candidate_accuracy": 0.8966666666666666,
+  "candidate_correct": 269,
+  "candidate_only": 45,
+  "case_effect_exact": "19/150",
+  "case_weighted_effect": 0.12666666666666668,
+  "cluster_bootstrap_interval": [
+    0.07041666666666667,
+    0.18
+  ],
+  "cluster_bootstrap_method": "approximate_equal_cluster_percentile_resampling",
+  "cluster_bootstrap_resamples": 4096,
+  "cluster_effect_exact": "19/150",
+  "cluster_macro_effect": 0.12666666666666668,
+  "clusters_independent": true,
+  "discordant": 52,
+  "evaluation_mode": "sampled",
+  "exchangeable_pair_labels": true,
+  "experiment_id": "lcd14-confirm300-budget640-vs-lcd13-routed",
+  "familywise_alpha": 0.016666666666666666,
+  "gate_reasons": [],
+  "hoeffding_one_sided_effect_bounds": [
+    -0.0385472262564589,
+    0.29188055958979225
+  ],
+  "hypothesis_preregistered": true,
+  "input_filenames": [
+    "fsi_confirm300_budget640_cases.jsonl",
+    "fsi_confirm300_budget640_registration.json"
+  ],
+  "min_independent_clusters": 20,
+  "minimum_effect": 0.0,
+  "n_cases": 300,
+  "n_clusters": 300,
+  "outcomes_sha256": "5f291ba3a92eb11fb55b8d931096aaf55594421b31095e590c4f81cb4ef39d7e",
+  "p_bonferroni": 2.092143045473449e-07,
+  "p_exact_fraction": "39259061/562949953421312",
+  "p_unadjusted": 6.973810151578164e-08,
+  "planned_comparisons": 3,
+  "registration_sha256": "a32eeedd833bccb95ff8cbd1b1eb390adffd6f3c353b254a0084fb8d6a1cc110",
+  "resample_seed": 20261117,
+  "schema_version": 1,
+  "scope_note": "Independent representative clusters and symmetric paired-label null are declared assumptions; clustered bootstrap has weak small-G coverage. Floors above zero require conservative Hoeffding lower bounds. Bonferroni covers the stated preplanned family only. Reuse requires an untouched sealed confirmation readout.",
+  "sealed_readout": true,
+  "target_population": "300 fresh independent roots across 6 families; exact completion within <=640 cumulative completion tokens vs frozen LCD-13 routed",
+  "test": "exact_McNemar_independent_pairs",
+  "ties": 248,
+  "verdict": "confirmed"
+}

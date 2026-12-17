@@ -1,0 +1,44 @@
+{
+  "schema": "datagoblin.baby_goblin_distillation.v1",
+  "status": "prepared_only_no_training_initiated",
+  "source_campaign": "LCD-14",
+  "teacher_model": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
+  "teacher_adapter_sampler": "tinker://7d28f130-71c8-5044-b9ca-25134fc1ceea:train:0/sampler_weights/lcd14-cert-r8-s28-sampler",
+  "aleph_manifest_sha256": "61c7bf438ca813f056b3a67a5bb52942d8fbd27239ceb7e1dfe80cd2acd34d2c",
+  "supervision_targets": {
+    "certificate_validity": {
+      "stream": "sft.jsonl + outcomes.jsonl",
+      "target": "binary exact certificate validity & explicit lattice state (VALID_CERT / INVALID_DIAGNOSED / TRUNCATED / UNVERIFIABLE)"
+    },
+    "repair_locality": {
+      "stream": "repairs.jsonl",
+      "target": "localized edit from earliest invalid transition / Lean kernel rejection without answer leakage"
+    },
+    "compute_cost_and_routing": {
+      "stream": "routing.jsonl + abstention.jsonl",
+      "target": "joint action selection over {SOLVE, VERIFY, REPAIR, ACQUIRE_EVIDENCE, ABSTAIN} minimizing cumulative prompt+completion tokens subject to 0 accepted invalid certificates"
+    }
+  },
+  "training_splits_included": [
+    "lcd14_train"
+  ],
+  "excluded_splits": [
+    "lcd12_all",
+    "lcd13_all",
+    "lcd14_dev",
+    "lcd14_confirm300"
+  ],
+  "stream_counts": {
+    "sft": 320,
+    "repairs": 116,
+    "abstention": 24,
+    "outcomes": 192,
+    "routing": 192
+  },
+  "recommended_mix_weights": {
+    "sft": 0.45,
+    "repairs": 0.3,
+    "routing": 0.15,
+    "abstention": 0.1
+  }
+}

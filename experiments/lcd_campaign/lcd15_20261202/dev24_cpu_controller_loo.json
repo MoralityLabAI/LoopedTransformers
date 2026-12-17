@@ -1,0 +1,54 @@
+{
+  "schema": "lcd15.cpu_controller_loo.v1",
+  "n_repair_candidates_dev24": 16,
+  "base_recovery_rate": 0.5,
+  "loo_sweep": [
+    {
+      "threshold": 0.0,
+      "repairs_attempted": 16,
+      "repairs_recovered": 8,
+      "direct_recoveries_lost": 0,
+      "step0_recoveries_lost": 0,
+      "repair_comp_tokens_spent": 4586,
+      "repair_comp_tokens_saved": 0
+    },
+    {
+      "threshold": 0.35,
+      "repairs_attempted": 16,
+      "repairs_recovered": 8,
+      "direct_recoveries_lost": 0,
+      "step0_recoveries_lost": 0,
+      "repair_comp_tokens_spent": 4586,
+      "repair_comp_tokens_saved": 0
+    },
+    {
+      "threshold": 0.45,
+      "repairs_attempted": 10,
+      "repairs_recovered": 3,
+      "direct_recoveries_lost": 5,
+      "step0_recoveries_lost": 2,
+      "repair_comp_tokens_spent": 2660,
+      "repair_comp_tokens_saved": 1926
+    },
+    {
+      "threshold": 0.5,
+      "repairs_attempted": 8,
+      "repairs_recovered": 3,
+      "direct_recoveries_lost": 5,
+      "step0_recoveries_lost": 2,
+      "repair_comp_tokens_spent": 1989,
+      "repair_comp_tokens_saved": 2597
+    },
+    {
+      "threshold": 0.6,
+      "repairs_attempted": 1,
+      "repairs_recovered": 0,
+      "direct_recoveries_lost": 8,
+      "step0_recoveries_lost": 3,
+      "repair_comp_tokens_spent": 366,
+      "repair_comp_tokens_saved": 4220
+    }
+  ],
+  "decision": "retain_deterministic_dag_repair",
+  "reason": "At n=16 repair candidates, every non-trivial CPU abstention threshold sacrifices direct verified recoveries (and Step-0 DAG amortization value) for modest token savings; deterministic DAG+repair strictly dominates accuracy at lower total tokens than cold LCD-14."
+}

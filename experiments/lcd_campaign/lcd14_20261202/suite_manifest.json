@@ -1,0 +1,125 @@
+{
+  "schema": "lcd14.stage_a.suite.v1",
+  "model": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
+  "prior_tasks_excluded": 672,
+  "train_counts": {
+    "storyworld": 128,
+    "lean_tactic": 128,
+    "boolean_world_repair": 16,
+    "pointer_chase": 16,
+    "bpd_nullspace": 16,
+    "recurrent_stopping": 16
+  },
+  "dev_counts": {
+    "boolean_world_repair": 8,
+    "pointer_chase": 8,
+    "lean_tactic": 8,
+    "storyworld": 8,
+    "bpd_nullspace": 8,
+    "recurrent_stopping": 8
+  },
+  "confirm300_counts": {
+    "boolean_world_repair": 50,
+    "pointer_chase": 50,
+    "lean_tactic": 50,
+    "storyworld": 50,
+    "bpd_nullspace": 50,
+    "recurrent_stopping": 50
+  },
+  "leakage_ok": true,
+  "lean_structure_groups": {
+    "train": [
+      "append_filter_map",
+      "count_reverse_flatten",
+      "filter_reverse_append",
+      "gcd_commute_reassociate",
+      "length_map_append",
+      "map_reverse_map",
+      "map_take_drop_while",
+      "nat_mul_add_comm",
+      "option_map_map",
+      "reverse_drop",
+      "reverse_flat_map",
+      "reverse_flatten_map",
+      "zip_drop_map",
+      "zip_take_map"
+    ],
+    "dev": [
+      "count_map_append",
+      "flatten_append_map",
+      "length_drop_reverse",
+      "map_filter_append",
+      "nat_add_mul_comm",
+      "reverse_take_append"
+    ],
+    "confirm300": [
+      "countP_append_reverse",
+      "drop_take_map",
+      "filterMap_reverse_append",
+      "flatMap_append_length",
+      "gcd_dvd_sum",
+      "reverse_zipWith_map"
+    ]
+  },
+  "lean_structure_disjoint": true,
+  "confirm300_reserved_ids_sha256": "aa227af73f5d38eedbecefb092cbde884cc922122dcb1a0412317bc62d94bdc8",
+  "lean434_cert": {
+    "lean_version": "Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)",
+    "n_structures_total": 26,
+    "structures_by_split": {
+      "train": [
+        "zip_take_map",
+        "zip_drop_map",
+        "reverse_drop",
+        "reverse_flatten_map",
+        "append_filter_map",
+        "map_take_drop_while",
+        "count_reverse_flatten",
+        "gcd_commute_reassociate",
+        "reverse_flat_map",
+        "length_map_append",
+        "filter_reverse_append",
+        "map_reverse_map",
+        "option_map_map",
+        "nat_mul_add_comm"
+      ],
+      "dev": [
+        "reverse_take_append",
+        "map_filter_append",
+        "length_drop_reverse",
+        "count_map_append",
+        "flatten_append_map",
+        "nat_add_mul_comm"
+      ],
+      "confirm300": [
+        "reverse_zipWith_map",
+        "flatMap_append_length",
+        "drop_take_map",
+        "filterMap_reverse_append",
+        "countP_append_reverse",
+        "gcd_dvd_sum"
+      ]
+    },
+    "disjoint_structure_splits": true,
+    "all_golds_verified": true,
+    "n_distractors_checked": 130,
+    "n_distractors_rejected_by_kernel": 130,
+    "wall_seconds": 3.328
+  },
+  "train_lcd13_rollouts_sent": 192,
+  "train_lcd13_lattice_counts": {
+    "boolean_world_repair:INVALID_DIAGNOSED": 5,
+    "boolean_world_repair:VALID_CERT": 11,
+    "bpd_nullspace:VALID_CERT": 16,
+    "lean_tactic:TRUNCATED": 25,
+    "lean_tactic:VALID_CERT": 39,
+    "pointer_chase:VALID_CERT": 16,
+    "recurrent_stopping:TRUNCATED": 3,
+    "recurrent_stopping:VALID_CERT": 13,
+    "storyworld:INVALID_DIAGNOSED": 11,
+    "storyworld:TRUNCATED": 8,
+    "storyworld:VALID_CERT": 45
+  },
+  "train_sha256": "1d9a8b634617968d4fffb89be7409050aa107bab9a076c852112619fc50baae4",
+  "dev_sha256": "29dc6384152248ea43938dbe9097ac68616bcca0a3cb6a765ff63dec2a7bca63"
+}

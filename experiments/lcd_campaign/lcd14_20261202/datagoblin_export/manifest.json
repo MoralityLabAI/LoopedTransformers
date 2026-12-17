@@ -1,0 +1,80 @@
+{
+  "schema_version": "rlt_gym.aleph_corpus.v1",
+  "campaign": "lcd14",
+  "split": "train",
+  "streams": {
+    "sft": {
+      "sha256": "e88d370b9def66533616b7c1d117edc2f2c78e1773b2b6a218a55709b17215a7",
+      "unique_examples": 320,
+      "roots": 320,
+      "families": {
+        "boolean_world_repair": 16,
+        "pointer_chase": 16,
+        "lean_tactic": 128,
+        "storyworld": 128,
+        "bpd_nullspace": 16,
+        "recurrent_stopping": 16
+      }
+    },
+    "repairs": {
+      "sha256": "778058a7aafd920450c508a14f74779b4e0aae57352a41d4fb2dba804a44341b",
+      "unique_examples": 116,
+      "roots": 116,
+      "families": {
+        "boolean_world_repair": 5,
+        "lean_tactic": 57,
+        "recurrent_stopping": 3,
+        "storyworld": 51
+      }
+    },
+    "outcomes": {
+      "sha256": "e37c1e8bf82cf1e2c806c1513f1573ff21b2e0f72e7ec159266e72a01226f2a0",
+      "unique_examples": 192,
+      "roots": 192,
+      "families": {
+        "storyworld": 64,
+        "lean_tactic": 64,
+        "boolean_world_repair": 16,
+        "pointer_chase": 16,
+        "bpd_nullspace": 16,
+        "recurrent_stopping": 16
+      }
+    },
+    "routing": {
+      "sha256": "82f5b06a089172e278c7409d8ee271ad18808c04f9716c819f7ef053bfa426c2",
+      "unique_examples": 192,
+      "roots": 192,
+      "families": {
+        "storyworld": 64,
+        "lean_tactic": 64,
+        "boolean_world_repair": 16,
+        "pointer_chase": 16,
+        "bpd_nullspace": 16,
+        "recurrent_stopping": 16
+      }
+    },
+    "abstention": {
+      "sha256": "397563e132e0c6d2319c1b7879897af07bccfa62304c9be56bcf350c2278e0b9",
+      "unique_examples": 24,
+      "roots": 24,
+      "families": {
+        "storyworld": 24
+      }
+    }
+  },
+  "provider_execution_attested": false,
+  "confirm300_isolation_verified": true,
+  "dev_isolation_verified": true,
+  "excluded_eval_counts": {
+    "dev": 48,
+    "confirm300": 300
+  },
+  "sampling_plan": {
+    "max_presentations_per_root_across_streams": 4,
+    "accounting_lane_by_family": {
+      "bpd_nullspace": "research_mechinterp",
+      "lean_tactic": "formal_proof",
+      "default": "games_procedural"
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "schema_version": "rlt_gym.aleph_corpus.v1",
+  "split": "train",
+  "streams": {
+    "sft": {
+      "sha256": "c7e92f8f6e37d76f777124e731c7f2c883f28e84c209fc611436cbc8cb9f6ef6",
+      "unique_examples": 103,
+      "roots": 103,
+      "families": {
+        "boolean_world_repair": 20,
+        "bpd_nullspace": 20,
+        "lean_tactic": 17,
+        "pointer_chase": 20,
+        "recurrent_stopping": 18,
+        "storyworld": 8
+      }
+    },
+    "repairs": {
+      "sha256": "708199a94f183a3e50b298740bdf53078ab14a63202264460305c477ac8d8c0c",
+      "unique_examples": 17,
+      "roots": 14,
+      "families": {
+        "boolean_world_repair": 2,
+        "lean_tactic": 6,
+        "storyworld": 9
+      }
+    },
+    "outcomes": {
+      "sha256": "ba4b6387484e10825f0d21b0806a2efac820f7d473e8906d35143a4f62728dba",
+      "unique_examples": 168,
+      "roots": 120,
+      "families": {
+        "boolean_world_repair": 31,
+        "bpd_nullspace": 31,
+        "lean_tactic": 26,
+        "pointer_chase": 20,
+        "recurrent_stopping": 29,
+        "storyworld": 31
+      }
+    },
+    "routing": {
+      "sha256": "e007000e4f509091acca94365daf789612464a302331dfbec7f2ca0c100df12b",
+      "unique_examples": 103,
+      "roots": 103,
+      "families": {
+        "boolean_world_repair": 20,
+        "bpd_nullspace": 20,
+        "lean_tactic": 17,
+        "pointer_chase": 20,
+        "recurrent_stopping": 18,
+        "storyworld": 8
+      }
+    },
+    "research": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "unique_examples": 0,
+      "roots": 0,
+      "families": {}
+    }
+  },
+  "sources": [
+    {
+      "path": "train_aleph_input.jsonl",
+      "sha256": "44a7e29df960ef8bac0d5e969b05b8aaed67098a4733d899e16d6a9804380a6f"
+    }
+  ],
+  "provider_execution_attested": false,
+  "explanations_are_model_generated": true,
+  "sampling_plan": {
+    "max_presentations_per_root_across_streams": 4,
+    "accounting_lane_by_family": {
+      "experiment_design": "research_mechinterp",
+      "bpd_nullspace": "research_mechinterp",
+      "default": "games_procedural"
+    }
+  },
+  "counterfactual_routing_dev": {
+    "sha256": "c901b086174d05f9c07878c55cee7866d7dbca1f311f64adbf6259b9fc82c94e",
+    "unique_examples": 48,
+    "split": "dev"
+  },
+  "confirm300_isolation_verified": true,
+  "confirm300_excluded_count": 300
+}

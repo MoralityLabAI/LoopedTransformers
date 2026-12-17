@@ -1,0 +1,46 @@
+{
+  "schema": "lcd13.suite.v1",
+  "model": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
+  "lcd12_frozen_excluded_count": 204,
+  "families": [
+    "boolean_world_repair",
+    "pointer_chase",
+    "lean_tactic",
+    "storyworld",
+    "bpd_nullspace",
+    "recurrent_stopping"
+  ],
+  "root_base": {
+    "train": 61000000,
+    "dev": 62000000,
+    "confirm300": 63000000
+  },
+  "counts": {
+    "train": 120,
+    "dev": 48,
+    "confirm300_reserved": 300
+  },
+  "dev_storyworld_tiers": {
+    "0": 3,
+    "1": 3,
+    "2": 2
+  },
+  "dev_recurrent_tiers": {
+    "2": 3,
+    "0": 3,
+    "1": 2
+  },
+  "leakage_ok": true,
+  "confirm300_reserved_ids_sha256": "a5e4f0b32802dbaf8e03e8d006fc46491af82c4447cd2b9541623e7049d5b0ab",
+  "lean434_cert": {
+    "lean_version": "Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)",
+    "n_templates": 9,
+    "all_golds_verified": true,
+    "n_distractors_checked": 45,
+    "n_distractors_rejected_by_kernel": 45,
+    "unexpectedly_passing_distractors": [],
+    "wall_seconds": 10.781
+  },
+  "train_sha256": "d9dcf2080f70bef1b31455459ddb1790ec2795346af7b693b405bd24866fa7c2",
+  "dev_sha256": "c83ef0c253f537551c31aa8eb6c488621a453765ec649c6fce140c703cc68e46"
+}

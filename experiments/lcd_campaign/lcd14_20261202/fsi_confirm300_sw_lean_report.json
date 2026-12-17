@@ -1,0 +1,66 @@
+{
+  "accuracy_intervals": {
+    "baseline": [
+      0.5679702758789062,
+      0.7956466674804688
+    ],
+    "candidate": [
+      0.8058128356933594,
+      0.9588050842285156
+    ],
+    "method": "outward_exact_Clopper_Pearson_iid_cases"
+  },
+  "alpha": 0.05,
+  "baseline_accuracy": 0.69,
+  "baseline_correct": 69,
+  "baseline_only": 1,
+  "candidate_accuracy": 0.9,
+  "candidate_correct": 90,
+  "candidate_only": 22,
+  "case_effect_exact": "21/100",
+  "case_weighted_effect": 0.21,
+  "cluster_bootstrap_interval": [
+    0.11,
+    0.32
+  ],
+  "cluster_bootstrap_method": "approximate_equal_cluster_percentile_resampling",
+  "cluster_bootstrap_resamples": 4096,
+  "cluster_effect_exact": "21/100",
+  "cluster_macro_effect": 0.21,
+  "clusters_independent": true,
+  "discordant": 23,
+  "evaluation_mode": "sampled",
+  "exchangeable_pair_labels": true,
+  "experiment_id": "lcd14-confirm300-storyworld-lean-vs-lcd13-routed",
+  "familywise_alpha": 0.016666666666666666,
+  "gate_reasons": [
+    "nonasymptotic_effect_floor_bound_not_met"
+  ],
+  "hoeffding_one_sided_effect_bounds": [
+    -0.07615885665909769,
+    0.49615885665909765
+  ],
+  "hypothesis_preregistered": true,
+  "input_filenames": [
+    "fsi_confirm300_sw_lean_cases.jsonl",
+    "fsi_confirm300_sw_lean_registration.json"
+  ],
+  "min_independent_clusters": 20,
+  "minimum_effect": 0.05,
+  "n_cases": 100,
+  "n_clusters": 100,
+  "outcomes_sha256": "c74b356e62df44250026923e492e8200576f54e571ebe9c5a077308d1c8af8c3",
+  "p_bonferroni": 1.71661376953125e-05,
+  "p_exact_fraction": "3/524288",
+  "p_unadjusted": 5.7220458984375e-06,
+  "planned_comparisons": 3,
+  "registration_sha256": "16ce25fd6e341e156642c74cbe8636482224abf232ec02e135eebd7c0190e6a6",
+  "resample_seed": 20261117,
+  "schema_version": 1,
+  "scope_note": "Independent representative clusters and symmetric paired-label null are declared assumptions; clustered bootstrap has weak small-G coverage. Floors above zero require conservative Hoeffding lower bounds. Bonferroni covers the stated preplanned family only. Reuse requires an untouched sealed confirmation readout.",
+  "sealed_readout": true,
+  "target_population": "100 fresh independent roots (50 Storyworld + 50 unseen-structure Lean) within <=1024 cumulative completion tokens vs frozen LCD-13 routed",
+  "test": "exact_McNemar_independent_pairs",
+  "ties": 77,
+  "verdict": "suggestive"
+}
