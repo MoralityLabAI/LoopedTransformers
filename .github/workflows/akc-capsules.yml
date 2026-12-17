@@ -1,0 +1,78 @@
+name: AKC finite CPU qualification
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'research_gym/akc/**'
+      - 'experiments/akc_v1/**'
+      - 'tests/test_akc.py'
+      - '.github/workflows/akc-capsules.yml'
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: MoralityLabAI/EvalMath
+          ref: 3c9afc089d4e3ef57b876d19952a270fe44944dc
+          path: tmp/evalmath
+          sparse-checkout: |
+            src
+            skills/evalmath-mechinterp-power
+      - uses: actions/checkout@v4
+        with:
+          repository: MoralityLabAI/DataGoblin
+          ref: 1482f2614e67873dd54e38c3b11ae3e52d98a6b0
+          path: tmp/datagoblin
+          sparse-checkout: src/datagoblin
+      - uses: actions/checkout@v4
+        with:
+          ref: ab4a873fc8c5857e4ec28ba2e9f7412f67192ff4
+          path: tmp/lbf
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/lite_braille_fresco/lbf20n_oracle.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy==2.2.6 pytest
+      - run: python -m pytest tests/test_akc.py tests/test_storyworld.py -q --junitxml=tmp/akc-tests.xml
+      - name: Check finite abstraction in Lean
+        run: |
+          curl -fsSL https://elan.lean-lang.org/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain leanprover/lean4:v4.19.0
+          "$HOME/.elan/bin/lean" experiments/akc_v1/Capsule.lean
+      - name: Score frozen qualification
+        run: |
+          python -m research_gym.akc.run --pilot --out tmp/akc-dev
+          python -m research_gym.akc.preflight tmp/akc-dev/development.json tmp/akc-pilot.json
+          python tmp/evalmath/skills/evalmath-mechinterp-power/scripts/preflight.py --pilot tmp/akc-pilot.json --out tmp/akc-preflight.json
+          python -m research_gym.akc.run --out tmp/akc-run
+          python -m research_gym.akc.verify tmp/akc-run
+          python -m research_gym.akc.tables tmp/akc-run
+          PYTHONPATH="$PWD/tmp/evalmath/src" python -m research_gym.scripts.evalmath_fsi_gate --cases tmp/akc-run/fsi_cases.jsonl --registration experiments/akc_v1/fsi_registration.json --report tmp/akc-run/fsi_report.json
+      - name: Check external oracles and DataGoblin admission
+        run: |
+          export PYTHONPATH="$PWD/tmp/datagoblin/src:$PWD/tmp/lbf/research/lite_braille_fresco"
+          python -m research_gym.akc.check_oracles
+          python -m datagoblin.hillclimb.curate --inputs tmp/akc-run/datagoblin_train.jsonl --out tmp/akc-curated
+          python -c "import json; m=json.load(open('tmp/akc-curated/manifest.json')); assert m['admitted']['rows'] == 640 and not m['rejected']"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: akc-v1-qualification
+          path: |
+            tmp/akc-run
+            tmp/akc-dev
+            tmp/akc-preflight.json
+            tmp/akc-tests.xml
+            tmp/akc-curated/manifest.json
