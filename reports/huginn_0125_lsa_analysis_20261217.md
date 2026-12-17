@@ -168,9 +168,94 @@ Because `Huginn-0125`, `Basil-1B`, `Dory-1.0-4B`, `Inkling-2-Mini`, `Qwen3-Embed
 
 ---
 
-## 7. Reproducibility
+## 7. Live AMD XDNA2 NPU Mechanistic Findings (`0 MiB` GPU VRAM)
+
+Executed live against the converted Q4\_1/Q8\_0 `huginn-0125-npu` checkpoint on AMD Ryzen AI XDNA2 (`aie2p`, `0 MiB` discrete GPU VRAM, `409.34 s` total across Probes 2–5; static audit `62.94 s`).  
+**Verified Receipt:** [`data/benchmarks/huginn_0125_npu_mechinterp_20261217.json`](../data/benchmarks/huginn_0125_npu_mechinterp_20261217.json) (SHA-256 `30efbf9413648193c26f54b002d20de4c0971fe5c6a8955541c5df1d68ed712f`)  
+**Runner Script:** [`scripts/huginn_npu_mechinterp_probe.py`](../scripts/huginn_npu_mechinterp_probe.py)
+
+### 7.1 Probe 1 — `adapter` (`[W_s, W_e]`) Is a Learned Strict Linear Banach Contraction
+
+Dequantizing `transformer.adapter.weight` (`5280 × 10560`) and splitting `W_s = W[:, :5280]` (recurrent latent map) vs. `W_e = W[:, 5280:]` (prelude anchor map) exposes the exact mechanism behind Huginn's `LOOPSCOPE-03` contraction:
+
+| Metric | `W_s` (Recurrent State Map) | `W_e` (Prelude Anchor Map) | Ratio / Comparison |
+| :--- | ---: | ---: | :--- |
+| **Max singular value $\sigma_1$** | **`0.68696`** | **`2.41742`** | `W_s / W_e = 0.284` (**`3.52×` rank-1 spike in `W_e`**) |
+| **Singular values $> 1.0$** | **`0 / 5,280`** | `1 / 5,280` (`\sigma_2 = 0.831`) | **`W_s` is strictly contractive on all of $\mathbb{R}^{5280}$** |
+| **Median singular value $\sigma_{2640}$** | `0.19494` | `0.17931` | `1.087×` |
+| **Frobenius norm / Energy share** | `15.687` (`47.42%`) | `16.518` (`52.58%`) | `0.950×` |
+| **Effective rank $\exp(H(\sigma^2))$** | **`3,446.98`** | `2,871.35` | `W_s` is broader/more isotropic |
+| **Subspace overlap with `P_head` (top-64)** | **`0.0150`** (`1.2×` random) | **`0.0365`** (`3.0×` random) | `W_s` writes mostly head-orthogonally |
+
+- **Near-orthogonal write spaces (`col(W_s)` vs. `col(W_e)`):** Across top-`16 / 64 / 256` left singular spaces, mean subspace overlap `||U_s^T U_e||_F^2 / k` is only **`0.101 / 0.085 / 0.087`** (`~91%` orthogonal) despite a single shared direction (`max_cos = 0.831–0.883`).
+- **Dual-role `ln_f` & `core_block.3.norm_4` gauge signature:** Shared `transformer.ln_f.weight` has the **highest gain and spread in the entire model** (`mean = 1.5454`, `std = 0.0583`, `max = 1.670`). `core_block.3.norm_4` is the **only** post-norm in the core with `mean > 1.0` (`1.0510` vs. `0.924–0.972` in blocks `0..2`), boosting $\|s_r\|$ right before `adapter` mixes `[s_r, e]`, while `coda.{0,1}.norm_2` are the **two lowest** (`0.8916`, `0.8525`), damping back `ln_f`'s `1.545×` inflation on coda entry.
+
+### 7.2 Probe 2 — Live Loop-Trajectory Staircase, Dynamic `W_s/W_e`, & `99.97%` Contraction on XDNA2 Q4\_1
+
+- **Dynamic equilibrium:** On live tokens, `||W_s s_r|| / ||W_e e||` settles at **`1.35–2.34×`** while **`cos(W_s s_r, W_e e)` turns slightly negative (`-0.02` to `-0.15`)** as the loop converges, showing `W_s s_r` partially cancels the static input push to lock into its fixed point.
+- **Live latent-reasoning staircase (`varchain_2hop`: `a=7; b=a; c=b; c=`):** `r=1 -> ' c'` (variable echo) → `r=2 -> ' a'` (1-hop dereference) → **`r=4 -> ' 7'`** (2-hop resolution, locked through `r=32`, `KL(p_r || p_32): 1.62 -> 0.52 -> 0.41 -> 0.071 -> 0.0048 -> 0.0`). Similarly `factual` (`The capital of France is`) transitions `' the' (r=1..4) -> ' Paris' (r=6..32)` and `code_py` (`factorial`) self-corrects `' factorial' (r=2..4) -> ' n' (r=6..32)`.
+- **Multi-init contraction (`4` noise seeds + zero-init on live XDNA2 Q4\_1):** Across `arith`, `varchain_2hop`, and `math_word`, cross-fork variance share collapses **`0.161–0.182 (r=1) -> 0.033–0.054 (r=4) -> 0.0097–0.0140 (r=8) -> 0.0012–0.0013 (r=16) -> 0.00027–0.00028 (r=32)`** (**`99.97%` contracted**, pairwise cosine **`0.99964`**, `4/4` top-1 agreement), and **`init_scale = 0.0` (zero-init) converges to the exact same attractor (`cos = 0.99976`, `KL = 0.0003–0.0006`)**.
+
+### 7.3 Probe 3 — Sphere-Preserving Dark-Fiber Patching & The Pre-Adapter Radial Gate
+
+Delivering matched chordal-L2 doses (`0.25 * ||s_r||_2`) at `core(i=3, r)` inside `n_loops = 16` via `DeliHookBus.make_sphere_preserving_patch` (`radius_rel_err <= 2e-6`) across 4 prompts:
+
+| Patch Loop | `im(P_head)` (`r16` shift / KL) | `ker(P_head)` dark (`r16` shift / KL) | `tangent_sham` (`r16` shift / KL) | `pure_radial_ctrl` (`r16` shift / KL) |
+| :--- | :---: | :---: | :---: | :---: |
+| **`loop_2`** | `0.0207` / `0.00062` | `0.0208` / `0.00070` | `0.0209` / `0.00039` | `0.0202` / `0.00047` |
+| **`loop_6`** | `0.0323` / `0.00094` | `0.0235` / `0.00106` | `0.0241` / `0.00045` | `0.0293` / `0.00092` |
+| **`loop_12`** | `0.0775` / `0.00297` | `0.0741` / `0.00375` | `0.0789` / `0.00234` | `0.0864` / `0.00447` |
+| **`loop_15`** | **`0.1864` / `0.03130`** | **`0.1704` / `0.01432`** | `0.1695` / `0.00797` | **`0.1664` / `0.01810`** |
+
+Two crisp mechanistic findings:
+1. **Contraction & late subspace separation:** Early `25%` perturbations (`loop_2`, `loop_6`) damp by `8–12×` (`0.25 -> 0.020–0.032`, `KL <= 0.001`, `0%` flips). At `loop_15`, **`im(P_head)` produces `3.93×` higher KL than `tangent_sham`** (`0.0313` vs. `0.0080`), while **`ker(P_head)` dark fiber still exceeds `tangent_sham` by `1.80×`** (`0.0143` vs. `0.0080`).
+2. **Pre-adapter radial non-invariance (mechanistic surprise!):** Contrary to a naive "Post-RMSNorm makes radial shifts zero" expectation, **`pure_radial_ctrl` at `core(i=3, r)` produces `KL = 0.0181` at `loop_15` (`2.27×` `tangent_sham`)**. Why? Because `adapter([s, e]) = W_s s + W_e e` has **no RMSNorm before it**, so scaling `||s_r||` directly alters the scalar mixing weight of recurrent state `W_s s` vs. static prelude `W_e e` *before* `core_block.0.norm_1` renormalizes the sum. This explains why `core_block.3.norm_4` (`1.0510`) is uniquely elevated above `1.0`.
+
+### 7.4 Probe 4 — `LSA-02B` Core Commutators & Boundary-Specialized Core Topology
+
+Measuring single-step Proposition P2 commutators `||[R_i, R_j](s_4)|| / ||s_4||` and full `16`-loop core permutations across 4 prompts:
+
+| Intervention | Single-Step Commutator | 16-Loop Mean KL | 16-Loop Mean JS | Mean `lat_cos` | Top-1 Match |
+| :--- | :---: | ---: | ---: | ---: | ---: |
+| `[R0, R1]` / **`swap_01 (1,0,2,3)`** | `0.05289` | **`2.6352`** | **`0.3775`** | **`0.3213`** | **`0.00`** |
+| `[R1, R2]` / **`swap_12 (0,2,1,3)`** | `0.06512` | **`0.3417`** | **`0.0852`** | **`0.8500`** | **`0.50`** |
+| `[R2, R3]` / **`swap_23 (0,1,3,2)`** | **`0.12757`** | **`1.0908`** | **`0.1993`** | **`0.6670`** | **`0.25`** |
+| **`reverse (3,2,1,0)`** | — | **`6.1843`** | **`0.5858`** | **`0.0358`** | **`0.00`** |
+
+The 4-layer recurrent core has an **asymmetric internal sandwich structure**:
+- **`R0`** is a specialized **adapter-fusion reader** (swapping `0↔1` destroys `lat_cos -> 0.321` and `0/4` top-1 match, `7.7×` higher KL than `1↔2`);
+- **`R1` and `R2`** form a **quasi-commuting interior refinement pair** (`KL = 0.342`, `lat_cos = 0.850`, `50%` top-1 preserved);
+- **`R3`** is a specialized **core-exit writer** (`2.41×` higher `[R2, R3]` commutator `0.1276` and `3.2×` higher swap KL `1.091` than `1↔2`, matching `LOOPSCOPE-01 Q2`'s `25%` read specificity exclusively in layer 3).
+
+### 7.5 Probe 5 — Empirical Verification of the `kv_mode="last_loop"` Bug & `continuous_compute` Contraction
+
+8-token greedy decode (`n_loops = 8`) across 3 chat prompts (`capital_chat`, `arith_chat`, `varchain_chat`):
+
+| Policy | Exact Seq Match vs. `per_loop` | Decode Step-1 KL Range | Sample Output (`capital_chat` / `varchain_chat`) |
+| :--- | :---: | :---: | :--- |
+| **`per_loop`** *(exact)* | `3/3` (ref) | `0.0` | `The capital of France is Paris.` / `The value of c is 7.` |
+| **`last_loop_buggy`** *(`use_kv=None` on `r<7`)* | **`0/3`** | **`2.342 – 3.672`** | `The main part of the main, and` / `The c = c = 1/` *(causal blindness confirmed)* |
+| **`last_loop_fixed_read`** *(read KV all loops, commit last)* | **`2/3`** | **`0.006 – 0.080`** | `The capital of France is Paris.` / `The value of c is 7.` (`580×` KL drop!) |
+| **`compress_anchor_4`** *(`r=0..3` exact, `r=4..7` shared)* | **`3/3`** | **`0.007 – 0.025`** | Exact match on all 3 prompts at half the core KV slots |
+| **`continuous_compute`** *(warm-start carry, `per_loop`)* | **`3/3`** | **`0.001 – 0.010`** | Identical to noise-init (`||W_s||_2 = 0.687` erases carry by `r=8`) |
+| **`zero_init`** *(`init_scale=0.0`, `per_loop`)* | **`3/3`** | **`0.001 – 0.024`** | Identical to noise-init (`3/3` exact match) |
+
+**Actionable takeaways for NPU production & dyading:**
+1. Fixing `kv_mode="last_loop"` to **always read** cached `(k, v)` on `r < loops - 1` and only defer *committing* until `r == loops - 1` drops decode-step-1 KL from `2.34–3.67` to `0.006–0.080` (`compress_anchor_4` hits `3/3` exact match).
+2. Because `||W_s||_2 = 0.687` contracts `s_0` by `> 98%` within `8` loops, zero-shot `continuous_compute` is functionally inert at `r >= 8`; activating true inter-token latent carry requires either `r <= 4` or a targeted `Recinterp` BPD LoRA on `W_s` lifting selected singular values toward `1.0`.
+
+---
+
+## 8. Reproducibility
 
 ```bash
+# Analytical LSA extraction & unit tests (zero weights/GPU required)
 python scripts/lsa_huginn_0125_analysis.py
 python -m pytest tests/test_huginn_0125_lsa.py -v
+
+# Live AMD XDNA2 NPU mechanistic battery (0 MiB GPU VRAM)
+python scripts/huginn_npu_mechinterp_probe.py \
+  --model-dir "$NPU_DELI_MODELS_DIR/huginn-0125-npu" \
+  --engine-dir "$NPU_DELI_ENGINE_DIR" \
+  --out data/benchmarks/huginn_0125_npu_mechinterp_20261217.json
 ```

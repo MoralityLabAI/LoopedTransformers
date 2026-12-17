@@ -55,3 +55,29 @@ def test_huginn_ln_f_cross_boundary_partition_tie() -> None:
     assert part["unique_modules_decoupled_ln_f"] == 11
     assert part["decoupled_ln_f_refines_huginn"] is True
     assert part["tied_pair_distance_ln_f_tie"] == 1
+
+
+def test_huginn_npu_mechinterp_receipt_integrity() -> None:
+    import hashlib
+    import json
+    from pathlib import Path
+
+    receipt_path = Path("data/benchmarks/huginn_0125_npu_mechinterp_20261217.json")
+    data = json.loads(receipt_path.read_text(encoding="utf-8"))
+    recorded_sha = data.pop("payload_sha256")
+    computed_sha = hashlib.sha256(
+        json.dumps(data, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    ).hexdigest()
+    assert computed_sha == recorded_sha
+    assert data["gpu_vram_used_mib"] == 0
+    # Strict linear Banach contraction in adapter W_s
+    assert data["probe1_static_spectral"]["W_s"]["gt_1_count"] == 0
+    assert data["probe1_static_spectral"]["W_s"]["sv_1"] < 1.0
+    assert data["probe1_static_spectral"]["W_e"]["sv_1"] > 2.0
+    # Empirical verification of last_loop_buggy vs fixed read & compress_anchor_4
+    for entry in data["probe5_kv_and_carry"].values():
+        assert entry["last_loop_buggy"]["exact_seq_match"] is False
+        assert entry["last_loop_buggy"]["decode_step1_kl_vs_per_loop"] > 2.0
+        assert entry["last_loop_fixed_read"]["decode_step1_kl_vs_per_loop"] < 0.1
+        assert entry["compress_anchor_4"]["exact_seq_match"] is True
+
