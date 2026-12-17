@@ -1,0 +1,38 @@
+{
+  "evalmath_blob_sha1": "bc45006d675378ab963aae42dd3270939e25e150",
+  "pilot_file": "evalmath_pilot_phase_a_charts.json",
+  "exit_code": 2,
+  "report": {
+    "approx_resolvable_effect": 0.062435420969712406,
+    "approx_worlds_for_80pct_power": 7,
+    "compute_allocation_evidence_ref": null,
+    "compute_allocation_reason": "audit_split_and_root_provenance",
+    "compute_allocation_verdict": null,
+    "confirmation_authorized": false,
+    "experiment_id": "lmt03-phase-a-short-conditioned16-vs-short-random16-24roots",
+    "independent_unit": "independently_initialized_and_trained_synthetic_checkpoint",
+    "limits": "Normal-based power is planning only. A zero-effect zero-variance pilot cannot support extrapolating a hypothetical positive effect. Root and sham independence, symmetry, readout sealing, and the scientific effect floor require independent audits. Repeated outcomes within a root are never additional worlds.",
+    "mean_pilot_effect": 0.004324333333333334,
+    "mechanistic_variation_floor": 0.05,
+    "minimum_exact_sign_test_roots": 7,
+    "next_action": "Preserve the measured effect; test a stronger contrast or improve delivery before adding confirmation roots.",
+    "observed_worst_sham": 0.051303,
+    "order_statistic_rank": null,
+    "pilot_observation": "PILOT_EFFECT_BELOW_FLOOR",
+    "pilot_world_sigma": 0.017506608952464003,
+    "pilot_worlds": 24,
+    "planned_comparisons": 6,
+    "planned_confirmation_worlds": 24,
+    "reasons": [
+      "heldout_unsealed",
+      "sham_quantile_uncalibrated",
+      "pilot_effect_not_above_mechanistic_variation_floor"
+    ],
+    "schema": "EvalMath/mechinterp-power-report/v2",
+    "statistical_gate": "BLOCKED",
+    "target_effect": 0.08,
+    "upper_sham_quantile": null,
+    "verdict": "PILOT_EFFECT_BELOW_FLOOR"
+  },
+  "stderr": ""
+}
