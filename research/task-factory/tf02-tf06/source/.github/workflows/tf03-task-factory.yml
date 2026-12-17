@@ -1,0 +1,47 @@
+name: TF-03 Storyworld curriculum replay
+on:
+  pull_request:
+    paths:
+      - 'research/tf03_task_factory/**'
+      - 'tests/test_tf03_task_factory.py'
+      - '.github/workflows/tf03-task-factory.yml'
+permissions:
+  contents: read
+jobs:
+  cpu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install pytest
+      - uses: actions/checkout@v4
+        with:
+          repository: MoralityLabAI/EvalMath
+          ref: 8305f5128dd623db6cc0e5e89da03f5be390683a
+          path: evalmath-reference
+          persist-credentials: false
+      - run: |
+          PYTHONPATH=. python -m pytest -q tests/test_tf03_task_factory.py
+          PYTHONPATH=. python research/tf03_task_factory/pilot.py
+          test "$(git hash-object evalmath-reference/skills/evalmath-mechinterp-power/scripts/preflight.py)" = 0ff062f76f5534d9f18425f986ae3e750397f50c
+          rc=0
+          python evalmath-reference/skills/evalmath-mechinterp-power/scripts/preflight.py --pilot research/tf03_task_factory/preflight_input.json --out research/tf03_task_factory/preflight.json --strict || rc=$?
+          test "$rc" = 2
+          python - <<'PY'
+          import json, subprocess, math
+          from pathlib import Path
+          def same(a,b):
+              if isinstance(a,float) and isinstance(b,(float,int)):
+                  return math.isclose(a,b,rel_tol=1e-12,abs_tol=1e-12)
+              if isinstance(a,dict) and isinstance(b,dict):
+                  return a.keys()==b.keys() and all(same(a[k],b[k]) for k in a)
+              if isinstance(a,list) and isinstance(b,list):
+                  return len(a)==len(b) and all(same(x,y) for x,y in zip(a,b))
+              return a==b
+          for name in ('receipt.json','preflight_input.json','preflight.json'):
+              p=Path('research/tf03_task_factory')/name
+              assert same(json.loads(p.read_text()),json.loads(subprocess.check_output(['git','show','HEAD:'+str(p)]))),name
+          PY

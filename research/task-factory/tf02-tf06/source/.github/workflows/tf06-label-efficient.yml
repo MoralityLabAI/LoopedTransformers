@@ -1,0 +1,55 @@
+name: TF-06 label-efficient selection replay
+on:
+  pull_request:
+    paths:
+      - 'research/tf06_task_factory/**'
+      - 'tests/test_tf06_task_factory.py'
+      - '.github/workflows/tf06-label-efficient.yml'
+permissions:
+  contents: read
+jobs:
+  cpu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.5'
+      - run: python -m pip install pytest
+      - uses: actions/checkout@v4
+        with:
+          repository: MoralityLabAI/EvalMath
+          ref: 8305f5128dd623db6cc0e5e89da03f5be390683a
+          path: evalmath-reference
+          persist-credentials: false
+      - run: |
+          PYTHONPATH=. python -m pytest -q tests/test_tf06_task_factory.py
+          PYTHONPATH=. python research/tf06_task_factory/pilot.py --output /tmp/tf06/receipt.json --preflight-input /tmp/tf06/preflight_input.json
+          test "$(git hash-object evalmath-reference/skills/evalmath-mechinterp-power/scripts/preflight.py)" = 0ff062f76f5534d9f18425f986ae3e750397f50c
+          rc=0
+          python evalmath-reference/skills/evalmath-mechinterp-power/scripts/preflight.py --pilot /tmp/tf06/preflight_input.json --out /tmp/tf06/preflight.json --strict || rc=$?
+          test "$rc" = 2
+          python - <<'PY'
+          import json, hashlib, math
+          from pathlib import Path
+          m=json.loads(Path('research/tf06_task_factory/manifest.json').read_text())
+          p=Path('/tmp/tf06')
+          for path,sha in m['source_sha256'].items():
+              assert hashlib.sha256(Path(path).read_bytes()).hexdigest()==sha,path
+          for path,sha in m['generated_sha256'].items():
+              assert hashlib.sha256((p/path).read_bytes()).hexdigest()==sha,path
+          r=json.loads((p/'receipt.json').read_text())
+          arms=m['columns'][1:5]
+          assert [[w['index'],*[w['arms'][a]['bits'].count('1') for a in arms],*[w['arms'][a]['raw_bits'].count('1') for a in arms]] for w in r['blocks']]==m['paired_counts']
+          assert [x['index'] for x in r['rejected']]==m['rejected_indices']
+          f=json.loads((p/'preflight.json').read_text())
+          for k,v in m['preflight'].items():
+              if k=='expected_exit': continue
+              assert (math.isclose(f[k],v,abs_tol=1e-12) if isinstance(v,float) else f[k]==v),k
+          print('TF-06 source and full receipt hashes verified')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tf06-full-replay
+          path: /tmp/tf06/*.json

@@ -1,0 +1,26 @@
+# TF-05: cross-world curriculum transfer at matched vector-work budget
+
+Status: synthetic public-development supervised classification; REDESIGN_OR_PILOT_ONLY. TF-04 original hosted run 47798596056 failed during Python setup (3.13.5 unavailable on Ubuntu 26.04). Runner-only repair at 09a8737b66f3c73a9cfe4c7a22f7ad4786aa6b8b passed hosted replay 47799400908. TF-05 is stacked on that repair.
+
+## Design and scope
+Sample 64 disjoint seven-configuration blocks from the TF-04 world space, excluding the 96 TF-04 configurations and the TF-03 parameter subspace. Each block has four training worlds (40 balanced examples each), one calibration world (128 balanced examples), and two readout worlds (128 balanced examples each). The integer perceptron sees the original state features plus all world parameters. Draw states without replacement per world, stop when both class quotas fill, archive the examined label counts; 11 blocks fail eligibility. No inference on protected data; all readout is development. Transition-equivalent configurations have not been grouped, and disjoint tuples drawn without replacement do not establish independence. The primary unit is the entire training/calibration/readout block, not a readout world or a row.
+
+The six arms share a 32-example warm start and training pool. Rotating selection evaluates four candidate four-example updates on a new 16-example calibration panel per round for eight rounds. Fixed selection reuses its first panel; shadow chooses randomly after identical trial work. Uniform160 trains once through 160 examples. Reallocated uniform spends the saved calibration budget on additional balanced-order training passes, with an independent order sham. Match the explicit vector-work proxy 2*updates + calibration predictions: selector 160 update opportunities + 512 predictions = 832 units; reallocated 416 updates + zero calibration predictions = 832 units. A dot product and weight update each consume one vector pass; the proxy omits scalar/loop/copy/selection overhead, oracle costs, and actual wall-clock/FLOP matching. The lower-cost uniform160 is a diagnostic comparator. Selector commits 64 updates; the reallocated learner commits 416. No model API, RL or neural mechanism experiment.
+
+## Results
+53/64 eligible blocks, 13,568 scored cases per arm and exact frontier-vs-recursion label agreements on all readouts; both search algorithms share the same transition implementation. Warm-start correct 8386/13568. Rotating 9110, fixed 9058, shadow 8592, uniform160 8896, reallocated 9014, reallocated sham 8997. Rotating minus reallocated +96/13568 (+0.7075 pp), block wins/ties/losses 24/3/26. Rotating minus fixed +52/13568 (+0.3833 pp); versus shadow +518/13568 (+3.8178 pp). These are point estimates from exposed development, not equivalence or confirmatory transfer. Reallocated uniform remains a strong comparator; extra calibration examples and selector label acquisition are additional costs, not matched by the vector-pass proxy. All rejected block counts, readout labels, per-arm paired bits, choices, and losses are reproducible from the exact seeds. Manifest records block counts and full-output hashes.
+
+## Resolution preflight
+Physical dose: eight rounds of four candidate updates, matched 832 vector units. Primary accuracy contrast rotating vs reallocated; fixed and shadow are two secondary contrasts (three planned). Minimum useful effect 5 pp, hypothetical target 10 pp, resolution 1/256. Pinned EvalMath planner on the 53 paired blocks returned strict exit 2; reasons: unsealed readout, independence unverified, sham quantile uncalibrated, pilot effect below floor. Observed worst absolute sham 23.4375 pp, 95/95 bound unavailable with 53 blocks; conditional 29-block normal-power extrapolation assumes the uncalibrated floor and must not be used as authorization. No confirmed effect or equivalence. Planned 256 blocks is hypothetical.
+
+## Replay
+Local Python 3.13.5, 3 tests passed, pilot 14.23 s wall, 112780 KiB max RSS. From root:
+```sh
+PYTHONPATH=. python -m pytest -q tests/test_tf05_task_factory.py
+PYTHONPATH=. python research/tf05_task_factory/pilot.py --output /tmp/tf05/receipt.json --preflight-input /tmp/tf05/preflight_input.json
+python /path/to/pinned/EvalMath/skills/evalmath-mechinterp-power/scripts/preflight.py --pilot /tmp/tf05/preflight_input.json --out /tmp/tf05/preflight.json --strict
+```
+Pinned EvalMath 8305f5128dd623db6cc0e5e89da03f5be390683a, preflight blob 0ff062f76f5534d9f18425f986ae3e750397f50c. Strict exit 2 expected. Hosted workflow checks local source and output hashes, and uploads full reconstructed receipts. Repository stores compact manifest plus code, not the multi-MB raw JSON.
+
+## Next work order: TF-06
+Given the small primary point estimate and extra selector label cost, prioritize a cheap online margin/disagreement selector with no candidate training forks, an averaged perceptron or other stable baseline, and explicit label-acquisition/operation/latency budgets. Predeclare a task-group equivalence audit and eligibility-conditioned estimand; collect fresh development blocks only, with enough independently sampled sham units before contemplating confirmation. Do not rerun the same blocks to select a favorable policy. Native DataGoblin and Inkling training remain unrun and no protected splits may be opened.
