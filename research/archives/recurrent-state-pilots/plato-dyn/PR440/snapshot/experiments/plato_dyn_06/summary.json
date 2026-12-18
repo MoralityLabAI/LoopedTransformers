@@ -1,0 +1,480 @@
+{
+  "schema": "plato-dyn-06-compact-v0",
+  "torch": "2.10.0+cpu",
+  "seeds": [
+    610,
+    611,
+    612,
+    613,
+    614,
+    615,
+    616,
+    617
+  ],
+  "holdout_residue": 2,
+  "protocol_sha256": "33fc261711c65459d9de7d87e98620694a6e1bbc19fb0a4f42ad95bd5ff4ceb6",
+  "source_sha256": {
+    "run.py": "2e1c9d625a43d7ed3ef9f56b5d985b76f3af03a9f9ee3321cfc6565d5a094d34",
+    "gate_eval.py": "a870d8bbebb3a049d791305ece0f08863f9586b23fd4ad2d96aa6be4429fe433",
+    "check.py": "5aff5b6ce627e4308b78a05843e8e001e56aabf64d31831b917a4a193574f422"
+  },
+  "raw_receipt_sha256": {
+    "600": "a42ff894f10b2d1837c9731054270e08a1f661af6c6049abdbd51d9b47fc5e06",
+    "1500": "f7aaa34982a0e683f1058bf7d047115614d6e6849fa5c6c73166f5f894d333b3",
+    "gate": "85e536da1b3ce9288f007a3b6b3757c36babbe92e2feedf7ded7989511292af5"
+  },
+  "full_local_summary_sha256": "75083fe47a019e85fa9419b9a221248ba1d6db015a0e78525abc45c8a2e1b5bd",
+  "archive_sha256": "c77211df78e0f3a6d7b9c3df6b278e8e37032399ea636990b50e0f046a7fa933",
+  "training_states_1500": 9984000,
+  "training_residues": [
+    0,
+    1,
+    3,
+    4,
+    5
+  ],
+  "splits": [
+    2048,
+    512,
+    768,
+    768
+  ],
+  "validation_n": 512,
+  "validation_threshold": 0.9,
+  "validation_native": {
+    "600": [
+      132,
+      130,
+      133,
+      139,
+      139,
+      133,
+      142,
+      126
+    ],
+    "1500": [
+      243,
+      197,
+      232,
+      215,
+      251,
+      228,
+      243,
+      223
+    ]
+  },
+  "threshold_met_all": false,
+  "screens": {
+    "600": {
+      "follow": {
+        "n": 6144,
+        "competent": 238,
+        "decoded_graph_pointer": 6139,
+        "decoded_orbit": 6141,
+        "mean_sparse_replay_ops": 3.7566731770833335,
+        "arms": {
+          "native": {
+            "correct": 1777,
+            "competent_correct": 238,
+            "symbolic_correct": 6144
+          },
+          "ridge": {
+            "correct": 1643,
+            "competent_correct": 215
+          },
+          "full_sorted": {
+            "correct": 1792,
+            "competent_correct": 227,
+            "symbolic_correct": 6141
+          },
+          "full_orbit_sorted": {
+            "correct": 935,
+            "competent_correct": 105,
+            "symbolic_correct": 6141
+          },
+          "sparse_path": {
+            "correct": 2328,
+            "competent_correct": 233,
+            "symbolic_correct": 6141
+          },
+          "sparse_shuffled": {
+            "correct": 2302,
+            "competent_correct": 232,
+            "symbolic_correct": 6141
+          },
+          "padded_repeat": {
+            "correct": 2153,
+            "competent_correct": 229,
+            "symbolic_correct": 6141
+          },
+          "padded_offorbit": {
+            "correct": 860,
+            "competent_correct": 100,
+            "symbolic_correct": 6141
+          },
+          "random_edges": {
+            "correct": 671,
+            "competent_correct": 71,
+            "symbolic_correct": 1290
+          },
+          "oracle_sparse": {
+            "correct": 2329,
+            "competent_correct": 233,
+            "symbolic_correct": 6144
+          },
+          "self_sparse": {
+            "correct": 2328,
+            "competent_correct": 233,
+            "symbolic_correct": 6141
+          },
+          "unpatched": {
+            "correct": 67,
+            "competent_correct": 0,
+            "symbolic_correct": 0
+          },
+          "shuffle": {
+            "correct": 77,
+            "competent_correct": 8
+          }
+        }
+      },
+      "mutation": {
+        "n": 5176,
+        "competent": 11,
+        "decoded_graph_pointer": 5173,
+        "decoded_orbit": 5175,
+        "mean_sparse_replay_ops": 3.7127125193199384,
+        "arms": {
+          "native": {
+            "correct": 647,
+            "competent_correct": 11,
+            "symbolic_correct": 5176
+          },
+          "ridge": {
+            "correct": 704,
+            "competent_correct": 8
+          },
+          "full_sorted": {
+            "correct": 634,
+            "competent_correct": 11,
+            "symbolic_correct": 5176
+          },
+          "full_orbit_sorted": {
+            "correct": 290,
+            "competent_correct": 5,
+            "symbolic_correct": 1505
+          },
+          "sparse_path": {
+            "correct": 317,
+            "competent_correct": 5,
+            "symbolic_correct": 1505
+          },
+          "sparse_shuffled": {
+            "correct": 309,
+            "competent_correct": 5,
+            "symbolic_correct": 1505
+          },
+          "padded_repeat": {
+            "correct": 313,
+            "competent_correct": 5,
+            "symbolic_correct": 1505
+          },
+          "padded_offorbit": {
+            "correct": 296,
+            "competent_correct": 4,
+            "symbolic_correct": 1505
+          },
+          "random_edges": {
+            "correct": 500,
+            "competent_correct": 7,
+            "symbolic_correct": 1697
+          },
+          "oracle_sparse": {
+            "correct": 317,
+            "competent_correct": 5,
+            "symbolic_correct": 1504
+          },
+          "self_sparse": {
+            "correct": 317,
+            "competent_correct": 5,
+            "symbolic_correct": 1505
+          },
+          "unpatched": {
+            "correct": 170,
+            "competent_correct": 0,
+            "symbolic_correct": 0
+          },
+          "shuffle": {
+            "correct": 629,
+            "competent_correct": 8
+          }
+        }
+      }
+    },
+    "1500": {
+      "follow": {
+        "n": 6144,
+        "competent": 856,
+        "decoded_graph_pointer": 6143,
+        "decoded_orbit": 6144,
+        "mean_sparse_replay_ops": 3.7565104166666665,
+        "arms": {
+          "native": {
+            "correct": 2893,
+            "competent_correct": 856,
+            "symbolic_correct": 6144
+          },
+          "ridge": {
+            "correct": 2556,
+            "competent_correct": 727
+          },
+          "full_sorted": {
+            "correct": 2875,
+            "competent_correct": 811,
+            "symbolic_correct": 6144
+          },
+          "full_orbit_sorted": {
+            "correct": 1886,
+            "competent_correct": 446,
+            "symbolic_correct": 6144
+          },
+          "sparse_path": {
+            "correct": 4072,
+            "competent_correct": 829,
+            "symbolic_correct": 6144
+          },
+          "sparse_shuffled": {
+            "correct": 4077,
+            "competent_correct": 829,
+            "symbolic_correct": 6144
+          },
+          "padded_repeat": {
+            "correct": 3815,
+            "competent_correct": 808,
+            "symbolic_correct": 6144
+          },
+          "padded_offorbit": {
+            "correct": 1920,
+            "competent_correct": 449,
+            "symbolic_correct": 6144
+          },
+          "random_edges": {
+            "correct": 680,
+            "competent_correct": 182,
+            "symbolic_correct": 1280
+          },
+          "oracle_sparse": {
+            "correct": 4072,
+            "competent_correct": 829,
+            "symbolic_correct": 6144
+          },
+          "self_sparse": {
+            "correct": 4072,
+            "competent_correct": 829,
+            "symbolic_correct": 6144
+          },
+          "unpatched": {
+            "correct": 9,
+            "competent_correct": 0,
+            "symbolic_correct": 0
+          },
+          "shuffle": {
+            "correct": 46,
+            "competent_correct": 8
+          }
+        }
+      },
+      "mutation": {
+        "n": 5176,
+        "competent": 119,
+        "decoded_graph_pointer": 5175,
+        "decoded_orbit": 5176,
+        "mean_sparse_replay_ops": 3.7125193199381763,
+        "arms": {
+          "native": {
+            "correct": 1273,
+            "competent_correct": 119,
+            "symbolic_correct": 5176
+          },
+          "ridge": {
+            "correct": 1376,
+            "competent_correct": 104
+          },
+          "full_sorted": {
+            "correct": 1275,
+            "competent_correct": 107,
+            "symbolic_correct": 5176
+          },
+          "full_orbit_sorted": {
+            "correct": 510,
+            "competent_correct": 44,
+            "symbolic_correct": 1504
+          },
+          "sparse_path": {
+            "correct": 561,
+            "competent_correct": 58,
+            "symbolic_correct": 1504
+          },
+          "sparse_shuffled": {
+            "correct": 582,
+            "competent_correct": 57,
+            "symbolic_correct": 1504
+          },
+          "padded_repeat": {
+            "correct": 615,
+            "competent_correct": 56,
+            "symbolic_correct": 1504
+          },
+          "padded_offorbit": {
+            "correct": 474,
+            "competent_correct": 43,
+            "symbolic_correct": 1504
+          },
+          "random_edges": {
+            "correct": 770,
+            "competent_correct": 38,
+            "symbolic_correct": 1704
+          },
+          "oracle_sparse": {
+            "correct": 561,
+            "competent_correct": 58,
+            "symbolic_correct": 1504
+          },
+          "self_sparse": {
+            "correct": 561,
+            "competent_correct": 58,
+            "symbolic_correct": 1504
+          },
+          "unpatched": {
+            "correct": 42,
+            "competent_correct": 0,
+            "symbolic_correct": 0
+          },
+          "shuffle": {
+            "correct": 256,
+            "competent_correct": 18
+          }
+        }
+      }
+    }
+  },
+  "primary_paired": {
+    "sparse_vs_native": {
+      "repairs": 1332,
+      "regressions": 153,
+      "dyad_deltas": [
+        255,
+        330,
+        329,
+        265
+      ]
+    },
+    "sparse_vs_full_orbit": {
+      "repairs": 2261,
+      "regressions": 75,
+      "dyad_deltas": [
+        390,
+        605,
+        619,
+        572
+      ]
+    },
+    "sparse_vs_padded_repeat": {
+      "repairs": 371,
+      "regressions": 114,
+      "dyad_deltas": [
+        76,
+        76,
+        63,
+        42
+      ]
+    },
+    "sparse_vs_self": {
+      "repairs": 0,
+      "regressions": 0,
+      "dyad_deltas": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "gate": {
+    "exploratory": true,
+    "n": 5208,
+    "decoded": 5208,
+    "gate_agrees": 5208,
+    "accepted": 1136,
+    "competent": 155,
+    "mean_minimal_ops": 3.0952380952380953,
+    "mean_missing_edges_on_rejection": 1.5933202357563852,
+    "dyad_deltas_minimal_vs_native": [
+      375,
+      420,
+      462,
+      411
+    ],
+    "arms": {
+      "minimal": {
+        "correct": 3018,
+        "symbolic": 5208,
+        "competent_correct": 149
+      },
+      "minimal_shuffled": {
+        "correct": 3019,
+        "symbolic": 5208,
+        "competent_correct": 148
+      },
+      "minimal_padded": {
+        "correct": 1015,
+        "symbolic": 5208,
+        "competent_correct": 63
+      },
+      "random_matched": {
+        "correct": 594,
+        "symbolic": 1056,
+        "competent_correct": 42
+      },
+      "original_sparse": {
+        "correct": 552,
+        "symbolic": 1576,
+        "competent_correct": 49
+      },
+      "full_graph": {
+        "correct": 1379,
+        "symbolic": 5208,
+        "competent_correct": 138
+      },
+      "oracle_minimal": {
+        "correct": 3018,
+        "symbolic": 5208,
+        "competent_correct": 149
+      },
+      "adaptive": {
+        "correct": 2768,
+        "symbolic": 5208,
+        "competent_correct": 144
+      },
+      "native": {
+        "correct": 1350,
+        "symbolic": 5208,
+        "competent_correct": 155
+      },
+      "unpatched": {
+        "correct": 60,
+        "symbolic": 0,
+        "competent_correct": 0
+      }
+    }
+  },
+  "checks": {
+    "sampled_six_node_transitions": 30000,
+    "disjoint": true,
+    "gate_exhaustive_n4": {
+      "state_rewrite_checks": 3072,
+      "fibers": 588,
+      "safe_fibers": 456
+    }
+  }
+}
