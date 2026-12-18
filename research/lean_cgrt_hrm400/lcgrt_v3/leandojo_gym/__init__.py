@@ -1,0 +1,43 @@
+"""Unified LeanDojo-v2 + PyPantograph multi-step Lean 4 gym bridge for Lean-CGRT v3/v4.
+
+Provides:
+  - `LeanDojoPantographGym`: stateful multi-step Lean 4 proof-state gym runnable
+    from Windows (via persistent WSL2 JSON-lines worker) or natively on Linux/WSL2.
+    Implements `lcgrt_v3.gleaned_kit.KernelClient` (`apply_tactic -> KernelStepOutcome`)
+    so `SafeKernelNegativeMiner`, `SoftQuarantineFrontier`, and `PerNodeOrthogonalCarry`
+    plug directly into live multi-step Lean / Mathlib search.
+  - `AntiCheatFilter`: token-level filter rejecting `sorry`, `admit`, `axiom`,
+    `native_decide`, `set_option`, `#eval`, `unsafe`, `implemented_by`, and `extern`.
+  - `SealGuard`: blocks all sealed evaluation splits (`test_file`, `test_long`,
+    `test_family`, `ordinary_test`, `ood_family`, `SUITE_SEED=20261204`, or explicit
+    sealed theorem manifests) when importing LeanDojo-v2 / Mathlib theorem sets.
+  - Mandatory standalone `lean` kernel certification (`#print axioms`) verifying that
+    every accepted proof compiles cleanly and uses only whitelisted axioms.
+"""
+from .bridge import (
+    DEFAULT_ALLOWED_AXIOMS,
+    AntiCheatFilter,
+    CertResult,
+    GymTask,
+    LeanDojoPantographGym,
+    PantographConfig,
+    ProofGoal,
+    ProofState,
+    SealGuard,
+    SearchOutcome,
+    load_leandojo_v2_tasks,
+)
+
+__all__ = [
+    "DEFAULT_ALLOWED_AXIOMS",
+    "AntiCheatFilter",
+    "CertResult",
+    "GymTask",
+    "LeanDojoPantographGym",
+    "PantographConfig",
+    "ProofGoal",
+    "ProofState",
+    "SealGuard",
+    "SearchOutcome",
+    "load_leandojo_v2_tasks",
+]
