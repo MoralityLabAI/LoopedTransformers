@@ -1,0 +1,242 @@
+{
+  "evidence_class": "exact_finite_and_analytic_construction",
+  "exact_J_R_separations": {
+    "J_avoids_cancellation_while_R_cancels": {
+      "S_context_J": 0.9428090415820635,
+      "S_context_R": 1.4142135623730951,
+      "gJ_bar": [
+        -0.3333333333333333,
+        0.3333333333333333,
+        0.0
+      ],
+      "gJ_contexts": [
+        [
+          0.33333333333333337,
+          -0.33333333333333337,
+          0.0
+        ],
+        [
+          -1.0,
+          1.0,
+          -0.0
+        ]
+      ],
+      "gR_bar": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "gR_contexts": [
+        [
+          1.0,
+          -1.0,
+          0.0
+        ],
+        [
+          -1.0,
+          1.0,
+          0.0
+        ]
+      ],
+      "norm_gJ_bar": 0.4714045207910317,
+      "norm_gR_bar": 0.0
+    },
+    "R_avoids_cancellation_while_J_cancels": {
+      "S_context_J": 1.4142135623730951,
+      "S_context_R": 2.82842712474619,
+      "gJ_bar": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "gJ_contexts": [
+        [
+          1.0,
+          -1.0,
+          0.0
+        ],
+        [
+          -1.0,
+          1.0,
+          -0.0
+        ]
+      ],
+      "gR_bar": [
+        1.0,
+        -1.0,
+        0.0
+      ],
+      "gR_contexts": [
+        [
+          3.0,
+          -3.0,
+          0.0
+        ],
+        [
+          -1.0,
+          1.0,
+          0.0
+        ]
+      ],
+      "norm_gJ_bar": 0.0,
+      "norm_gR_bar": 1.4142135623730951
+    },
+    "both_J_and_R_cancel": {
+      "S_context_J": 0.47140452079103173,
+      "S_context_R": 1.4142135623730951,
+      "gJ_bar": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "gJ_contexts": [
+        [
+          0.33333333333333337,
+          -0.33333333333333337,
+          0.0
+        ],
+        [
+          -0.33333333333333337,
+          0.33333333333333337,
+          0.0
+        ]
+      ],
+      "gR_bar": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "gR_contexts": [
+        [
+          1.0,
+          -1.0,
+          0.0
+        ],
+        [
+          -1.0,
+          1.0,
+          0.0
+        ]
+      ],
+      "norm_gJ_bar": 0.0,
+      "norm_gR_bar": 0.0
+    }
+  },
+  "experiment": "LTB-01",
+  "identity_checks": [
+    {
+      "S_context": 1.0,
+      "S_shared": 1.0,
+      "abs_err": 0.0,
+      "case": "constant_norm_aligned",
+      "cv_norm_sq": 0.0,
+      "formula_rhs": 1.0,
+      "kappa": 1.0,
+      "ratio_lhs": 1.0,
+      "v_opt_err": 0.0
+    },
+    {
+      "S_context": 1.0,
+      "S_shared": 0.5,
+      "abs_err": 0.0,
+      "case": "constant_norm_half_opposing",
+      "cv_norm_sq": 0.0,
+      "formula_rhs": 0.5,
+      "kappa": 0.25,
+      "ratio_lhs": 0.5,
+      "v_opt_err": 0.0
+    },
+    {
+      "S_context": 2.75,
+      "S_shared": 2.75,
+      "abs_err": 0.0,
+      "case": "varying_norm_aligned",
+      "cv_norm_sq": 0.22764838467317808,
+      "formula_rhs": 1.0,
+      "kappa": 0.8145654834761322,
+      "ratio_lhs": 1.0,
+      "v_opt_err": 0.0
+    },
+    {
+      "S_context": 5.897329505039607,
+      "S_shared": 0.8540399291178551,
+      "abs_err": 2.7755575615628914e-17,
+      "case": "heterogeneous_random_d16",
+      "cv_norm_sq": 0.9884825391523812,
+      "formula_rhs": 0.1448180788250053,
+      "kappa": 0.010546874584830487,
+      "ratio_lhs": 0.14481807882500528,
+      "v_opt_err": 3.3306690738754696e-16
+    },
+    {
+      "S_context": 1.0,
+      "S_shared": 0.0,
+      "abs_err": 0.0,
+      "case": "zero_mean_symmetric",
+      "cv_norm_sq": 0.0,
+      "formula_rhs": 0.0,
+      "kappa": 0.0,
+      "ratio_lhs": 0.0,
+      "v_opt_err": 0.0
+    }
+  ],
+  "identity_formula": "S_shared / S_context = sqrt(kappa * (1 + CV(||g||)^2))",
+  "zero_mean_constructions": [
+    {
+      "S_context": 10.0,
+      "S_shared": 0.0,
+      "d": 16,
+      "kappa": 0.0,
+      "n_contexts": 2,
+      "name": "opposing_context_directions",
+      "task_accuracy": 1.0
+    },
+    {
+      "S_context": 10.0,
+      "S_shared": 3.5355339059327378,
+      "d": 16,
+      "exact_theory_kappa": 0.125,
+      "exact_theory_ratio": 0.35355339059327373,
+      "kappa": 0.12500000000000003,
+      "n_contexts": 8,
+      "name": "orthogonal_routes_unsigned_m8",
+      "task_accuracy": 1.0
+    },
+    {
+      "S_context": 10.0,
+      "S_shared": 0.0,
+      "d": 16,
+      "kappa": 0.0,
+      "n_contexts": 16,
+      "name": "orthogonal_routes_signed_zero_sum",
+      "task_accuracy": 1.0
+    },
+    {
+      "S_context": 10.0,
+      "S_shared": 0.0,
+      "d": 16,
+      "kappa": 0.0,
+      "n_contexts": 64,
+      "name": "randomly_rotated_workspaces_antipodal_O_d",
+      "task_accuracy": 1.0
+    },
+    {
+      "S_context": 10.0,
+      "S_shared": 0.0,
+      "d": 16,
+      "kappa": 0.0,
+      "n_contexts": 16,
+      "name": "context_feature_permutations_cyclic_Zd",
+      "task_accuracy": 1.0
+    },
+    {
+      "S_context": 10.0,
+      "S_shared": 0.0,
+      "d": 16,
+      "kappa": 0.0,
+      "n_contexts": 2,
+      "name": "algorithm_mixture_copy_vs_inverted_parity",
+      "task_accuracy": 1.0
+    }
+  ]
+}
