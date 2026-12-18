@@ -1,0 +1,407 @@
+{
+  "schema": "plato-dyn-02-summary-v1",
+  "torch": "2.10.0+cpu",
+  "device": "cpu",
+  "seeds": [
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127
+  ],
+  "width": 32,
+  "steps": 500,
+  "split_sizes": [
+    8192,
+    1024,
+    1024
+  ],
+  "split_sha256": "dcd509b4803d1f24ce4a1d4a3394e63dda7e3d3ce3f7979a2c2815a1ccf4fd38",
+  "runner_sha256": "b1bfda5ba727a951a96b77e48576edaa618bf10dbf2aba1a2d87a6906fa8238a",
+  "raw_receipt_sha256": {
+    "dense": "226d9e0d47630ccac731bf31afa9bd70732e4e0339d746172050e973eec1f960",
+    "final": "24d92d63608790965ac3637267bf345aff9229170a80fcb91f681e8afc8f3b1e"
+  },
+  "wall_seconds": {
+    "dense": 50.320327837000036,
+    "final": 53.04494661299998
+  },
+  "v1_replay": {
+    "exact_pairs_match": true,
+    "wall_seconds": 12.891774233000092
+  },
+  "arms": [
+    "ridge",
+    "procrustes",
+    "shuffle",
+    "random",
+    "within_class_ridge",
+    "decoded_centroid",
+    "mean",
+    "identity",
+    "oracle_joint_centroid",
+    "oracle_slot0_centroid",
+    "native",
+    "unpatched",
+    "composed_ridge"
+  ],
+  "results": {
+    "dense": [
+      {
+        "depth": 1,
+        "n": 7624,
+        "competent": 7622,
+        "correct": {
+          "ridge": 7327,
+          "procrustes": 7286,
+          "shuffle": 737,
+          "random": 478,
+          "within_class_ridge": 7356,
+          "decoded_centroid": 7623,
+          "mean": 553,
+          "identity": 340,
+          "oracle_joint_centroid": 7624,
+          "oracle_slot0_centroid": 2099,
+          "native": 7624,
+          "unpatched": 0,
+          "composed_ridge": 7265
+        },
+        "competent_correct": {
+          "ridge": 7325,
+          "procrustes": 7284,
+          "shuffle": 737,
+          "random": 478,
+          "within_class_ridge": 7354,
+          "decoded_centroid": 7621,
+          "mean": 553,
+          "identity": 340,
+          "oracle_joint_centroid": 7622,
+          "oracle_slot0_centroid": 2099,
+          "native": 7622,
+          "unpatched": 0,
+          "composed_ridge": 7263
+        }
+      },
+      {
+        "depth": 2,
+        "n": 7624,
+        "competent": 7602,
+        "correct": {
+          "ridge": 7274,
+          "procrustes": 7144,
+          "shuffle": 686,
+          "random": 475,
+          "within_class_ridge": 7294,
+          "decoded_centroid": 7623,
+          "mean": 519,
+          "identity": 386,
+          "oracle_joint_centroid": 7624,
+          "oracle_slot0_centroid": 2062,
+          "native": 7617,
+          "unpatched": 0,
+          "composed_ridge": 7191
+        },
+        "competent_correct": {
+          "ridge": 7255,
+          "procrustes": 7128,
+          "shuffle": 686,
+          "random": 473,
+          "within_class_ridge": 7275,
+          "decoded_centroid": 7601,
+          "mean": 519,
+          "identity": 385,
+          "oracle_joint_centroid": 7602,
+          "oracle_slot0_centroid": 2058,
+          "native": 7602,
+          "unpatched": 0,
+          "composed_ridge": 7172
+        }
+      },
+      {
+        "depth": 4,
+        "n": 7624,
+        "competent": 7536,
+        "correct": {
+          "ridge": 7224,
+          "procrustes": 6980,
+          "shuffle": 644,
+          "random": 451,
+          "within_class_ridge": 7243,
+          "decoded_centroid": 7619,
+          "mean": 530,
+          "identity": 402,
+          "oracle_joint_centroid": 7620,
+          "oracle_slot0_centroid": 1946,
+          "native": 7594,
+          "unpatched": 1,
+          "composed_ridge": 7111
+        },
+        "competent_correct": {
+          "ridge": 7155,
+          "procrustes": 6918,
+          "shuffle": 638,
+          "random": 447,
+          "within_class_ridge": 7174,
+          "decoded_centroid": 7536,
+          "mean": 522,
+          "identity": 398,
+          "oracle_joint_centroid": 7536,
+          "oracle_slot0_centroid": 1929,
+          "native": 7536,
+          "unpatched": 0,
+          "composed_ridge": 7043
+        }
+      },
+      {
+        "depth": 8,
+        "n": 7624,
+        "competent": 7272,
+        "correct": {
+          "ridge": 7106,
+          "procrustes": 6824,
+          "shuffle": 639,
+          "random": 460,
+          "within_class_ridge": 7123,
+          "decoded_centroid": 7563,
+          "mean": 511,
+          "identity": 394,
+          "oracle_joint_centroid": 7564,
+          "oracle_slot0_centroid": 1961,
+          "native": 7506,
+          "unpatched": 10,
+          "composed_ridge": 6969
+        },
+        "competent_correct": {
+          "ridge": 6836,
+          "procrustes": 6583,
+          "shuffle": 606,
+          "random": 443,
+          "within_class_ridge": 6849,
+          "decoded_centroid": 7259,
+          "mean": 487,
+          "identity": 375,
+          "oracle_joint_centroid": 7259,
+          "oracle_slot0_centroid": 1899,
+          "native": 7272,
+          "unpatched": 0,
+          "composed_ridge": 6699
+        }
+      },
+      {
+        "depth": 16,
+        "n": 7624,
+        "competent": 6636,
+        "correct": {
+          "ridge": 6888,
+          "procrustes": 6606,
+          "shuffle": 645,
+          "random": 478,
+          "within_class_ridge": 6922,
+          "decoded_centroid": 7356,
+          "mean": 532,
+          "identity": 392,
+          "oracle_joint_centroid": 7357,
+          "oracle_slot0_centroid": 1918,
+          "native": 7289,
+          "unpatched": 24,
+          "composed_ridge": 6750
+        },
+        "competent_correct": {
+          "ridge": 6229,
+          "procrustes": 5980,
+          "shuffle": 569,
+          "random": 430,
+          "within_class_ridge": 6244,
+          "decoded_centroid": 6612,
+          "mean": 477,
+          "identity": 347,
+          "oracle_joint_centroid": 6612,
+          "oracle_slot0_centroid": 1723,
+          "native": 6636,
+          "unpatched": 0,
+          "composed_ridge": 6085
+        }
+      }
+    ],
+    "final": [
+      {
+        "depth": 1,
+        "n": 7624,
+        "competent": 6846,
+        "correct": {
+          "ridge": 6783,
+          "procrustes": 6732,
+          "shuffle": 630,
+          "random": 552,
+          "within_class_ridge": 6832,
+          "decoded_centroid": 7431,
+          "mean": 546,
+          "identity": 446,
+          "oracle_joint_centroid": 7587,
+          "oracle_slot0_centroid": 1999,
+          "native": 7344,
+          "unpatched": 9,
+          "composed_ridge": 6577
+        },
+        "competent_correct": {
+          "ridge": 6288,
+          "procrustes": 6218,
+          "shuffle": 569,
+          "random": 500,
+          "within_class_ridge": 6322,
+          "decoded_centroid": 6800,
+          "mean": 472,
+          "identity": 409,
+          "oracle_joint_centroid": 6838,
+          "oracle_slot0_centroid": 1834,
+          "native": 6846,
+          "unpatched": 0,
+          "composed_ridge": 6107
+        }
+      },
+      {
+        "depth": 2,
+        "n": 7624,
+        "competent": 6419,
+        "correct": {
+          "ridge": 6600,
+          "procrustes": 6390,
+          "shuffle": 651,
+          "random": 546,
+          "within_class_ridge": 6629,
+          "decoded_centroid": 7273,
+          "mean": 559,
+          "identity": 433,
+          "oracle_joint_centroid": 7427,
+          "oracle_slot0_centroid": 2004,
+          "native": 7164,
+          "unpatched": 27,
+          "composed_ridge": 6360
+        },
+        "competent_correct": {
+          "ridge": 5873,
+          "procrustes": 5669,
+          "shuffle": 556,
+          "random": 478,
+          "within_class_ridge": 5882,
+          "decoded_centroid": 6362,
+          "mean": 489,
+          "identity": 379,
+          "oracle_joint_centroid": 6398,
+          "oracle_slot0_centroid": 1750,
+          "native": 6419,
+          "unpatched": 0,
+          "composed_ridge": 5666
+        }
+      },
+      {
+        "depth": 4,
+        "n": 7624,
+        "competent": 5671,
+        "correct": {
+          "ridge": 6257,
+          "procrustes": 5984,
+          "shuffle": 635,
+          "random": 548,
+          "within_class_ridge": 6291,
+          "decoded_centroid": 6892,
+          "mean": 558,
+          "identity": 436,
+          "oracle_joint_centroid": 7040,
+          "oracle_slot0_centroid": 1970,
+          "native": 6835,
+          "unpatched": 59,
+          "composed_ridge": 6016
+        },
+        "competent_correct": {
+          "ridge": 5156,
+          "procrustes": 4939,
+          "shuffle": 489,
+          "random": 439,
+          "within_class_ridge": 5180,
+          "decoded_centroid": 5578,
+          "mean": 453,
+          "identity": 339,
+          "oracle_joint_centroid": 5622,
+          "oracle_slot0_centroid": 1555,
+          "native": 5671,
+          "unpatched": 0,
+          "composed_ridge": 4987
+        }
+      },
+      {
+        "depth": 8,
+        "n": 7624,
+        "competent": 4619,
+        "correct": {
+          "ridge": 5751,
+          "procrustes": 5526,
+          "shuffle": 634,
+          "random": 549,
+          "within_class_ridge": 5803,
+          "decoded_centroid": 6343,
+          "mean": 564,
+          "identity": 441,
+          "oracle_joint_centroid": 6473,
+          "oracle_slot0_centroid": 1914,
+          "native": 6306,
+          "unpatched": 82,
+          "composed_ridge": 5557
+        },
+        "competent_correct": {
+          "ridge": 4195,
+          "procrustes": 4002,
+          "shuffle": 424,
+          "random": 358,
+          "within_class_ridge": 4206,
+          "decoded_centroid": 4538,
+          "mean": 382,
+          "identity": 296,
+          "oracle_joint_centroid": 4574,
+          "oracle_slot0_centroid": 1295,
+          "native": 4619,
+          "unpatched": 0,
+          "composed_ridge": 4054
+        }
+      },
+      {
+        "depth": 16,
+        "n": 7624,
+        "competent": 3555,
+        "correct": {
+          "ridge": 5157,
+          "procrustes": 4937,
+          "shuffle": 622,
+          "random": 549,
+          "within_class_ridge": 5203,
+          "decoded_centroid": 5649,
+          "mean": 551,
+          "identity": 457,
+          "oracle_joint_centroid": 5752,
+          "oracle_slot0_centroid": 1851,
+          "native": 5642,
+          "unpatched": 130,
+          "composed_ridge": 4976
+        },
+        "competent_correct": {
+          "ridge": 3239,
+          "procrustes": 3098,
+          "shuffle": 353,
+          "random": 278,
+          "within_class_ridge": 3253,
+          "decoded_centroid": 3506,
+          "mean": 306,
+          "identity": 233,
+          "oracle_joint_centroid": 3532,
+          "oracle_slot0_centroid": 1022,
+          "native": 3555,
+          "unpatched": 0,
+          "composed_ridge": 3138
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,589 @@
+{
+  "schema": "plato-dyn-05-next-screen-v1",
+  "torch": "2.10.0+cpu",
+  "seeds": [
+    510,
+    511
+  ],
+  "source_sha256": {
+    "compose.py": "eef7d8e4d4fc519950f3808e17b56f284add9ba08d70a79dc508b893a217e514",
+    "scale.py": "1dd30bb9f6fa61637c5703462427eb7b7eeaf7642f7a742c6d89806578326c84",
+    "gate.py": "06f6d14110466dca64141bd8f5ff290f86e4268c2b03a86be6dd05c48820a1f9"
+  },
+  "config": {
+    "six": [
+      6,
+      64,
+      "gru",
+      false,
+      false,
+      600
+    ],
+    "strict": [
+      4,
+      64,
+      "gru",
+      true,
+      false,
+      600
+    ],
+    "final": [
+      4,
+      64,
+      "gru",
+      true,
+      true,
+      600
+    ],
+    "attention": [
+      4,
+      48,
+      "attention",
+      true,
+      false,
+      250
+    ]
+  },
+  "independent_oracle_checks": {
+    "4": 21504,
+    "6": 30000
+  },
+  "cal_n": 512,
+  "receipt_sha256": {
+    "six": "beac2416bfb117e988c5577ea98a4d0d835c8814e2555163a936db123202f435",
+    "strict": "e6a46b67dbeba845fcc1d9badbc2a07e8d6f91e7472596cb06101b5308be25b4",
+    "final": "4476cff09fe25f75847ec031e0325db524f3f7deec7da5ec8f5279f7b43c2db5",
+    "attention": "1235859824571dd510d5593c5e2dbd48f2afeba36ab6681af60efc3733d45e47"
+  },
+  "training": {
+    "six": {
+      "seconds": [
+        8.66806792699981,
+        8.779557656999714
+      ],
+      "observed_residues": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "checked_states_per_seed": 499200
+    },
+    "strict": {
+      "seconds": [
+        9.664403057000072,
+        9.691866766000203
+      ],
+      "observed_residues": [
+        0,
+        2,
+        3
+      ],
+      "checked_states_per_seed": 422400
+    },
+    "final": {
+      "seconds": [
+        7.300705200999801,
+        9.165678768999896
+      ],
+      "observed_residues": [
+        0,
+        2,
+        3
+      ],
+      "checked_states_per_seed": 422400
+    },
+    "attention": {
+      "seconds": [
+        8.761645744999896,
+        6.9354218459998265
+      ],
+      "observed_residues": [
+        0,
+        2,
+        3
+      ],
+      "checked_states_per_seed": 176000
+    }
+  },
+  "groups": [
+    {
+      "kind": "six",
+      "mutation": 0,
+      "n": 1024,
+      "competent": 208,
+      "decoded_state": 1023,
+      "decoded_orbit": 1024,
+      "exact_orbit_trace": 1024,
+      "arms": {
+        "native": {
+          "trace": 271,
+          "competent_trace": 208,
+          "final": 570
+        },
+        "ridge": {
+          "trace": 260,
+          "competent_trace": 187,
+          "final": 547
+        },
+        "shuffle": {
+          "trace": 19,
+          "competent_trace": 12,
+          "final": 179
+        },
+        "factorized": {
+          "trace": 241,
+          "competent_trace": 182,
+          "final": 548
+        },
+        "pairwise": {
+          "trace": 241,
+          "competent_trace": 175,
+          "final": 529
+        },
+        "full_replay": {
+          "trace": 284,
+          "competent_trace": 202,
+          "final": 562
+        },
+        "orbit_replay": {
+          "trace": 77,
+          "competent_trace": 50,
+          "final": 319
+        },
+        "oracle_orbit": {
+          "trace": 77,
+          "competent_trace": 50,
+          "final": 319
+        }
+      }
+    },
+    {
+      "kind": "six",
+      "mutation": 1,
+      "n": 1024,
+      "competent": 174,
+      "decoded_state": 1023,
+      "decoded_orbit": 1024,
+      "exact_orbit_trace": 426,
+      "arms": {
+        "native": {
+          "trace": 243,
+          "competent_trace": 174,
+          "final": 540
+        },
+        "ridge": {
+          "trace": 259,
+          "competent_trace": 163,
+          "final": 518
+        },
+        "shuffle": {
+          "trace": 239,
+          "competent_trace": 126,
+          "final": 306
+        },
+        "factorized": {
+          "trace": 257,
+          "competent_trace": 165,
+          "final": 553
+        },
+        "pairwise": {
+          "trace": 211,
+          "competent_trace": 149,
+          "final": 496
+        },
+        "full_replay": {
+          "trace": 249,
+          "competent_trace": 168,
+          "final": 532
+        },
+        "orbit_replay": {
+          "trace": 154,
+          "competent_trace": 98,
+          "final": 303
+        },
+        "oracle_orbit": {
+          "trace": 154,
+          "competent_trace": 98,
+          "final": 303
+        }
+      }
+    },
+    {
+      "kind": "strict",
+      "mutation": 0,
+      "n": 512,
+      "competent": 364,
+      "decoded_state": 512,
+      "decoded_orbit": 512,
+      "exact_orbit_trace": 512,
+      "arms": {
+        "native": {
+          "trace": 417,
+          "competent_trace": 364,
+          "final": 438
+        },
+        "ridge": {
+          "trace": 405,
+          "competent_trace": 351,
+          "final": 428
+        },
+        "shuffle": {
+          "trace": 12,
+          "competent_trace": 12,
+          "final": 125
+        },
+        "factorized": {
+          "trace": 360,
+          "competent_trace": 321,
+          "final": 407
+        },
+        "pairwise": {
+          "trace": 414,
+          "competent_trace": 353,
+          "final": 437
+        },
+        "full_replay": {
+          "trace": 422,
+          "competent_trace": 356,
+          "final": 446
+        },
+        "orbit_replay": {
+          "trace": 407,
+          "competent_trace": 317,
+          "final": 418
+        },
+        "oracle_orbit": {
+          "trace": 407,
+          "competent_trace": 317,
+          "final": 418
+        }
+      }
+    },
+    {
+      "kind": "strict",
+      "mutation": 1,
+      "n": 512,
+      "competent": 290,
+      "decoded_state": 512,
+      "decoded_orbit": 512,
+      "exact_orbit_trace": 264,
+      "arms": {
+        "native": {
+          "trace": 372,
+          "competent_trace": 290,
+          "final": 411
+        },
+        "ridge": {
+          "trace": 374,
+          "competent_trace": 280,
+          "final": 415
+        },
+        "shuffle": {
+          "trace": 110,
+          "competent_trace": 81,
+          "final": 215
+        },
+        "factorized": {
+          "trace": 384,
+          "competent_trace": 281,
+          "final": 422
+        },
+        "pairwise": {
+          "trace": 373,
+          "competent_trace": 280,
+          "final": 412
+        },
+        "full_replay": {
+          "trace": 371,
+          "competent_trace": 281,
+          "final": 417
+        },
+        "orbit_replay": {
+          "trace": 210,
+          "competent_trace": 165,
+          "final": 258
+        },
+        "oracle_orbit": {
+          "trace": 210,
+          "competent_trace": 165,
+          "final": 258
+        }
+      }
+    },
+    {
+      "kind": "final",
+      "mutation": 0,
+      "n": 512,
+      "competent": 254,
+      "decoded_state": 502,
+      "decoded_orbit": 509,
+      "exact_orbit_trace": 512,
+      "arms": {
+        "native": {
+          "trace": 287,
+          "competent_trace": 254,
+          "final": 402
+        },
+        "ridge": {
+          "trace": 278,
+          "competent_trace": 231,
+          "final": 400
+        },
+        "shuffle": {
+          "trace": 29,
+          "competent_trace": 24,
+          "final": 140
+        },
+        "factorized": {
+          "trace": 201,
+          "competent_trace": 186,
+          "final": 360
+        },
+        "pairwise": {
+          "trace": 270,
+          "competent_trace": 235,
+          "final": 384
+        },
+        "full_replay": {
+          "trace": 295,
+          "competent_trace": 247,
+          "final": 412
+        },
+        "orbit_replay": {
+          "trace": 312,
+          "competent_trace": 238,
+          "final": 408
+        },
+        "oracle_orbit": {
+          "trace": 313,
+          "competent_trace": 238,
+          "final": 408
+        }
+      }
+    },
+    {
+      "kind": "final",
+      "mutation": 1,
+      "n": 512,
+      "competent": 174,
+      "decoded_state": 502,
+      "decoded_orbit": 509,
+      "exact_orbit_trace": 264,
+      "arms": {
+        "native": {
+          "trace": 224,
+          "competent_trace": 174,
+          "final": 334
+        },
+        "ridge": {
+          "trace": 223,
+          "competent_trace": 162,
+          "final": 337
+        },
+        "shuffle": {
+          "trace": 157,
+          "competent_trace": 105,
+          "final": 200
+        },
+        "factorized": {
+          "trace": 215,
+          "competent_trace": 150,
+          "final": 361
+        },
+        "pairwise": {
+          "trace": 222,
+          "competent_trace": 163,
+          "final": 332
+        },
+        "full_replay": {
+          "trace": 228,
+          "competent_trace": 165,
+          "final": 345
+        },
+        "orbit_replay": {
+          "trace": 162,
+          "competent_trace": 117,
+          "final": 251
+        },
+        "oracle_orbit": {
+          "trace": 162,
+          "competent_trace": 117,
+          "final": 252
+        }
+      }
+    },
+    {
+      "kind": "attention",
+      "mutation": 0,
+      "n": 512,
+      "competent": 198,
+      "decoded_state": 512,
+      "decoded_orbit": 512,
+      "exact_orbit_trace": 512,
+      "arms": {
+        "native": {
+          "trace": 254,
+          "competent_trace": 198,
+          "final": 348
+        },
+        "ridge": {
+          "trace": 242,
+          "competent_trace": 183,
+          "final": 351
+        },
+        "shuffle": {
+          "trace": 8,
+          "competent_trace": 6,
+          "final": 112
+        },
+        "factorized": {
+          "trace": 241,
+          "competent_trace": 180,
+          "final": 358
+        },
+        "pairwise": {
+          "trace": 262,
+          "competent_trace": 193,
+          "final": 358
+        },
+        "full_replay": {
+          "trace": 244,
+          "competent_trace": 180,
+          "final": 357
+        },
+        "orbit_replay": {
+          "trace": 213,
+          "competent_trace": 139,
+          "final": 302
+        },
+        "oracle_orbit": {
+          "trace": 213,
+          "competent_trace": 139,
+          "final": 302
+        }
+      }
+    },
+    {
+      "kind": "attention",
+      "mutation": 1,
+      "n": 512,
+      "competent": 124,
+      "decoded_state": 512,
+      "decoded_orbit": 512,
+      "exact_orbit_trace": 264,
+      "arms": {
+        "native": {
+          "trace": 173,
+          "competent_trace": 124,
+          "final": 302
+        },
+        "ridge": {
+          "trace": 180,
+          "competent_trace": 117,
+          "final": 298
+        },
+        "shuffle": {
+          "trace": 102,
+          "competent_trace": 47,
+          "final": 205
+        },
+        "factorized": {
+          "trace": 187,
+          "competent_trace": 117,
+          "final": 312
+        },
+        "pairwise": {
+          "trace": 173,
+          "competent_trace": 112,
+          "final": 308
+        },
+        "full_replay": {
+          "trace": 171,
+          "competent_trace": 110,
+          "final": 306
+        },
+        "orbit_replay": {
+          "trace": 116,
+          "competent_trace": 78,
+          "final": 210
+        },
+        "oracle_orbit": {
+          "trace": 116,
+          "competent_trace": 78,
+          "final": 210
+        }
+      }
+    }
+  ],
+  "gate": {
+    "fiber_checks": 14420,
+    "nested_chains": 36,
+    "composition_state_checks": 36864,
+    "follow_expansion": {
+      "reset0": {
+        "ambiguous_classes": 33,
+        "states_requiring_evidence": 456
+      },
+      "write0": {
+        "ambiguous_classes": 67,
+        "states_requiring_evidence": 472
+      },
+      "full": {
+        "ambiguous_classes": 100,
+        "states_requiring_evidence": 928
+      }
+    }
+  },
+  "orbit_payload": [
+    {
+      "nodes": 4,
+      "classes": 196,
+      "fixed_full_bits": 10,
+      "fixed_orbit_bits": 8,
+      "mean_variable_bits": 7.125,
+      "entropy_bits": 6.4375,
+      "mean_sparse_replay_ops": 3.21875
+    },
+    {
+      "nodes": 6,
+      "classes": 9786,
+      "fixed_full_bits": 19,
+      "fixed_orbit_bits": 14,
+      "mean_variable_bits": 10.589506172839345,
+      "entropy_bits": 9.757435612290042,
+      "mean_sparse_replay_ops": 3.7746913580239823
+    }
+  ],
+  "composition": {
+    "n": 12288,
+    "direct": 12288,
+    "composed": 12288,
+    "same_follow_class": 12288,
+    "mid_reset_class_correct": 12288
+  },
+  "sparse_replay": {
+    "six": {
+      "n": 1024,
+      "correct": 352,
+      "by_direction": [
+        163,
+        189
+      ],
+      "mean_ops": 3.81640625
+    },
+    "strict": {
+      "n": 512,
+      "correct": 482,
+      "by_direction": [
+        239,
+        243
+      ],
+      "mean_ops": 3.21875
+    }
+  },
+  "lean_pr": "https://github.com/patrickdugan/MathCan/pull/311",
+  "lean_status": "draft_uncompiled"
+}
