@@ -52,3 +52,10 @@ python -m unittest `
   lcgrt_v3.arm1b_eq_transport_v2.test_arm1b `
   lcgrt_v3.arm3b_mathlib_local_v2.test_arm3b -v
 ```
+
+---
+
+## 4. Authentic BPD Mechanistic Interpretability & Gleaned Kit Extensions
+
+- **Cross-Arm BPD Synthesis:** [`bpd_mechinterp/BPD_MECHINTERP_SUMMARY.md`](bpd_mechinterp/BPD_MECHINTERP_SUMMARY.md) — authentic unmodified `mechinterp.bpd` decomposition (`64` shared components across all 4 tied `SandwichBlock` projections) on saved checkpoints from [Arm 1B](bpd_mechinterp/arm1b/REPORT.md), [Arm 2](bpd_mechinterp/arm2/REPORT.md), and [Arm 3B](bpd_mechinterp/arm3b/REPORT.md), verified with `76/76` + `112/112` Lean 4.19.0 standalone proofs, `60` live `lgym_cert.exe` Mathlib `val` states (`ablate_sustaining_k4` live `valid@1 -18.3 pp`, McNemar `p=0.0074` vs norm-matched sham `p=0.50` and bit-for-bit identical `inert`), and `17/17` BPD unit tests.
+- **v4 Architecture Primitives (Gleaned Kit):** [`gleaned_kit.py`](gleaned_kit.py) + [`test_gleaned_kit.py`](test_gleaned_kit.py) (`6/6` tests passing) — bug-fixed `NonNegativePUPolicyLoss`, `PerNodeOrthogonalCarry`, `backward_with_depth_conflict_projection` + `late_angular_coherence_loss`, `UnboundedLyapunovLoss`, `run_adaptive_loop` + `SoftQuarantineFrontier`, and child-conditioned `SafeKernelNegativeMiner`.
