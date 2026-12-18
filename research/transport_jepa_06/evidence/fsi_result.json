@@ -1,0 +1,58 @@
+{
+  "accuracy_intervals": null,
+  "alpha": 0.05,
+  "baseline_accuracy": 0.4556640625,
+  "baseline_correct": 13998,
+  "baseline_only": 1449,
+  "candidate_accuracy": 0.85439453125,
+  "candidate_correct": 26247,
+  "candidate_only": 13698,
+  "case_effect_exact": "4083/10240",
+  "case_weighted_effect": 0.39873046875,
+  "cluster_bootstrap_interval": [
+    0.33485514322916665,
+    0.46240234375
+  ],
+  "cluster_bootstrap_method": "approximate_equal_cluster_percentile_resampling",
+  "cluster_bootstrap_resamples": 4096,
+  "cluster_effect_exact": "4083/10240",
+  "cluster_macro_effect": 0.39873046875,
+  "clusters_independent": true,
+  "discordant": 15147,
+  "evaluation_mode": "sampled",
+  "exchangeable_pair_labels": false,
+  "experiment_id": "TJ06-C2-C1-150",
+  "familywise_alpha": 0.05,
+  "gate_reasons": [
+    "readout_used_in_selection_or_unsealed",
+    "paired_label_exchangeability_unattested",
+    "nonasymptotic_effect_floor_bound_not_met"
+  ],
+  "hoeffding_one_sided_effect_bounds": [
+    0.08272771171804039,
+    0.7147332257819596
+  ],
+  "hypothesis_preregistered": true,
+  "input_filenames": [
+    "cases.jsonl",
+    "fsi.json"
+  ],
+  "min_independent_clusters": 20,
+  "minimum_effect": 0.1,
+  "n_cases": 30720,
+  "n_clusters": 60,
+  "outcomes_sha256": "8dd2f0f6b7b34e072d689dfd7fb7f318d20e3f6e112456ce2f714d438fc2f51c",
+  "p_bonferroni": null,
+  "p_exact_fraction": null,
+  "p_unadjusted": null,
+  "planned_comparisons": 1,
+  "registration_sha256": "eb9cb0d50cef637ba12c0d42a822a56946c83de6d9fed7ea55e91f54c32fa13e",
+  "resample_seed": 20261117,
+  "schema_version": 1,
+  "scope_note": "Independent representative clusters and symmetric paired-label null are declared assumptions; clustered bootstrap has weak small-G coverage. Floors above zero require conservative Hoeffding lower bounds. Bonferroni covers the stated preplanned family only. Reuse requires an untouched sealed confirmation readout.",
+  "sealed_readout": false,
+  "target_population": "independent paired training seeds and fresh synthetic panels",
+  "test": "unavailable_without_independence_and_exchangeability",
+  "ties": 15573,
+  "verdict": "suggestive"
+}
