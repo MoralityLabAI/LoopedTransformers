@@ -1,0 +1,20 @@
+{
+  "id": "RFW-03-dev-v1",
+  "purpose": "development-only donor-free rank-one editing with common suffix",
+  "writer_fits": [19, 29, 39],
+  "writer_train_seeds": [100000, 100191],
+  "adapter_train_roots": [110000, 110063],
+  "evaluation_roots": [81000, 81063],
+  "episodes_per_root": 16,
+  "rho": 10,
+  "dose": "per-fit median Frobenius norm of rho=10 protected oracle edit capped at natural donor difference, adapter-training roots only",
+  "primary_arm": "matrix",
+  "primary_endpoint": "after 3 common suffix packets, original target correct and edited target equals desired donor value, all episodes",
+  "matched_shams": ["wrong", "random1", "random2"],
+  "scientific_floor": 0.10,
+  "collateral_ceiling": 0.02,
+  "collateral_definition": "gross losses of previously correct unrelated written bindings divided by all unrelated written bindings",
+  "secondary": "immediate flip, full donor, oracle fixed dose, decoder gradient, read-vector adapter, identity, flip with no collateral, input-coordinate audit",
+  "independent_unit": "dictionary root; fits repeated on same roots, three fixed initializations conditional on shared training stream",
+  "confirmation_authorized": false
+}

@@ -1,0 +1,23 @@
+{
+  "id": "RFW-06A-v1",
+  "stage": "exposed_development_only",
+  "fits": [19, 29, 39],
+  "train_steps": 256,
+  "batch": 32,
+  "eval_roots": [85000, 85063],
+  "cases_per_root": 16,
+  "horizons": [1, 3, 6, 12, 24],
+  "primary_horizon": 6,
+  "memory_payload_bytes": 776,
+  "payload_scope": "FP32 matrix and one int64 designated address, or narrower matrix plus FP32 slot and same int64 designation; common dictionary and program inputs excluded equally; no extra persistent neural state",
+  "models": ["ridge", "projected", "orthogonal", "sidecar"],
+  "primary": "sidecar desired-class edit versus max of sidecar wrong-class and two equal-dose random response controls, strict paired original/edited XOR result recovered from output register after H6",
+  "engineering": "sidecar strict program flip minus projection-aware writer >= 5 pp; gross unrelated losses relative to sidecar unedited and ordinary ridge unedited <= 2% in every fit",
+  "scientific_min_effect": 0.1,
+  "target_effect": 0.3,
+  "planned_comparisons": 4,
+  "confirmation_roots_planned": 128,
+  "confirmation_authorized": false,
+  "dose": "per-fit median norm of target-read natural donor difference on separate ordinary-writer calibration roots; same Frobenius norm all edited arms",
+  "note": "Root is the dictionary; fits share evaluation roots. Known target designation. Learned XOR consumer, not autonomous selection or Theta. Separate frozen storage/consumer and engineering endpoints."
+}
