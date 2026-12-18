@@ -1,0 +1,68 @@
+{
+  "status": "GPU_LEASE_QUALIFIED",
+  "reason": "Owner approved RTX 5080 CUDA qualification under VRAMorama admission (leases 6b77447f, 1006478a, 072f4017, f3b46377, 3ea1e8c2). Both writers and editors groups accepted with 0 MiB primary workload interference.",
+  "vramorama_checked": true,
+  "vramorama_adapter": "NVIDIA GeForce RTX 5080 Laptop GPU",
+  "vramorama_total_mib": 16003,
+  "vramorama_used_mib": 0,
+  "vramorama_available_mib": 15491,
+  "vramorama_power": {
+    "name": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "draw_w": 23.688,
+    "enforced_limit_w": 95.028,
+    "default_limit_w": 80,
+    "util_pct": 0,
+    "capped": false,
+    "clock_events": [],
+    "read_at": 1797235009.214
+  },
+  "vramorama_active_leases": [],
+  "vramorama_compute_processes": [],
+  "opensilico_checked": true,
+  "opensilico_state": "Static checkout present; no active RFW-04H lease server listening on host.",
+  "primary_workload_interference": {
+    "primary_gpu_workload_present": false,
+    "baseline_vram_used_mib": 0,
+    "post_campaign_vram_used_mib": 0,
+    "gpu_reserved_seconds": 80,
+    "degradation_pct": 0.0
+  },
+  "vramorama_leases_used": [
+    {
+      "vramorama_lease": "6b77447f",
+      "run_id": "rfw04h-cuda-qual",
+      "rfw_lease_id": "b8a40bcc-9a14-4ecf-a84a-c67bbc3c4437",
+      "rfw_reserved_s": 20,
+      "status": "quarantined_torchversion_bug_fixed"
+    },
+    {
+      "vramorama_lease": "1006478a",
+      "run_id": "rfw04h-cuda-qual-v2",
+      "rfw_lease_id": "e84b5b99-58d5-4949-9fba-9b6b9c87c059",
+      "rfw_reserved_s": 20,
+      "status": "rejected_chunk4_shadow_4.27e-4"
+    },
+    {
+      "vramorama_lease": "072f4017",
+      "run_id": "rfw04h-cuda-diag",
+      "rfw_lease_id": null,
+      "rfw_reserved_s": 0,
+      "status": "diag_completed"
+    },
+    {
+      "vramorama_lease": "f3b46377",
+      "run_id": "rfw04h-cuda-qual-v3",
+      "rfw_lease_id": "2febf84c-e874-4f22-a360-cac869682d32",
+      "rfw_reserved_s": 20,
+      "status": "accepted_writers"
+    },
+    {
+      "vramorama_lease": "3ea1e8c2",
+      "run_id": "rfw04h-cuda-editors-smoke",
+      "rfw_lease_id": "6f5efc4c-f21b-4d7d-bee5-d37e25cc352e",
+      "rfw_reserved_s": 20,
+      "status": "accepted_editors"
+    }
+  ],
+  "cumulative_rfw_reserved_seconds": 80
+}

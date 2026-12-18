@@ -1,0 +1,100 @@
+{
+  "batch_size": 32,
+  "confirmation_authorized": false,
+  "fit_seed": 19,
+  "python": "3.13.5",
+  "root_seeds": [
+    80000,
+    80063
+  ],
+  "rows": [
+    {
+      "arm": "delta",
+      "dev": {
+        "accuracy": 0.783466637134552,
+        "bindings": 3750,
+        "loss": 0.6576664447784424,
+        "strict": 0.05078125
+      },
+      "length_dev": {
+        "accuracy": 0.6690361499786377,
+        "bindings": 4783,
+        "loss": 1.043274998664856,
+        "strict": 0.0
+      },
+      "loops": 1,
+      "params": 10393
+    },
+    {
+      "arm": "delta",
+      "dev": {
+        "accuracy": 0.7957333326339722,
+        "bindings": 3750,
+        "loss": 0.6261570453643799,
+        "strict": 0.04296875
+      },
+      "length_dev": {
+        "accuracy": 0.6782354116439819,
+        "bindings": 4783,
+        "loss": 1.0202652215957642,
+        "strict": 0.0
+      },
+      "loops": 2,
+      "params": 10393
+    },
+    {
+      "arm": "polar",
+      "dev": {
+        "accuracy": 0.7781333327293396,
+        "bindings": 3750,
+        "loss": 0.6677406430244446,
+        "strict": 0.0390625
+      },
+      "length_dev": {
+        "accuracy": 0.6456199288368225,
+        "bindings": 4783,
+        "loss": 1.1052281856536865,
+        "strict": 0.0
+      },
+      "loops": 2,
+      "params": 10393
+    },
+    {
+      "arm": "ridge",
+      "dev": {
+        "accuracy": 0.7781333327293396,
+        "bindings": 3750,
+        "loss": 0.7009695172309875,
+        "strict": 0.03125
+      },
+      "length_dev": {
+        "accuracy": 0.6397658586502075,
+        "bindings": 4783,
+        "loss": 1.1690601110458374,
+        "strict": 0.0
+      },
+      "loops": 2,
+      "params": 10393
+    },
+    {
+      "arm": "adaptive",
+      "dev": {
+        "accuracy": 0.7965333461761475,
+        "bindings": 3750,
+        "loss": 0.6340563893318176,
+        "strict": 0.04296875
+      },
+      "length_dev": {
+        "accuracy": 0.6587915420532227,
+        "bindings": 4783,
+        "loss": 1.0999959707260132,
+        "strict": 0.0
+      },
+      "loops": 2,
+      "params": 10393
+    }
+  ],
+  "stage": "development_only",
+  "steps": 192,
+  "torch_version": "2.10.0+cpu"
+}

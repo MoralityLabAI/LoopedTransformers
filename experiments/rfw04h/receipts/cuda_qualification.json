@@ -1,0 +1,335 @@
+{
+  "status": "GPU_LEASE_QUALIFIED",
+  "gpu_uuid": "GPU-6c499b52-b2a0-9846-0494-02333e4d10ee",
+  "gpu_name": "NVIDIA GeForce RTX 5080 Laptop GPU",
+  "vramorama_admission": true,
+  "runs": {
+    "v1_torchversion_bug_discovery": {
+      "run_id": "rfw04h-cuda-qual",
+      "vramorama_lease": "6b77447f",
+      "leases": [
+        {
+          "before": {
+            "free_mib": 16003,
+            "name": "NVIDIA GeForce RTX 5080 Laptop GPU",
+            "total_mib": 16303,
+            "uuid": "GPU-6c499b52-b2a0-9846-0494-02333e4d10ee"
+          },
+          "event": "reserve",
+          "fit": 19,
+          "group": [
+            "control/writer",
+            "retention/writer"
+          ],
+          "lease_id": "b8a40bcc-9a14-4ecf-a84a-c67bbc3c4437",
+          "seconds": 20,
+          "step": 0,
+          "stop": 4,
+          "unix": 1797236697.9636781
+        },
+        {
+          "event": "finish",
+          "lease_id": "b8a40bcc-9a14-4ecf-a84a-c67bbc3c4437",
+          "reason": "Weights only load failed. This file can still be loaded, to do so you have two options, \u001b[1mdo those steps only if you trust the source of the checkpoint\u001b[0m. \n\t(1) In PyTorch 2.6, we changed the default value of the `weights_only` argument in `torch.load` from `False` to `True`. Re-running `torch.load` with `weights_only` set to `False` will likely succeed, but it can result in arbitrary code execution. Do it only if you got the file from a trusted source.\n\t(2) Alternatively, to load with `weights_only=True` please check the recommended steps in the following error message.\n\tWeightsUnpickler error: Unsupported global: GLOBAL torch.torch_version.TorchVersion was not an allowed global by default. Please use `torch.serialization.add_safe_globals([torch.torch_version.TorchVersion])` or the `torch.serialization.safe_globals([torch.torch_version.TorchVersion])` context manager to allowlist this global if you trust this class/function.\n\nCheck the documentation of torch.load to learn more about types accepted by default with weights_only https://pytorch.org/docs/stable/generated/torch.load.html.",
+          "status": "gpu_disabled_owner_review"
+        }
+      ],
+      "watchdog": {
+        "total_samples": 447,
+        "nonzero_samples": 46,
+        "peak_gpu_used_mib": 262,
+        "first_nonzero_used_mib": 174,
+        "post_release_used_mib": 0
+      },
+      "outcome": "Physical worker succeeded (~14.2s, peak 262 MiB); Manager torch.load(weights_only=True) rejected TorchVersion subclass, quarantined lock, fell back to CPU, completed 479,232 rows PASS. Fixed in hybrid.py (str(torch.__version__))."
+    },
+    "v2_chunk4_shadow_divergence": {
+      "run_id": "rfw04h-cuda-qual-v2",
+      "vramorama_lease": "1006478a",
+      "leases": [
+        {
+          "before": {
+            "free_mib": 16003,
+            "name": "NVIDIA GeForce RTX 5080 Laptop GPU",
+            "total_mib": 16303,
+            "uuid": "GPU-6c499b52-b2a0-9846-0494-02333e4d10ee"
+          },
+          "event": "reserve",
+          "fit": 19,
+          "group": [
+            "control/writer",
+            "retention/writer"
+          ],
+          "lease_id": "e84b5b99-58d5-4949-9fba-9b6b9c87c059",
+          "seconds": 20,
+          "step": 0,
+          "stop": 4,
+          "unix": 1797237072.3290434
+        },
+        {
+          "event": "finish",
+          "lease_id": "e84b5b99-58d5-4949-9fba-9b6b9c87c059",
+          "reason": "CPU shadow mismatch 0.00042746306280605495",
+          "status": "gpu_disabled_owner_review"
+        }
+      ],
+      "watchdog": {
+        "total_samples": 353,
+        "nonzero_samples": 19,
+        "peak_gpu_used_mib": 262,
+        "first_nonzero_used_mib": 174,
+        "post_release_used_mib": 0
+      },
+      "outcome": "Writers chunk=4 diverged from CPU by max_abs=4.27e-4 (> atol 2e-4) under sm_120 even with allow_tf32=False; Manager correctly triggered gpu_disabled_owner_review, fell back to CPU, completed 479,232 rows PASS."
+    },
+    "v3_writers_accepted_full_dev": {
+      "run_id": "rfw04h-cuda-qual-v3",
+      "vramorama_lease": "f3b46377",
+      "leases": [
+        {
+          "before": {
+            "free_mib": 16003,
+            "name": "NVIDIA GeForce RTX 5080 Laptop GPU",
+            "total_mib": 16303,
+            "uuid": "GPU-6c499b52-b2a0-9846-0494-02333e4d10ee"
+          },
+          "event": "reserve",
+          "fit": 19,
+          "group": [
+            "control/writer",
+            "retention/writer"
+          ],
+          "lease_id": "2febf84c-e874-4f22-a360-cac869682d32",
+          "seconds": 20,
+          "step": 0,
+          "stop": 1,
+          "unix": 1797237366.9102187
+        },
+        {
+          "after": {
+            "free_mib": 16003,
+            "name": "NVIDIA GeForce RTX 5080 Laptop GPU",
+            "total_mib": 16303,
+            "uuid": "GPU-6c499b52-b2a0-9846-0494-02333e4d10ee"
+          },
+          "cpu_shadow_max_abs": 0.00019504384545143694,
+          "elapsed_s": 6.359000000025844,
+          "event": "finish",
+          "lease_id": "2febf84c-e874-4f22-a360-cac869682d32",
+          "peak_reserved": 25165824,
+          "status": "accepted",
+          "torch": "2.11.0+cu128"
+        }
+      ],
+      "watchdog": {
+        "total_samples": 394,
+        "nonzero_samples": 12,
+        "peak_gpu_used_mib": 262,
+        "first_nonzero_used_mib": 174,
+        "post_release_used_mib": 0
+      },
+      "schedule_fit19_writers_cuda_steps": [
+        {
+          "backend": "cuda",
+          "lease_id": "2febf84c-e874-4f22-a360-cac869682d32",
+          "start": 0,
+          "stop": 1
+        }
+      ],
+      "meta": {
+        "batch": 16,
+        "cap_mib": 512,
+        "chunk": 1,
+        "completed": [
+          {
+            "checkpoint": "19_control.pt",
+            "dose": 10.919142723083496,
+            "fit": 19,
+            "sha256": "b253db036884c9532785c52d658d77a37f448a4a2ad4ea8404f7c6ac8073eb6f",
+            "writer": "control"
+          },
+          {
+            "checkpoint": "19_retention.pt",
+            "dose": 10.919142723083496,
+            "fit": 19,
+            "sha256": "e2abf686cc05eb7e4a8abf0919451a552c7f86294f2c5b92b1fbf48252f781c7",
+            "writer": "retention"
+          },
+          {
+            "checkpoint": "29_control.pt",
+            "dose": 11.524737358093262,
+            "fit": 29,
+            "sha256": "4c1130da12d33de1dc98ec0d4058c07b3b102c242b04db5eb7f7bad28cbf9c6c",
+            "writer": "control"
+          },
+          {
+            "checkpoint": "29_retention.pt",
+            "dose": 11.524737358093262,
+            "fit": 29,
+            "sha256": "6fff30ff011d209a39f483b1e52668b2decab6dcfac13f6f32dba12ac5a11f43",
+            "writer": "retention"
+          },
+          {
+            "checkpoint": "39_control.pt",
+            "dose": 11.465534210205078,
+            "fit": 39,
+            "sha256": "a7eb4e291d9173ef66a2632f9ac8cb2bebc2145cf30cc89da7b39f8b57bb4a3e",
+            "writer": "control"
+          },
+          {
+            "checkpoint": "39_retention.pt",
+            "dose": 11.465534210205078,
+            "fit": 39,
+            "sha256": "462968b2abdf98a25b2ec2fb1f2cefa1fe864b51b3b4dffe450b898046cdc963",
+            "writer": "retention"
+          }
+        ],
+        "confirmation_authorized": false,
+        "device": "cpu-first-hybrid",
+        "editor_steps": 128,
+        "elapsed_this_session_s": 208.85999999998603,
+        "fits": [
+          19,
+          29,
+          39
+        ],
+        "gpu_reserved_seconds": 20,
+        "gpu_uuid": "GPU-6c499b52-b2a0-9846-0494-02333e4d10ee",
+        "gym_sha256": "c9d9a701f78c814b911d9e6304bcea6cb7af393c5574619f9bebd24b48b9577c",
+        "lease_seconds": 20,
+        "min_free_mib": 3072,
+        "n": 16,
+        "rfw02_sha256": "66dbf682a92a2aabcd40cf1f886f7b71841fd5eaa799933be429e0b6d11bec52",
+        "roots": 64,
+        "run_id": "rfw04h-cuda-qual-v3",
+        "source_sha256": "58045dd09945c555bbd1d6d75779be0f1a2fb2a50a325be0e4ebc1aafe781af1",
+        "stage": "development",
+        "threads": 1,
+        "torch": "2.11.0+cu128",
+        "writer_steps": 192
+      },
+      "development_gate": {
+        "development_only": true,
+        "confirmation_authorized": false,
+        "editor_vs_margin_root_mean": 0.043294270833333336,
+        "editor_vs_margin_target": 0.05,
+        "collateral_by_fit": {
+          "19": 0.02862728669180282,
+          "29": 0.02946515849741656,
+          "39": 0.030372852953498116
+        },
+        "collateral_ceiling": 0.02,
+        "engineering_pass": false
+      },
+      "evalmath_gate": {
+        "approx_resolvable_effect": 0.1295446113566768,
+        "approx_worlds_for_80pct_power": 7,
+        "compute_allocation_evidence_ref": null,
+        "compute_allocation_reason": "audit_split_and_root_provenance",
+        "compute_allocation_verdict": null,
+        "confirmation_authorized": false,
+        "experiment_id": "RFW-04-retention-editor-dev",
+        "independent_unit": "dictionary root, averaged over three fixed fits; 16 episodes per fit",
+        "limits": "Normal-based power is planning only. A zero-effect zero-variance pilot cannot support extrapolating a hypothetical positive effect. Root and sham independence, symmetry, readout sealing, and the scientific effect floor require independent audits. Repeated outcomes within a root are never additional worlds.",
+        "mean_pilot_effect": 0.4124348958333333,
+        "mechanistic_variation_floor": 0.1,
+        "minimum_exact_sign_test_roots": 7,
+        "next_action": "Freeze a new disjoint confirmation population and protocol before any readout.",
+        "observed_worst_sham": 0.08333333333333333,
+        "order_statistic_rank": 64,
+        "pilot_observation": "PILOT_SIGNAL_ABOVE_FLOOR",
+        "pilot_world_sigma": 0.10009775916981309,
+        "pilot_worlds": 64,
+        "planned_comparisons": 4,
+        "planned_confirmation_worlds": 128,
+        "reasons": [
+          "heldout_unsealed"
+        ],
+        "schema": "EvalMath/mechinterp-power-report/v2",
+        "statistical_gate": "BLOCKED",
+        "target_effect": 0.3,
+        "upper_sham_quantile": 0.08333333333333333,
+        "verdict": "SEAL_FRESH_CONFIRMATION"
+      },
+      "outcome": "Writers step 0->1 accepted on RTX 5080 (6.359s, peak_reserved=24.0 MiB, whole_vram=262 MiB, cpu_shadow_max_abs=1.95e-4 <= 2e-4), followed by 191 CPU steps and full 479,232-row dev grid PASS."
+    },
+    "editors_smoke_accepted": {
+      "run_id": "rfw04h-cuda-editors-smoke",
+      "vramorama_lease": "3ea1e8c2",
+      "leases": [
+        {
+          "before": {
+            "free_mib": 16003,
+            "name": "NVIDIA GeForce RTX 5080 Laptop GPU",
+            "total_mib": 16303,
+            "uuid": "GPU-6c499b52-b2a0-9846-0494-02333e4d10ee"
+          },
+          "event": "reserve",
+          "fit": 19,
+          "group": [
+            "control/editor",
+            "control/jepa",
+            "retention/editor",
+            "retention/jepa"
+          ],
+          "lease_id": "6f5efc4c-f21b-4d7d-bee5-d37e25cc352e",
+          "seconds": 20,
+          "step": 0,
+          "stop": 1,
+          "unix": 1797237612.320002
+        },
+        {
+          "after": {
+            "free_mib": 16003,
+            "name": "NVIDIA GeForce RTX 5080 Laptop GPU",
+            "total_mib": 16303,
+            "uuid": "GPU-6c499b52-b2a0-9846-0494-02333e4d10ee"
+          },
+          "cpu_shadow_max_abs": 3.8743019104003906e-07,
+          "elapsed_s": 7.76600000000326,
+          "event": "finish",
+          "lease_id": "6f5efc4c-f21b-4d7d-bee5-d37e25cc352e",
+          "peak_reserved": 23068672,
+          "status": "accepted",
+          "torch": "2.11.0+cu128"
+        }
+      ],
+      "outcome": "Editors group (control/retention x editor/jepa) step 0->1 accepted on RTX 5080 (7.766s, peak_reserved=22.0 MiB, cpu_shadow_max_abs=3.87e-7 <= 2e-4), followed by CPU step 1->2 and 1,248-row smoke PASS."
+    }
+  },
+  "direct_cuda_vs_cpu_diagnostic": {
+    "vramorama_lease": "072f4017",
+    "writers_stop1": {
+      "cpu_s": 0.778,
+      "gpu_s": 2.607,
+      "ok_all": true,
+      "max_abs": 0.0001950438,
+      "model_max_abs": 0.0001950438,
+      "opt_max_abs": 3.259629e-09
+    },
+    "writers_stop4": {
+      "cpu_s": 0.32,
+      "gpu_s": 0.648,
+      "ok_all": false,
+      "max_abs": 0.0004214556,
+      "model_max_abs": 0.0004214556,
+      "opt_max_abs": 7.520313e-06
+    },
+    "editors_stop1": {
+      "cpu_s": 0.09,
+      "gpu_s": 4.528,
+      "ok_all": true,
+      "max_abs": 4.373491e-05,
+      "model_max_abs": 4.373491e-05,
+      "opt_max_abs": 6.984919e-09
+    },
+    "editors_stop4": {
+      "cpu_s": 0.483,
+      "gpu_s": 1.111,
+      "ok_all": true,
+      "max_abs": 4.370511e-05,
+      "model_max_abs": 4.370511e-07
+    },
+    "peak_pytorch_reserved_mib": 24.0
+  }
+}

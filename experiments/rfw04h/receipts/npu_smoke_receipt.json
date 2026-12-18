@@ -1,0 +1,140 @@
+{
+  "checkpoint": "rfw04h-smoke/19_control.pt",
+  "inputs_sha256": "d38b28df17e6a51ef742f21d95d6b952dbf567ebd74ffc78d0be6d98d09d53cf",
+  "backend": "amd_xdna2_deli_mm_bf16",
+  "execution_device": "npu_strix_aie2p_with_cpu_nonlinearities",
+  "operator_placement": {
+    "enc.0.linear": "NPU_AIE2P_mm.xclbin_BFP16_padded_256x512x512",
+    "enc.0.bias_and_gelu": "CPU_fp32_exact_erf",
+    "enc.2.linear": "NPU_AIE2P_mm.xclbin_BFP16_padded_256x512x512",
+    "enc.2.bias_and_gelu": "CPU_fp32_exact_erf",
+    "response.linear": "NPU_AIE2P_mm.xclbin_BFP16_padded_256x512x512",
+    "response.bias_and_l2norm": "CPU_fp32",
+    "predict.concat_and_bias": "CPU_fp32",
+    "predict.linear": "NPU_AIE2P_mm.xclbin_BFP16_padded_256x512x512"
+  },
+  "npu_stats": {
+    "dequant_calls": 0,
+    "mm_calls": 49,
+    "gemv_calls": 0
+  },
+  "timings_s": {
+    "backend_init_s": 0.20601559997885488,
+    "weight_pack_sync_s": 0.010728499997640029,
+    "transfer_inclusive_12_calls_s": 0.046019300003536046,
+    "npu_per_editor_call_ms": [
+      5.91,
+      3.949,
+      3.435,
+      3.184,
+      2.827,
+      3.579,
+      3.818,
+      4.022,
+      3.235,
+      3.084,
+      3.271,
+      3.943
+    ],
+    "cpu_1thread_12_calls_s": 0.004557199979899451,
+    "cpu_per_editor_call_ms": [
+      1.366,
+      0.576,
+      0.233,
+      0.307,
+      0.231,
+      0.156,
+      0.201,
+      0.356,
+      0.335,
+      0.244,
+      0.271,
+      0.281
+    ]
+  },
+  "gpu_vram_before": "0, 0",
+  "gpu_vram_after": "0, 0",
+  "parity": {
+    "backend_reported": "amd_xdna2_deli_mm_bf16",
+    "errors": {
+      "editor/h1_desired": {
+        "future_read_max_abs": 0.0033250972628593445,
+        "min_response_cosine": 0.9998304843902588,
+        "pass_numeric": false,
+        "response_max_abs": 0.004654452204704285
+      },
+      "editor/h1_wrong": {
+        "future_read_max_abs": 0.0036359429359436035,
+        "min_response_cosine": 0.9998559951782227,
+        "pass_numeric": false,
+        "response_max_abs": 0.0046263039112091064
+      },
+      "editor/h3_desired": {
+        "future_read_max_abs": 0.004019983112812042,
+        "min_response_cosine": 0.9998518228530884,
+        "pass_numeric": false,
+        "response_max_abs": 0.003571555018424988
+      },
+      "editor/h3_wrong": {
+        "future_read_max_abs": 0.0033048875629901886,
+        "min_response_cosine": 0.9998841285705566,
+        "pass_numeric": false,
+        "response_max_abs": 0.0036620646715164185
+      },
+      "editor/h6_desired": {
+        "future_read_max_abs": 0.003523843362927437,
+        "min_response_cosine": 0.9998500943183899,
+        "pass_numeric": false,
+        "response_max_abs": 0.003814026713371277
+      },
+      "editor/h6_wrong": {
+        "future_read_max_abs": 0.003093227744102478,
+        "min_response_cosine": 0.9998548626899719,
+        "pass_numeric": false,
+        "response_max_abs": 0.003428518772125244
+      },
+      "jepa/h1_desired": {
+        "future_read_max_abs": 0.0030529703944921494,
+        "min_response_cosine": 0.9998062252998352,
+        "pass_numeric": false,
+        "response_max_abs": 0.004367657005786896
+      },
+      "jepa/h1_wrong": {
+        "future_read_max_abs": 0.0033254139125347137,
+        "min_response_cosine": 0.9998800754547119,
+        "pass_numeric": false,
+        "response_max_abs": 0.003625720739364624
+      },
+      "jepa/h3_desired": {
+        "future_read_max_abs": 0.0026996955275535583,
+        "min_response_cosine": 0.9998589754104614,
+        "pass_numeric": false,
+        "response_max_abs": 0.003439992666244507
+      },
+      "jepa/h3_wrong": {
+        "future_read_max_abs": 0.003584563732147217,
+        "min_response_cosine": 0.9998881220817566,
+        "pass_numeric": false,
+        "response_max_abs": 0.00393146276473999
+      },
+      "jepa/h6_desired": {
+        "future_read_max_abs": 0.0038419142365455627,
+        "min_response_cosine": 0.9998502731323242,
+        "pass_numeric": false,
+        "response_max_abs": 0.0038533955812454224
+      },
+      "jepa/h6_wrong": {
+        "future_read_max_abs": 0.003844812512397766,
+        "min_response_cosine": 0.9998525381088257,
+        "pass_numeric": false,
+        "response_max_abs": 0.003923177719116211
+      }
+    },
+    "execution_device_reported": "npu_strix_aie2p_with_cpu_nonlinearities",
+    "input_sha256": "d38b28df17e6a51ef742f21d95d6b952dbf567ebd74ffc78d0be6d98d09d53cf",
+    "native_receipt_review_required": true,
+    "numeric_pass": false,
+    "physical_npu_verified": false,
+    "result_sha256": "b6bfbad5957dd495c80fd141d445d986b2966b701dbe78ca73a8e87be37d101d"
+  }
+}
