@@ -1,0 +1,66 @@
+{
+  "constructions": [
+    {
+      "conditional_linear_acc": 1.0,
+      "construction": "linear_direct_state",
+      "full_state_mediation_rate": 1.0,
+      "linear_readout_acc": 1.0,
+      "linear_readout_r2": 1.0,
+      "linearly_separable": true,
+      "quadratic_readout_acc": 1.0,
+      "single_token_mediation_rate": 1.0,
+      "task_accuracy": 1.0
+    },
+    {
+      "conditional_linear_acc": 1.0,
+      "construction": "quadratic_xor_bilinear_binding",
+      "full_state_mediation_rate": 1.0,
+      "linear_error_floor_proved": 0.25,
+      "linear_ols_weights": [
+        0.0,
+        1.1102230246251568e-16,
+        0.0
+      ],
+      "linear_readout_r2": 0.0,
+      "linear_threshold_max_acc_exhaustive": 0.75,
+      "linearly_separable": false,
+      "quadratic_readout_acc": 1.0,
+      "task_accuracy": 1.0
+    },
+    {
+      "conditional_linear_acc": 1.0,
+      "construction": "context_conditioned_cyclic_rotation_C4",
+      "linearly_separable_unconditioned": false,
+      "matched_context_donor_mediation_rate": 1.0,
+      "n_classes": 4,
+      "n_contexts": 4,
+      "task_accuracy": 1.0,
+      "unconditioned_linear_chance_floor": 0.25,
+      "unconditioned_linear_r2": 0.0
+    },
+    {
+      "any_single_token_readout_max_acc": 0.5,
+      "construction": "distributed_two_token_secret_sharing",
+      "joint_two_token_patch_changed_flip_rate": 1.0,
+      "joint_two_token_patch_same_answer_offtarget_corruption": 0.0,
+      "joint_two_token_quadratic_acc": 1.0,
+      "linearly_separable_any_single_token": false,
+      "single_token1_mutual_info_bits": 0.0,
+      "single_token2_mutual_info_bits": 0.0,
+      "single_token_patch_changed_flip_rate": 0.5,
+      "single_token_patch_same_answer_offtarget_corruption": 1.0,
+      "task_accuracy": 1.0
+    },
+    {
+      "averaged_linear_readout_r2": 0.0,
+      "construction": "compositional_fsm_Z2xZ2",
+      "donor_state_mediation_rate": 1.0,
+      "linearly_separable": false,
+      "quadratic_bilinear_readout_acc": 1.0,
+      "task_accuracy": 1.0
+    }
+  ],
+  "evidence_class": "exact_finite_domain_constructions",
+  "experiment": "LTB-03",
+  "scope_disclaimer": "Impossibility/error-floor results apply strictly to the declared averaged linear (or single-token) readout class, never to arbitrary nonlinear/joint interpretability methods."
+}

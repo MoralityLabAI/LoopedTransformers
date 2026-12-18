@@ -1,0 +1,69 @@
+{
+  "accuracy_intervals": {
+    "baseline": [
+      0.06905746459960938,
+      0.3276405334472656
+    ],
+    "candidate": [
+      0.0050048828125,
+      0.16439056396484375
+    ],
+    "method": "outward_exact_Clopper_Pearson_iid_cases"
+  },
+  "alpha": 0.05,
+  "baseline_accuracy": 0.171875,
+  "baseline_correct": 11,
+  "baseline_only": 8,
+  "candidate_accuracy": 0.046875,
+  "candidate_correct": 3,
+  "candidate_only": 0,
+  "case_effect_exact": "-1/8",
+  "case_weighted_effect": -0.125,
+  "cluster_bootstrap_interval": [
+    -0.25,
+    -0.03125
+  ],
+  "cluster_bootstrap_method": "approximate_equal_cluster_percentile_resampling",
+  "cluster_bootstrap_resamples": 4096,
+  "cluster_effect_exact": "-1/8",
+  "cluster_macro_effect": -0.125,
+  "clusters_independent": true,
+  "discordant": 8,
+  "evaluation_mode": "sampled",
+  "exchangeable_pair_labels": false,
+  "experiment_id": "SCALE01-bin-SmolLM2-135M-context_routing-L2",
+  "familywise_alpha": 0.008333333333333333,
+  "gate_reasons": [
+    "readout_used_in_selection_or_unsealed",
+    "paired_label_exchangeability_unattested",
+    "cluster_interval_crosses_effect_floor",
+    "nonasymptotic_effect_floor_bound_not_met"
+  ],
+  "hoeffding_one_sided_effect_bounds": [
+    -0.5117933776086904,
+    0.26179337760869037
+  ],
+  "hypothesis_preregistered": true,
+  "input_filenames": [
+    "fsi_cases.jsonl",
+    "fsi_registration.json"
+  ],
+  "min_independent_clusters": 20,
+  "minimum_effect": 0.05,
+  "n_cases": 64,
+  "n_clusters": 64,
+  "outcomes_sha256": "f35cad1223bfeadfa9c4f2f0a0d8302eda778036334214bc9cf1a80dde23d96c",
+  "p_bonferroni": null,
+  "p_exact_fraction": null,
+  "p_unadjusted": null,
+  "planned_comparisons": 6,
+  "registration_sha256": "79c07678ef0a3738e19f3ab93c865e9e909774308c45f8f4633954048088b254",
+  "resample_seed": 20261117,
+  "schema_version": 1,
+  "scope_note": "Independent representative clusters and symmetric paired-label null are declared assumptions; clustered bootstrap has weak small-G coverage. Floors above zero require conservative Hoeffding lower bounds. Bonferroni covers the stated preplanned family only. Reuse requires an untouched sealed confirmation readout.",
+  "sealed_readout": false,
+  "target_population": "synthetic context_routing roots on frozen SmolLM2-135M",
+  "test": "unavailable_without_independence_and_exchangeability",
+  "ties": 56,
+  "verdict": "inconclusive"
+}

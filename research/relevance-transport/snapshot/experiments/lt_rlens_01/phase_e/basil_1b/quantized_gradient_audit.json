@@ -1,0 +1,24 @@
+{
+  "int8_activation_cast_without_ste": {
+    "differentiable_wrt_hidden": false,
+    "verdict": "BLOCKED_NON_DIFFERENTIABLE"
+  },
+  "int8_weight_only_eager_dequant": {
+    "J_grad_loop1": {
+      "cosine_vs_bf16": 0.998201,
+      "finite": true,
+      "norm": 0.385204,
+      "rel_l2_err_vs_bf16": 0.059995
+    },
+    "R_grad_loop1": {
+      "cosine_vs_bf16": 0.975473,
+      "finite": true,
+      "norm": 2.858587,
+      "rel_l2_err_vs_bf16": 0.458316
+    },
+    "bf16_J_norm": 0.386693,
+    "bf16_R_norm": 2.075247,
+    "differentiable_wrt_hidden": true,
+    "forward_parity_J_vs_R_max_diff": 0.0
+  }
+}

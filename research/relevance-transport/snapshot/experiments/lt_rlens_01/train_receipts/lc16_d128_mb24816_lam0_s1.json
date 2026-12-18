@@ -1,0 +1,124 @@
+{
+  "arch": "LoopedChase",
+  "checkpoint_path": "tmp\\trained_ckpts\\lc16_d128_mb24816_lam0_s1.final.pt",
+  "checkpoint_sha256": "a3e41e7b1940d8d10f44f8383e567f663b8b1133684e7a9c8ec47debd1b14ff2",
+  "config": {
+    "arch": "LoopedChase",
+    "batch": 128,
+    "coda_layers": 0,
+    "core_layers": 2,
+    "curriculum_frac": 0.0,
+    "d": 128,
+    "fixed_depth": false,
+    "heads": 4,
+    "lam": 0.0,
+    "layers": 2,
+    "loops": 16,
+    "lr": 0.0006,
+    "max_loops": 16,
+    "max_train_depth": 4,
+    "multibudget": [
+      2,
+      4,
+      8,
+      16
+    ],
+    "n_nodes": 16,
+    "name": "lc16_d128_mb24816_lam0_s1",
+    "prelude_layers": 0,
+    "seed": 1,
+    "steps": 10000,
+    "steps_executed": 4000,
+    "warmup": 250
+  },
+  "device": "cuda:0",
+  "eval_history": [
+    {
+      "loss": 2.049614906311035,
+      "step": 500,
+      "val_accs": {
+        "16": 0.08984375,
+        "2": 0.08984375,
+        "4": 0.08984375,
+        "8": 0.08203125
+      }
+    },
+    {
+      "loss": 1.8501718044281006,
+      "step": 1000,
+      "val_accs": {
+        "16": 0.65234375,
+        "2": 0.67578125,
+        "4": 0.65625,
+        "8": 0.65234375
+      }
+    },
+    {
+      "loss": 1.3106905221939087,
+      "step": 1500,
+      "val_accs": {
+        "16": 0.9921875,
+        "2": 0.99609375,
+        "4": 0.9921875,
+        "8": 0.9921875
+      }
+    },
+    {
+      "loss": 1.3048694133758545,
+      "step": 2000,
+      "val_accs": {
+        "16": 0.99609375,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.99609375
+      }
+    },
+    {
+      "loss": 1.244422197341919,
+      "step": 2500,
+      "val_accs": {
+        "16": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 1.0
+      }
+    },
+    {
+      "loss": 1.3484911918640137,
+      "step": 3000,
+      "val_accs": {
+        "16": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 1.0
+      }
+    },
+    {
+      "loss": 1.1125189065933228,
+      "step": 3500,
+      "val_accs": {
+        "16": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 1.0
+      }
+    },
+    {
+      "loss": 0.0010557951172813773,
+      "step": 4000,
+      "val_accs": {
+        "16": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 1.0
+      }
+    }
+  ],
+  "final_loss_mean": 0.7854178583482281,
+  "name": "lc16_d128_mb24816_lam0_s1",
+  "params": 407824,
+  "peak_allocated_mib": 389.595,
+  "peak_reserved_mib": 418.0,
+  "torch": "2.7.1+cu126",
+  "wall_seconds": 185.283
+}

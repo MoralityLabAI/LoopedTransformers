@@ -1,0 +1,69 @@
+{
+  "arch": "UntiedChase",
+  "checkpoint_path": "tmp\\trained_ckpts\\untied16_d128_T8_lam0p1_s1.final.pt",
+  "checkpoint_sha256": "2b223165b3d3b28937314cb37b72d791b35852c2bc1aa66bdbb3de2b9432fef4",
+  "config": {
+    "arch": "UntiedChase",
+    "batch": 128,
+    "coda_layers": 0,
+    "core_layers": 2,
+    "curriculum_frac": 0.0,
+    "d": 128,
+    "fixed_depth": true,
+    "heads": 4,
+    "lam": 0.1,
+    "layers": 2,
+    "loops": 8,
+    "lr": 0.0008,
+    "max_loops": 8,
+    "max_train_depth": 8,
+    "multibudget": null,
+    "n_nodes": 16,
+    "name": "untied16_d128_T8_lam0p1_s1",
+    "prelude_layers": 0,
+    "seed": 1,
+    "steps": 6000,
+    "steps_executed": 3000,
+    "warmup": 250
+  },
+  "device": "cuda:0",
+  "eval_history": [
+    {
+      "loss": 3.6333975791931152,
+      "step": 500,
+      "val_acc": 0.23046875
+    },
+    {
+      "loss": 3.1645383834838867,
+      "step": 1000,
+      "val_acc": 0.25
+    },
+    {
+      "loss": 2.213352680206299,
+      "step": 1500,
+      "val_acc": 0.3046875
+    },
+    {
+      "loss": 1.8080500364303589,
+      "step": 2000,
+      "val_acc": 0.55078125
+    },
+    {
+      "loss": 0.26161205768585205,
+      "step": 2500,
+      "val_acc": 0.9921875
+    },
+    {
+      "loss": 0.01323576457798481,
+      "step": 3000,
+      "val_acc": 1.0
+    }
+  ],
+  "final_loss_mean": 0.059118688479065894,
+  "name": "untied16_d128_T8_lam0p1_s1",
+  "params": 3185424,
+  "peak_allocated_mib": 243.066,
+  "peak_reserved_mib": 266.0,
+  "torch": "2.7.1+cu126",
+  "wall_seconds": 174.877
+}
