@@ -322,7 +322,18 @@ class PantographWorker:
                 }
             except (self._TacticFailure, self._ServerError) as e:
                 return {"ok": True, "status": "err", "error": str(e)}
+            except (TimeoutError, BrokenPipeError, EOFError) as e:
+                try:
+                    self._start_server()
+                except Exception:
+                    pass
+                return {"ok": True, "status": "err", "error": f"worker_recovered_{type(e).__name__}: {e}"}
             except Exception as e:
+                if "timeout" in str(e).lower() or "closed" in str(e).lower():
+                    try:
+                        self._start_server()
+                    except Exception:
+                        pass
                 return {"ok": True, "status": "err", "error": f"{type(e).__name__}: {e}"}
 
         if op == "goal_root":
