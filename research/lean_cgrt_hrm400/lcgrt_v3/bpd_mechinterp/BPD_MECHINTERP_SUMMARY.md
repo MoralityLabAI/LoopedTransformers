@@ -83,3 +83,14 @@ Across all three arms, `rank_sustaining_checkpoint_diffs` reveals a sharp divide
   - `bpd_arm1b`: `76/76` unique proofs certified axiom-free (`returncode=0`, `sha256=b79eb40face9cb50...`).
   - `bpd_arm2`: `112/112` unique proofs certified axiom-free (`returncode=0`, `sha256=c75f3b50e3ad41c8...`).
   - `bpd_arm3b`: `60` certifiable file-disjoint Mathlib `val` states evaluated live on `lgym_cert.exe` (`workers=1`, `human=96.67%`).
+
+---
+
+## 4. Visual Reference (Publication Figures)
+
+All four figures are programmatically generated from the verified `summary.json` files via [`figures/generate_bpd_lsa_figures.py`](figures/generate_bpd_lsa_figures.py) in both vector (`.svg`) and 300-DPI raster (`.png`) formats:
+
+1. **Figure 1 — LCGRT-v3B Architecture in Exact LSA Notation & BPD Functional Anatomy:** [SVG](figures/fig1_lcgrt_lsa_bpd_architecture.svg) | [PNG (300 DPI)](figures/fig1_lcgrt_lsa_bpd_architecture.png) — recurrent loop dataflow (`TokenPrelude`, optional protected `m_step` carry, pre-adapter radial dial `r`, identity-centered `ContractiveAdapter` `||W_s||_2 <= 0.92`, tied `SandwichBlock` 64-component BPD anatomy, `late_only` visit-decoupled adapter, orthogonal `im(P_head)` vs `ker(P_head)` dark-fiber split, and float64 Tikhonov null-space readout edit).
+2. **Figure 2 — Cross-Arm Attractor Phase Plane & 64-Component BPD Taxonomy:** [SVG](figures/fig2_attractor_phase_and_failure_modes.svg) | [PNG (300 DPI)](figures/fig2_attractor_phase_and_failure_modes.png) — `Clock Gap` vs `Visible Gap` separating healthy state-addressed attractors (including Arm 2 `Seed 17`'s `66×` dark-fiber growth) from `Haar` clock spinning, `Seed 29` depth conflict + toxic dark-fiber drift (`0 S / 20 T`), and `Naive-WS` contractive memory decay (`+0.284` Clock Gap).
+3. **Figure 3 — Domain-Specific Mechanistic Circuits (3-Panel):** [SVG](figures/fig3_domain_circuits_3panel.svg) | [PNG (300 DPI)](figures/fig3_domain_circuits_3panel.png) — Arm 1B radial dial detour steering (`r = +0.542`) + nonlinear mediation inset; Arm 2 coupled backbone (`ρ = +0.772`), one-way dissociation, and 4-component carry AND-gate collapse (`100% → 0%`); Arm 3B spatial Mathlib provenance split (`Jaccard = 0.000`, `r = -0.694`) and zero-peeking offline double dissociation.
+4. **Figure 4 — Normalized Lean 4.19.0 Causal Ablation Receipts & Gate B4 Boundary:** [SVG](figures/fig4_lean_causal_ablations_and_gate_b4.svg) | [PNG (300 DPI)](figures/fig4_lean_causal_ablations_and_gate_b4.png) — cross-arm Lean causal ablations (`baseline` vs `inert` vs norm-matched `sham` vs `sustaining` + Arm 1B correlational-probe trap) alongside Gate B4 same-seed alignment vs cross-seed gauge rotation and v4 `gleaned_kit.py` training-time fixes.
