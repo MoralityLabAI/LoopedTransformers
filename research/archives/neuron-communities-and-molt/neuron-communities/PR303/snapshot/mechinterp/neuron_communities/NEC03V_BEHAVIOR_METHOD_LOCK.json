@@ -1,0 +1,112 @@
+{
+  "schema": "NEC-03V/frozen-original-source-behavior-method/v1",
+  "registered_at": "2026-11-22",
+  "stage": "separate source-only behavior scorer and independent 12-pass replay, after completed eight-root geometry audits",
+  "allowed_original_roots": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "source_groups": [
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+  ],
+  "masks_per_group": 32,
+  "cases_per_arm": 256,
+  "doses": [
+    0,
+    0.25,
+    0.5,
+    1
+  ],
+  "source_only_new_scoring": true,
+  "new_training_updates": 0,
+  "recruited_or_confirmation_worlds_allowed": false,
+  "optimizer_updates_allowed": false,
+  "full_recurrent_visits": 12,
+  "original_full_affine_logit_replay_tolerance": {
+    "abs": 0.001,
+    "relative": 0.00002
+  },
+  "replayed_behavior_logit_tolerance": {
+    "abs": 0.0001,
+    "relative": 0.00002
+  },
+  "removal_32d_vector_tolerance": {
+    "abs": 0.0002,
+    "relative": 0.00002
+  },
+  "original_roots_fixed_ITT_zero": [
+    3,
+    5
+  ],
+  "minimum_meaningful_composed_minus_additive_macro_effect": 0.02,
+  "primary_comparisons": 1,
+  "original_nec03t_negative_result_retained": true,
+  "source_pilot_population_inference": false,
+  "sham_behavioral_null_resolution": "descriptive only; promotion requires separate root-level sham-response variation assessment and an independent prospective preregistration",
+  "scientific_gate": "REDESIGN_OR_PILOT_ONLY",
+  "git_blob_sha1": {
+    "mechinterp/neuron_communities/nec03v_behavior_source.py": "594af69d6006738beb6015c423986a094036da3e",
+    "mechinterp/neuron_communities/nec03v_behavior_independent_audit.py": "43e6980ec84507eab7c75c3954b8e1608cb8ea49",
+    "mechinterp/neuron_communities/NEC03V_BEHAVIOR_SOURCE_PROTOCOL.md": "26532bf1f3cb7cc137960a514f0d811a71b5ef90"
+  },
+  "dependency_git_blob_sha1": {
+    "mechinterp/neuron_communities/NEC03V_BEHAVIOR_SOURCE_PANEL_LOCK.json": "c33ac01acede46a8ffb2b56d3787eace3068f5c9",
+    "mechinterp/neuron_communities/NEC03T_SOURCE_LOCK.json": "269140a08b798c88bf383775bccda3262218b42c",
+    "mechinterp/neuron_communities/NEC03U_ARCHIVE_LOCK.json": "c228301915852094d33b4b9eed14c34df8e55d3d",
+    "mechinterp/neuron_communities/nec03v_geometry.py": "3514e3ebfbce53f9d56d01b49a6ca8c5cf3e2e19",
+    "mechinterp/neuron_communities/nec03v_independent_geometry_audit.py": "2d249a0d87db305236b74d61fe4a992be744a6e0",
+    "mechinterp/neuron_communities/nec03v_source_attest.py": "de776c285049f4f2ab57c41ff379c85787d66761",
+    "mechinterp/neuron_communities/nec03r_source_recoverability.py": "1c295a1ab1d2c0acd9f8fa0231d73d88032eaee4",
+    "mechinterp/neuron_communities/nec03l_five_input_worlds.py": "730a16147a99781fd5adbb78509f0b11deced315",
+    "mechinterp/neuron_communities/nec03j_direction_transport.py": "548c40be71b7436f3cd1fdab06b3002790f2a6de",
+    "mechinterp/neuron_communities/nec03v_activation_extract.py": "2ef1a04bb74d11aec48a427fd564c8815ca7ee09",
+    "mechinterp/neuron_communities/nec03v_decoder_columns.py": "c64a6e81056466dd6d5f2201ff12bc77ea5502d2",
+    "research/pef07/pef07.py": "0b421629e3f495fc78abfe11787833c2e04f9fb9"
+  },
+  "registered_revision": 4,
+  "prior_source_only_attempt": {
+    "github_run_id": 44994125411,
+    "original_world": 0,
+    "source_behavior_model_forwards": 0,
+    "stopped_during": "dry-run original source verification dispatch",
+    "error_class": "UnboundLocalError: local variable shadowed input validator",
+    "new_behavioral_labels_or_logits_observed": 0,
+    "protected_world_queries": 0,
+    "scientific_admission": false
+  },
+  "amendment_note": "Revision4 improves NUMERICAL REPLAY audit: independently recompute 32D source/sham in FP64, apply mathematically identical 4-code donor using the scorer's FP32 GEMV summation order for 12 native recurrence; preserve original 1e-4 logit and 2e-4 dose tolerances, source group choices and all source-only correctness counts. Treat as posthoc engineering sensitivity audit.",
+  "prior_original_root4_inconclusive": {
+    "run_id": 44994733669,
+    "source_behavior_model_forwards": 112,
+    "source_correctness_effect_raw": -0.0703125,
+    "independent_replay_outcome": "FAIL at originally frozen 1e-4 absolute logit tolerance",
+    "root_effect_for_macro_admitted": false,
+    "protected_world_reads": 0
+  },
+  "root4_reproducibility_history": {
+    "original_study_run": 44994733669,
+    "audit_v3_diagnostic_run": 44994998473,
+    "v3_repeat_cpu_job": 137124480101,
+    "v3_one_strict_replay_pass": true,
+    "v3_repeat_strict_replay_failed": true,
+    "maximum_v3_failed_logit_error": 0.000229239464,
+    "registered_logit_abs_tolerance_unchanged": 0.0001,
+    "root4_repeated_original_correctness_effect": -0.0703125,
+    "changed_class_predictions_on_failure": 0,
+    "cross_host_raw_logit_sha_differs": true,
+    "population_claim_permitted": false
+  }
+}
