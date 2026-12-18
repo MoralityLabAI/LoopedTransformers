@@ -27,17 +27,33 @@ from .bridge import (
     SearchOutcome,
     load_leandojo_v2_tasks,
 )
+from .resolutions_slice import (
+    LeafModuleInfo,
+    ResolutionTheoremTask,
+    build_resolutions_leaf_slice,
+    extract_tactic_theorems_from_source,
+    load_resolutions_leaf_slice,
+    replay_and_certify_task,
+    scan_pure_mathlib_leaf_modules,
+)
 
 __all__ = [
     "DEFAULT_ALLOWED_AXIOMS",
     "AntiCheatFilter",
     "CertResult",
     "GymTask",
+    "LeafModuleInfo",
     "LeanDojoPantographGym",
     "PantographConfig",
     "ProofGoal",
     "ProofState",
+    "ResolutionTheoremTask",
     "SealGuard",
     "SearchOutcome",
+    "build_resolutions_leaf_slice",
+    "extract_tactic_theorems_from_source",
     "load_leandojo_v2_tasks",
+    "load_resolutions_leaf_slice",
+    "replay_and_certify_task",
+    "scan_pure_mathlib_leaf_modules",
 ]

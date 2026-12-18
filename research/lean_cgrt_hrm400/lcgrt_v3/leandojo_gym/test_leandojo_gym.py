@@ -34,6 +34,7 @@ from lcgrt_v3.leandojo_gym import (
     ProofState,
     SealGuard,
     load_leandojo_v2_tasks,
+    load_resolutions_leaf_slice,
 )
 
 
@@ -171,6 +172,23 @@ class TestLeanDojoGymOffline(unittest.TestCase):
                     if any(tok.lower() in low for tok in tokens):
                         leaks.append(f"{p.name}:{ln}")
         self.assertEqual(leaks, [], f"Hardcoded user paths found: {leaks}")
+
+    def test_resolutions_leaf_slice_hydration_and_causal_disjointness(self) -> None:
+        slice_path = Path(__file__).resolve().parent / "resolutions_leaf_slice.json"
+        if not slice_path.exists():
+            self.skipTest("resolutions_leaf_slice.json not present")
+        train_tasks = load_resolutions_leaf_slice(slice_path, split="dev_train")
+        val_tasks = load_resolutions_leaf_slice(slice_path, split="dev_val")
+        self.assertGreater(len(train_tasks), 100)
+        self.assertGreater(len(val_tasks), 50)
+        # Strict whole-module disjointness
+        self.assertTrue(set(t.module for t in train_tasks).isdisjoint(set(t.module for t in val_tasks)))
+        # Strict causal in-file property: decl_name never appears in its own in_file_preceding_decls
+        for t in (train_tasks + val_tasks)[:40]:
+            self.assertNotIn(t.decl_name, t.in_file_preceding_decls)
+            self.assertTrue(t.prefix_code.rstrip().endswith("by"))
+            self.assertTrue(t.sorry_snippet.rstrip().endswith("sorry"))
+            self.assertGreaterEqual(len(t.ground_truth_tactics), 1)
 
 
 class TestLeanDojoGymLiveWSL2(unittest.TestCase):

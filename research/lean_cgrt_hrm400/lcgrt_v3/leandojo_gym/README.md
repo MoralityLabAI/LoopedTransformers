@@ -52,3 +52,15 @@ with LeanDojoPantographGym(cfg) as gym:
 $env:CUDA_VISIBLE_DEVICES = ""
 python -m unittest lcgrt_v3.leandojo_gym.test_leandojo_gym -v
 ```
+
+---
+
+## Bhatt & Kollár "Resolutions" Pure-Leaf Multi-Step Benchmark Slice (`resolutions_slice.py`)
+
+Extracts zero-local-dependency leaf modules from `Resolution_part1of8.tar.gz` (`Lean v4.33.1`, Mathlib `0df444a360eaa60ab8c11dca51a86af692955474` — exact match to `PyPantograph 0.3.19`) into [`resolutions_leaf_slice.json`](resolutions_leaf_slice.json) (`755 KB` deduplicated):
+
+- **Corpus coverage (`part1of8`):** `4,326` `.lean` files (`24,111` theorems/lemmas), `57` pure Mathlib-only leaf modules (`>= 5` tactic theorems, `0` local imports).
+- **Selected 12-module dev slice (`265` tasks):** `176 dev_train` / `89 dev_val` (strictly whole-module disjoint, zero overlap with sealed `mathlib-c3` `test_*` splits).
+- **In-file & multi-step density:** **`207/265` (`78.11%`)** reference a causally legal preceding declaration (`< line`) from the same file; **`179/265` (`67.55%`)** are multi-step tactic proofs (`>= 2` tactic blocks).
+- **Pantograph live replay & certification:** `replay_and_certify_task(gym, task)` initializes the exact in-file context via `load_sorry(task.sorry_snippet)` (zero leakage of the proof body or subsequent declarations), scopes tactics cleanly with the file's active `namespace` + `open` declarations, steps through tactics interactively, and runs standalone `lake env lean` + `#print axioms` verification (`{propext, Classical.choice, Quot.sound}` only).
+- **Live Verification Receipt ([`resolutions_live_verify.json`](resolutions_live_verify.json)):** **`8/8` loaded, `8/8` multi-step interactively replayed live via Windows→WSL2 Pantograph `0.3.19` (`Lean 4.33.1` + `Mathlib 0df444a360`), `8/8` standalone `#print axioms` certified** (`WordsAndWeights`: `letterMatrix_mul`, `wordMatrix_one`, `wordMatrix_map`, `wordMatrix_smul`, `wordActionOnPairs_eq_kronecker`, `weightedWordActionOnPairs_mul`, `letterMatrix_isDiag_of`, `wordValue_mul`; `2–3` interactive steps and `1–5` causal in-file preceding lemmas each, zero `sorryAx`).

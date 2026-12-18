@@ -1,0 +1,252 @@
+{
+  "schema": "lcgrt_v3.leandojo_gym.resolutions_live_verify.v1",
+  "ping": {
+    "ok": true,
+    "pantograph_version": "0.3.19",
+    "lean_dojo_v2_version": "1.0.10",
+    "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "imports": [
+      "Mathlib"
+    ],
+    "project_path": "/home/ubuntu/lcgrt-leandojo-gym/Resolution",
+    "active_states": 0
+  },
+  "n_tested": 8,
+  "n_loaded": 8,
+  "n_replayed": 8,
+  "n_certified": 8,
+  "results": [
+    {
+      "task_id": "df57e5128c6c46ca",
+      "module": "Desingularization.FunctorialResolution.OrbitSeparation.WordsAndWeights",
+      "full_name": "Desingularization.FunctorialResolution.OrbitSeparation.letterMatrix_mul",
+      "n_gt_steps": 2,
+      "n_infile_used": 1,
+      "used_in_file_decls": [
+        "letterMatrix"
+      ],
+      "loaded": true,
+      "n_init_goals": 1,
+      "init_target": "Desingularization.FunctorialResolution.OrbitSeparation.letterMatrix (M * M') =\n  Desingularization.FunctorialResolution.OrbitSeparation.lett",
+      "steps_ok": 2,
+      "replayed": true,
+      "certified": true,
+      "cert": {
+        "passed": true,
+        "reason": "ok",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "source_sha256": "928c72cd9e78d6bb",
+        "elapsed_s": 16.56
+      },
+      "error": null
+    },
+    {
+      "task_id": "f1d44597f52f3608",
+      "module": "Desingularization.FunctorialResolution.OrbitSeparation.WordsAndWeights",
+      "full_name": "Desingularization.FunctorialResolution.OrbitSeparation.wordMatrix_one",
+      "n_gt_steps": 2,
+      "n_infile_used": 2,
+      "used_in_file_decls": [
+        "wordMatrix",
+        "letterMatrix_one"
+      ],
+      "loaded": true,
+      "n_init_goals": 1,
+      "init_target": "Desingularization.FunctorialResolution.OrbitSeparation.wordMatrix 1 = 1",
+      "steps_ok": 2,
+      "replayed": true,
+      "certified": true,
+      "cert": {
+        "passed": true,
+        "reason": "ok",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "source_sha256": "db5a64d14536b877",
+        "elapsed_s": 14.859
+      },
+      "error": null
+    },
+    {
+      "task_id": "0d5b3daa678c33f8",
+      "module": "Desingularization.FunctorialResolution.OrbitSeparation.WordsAndWeights",
+      "full_name": "Desingularization.FunctorialResolution.OrbitSeparation.wordMatrix_map",
+      "n_gt_steps": 2,
+      "n_infile_used": 2,
+      "used_in_file_decls": [
+        "wordMatrix",
+        "letterMatrix_map"
+      ],
+      "loaded": true,
+      "n_init_goals": 1,
+      "init_target": "(Desingularization.FunctorialResolution.OrbitSeparation.wordMatrix M).map ⇑φ =\n  Desingularization.FunctorialResolution.OrbitSeparation.word",
+      "steps_ok": 2,
+      "replayed": true,
+      "certified": true,
+      "cert": {
+        "passed": true,
+        "reason": "ok",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "source_sha256": "f506833afcec51af",
+        "elapsed_s": 17.102
+      },
+      "error": null
+    },
+    {
+      "task_id": "29e9793d50260e5c",
+      "module": "Desingularization.FunctorialResolution.OrbitSeparation.WordsAndWeights",
+      "full_name": "Desingularization.FunctorialResolution.OrbitSeparation.wordMatrix_smul",
+      "n_gt_steps": 2,
+      "n_infile_used": 4,
+      "used_in_file_decls": [
+        "Letter",
+        "letterMatrix",
+        "wordMatrix",
+        "wordDegree"
+      ],
+      "loaded": true,
+      "n_init_goals": 1,
+      "init_target": "Desingularization.FunctorialResolution.OrbitSeparation.wordMatrix (c • M) β α =\n  c ^ Desingularization.FunctorialResolution.OrbitSeparation",
+      "steps_ok": 2,
+      "replayed": true,
+      "certified": true,
+      "cert": {
+        "passed": true,
+        "reason": "ok",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "source_sha256": "9c4c115ef38ac56d",
+        "elapsed_s": 26.002
+      },
+      "error": null
+    },
+    {
+      "task_id": "93678968a97b17fd",
+      "module": "Desingularization.FunctorialResolution.OrbitSeparation.WordsAndWeights",
+      "full_name": "Desingularization.FunctorialResolution.OrbitSeparation.wordActionOnPairs_eq_kronecker",
+      "n_gt_steps": 2,
+      "n_infile_used": 1,
+      "used_in_file_decls": [
+        "wordActionOnPairs"
+      ],
+      "loaded": true,
+      "n_init_goals": 1,
+      "init_target": "Desingularization.FunctorialResolution.OrbitSeparation.wordActionOnPairs M =\n  Matrix.kroneckerMap (fun x y => x * y) 1 (Desingularization.F",
+      "steps_ok": 2,
+      "replayed": true,
+      "certified": true,
+      "cert": {
+        "passed": true,
+        "reason": "ok",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "source_sha256": "35433fb6af6783f1",
+        "elapsed_s": 18.113
+      },
+      "error": null
+    },
+    {
+      "task_id": "35405c2259c6d454",
+      "module": "Desingularization.FunctorialResolution.OrbitSeparation.WordsAndWeights",
+      "full_name": "Desingularization.FunctorialResolution.OrbitSeparation.weightedWordActionOnPairs_mul",
+      "n_gt_steps": 2,
+      "n_infile_used": 5,
+      "used_in_file_decls": [
+        "weightActionOnPairs",
+        "weightedWordActionOnPairs",
+        "wordActionOnPairs_mul",
+        "weightActionOnPairs_mul",
+        "wordActionOnPairs_weightActionOnPairs_comm"
+      ],
+      "loaded": true,
+      "n_init_goals": 1,
+      "init_target": "Desingularization.FunctorialResolution.OrbitSeparation.weightedWordActionOnPairs e' (M * M') (v * v') =\n  Desingularization.FunctorialResolu",
+      "steps_ok": 2,
+      "replayed": true,
+      "certified": true,
+      "cert": {
+        "passed": true,
+        "reason": "ok",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "source_sha256": "9e81eaebb703d3cb",
+        "elapsed_s": 23.274
+      },
+      "error": null
+    },
+    {
+      "task_id": "1c862eedfc7487e2",
+      "module": "Desingularization.FunctorialResolution.OrbitSeparation.WordsAndWeights",
+      "full_name": "Desingularization.FunctorialResolution.OrbitSeparation.letterMatrix_isDiag_of",
+      "n_gt_steps": 2,
+      "n_infile_used": 1,
+      "used_in_file_decls": [
+        "letterMatrix"
+      ],
+      "loaded": true,
+      "n_init_goals": 1,
+      "init_target": "(Desingularization.FunctorialResolution.OrbitSeparation.letterMatrix M).IsDiag",
+      "steps_ok": 2,
+      "replayed": true,
+      "certified": true,
+      "cert": {
+        "passed": true,
+        "reason": "ok",
+        "axioms": [
+          "propext"
+        ],
+        "source_sha256": "de28c7280a451d98",
+        "elapsed_s": 30.692
+      },
+      "error": null
+    },
+    {
+      "task_id": "ce964a6366d06fd7",
+      "module": "Desingularization.FunctorialResolution.OrbitSeparation.WordsAndWeights",
+      "full_name": "Desingularization.FunctorialResolution.OrbitSeparation.wordValue_mul",
+      "n_gt_steps": 3,
+      "n_infile_used": 2,
+      "used_in_file_decls": [
+        "wordMatrix",
+        "letterValue_mul"
+      ],
+      "loaded": true,
+      "n_init_goals": 1,
+      "init_target": "Desingularization.FunctorialResolution.OrbitSeparation.wordValue (h * M) α =\n  ∑ β,\n    Desingularization.FunctorialResolution.OrbitSeparati",
+      "steps_ok": 3,
+      "replayed": true,
+      "certified": true,
+      "cert": {
+        "passed": true,
+        "reason": "ok",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "source_sha256": "eaf12bdecaebd786",
+        "elapsed_s": 28.943
+      },
+      "error": null
+    }
+  ]
+}

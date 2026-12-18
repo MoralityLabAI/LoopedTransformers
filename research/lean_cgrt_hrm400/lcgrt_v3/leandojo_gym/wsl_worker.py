@@ -89,11 +89,14 @@ def _serialize_goals(state: Any) -> list[dict[str, Any]]:
 
 
 def _parse_print_axioms(stdout: str, theorem_name: str) -> tuple[bool, list[str]]:
-    """Parse Lean `#print axioms <theorem_name>` output strictly."""
-    no_ax_pat = re.compile(rf"'{re.escape(theorem_name)}'\s+does not depend on any axioms")
+    """Parse Lean `#print axioms <theorem_name>` output strictly (handles open namespaces)."""
+    clean_name = theorem_name.removeprefix("_root_.")
+    short_name = clean_name.split(".")[-1]
+    name_pat = rf"'(?:{re.escape(clean_name)}|(?:[^'\s]+\.)?{re.escape(short_name)})'"
+    no_ax_pat = re.compile(rf"{name_pat}\s+does not depend on any axioms")
     if no_ax_pat.search(stdout):
         return True, []
-    dep_pat = re.compile(rf"'{re.escape(theorem_name)}'\s+depends on axioms:\s*\[([^\]]*)\]")
+    dep_pat = re.compile(rf"{name_pat}\s+depends on axioms:\s*\[([^\]]*)\]")
     m = dep_pat.search(stdout)
     if not m:
         return False, []
@@ -108,6 +111,7 @@ class PantographWorker:
         project_path: str | None = None,
         timeout: int = 60,
         options: dict[str, Any] | None = None,
+        core_options: list[str] | None = None,
     ) -> None:
         from pantograph import Server
         from pantograph.expr import Site, TacticExpr, TacticHave, TacticLet
@@ -123,9 +127,12 @@ class PantographWorker:
         self._get_version = get_version
 
         self.imports = imports or ["Init"]
-        self.project_path = project_path
+        self.project_path = (
+            os.path.expandvars(os.path.expanduser(project_path)) if project_path else None
+        )
         self.timeout = int(timeout)
         self.options = dict(options or {})
+        self.core_options = list(core_options or [])
         self.server: Any = None
         self.states: dict[str, Any] = {}
         self._counter = 0
@@ -145,6 +152,8 @@ class PantographWorker:
             kwargs["project_path"] = self.project_path
         if self.options:
             kwargs["options"] = self.options
+        if self.core_options:
+            kwargs["core_options"] = self.core_options
         self.server = self._Server(**kwargs)
         self.states.clear()
 
@@ -235,9 +244,12 @@ class PantographWorker:
                 return {"ok": False, "error": str(e)}
 
         if op == "load_sorry":
-            code = req.get("code", "")
+            code = str(req.get("code", ""))
+            # Pantograph Server already loads header imports; strip leading `import ...` lines
+            body_lines = [ln for ln in code.splitlines() if not re.match(r"^\s*import\s+", ln)]
+            code_body = "\n".join(body_lines)
             try:
-                units = self.server.load_sorry(code)
+                units = self.server.load_sorry(code_body)
                 out_units = []
                 for u in units:
                     gs = getattr(u, "goal_state", None)
@@ -341,37 +353,54 @@ class PantographWorker:
         return {"ok": False, "error": f"unknown op: {op!r}"}
 
     def _certify_standalone(self, req: dict[str, Any]) -> dict[str, Any]:
-        """Standalone `lean` kernel check + `#print axioms` verification."""
+        """Standalone `lean` kernel check + `#print axioms` verification.
+
+        Supports two modes:
+          1. Standalone theorem (`statement` + `tactics` + `imports`), OR
+          2. File-context theorem (`prefix_code` ending right at `:= by`, plus `tactics`
+             and `theorem_name` matching the declared theorem in `prefix_code`).
+        """
+        prefix_code = str(req.get("prefix_code") or "")
         statement = str(req.get("statement", "")).strip()
         tactics = [str(t) for t in (req.get("tactics") or [])]
         imports = [str(x) for x in (req.get("imports") or self.imports)]
-        thm_name = re.sub(r"[^A-Za-z0-9_]", "_", str(req.get("theorem_name") or "lcgrt_cert_thm"))
+        thm_name = str(req.get("theorem_name") or "lcgrt_cert_thm").strip()
+        if not prefix_code:
+            thm_name = re.sub(r"[^A-Za-z0-9_]", "_", thm_name)
         allowed = set(req.get("allowed_axioms") or DEFAULT_ALLOWED_AXIOMS)
-        timeout_s = float(req.get("timeout_s", 60.0))
+        timeout_s = float(req.get("timeout_s", 120.0))
 
-        if not statement:
+        if not prefix_code and not statement:
             return {"ok": True, "passed": False, "reason": "empty statement", "axioms": []}
         if not tactics:
             return {"ok": True, "passed": False, "reason": "empty tactics", "axioms": []}
-        # Anti-cheat check on statement and every tactic line
-        bad_stmt = check_forbidden_tactic(statement)
-        if bad_stmt is not None:
-            return {"ok": True, "passed": False, "reason": f"statement {bad_stmt}", "axioms": []}
+        # Anti-cheat check on every tactic line (and statement in standalone mode)
+        if not prefix_code:
+            bad_stmt = check_forbidden_tactic(statement)
+            if bad_stmt is not None:
+                return {"ok": True, "passed": False, "reason": f"statement {bad_stmt}", "axioms": []}
         for idx, t in enumerate(tactics):
             bad = check_forbidden_tactic(t)
             if bad is not None:
                 return {"ok": True, "passed": False, "reason": f"tactic[{idx}] {bad}", "axioms": []}
 
-        lines = []
-        for imp in imports:
-            if imp and imp != "Init":
-                lines.append(f"import {imp}")
-        lines.append(f"theorem {thm_name} : {statement} := by")
-        for t in tactics:
-            for subline in t.splitlines():
-                lines.append(f"  {subline}")
-        lines.append(f"#print axioms {thm_name}")
-        source = "\n".join(lines) + "\n"
+        if prefix_code:
+            # Verify prefix itself contains no sorry/admit/axiom shortcuts
+            if re.search(r"(?:^|[^A-Za-z0-9_])(sorry|admit|axiom)(?:$|[^A-Za-z0-9_])", prefix_code):
+                return {"ok": True, "passed": False, "reason": "forbidden shortcut in prefix_code", "axioms": []}
+            tactic_block = "\n".join(f"  {subline}" for t in tactics for subline in t.splitlines())
+            source = prefix_code.rstrip() + "\n" + tactic_block + f"\n\n#print axioms {thm_name}\n"
+        else:
+            lines = []
+            for imp in imports:
+                if imp and imp != "Init":
+                    lines.append(f"import {imp}")
+            lines.append(f"theorem {thm_name} : {statement} := by")
+            for t in tactics:
+                for subline in t.splitlines():
+                    lines.append(f"  {subline}")
+            lines.append(f"#print axioms {thm_name}")
+            source = "\n".join(lines) + "\n"
         src_sha = hashlib.sha256(source.encode("utf-8")).hexdigest()
 
         t0 = time.perf_counter()
@@ -470,6 +499,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--imports", nargs="*", default=["Init"])
     ap.add_argument("--project-path", default=None)
+    ap.add_argument("--core-options", nargs="*", default=[])
     ap.add_argument("--timeout", type=int, default=60)
     args = ap.parse_args()
 
@@ -478,6 +508,7 @@ def main() -> None:
         imports=args.imports,
         project_path=args.project_path,
         timeout=args.timeout,
+        core_options=args.core_options,
     )
     for raw_line in sys.stdin:
         line = raw_line.strip()

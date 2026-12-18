@@ -132,6 +132,7 @@ class PantographConfig:
     )
     imports: Tuple[str, ...] = ("Init",)
     project_path: Optional[str] = None
+    core_options: Tuple[str, ...] = ()
     timeout_s: int = 60
     allowed_axioms: Tuple[str, ...] = DEFAULT_ALLOWED_AXIOMS
     force_native: bool = False
@@ -330,15 +331,17 @@ class LeanDojoPantographGym:
 
         use_wsl = (platform.system() == "Windows") and (not self.config.force_native)
         imports_args = list(self.config.imports) if self.config.imports else ["Init"]
+        core_opt_args = list(self.config.core_options) if self.config.core_options else []
 
         if use_wsl:
             wsl_worker_path = _win_to_wsl_path(worker_script)
             imp_str = " ".join(imports_args)
             proj_part = f' --project-path "{self.config.project_path}"' if self.config.project_path else ""
+            copt_part = (" --core-options " + " ".join(core_opt_args)) if core_opt_args else ""
             bash_cmd = (
                 'export PATH="$HOME/.elan/bin:$HOME/.local/bin:/usr/local/bin:$PATH"; '
                 f'exec {self.config.wsl_python} -u "{wsl_worker_path}" '
-                f"--imports {imp_str} --timeout {int(self.config.timeout_s)}{proj_part}"
+                f"--imports {imp_str} --timeout {int(self.config.timeout_s)}{proj_part}{copt_part}"
             )
             cmd = ["wsl.exe", "-d", self.config.wsl_distro, "--", "bash", "-c", bash_cmd]
         else:
@@ -348,6 +351,8 @@ class LeanDojoPantographGym:
             cmd = [py_exe, "-u", str(worker_script), "--imports", *imports_args, "--timeout", str(int(self.config.timeout_s))]
             if self.config.project_path:
                 cmd.extend(["--project-path", self.config.project_path])
+            if core_opt_args:
+                cmd.extend(["--core-options", *core_opt_args])
 
         self._proc = subprocess.Popen(
             cmd,
@@ -553,13 +558,14 @@ class LeanDojoPantographGym:
         statement: str,
         tactics: Sequence[str],
         *,
+        prefix_code: str = "",
         imports: Optional[Sequence[str]] = None,
         theorem_name: str = "lcgrt_cert_thm",
         allowed_axioms: Optional[Sequence[str]] = None,
-        timeout_s: float = 60.0,
+        timeout_s: float = 120.0,
     ) -> CertResult:
         """Standalone `lean` compilation + strict `#print axioms` verification."""
-        if AntiCheatFilter.violation(statement) is not None:
+        if not prefix_code and AntiCheatFilter.violation(statement) is not None:
             return CertResult(passed=False, reason=f"statement {AntiCheatFilter.violation(statement)}", axioms=())
         for idx, t in enumerate(tactics):
             v = AntiCheatFilter.violation(t)
@@ -569,6 +575,7 @@ class LeanDojoPantographGym:
         resp = self._rpc({
             "op": "certify",
             "statement": statement,
+            "prefix_code": prefix_code,
             "tactics": list(tactics),
             "imports": list(imports or self._active_imports),
             "theorem_name": theorem_name,
