@@ -1,0 +1,64 @@
+name: LBF-20N boundary-factor inference
+on:
+  pull_request:
+    paths:
+      - "research/lite_braille_fresco/lbf20n_boundary.py"
+      - "research/lite_braille_fresco/lbf20n_oracle.py"
+      - "research/lite_braille_fresco/lean/LBF20Boundary.lean"
+      - "research/lite_braille_fresco/tests/test_lbf20n_boundary.py"
+      - "research/lite_braille_fresco/LBF_20N_REGISTRATION.md"
+      - "research/lite_braille_fresco/LBF_20N_RESULTS.md"
+      - "research/lite_braille_fresco/results/lbf20n/**"
+      - ".github/workflows/lbf20n-boundary.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONHASHSEED: "0"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: research/lean_cgrt_hrm400/lean
+          auto-config: false
+          build: false
+          test: false
+          use-mathlib-cache: false
+      - name: Verify boundary-factor Lean 4.19.0 formalization (13 axiom-free declarations)
+        run: |
+          mkdir -p "$RUNNER_TEMP/lbf20n-theory"
+          lean_bin="$HOME/.elan/toolchains/leanprover--lean4---v4.19.0/bin/lean"
+          "$lean_bin" --threads=1 research/lite_braille_fresco/lean/LBF20Boundary.lean > "$RUNNER_TEMP/lbf20n-theory/theory.log" 2>&1 || { cat "$RUNNER_TEMP/lbf20n-theory/theory.log"; exit 1; }
+          cat "$RUNNER_TEMP/lbf20n-theory/theory.log"
+          test "$(grep -c 'does not depend on any axioms' "$RUNNER_TEMP/lbf20n-theory/theory.log")" -eq 13
+      - name: Run LBF-20N unit tests and bounded smoke audit
+        run: |
+          python -u -m unittest discover -s research/lite_braille_fresco/tests -p "test_lbf20n_boundary.py" -v
+          python -u research/lite_braille_fresco/lbf20n_boundary.py --mode smoke --out "$RUNNER_TEMP/lbf20n-smoke" --mem-cap-gib 6.0 --wall-cap-sec 5.0
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          s = json.loads((Path(os.environ["RUNNER_TEMP"]) / "lbf20n-smoke/summary.json").read_text())
+          assert s["audit"]["systems"] == 72 and s["audit"]["mismatches"] == 0
+          assert s["audit"]["support_checks"] >= 5328
+          assert s["audit"]["cross_component_checks"] == 2 and s["audit"]["non_rectangular_checks"] == 1
+          assert s["audit"]["cap_checks"] == 4
+          assert s["new_training_fits"] == 0
+          assert s["counts"]["oracle_capped_roots"] == 0
+          print("CI SMOKE ASSERTIONS PASSED:", s["counts"])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lbf20n-boundary-ci-receipts
+          path: |
+            ${{ runner.temp }}/lbf20n-smoke/
+            ${{ runner.temp }}/lbf20n-theory/
+          if-no-files-found: warn
