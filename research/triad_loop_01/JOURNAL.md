@@ -1,0 +1,42 @@
+# TRIAD-LOOP-01 Execution Journal
+
+## 2026-12-17 — Stage 0: Preflight & `HuginnNPURunner` KV-Mode Fix
+- Created clean git worktrees on dedicated branch `research/triad-loop-01-20261217` across `Dexy-s-NPU-Runners` (`8244a514`), `LoopedTransformers` (`c8527b6c`), `BPD` (`16e41bad`), and `DataGoblin` (`156066e3`).
+- Verified `commit_kv: bool = True` causal read semantics in `npu_deli/huginn_runner.py`, added `compress_anchor_4` / `compress_anchor_8` / `compress_anchor_<K>` aliases, and added `tests/test_huginn_kv_modes.py`.
+- Live AMD XDNA2 NPU KV regression (`11/11` pytest pass): `last_loop` max `decode_step1_kl_vs_per_loop = 0.00200 < 0.10`; `compress_anchor_4` max KL `0.00180 < 0.03` with `3/3` exact 8-token sequence match.
+
+## 2026-12-17 — Track 1A: 4-Model LSA Catalog & Basil Base-vs-TSD Weight Diff (`0 MiB` GPU VRAM)
+- Generated `lsa_four_model_catalog.json` (`digest=a45ab28012e8f8f3`): all 4 models (`Huginn-0125`, `Basil-1B`, `Basil-1B-TSD`, `Aleph-A-1B`) achieve `complete=True` with `32/32` `ProvenanceStatus.VERIFIED` cells and `0`-parameter accounting residual (`3,564,976,800`; `1,000,251,648`; `999,352,320`).
+- Generated `basil_tsd_weight_diff.json` (`sha256=e863577d72b7a379`): Temporal Self-Distillation concentrated linear weight changes in `embed` (`0.0218`), `backbone.loop_write.proj` (`0.0171`, #1 Q4 linear change), and monotonically across the 7-layer coda `D_0..D_6` (`0.01273 → 0.01299`, #2–#10 Q4 linear changes), while top-10 exact FP32 changes are `10/10` `adaLN_modulation.weight` and `DiagonalWrite` contraction scalars (`gate`, `log_rate`) remained invariant (`0.000207`).
+
+## 2026-12-17 — Track 1B: `BPD-CODA-01` Dissection of Basil's 7-Layer Coda (`0 MiB` GPU VRAM)
+- Generated `bpd_coda_01_results.json` (`sha256=8575e6af4b22d081`, mirrored to `BPD`).
+- Verified `DeliHookBus` live NPU parity (`logit_cos = 0.999644` / `0.999703`, `38/38` sites).
+- **Key Discovery (Dual-Channel `D_7` Split):** `D_0..D_5` monotonically rotate energy out of `ker(P_head)` (`0.656 → 0.150` in `basil-1b`; `0.631 → 0.156` in `basil-1b-tsd`) into `im(P_head)` (`0.344 → 0.850`), and then **`D_6` simultaneously sharpens terminal readout margin (`-0.01 → +0.36`) and re-injects `+21.1%` (`basil-1b`) / `+23.5%` (`basil-1b-tsd`) energy back into `ker(P_head)` (`0.361` / `0.391`)** right before emitting outer-clock loophole `m_{t+1}`.
+- **Counterfactual Transplants (`N=32`, `lsa.observability.matched_sham` controls):** `SAME_ROOT_SHAM_D2` yields `P0_KL=0.009`, `P0_dLift=+0.01`. `CODA_MID_SWAP_D4` transfers terminal readout (`P0_dLift=+0.44`) with minimal Pass-1 loophole transport (`P1_dLift=+0.07`), whereas `LOOPHOLE_STATE_SWAP` (`D_6` `m_1` only) delivers `P1_dLift=+0.43`. Under TSD, `ZERO_LOOPHOLE` `P1_KL` more than doubles (`0.264 → 0.581`), proving higher outer-clock loophole dependence.
+- **Saw-Style Coda Compactification (`train_24 / holdout_8`):** Confirms `CATLOOP-13` double dissociation (`ker(P_head)` outperforms `im(P_head)` on Gate (ii) live Pass-1 loophole `P1_KL=0.313 vs 0.464` at `k=2`, while `im(P_head)` outperforms `ker(P_head)` on Gate (i) single-pass readout `KL=1.145 vs 1.336`). Base `Basil-1B` requires `k >= 1..2` for beneficial loophole compactification (`k=0 vsZero=-0.130 → k=1 +0.202 → k=5 +0.402`), whereas TSD makes even `k=0` positive (`+0.172`).
+
+## 2026-12-17 — Track 1C: `BASIL-02` Nested Grid & `LSA-02B` Core Commutators (`0 MiB` GPU VRAM)
+- Generated `basil_nested_grid.json` (`sha256=155f283fb407ba6b`) and `commutators_comparison.json` (`sha256=9bcf47984696337b`).
+- `BASIL-02` iso-visit frontier (`basil-1b`, `N=16`): `R2/T12 (228 visits)` and `R4/T8 (232 visits)` tie at `62.5%`, outperforming `R1/T16 (43.8%)` and revealing an odd-`R` dip at `R3/T10 (31.2%)`. Preserved negative failure mode: `basil-1b-tsd` under `ancestral` sampling degrades to `12.5–31.2%` (`13–16/16` incomplete blocks) due to TSD's specialization for confidence-ordered speculative decoding.
+- `LSA-02B` core commutators: single-step `||[C_i, C_{i+1}]||/||h||` grows monotonically across `C_0..C_4` (`1.75 → 5.03 → 8.77 → 22.51` base; `1.76 → 5.31 → 9.12 → 23.42` TSD), and 4-loop swap KL in TSD peaks at outer boundaries (`swap_C0_C1=0.843`, `swap_C3_C4=0.707`) with an interior minimum (`swap_C1_C2=0.412`), independently mirroring Huginn-0125's asymmetric core sandwich.
+
+## 2026-12-17 — Track 2: `HUG-TSD-BPD-01` (NPU Bootstrap + `vramorama` RTX 5080 BF16)
+- **Track 2A (XDNA2 NPU, `0 MiB` GPU VRAM):** `conflict_atlas.json` (`sha256=259ae9d1e8bb71f0`) confirms `100.0%` (`64/64`) negative `loop_cos(early 0..7 vs late 8..31)` across all four Huginn core blocks (`-0.200` to `-0.205`). `Nemotron-3.5-Embed-1B-NPU` achieved `1.000` 4-family separability (`4.78s`); `Theta-200M-NPU` extracted exact-anchored `V_theta` priors across 9 target matrices (`exact_anchor_passed=True`, `zero_delta_max_abs=0.0`).
+- **Track 2B (RTX 5080 BF16 via `vramorama`, `peak_vram=9,216.5 MiB`):**
+  - `DEPTH_TSD_TIED_LORA`: lifted `r=8` holdout accuracy from `8.3% → 33.3% / 41.7%` (mean `37.5%`, exceeding frozen `r=32`'s `33.3%` at `3.7×` depth reduction) without degrading 3-hop `varchain`.
+  - `WS_CARRY_BPD_LORA`: seed 42 unlocked `49×` stronger `continuous_compute` KL at `r=8` (`0.00333 → 0.16453`) and live donor transport at `r=32` (`0.2337`) with `LOOPSCOPE-03` `r=32` stability (`all_finite=True`, `norm_ratio=0.9995`) and `DG-DR-01` `D_directional=0.0%`; seed 43 demonstrated anisotropic off-manifold failure (`cc_kl=0.00019` despite `σ_1=3.55`), preserved as a key negative diagnostic.
+  - `VISIT_DECOUPLED_BPD_LORA` vs param-matched `TIED_RANDOM_LORA_CTRL` (`2,414,080` params): learned `99.6%` orthogonal early/late subspaces (`loop_cos=0.0040–0.0046`), exhibited `35×` asymmetric `HUG-CAL-02` causal ablation specialization (`ablate_late_KL=1.13–1.20` vs `ablate_early_KL=0.030–0.037`), and improved mean holdout accuracy (`33.3% ± 0.0%` vs `29.2% ± 12.5%`).
+
+## 2026-12-18 — Track 3: `TRIAD-BENCH-01` Complete (`10B / 89B / 800B` Frontier, Disagreement Pack & NPU Dyad)
+- **Aleph-A-1B (`shard_90`, `9.90B` tok, `1.09e20` FLOPs, BF16 via `vramorama`):** Verified exact `dev_panel_gold` 4-lane NLL `2.10931` (`266,264` tok: `research_taste_gold=3.0975`, `open_swe_resolved=1.4626`, `openthoughts3_gold=1.5940`, `teichai_frontier_gold=2.2871`); `boolean_repair` `62.5%`, `GPQA-Diamond` `25.0%`, `MMLU-Pro-STEM` `12.5%`, `OpenBookQA Δ=+4.2%` (short-prompted); `0.0%` on `MATH-500`/`MBPP`/`HumanEval` (pure pretraining formatting/truncation ceiling).
+- **Basil-1B & Basil-1B-TSD (`89.0B` tok, `2.05e21` FLOPs, XDNA2 NPU `0 MiB` GPU VRAM):**
+  - `basil_1b_gated_of_R4_nothink` leads overall (`37.5%`: `GSM8K 58.3%`, `MATH-500 20.8%`, `MBPP 45.8%`, `HumanEval 25.0%`, `ARC-C 37.5%`, `OBQA-O 75.0%` `Δ=+33.3%`, `bool 66.7%`, `0` repetition loops).
+  - `basil_1b_tsd_gated_of_R1_nothink` reaches `34.1%` at `3.7 tok/s` (`1.7 GF/tok`), scoring `58.3% MBPP` / `41.7% HumanEval` — outperforming `Basil-1B-TSD R=4` (`31.4%`, `1.6 tok/s`, elevated repetition loops).
+  - `basil_1b_tsd_gated_of_R4_think` reaches `66.7% GSM8K`, `25.0% MATH-500`, `66.7% varchain`, but `0.0%` on `MBPP`/`HumanEval`/`MMLU-Pro`/`GPQA-D` due to `<think>` exhausting bounded generation budgets.
+- **Huginn-0125-NPU (`800.0B` tok, `1.40e23` FLOPs, `compress_anchor_4`, XDNA2 NPU `0 MiB` GPU VRAM):** Leads hard STEM MCQ & closed-book factual recall (`r=32`: `MMLU-Pro-STEM 16.7%`, `GPQA-Diamond 25.0%`, `OBQA-Closed 45.8%`, overall `24.6%`), while trailing `Basil-1B` on open-book adaptation (`ΔOBQA +8.3%` vs `+33.3%`) and structured generative reasoning.
+- **Track 3B Deliverables (`DataGoblin/research/triad_loop_01/`):**
+  - `triad_public_benchmarks.json`, `compute_frontier.csv`, `triad_pareto_frontier.png`/`.svg`, `PUBLIC_TRIAD_TABLE.md`.
+  - `ar_vs_diff_disagreement_pack.jsonl` (`77` short, non-looping, exact-verifier-filtered AR vs Diffusion disagreement traces, `sha256=f2f07862436a689b`).
+  - `dyad_router_eval.json` (`sha256=60649b00e176de47`): strict 50/50 cal/holdout Zero-VRAM NPU `tau_lock` router beats every standalone model on the `Huginn-r8 × Basil-1B-TSD × Aleph-A-1B` triad (`28.8%` vs `26.5% / 17.4% / 12.9%` at `6.24 GF/tok`, oracle `40.9%`), and achieves `34.1%` (`pure_tau_lock=34.8%` at `3.28 GF/tok`) on `Huginn-r8 × Basil-1B × Aleph-A-1B` (oracle `44.7%`).
+- **Final Verification & Publish:** Wrote `REPORT.md`, generated SHA-256 manifests, passed 100% of regression test suites, verified 0 local path/credential hits across all 4 repos, and pushed `research/triad-loop-01-20261217`.

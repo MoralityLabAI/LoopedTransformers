@@ -1,0 +1,496 @@
+{
+  "schema": "triad_loop_01.lsa_four_model_catalog.v1",
+  "models": {
+    "huginn_0125": {
+      "name": "Huginn-0125 (tomg-group-umd/huginn-0125)",
+      "complete": true,
+      "cells": {
+        "S": {
+          "value": "{e, s, h, kv}",
+          "status": "VERIFIED",
+          "source": "https://huggingface.co/tomg-group-umd/huginn-0125/tree/bb6621b65e90b6a4b9b29ef88dc83866d450470c",
+          "locator": "raven_modeling_minimal.py:148-159,666-700,736-779",
+          "sha256": "10dfdb4a7eba2e631a62ca611fbd175cbea76f54f4315ca23b02818e6388ec2b",
+          "note": "e=prelude anchor, s=recurrent latent, h=coda stream, kv=indexed cache bank KV_{stage,r,i}"
+        },
+        "Phi": {
+          "value": "2 prelude + 4 tied core + 2 coda SandwichBlocks (J=2 each, 4 RMSNorms/block), 1 linear concat adapter (2E->E), 1 shared ln_f (used twice), tied wte/lm_head",
+          "status": "VERIFIED",
+          "source": "https://huggingface.co/tomg-group-umd/huginn-0125/tree/bb6621b65e90b6a4b9b29ef88dc83866d450470c",
+          "locator": "raven_modeling_minimal.py:512-576; raven_config_minimal.py:14-41",
+          "sha256": "10dfdb4a7eba2e631a62ca611fbd175cbea76f54f4315ca23b02818e6388ec2b",
+          "note": ""
+        },
+        "w": {
+          "value": "P0.P1.(A.R0.R1.R2.R3)^r.N_mid.C0.C1.N_out (r ~ Poisson-LogNormal(mean=32) in train; elastic r in eval)",
+          "status": "VERIFIED",
+          "source": "https://huggingface.co/tomg-group-umd/huginn-0125/tree/bb6621b65e90b6a4b9b29ef88dc83866d450470c",
+          "locator": "raven_modeling_minimal.py:677-700,749-780,782-800",
+          "sha256": "10dfdb4a7eba2e631a62ca611fbd175cbea76f54f4315ca23b02818e6388ec2b",
+          "note": ""
+        },
+        "input": {
+          "value": "e = P1(P0(sqrt(E)*wte(x))); s_0 ~ trunc_normal(0, sqrt(2/(5E)))*sqrt(E) (or carried s_{t-1} under continuous_compute); e concatenated into adapter([s, e]) at every recurrent visit",
+          "status": "VERIFIED",
+          "source": "https://huggingface.co/tomg-group-umd/huginn-0125/tree/bb6621b65e90b6a4b9b29ef88dc83866d450470c",
+          "locator": "raven_modeling_minimal.py:665-680,736,774,802-811",
+          "sha256": "10dfdb4a7eba2e631a62ca611fbd175cbea76f54f4315ca23b02818e6388ec2b",
+          "note": ""
+        },
+        "g": {
+          "value": "non-contiguous: {P0, P1} live via non-detached e fanout + last k=min(8, r) core cycles (A,R0..R3) + N_mid,C0,C1,N_out; first n=max(r-8, 0) core cycles under torch.no_grad() (s-edges cut, e-edges live)",
+          "status": "VERIFIED",
+          "source": "https://huggingface.co/tomg-group-umd/huginn-0125/tree/bb6621b65e90b6a4b9b29ef88dc83866d450470c",
+          "locator": "raven_modeling_minimal.py:677-680,744-760,774,784-800; raven_config_minimal.py:36",
+          "sha256": "10dfdb4a7eba2e631a62ca611fbd175cbea76f54f4315ca23b02818e6388ec2b",
+          "note": ""
+        },
+        "sigma": {
+          "value": "final N_out(C1(C0(N_mid(s_r)))) -> lm_head token CE (no intermediate deep supervision)",
+          "status": "VERIFIED",
+          "source": "https://huggingface.co/tomg-group-umd/huginn-0125/tree/bb6621b65e90b6a4b9b29ef88dc83866d450470c",
+          "locator": "raven_modeling_minimal.py:695-710",
+          "sha256": "10dfdb4a7eba2e631a62ca611fbd175cbea76f54f4315ca23b02818e6388ec2b",
+          "note": ""
+        },
+        "pi": {
+          "value": "default: kv carried across tokens per (stage,r,i) slot, s re-sampled from noise; continuous_compute=True: s carried and detached (latent_states = x.clone().detach()) across tokens",
+          "status": "VERIFIED",
+          "source": "https://huggingface.co/tomg-group-umd/huginn-0125/tree/bb6621b65e90b6a4b9b29ef88dc83866d450470c",
+          "locator": "raven_modeling_minimal.py:148-274,692,1179-1204",
+          "sha256": "10dfdb4a7eba2e631a62ca611fbd175cbea76f54f4315ca23b02818e6388ec2b",
+          "note": ""
+        },
+        "rho": {
+          "value": "SandwichBlock: norm_2(attn(norm_1(x)) + x), norm_4(mlp(norm_3(x)) + x) (unit alpha=1, beta=1 with Post-RMSNorm ellipsoid projection; Takase out_proj init std/sqrt(2*132))",
+          "status": "VERIFIED",
+          "source": "https://huggingface.co/tomg-group-umd/huginn-0125/tree/bb6621b65e90b6a4b9b29ef88dc83866d450470c",
+          "locator": "raven_modeling_minimal.py:26-34,94-112,512-537; raven_config_minimal.py:24-30,83-91",
+          "sha256": "98d6bf35eeef7314adbc471e82e44131c511b0de9eb76ef101720ea05d2de363",
+          "note": ""
+        }
+      }
+    },
+    "basil_1b": {
+      "name": "Basil-1B (Rhine-AI/basil-1b)",
+      "complete": true,
+      "cells": {
+        "S": {
+          "value": "{x_t, e_pre, h_r, m_t, kv_x0, sigma_t}",
+          "status": "VERIFIED",
+          "source": "https://huggingface.co/Rhine-AI/basil-1b",
+          "locator": "basil_runner.py:420-512,748-866",
+          "sha256": "ceea81b68747d2d0e4d07381e1fc040246c42c1cbc4d5621d127ded64c99d06a",
+          "note": "x_t=noisy block tokens (B=32), e_pre=P1(P0(emb+LoopholeNorm(m_t))), h_r=core state, m_t=outer-clock loophole latent from D6, kv_x0=29-step committed clean-block X0KVCache"
+        },
+        "Phi": {
+          "value": "2 prelude (P0..P1) + 5 tied core (C0..C4) + 7 coda (D0..D6) adaLN DDiT blocks (14 physical), DiagonalWrite (alpha_lw, delta*W_lw), LoopholeNorm, sigma_map MLP, untied vocab_embed & output head",
+          "status": "VERIFIED",
+          "source": "https://huggingface.co/Rhine-AI/basil-1b",
+          "locator": "basil_runner.py:448-504; config.json:1-42",
+          "sha256": "5092b9e905c428d40bd3decf76ee5f214ee2fab266b2e9613ec82405ad40dacc",
+          "note": ""
+        },
+        "w": {
+          "value": "prod_{t=1}^T [LoopholeNorm(m_{t-1}).P0.P1.(DiagonalWrite.C0.C1.C2.C3.C4)^r.D0.D1.D2.D3.D4.D5.D6.FinalAdaLN] (r in {1..4} train, r=4 default eval)",
+          "status": "VERIFIED",
+          "source": "https://huggingface.co/Rhine-AI/basil-1b",
+          "locator": "basil_runner.py:553-565,774-866",
+          "sha256": "ceea81b68747d2d0e4d07381e1fc040246c42c1cbc4d5621d127ded64c99d06a",
+          "note": ""
+        },
+        "input": {
+          "value": "h_in = emb(x_t) + LoopholeNorm(m_{t-1}); e_pre = P1(P0(h_in)); h_0 ~ N(0, I/D); at each core visit r: h <- exp(-softplus(gate)*exp(log_rate)) * h + softplus(gate) * W_lw(e_pre)",
+          "status": "VERIFIED",
+          "source": "https://huggingface.co/Rhine-AI/basil-1b",
+          "locator": "basil_runner.py:464-470,774-788,811-828",
+          "sha256": "ceea81b68747d2d0e4d07381e1fc040246c42c1cbc4d5621d127ded64c99d06a",
+          "note": ""
+        },
+        "g": {
+          "value": "Full BPTT across all 2 + 5*r + 7 executed blocks within diffusion pass t; outer-clock loophole m_{t-1} and committed X0KVCache detached across outer diffusion steps t-1 -> t",
+          "status": "VERIFIED",
+          "source": "https://huggingface.co/Rhine-AI/basil-1b",
+          "locator": "basil_runner.py:775-788,854,877-920",
+          "sha256": "ceea81b68747d2d0e4d07381e1fc040246c42c1cbc4d5621d127ded64c99d06a",
+          "note": "89B-token DUO uniform block-diffusion pretrain + short verified SFT."
+        },
+        "sigma": {
+          "value": "Terminal FinalAdaLN(D6) -> untied lm_head uniform-state DUO block-diffusion CE (plus TSD distillation loss in Basil-1B-TSD)",
+          "status": "VERIFIED",
+          "source": "https://huggingface.co/Rhine-AI/basil-1b",
+          "locator": "basil_runner.py:854-866",
+          "sha256": "ceea81b68747d2d0e4d07381e1fc040246c42c1cbc4d5621d127ded64c99d06a",
+          "note": ""
+        },
+        "pi": {
+          "value": "Outer-clock carry: committed clean blocks stored per schedule step (0..28) in X0KVCache; pre-final-norm coda exit latent_out (after D6) carried as loophole m_{t+1} into step t+1 embed via LoopholeNorm",
+          "status": "VERIFIED",
+          "source": "https://huggingface.co/Rhine-AI/basil-1b",
+          "locator": "basil_runner.py:271-304,775-788,854-866",
+          "sha256": "ceea81b68747d2d0e4d07381e1fc040246c42c1cbc4d5621d127ded64c99d06a",
+          "note": ""
+        },
+        "rho": {
+          "value": "Pre-LayerNorm (nobias) + adaLN-Zero gated residual: x + gate_msa * attn(LN(x)*(1+s_a)+b_a), x + gate_mlp * gelu_tanh_mlp(LN(x)*(1+s_m)+b_m); DiagonalWrite linear contraction alpha_lw in (0, 0.497]",
+          "status": "VERIFIED",
+          "source": "https://huggingface.co/Rhine-AI/basil-1b",
+          "locator": "basil_runner.py:620-745",
+          "sha256": "ceea81b68747d2d0e4d07381e1fc040246c42c1cbc4d5621d127ded64c99d06a",
+          "note": ""
+        }
+      }
+    },
+    "basil_1b_tsd": {
+      "name": "Basil-1B-TSD (Rhine-AI/basil-1b-tsd)",
+      "complete": true,
+      "cells": {
+        "S": {
+          "value": "{x_t, e_pre, h_r, m_t, kv_x0, sigma_t}",
+          "status": "VERIFIED",
+          "source": "https://huggingface.co/Rhine-AI/basil-1b-tsd",
+          "locator": "basil_runner.py:420-512,748-866",
+          "sha256": "ceea81b68747d2d0e4d07381e1fc040246c42c1cbc4d5621d127ded64c99d06a",
+          "note": "x_t=noisy block tokens (B=32), e_pre=P1(P0(emb+LoopholeNorm(m_t))), h_r=core state, m_t=outer-clock loophole latent from D6, kv_x0=29-step committed clean-block X0KVCache"
+        },
+        "Phi": {
+          "value": "2 prelude (P0..P1) + 5 tied core (C0..C4) + 7 coda (D0..D6) adaLN DDiT blocks (14 physical), DiagonalWrite (alpha_lw, delta*W_lw), LoopholeNorm, sigma_map MLP, untied vocab_embed & output head",
+          "status": "VERIFIED",
+          "source": "https://huggingface.co/Rhine-AI/basil-1b-tsd",
+          "locator": "basil_runner.py:448-504; config.json:1-42",
+          "sha256": "97bd3543aab3394e7436744ad2937c56ccbd9aa8659cd494b61c8523eb47f39c",
+          "note": ""
+        },
+        "w": {
+          "value": "prod_{t=1}^T [LoopholeNorm(m_{t-1}).P0.P1.(DiagonalWrite.C0.C1.C2.C3.C4)^r.D0.D1.D2.D3.D4.D5.D6.FinalAdaLN] (r in {1..4} train, r=4 default eval)",
+          "status": "VERIFIED",
+          "source": "https://huggingface.co/Rhine-AI/basil-1b-tsd",
+          "locator": "basil_runner.py:553-565,774-866",
+          "sha256": "ceea81b68747d2d0e4d07381e1fc040246c42c1cbc4d5621d127ded64c99d06a",
+          "note": ""
+        },
+        "input": {
+          "value": "h_in = emb(x_t) + LoopholeNorm(m_{t-1}); e_pre = P1(P0(h_in)); h_0 ~ N(0, I/D); at each core visit r: h <- exp(-softplus(gate)*exp(log_rate)) * h + softplus(gate) * W_lw(e_pre)",
+          "status": "VERIFIED",
+          "source": "https://huggingface.co/Rhine-AI/basil-1b-tsd",
+          "locator": "basil_runner.py:464-470,774-788,811-828",
+          "sha256": "ceea81b68747d2d0e4d07381e1fc040246c42c1cbc4d5621d127ded64c99d06a",
+          "note": ""
+        },
+        "g": {
+          "value": "Full BPTT across all 2 + 5*r + 7 executed blocks within diffusion pass t; outer-clock loophole m_{t-1} and committed X0KVCache detached across outer diffusion steps t-1 -> t",
+          "status": "VERIFIED",
+          "source": "https://huggingface.co/Rhine-AI/basil-1b-tsd",
+          "locator": "basil_runner.py:775-788,854,877-920",
+          "sha256": "ceea81b68747d2d0e4d07381e1fc040246c42c1cbc4d5621d127ded64c99d06a",
+          "note": "Temporal Self-Distillation (TSD) from Basil-1B checkpoint; identical DuoDiT graph and DiagonalWrite contraction."
+        },
+        "sigma": {
+          "value": "Terminal FinalAdaLN(D6) -> untied lm_head uniform-state DUO block-diffusion CE (plus TSD distillation loss in Basil-1B-TSD)",
+          "status": "VERIFIED",
+          "source": "https://huggingface.co/Rhine-AI/basil-1b-tsd",
+          "locator": "basil_runner.py:854-866",
+          "sha256": "ceea81b68747d2d0e4d07381e1fc040246c42c1cbc4d5621d127ded64c99d06a",
+          "note": ""
+        },
+        "pi": {
+          "value": "Outer-clock carry: committed clean blocks stored per schedule step (0..28) in X0KVCache; pre-final-norm coda exit latent_out (after D6) carried as loophole m_{t+1} into step t+1 embed via LoopholeNorm",
+          "status": "VERIFIED",
+          "source": "https://huggingface.co/Rhine-AI/basil-1b-tsd",
+          "locator": "basil_runner.py:271-304,775-788,854-866",
+          "sha256": "ceea81b68747d2d0e4d07381e1fc040246c42c1cbc4d5621d127ded64c99d06a",
+          "note": ""
+        },
+        "rho": {
+          "value": "Pre-LayerNorm (nobias) + adaLN-Zero gated residual: x + gate_msa * attn(LN(x)*(1+s_a)+b_a), x + gate_mlp * gelu_tanh_mlp(LN(x)*(1+s_m)+b_m); DiagonalWrite linear contraction alpha_lw in (0, 0.497]",
+          "status": "VERIFIED",
+          "source": "https://huggingface.co/Rhine-AI/basil-1b-tsd",
+          "locator": "basil_runner.py:620-745",
+          "sha256": "ceea81b68747d2d0e4d07381e1fc040246c42c1cbc4d5621d127ded64c99d06a",
+          "note": ""
+        }
+      }
+    },
+    "aleph_a_1b": {
+      "name": "Aleph-A-1B (MoralityLabAI/DataGoblin)",
+      "complete": true,
+      "cells": {
+        "S": {
+          "value": "{stream, kv}",
+          "status": "VERIFIED",
+          "source": "https://github.com/MoralityLabAI/DataGoblin",
+          "locator": "papers/pretraining/ALEPH_1B_PRETRAINING.md:35-46",
+          "sha256": "58fd8c2805f04ed918b4547d5a177624f839648c6be98dc749426ba39cd32e87",
+          "note": ""
+        },
+        "Phi": {
+          "value": "1 prelude (B0, ff=8192) + 10 shared core (B1..B10, ff=8960) + 3 coda (B11..B13, ff=8192) Pre-RMSNorm GQA 16:4 blocks + tied SmolLM2 embed/head (49,152x2048)",
+          "status": "VERIFIED",
+          "source": "https://github.com/MoralityLabAI/DataGoblin",
+          "locator": "papers/pretraining/ALEPH_1B_PRETRAINING.md:37-47",
+          "sha256": "58fd8c2805f04ed918b4547d5a177624f839648c6be98dc749426ba39cd32e87",
+          "note": ""
+        },
+        "w": {
+          "value": "B0.(B1..B10)^2.B11.B12.B13 (24 executed blocks from 14 physical; R=2, S=1)",
+          "status": "VERIFIED",
+          "source": "https://github.com/MoralityLabAI/DataGoblin",
+          "locator": "papers/pretraining/ALEPH_1B_PRETRAINING.md:40",
+          "sha256": "58fd8c2805f04ed918b4547d5a177624f839648c6be98dc749426ba39cd32e87",
+          "note": ""
+        },
+        "input": {
+          "value": "Standard token embedding into B0; no separate adapter or noise state init",
+          "status": "VERIFIED",
+          "source": "https://github.com/MoralityLabAI/DataGoblin",
+          "locator": "papers/pretraining/ALEPH_1B_PRETRAINING.md:39-43",
+          "sha256": "58fd8c2805f04ed918b4547d5a177624f839648c6be98dc749426ba39cd32e87",
+          "note": ""
+        },
+        "g": {
+          "value": "Full BPTT through all 24 executed visits; hybrid Prime-RL v0.12 Muon (98 hidden mats) + FP32 AdamW (embed + 29 RMSNorms)",
+          "status": "VERIFIED",
+          "source": "https://github.com/MoralityLabAI/DataGoblin",
+          "locator": "papers/pretraining/ALEPH_1B_PRETRAINING.md:40,49-63",
+          "sha256": "58fd8c2805f04ed918b4547d5a177624f839648c6be98dc749426ba39cd32e87",
+          "note": ""
+        },
+        "sigma": {
+          "value": "Final RMSNorm + tied lm_head causal LM CE",
+          "status": "VERIFIED",
+          "source": "https://github.com/MoralityLabAI/DataGoblin",
+          "locator": "papers/pretraining/ALEPH_1B_PRETRAINING.md:39,44-45",
+          "sha256": "58fd8c2805f04ed918b4547d5a177624f839648c6be98dc749426ba39cd32e87",
+          "note": ""
+        },
+        "pi": {
+          "value": "Unrolled 24-layer per-visit causal KV cache across tokens; no explicit latent carry register",
+          "status": "VERIFIED",
+          "source": "https://github.com/MoralityLabAI/DataGoblin",
+          "locator": "papers/pretraining/ALEPH_1B_PRETRAINING.md:47",
+          "sha256": "58fd8c2805f04ed918b4547d5a177624f839648c6be98dc749426ba39cd32e87",
+          "note": ""
+        },
+        "rho": {
+          "value": "Pre-RMSNorm unit residual (alpha=1, beta=1), SwiGLU MLP, RoPE base=10,000, no bias",
+          "status": "VERIFIED",
+          "source": "https://github.com/MoralityLabAI/DataGoblin",
+          "locator": "papers/pretraining/ALEPH_1B_PRETRAINING.md:41-42",
+          "sha256": "58fd8c2805f04ed918b4547d5a177624f839648c6be98dc749426ba39cd32e87",
+          "note": ""
+        }
+      }
+    }
+  },
+  "parameter_accounting": {
+    "huginn_0125": {
+      "sandwich_block_norms": 21120,
+      "sandwich_block_attn": 111524160,
+      "sandwich_block_mlp": 283852800,
+      "sandwich_block_total": 395398080,
+      "wte": 346030080,
+      "prelude_2blocks": 790796160,
+      "adapter": 55756800,
+      "core_4blocks": 1581592320,
+      "coda_2blocks": 790796160,
+      "ln_f_shared_twice": 5280,
+      "unique_parameters_tied": 3564976800,
+      "lm_head_stored_copy": 346030080,
+      "freqs_cis_persistent_buffer": 393216,
+      "reconstructed_safetensors_elements": 3911400096,
+      "safetensors_exact_residual": 0
+    },
+    "basil_1b": {
+      "ddit_block_norms": 4096,
+      "ddit_block_adaln": 1585152,
+      "ddit_block_attn": 16777216,
+      "ddit_block_mlp": 33564672,
+      "ddit_block_total": 51931136,
+      "vocab_embed": 134217728,
+      "output_head_untied": 134217728,
+      "prelude_2blocks": 103862272,
+      "core_5blocks": 259655680,
+      "coda_7blocks": 363517952,
+      "diagonal_write": 4198400,
+      "loophole_norm": 2048,
+      "sigma_map": 49408,
+      "final_norm_and_adaln": 530432,
+      "unique_trainable_parameters": 1000251648,
+      "rotary_inv_freq_buffer": 64,
+      "streamed_bf16_elements": 1000251712,
+      "exact_residual": 0
+    },
+    "basil_1b_tsd": {
+      "ddit_block_norms": 4096,
+      "ddit_block_adaln": 1585152,
+      "ddit_block_attn": 16777216,
+      "ddit_block_mlp": 33564672,
+      "ddit_block_total": 51931136,
+      "vocab_embed": 134217728,
+      "output_head_untied": 134217728,
+      "prelude_2blocks": 103862272,
+      "core_5blocks": 259655680,
+      "coda_7blocks": 363517952,
+      "diagonal_write": 4198400,
+      "loophole_norm": 2048,
+      "sigma_map": 49408,
+      "final_norm_and_adaln": 530432,
+      "unique_trainable_parameters": 1000251648,
+      "rotary_inv_freq_buffer": 64,
+      "streamed_bf16_elements": 1000251712,
+      "exact_residual": 0
+    },
+    "aleph_a_1b": {
+      "shell_block_total": 60821504,
+      "core_block_total": 65540096,
+      "prelude_1block": 60821504,
+      "core_10blocks": 655400960,
+      "coda_3blocks": 182464512,
+      "embed_tied": 100663296,
+      "final_norm": 2048,
+      "unique_trainable_parameters": 999352320,
+      "exact_residual": 0
+    }
+  },
+  "comparative_invariants": {
+    "huginn_0125_r32_k8": {
+      "name": "Huginn-0125(r=32,k=8)",
+      "unique_parameters_exact": 3564976800,
+      "unique_blocks": 8,
+      "executed_blocks": 132,
+      "M_residual_sublayers": 264,
+      "M_g_grad_residual_sublayers": 72,
+      "B_decorrelated": 72.0,
+      "pretrain_tokens_billions": 800.0,
+      "pretrain_flops_est": 1.4e+23
+    },
+    "basil_1b_R4": {
+      "name": "Basil-1B(R=4)",
+      "unique_parameters_exact": 1000251648,
+      "unique_blocks": 14,
+      "executed_blocks": 29,
+      "M_residual_sublayers": 58,
+      "M_g_grad_residual_sublayers": 58,
+      "B_decorrelated": 58.0,
+      "pretrain_tokens_billions": 89.0,
+      "pretrain_flops_est": 2.05e+21
+    },
+    "basil_1b_tsd_R4": {
+      "name": "Basil-1B-TSD(R=4)",
+      "unique_parameters_exact": 1000251648,
+      "unique_blocks": 14,
+      "executed_blocks": 29,
+      "M_residual_sublayers": 58,
+      "M_g_grad_residual_sublayers": 58,
+      "B_decorrelated": 58.0,
+      "pretrain_tokens_billions": 89.0,
+      "pretrain_flops_est": 2.05e+21
+    },
+    "aleph_a_1b_R2": {
+      "name": "Aleph-A-1B(R=2)",
+      "unique_parameters_exact": 999352320,
+      "unique_blocks": 14,
+      "executed_blocks": 24,
+      "M_residual_sublayers": 48,
+      "M_g_grad_residual_sublayers": 48,
+      "B_decorrelated": 48.0,
+      "pretrain_tokens_billions": 10.0,
+      "pretrain_flops_est": 1.1e+20
+    }
+  },
+  "basil_partition_lattice_R4": {
+    "total_visits": 35,
+    "unique_modules": 17,
+    "untied_refines_basil": true,
+    "tied_pair_distance_vs_untied": 36
+  },
+  "schedule_descriptors": {
+    "huginn_0125_r32": {
+      "length": 132,
+      "physical_modules": 8,
+      "minimal_period": 132,
+      "transition_entropy": 0.708075,
+      "transition_spectral_gap": 0.195258,
+      "adjacent_repeat_fraction": 0.0,
+      "return_gap_cv": 2.741378,
+      "reversal_symmetry": 1.0,
+      "boundary_repeat": 0.0,
+      "module_balance": 0.03125
+    },
+    "basil_1b_R4": {
+      "length": 29,
+      "physical_modules": 14,
+      "minimal_period": 29,
+      "transition_entropy": 0.919035,
+      "transition_spectral_gap": 0.06039,
+      "adjacent_repeat_fraction": 0.0,
+      "return_gap_cv": 0.754997,
+      "reversal_symmetry": 0.482759,
+      "boundary_repeat": 0.0,
+      "module_balance": 0.25
+    },
+    "basil_1b_tsd_R4": {
+      "length": 29,
+      "physical_modules": 14,
+      "minimal_period": 29,
+      "transition_entropy": 0.919035,
+      "transition_spectral_gap": 0.06039,
+      "adjacent_repeat_fraction": 0.0,
+      "return_gap_cv": 0.754997,
+      "reversal_symmetry": 0.482759,
+      "boundary_repeat": 0.0,
+      "module_balance": 0.25
+    },
+    "aleph_a_1b_R2": {
+      "length": 24,
+      "physical_modules": 14,
+      "minimal_period": 24,
+      "transition_entropy": 0.981589,
+      "transition_spectral_gap": 0.091875,
+      "adjacent_repeat_fraction": 0.0,
+      "return_gap_cv": 0.345033,
+      "reversal_symmetry": 0.916667,
+      "boundary_repeat": 0.0,
+      "module_balance": 0.5
+    }
+  },
+  "convergent_contraction_table": {
+    "huginn_0125": {
+      "injection_operator": "adapter([s, e]) = W_s s + W_e e (dense 5280x10560)",
+      "state_contraction_max": 0.687,
+      "state_contraction_median": 0.195,
+      "state_eigenvalues_gt_1": 0,
+      "input_injection_sigma1": 2.417,
+      "input_injection_sigma_med": 0.431,
+      "outer_carry_mechanism": "continuous_compute (inert at r>=8 since 0.687^8 = 0.049)"
+    },
+    "basil_1b": {
+      "injection_operator": "DiagonalWrite: alpha_lw * h + (delta * W_lw) e_pre",
+      "state_contraction_max": 0.497068,
+      "state_contraction_median": 0.227005,
+      "state_eigenvalues_gt_1": 0,
+      "input_injection_sigma1": 2.262728,
+      "input_injection_sigma_med": 0.208322,
+      "outer_carry_mechanism": "LoopholeNorm(m_{t-1}) added into embed BEFORE prelude P_2"
+    },
+    "basil_1b_tsd": {
+      "injection_operator": "DiagonalWrite: alpha_lw * h + (delta * W_lw) e_pre",
+      "state_contraction_max": 0.497068,
+      "state_contraction_median": 0.226949,
+      "state_eigenvalues_gt_1": 0,
+      "input_injection_sigma1": 2.262316,
+      "input_injection_sigma_med": 0.208384,
+      "outer_carry_mechanism": "LoopholeNorm(m_{t-1}) added into embed BEFORE prelude P_2"
+    },
+    "aleph_a_1b": {
+      "injection_operator": "Direct residual recurrence (no state-reset adapter; R=2)",
+      "state_contraction_max": 1.0,
+      "state_contraction_median": 1.0,
+      "state_eigenvalues_gt_1": 0,
+      "input_injection_sigma1": null,
+      "input_injection_sigma_med": null,
+      "outer_carry_mechanism": "Unrolled 24-layer causal KV cache only"
+    }
+  },
+  "catalog_digest_sha256": "a45ab28012e8f8f30d57dc41170c38ebc8e21279ffd0972fadeb233e05d304b2"
+}

@@ -1,0 +1,122 @@
+{
+  "schema": "triad_loop_01.commutators_comparison.v1",
+  "hardware": "AMD Ryzen AI XDNA2 NPU (0 MiB GPU VRAM)",
+  "basil_models": {
+    "basil_1b": {
+      "model_tag": "basil_1b",
+      "n_roots": 16,
+      "baseline_pos0_gold_acc": 0.0,
+      "single_step_commutators": {
+        "C0_C1": {
+          "mean": 1.75487,
+          "std": 0.09509,
+          "median": 1.7444
+        },
+        "C1_C2": {
+          "mean": 5.02679,
+          "std": 0.45807,
+          "median": 4.88195
+        },
+        "C2_C3": {
+          "mean": 8.7689,
+          "std": 0.60638,
+          "median": 8.83
+        },
+        "C3_C4": {
+          "mean": 22.50779,
+          "std": 3.00887,
+          "median": 22.34601
+        }
+      },
+      "four_loop_adjacent_swaps": {
+        "swap_C0_C1": {
+          "mean_kl_vs_base": 0.49969,
+          "median_kl_vs_base": 0.40974,
+          "top1_match_vs_base": 0.5625,
+          "gold_acc": 0.0
+        },
+        "swap_C1_C2": {
+          "mean_kl_vs_base": 0.50642,
+          "median_kl_vs_base": 0.34646,
+          "top1_match_vs_base": 0.5,
+          "gold_acc": 0.0
+        },
+        "swap_C2_C3": {
+          "mean_kl_vs_base": 0.39968,
+          "median_kl_vs_base": 0.33503,
+          "top1_match_vs_base": 0.6875,
+          "gold_acc": 0.0
+        },
+        "swap_C3_C4": {
+          "mean_kl_vs_base": 0.59892,
+          "median_kl_vs_base": 0.59772,
+          "top1_match_vs_base": 0.375,
+          "gold_acc": 0.0
+        }
+      }
+    },
+    "basil_1b_tsd": {
+      "model_tag": "basil_1b_tsd",
+      "n_roots": 16,
+      "baseline_pos0_gold_acc": 0.0,
+      "single_step_commutators": {
+        "C0_C1": {
+          "mean": 1.76435,
+          "std": 0.08862,
+          "median": 1.763
+        },
+        "C1_C2": {
+          "mean": 5.30874,
+          "std": 0.51318,
+          "median": 5.3445
+        },
+        "C2_C3": {
+          "mean": 9.1245,
+          "std": 1.11836,
+          "median": 9.20804
+        },
+        "C3_C4": {
+          "mean": 23.41963,
+          "std": 2.68283,
+          "median": 23.87322
+        }
+      },
+      "four_loop_adjacent_swaps": {
+        "swap_C0_C1": {
+          "mean_kl_vs_base": 0.84329,
+          "median_kl_vs_base": 0.50836,
+          "top1_match_vs_base": 0.3125,
+          "gold_acc": 0.0
+        },
+        "swap_C1_C2": {
+          "mean_kl_vs_base": 0.41195,
+          "median_kl_vs_base": 0.32907,
+          "top1_match_vs_base": 0.4375,
+          "gold_acc": 0.0
+        },
+        "swap_C2_C3": {
+          "mean_kl_vs_base": 0.69243,
+          "median_kl_vs_base": 0.4617,
+          "top1_match_vs_base": 0.375,
+          "gold_acc": 0.0
+        },
+        "swap_C3_C4": {
+          "mean_kl_vs_base": 0.7069,
+          "median_kl_vs_base": 0.54257,
+          "top1_match_vs_base": 0.5625,
+          "gold_acc": 0.0
+        }
+      }
+    }
+  },
+  "huginn_0125_reference": {
+    "source": "data/benchmarks/huginn_0125_npu_mechinterp_20261217.json",
+    "verified_core_swaps_kl": {
+      "swap_R0_R1": 2.64,
+      "swap_R1_R2": 0.34,
+      "swap_R2_R3": 1.09
+    },
+    "note": "Asymmetric core sandwich: R0 adapter-reader, R1<->R2 near-commuting interior, R3 exit-writer."
+  },
+  "sha256": "9bcf47984696337b6bcf4043dd8e0cae724c32e44b9de9f164821660cf087eb7"
+}
