@@ -204,11 +204,14 @@ class PantographWorker:
             if "imports" in req and req["imports"]:
                 self.imports = list(req["imports"])
             if "project_path" in req:
-                self.project_path = req["project_path"]
+                pp = req["project_path"]
+                self.project_path = os.path.expandvars(os.path.expanduser(pp)) if pp else None
             if "timeout" in req and req["timeout"]:
                 self.timeout = int(req["timeout"])
             if "options" in req and req["options"] is not None:
                 self.options = dict(req["options"])
+            if "core_options" in req and req["core_options"] is not None:
+                self.core_options = list(req["core_options"])
             self._start_server()
             return {"ok": True, "imports": self.imports, "project_path": self.project_path}
 
@@ -245,8 +248,11 @@ class PantographWorker:
 
         if op == "load_sorry":
             code = str(req.get("code", ""))
-            # Pantograph Server already loads header imports; strip leading `import ...` lines
-            body_lines = [ln for ln in code.splitlines() if not re.match(r"^\s*import\s+", ln)]
+            # Pantograph Server already loads header imports; strip leading `import ...` and `#print axioms ...` lines
+            body_lines = [
+                ln for ln in code.splitlines()
+                if not re.match(r"^\s*import\s+", ln) and not re.match(r"^\s*#print\s+axioms\b", ln)
+            ]
             code_body = "\n".join(body_lines)
             try:
                 units = self.server.load_sorry(code_body)

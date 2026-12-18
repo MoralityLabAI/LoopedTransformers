@@ -1,0 +1,482 @@
+{
+  "schema": "lcgrt_v3.leandojo_gym.twingold_live_verify.v1",
+  "ping": {
+    "ok": true,
+    "pantograph_version": "0.3.19",
+    "lean_dojo_v2_version": null,
+    "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "imports": [
+      "Mathlib"
+    ],
+    "project_path": "/home/ubuntu/lcgrt-leandojo-gym/TwinGoldFqt",
+    "active_states": 0
+  },
+  "n_tested": 12,
+  "n_loaded": 12,
+  "n_replayed": 12,
+  "n_certified": 12,
+  "dag_layers_certified": [
+    0,
+    1,
+    12,
+    20,
+    31,
+    36,
+    47
+  ],
+  "results": [
+    {
+      "task_id": "fa371cf6db00750f",
+      "module": "TwinGoldFqt.Pole",
+      "dag_layer": 0,
+      "full_name": "TwinGoldFqt.isolate_mode",
+      "imports": [
+        "Mathlib"
+      ],
+      "n_gt_steps": 2,
+      "n_infile_used": 5,
+      "n_cross_used": 0,
+      "used_in_file_decls": [
+        "expSum",
+        "shiftSub",
+        "growth_shift",
+        "shift_expSum",
+        "single_mode"
+      ],
+      "used_cross_module_decls": [],
+      "loaded": true,
+      "n_init_goals": 1,
+      "init_target": "∀ (c0 : ℂ) (c : ℂ → ℂ), a ∉ s → c0 ≠ 0 → TwinGoldFqt.Growth (fun k => c0 * a ^ k + TwinGoldFqt.expSum s c k) R → ‖a‖ ≤ R",
+      "steps_ok": 2,
+      "replayed": true,
+      "certified": true,
+      "cert": {
+        "passed": true,
+        "reason": "ok",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "source_sha256": "e83a992ddd567f81",
+        "elapsed_s": 17.963
+      },
+      "error": null
+    },
+    {
+      "task_id": "812565a837c4c95a",
+      "module": "TwinGoldFqt.Pole",
+      "dag_layer": 0,
+      "full_name": "TwinGoldFqt.first_moment_bound",
+      "imports": [
+        "Mathlib"
+      ],
+      "n_gt_steps": 2,
+      "n_infile_used": 2,
+      "n_cross_used": 0,
+      "used_in_file_decls": [
+        "expSum",
+        "spectral_support"
+      ],
+      "used_cross_module_decls": [],
+      "loaded": true,
+      "n_init_goals": 1,
+      "init_target": "‖TwinGoldFqt.expSum s c 1‖ ≤ (∑ a ∈ s, ‖c a‖) * R",
+      "steps_ok": 2,
+      "replayed": true,
+      "certified": true,
+      "cert": {
+        "passed": true,
+        "reason": "ok",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "source_sha256": "8307e8cafd251a6d",
+        "elapsed_s": 14.03
+      },
+      "error": null
+    },
+    {
+      "task_id": "bf3ca14fc61c0781",
+      "module": "TwinGoldFqt.Bounds",
+      "dag_layer": 1,
+      "full_name": "TwinGoldFqt.short_dimension_slack",
+      "imports": [
+        "Mathlib",
+        "TwinGoldFqt.Pole"
+      ],
+      "n_gt_steps": 2,
+      "n_infile_used": 1,
+      "n_cross_used": 0,
+      "used_in_file_decls": [
+        "cutoff"
+      ],
+      "used_cross_module_decls": [],
+      "loaded": true,
+      "n_init_goals": 1,
+      "init_target": "100 * (n - m) ≥ 49 * n",
+      "steps_ok": 2,
+      "replayed": true,
+      "certified": true,
+      "cert": {
+        "passed": true,
+        "reason": "ok",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "source_sha256": "8ec1adace0062d37",
+        "elapsed_s": 20.216
+      },
+      "error": null
+    },
+    {
+      "task_id": "d51d2020bd2144ab",
+      "module": "TwinGoldFqt.Bounds",
+      "dag_layer": 1,
+      "full_name": "TwinGoldFqt.long_dimension_slack",
+      "imports": [
+        "Mathlib",
+        "TwinGoldFqt.Pole"
+      ],
+      "n_gt_steps": 2,
+      "n_infile_used": 1,
+      "n_cross_used": 0,
+      "used_in_file_decls": [
+        "cutoff"
+      ],
+      "used_cross_module_decls": [],
+      "loaded": true,
+      "n_init_goals": 1,
+      "init_target": "n < 200 * (j - k)",
+      "steps_ok": 2,
+      "replayed": true,
+      "certified": true,
+      "cert": {
+        "passed": true,
+        "reason": "ok",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "source_sha256": "4ed01d12a6ff7d3d",
+        "elapsed_s": 25.892
+      },
+      "error": null
+    },
+    {
+      "task_id": "671f93c31f408844",
+      "module": "TwinGoldFqt.CRTCounting",
+      "dag_layer": 12,
+      "full_name": "TwinGoldFqt.quadratic_congruence_count",
+      "imports": [
+        "TwinGoldFqt.SmallFactors"
+      ],
+      "n_gt_steps": 2,
+      "n_infile_used": 3,
+      "n_cross_used": 3,
+      "used_in_file_decls": [
+        "primePower_primes_subset",
+        "signCode",
+        "signCode_dvd_sub"
+      ],
+      "used_cross_module_decls": [
+        "Arithmetic.residues",
+        "Correspondence.mem_residues_iff",
+        "Correspondence.residues_card"
+      ],
+      "loaded": true,
+      "n_init_goals": 1,
+      "init_target": "S.card ≤ 2 ^ (TwinGoldFqt.primeDivisors K Q).card * Fintype.card K ^ (d / 2 + 1)",
+      "steps_ok": 2,
+      "replayed": true,
+      "certified": true,
+      "cert": {
+        "passed": true,
+        "reason": "ok",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "source_sha256": "dc1bdf4517372a0d",
+        "elapsed_s": 14.045
+      },
+      "error": null
+    },
+    {
+      "task_id": "8b00290ebc42a4be",
+      "module": "TwinGoldFqt.CRTCounting",
+      "dag_layer": 12,
+      "full_name": "TwinGoldFqt.local_sign_of_congruences",
+      "imports": [
+        "TwinGoldFqt.SmallFactors"
+      ],
+      "n_gt_steps": 5,
+      "n_infile_used": 0,
+      "n_cross_used": 1,
+      "used_in_file_decls": [],
+      "used_cross_module_decls": [
+        "SquareCongruence.square_congruence_sign"
+      ],
+      "loaded": true,
+      "n_init_goals": 1,
+      "init_target": "P ^ F.exponent P ∣ Y - Y0 ∨ P ^ F.exponent P ∣ Y + Y0",
+      "steps_ok": 5,
+      "replayed": true,
+      "certified": true,
+      "cert": {
+        "passed": true,
+        "reason": "ok",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "source_sha256": "9b0a3a358b0dffa4",
+        "elapsed_s": 14.758
+      },
+      "error": null
+    },
+    {
+      "task_id": "ce800709acd9fad4",
+      "module": "TwinGoldFqt.PrimePairs",
+      "dag_layer": 20,
+      "full_name": "TwinGoldFqt.lowDegreeMonics_card",
+      "imports": [
+        "TwinGoldFqt.ArithmeticTail"
+      ],
+      "n_gt_steps": 3,
+      "n_infile_used": 1,
+      "n_cross_used": 2,
+      "used_in_file_decls": [
+        "lowDegreeMonics"
+      ],
+      "used_cross_module_decls": [
+        "Arithmetic.monics",
+        "Correspondence.monics_card"
+      ],
+      "loaded": true,
+      "n_init_goals": 1,
+      "init_target": "(TwinGoldFqt.lowDegreeMonics K n).card ≤ (n / 2 + 1) * Fintype.card K ^ (n / 2)",
+      "steps_ok": 3,
+      "replayed": true,
+      "certified": true,
+      "cert": {
+        "passed": true,
+        "reason": "ok",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "source_sha256": "1c10c12bd2bd1271",
+        "elapsed_s": 16.78
+      },
+      "error": null
+    },
+    {
+      "task_id": "eb7b1e4660723541",
+      "module": "TwinGoldFqt.PrimePairs",
+      "dag_layer": 20,
+      "full_name": "TwinGoldFqt.possibleProperPowers_card",
+      "imports": [
+        "TwinGoldFqt.ArithmeticTail"
+      ],
+      "n_gt_steps": 3,
+      "n_infile_used": 3,
+      "n_cross_used": 0,
+      "used_in_file_decls": [
+        "lowDegreeMonics",
+        "possibleProperPowers",
+        "lowDegreeMonics_card"
+      ],
+      "used_cross_module_decls": [],
+      "loaded": true,
+      "n_init_goals": 1,
+      "init_target": "(TwinGoldFqt.possibleProperPowers K n).card ≤ (n + 1) ^ 2 * Fintype.card K ^ (n / 2)",
+      "steps_ok": 3,
+      "replayed": true,
+      "certified": true,
+      "cert": {
+        "passed": true,
+        "reason": "ok",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "source_sha256": "36fa728710450f71",
+        "elapsed_s": 13.451
+      },
+      "error": null
+    },
+    {
+      "task_id": "4c9aee7dc8610660",
+      "module": "TwinGoldFqt.GoldbachAssembly",
+      "dag_layer": 31,
+      "full_name": "TwinGoldFqt.goldbach_diagonal_uniform",
+      "imports": [
+        "TwinGoldFqt.GoldbachEuler"
+      ],
+      "n_gt_steps": 4,
+      "n_infile_used": 0,
+      "n_cross_used": 5,
+      "used_in_file_decls": [],
+      "used_cross_module_decls": [
+        "Absorption.polynomial_absorption",
+        "Arithmetic.fieldSize",
+        "Arithmetic.rate",
+        "ArithmeticTail.fieldSize_gt_one",
+        "GoldbachTransport.goldbach_coprime_error"
+      ],
+      "loaded": true,
+      "n_init_goals": 1,
+      "init_target": "TwinGoldFqt.GoldbachUniformBound K\n  (fun n h => TwinGoldFqt.goldbachCorrelation K n h - TwinGoldFqt.goldbachCoprimeCorrelation K n h) c",
+      "steps_ok": 4,
+      "replayed": true,
+      "certified": true,
+      "cert": {
+        "passed": true,
+        "reason": "ok",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "source_sha256": "15223a987ce54c38",
+        "elapsed_s": 12.452
+      },
+      "error": null
+    },
+    {
+      "task_id": "8530e6b07055511e",
+      "module": "TwinGoldFqt.GoldbachAssembly",
+      "dag_layer": 31,
+      "full_name": "TwinGoldFqt.goldbach_uniform_add",
+      "imports": [
+        "TwinGoldFqt.GoldbachEuler"
+      ],
+      "n_gt_steps": 5,
+      "n_infile_used": 0,
+      "n_cross_used": 1,
+      "used_in_file_decls": [],
+      "used_cross_module_decls": [
+        "Arithmetic.rate"
+      ],
+      "loaded": true,
+      "n_init_goals": 1,
+      "init_target": "TwinGoldFqt.GoldbachUniformBound K (fun n h => E n h + F n h) c",
+      "steps_ok": 5,
+      "replayed": true,
+      "certified": true,
+      "cert": {
+        "passed": true,
+        "reason": "ok",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "source_sha256": "d0b1e7806fd2fa26",
+        "elapsed_s": 17.32
+      },
+      "error": null
+    },
+    {
+      "task_id": "1c4260b95c05dc80",
+      "module": "TwinGoldFqt.StatementAudit",
+      "dag_layer": 36,
+      "full_name": "TwinGoldFqt.witnesses_of_asymptotics",
+      "imports": [
+        "TwinGoldFqt.UniformPositivity",
+        "TwinGoldFqt.ComparisonRoute"
+      ],
+      "n_gt_steps": 6,
+      "n_infile_used": 0,
+      "n_cross_used": 11,
+      "used_in_file_decls": [],
+      "used_cross_module_decls": [
+        "Arithmetic.pairCount",
+        "Arithmetic.residues",
+        "ArithmeticTail.monic_shift",
+        "Correspondence.mem_monics_iff",
+        "Correspondence.mem_residues_iff",
+        "GoldbachTransport.goldbachCount",
+        "GoldbachTransport.goldbach_pair_iff",
+        "GoldbachTransport.mappedPairCount",
+        "PrimePairs.goldbachTarget",
+        "UniformPositivity.goldbach_count_eventually_positive",
+        "UniformPositivity.twin_count_eventually_positive"
+      ],
+      "loaded": true,
+      "n_init_goals": 1,
+      "init_target": "TwinGoldFqt.UniformPrimeWitnesses K",
+      "steps_ok": 6,
+      "replayed": true,
+      "certified": true,
+      "cert": {
+        "passed": true,
+        "reason": "ok",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "source_sha256": "bb6742761b4c0cfb",
+        "elapsed_s": 13.675
+      },
+      "error": null
+    },
+    {
+      "task_id": "9bcfd3ee0055906c",
+      "module": "TwinGoldFqt.ExpansionAssembly",
+      "dag_layer": 47,
+      "full_name": "TwinGoldFqt.split_expansion_proved",
+      "imports": [
+        "TwinGoldFqt.ExpansionWeight"
+      ],
+      "n_gt_steps": 23,
+      "n_infile_used": 1,
+      "n_cross_used": 13,
+      "used_in_file_decls": [
+        "signed_monic_data"
+      ],
+      "used_cross_module_decls": [
+        "Arithmetic.mobius",
+        "Arithmetic.residues",
+        "AveragedAssembly.signed_pair_data",
+        "AveragedSplit.split_coprime",
+        "Correspondence.mem_monics_iff",
+        "ExpansionSlice.PrimitiveExpansion",
+        "ExpansionWeight.split_weight_expansion",
+        "FiberSpecialization.derivative_fiber_power_point",
+        "GoldbachIntegration.odd_field_two_ne_zero",
+        "LongReindex.longBasePoint_spec",
+        "LongReindex.longSecondWeight",
+        "LongReindex.longSmallDegree",
+        "LongReindex.long_affine_monic"
+      ],
+      "loaded": true,
+      "n_init_goals": 1,
+      "init_target": "TwinGoldFqt.SplitExpansionInput K p",
+      "steps_ok": 23,
+      "replayed": true,
+      "certified": true,
+      "cert": {
+        "passed": true,
+        "reason": "ok",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "source_sha256": "c073688762cbaa0e",
+        "elapsed_s": 14.901
+      },
+      "error": null
+    }
+  ]
+}

@@ -36,6 +36,15 @@ from .resolutions_slice import (
     replay_and_certify_task,
     scan_pure_mathlib_leaf_modules,
 )
+from .twingold_slice import (
+    TwinGoldModuleInfo,
+    TwinGoldTheoremTask,
+    build_twingold_dag_slice,
+    extract_twingold_module_tasks,
+    load_twingold_dag_slice,
+    replay_and_certify_twingold_task,
+    verify_twingold_live,
+)
 
 __all__ = [
     "DEFAULT_ALLOWED_AXIOMS",
@@ -50,10 +59,17 @@ __all__ = [
     "ResolutionTheoremTask",
     "SealGuard",
     "SearchOutcome",
+    "TwinGoldModuleInfo",
+    "TwinGoldTheoremTask",
     "build_resolutions_leaf_slice",
+    "build_twingold_dag_slice",
     "extract_tactic_theorems_from_source",
+    "extract_twingold_module_tasks",
     "load_leandojo_v2_tasks",
     "load_resolutions_leaf_slice",
+    "load_twingold_dag_slice",
     "replay_and_certify_task",
+    "replay_and_certify_twingold_task",
     "scan_pure_mathlib_leaf_modules",
+    "verify_twingold_live",
 ]

@@ -406,6 +406,34 @@ class LeanDojoPantographGym:
     def ping(self) -> dict[str, Any]:
         return self._rpc({"op": "ping"})
 
+    def reset_server(
+        self,
+        *,
+        imports: Optional[Sequence[str]] = None,
+        project_path: Optional[str] = None,
+        timeout_s: Optional[int] = None,
+        core_options: Optional[Sequence[str]] = None,
+        options: Optional[dict[str, Any]] = None,
+    ) -> dict[str, Any]:
+        """Restart the underlying Pantograph Lean Server with new causal imports/project."""
+        req: dict[str, Any] = {"op": "reset_server"}
+        if imports is not None:
+            req["imports"] = list(imports)
+            self._active_imports = tuple(imports)
+        if project_path is not None:
+            req["project_path"] = project_path
+        if timeout_s is not None:
+            req["timeout"] = int(timeout_s)
+        if core_options is not None:
+            req["core_options"] = list(core_options)
+        if options is not None:
+            req["options"] = dict(options)
+        self._states.clear()
+        resp = self._rpc(req)
+        if not resp.get("ok"):
+            raise RuntimeError(f"reset_server failed: {resp.get('error')}")
+        return resp
+
     def drop_states(self, keep_ids: Optional[Sequence[str]] = None) -> dict[str, Any]:
         keep = set(keep_ids or ())
         self._states = {k: v for k, v in self._states.items() if k in keep}

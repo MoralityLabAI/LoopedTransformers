@@ -35,6 +35,7 @@ from lcgrt_v3.leandojo_gym import (
     SealGuard,
     load_leandojo_v2_tasks,
     load_resolutions_leaf_slice,
+    load_twingold_dag_slice,
 )
 
 
@@ -186,6 +187,32 @@ class TestLeanDojoGymOffline(unittest.TestCase):
         # Strict causal in-file property: decl_name never appears in its own in_file_preceding_decls
         for t in (train_tasks + val_tasks)[:40]:
             self.assertNotIn(t.decl_name, t.in_file_preceding_decls)
+            self.assertTrue(t.prefix_code.rstrip().endswith("by"))
+            self.assertTrue(t.sorry_snippet.rstrip().endswith("sorry"))
+            self.assertGreaterEqual(len(t.ground_truth_tactics), 1)
+
+    def test_twingold_fqt_dag_slice_hydration_and_causal_guards(self) -> None:
+        slice_path = Path(__file__).resolve().parent / "twingold_fqt_slice.json"
+        if not slice_path.exists():
+            self.skipTest("twingold_fqt_slice.json not present")
+        train_tasks = load_twingold_dag_slice(slice_path, split="dev_train")
+        val_tasks = load_twingold_dag_slice(slice_path, split="dev_val")
+        self.assertGreater(len(train_tasks), 350)
+        self.assertGreater(len(val_tasks), 120)
+        # Strict whole-module disjointness across train and val
+        train_mods = {t.module for t in train_tasks}
+        val_mods = {t.module for t in val_tasks}
+        self.assertTrue(train_mods.isdisjoint(val_mods))
+        # Stratified across shallow, mid, and deep DAG layers
+        val_layers = {t.dag_layer for t in val_tasks}
+        self.assertLessEqual(min(val_layers), 10)
+        self.assertGreaterEqual(max(val_layers), 35)
+        # Strict causal in-file & upstream-only import properties
+        for t in (train_tasks + val_tasks)[::7]:
+            self.assertNotIn(t.decl_name, t.in_file_preceding_decls)
+            self.assertNotIn(t.module, t.imports)
+            self.assertNotIn("TwinGoldFqt", t.imports)
+            self.assertNotIn("#print axioms", t.prefix_code)
             self.assertTrue(t.prefix_code.rstrip().endswith("by"))
             self.assertTrue(t.sorry_snippet.rstrip().endswith("sorry"))
             self.assertGreaterEqual(len(t.ground_truth_tactics), 1)

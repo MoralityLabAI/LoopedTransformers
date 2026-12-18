@@ -493,6 +493,11 @@ def replay_and_certify_task(
 
     # Replay step-by-step interactively through Pantograph (with active file namespace/opens)
     for tac in t.ground_truth_tactics:
+        if tac.strip() == "classical":
+            if "Classical" not in scoped_opens:
+                scoped_opens = list(scoped_opens) + ["Classical"]
+            steps_ok += 1
+            continue
         wrapped_tac = _wrap_tactic_with_opens(tac, plain_opens, scoped_opens)
         out = gym.step(st.state_id, wrapped_tac, goal_id=0)
         if out.status == "err" and wrapped_tac != tac:
