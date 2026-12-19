@@ -16,9 +16,11 @@ import hashlib
 import json
 import os
 import platform
+import queue
 import re
 import subprocess
 import sys
+import threading
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Iterable, List, Optional, Sequence, Set, Tuple
@@ -311,6 +313,8 @@ class LeanDojoPantographGym:
         self.config = config or PantographConfig()
         self.seal_guard = seal_guard or SealGuard()
         self._proc: Optional[subprocess.Popen[str]] = None
+        self._stdout_q: Optional[queue.Queue[Optional[str]]] = None
+        self._reader_thread: Optional[threading.Thread] = None
         self._states: dict[str, ProofState] = {}
         self._active_statement: str = ""
         self._active_imports: Tuple[str, ...] = self.config.imports
@@ -363,41 +367,88 @@ class LeanDojoPantographGym:
             encoding="utf-8",
             bufsize=1,
         )
+        q: queue.Queue[Optional[str]] = queue.Queue()
+        self._stdout_q = q
+        stdout_pipe = self._proc.stdout
+
+        def _reader() -> None:
+            try:
+                assert stdout_pipe is not None
+                for ln in stdout_pipe:
+                    q.put(ln)
+            except Exception:
+                pass
+            finally:
+                q.put(None)
+
+        t = threading.Thread(target=_reader, daemon=True)
+        t.start()
+        self._reader_thread = t
 
     def close(self) -> None:
         if self._proc is None:
             return
-        if self._proc.poll() is None:
+        proc = self._proc
+        if proc.poll() is None:
             try:
-                self._rpc({"op": "shutdown"})
+                self._rpc({"op": "shutdown"}, rpc_timeout_s=3.0)
             except Exception:
                 pass
             try:
-                self._proc.terminate()
-                self._proc.wait(timeout=3.0)
+                proc.terminate()
+                proc.wait(timeout=3.0)
             except Exception:
                 try:
-                    self._proc.kill()
+                    proc.kill()
                 except Exception:
                     pass
-        for stream in (self._proc.stdin, self._proc.stdout, self._proc.stderr):
+        for stream in (proc.stdin, proc.stdout, proc.stderr):
             if stream is not None:
                 try:
                     stream.close()
                 except Exception:
                     pass
         self._proc = None
+        self._stdout_q = None
+        self._reader_thread = None
         self._states.clear()
 
-    def _rpc(self, payload: dict[str, Any]) -> dict[str, Any]:
+    def _rpc(self, payload: dict[str, Any], *, rpc_timeout_s: Optional[float] = None) -> dict[str, Any]:
         self.start()
-        assert self._proc is not None and self._proc.stdin is not None and self._proc.stdout is not None
+        assert self._proc is not None and self._proc.stdin is not None and self._stdout_q is not None
         if self._proc.poll() is not None:
             err_tail = self._proc.stderr.read() if self._proc.stderr else ""
             raise RuntimeError(f"Pantograph WSL worker exited prematurely (rc={self._proc.returncode}): {err_tail[:500]}")
+        op = str(payload.get("op", ""))
+        if rpc_timeout_s is None:
+            if op in ("step", "goal_root", "env_inspect"):
+                rpc_timeout_s = min(30.0, float(self.config.timeout_s))
+            elif op == "shutdown":
+                rpc_timeout_s = 3.0
+            else:
+                rpc_timeout_s = max(180.0, float(self.config.timeout_s) + 30.0)
         self._proc.stdin.write(json.dumps(payload, ensure_ascii=False) + "\n")
         self._proc.stdin.flush()
-        line = self._proc.stdout.readline()
+        try:
+            line = self._stdout_q.get(timeout=rpc_timeout_s)
+        except queue.Empty:
+            # Hard kill stalled worker so caller never deadlocks indefinitely
+            proc = self._proc
+            self._proc = None
+            self._stdout_q = None
+            self._reader_thread = None
+            self._states.clear()
+            try:
+                proc.kill()
+            except Exception:
+                pass
+            for stream in (proc.stdin, proc.stdout, proc.stderr):
+                if stream is not None:
+                    try:
+                        stream.close()
+                    except Exception:
+                        pass
+            raise TimeoutError(f"Pantograph WSL worker timed out after {rpc_timeout_s:.1f}s on op={op!r}")
         if not line:
             err_tail = self._proc.stderr.read() if self._proc.stderr else ""
             raise RuntimeError(f"Pantograph WSL worker closed stdout unexpectedly: {err_tail[:500]}")

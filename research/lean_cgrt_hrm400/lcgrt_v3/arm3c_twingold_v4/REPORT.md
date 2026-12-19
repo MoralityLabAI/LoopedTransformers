@@ -76,7 +76,29 @@ Evaluated all `6` policies on the exact same `17` unseen `dev_val` theorems (`15
 
 ---
 
-## 4. Honest Gaps & Next Scaling Priorities
+## 4. `LCGRT-v4` + AMD XDNA2 NPU Hybrid Multi-Step Prover (`npu_hybrid_prover.py`)
+
+To overcome template-synthesis limits with **`0 MiB` discrete GPU VRAM** and `< 1` host CPU core for LLM inference, [`npu_hybrid_prover.py`](npu_hybrid_prover.py) pairs our trained `210k–225k` `LCGRT-v4` proof-DAG retriever/value/carry backbone with **`Nanbeige-4.2-3B` (`Q4_1`, `n_loops = 2`, 44 effective layers)** running natively on the **AMD Ryzen AI XDNA2 NPU** via wave-synchronous `NanbeigeNPURunner.generate_batched` (`batch_tile = 12`, `max_new = 40`, `2` waves + 1-ply closer probe, `90` total batched NPU prompts peaking at `14.11 tok/s` aggregate decode / `31.03 tok/s` prefill, `0 MiB` GPU VRAM).
+
+Evaluated head-to-head on the **exact same `15` Arm 3C unseen `dev_val` theorems** plus **`5` additional unseen multi-step `TwinGoldFqt` `dev_val` theorems** (`20` loaded unseen `dev_val` theorems total: `16` `TwinGoldFqt` `L16–L36` on `Lean v4.35.0`, `4` Bhatt–Kollár `Resolutions` on `Lean v4.33.1`; full receipts in [`npu_hybrid_receipts.json`](npu_hybrid_receipts.json)):
+
+| Policy / System | Arm 3C Core-15 (`dev_val`) | Full 20 Unseen (`dev_val`) | `TwinGoldFqt` (`v4.35.0`) | `Resolutions` (`v4.33.1`) | Newly Certified Unseen Theorems |
+|---|---:|---:|---:|---:|---|
+| **`Auto-Baseline`** (generic tactics only) | `0 / 15` (`0.0%`) | — | `0 / 11` | `0 / 4` | *(none)* |
+| **`NPU-Only-Blind`** (`Nanbeige-4.2-3B` XDNA2 NPU, no `LCGRT-v4` retrieval) | `1 / 15` (`6.7%`) | `2 / 20` (`10.0%`) | `2 / 16` | **`0 / 4` (`0.0%`)** | `singularDeviation_nonneg`, `linear_family_wronskian` |
+| **`LCGRT-v4-Core` / `Full`** (template-only) | `2 / 15` (`13.3%`) | — | `1 / 11` | `1 / 4` | `singularDeviation_nonneg`, `parameter_mul_parameterInverse` |
+| **`Flat-4L` / `LCGRT-v4-Mined`** (template-only) | `3 / 15` (`20.0%`) | — | `1 / 11` | `2 / 4` | + `substitution_constant` |
+| **`LCGRT-v4-Core + XDNA2 NPU` (Hybrid)** | **`4 / 15` (`26.7%`)** | **`5 / 20` (`25.0%`)** | **`2 / 16`** | **`3 / 4` (`75.0%`)** | **`+ tail_nonnegative (L30), + substitution_parameter`** |
+| **`LCGRT-v4-Full (+Carry) + XDNA2 NPU` (Full Hybrid)** | **`4 / 15` (`26.7%`)** | **`5 / 20` (`25.0%`)** | **`2 / 16`** | **`3 / 4` (`75.0%`)** | **`+ tail_nonnegative (L30), + substitution_parameter`** |
+
+### Key Hybrid Prover Findings (`npu_hybrid_receipts.json`)
+1. **`4×` Gain Over Blind NPU (`4/15` vs `1/15` on Core-15; `3/4 = 75%` vs `0/4 = 0%` on Unseen `Resolutions`):** Without `LCGRT-v4`'s causal in-file and cross-module premise retrieval, blind `Nanbeige-4.2-3B` solves `0/4` unseen `Resolutions` theorems and misses Layer-30 `GateDeletion.tail_nonnegative` because it cannot guess project-local definitions (`binomialTail`, `substitution`, `parameterInverse`).
+2. **Clears Every Template-Only Model (`4/15 = 26.7%` vs `3/15` `Flat-4L`/`LCGRT-v4-Mined`, `2/15` `v3B`/`v4-Core`, `0/15` `Auto-Baseline`):** Conditioning `Nanbeige-4.2-3B` on `LCGRT-v4`'s retrieved signatures unlocked **`ChartIsomorphism.substitution_parameter`** (`['rw [substitution]', 'norm_num']`, SHA `c37bae7401b72f81` — unsolved by all 6 template-only models and blind NPU!) AND unseen Layer-30 **`GateDeletion.tail_nonnegative`** (`['unfold binomialTail', 'positivity']`, SHA `8447d188298bda1e`, shorter than the original Astra proof!) — every proof standalone `#print axioms` certified (`['propext', 'Classical.choice', 'Quot.sound']` only, `0` `sorryAx`).
+3. **Hard RPC Deadlock Protection (`bridge.py`):** Added a daemon reader + `30s` per-step / `180s` startup RPC timeout in [`../leandojo_gym/bridge.py`](../leandojo_gym/bridge.py) plus per-wave disk caching so stalled Lean tactics auto-recover cleanly without deadlocking multi-wave search.
+
+---
+
+## 5. Honest Gaps & Next Scaling Priorities
 
 1. **Multi-step tactic argument synthesis is now the primary live-BFS bottleneck (not premise ranking):** Our models already rank the right causal premises at **`80.1% R@3` / `0.691 CROSS_MOD MRR`**, yet `12/15` unseen `dev_val` theorems require multi-argument instantiation (`have`, `obtain`, `calc`, `induction`, or explicit binders like `by_cases hx : x = 0`) beyond template-based synthesis (`unfold`/`rw`/`simp`/`apply`). Pairing `LCGRT-v4`'s premise/value/carry backbone with a small NPU-served (`Dexys-NPU-Runners`) conditional tactic generator is the highest-leverage next step.
 2. **Small-batch mined-nnPU regularization:** Fine-tuning on only `7` mined `dev_train` premise graphs lifted live held-out certification **`2/15 → 3/15`** (including zero-shot cross-corpus rescue on `Resolutions`), while slightly lowering static teacher-forced `val` MRR (`0.6636 → 0.6346`). Scaling live mining to `>= 100` `dev_train` theorems or gating the fine-tuning step with `bpd_nullspace_update` will preserve static MRR while compounding live search gains.
@@ -84,11 +106,13 @@ Evaluated all `6` policies on the exact same `17` unseen `dev_val` theorems (`15
 
 ---
 
-## 5. Reproduce
+## 6. Reproduce
 
 ```powershell
 $env:CUDA_VISIBLE_DEVICES = ""
 $env:OMP_NUM_THREADS = "2"
 python -m unittest lcgrt_v3.arm3c_twingold_v4.test_arm3c -v
 python -m lcgrt_v3.arm3c_twingold_v4.run_arm3c --seeds 17 29 --threads 2
+# Hybrid LCGRT-v4 + AMD XDNA2 NPU (0 MiB GPU VRAM; requires NPU_DELI_MODELS_DIR & NPU_DELI_FLM_DIR):
+python -m lcgrt_v3.arm3c_twingold_v4.npu_hybrid_prover --ckpt-dir <ckpt_dir> --waves 2 --max-new 40 --batch-tile 12
 ```

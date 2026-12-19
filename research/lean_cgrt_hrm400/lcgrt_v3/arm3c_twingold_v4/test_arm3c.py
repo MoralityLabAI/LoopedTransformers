@@ -47,6 +47,7 @@ from .data_dag import (
     build_arm3c_dataset,
 )
 from .models import FlatDAGReasoner, LCGRTv4DAGReasoner
+from .npu_hybrid_prover import format_npu_tactic_prompt, sanitize_npu_tactic_lines
 from .tactic_synth_v4 import synthesize_multistep_tactics
 
 
@@ -209,7 +210,47 @@ class TestArm3C(unittest.TestCase):
             self.assertFalse(bool((s.y_prem_future & s.y_prem_neg).any()))
             self.assertFalse(bool((s.y_prem_pos & s.y_prem_neg).any()))
 
-    def test_6_zero_hardcoded_personal_paths_in_arm3c(self) -> None:
+    def test_6_npu_tactic_sanitizer_and_prompt_builder(self) -> None:
+        raw = (
+            "<think>Let me think about sorry and ring.</think>\n"
+            "1. `rewrite localWeight`\n"
+            "- simpl [foo]\n"
+            "by_cases hx : x = 0\n"
+            "sorry\n"
+            "native_decide\n"
+            "Wait, let me explain why this works.\n"
+            "apply helper_bound\n"
+        )
+        tacs = sanitize_npu_tactic_lines(raw, max_tactics=6)
+        self.assertEqual(tacs, ["rw [localWeight]", "simp [foo]", "by_cases hx : x = 0", "apply helper_bound"])
+        for t in tacs:
+            self.assertIsNone(AntiCheatFilter.violation(t))
+
+        p_blind = format_npu_tactic_prompt(
+            goal_target="|x| <= 1",
+            goal_vars=[("x", "Real"), ("h✝", "True")],
+            retrieved_premises=[("INFILE", "helper", "theorem helper : |x| <= 1")],
+            top_families=["rw_unfold"],
+            prev_tactics=[],
+            failed_tactics=["ring"],
+            include_lcgrt_context=False,
+        )
+        self.assertNotIn("LCGRT-v4 retrieved causal lemmas", p_blind)
+        self.assertNotIn("h✝", p_blind)
+
+        p_guided = format_npu_tactic_prompt(
+            goal_target="|x| <= 1",
+            goal_vars=[("x", "Real")],
+            retrieved_premises=[("INFILE", "helper", "theorem helper : |x| <= 1")],
+            top_families=["rw_unfold"],
+            prev_tactics=["unfold f"],
+            failed_tactics=["ring"],
+            include_lcgrt_context=True,
+        )
+        self.assertIn("[INFILE] helper", p_guided)
+        self.assertIn("Avoid failed tactics: ring", p_guided)
+
+    def test_7_zero_hardcoded_personal_paths_in_arm3c(self) -> None:
         pkg_dir = Path(__file__).resolve().parent
         home_name = Path.home().name
         tokens = [
