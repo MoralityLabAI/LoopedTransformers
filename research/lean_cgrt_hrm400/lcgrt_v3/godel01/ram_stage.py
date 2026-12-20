@@ -70,6 +70,7 @@ def main():
         run(sys.executable,"-B",HERE/"audit.py","--oracle",args.corpus)
         if args.corpus=="twingold":
             run(sys.executable,"-B",HERE/"bind_probe.py")
+            run(sys.executable,"-B",HERE/"reduce.py")
 
 
 if __name__=="__main__":

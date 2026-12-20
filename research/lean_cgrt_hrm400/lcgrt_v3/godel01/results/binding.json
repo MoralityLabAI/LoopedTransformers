@@ -1,0 +1,82 @@
+{
+  "6252c5f82e286e11": {
+    "all_holes": {
+      "axioms": [],
+      "diagnostic": "./Check.lean:69:46: error: unsolved goals",
+      "exit": 1,
+      "log": "./Check.lean:30:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n./Check.lean:34:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n./Check.lean:30:4: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n./Check.lean:34:4: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n./Check.lean:69:46: error: unsolved goals\nL : Type u_1\ninst✝² : Field L\ninst✝¹ : Fintype L\ninst✝ : DecidableEq L\nhL : ringChar L ≠ 2\na b : L\n⊢ ringChar L ≠ 2\n'TwinGoldFqt.godelProbe' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "log_sha256": "e16d0a3914c76844c57653db473bad274bd7bb7231380388d60f10f4484397d6",
+      "sha256": "9a2ad4b16103d83a275d9fcc963eee106f71fd79e9d3565cd9782ff1a4e9661f",
+      "status": "reject",
+      "tactic": "rw [single_punctured_sum _ _ _ _, abs_neg]\napply quadratic_abs_le_one",
+      "wall": 9.624148
+    },
+    "bare": {
+      "axioms": [],
+      "diagnostic": "./Check.lean:69:46: error: unsolved goals",
+      "exit": 1,
+      "log": "./Check.lean:30:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n./Check.lean:34:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n./Check.lean:30:4: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n./Check.lean:34:4: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n./Check.lean:69:46: error: unsolved goals\ncase hL\nL : Type u_1\ninst✝² : Field L\ninst✝¹ : Fintype L\ninst✝ : DecidableEq L\nhL : ringChar L ≠ 2\na b : L\n⊢ ringChar L ≠ 2\n'TwinGoldFqt.godelProbe' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "log_sha256": "a39ba40db40a7d16a2cada0482bd440288f4d5d9fbc9b848446f67505d711cee",
+      "sha256": "a08a356b7072308eb4a1a3a5bef37bdcc6900d811a14bb26be272c0c09e12765",
+      "status": "reject",
+      "tactic": "rw [single_punctured_sum, abs_neg]\napply quadratic_abs_le_one",
+      "wall": 7.567595
+    },
+    "bound": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "diagnostic": "'TwinGoldFqt.godelProbe' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "exit": 0,
+      "log": "./Check.lean:30:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n./Check.lean:34:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n./Check.lean:30:4: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n./Check.lean:34:4: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n'TwinGoldFqt.godelProbe' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "log_sha256": "0fb28e7f60756a8ed866f35c2da9c8e08614ede2404fa401e0b8ec9cf1a655ec",
+      "sha256": "1588f8b40e9f1b429e951079896eaff18c7a6aed50852daf5cf8873a43263393",
+      "status": "certified",
+      "tactic": "rw [single_punctured_sum L hL a b, abs_neg]\napply quadratic_abs_le_one",
+      "wall": 6.342839
+    },
+    "erase_proof": {
+      "axioms": [],
+      "diagnostic": "./Check.lean:69:46: error: unsolved goals",
+      "exit": 1,
+      "log": "./Check.lean:30:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n./Check.lean:34:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n./Check.lean:30:4: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n./Check.lean:34:4: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n./Check.lean:69:46: error: unsolved goals\nL : Type u_1\ninst✝² : Field L\ninst✝¹ : Fintype L\ninst✝ : DecidableEq L\nhL : ringChar L ≠ 2\na b : L\n⊢ ringChar L ≠ 2\n'TwinGoldFqt.godelProbe' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "log_sha256": "e16d0a3914c76844c57653db473bad274bd7bb7231380388d60f10f4484397d6",
+      "sha256": "6e86f1ccae2799ce652ae95c96f8559057ac9649ee3618d441ece721116e5125",
+      "status": "reject",
+      "tactic": "rw [single_punctured_sum L _ a b, abs_neg]\napply quadratic_abs_le_one",
+      "wall": 6.505491
+    },
+    "one_more_step": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "diagnostic": "'TwinGoldFqt.godelProbe' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "exit": 0,
+      "log": "./Check.lean:30:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n./Check.lean:34:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n./Check.lean:30:4: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n./Check.lean:34:4: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n'TwinGoldFqt.godelProbe' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "log_sha256": "0fb28e7f60756a8ed866f35c2da9c8e08614ede2404fa401e0b8ec9cf1a655ec",
+      "sha256": "8a9e6159d9e9a82dce8dd2831492a2d99ac818aa04a4e65845e0fcc47336bb06",
+      "status": "certified",
+      "tactic": "rw [single_punctured_sum, abs_neg]\napply quadratic_abs_le_one\nassumption",
+      "wall": 5.971464
+    },
+    "proof_only": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "diagnostic": "'TwinGoldFqt.godelProbe' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "exit": 0,
+      "log": "./Check.lean:30:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n./Check.lean:34:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n./Check.lean:30:4: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n./Check.lean:34:4: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n'TwinGoldFqt.godelProbe' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "log_sha256": "0fb28e7f60756a8ed866f35c2da9c8e08614ede2404fa401e0b8ec9cf1a655ec",
+      "sha256": "7eec7993f8da5e1611f5c69a3ae60b271d3454dd86bb3e0c0a5e5732d35e3591",
+      "status": "certified",
+      "tactic": "rw [single_punctured_sum _ hL _ _, abs_neg]\napply quadratic_abs_le_one",
+      "wall": 7.330688
+    }
+  }
+}

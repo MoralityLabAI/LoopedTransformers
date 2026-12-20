@@ -66,10 +66,12 @@ def verify():
             assert set(decisions["cases"])==set(observed)
             for i,row in observed.items():
                 for a,r in decisions["cases"][i].items():
-                    broad=a=="breadth"
-                    plan=decisions["plans"][i]["soft1" if broad else a]
+                    broad=a in ("breadth","equal_seconds","deep_search")
+                    policy=("soft10" if a=="deep_search" else "soft1") if broad else a
+                    plan=decisions["plans"][i][policy]
                     assert sorted(plan[0])==sorted(IDS)
-                    assert charge(plan,row["attempts"],6 if broad else 1)==r
+                    seconds=decisions["cases"][i]["soft10"]["wall"] if a=="equal_seconds" else 30
+                    assert charge(plan,row["attempts"],6 if broad else 1,seconds)==r
         for name,d,t,_ in tasks():
             if t["task_id"] not in observed:
                 continue

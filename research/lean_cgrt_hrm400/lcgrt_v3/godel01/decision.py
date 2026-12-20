@@ -15,7 +15,8 @@ ARMS = ("flat4", "add6", "dense6", "soft6", "shuffled6", "bind6", "sham6",
         "soft1", "soft3", "soft10", "dense1", "dense3", "dense10", "add1", "add3", "add10")
 CONTRASTS = [("dense6","flat4"),("dense6","add6"),("soft6","dense6"),
              ("soft6","shuffled6"),("bind6","soft6"),("bind6","sham6"),
-             ("soft10","soft1"),("soft10","breadth"),("dense6","syntax")]
+             ("soft10","soft1"),("soft10","breadth"),("dense6","syntax"),
+             ("soft10","equal_seconds"),("deep_search","breadth")]
 
 
 def order(goal, output):
@@ -90,6 +91,10 @@ def evaluate(rows, seed):
         assert all(a in outputs[i] for a in ARMS)
         raw[i] = {a:charge(p,row["attempts"]) for a,p in plans[i].items()}
         raw[i]["breadth"] = charge(plans[i]["soft1"],row["attempts"],6)
+        # Reinvest the actual K10 elapsed allowance, or give both 6 calls and 30 s.
+        raw[i]["equal_seconds"] = charge(plans[i]["soft1"],row["attempts"],6,
+                                           raw[i]["soft10"]["wall"])
+        raw[i]["deep_search"] = charge(plans[i]["soft10"],row["attempts"],6)
     write(OUT/f"decisions-{seed}.json",dict(plans=plans,cases=raw))
     result = {}
     for a,b in CONTRASTS:
@@ -106,6 +111,8 @@ def evaluate(rows, seed):
             groups[r["module"]].append(tuple(data[j]["correct"]-data[b]["correct"] for j in (a,sham)))
         pilot(f"pilot-{seed}-{a}", groups)
     frontier = {}
+    for a in ("equal_seconds","deep_search","breadth"):
+        frontier[a]=summarize([raw[i][a] for i in rows])
     for arm in (*ARMS,"syntax"):
         for cap, seconds in [(1,30),(2,30),(3,30),(6,30),(6,10),(6,60)]:
             rs = [charge(plans[i][arm],rows[i]["attempts"],cap,seconds) for i in rows]
@@ -114,6 +121,18 @@ def evaluate(rows, seed):
     common = [i for i,r in rows.items() if r["name"] in full]
     historical = {a:paired([raw[i][a]["correct"] for i in common],
                            [full[rows[i]["name"]] for i in common]) for a in (*ARMS,"syntax","breadth")}
+    matched = {}
+    if len(common)==20 and len(rows)>20:
+        for a,b in CONTRASTS:
+            tag=f"loaded-{seed}-{a}-{b}"
+            outcomes=[dict(case_id=i,root_id=rows[i]["module"],
+                      candidate_correct=raw[i][a]["correct"],control_correct=raw[i][b]["correct"])
+                      for i in common]
+            gate(tag,outcomes)
+            matched[tag]=paired([r["candidate_correct"] for r in outcomes],
+                                [r["control_correct"] for r in outcomes])
+    loaded_cost = {a:summarize([raw[i][a] for i in common]) for a in
+                   (*ARMS,"syntax","breadth","equal_seconds","deep_search")}
     # Only interpret after gate and preflight receipts have been generated.
     paths = defaultdict(dict)
     for i,r in rows.items():
@@ -141,7 +160,8 @@ def evaluate(rows, seed):
     transitions = {a:dict(Counter(h[3] for seq in data.values() for h in seq[1:]))
                    for a,data in paths.items()}
     write(OUT/f"summary-{seed}.json",dict(n=len(rows), paired=result, frontier=frontier,
-          historical_n=len(common), historical_unmatched=historical, paths=paths, transitions=transitions))
+          historical_n=len(common), historical_unmatched=historical, paths=paths, transitions=transitions,
+          loaded_paired=matched, loaded_cost=loaded_cost))
 
 
 def receipts():
