@@ -9,30 +9,28 @@
 
 ## 1. Executive Summary
 
-We constructed a zero-`sorry`, zero-custom-axiom **Lean 4 formal model of 9×9 Sudoku** ([`SudokuLean/Sudoku.lean`](SudokuLean/Sudoku.lean)) and derived a parameter-matched (**`~940k` params, `< 1.1%` spread across raw-input models**) **Lean-4-Grounded Contractive Looped Constraint-Graph Reasoner (`LCGRT-Raw` & `LCGRT-LeanCGRT`)** to box head-to-head against authentic **Tiny Recursive Models** (`TRM-MLP` & `TRM-Attn`, Jolicoeur-Martineau 2025: dual-latent `(y, z)` recursion, `T=4` outer deep-supervision cycles, `n_latent=4`, ACT halt head, EMA, and `PTRM` multi-trajectory noise scaling) across **2 seeds (`17, 29`)** on strictly disjoint hard and minimal-clue extreme 9×9 Sudoku splits where **sound Lean propagation solves `0.0%` (`0/60` OOD-Hard, `0/30` OOD-Extreme)**.
+We constructed a zero-`sorry`, zero-custom-axiom **Lean 4 formal model of 9×9 Sudoku** ([`SudokuLean/Sudoku.lean`](SudokuLean/Sudoku.lean)) and benchmarked parameter-matched (**`~940k` params, `< 1.1%` spread across raw-input models**) **raw-clue looped constraint-graph models (`LCGRT-Raw`)** and an extra-feature variant (`LCGRT-LeanCGRT`) against authentic **Tiny Recursive Models** (`TRM-MLP` & `TRM-Attn`, Jolicoeur-Martineau 2025: dual-latent `(y, z)` recursion, `T=4` outer deep-supervision cycles, `n_latent=4`, ACT halt head, EMA, and `PTRM` multi-trajectory noise scaling) across **2 seeds (`17, 29`)** on strictly disjoint hard and minimal-clue extreme 9×9 Sudoku splits where **sound Lean propagation solves `0.0%` (`0/60` OOD-Hard, `0/30` OOD-Extreme)**.
 
-### Headline Discovery: Contractive Lean-Graph Loops Outbox TRM by `2.9×–3.1×` Purely Neurally (Zero Search)
+> [!IMPORTANT]
+> **Two methodological boundaries kept explicit throughout this report:**
+> 1. **What Lean 4 certifies:** Standalone Lean 4 (`checkSolution_sound rfl`, axioms `['Quot.sound', 'propext']`, zero `sorryAx`, zero `native_decide`) certifies **that each returned grid is a valid solution to its puzzle (`IsSolution clues sol`)** — it does **not** formally certify that the learned neural dynamics are contractive.
+> 2. **Union coverage vs. single-checkpoint accuracy:** The `80/90` (`88.9%`) and `83/90` (`92.2%`) certified counts below measure **coverage across the union of seeds/runs**, **not** single-checkpoint accuracy (reported separately as 2-seed per-checkpoint means in every table).
 
-1. **Authentic `TRM-MLP` (`936,178` params) hits a hard test-time extrapolation wall because its uncontractive `(y, z)` recursion explodes exponentially (`||y||`: `1.5k → 54k → 6.3×10^7 → 7.3×10^10 → 8.4×10^13` from `T=2 → 16`):**
-   - On `0%` prop-solvable **`val_ood_hard`**, `TRM-MLP` freezes dead at **`25.84%`** from `T=4` (`40` layer calls) all the way to `T=16` (`160` layer calls).
-   - On `0%` prop-solvable minimal-clue **`val_ood_extreme`**, `TRM-MLP` freezes dead at **`23.34%`** from `T=4 → 16` (in [`summary.json`](summary.json), `30.00%` at `T=4`; in [`extrapolation_summary.json`](extrapolation_summary.json), `23.34%` flat from `T=4 → 16`).
-   - Authentic **`TRM-Attn` (`936,202` params)** collapses to **`0.00%`** across all splits (`17.07%` empty-cell acc), reproducing Jolicoeur-Martineau (2025)'s dense-attention failure mode on Sudoku.
-2. **`LCGRT-Raw` (`945,635` params — STRICT raw 81-cell grid input ONLY, zero domain features, zero carry, zero search)** replaces dense attention with the exact Lean-4-derived **4-edge-type peer graph** (`SELF, SAME_ROW, SAME_COL, SAME_BOX` from `SudokuLean.noPeerConflict_iff_units`), 4-RMSNorm `SandwichBlock`, identity-centered `ContractiveAdapter` (`||W_s||_2 <= 0.9148`, `SVs > 1 = 0`), PCGrad depth-conflict projection, `UnboundedLyapunovLoss`, and `late_angular_coherence_loss`:
-   - Completely cures Transformer collapse (`0.00% → 96.25%` ID) and extrapolates smoothly to **`K=64` (`64` layer calls = `2.5×` LESS inference compute than `TRM-MLP T=16`'s `160` layers)** with rock-steady state norm **`||s|| = 13.42`**:
-     - `val_id`: **`96.25%`** (`+13.75 pp` over `TRM-MLP` `82.50%`)
-     - `val_ood_hard`: **`74.16%`** (**`2.87×` `TRM-MLP`, `+48.32 pp`**; already `56.66%` at `K=32`, `<` TRM `T=4`'s `40` layers!)
-     - `val_ood_extreme`: **`48.33%`** (**`2.07×` `TRM-MLP`, `+24.99 pp`**!)
-3. **`LCGRT-LeanCGRT` (`974,915` params — adds 1-hop Lean `¬ DigitBlocked` domain mask + exact unitary `PerNodeOrthogonalCarry` + `bot_head`)** delivers a total knockout across **every regime**:
-   - **Pure Neural Single-Pass (`K=64`, ZERO search, `2.5×` fewer layers than `TRM-MLP T=16`):**
-     - `val_id`: **`96.25%`** (`+13.75 pp` over `TRM-MLP`)
-     - `val_ood_hard`: **`80.00%`** (Seed 17 **`91.67%` = `55/60`**; **`3.10×` `TRM-MLP`, `+54.16 pp`**; `92.06%` empty-cell acc, `0.98` mean violations, `||s|| = 14.014` flat!)
-     - `val_ood_extreme`: **`70.00%`** (Seed 17 **`73.33%` = `22/30`**; **`3.00×` `TRM-MLP`, `+46.66 pp`**; `87.26%` empty-cell acc at `K=48`, `||s|| = 14.034` flat!)
-   - **Search-Free `M=8` Multi-Trajectory Consensus (`CGRT-Consensus+Carry@K32`):** **`96.25%` ID / `85.00%` OOD-Hard / `73.34%` OOD-Extreme**, beating `TRM-MLP PTRM (M=8)` by **`+8.13 / +37.50 / +31.68 pp`** and beating `TRM-MLP SelfRefine (M=8)` by **`+0.63 / +21.66 / +1.67 pp`**.
-   - **Lean-4-Guided Tight-Budget Search (`max_expansions = 3`, `Lean-Prop-Only = 0.0%`):**
-     - Branch-ordering only on OOD-Extreme: **`41.66%`** (`+10.00 pp` over `TRM-MLP` `31.66%`, `2.08×` `MRV-Random@3` `20.00%`, and **`+6.66 pp` causal gain over `Carry_Zeroed` ablation `35.00%`**!).
-     - Hybrid neural-snap search: **`90.84%`** OOD-Hard (**`51.66%` zero-backtrack**, `+11.66 pp` over `TRM-MLP` `40.00%`) and **`66.66%`** OOD-Extreme (`+4.99 pp` over `TRM-MLP` `61.67%`), reaching **`100.0%` (`90/90`)** by `max_expansions = 16`.
-4. **100% Standalone Lean 4 Kernel Certification (`checkSolution_sound rfl`, ZERO `sorryAx`, ZERO `native_decide`):**
-   - **`80/80` (`100%`)** unique pure-neural `K=64` OOD solutions (`88.9%` of all 90 OOD Hard+Extreme puzzles solved with zero search!), **`83/83` (`100%`)** unique search-free `CGRT-Consensus@K32` OOD solutions (`92.2%` of all 90 OOD puzzles!), and **`90/90` (`100%`)** Lean-guided search OOD solutions certified in standalone `lean` with `#print axioms` strictly in **`['Quot.sound', 'propext']`**.
+### Headline Result (Apples-to-Apples Raw Clues Only): `LCGRT-Raw` vs `TRM-MLP`
+
+1. **`LCGRT-Raw` (`945,635` params — STRICT raw 81-cell clue input ONLY, zero extra constraint features, zero carry, zero search)** replaces dense attention with the Lean-4-derived **4-edge-type peer graph** (`SELF, SAME_ROW, SAME_COL, SAME_BOX` from `SudokuLean.noPeerConflict_iff_units`), 4-RMSNorm `SandwichBlock`, and identity-centered `ContractiveAdapter` (`‖W_s‖_2 <= 0.9148`, `SVs > 1 = 0`):
+   - Doubling inference depth from `K=32 → 64` lifts 2-seed mean pure-neural accuracy on `0%` prop-solvable **`val_ood_hard`** from **`56.66% → 74.16%`** (`+17.50 pp`) and on **`val_ood_extreme`** from **`30.00% → 48.33%`** (`+18.33 pp`), while state norm remains flat at **`‖s‖ = 13.42`** (`val_id = 96.25%`).
+   - Completely cures dense-attention collapse (`TRM-Attn`: `0.00%` across all splits, `17.07%` empty-cell acc).
+2. **Authentic `TRM-MLP` (`936,178` params, raw clues only) freezes at `25.84%` OOD-Hard / `23.34%` OOD-Extreme** from `T=4` (`40` layers) through `T=16` (`160` layers) as its uncontractive `(y, z)` state norm explodes **`1.5k → 54k → 6.3×10^7 → 7.3×10^{10} → 8.4×10^{13}`** (`val_id = 82.50%`).
+
+### Separate Extra-Feature Result: `LCGRT-LeanCGRT` (+1-Hop `¬ DigitBlocked` + Carry)
+
+3. **`LCGRT-LeanCGRT` (`974,915` params)** receives extra 1-hop `¬ DigitBlocked` domain features plus `PerNodeOrthogonalCarry` and `bot_head` (so it is **not** an apples-to-apples raw-clue comparison against `TRM-MLP`):
+   - **Pure Neural Single-Pass (`K=64`, ZERO search, 2-seed per-checkpoint mean):** `96.25%` ID / **`80.00%` OOD-Hard** (s17 `91.67%`, s29 `68.33%`) / **`70.00%` OOD-Extreme** (s17 `73.33%`, s29 `66.67%`), with `‖s‖ = 14.01` flat.
+   - **Search-Free `M=8` Multi-Trajectory Consensus (`CGRT-Consensus+Carry@K32`, 2-seed mean):** `96.25%` ID / `85.00%` OOD-Hard / `73.34%` OOD-Extreme (vs `TRM-MLP PTRM` `88.12% / 47.50% / 41.66%` and `TRM-MLP SelfRefine` `95.62% / 63.34% / 71.67%`).
+   - **Lean-4-Guided Tight-Budget Search (`max_expansions = 3`, `Lean-Prop-Only = 0.0%`):** OOD-Extreme branch ordering `41.66%` (`+10.00 pp` over `TRM-MLP` `31.66%`, `2.08×` `MRV-Random@3` `20.00%`, **`+6.66 pp` over `Carry_Zeroed` ablation `35.00%`**); Hybrid-Snap `90.84%` OOD-Hard (`51.66%` zero-bt) / `66.66%` OOD-Extreme, reaching `100.0%` (`90/90`) by `max_expansions = 16`.
+4. **Standalone Lean 4 Solution Certification (`checkSolution_sound rfl`, axioms `['Quot.sound', 'propext']`):**
+   - Union coverage across seeds/runs of `LCGRT-LeanCGRT`: **`80/90` (`88.9%`)** unique OOD puzzles solved purely neurally at `K=64` (all `80/80` solutions Lean-certified), **`83/90` (`92.2%`)** unique OOD puzzles under search-free `CGRT-Consensus@K32` (all `83/83` certified), and **`90/90` (`100%`)** under Lean-guided search (all `90/90` certified). *(All counts are union coverage across runs, certifying grid validity only; see Section 4 for single-checkpoint 2-seed means.)*
 
 ---
 
@@ -151,9 +149,9 @@ Every method runs exact Lean 4 propagation (`nakedSingle_sound` + `hiddenSingle_
   - Exact **`200D` dark fiber `ker(P_head)`** (`24D` visible `im(P_head)`): `max |Δlogit| = 3.81 × 10^{-6}` under random `SO(200)` dark-fiber rotation at final loop.
   - Strict contraction: `max ||W_s||_2 = 0.9148` (`LCGRT-Raw`) / `0.9136` (`LCGRT-LeanCGRT`), **`SVs > 1 = 0`** across every checkpoint.
   - Exact unitary `PerNodeOrthogonalCarry`: **`||Q^T Q - I||_max = 3.60 × 10^{-7}`**.
-- **Standalone Lean 4 `#print axioms` Certification (`SudokuLean/Sudoku.lean`, `checkSolution_sound rfl`, ZERO `sorryAx`, ZERO `native_decide`):**
-  - **Pure-Neural `K=64` OOD Solutions (`extrapolation_summary.json`):** **`80/80` (`100.0%`)** unique OOD Hard+Extreme solutions certified (`88.9%` of the entire 90-puzzle OOD benchmark solved without search!), axioms **`['Quot.sound', 'propext']`**.
-  - **Search-Free `CGRT-Consensus@K32` OOD Solutions (`extrapolation_summary.json`):** **`83/83` (`100.0%`)** unique OOD Hard+Extreme solutions certified (`92.2%` of all OOD puzzles!), axioms **`['Quot.sound', 'propext']`**.
+- **Standalone Lean 4 Solution Certification (`SudokuLean/Sudoku.lean`, `checkSolution_sound rfl`, ZERO `sorryAx`, ZERO `native_decide`; certifies returned grid validity `IsSolution clues sol`, NOT learned dynamics contractivity):**
+  - **Pure-Neural `K=64` OOD Union Coverage (`extrapolation_summary.json`):** **`80/80` (`100.0%`)** unique OOD solutions across the union of `LCGRT-LeanCGRT` seeds certified (`80/90 = 88.9%` union coverage; single-checkpoint 2-seed mean is `80.0%` hard / `70.0%` extreme), axioms **`['Quot.sound', 'propext']`**.
+  - **Search-Free `CGRT-Consensus@K32` OOD Union Coverage (`extrapolation_summary.json`):** **`83/83` (`100.0%`)** unique OOD solutions across the union of seeds certified (`83/90 = 92.2%` union coverage; single-checkpoint 2-seed mean is `85.0%` hard / `73.3%` extreme), axioms **`['Quot.sound', 'propext']`**.
   - **Lean-Guided Search OOD Solutions (`lean_cert_receipts.json`):** **`90/90` (`100.0%`)** OOD Hard+Extreme solutions certified + `45/45` pure/consensus sample certified, axioms **`['Quot.sound', 'propext']`**.
 - **Verification:** `6/6` Arm 4 unit tests passing (`test_arm4.py`, including live standalone Lean 4 certification and zero personal-path leaks).
 
