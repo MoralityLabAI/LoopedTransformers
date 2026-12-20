@@ -1,0 +1,363 @@
+{
+  "seeds": [
+    "17",
+    "29",
+    "43"
+  ],
+  "family_order": [
+    "fam2_fresh_hard",
+    "fam3_fresh_extreme",
+    "fam4_centrosym_hard"
+  ],
+  "datasets": {
+    "arm4": {
+      "split_sha256": "84fd087efe1a252e76d546addce668854c8ccd3e2f88253fe4f383d873eac134",
+      "unique_and_template_solved": {
+        "train": 500,
+        "val_id": 80,
+        "val_ood_hard": 60,
+        "val_ood_extreme": 30
+      }
+    },
+    "arm4b": {
+      "split_sha256": "d7a0f3e1d33508036249f51ad9e92dc592300d415f6c10690839feb44ec9b650",
+      "unique_and_template_solved": {
+        "train_fresh": 500,
+        "fam1_fresh_id": 80,
+        "fam2_fresh_hard": 60,
+        "fam3_fresh_extreme": 40,
+        "fam4_centrosym_hard": 40
+      }
+    }
+  },
+  "arm4_raw_hard_by_seed_17_29": {
+    "32": [
+      33,
+      35
+    ],
+    "64": [
+      44,
+      45
+    ]
+  },
+  "counts": {
+    "seed_family_depth_rows": 528,
+    "calibrated_depths": 44,
+    "iqr_over_median_pct_min_median_max": [
+      15.52,
+      39.4,
+      94.6
+    ],
+    "adapter_sigma_range": [
+      0.9136,
+      0.9157
+    ]
+  },
+  "budget_checks": {
+    "model_family_budget_cells": 96,
+    "deepest_measured_within_budget": {
+      "t_K64": {
+        "G0_S0_Dense_PreLN": {
+          "depth": 64,
+          "median_ms_per_puzzle": 3.2189,
+          "ood_by_seed": [
+            100,
+            81,
+            113
+          ],
+          "ood_weighted_pct": 70.0,
+          "family_pct": [
+            68.33,
+            65.0,
+            77.5
+          ]
+        },
+        "G1_S0_Peer_PreLN": {
+          "depth": 96,
+          "median_ms_per_puzzle": 4.2537,
+          "ood_by_seed": [
+            117,
+            94,
+            66
+          ],
+          "ood_weighted_pct": 65.95,
+          "family_pct": [
+            62.78,
+            65.83,
+            70.83
+          ]
+        },
+        "G0_S1_Dense_Stab": {
+          "depth": 64,
+          "median_ms_per_puzzle": 3.8382,
+          "ood_by_seed": [
+            114,
+            113,
+            139
+          ],
+          "ood_weighted_pct": 87.14,
+          "family_pct": [
+            87.78,
+            85.0,
+            88.33
+          ]
+        },
+        "G1_S1_Peer_Stab": {
+          "depth": 64,
+          "median_ms_per_puzzle": 4.4848,
+          "ood_by_seed": [
+            89,
+            99,
+            91
+          ],
+          "ood_weighted_pct": 66.43,
+          "family_pct": [
+            67.78,
+            59.17,
+            71.67
+          ]
+        },
+        "TRM_MLP_Base": {
+          "depth": 16,
+          "median_ms_per_puzzle": 4.4048,
+          "ood_by_seed": [
+            24,
+            23,
+            26
+          ],
+          "ood_weighted_pct": 17.38,
+          "family_pct": [
+            16.67,
+            15.0,
+            20.83
+          ]
+        },
+        "TRM_MLP_Stab": {
+          "depth": 12,
+          "median_ms_per_puzzle": 4.0323,
+          "ood_by_seed": [
+            119,
+            120,
+            124
+          ],
+          "ood_weighted_pct": 86.43,
+          "family_pct": [
+            88.89,
+            84.17,
+            85.0
+          ]
+        }
+      },
+      "t_K96": {
+        "G0_S0_Dense_PreLN": {
+          "depth": 96,
+          "median_ms_per_puzzle": 5.2205,
+          "ood_by_seed": [
+            100,
+            69,
+            105
+          ],
+          "ood_weighted_pct": 65.24,
+          "family_pct": [
+            62.22,
+            60.83,
+            74.17
+          ]
+        },
+        "G1_S0_Peer_PreLN": {
+          "depth": 96,
+          "median_ms_per_puzzle": 4.2537,
+          "ood_by_seed": [
+            117,
+            94,
+            66
+          ],
+          "ood_weighted_pct": 65.95,
+          "family_pct": [
+            62.78,
+            65.83,
+            70.83
+          ]
+        },
+        "G0_S1_Dense_Stab": {
+          "depth": 96,
+          "median_ms_per_puzzle": 6.6363,
+          "ood_by_seed": [
+            115,
+            116,
+            139
+          ],
+          "ood_weighted_pct": 88.1,
+          "family_pct": [
+            88.89,
+            86.67,
+            88.33
+          ]
+        },
+        "G1_S1_Peer_Stab": {
+          "depth": 96,
+          "median_ms_per_puzzle": 7.0278,
+          "ood_by_seed": [
+            92,
+            100,
+            91
+          ],
+          "ood_weighted_pct": 67.38,
+          "family_pct": [
+            68.33,
+            61.67,
+            71.67
+          ]
+        },
+        "TRM_MLP_Base": {
+          "depth": 16,
+          "median_ms_per_puzzle": 4.4048,
+          "ood_by_seed": [
+            24,
+            23,
+            26
+          ],
+          "ood_weighted_pct": 17.38,
+          "family_pct": [
+            16.67,
+            15.0,
+            20.83
+          ]
+        },
+        "TRM_MLP_Stab": {
+          "depth": 16,
+          "median_ms_per_puzzle": 5.4234,
+          "ood_by_seed": [
+            123,
+            125,
+            124
+          ],
+          "ood_weighted_pct": 88.57,
+          "family_pct": [
+            90.56,
+            86.67,
+            87.5
+          ]
+        }
+      }
+    }
+  },
+  "depth_sweep_ood_pct": {
+    "G0_S0_Dense_PreLN": {
+      "8": 0.24,
+      "16": 41.43,
+      "24": 65.95,
+      "32": 71.19,
+      "48": 71.19,
+      "64": 70.0,
+      "96": 65.24
+    },
+    "G1_S0_Peer_PreLN": {
+      "8": 3.57,
+      "16": 55.95,
+      "24": 69.52,
+      "32": 69.76,
+      "48": 68.1,
+      "64": 67.38,
+      "96": 65.95
+    },
+    "G0_S1_Dense_Stab": {
+      "8": 18.1,
+      "16": 45.95,
+      "24": 69.76,
+      "32": 80.71,
+      "48": 84.76,
+      "64": 87.14,
+      "96": 88.1
+    },
+    "G1_S1_Peer_Stab": {
+      "8": 0.24,
+      "16": 28.81,
+      "24": 49.76,
+      "32": 58.57,
+      "48": 65.0,
+      "64": 66.43,
+      "96": 67.38
+    },
+    "TRM_MLP_Base": {
+      "1": 1.9,
+      "2": 16.19,
+      "4": 17.38,
+      "6": 17.38,
+      "8": 17.38,
+      "12": 17.38,
+      "16": 17.38,
+      "24": 0.0
+    },
+    "TRM_MLP_Stab": {
+      "1": 1.67,
+      "2": 32.14,
+      "4": 71.9,
+      "6": 80.71,
+      "8": 84.05,
+      "12": 86.43,
+      "16": 88.57,
+      "24": 89.76
+    }
+  },
+  "original_pool_arithmetic_only": {
+    "G0_S1_Dense_Stab": {
+      "depth": 96,
+      "median_ms_per_puzzle": 6.6363,
+      "ood_by_seed": [
+        115,
+        116,
+        139
+      ],
+      "ood_weighted_pct": 88.1,
+      "family_pct": [
+        88.89,
+        86.67,
+        88.33
+      ],
+      "reported_union_only": 140
+    },
+    "G1_S1_Peer_Stab": {
+      "depth": 96,
+      "median_ms_per_puzzle": 7.0278,
+      "ood_by_seed": [
+        92,
+        100,
+        91
+      ],
+      "ood_weighted_pct": 67.38,
+      "family_pct": [
+        68.33,
+        61.67,
+        71.67
+      ],
+      "reported_union_only": 114
+    },
+    "TRM_MLP_Stab": {
+      "depth": 24,
+      "median_ms_per_puzzle": 9.4012,
+      "ood_by_seed": [
+        126,
+        126,
+        125
+      ],
+      "ood_weighted_pct": 89.76,
+      "family_pct": [
+        91.67,
+        88.33,
+        88.33
+      ],
+      "reported_union_only": 136
+    }
+  },
+  "independent_lean_reference_check": {
+    "reference_grids": 140,
+    "source_sha256_prefixes": [
+      "f3c8e4c5580acb91",
+      "dec4b6546132102e",
+      "46e35b5e0154849a",
+      "12eba40d0091d289",
+      "c81f51eee7e3a894"
+    ]
+  }
+}
