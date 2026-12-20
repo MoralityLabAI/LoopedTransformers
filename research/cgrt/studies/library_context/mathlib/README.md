@@ -1,5 +1,7 @@
 # Retrieval inside real Mathlib proofs
 
+For search without a known destination module, see [the full-catalog extension](global/README.md) and [its results](global/RESULTS.md). The original scoped experiment is retained below.
+
 [Results](RESULTS.md) · [Per-query ranks](scores.tsv) · [Development design](PLAN.md)
 
 Given a proof application with the theorem name missing, which declaration in the requested module accepts its arguments and proves the expected result? This extension of the [Nat pilot](../README.md) uses the compiled proofs of [Mathlib 4.35.0](https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679). It operates locally on a previously built checkout. No inference service or network access is required for training or verification.

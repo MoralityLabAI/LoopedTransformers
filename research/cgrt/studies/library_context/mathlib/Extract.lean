@@ -60,9 +60,14 @@ structure Search where
   source : Name
   scopes : Std.HashSet Name
   used : Std.HashSet Name
+  -- Replay a frozen proof location without looking up the old module or bucket.
+  atPosition : Option Nat := none
 
 def consider (s : Search) (ctx : LocalContext) (e : Expr) (position : Nat) : Option Hole := do
   let .const n us := e.getAppFn | none
+  if let some wanted := s.atPosition then
+    guard (position == wanted)
+    return ⟨e, ctx, .anonymous, #[], position⟩
   let ar := e.getAppNumArgs
   guard (ar > 0 && ar ≤ 8 && !s.used.contains n)
   let scope := moduleOf s.env n
@@ -192,8 +197,120 @@ def record (env : Environment) (caller : Name) (h : Hole)
   return some (Json.mkObj [("query", query), ("witness", toJson original.toString),
                           ("candidates", Json.arr candidates)])
 
+/- Cross-module replay. Candidate order is frozen by the global ranker.
+   Module names load already chosen declarations, never generate a shortlist. -/
+structure GlobalPlan where
+  caller : String
+  source : String
+  position : Nat
+  orders : Array (Array String)
+  deriving FromJson
+
+/-- No theorem may justify itself, even through an intermediate declaration.
+    Imported modules are topologically ordered, so earlier ones cannot use caller. -/
+def circular (env : Environment) (caller candidate : Name) : Bool := Id.run do
+  let some src := env.getModuleIdxFor? caller | return true
+  let mut stack := [candidate]
+  let mut visited : Std.HashSet Name := ∅
+  while !stack.isEmpty do
+    let n := stack.head!
+    stack := stack.tail!
+    if n == caller then return true
+    if visited.contains n then continue
+    visited := visited.insert n
+    let some idx := env.getModuleIdxFor? n | continue
+    if idx.toNat < src.toNat then continue
+    let some c := env.find? n | continue
+    for dep in c.type.getUsedConstants do stack := dep :: stack
+    if let some v := c.value? (allowOpaque := true) then
+      for dep in v.getUsedConstants do stack := dep :: stack
+  return false
+
+def checkGlobal (env : Environment) (cards : Std.HashMap String Name) (p : GlobalPlan)
+    (offset : Nat) : IO Json := do
+  let some caller := cards[p.caller]? | throw (IO.userError s!"missing caller {p.caller}")
+  let some (.thmInfo t) := env.find? caller | throw (IO.userError "invalid caller")
+  if (moduleOf env caller).toString != p.source then throw (IO.userError "wrong caller module")
+  let s : Search := ⟨env, p.source.toName, ∅, ∅, some p.position⟩
+  let (_, some h) := visit s {} t.value 0 | throw (IO.userError "site missing")
+  let .const original levels := h.app.getAppFn | throw (IO.userError "invalid head")
+  let args := h.app.getAppArgs
+  let target ← checkedType env h.ctx h.app
+  let mut facts := #[signature target]
+  for a in args do facts := facts.push (signature (← checkedType env h.ctx a))
+  let query := Json.mkObj [("facts", toJson facts), ("args", toJson (args.map signature)),
+                            ("universes", toJson levels.length)]
+  if p.orders.size != 3 then throw (IO.userError "expected three methods")
+  let mut results := #[]
+  for j in [:3] do
+    let arm := (offset + j) % 3
+    let names := p.orders[arm]!
+    if names.back? != some original.toString || (Std.HashSet.ofArray names).size != names.size then
+      throw (IO.userError "invalid verification bound")
+    let mut checks := 0
+    let mut cyclic := 0
+    let mut spent := 0
+    let mut solved := false
+    for key in names do
+      let some name := cards[key]? | throw (IO.userError s!"missing candidate {key}")
+      let some c := env.find? name | throw (IO.userError "missing declaration")
+      if name == caller || !publicThm c || c.levelParams.length != levels.length ||
+          c.type.getForallArity != args.size then throw (IO.userError s!"ineligible {key}")
+      let app := mkAppN (.const name levels) args
+      let start ← IO.monoNanosNow
+      let ok ← verifies env h target app
+      spent := spent + ((← IO.monoNanosNow) - start)
+      checks := checks + 1
+      if !ok then continue
+      if circular env caller name then
+        cyclic := cyclic + 1
+        continue
+      let packet := Json.mkObj [("query", query), ("name", toJson key),
+        ("module", toJson (moduleOf env name).toString), ("requires", toJson (obligations c args))]
+      if !fits packet.compress then continue
+      results := results.push (Json.mkObj [("packet", packet), ("checks", toJson checks),
+        ("cyclic", toJson cyclic), ("arm", toJson arm), ("check_ns", toJson spent)])
+      solved := true
+      break
+    unless solved do throw (IO.userError s!"no admissible solution for {p.caller}")
+  return Json.mkObj [("caller", toJson p.caller), ("results", Json.arr results)]
+
+def globalRun (manifest dest file mathlib : String) : IO Unit := do
+  initSearchPath (← findSysroot)
+  let mut mods : Std.HashSet Name := ∅
+  let mut plans := #[]
+  for line in ← IO.FS.lines manifest do mods := mods.insert line.trimAscii.toString.toName
+  for line in ← IO.FS.lines file do
+    let .ok p := Json.parse line >>= (fromJson? (α := GlobalPlan))
+      | throw (IO.userError "invalid global plan")
+    plans := plans.push p
+    mods := mods.insert p.source.toName
+  -- Supply explicit artifact paths for cached Mathlib modules. No interpreter IR is needed.
+  let base := System.FilePath.mk mathlib
+  let mut arts : NameMap ImportArtifacts := {}
+  for line in ← IO.FS.lines (base / "Mathlib.lean") do
+    if !line.startsWith "public import Mathlib." then continue
+    let n := ((line.drop 14).toString.trimAscii).toString
+    let f := base / ".lake" / "build" / "lib" / "lean" / ((n.replace "." "/") ++ ".olean")
+    arts := arts.insert n.toName (.ofArrays #[#[f, f.addExtension "server", f.addExtension "private"], #[]])
+  let order := mods.toArray.qsort (fun a b => a.toString < b.toString)
+  let env ← importModules (order.map fun n => { module := n, importAll := true }) {}
+    (leakEnv := true) (arts := arts)
+  let mut cards : Std.HashMap String Name := ∅
+  for mod in order do
+    for c in theorems env mod do cards := cards.insert c.name.toString c.name
+  let out ← IO.FS.Handle.mk dest .write
+  for i in [:plans.size] do
+    let some p := plans[i]? | throw (IO.userError "missing site")
+    out.putStrLn (← checkGlobal env cards p i).compress
+    out.flush
+  IO.println s!"{plans.size} global sites verified"
+
 def main (args : List String) : IO Unit := do
   let manifest :: dest :: rest := args | throw (IO.userError "expected modules.txt and output JSONL")
+  if let ["--global", path, lib] := rest then return ← globalRun manifest dest path lib
+  let exportSites := rest == ["--sites"]
+  let rest := if exportSites then [] else rest
   let mut plans : Std.HashMap String Plan := ∅
   if let [path] := rest then
     for line in ← IO.FS.lines path do
@@ -218,7 +335,7 @@ def main (args : List String) : IO Unit := do
     for c in source do
       let .thmInfo t := c | continue
       seen := seen + 1
-      let s : Search := ⟨env, mod, scopes, used⟩
+      let s : Search := ⟨env, mod, scopes, used, none⟩
       let (_, some hole) := visit s {} t.value 0 | continue
       let plan := plans[t.name.toString]?
       let some row ← record env t.name hole plan done (!plans.isEmpty) | do
@@ -226,7 +343,16 @@ def main (args : List String) : IO Unit := do
         continue
       used := used.insert hole.app.getAppFn.constName!
       if !plans.isEmpty && plan.isNone then continue
-      out.putStrLn row.compress
+      if exportSites then
+        let .ok q := row.getObjVal? "query" | throw (IO.userError "missing query")
+        let .ok facts := q.getObjVal? "facts" | throw (IO.userError "missing facts")
+        let .const n us := hole.app.getAppFn | throw (IO.userError "missing head")
+        let site := Json.mkObj [("caller", toJson t.name.toString), ("position", toJson hole.position),
+          ("source", toJson mod.toString), ("universes", toJson us.length), ("facts", facts),
+          ("args", toJson (hole.app.getAppArgs.map signature)), ("label", toJson n.toString)]
+        out.putStrLn site.compress
+      else
+        out.putStrLn row.compress
       done := done + 1
     out.flush
   if !plans.isEmpty && done != plans.size then throw (IO.userError "incomplete replay")
