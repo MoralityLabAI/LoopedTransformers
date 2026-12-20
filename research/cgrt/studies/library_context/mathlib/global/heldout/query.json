@@ -1,0 +1,44 @@
+{
+  "caller": "Filter.frequently_neg_filter",
+  "universes": 2,
+  "args": [
+    [
+      "$local"
+    ],
+    [
+      "$local"
+    ],
+    [
+      "$local"
+    ],
+    [
+      "$lambda"
+    ],
+    [
+      "$local"
+    ]
+  ],
+  "facts": [
+    [
+      "Iff",
+      "Filter.Frequently",
+      "Filter.Frequently"
+    ],
+    [
+      "$sort"
+    ],
+    [
+      "$sort"
+    ],
+    [
+      "Filter",
+      "$local"
+    ],
+    [
+      "$forall"
+    ],
+    [
+      "$forall"
+    ]
+  ]
+}

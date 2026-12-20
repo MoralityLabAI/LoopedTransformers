@@ -1,0 +1,11 @@
+# Mathlib proof application retrieval · development design
+
+Pinned Mathlib 4.35.0 at 56a005855ea17e0b0958f73ec801ae140b0a1679. Use the existing local build. CPU only. No held-out project cohorts or external services. Use the LoopedTransformers gym and the two-clock configuration from 4c94857.
+
+Remove the head theorem of a fully applied subterm of a public theorem proof. Retain its actual arguments, universe instantiation and expected type. Search a known, distinct imported module in the same family. Require a public theorem with matching universe count and syntactic arity, 1–8 arguments and 2–32 alternatives including the original. Take the whole eligible bucket without adding the witness. Exclude explicit witness references in the argument expressions. Keep at most one case per witness and per source proof. The Lean kernel must type-check the reconstructed application and find its result definitionally equal to the expected type. Other declarations in the bucket may work too.
+
+Training families are List, Set and Order. Reserve Finset, Multiset and Fintype for development evaluation. Group paired cases by candidate module. Roots may share transitive imports and callers across modules. Treat the populations as dependent, unsealed development data. There is no claim of causal mediation or formal position on generalization.
+
+Train the LDT and scaffolded CGRT from scratch with seed 4921, 16 epochs, batches of 24 and the previous optimizer. Use public signature features only. Measure single-attempt success, mean reciprocal rank, and checks to first valid answer under exhaustive verification in predicted order. Compare to exact symbolic search in stable name order and exact search prioritized by shallow structural matches. All orderings use the same Lean judgments. Retain failures, query-level outcomes and an order reversal sham. Use FSI-01 for the two first-attempt comparisons against the stronger symbolic ordering. A five-point gain or a reduction of at least 10% in checks would be worth investigating. Count fixed costs separately. No model selection on development scores.
+
+Only the annotated subapplication is checked. This is a scoped retrieval problem with at least one known solution. It does not test arbitrary theorem discovery, missing-answer detection, source-level tactic reconstruction or end-to-end proof search.
