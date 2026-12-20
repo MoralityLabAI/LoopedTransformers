@@ -1,0 +1,76 @@
+noncomputable section
+namespace LeanStop
+
+def equilibrium (a : Hidden) (b : ℝ) : State :=
+  Classical.choose (limitWitness _ (cycle_contracts a b))
+
+theorem converges (a : Hidden) (b : ℝ) (p : State) :
+    Filter.Tendsto (fun n : ℕ => (cycle a b)^[n] p)
+      Filter.atTop (nhds (equilibrium a b)) :=
+  (Classical.choose_spec (limitWitness _ (cycle_contracts a b))).2.2.1 p
+
+theorem score_error (a : Hidden) (b : ℝ) (p : State) :
+    |(cycle a b p).2 - (equilibrium a b).2| ≤ 11 / 5 * dist p (cycle a b p) := by
+  have h := cycle_contracts a b
+  have spec := Classical.choose_spec (limitWitness _ h)
+  have fix : cycle a b (equilibrium a b) = equilibrium a b := spec.1
+  have hb : dist p (equilibrium a b) ≤ dist p (cycle a b p) /
+      (1 - ((↑(11 / 16 : NNReal)) : ℝ)) := spec.2.2.2 p
+  have step := h.dist_le_mul p (equilibrium a b)
+  rw [fix] at step
+  norm_num at hb step
+  have sub : |(cycle a b p).2 - (equilibrium a b).2| ≤
+      dist (cycle a b p) (equilibrium a b) := by
+    rw [← Real.dist_eq, Prod.dist_eq]
+    exact le_max_right _ _
+  linarith
+
+/-- Each candidate may be at its own stage. Strict separation preserves all ties. -/
+theorem eliminate (a c : Hidden) (b d : ℝ) (p q : State)
+    (h : 5 * (cycle a b p).2 + 11 * dist p (cycle a b p) <
+         5 * (cycle c d q).2 - 11 * dist q (cycle c d q)) :
+    (equilibrium a b).2 < (equilibrium c d).2 := by
+  obtain ⟨h₁,h₂⟩ := abs_le.mp (score_error a b p)
+  obtain ⟨h₃,h₄⟩ := abs_le.mp (score_error c d q)
+  linarith
+
+/-- Reconstruct the full hidden state from one scalar. -/
+def reconstruct (a : Hidden) (y : ℝ) : Hidden := fun i => max (4 * a i + y) 0 / 3
+
+theorem tick_reconstruct (a : Hidden) (y : ℝ) :
+    tick a y (reconstruct a y) = reconstruct a y := by
+  funext i
+  simp only [tick, reconstruct]
+  rcases le_total 0 (4 * a i + y) with h | h
+  · rw [max_eq_left h, max_eq_left (by linarith)]
+    ring
+  · rw [max_eq_right h, max_eq_right (by linarith)]
+    ring
+
+/-- A checkable scalar equation suffices for the exact limiting score. -/
+theorem direct_score (a : Hidden) (b y : ℝ)
+    (h : 14 * y = 16 * b + ∑ i, direction i * max (4 * a i + y) 0) :
+    (equilibrium a b).2 = y := by
+  have he : 3 * readout (reconstruct a y) = ∑ i, direction i * max (4 * a i + y) 0 := by
+    unfold readout
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro i _
+    unfold reconstruct
+    ring
+  have fix : Function.IsFixedPt (cycle a b) (reconstruct a y, y) := by
+    change cycle a b (reconstruct a y, y) = (reconstruct a y, y)
+    simp only [cycle, latent, tick_reconstruct, Prod.mk.injEq, true_and]
+    linarith
+  have eq : (reconstruct a y, y) = equilibrium a b :=
+    (Classical.choose_spec (limitWitness _ (cycle_contracts a b))).2.1 _ fix
+  exact congrArg Prod.snd eq.symm
+
+#print axioms cycle_contracts
+#print axioms converges
+#print axioms score_error
+#print axioms eliminate
+#print axioms direct_score
+
+end LeanStop
+end
