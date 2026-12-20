@@ -23,7 +23,12 @@ SELECT t.body, t.need, b.body
 FROM cards AS t JOIN cards AS b
   ON b.scope=t.scope AND b.rev=t.need_rev AND b.id=t.need
 WHERE t.scope=? AND t.rev=? AND t.head=?
-ORDER BY t.id
+"""
+PREFILTER = """
+AND b.rev=t.rev
+AND json_extract(t.body,'$.left') IN (SELECT value FROM json_each(?4))
+AND json_extract(b.body,'$.left') IN (SELECT value FROM json_each(?4))
+AND json_extract(b.body,'$.right') IN (SELECT value FROM json_each(?4))
 """
 
 
@@ -90,8 +95,13 @@ def populate(db, sources):
                             c.get("needs"), c.get("needRev")))
 
 
-def lookup(db, query):
-    rows = db.execute(LOOKUP, (query["scope"], query["rev"], encode(query["goal"])))
+def lookup(db, query, *, prefilter=False):
+    params = (query["scope"], query["rev"], encode(query["goal"]))
+    sql = LOOKUP
+    if prefilter:
+        sql += PREFILTER
+        params += (encode(query["facts"]),)
+    rows = db.execute(sql + " ORDER BY t.id", params)
     return dict(query=query, packets=[
         dict(top=json.loads(top), needs=need, bridge=json.loads(bridge))
         for top, need, bridge in rows])

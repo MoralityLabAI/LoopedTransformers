@@ -56,16 +56,17 @@ class GraphRanker(nn.Module):
 def features(q, packets, arm):
     if arm == "ldt":
         return dict(trace=torch.tensor([lattice(q, p) for p in packets]))
-    if arm != "cgrt":
+    if arm not in ("cgrt", "scaffold"):
         raise ValueError(arm)
     # Canonical gym graph with proposition strings as opaque atom keys.
     facts = [("f" + str(i), encode(e)) for i, e in enumerate(q["facts"])]
     rules, choices, allowed = [], [], {}
     for p in packets:
-        for role in ("top", "bridge"):
+        for role in (("top",) if arm == "scaffold" else ("top", "bridge")):
             c = p[role]
             name = "r" + str(c["key"])
-            pre = [encode(c["left"]), encode(c["right"])]
+            premises = leaves(p) if arm == "scaffold" else [c["left"], c["right"]]
+            pre = list(map(encode, premises))
             rules.append((name, pre, encode(c["head"])))
             if role == "top":
                 choices.append(name)
@@ -102,7 +103,7 @@ def collate(rows):
 
 
 def new_model(arm):
-    return {"ldt": LatticeRanker, "cgrt": GraphRanker}[arm]()
+    return {"ldt": LatticeRanker, "cgrt": GraphRanker, "scaffold": GraphRanker}[arm]()
 
 
 def fit(arm, training):
