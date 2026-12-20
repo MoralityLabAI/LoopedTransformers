@@ -1,0 +1,12 @@
+{X : Type*} [TopologicalSpace X] (s : Set X) : ∃ K : Set X, s ⊆ K ∧ IsClosed K
+{X : Type*} [TopologicalSpace X] (s : Set X) : ∃ U : Set X, IsOpen U ∧ U ⊆ s
+{α : Type*} [SemilatticeSup α] (x y : α) : ∃ z : α, x ≤ z ∧ y ≤ z
+{α : Type*} [SemilatticeInf α] (x y : α) : ∃ z : α, z ≤ x ∧ z ≤ y
+{α : Type*} (s t : Set α) : ∃ u : Set α, s ⊆ u ∧ t ⊆ u
+{α : Type*} [DecidableEq α] (s t : Finset α) : ∃ u : Finset α, u ⊆ s ∧ u ⊆ t
+{X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] (h : X ≃ₜ Y) (x : X) (y : Y) : ∃ g : Y → X, g (h x) = x ∧ h (g y) = y
+{K M : Type*} [Field K] [AddCommGroup M] [Module K M] (s : Set M) : ∃ p : Submodule K M, s ⊆ (p : Set M) ∧ ∀ q : Submodule K M, s ⊆ (q : Set M) → p ≤ q
+{R : Type*} [CommRing R] (s : Set R) : ∃ I : Ideal R, s ⊆ (I : Set R) ∧ ∀ J : Ideal R, s ⊆ (J : Set R) → I ≤ J
+{G : Type*} [Group G] (s : Set G) : ∃ H : Subgroup G, s ⊆ (H : Set G) ∧ ∀ K : Subgroup G, s ⊆ (K : Set G) → H ≤ K
+{α : Type*} [CompleteLattice α] (s : Set α) : ∃ a : α, (∀ b ∈ s, b ≤ a) ∧ ∀ x, (∀ b ∈ s, b ≤ x) → a ≤ x
+{α : Type*} [CompleteLattice α] (s : Set α) : ∃ a : α, (∀ b ∈ s, a ≤ b) ∧ ∀ x, (∀ b ∈ s, x ≤ b) → x ≤ a
