@@ -45,8 +45,11 @@ Return to this directory. Decision scoring computes all policy rankings before c
 ```sh
 python -B decision.py
 python -B bit.py
+python -B sensitivity.py
+python -B bounds.py
 python -B audit.py
 lake env lean results/Replay.lean > results/Replay.log
+lake env lean results/Bounds.lean > results/Bounds.log
 python -B verify.py --record
 python -B verify.py
 ```

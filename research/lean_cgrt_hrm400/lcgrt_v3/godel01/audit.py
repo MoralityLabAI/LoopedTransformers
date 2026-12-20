@@ -6,7 +6,7 @@ import os
 import argparse
 from pathlib import Path
 from collections import Counter
-from study import OUT, read, write, digest
+from study import OUT, ARM, archive, key, read, write, digest
 from replay import context, environment, programs, render, run, tasks, build, TOKEN
 from finite import success
 
@@ -32,6 +32,14 @@ def annotate(t, slots, rec, available):
 
 
 def report(rows):
+    archived = {}
+    for suite,policies in [("bfs",read(ARM/"live_bfs_receipts.json")["receipts"]),
+                           ("hybrid",archive())]:
+        for policy,records in policies.items():
+            for r in records:
+                archived.setdefault(key(r),{})[suite+"/"+policy]=dict(
+                    loaded=r["loaded"],certified=r["certified"],expansions=r.get("expansions"),
+                    branch_history="not recorded" if not r["certified"] else "successful tactic list only")
     gs = read(OUT/"graphs.json")["slots"]
     result = {}
     for _,d,t,old in tasks():
@@ -48,7 +56,10 @@ def report(rows):
         else:
             prior = "unobserved_attempts"
         rec = dict(name=t["full_name"], module=t["module"], prefix_sha=digest(pre),
-                   goal=goal, slots=gs[i], prior=prior, **mark)
+                   goal=goal, slots=gs[i], prior=prior, archive=archived[key(t)], **mark)
+        if row:
+            rec["known_successes"]=[k for k,v in row["attempts"].items() if v["status"]=="certified"]
+            rec["unknown"]=[k for k,v in row["attempts"].items() if v["status"] not in {"certified","reject"}]
         if attempts is not None:
             rec["oracle_rank"] = sorted(attempts)
             for seed in [17,29]:

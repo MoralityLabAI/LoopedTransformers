@@ -1,0 +1,450 @@
+{
+  "cases": {
+    "22b0a214b926c3a4": {
+      "attempts": {
+        "apply": {
+          "axioms": [],
+          "diagnostic": "./Check.lean:17:2: error: Tactic `assumption` failed",
+          "exit": 1,
+          "log_sha256": "a42c02b49c043cd7421a7f25ece556bcad0025075168e075997e2916dc798688",
+          "sha256": "adde298c192051526e1115f2323dbf668fa436b5689d3969f18f27f2845a5f96",
+          "status": "reject",
+          "tactic": "unfold substitution\nassumption",
+          "wall": 5.361099
+        },
+        "positive": {
+          "axioms": [],
+          "diagnostic": "./Check.lean:17:2: error: not a positivity goal",
+          "exit": 1,
+          "log_sha256": "5805e5cc9b6913366558d2a21974df00a01db3fd33b7b807721d23f9819e6609",
+          "sha256": "64c7dfca06a1a0a4981d9391f0555ec75332ed14929d1a79066b4783031a5690",
+          "status": "reject",
+          "tactic": "unfold substitution\npositivity",
+          "wall": 4.387858
+        },
+        "rewrite": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "diagnostic": "'Desingularization.FunctorialResolution.JetTubes.DilatedCoordinateChange.godelProbe' depends on axioms: [propext,",
+          "exit": 0,
+          "log_sha256": "e8182d5476d5e28163ef323bc71667e1582505a5984f5730639989cc5c7eff17",
+          "sha256": "3e1a70d40c511390167ce12b699b3bb7986c795e4da596b4d2237419bba574c3",
+          "status": "certified",
+          "tactic": "rw [substitution]\nnorm_num",
+          "wall": 5.187077
+        },
+        "ring": {
+          "axioms": [],
+          "diagnostic": "./Check.lean:15:117: error: unsolved goals",
+          "exit": 1,
+          "log_sha256": "da91ff5be8539712512c174778be3d58edd05cd3f0bf9ec5a83cccfe615bd03f",
+          "sha256": "86bca45db411d4abc6d8b894e86545ae3a5c044f960fbc2812bdc10ee4c4aba3",
+          "status": "reject",
+          "tactic": "simp only [substitution, Polynomial.derivative_add, Polynomial.derivative_sub, Polynomial.derivative_mul]\nring",
+          "wall": 4.534495
+        },
+        "simp": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "diagnostic": "'Desingularization.FunctorialResolution.JetTubes.DilatedCoordinateChange.godelProbe' depends on axioms: [propext,",
+          "exit": 0,
+          "log_sha256": "e8182d5476d5e28163ef323bc71667e1582505a5984f5730639989cc5c7eff17",
+          "sha256": "adb409fe015edcc177191800c2d7726023a9af64ef8c7ba7620429d659e20d69",
+          "status": "certified",
+          "tactic": "simp [substitution]",
+          "wall": 4.828773
+        },
+        "split": {
+          "axioms": [],
+          "diagnostic": "./Check.lean:17:2: error: Tactic `split_ifs` failed: no if-then-else conditions to split",
+          "exit": 1,
+          "log_sha256": "dc7b354e94806da35b39c3e9f3efbd8aa409d2782e63a99e95c9bf099dbc69c1",
+          "sha256": "5056c5f883f9e42d5476d6c3602202dcc72a135b72143ca3132d06bf4480b85e",
+          "status": "reject",
+          "tactic": "unfold substitution\nsplit_ifs <;> positivity",
+          "wall": 4.22131
+        }
+      },
+      "features_s": 0.0001960480003617704,
+      "goal": ": substitution k B ι σ cv M (MvPolynomial.X (Sum.inr ()) : MvPolynomial (ι ⊕ Unit) k) = X none",
+      "imports": [],
+      "module": "Desingularization.FunctorialResolution.JetTubes.DilatedCoordinateChange.ChartIsomorphism",
+      "name": "Desingularization.FunctorialResolution.JetTubes.DilatedCoordinateChange.substitution_parameter",
+      "prefix_hash": "0a9a3e3ba3c497e1e54817d275e9b0d1be593b086dd60f91d17dfaf3fcf6df29"
+    },
+    "2c3904be77fa5ecf": {
+      "attempts": {
+        "apply": {
+          "axioms": [],
+          "diagnostic": "./Check.lean:20:2: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached",
+          "exit": 1,
+          "log_sha256": "3f0174ad9eca8a371b25659c089d4517d9cc302bbd524be8fe426da5f6816694",
+          "sha256": "fddbff900ad46c8a42bea35e160a3bcdb09025d5074e271b42a338fdcec7e884",
+          "status": "unknown",
+          "tactic": "unfold substitution\napply substitution_parameter",
+          "wall": 27.305446
+        },
+        "positive": {
+          "axioms": [],
+          "diagnostic": "./Check.lean:20:2: error: not a positivity goal",
+          "exit": 1,
+          "log_sha256": "4b48ea3518de69a667ace6aafff8b415d07b6b91016df482c0dbb224609cf54a",
+          "sha256": "068e3a9e5129ba7e905be19a383427cbe245846c37c4998cc6146c7751150d38",
+          "status": "reject",
+          "tactic": "unfold substitution\npositivity",
+          "wall": 4.504511
+        },
+        "rewrite": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "diagnostic": "'Desingularization.FunctorialResolution.JetTubes.DilatedCoordinateChange.godelProbe' depends on axioms: [propext,",
+          "exit": 0,
+          "log_sha256": "e8182d5476d5e28163ef323bc71667e1582505a5984f5730639989cc5c7eff17",
+          "sha256": "62eb3bf5f4179ba8bcc22325d71add3d568aedb86edb27dffa562fe2206c34a1",
+          "status": "certified",
+          "tactic": "rw [substitution]\nnorm_num",
+          "wall": 6.835364
+        },
+        "ring": {
+          "axioms": [],
+          "diagnostic": "./Check.lean:18:121: error: unsolved goals",
+          "exit": 1,
+          "log_sha256": "79785f0c50246424cdd0ae6cebf93edbbfb821b5b6b777da666c23e0b11325cb",
+          "sha256": "7892ee52fbc922850ec8b48b58f2d7b2f99d94a1e51ccb31b3da82c1d506d4c9",
+          "status": "reject",
+          "tactic": "simp only [substitution, Polynomial.derivative_add, Polynomial.derivative_sub, Polynomial.derivative_mul]\nring",
+          "wall": 4.973015
+        },
+        "simp": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "diagnostic": "'Desingularization.FunctorialResolution.JetTubes.DilatedCoordinateChange.godelProbe' depends on axioms: [propext,",
+          "exit": 0,
+          "log_sha256": "e8182d5476d5e28163ef323bc71667e1582505a5984f5730639989cc5c7eff17",
+          "sha256": "a75edfb65df721b8ed120ba2ead4bafad084346f1f33d35feed1d06b5bbc705a",
+          "status": "certified",
+          "tactic": "simp [substitution]",
+          "wall": 4.792128
+        },
+        "split": {
+          "axioms": [],
+          "diagnostic": "./Check.lean:20:2: error: Tactic `split_ifs` failed: no if-then-else conditions to split",
+          "exit": 1,
+          "log_sha256": "b79ec7431f447e13b7c2709dbb5dfee71f0ca8e01c2e6252829b2f1e3833aa10",
+          "sha256": "70b373c2e03f4b55782bfbc2f60734082ce4f17a2b610c565f4634cd36f98e32",
+          "status": "reject",
+          "tactic": "unfold substitution\nsplit_ifs <;> positivity",
+          "wall": 4.40165
+        }
+      },
+      "features_s": 0.00022632299987890292,
+      "goal": "(l : ι) : substitution k B ι σ cv M (X (Sum.inl l)) = C (cv l) + X none ^ M * X (some (Sum.inl l))",
+      "imports": [],
+      "module": "Desingularization.FunctorialResolution.JetTubes.DilatedCoordinateChange.ChartIsomorphism",
+      "name": "Desingularization.FunctorialResolution.JetTubes.DilatedCoordinateChange.substitution_constant",
+      "prefix_hash": "fb1a12980fa7fed8b4e19a090e2da5b579f049be1cedc86395ebaa64f6224a7a"
+    },
+    "5d96732ef9732f4c": {
+      "attempts": {
+        "apply": {
+          "axioms": [],
+          "diagnostic": "./Check.lean:42:9: error: Tactic `unfold` failed to unfold `OrderAtLeast` in",
+          "exit": 1,
+          "log_sha256": "826c6a284c8fe944a4abdfb4aba24c8b6a75d997b709b95ad7fa714e0e30970b",
+          "sha256": "3f1c316783101044a881a7d4aed5a9b8d2af4fa16079fc534697843d2318c4b2",
+          "status": "reject",
+          "tactic": "unfold OrderAtLeast\napply OrderAtLeast",
+          "wall": 4.263812
+        },
+        "positive": {
+          "axioms": [],
+          "diagnostic": "./Check.lean:42:9: error: Tactic `unfold` failed to unfold `OrderAtLeast` in",
+          "exit": 1,
+          "log_sha256": "826c6a284c8fe944a4abdfb4aba24c8b6a75d997b709b95ad7fa714e0e30970b",
+          "sha256": "97cb7b4b41508d8228b5d31946e4b44c22f242271a6a21547632aee27fd7c3ad",
+          "status": "reject",
+          "tactic": "unfold OrderAtLeast\npositivity",
+          "wall": 5.087451
+        },
+        "rewrite": {
+          "axioms": [],
+          "diagnostic": "./Check.lean:42:6: error: Failed to rewrite using equation theorems for `OrderAtLeast`",
+          "exit": 1,
+          "log_sha256": "190e42fa9f944f194bb93963f1454fcde868dadc79a86b66346ad4f0a608ac92",
+          "sha256": "84b4cf5582718bfc845494020498101fa82fb05a1ddce8d725c522430549eb7e",
+          "status": "reject",
+          "tactic": "rw [OrderAtLeast]\nnorm_num",
+          "wall": 4.519174
+        },
+        "ring": {
+          "axioms": [],
+          "diagnostic": "./Check.lean:42:2: error: `simp` made no progress",
+          "exit": 1,
+          "log_sha256": "37b89350995153a6dafaef5ab00c6cf47225aa55d873d16f469b14c01579b751",
+          "sha256": "2785c7643b5b8dd9f6c43185fa3905317744e72e806d18381a89a21bb82a8b12",
+          "status": "reject",
+          "tactic": "simp only [OrderAtLeast, Polynomial.derivative_add, Polynomial.derivative_sub, Polynomial.derivative_mul]\nring",
+          "wall": 4.395559
+        },
+        "simp": {
+          "axioms": [],
+          "diagnostic": "./Check.lean:42:2: error: `simp` made no progress",
+          "exit": 1,
+          "log_sha256": "37b89350995153a6dafaef5ab00c6cf47225aa55d873d16f469b14c01579b751",
+          "sha256": "b050081e50deb2bd026507b43f04ad1b09029f521f54c5a9b88aea33505c6652",
+          "status": "reject",
+          "tactic": "simp [OrderAtLeast]",
+          "wall": 4.668572
+        },
+        "split": {
+          "axioms": [],
+          "diagnostic": "./Check.lean:42:9: error: Tactic `unfold` failed to unfold `OrderAtLeast` in",
+          "exit": 1,
+          "log_sha256": "826c6a284c8fe944a4abdfb4aba24c8b6a75d997b709b95ad7fa714e0e30970b",
+          "sha256": "aa11ee68f88b8a6be9c6fd43c6916eaa3b32a6c43a7f615afec201916f87b5ef",
+          "status": "reject",
+          "tactic": "unfold OrderAtLeast\nsplit_ifs <;> positivity",
+          "wall": 4.605866
+        }
+      },
+      "features_s": 0.00034904000131064095,
+      "goal": "{f : MvPowerSeries σ k} (h : ∀ m, OrderAtLeast m f) : f = 0",
+      "imports": [],
+      "module": "Desingularization.FunctorialResolution.BigCellCharts.BigCellCharts",
+      "name": "Desingularization.FunctorialResolution.BigCellCharts.eq_zero_of_orderAtLeast",
+      "prefix_hash": "779cc3df2a8ffd344660e1e396e19f1dc6d94137507c46769e953bac0c1a27e6"
+    },
+    "7aca65331db82341": {
+      "attempts": {
+        "apply": {
+          "axioms": [],
+          "diagnostic": "./Check.lean:46:2: error: Tactic `apply` failed: could not unify the conclusion of `@OrderAtLeast`",
+          "exit": 1,
+          "log_sha256": "83dcb80463b9a29284f881a958c7a9f7552352b4784464d89b8227553e48165d",
+          "sha256": "025748a5ae8e1dad8834ae19fab745a072959c09a68d6bc826f7fef8b9096396",
+          "status": "reject",
+          "tactic": "unfold OrderAtLeast\napply OrderAtLeast",
+          "wall": 4.59239
+        },
+        "positive": {
+          "axioms": [],
+          "diagnostic": "./Check.lean:46:2: error: not a positivity goal",
+          "exit": 1,
+          "log_sha256": "bc44f346ddd545ba90e53938a6264d8e3b5c095077b24e5243b25a05df794f0d",
+          "sha256": "8db047c332acf9e493076147c2b77b5510c3c07c136ebe9a02f742f47eeb2e4b",
+          "status": "reject",
+          "tactic": "unfold OrderAtLeast\npositivity",
+          "wall": 4.751419
+        },
+        "rewrite": {
+          "axioms": [],
+          "diagnostic": "./Check.lean:44:87: error: unsolved goals",
+          "exit": 1,
+          "log_sha256": "5b3f7d0c1d2e0cc56c62c6c5820c796cb907384ec2913163575a2040d1badc50",
+          "sha256": "c0f3fdf6d2f4d6b01c964ca1eee02bda0419125eb63698b18658f882bbd65a80",
+          "status": "reject",
+          "tactic": "rw [OrderAtLeast]\nnorm_num",
+          "wall": 4.549922
+        },
+        "ring": {
+          "axioms": [],
+          "diagnostic": "./Check.lean:44:87: error: unsolved goals",
+          "exit": 1,
+          "log_sha256": "9a49ea49a33830870a31f9c36a3c4a98646623f181d804df898998c802908c76",
+          "sha256": "433b86db539f7f9146e2d9cbf994668430b302ac5236bf9e889e7c319589f3f0",
+          "status": "reject",
+          "tactic": "simp only [OrderAtLeast, Polynomial.derivative_add, Polynomial.derivative_sub, Polynomial.derivative_mul]\nring",
+          "wall": 4.519022
+        },
+        "simp": {
+          "axioms": [],
+          "diagnostic": "./Check.lean:44:87: error: unsolved goals",
+          "exit": 1,
+          "log_sha256": "5b3f7d0c1d2e0cc56c62c6c5820c796cb907384ec2913163575a2040d1badc50",
+          "sha256": "191f2f00a59c969ee235ed724c35f91b5bd35dd2a2bd540b54512d83a899c291",
+          "status": "reject",
+          "tactic": "simp [OrderAtLeast]",
+          "wall": 4.500206
+        },
+        "split": {
+          "axioms": [],
+          "diagnostic": "./Check.lean:46:2: error: Tactic `split_ifs` failed: no if-then-else conditions to split",
+          "exit": 1,
+          "log_sha256": "da99bfd862ac2d83604ef70a5d0e195432d1a2330deaa127e6fda3f277bb270e",
+          "sha256": "ed1248997522c02222d97a66df6f1863afafeda27d6a715aa0adf16cb5c01282",
+          "status": "reject",
+          "tactic": "unfold OrderAtLeast\nsplit_ifs <;> positivity",
+          "wall": 4.47669
+        }
+      },
+      "features_s": 0.0003091750004386995,
+      "goal": "{f : MvPowerSeries σ k} : OrderAtLeast 1 f ↔ constantCoeff f = 0",
+      "imports": [],
+      "module": "Desingularization.FunctorialResolution.BigCellCharts.BigCellCharts",
+      "name": "Desingularization.FunctorialResolution.BigCellCharts.orderAtLeast_one_iff",
+      "prefix_hash": "155991d47a70e5e03e342f7d2c882de9f2d59d576dc0fb1fbebf7c12f26c54af"
+    },
+    "b18d3e4fe7dfbc7f": {
+      "attempts": {
+        "apply": {
+          "axioms": [],
+          "diagnostic": "./Check.lean:14:2: error: Tactic `assumption` failed",
+          "exit": 1,
+          "log_sha256": "632c0db0f3a938e9021433edc9d91d670004514f042964d65b2af6afb34dd641",
+          "sha256": "71becebca84550ed61ac48cda5660e627edc1930a146f4329777633ef7acdacc",
+          "status": "reject",
+          "tactic": "unfold OrderAtLeast\nassumption",
+          "wall": 4.84702
+        },
+        "positive": {
+          "axioms": [],
+          "diagnostic": "./Check.lean:14:2: error: not a positivity goal",
+          "exit": 1,
+          "log_sha256": "4ddd37ccbf7211727aca70fafcd5227068a35d780749e2cdfd3b63c3daa774a2",
+          "sha256": "6104bba55650984ec549c1c90a01dfdff97bab58bfbb9cf53a3cf9eb42964ffa",
+          "status": "reject",
+          "tactic": "unfold OrderAtLeast\npositivity",
+          "wall": 5.20017
+        },
+        "rewrite": {
+          "axioms": [],
+          "diagnostic": "./Check.lean:12:94: error: unsolved goals",
+          "exit": 1,
+          "log_sha256": "b4f0c747cb935e44918b296193dc0d1c96b1ea27d8b41b2a91ae27af868d5bc6",
+          "sha256": "47dfdb945bd28bc79d789f0e51a3b1aa4f24ac6babe2d1e51746656f843e83bf",
+          "status": "reject",
+          "tactic": "rw [OrderAtLeast]\nnorm_num",
+          "wall": 4.677832
+        },
+        "ring": {
+          "axioms": [],
+          "diagnostic": "./Check.lean:14:2: error: `ring_nf` made no progress on the goal",
+          "exit": 1,
+          "log_sha256": "8077b050b5580e0d0f6eae44714f08e485027672751d099b56a24df72093b676",
+          "sha256": "7fbf4b48b32a2b8add8d44348498efd5a78eb2657e85d0332a748f76fc716bc4",
+          "status": "reject",
+          "tactic": "simp only [OrderAtLeast, Polynomial.derivative_add, Polynomial.derivative_sub, Polynomial.derivative_mul]\nring",
+          "wall": 5.300078
+        },
+        "simp": {
+          "axioms": [],
+          "diagnostic": "./Check.lean:12:94: error: unsolved goals",
+          "exit": 1,
+          "log_sha256": "b4f0c747cb935e44918b296193dc0d1c96b1ea27d8b41b2a91ae27af868d5bc6",
+          "sha256": "a5550eff853dd06cd9e168f91ed1b892c821c020ae20f07ea6b2f7ad9e1d7542",
+          "status": "reject",
+          "tactic": "simp [OrderAtLeast]",
+          "wall": 5.385865
+        },
+        "split": {
+          "axioms": [],
+          "diagnostic": "./Check.lean:14:2: error: Tactic `split_ifs` failed: no if-then-else conditions to split",
+          "exit": 1,
+          "log_sha256": "f6ab378e7bd070c74f39b485edf8d583c00cff71147335c6bee87497088b9725",
+          "sha256": "61b1bb3e82336fb7fb6745b03e083b46955307916b4ea4602674214fd661a15e",
+          "status": "reject",
+          "tactic": "unfold OrderAtLeast\nsplit_ifs <;> positivity",
+          "wall": 5.179055
+        }
+      },
+      "features_s": 0.00046783199832134414,
+      "goal": "{m : ℕ} {f : MvPowerSeries σ k} : OrderAtLeast m f ↔ (m : ℕ∞) ≤ f.order",
+      "imports": [],
+      "module": "Desingularization.FunctorialResolution.BigCellCharts.BigCellCharts",
+      "name": "Desingularization.FunctorialResolution.BigCellCharts.orderAtLeast_iff_le_order",
+      "prefix_hash": "46ce5e2a4e933a491453733d874d69830a5340be3308e5d00c52ed2e32d00797"
+    },
+    "b655788ed2c76830": {
+      "attempts": {
+        "apply": {
+          "axioms": [],
+          "diagnostic": "./Check.lean:47:2: error: Tactic `apply` failed: could not unify the conclusion of `substitution_parameter`",
+          "exit": 1,
+          "log_sha256": "7eb3cdaa5f03e61b07990cab6e16a6529269a2418f83d3d2cba0eb097a80cee2",
+          "sha256": "36dc9798384dfd25973b3d69145408baf55334abf9461b4921b5776ad6275ca2",
+          "status": "reject",
+          "tactic": "unfold parameterInverse\napply substitution_parameter",
+          "wall": 9.181224
+        },
+        "positive": {
+          "axioms": [],
+          "diagnostic": "./Check.lean:47:2: error: not a positivity goal",
+          "exit": 1,
+          "log_sha256": "ced008c87330bb5c8429ea120b51fdf608cd7decb5c468112df932f5d3395ac7",
+          "sha256": "7edddd3a1017a2ed97a171003b50980ddb75253cfae88a0b527368e607595e49",
+          "status": "reject",
+          "tactic": "unfold parameterInverse\npositivity",
+          "wall": 9.910062
+        },
+        "rewrite": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "diagnostic": "'Desingularization.FunctorialResolution.JetTubes.DilatedCoordinateChange.godelProbe' depends on axioms: [propext,",
+          "exit": 0,
+          "log_sha256": "e8182d5476d5e28163ef323bc71667e1582505a5984f5730639989cc5c7eff17",
+          "sha256": "2011c04487c4cadb5caf72f7820795fdfcd040f4d5c10673756bb38d7fcd1259",
+          "status": "certified",
+          "tactic": "rw [parameterInverse]\nnorm_num",
+          "wall": 11.821843
+        },
+        "ring": {
+          "axioms": [],
+          "diagnostic": "./Check.lean:45:92: error: unsolved goals",
+          "exit": 1,
+          "log_sha256": "da62cb82da7239a4d3fa26924fff9e69c32bc8595f11b048cfd0d1b2c7af67bf",
+          "sha256": "780b855818b93f9854f4248b9bddb8b32fc4ad3231ab987e01060c03b02640d5",
+          "status": "reject",
+          "tactic": "simp only [parameterInverse, Polynomial.derivative_add, Polynomial.derivative_sub, Polynomial.derivative_mul]\nring",
+          "wall": 13.189422
+        },
+        "simp": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "diagnostic": "'Desingularization.FunctorialResolution.JetTubes.DilatedCoordinateChange.godelProbe' depends on axioms: [propext,",
+          "exit": 0,
+          "log_sha256": "e8182d5476d5e28163ef323bc71667e1582505a5984f5730639989cc5c7eff17",
+          "sha256": "2bb8bb9b244ba4e43878af06a52a027f4507d01c33eb5fc504d599d4b96c7ca4",
+          "status": "certified",
+          "tactic": "simp [parameterInverse]",
+          "wall": 17.07254
+        },
+        "split": {
+          "axioms": [],
+          "diagnostic": "./Check.lean:47:2: error: Tactic `split_ifs` failed: no if-then-else conditions to split",
+          "exit": 1,
+          "log_sha256": "9f1da57326e8273c3ac6294802446b1ef2241cfb93a7ca2d980097bf3f59edde",
+          "sha256": "2edb2460d57594b0c1bac3dee834c05feade782435b75a64cd73ed698133cd4e",
+          "status": "reject",
+          "tactic": "unfold parameterInverse\nsplit_ifs <;> positivity",
+          "wall": 6.520834
+        }
+      },
+      "features_s": 0.0003177430007781368,
+      "goal": ": algebraMap (MvPolynomial (ι ⊕ Unit) k)\n    (Localization.Away (MvPolynomial.X (Sum.inr ()) : MvPolynomial (ι ⊕ Unit) k))\n    (MvPolynomial.X (Sum.inr ()) : MvPolynomial (ι ⊕ Unit) k) * parameterInverse k ι = 1",
+      "imports": [],
+      "module": "Desingularization.FunctorialResolution.JetTubes.DilatedCoordinateChange.ChartIsomorphism",
+      "name": "Desingularization.FunctorialResolution.JetTubes.DilatedCoordinateChange.parameter_mul_parameterInverse",
+      "prefix_hash": "c3ae504ba2879892e8b103ab5030111bca659f5f2697117446b3d9c206f58e88"
+    }
+  },
+  "rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+}

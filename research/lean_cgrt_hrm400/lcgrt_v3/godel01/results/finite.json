@@ -1,0 +1,188 @@
+{
+  "empty": [
+    "08975ca21d2020e9",
+    "11e9d4986703c709",
+    "1ba9c88ea86d2f4c",
+    "35b040f2d04b5012",
+    "364ff7ede1365289",
+    "486d715e699cad37",
+    "5d96732ef9732f4c",
+    "6252c5f82e286e11",
+    "658151dc14c967f6",
+    "7aca65331db82341",
+    "7acbde60a2572b66",
+    "9e7db32b35f7b307",
+    "b18d3e4fe7dfbc7f",
+    "d362384f52319365"
+  ],
+  "feature_search": [
+    {
+      "bits": 0,
+      "tested": 1,
+      "viable": 0
+    },
+    {
+      "bits": 1,
+      "tested": 12,
+      "viable": 1
+    }
+  ],
+  "incomplete": [
+    "2c3904be77fa5ecf"
+  ],
+  "intervention": {
+    "22b0a214b926c3a4": {
+      "masked": {
+        "action": "rewrite",
+        "solved": true
+      },
+      "restore": {
+        "action": "rewrite",
+        "solved": true
+      },
+      "swap": {
+        "action": "ring",
+        "solved": false
+      }
+    },
+    "d71a5722fb088348": {
+      "masked": {
+        "action": "rewrite",
+        "solved": false
+      },
+      "restore": {
+        "action": "ring",
+        "solved": true
+      },
+      "swap": {
+        "action": "rewrite",
+        "solved": false
+      }
+    }
+  },
+  "minimum_in_dictionary": [
+    "many_ids"
+  ],
+  "optimal_coarse_in_sample": [
+    "22b0a214b926c3a4",
+    "b655788ed2c76830",
+    "cfce0b314a3c9c12",
+    "d79e1e7d1fb07132"
+  ],
+  "optimal_refined_in_sample": [
+    "22b0a214b926c3a4",
+    "b655788ed2c76830",
+    "cfce0b314a3c9c12",
+    "d71a5722fb088348",
+    "d79e1e7d1fb07132",
+    "dbce98b695758d38",
+    "e5673d8e269364c6"
+  ],
+  "successful": {
+    "22b0a214b926c3a4": [
+      "rewrite",
+      "simp"
+    ],
+    "b655788ed2c76830": [
+      "rewrite",
+      "simp"
+    ],
+    "cfce0b314a3c9c12": [
+      "positive"
+    ],
+    "d71a5722fb088348": [
+      "ring"
+    ],
+    "d79e1e7d1fb07132": [
+      "positive",
+      "split"
+    ],
+    "dbce98b695758d38": [
+      "apply"
+    ],
+    "e5673d8e269364c6": [
+      "ring"
+    ]
+  },
+  "witnesses": [
+    {
+      "left": "22b0a214b926c3a4",
+      "left_value": false,
+      "phi": "=",
+      "right": "d71a5722fb088348",
+      "separating_bits": [
+        "add",
+        "derivative",
+        "many_ids",
+        "mul",
+        "pow"
+      ]
+    },
+    {
+      "left": "d79e1e7d1fb07132",
+      "left_value": false,
+      "phi": "≤",
+      "right": "dbce98b695758d38",
+      "separating_bits": [
+        "abs",
+        "instance",
+        "local_proof",
+        "many_ids",
+        "one",
+        "zero"
+      ]
+    },
+    {
+      "left": "b655788ed2c76830",
+      "left_value": false,
+      "phi": "=",
+      "right": "d71a5722fb088348",
+      "separating_bits": [
+        "add",
+        "derivative",
+        "many_ids",
+        "one",
+        "pow"
+      ]
+    },
+    {
+      "left": "cfce0b314a3c9c12",
+      "left_value": false,
+      "phi": "≤",
+      "right": "dbce98b695758d38",
+      "separating_bits": [
+        "abs",
+        "instance",
+        "many_ids",
+        "one",
+        "zero"
+      ]
+    },
+    {
+      "left": "22b0a214b926c3a4",
+      "left_value": false,
+      "phi": "=",
+      "right": "e5673d8e269364c6",
+      "separating_bits": [
+        "add",
+        "derivative",
+        "many_ids",
+        "mul",
+        "pow"
+      ]
+    },
+    {
+      "left": "b655788ed2c76830",
+      "left_value": false,
+      "phi": "=",
+      "right": "e5673d8e269364c6",
+      "separating_bits": [
+        "add",
+        "derivative",
+        "many_ids",
+        "one",
+        "pow"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "accuracy_intervals": null,
+  "alpha": 0.05,
+  "baseline_accuracy": 0.15,
+  "baseline_correct": 3,
+  "baseline_only": 0,
+  "candidate_accuracy": 0.15,
+  "candidate_correct": 3,
+  "candidate_only": 0,
+  "case_effect_exact": "0",
+  "case_weighted_effect": 0.0,
+  "cluster_bootstrap_interval": [
+    0.0,
+    0.0
+  ],
+  "cluster_bootstrap_method": "approximate_equal_cluster_percentile_resampling",
+  "cluster_bootstrap_resamples": 4096,
+  "cluster_effect_exact": "0",
+  "cluster_macro_effect": 0.0,
+  "clusters_independent": false,
+  "discordant": 0,
+  "evaluation_mode": "sampled",
+  "exchangeable_pair_labels": false,
+  "experiment_id": "LCGRT-GODEL-01",
+  "familywise_alpha": 0.00078125,
+  "gate_reasons": [
+    "hypothesis_not_preregistered",
+    "readout_used_in_selection_or_unsealed",
+    "cluster_independence_unattested",
+    "paired_label_exchangeability_unattested",
+    "insufficient_independent_clusters_for_policy",
+    "cluster_interval_crosses_effect_floor",
+    "nonasymptotic_effect_floor_bound_not_met"
+  ],
+  "hoeffding_one_sided_effect_bounds": [
+    null,
+    null
+  ],
+  "hypothesis_preregistered": false,
+  "input_filenames": [
+    "loaded-29-dense6-add6.jsonl",
+    "registration.json"
+  ],
+  "min_independent_clusters": 20,
+  "minimum_effect": 0.1,
+  "n_cases": 20,
+  "n_clusters": 8,
+  "outcomes_sha256": "82a5827f6f1afd66422d05be8a0b1f9904973c1aaeb9fa25e5f0137155c6234c",
+  "p_bonferroni": null,
+  "p_exact_fraction": null,
+  "p_unadjusted": null,
+  "planned_comparisons": 64,
+  "registration_sha256": "c0c6571d915dd135e447299f5990cdaab133d157d6467b30d1811ca4b57cd9b1",
+  "resample_seed": 20261117,
+  "schema_version": 1,
+  "scope_note": "Independent representative clusters and symmetric paired-label null are declared assumptions; clustered bootstrap has weak small-G coverage. Floors above zero require conservative Hoeffding lower bounds. Bonferroni covers the stated preplanned family only. Reuse requires an untouched sealed confirmation readout.",
+  "sealed_readout": false,
+  "target_population": "reused Arm3C development modules only",
+  "test": "unavailable_without_independence_and_exchangeability",
+  "ties": 20,
+  "verdict": "inconclusive"
+}

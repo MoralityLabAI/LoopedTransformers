@@ -1,13 +1,83 @@
 {
   "08975ca21d2020e9": {
+    "17": {
+      "causal_step": 0,
+      "first_event": "no_success_in_grammar",
+      "first_success_rank": null,
+      "trigger": "rewrite"
+    },
+    "29": {
+      "causal_step": 0,
+      "first_event": "no_success_in_grammar",
+      "first_success_rank": null,
+      "trigger": "rewrite"
+    },
+    "archive": {
+      "bfs/Auto-Baseline": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 2,
+        "loaded": true
+      },
+      "bfs/Flat-4L": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 2,
+        "loaded": true
+      },
+      "bfs/LCGRT-v3B-Loop": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 2,
+        "loaded": true
+      },
+      "bfs/LCGRT-v4-Core": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 2,
+        "loaded": true
+      },
+      "bfs/LCGRT-v4-Full": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 2,
+        "loaded": true
+      },
+      "bfs/LCGRT-v4-Mined": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 6,
+        "loaded": true
+      },
+      "hybrid/LCGRT-v4-Core+NPU": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 2,
+        "loaded": true
+      },
+      "hybrid/LCGRT-v4-Full+NPU": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 2,
+        "loaded": true
+      },
+      "hybrid/NPU-Only-Blind": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 2,
+        "loaded": true
+      }
+    },
     "first_reference_block_sha": "2a7cfb0ffef81d306bdc0694120e16fcccf71f68a2fbef478f1e72070b7adfb6",
     "first_reference_screen": "missing_project_premise",
     "goal": "(x : L) (e : ℕ) (he : 0 < e) :\n    quadraticChar L x ^ e =\n      if x = 0 then 0 else if e % 2 = 1 then quadraticChar L x else 1",
+    "known_successes": [],
     "missing": [
       "parity_power"
     ],
     "module": "TwinGoldFqt.LocalMeans",
     "name": "TwinGoldFqt.character_positive_power",
+    "oracle_rank": [],
     "prefix_sha": "8e27d5b0489f1f3769ad27d6fca1a7c18e373d126e3565919de6f6deb14afbb1",
     "prior": "unobserved_attempts",
     "reference_head": "by_cases",
@@ -35,15 +105,86 @@
       "derivativeNumerator_injective",
       "zeroNumeratorDerivatives_card",
       "derivative_partition_card"
-    ]
+    ],
+    "unknown": []
   },
   "11e9d4986703c709": {
+    "17": {
+      "causal_step": 0,
+      "first_event": "no_success_in_grammar",
+      "first_success_rank": null,
+      "trigger": "rewrite"
+    },
+    "29": {
+      "causal_step": 0,
+      "first_event": "no_success_in_grammar",
+      "first_success_rank": null,
+      "trigger": "rewrite"
+    },
+    "archive": {
+      "bfs/Auto-Baseline": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 1,
+        "loaded": true
+      },
+      "bfs/Flat-4L": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 1,
+        "loaded": true
+      },
+      "bfs/LCGRT-v3B-Loop": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 2,
+        "loaded": true
+      },
+      "bfs/LCGRT-v4-Core": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 1,
+        "loaded": true
+      },
+      "bfs/LCGRT-v4-Full": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 1,
+        "loaded": true
+      },
+      "bfs/LCGRT-v4-Mined": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 2,
+        "loaded": true
+      },
+      "hybrid/LCGRT-v4-Core+NPU": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 1,
+        "loaded": true
+      },
+      "hybrid/LCGRT-v4-Full+NPU": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 1,
+        "loaded": true
+      },
+      "hybrid/NPU-Only-Blind": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 1,
+        "loaded": true
+      }
+    },
     "first_reference_block_sha": "bbebaa91acdb749db7958c9953abcee6949cd6d64fc93aef10a9c8f815987585",
     "first_reference_screen": "unavailable_tactic",
     "goal": "(P : Polynomial K) [Fact P.Monic] :\n    Fintype.card (AdjoinRoot P) = Fintype.card K ^ P.natDegree",
+    "known_successes": [],
     "missing": [],
     "module": "TwinGoldFqt.ResidueCharacters",
     "name": "TwinGoldFqt.residue_card",
+    "oracle_rank": [],
     "prefix_sha": "938d6aa22d1ca4e6f008f7dbff94cdaace67d71675c23dea260041443c585ac8",
     "prior": "unobserved_attempts",
     "reference_head": "calc",
@@ -65,15 +206,86 @@
       "normalized_complete_mean",
       "zero_wronskian_mobius",
       "linear_family_wronskian"
-    ]
+    ],
+    "unknown": []
   },
   "1ba9c88ea86d2f4c": {
+    "17": {
+      "causal_step": 0,
+      "first_event": "no_success_in_grammar",
+      "first_success_rank": null,
+      "trigger": "rewrite"
+    },
+    "29": {
+      "causal_step": 0,
+      "first_event": "no_success_in_grammar",
+      "first_success_rank": null,
+      "trigger": "rewrite"
+    },
+    "archive": {
+      "bfs/Auto-Baseline": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 1,
+        "loaded": true
+      },
+      "bfs/Flat-4L": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 8,
+        "loaded": true
+      },
+      "bfs/LCGRT-v3B-Loop": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 8,
+        "loaded": true
+      },
+      "bfs/LCGRT-v4-Core": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 8,
+        "loaded": true
+      },
+      "bfs/LCGRT-v4-Full": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 8,
+        "loaded": true
+      },
+      "bfs/LCGRT-v4-Mined": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 2,
+        "loaded": true
+      },
+      "hybrid/LCGRT-v4-Core+NPU": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 2,
+        "loaded": true
+      },
+      "hybrid/LCGRT-v4-Full+NPU": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 2,
+        "loaded": true
+      },
+      "hybrid/NPU-Only-Blind": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 1,
+        "loaded": true
+      }
+    },
     "first_reference_block_sha": "25d9548a80c751e282183876990e49a6eb3c1ac94a28fa86c5b513019bf8cba6",
     "first_reference_screen": "unavailable_tactic",
     "goal": "(h P : Polynomial K) (hq : 3 ≤ fieldSize K) :\n    0 < singularFactor K h P",
+    "known_successes": [],
     "missing": [],
     "module": "TwinGoldFqt.SingularConvergence",
     "name": "TwinGoldFqt.singularFactor_pos",
+    "oracle_rank": [],
     "prefix_sha": "90370f3a9034d56a8f64304c38af78cd62d64433e1e2842af50b0147e8783282",
     "prior": "unobserved_attempts",
     "reference_head": "classical",
@@ -98,15 +310,92 @@
       "eulerHCoeff_zero",
       "eulerHCoeff_succ",
       "norm_product"
-    ]
+    ],
+    "unknown": []
   },
   "22b0a214b926c3a4": {
+    "17": {
+      "causal_step": 0,
+      "first_event": "solved",
+      "first_success_rank": 1,
+      "trigger": "rewrite"
+    },
+    "29": {
+      "causal_step": 0,
+      "first_event": "solved",
+      "first_success_rank": 1,
+      "trigger": "rewrite"
+    },
+    "archive": {
+      "bfs/Auto-Baseline": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 1,
+        "loaded": true
+      },
+      "bfs/Flat-4L": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 2,
+        "loaded": true
+      },
+      "bfs/LCGRT-v3B-Loop": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 4,
+        "loaded": true
+      },
+      "bfs/LCGRT-v4-Core": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 2,
+        "loaded": true
+      },
+      "bfs/LCGRT-v4-Full": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 4,
+        "loaded": true
+      },
+      "bfs/LCGRT-v4-Mined": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 4,
+        "loaded": true
+      },
+      "hybrid/LCGRT-v4-Core+NPU": {
+        "branch_history": "successful tactic list only",
+        "certified": true,
+        "expansions": 1,
+        "loaded": true
+      },
+      "hybrid/LCGRT-v4-Full+NPU": {
+        "branch_history": "successful tactic list only",
+        "certified": true,
+        "expansions": 1,
+        "loaded": true
+      },
+      "hybrid/NPU-Only-Blind": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 1,
+        "loaded": true
+      }
+    },
     "first_reference_block_sha": "41354b764db790488afe399fab6747e54fa5cdb486991f1487bc7b3bceecdc89",
     "first_reference_screen": "argument_or_composition",
     "goal": ": substitution k B ι σ cv M (MvPolynomial.X (Sum.inr ()) : MvPolynomial (ι ⊕ Unit) k) = X none",
+    "known_successes": [
+      "rewrite",
+      "simp"
+    ],
     "missing": [],
     "module": "Desingularization.FunctorialResolution.JetTubes.DilatedCoordinateChange.ChartIsomorphism",
     "name": "Desingularization.FunctorialResolution.JetTubes.DilatedCoordinateChange.substitution_parameter",
+    "oracle_rank": [
+      "rewrite",
+      "simp"
+    ],
     "prefix_sha": "0a9a3e3ba3c497e1e54817d275e9b0d1be593b086dd60f91d17dfaf3fcf6df29",
     "prior": "certified",
     "reference_head": "simp",
@@ -125,12 +414,73 @@
       "Finset.sum_mul",
       "Finset.sum_sub_distrib",
       "Finset.sum_nonneg"
-    ]
+    ],
+    "unknown": []
   },
   "2c3904be77fa5ecf": {
+    "archive": {
+      "bfs/Auto-Baseline": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 1,
+        "loaded": true
+      },
+      "bfs/Flat-4L": {
+        "branch_history": "successful tactic list only",
+        "certified": true,
+        "expansions": 2,
+        "loaded": true
+      },
+      "bfs/LCGRT-v3B-Loop": {
+        "branch_history": "successful tactic list only",
+        "certified": true,
+        "expansions": 4,
+        "loaded": true
+      },
+      "bfs/LCGRT-v4-Core": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 2,
+        "loaded": true
+      },
+      "bfs/LCGRT-v4-Full": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 4,
+        "loaded": true
+      },
+      "bfs/LCGRT-v4-Mined": {
+        "branch_history": "successful tactic list only",
+        "certified": true,
+        "expansions": 2,
+        "loaded": true
+      },
+      "hybrid/LCGRT-v4-Core+NPU": {
+        "branch_history": "successful tactic list only",
+        "certified": true,
+        "expansions": 1,
+        "loaded": true
+      },
+      "hybrid/LCGRT-v4-Full+NPU": {
+        "branch_history": "successful tactic list only",
+        "certified": true,
+        "expansions": 1,
+        "loaded": true
+      },
+      "hybrid/NPU-Only-Blind": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 1,
+        "loaded": true
+      }
+    },
     "first_reference_block_sha": "58e491d0e41c180a0ca787d0ef63670a0aedf2f422faebb7ccc6ca8f03b78eb4",
     "first_reference_screen": "argument_or_composition",
     "goal": "(l : ι) : substitution k B ι σ cv M (X (Sum.inl l)) = C (cv l) + X none ^ M * X (some (Sum.inl l))",
+    "known_successes": [
+      "rewrite",
+      "simp"
+    ],
     "missing": [],
     "module": "Desingularization.FunctorialResolution.JetTubes.DilatedCoordinateChange.ChartIsomorphism",
     "name": "Desingularization.FunctorialResolution.JetTubes.DilatedCoordinateChange.substitution_constant",
@@ -154,15 +504,88 @@
       "Finset.mem_filter",
       "Finset.mem_range",
       "Polynomial.coeff_natDegree"
+    ],
+    "unknown": [
+      "apply"
     ]
   },
   "35b040f2d04b5012": {
+    "17": {
+      "causal_step": 0,
+      "first_event": "no_success_in_grammar",
+      "first_success_rank": null,
+      "trigger": "rewrite"
+    },
+    "29": {
+      "causal_step": 0,
+      "first_event": "no_success_in_grammar",
+      "first_success_rank": null,
+      "trigger": "rewrite"
+    },
+    "archive": {
+      "bfs/Auto-Baseline": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 1,
+        "loaded": true
+      },
+      "bfs/Flat-4L": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 3,
+        "loaded": true
+      },
+      "bfs/LCGRT-v3B-Loop": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 4,
+        "loaded": true
+      },
+      "bfs/LCGRT-v4-Core": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 4,
+        "loaded": true
+      },
+      "bfs/LCGRT-v4-Full": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 3,
+        "loaded": true
+      },
+      "bfs/LCGRT-v4-Mined": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 5,
+        "loaded": true
+      },
+      "hybrid/LCGRT-v4-Core+NPU": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 2,
+        "loaded": true
+      },
+      "hybrid/LCGRT-v4-Full+NPU": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 2,
+        "loaded": true
+      },
+      "hybrid/NPU-Only-Blind": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 1,
+        "loaded": true
+      }
+    },
     "first_reference_block_sha": "3daecf6153ecbec7a488d0d00ca32e4659e4ebd3588a744bf62fba222b45ab5e",
     "first_reference_screen": "later_or_alternative_unknown",
     "goal": "(a b : L) (e f : ℕ) (extra : Option L) (x : L) :\n    |localWeight L a b e f extra x| ≤ 1",
+    "known_successes": [],
     "missing": [],
     "module": "TwinGoldFqt.ResidueCharacters",
     "name": "TwinGoldFqt.localWeight_abs",
+    "oracle_rank": [],
     "prefix_sha": "d3216ea9659944506b6a20ef6d677a5feeacf4eaba83182b38b9d9edcbffdbf0",
     "prior": "unobserved_attempts",
     "reference_head": "unfold",
@@ -196,15 +619,86 @@
       "quadratic_abs_le_one",
       "single_punctured_sum",
       "single_punctured_abs"
-    ]
+    ],
+    "unknown": []
   },
   "364ff7ede1365289": {
+    "17": {
+      "causal_step": 0,
+      "first_event": "no_success_in_grammar",
+      "first_success_rank": null,
+      "trigger": "rewrite"
+    },
+    "29": {
+      "causal_step": 0,
+      "first_event": "no_success_in_grammar",
+      "first_success_rank": null,
+      "trigger": "apply"
+    },
+    "archive": {
+      "bfs/Auto-Baseline": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 1,
+        "loaded": true
+      },
+      "bfs/Flat-4L": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 3,
+        "loaded": true
+      },
+      "bfs/LCGRT-v3B-Loop": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 2,
+        "loaded": true
+      },
+      "bfs/LCGRT-v4-Core": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 2,
+        "loaded": true
+      },
+      "bfs/LCGRT-v4-Full": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 3,
+        "loaded": true
+      },
+      "bfs/LCGRT-v4-Mined": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 2,
+        "loaded": true
+      },
+      "hybrid/LCGRT-v4-Core+NPU": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 2,
+        "loaded": true
+      },
+      "hybrid/LCGRT-v4-Full+NPU": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 2,
+        "loaded": true
+      },
+      "hybrid/NPU-Only-Blind": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 1,
+        "loaded": true
+      }
+    },
     "first_reference_block_sha": "26fa4367b67c44f813fe34aaed85047ef1a4ada274609e46ee30f4a03c5db5eb",
     "first_reference_screen": "unavailable_tactic",
     "goal": "(M N t : ℕ) (x : ℝ) (hx : 0 ≤ x) (h : M ≤ N) :\n    binomialTail M t x ≤ binomialTail N t x",
+    "known_successes": [],
     "missing": [],
     "module": "TwinGoldFqt.GateDeletion",
     "name": "TwinGoldFqt.tail_mono_budget",
+    "oracle_rank": [],
     "prefix_sha": "b757113a64b2514b8a22353904ae7454bc5fb8b8eeea78e68b2dfef45fdfb976",
     "prior": "unobserved_attempts",
     "reference_head": "induction",
@@ -231,15 +725,86 @@
       "character_means_equal_of_degree",
       "restricted_character_abs",
       "complete_character_abs"
-    ]
+    ],
+    "unknown": []
   },
   "486d715e699cad37": {
+    "17": {
+      "causal_step": 0,
+      "first_event": "no_success_in_grammar",
+      "first_success_rank": null,
+      "trigger": "apply"
+    },
+    "29": {
+      "causal_step": 0,
+      "first_event": "no_success_in_grammar",
+      "first_success_rank": null,
+      "trigger": "rewrite"
+    },
+    "archive": {
+      "bfs/Auto-Baseline": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 1,
+        "loaded": true
+      },
+      "bfs/Flat-4L": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 2,
+        "loaded": true
+      },
+      "bfs/LCGRT-v3B-Loop": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 1,
+        "loaded": true
+      },
+      "bfs/LCGRT-v4-Core": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 3,
+        "loaded": true
+      },
+      "bfs/LCGRT-v4-Full": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 1,
+        "loaded": true
+      },
+      "bfs/LCGRT-v4-Mined": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 2,
+        "loaded": true
+      },
+      "hybrid/LCGRT-v4-Core+NPU": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 2,
+        "loaded": true
+      },
+      "hybrid/LCGRT-v4-Full+NPU": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 2,
+        "loaded": true
+      },
+      "hybrid/NPU-Only-Blind": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 2,
+        "loaded": true
+      }
+    },
     "first_reference_block_sha": "c3a1283ef485938d70c54ef9199e0c3b77e4598a625515409696edd56b3797dd",
     "first_reference_screen": "unavailable_tactic",
     "goal": "(M a : Polynomial K) :\n    IsUnit (AdjoinRoot.mk M a) ↔ IsCoprime a M",
+    "known_successes": [],
     "missing": [],
     "module": "TwinGoldFqt.ProgressionRange",
     "name": "TwinGoldFqt.residue_unit_iff",
+    "oracle_rank": [],
     "prefix_sha": "4ab6c47c1257a34a4077840199e207a86ac8f5d29b84603e1ddf2fe03b3af3f5",
     "prior": "unobserved_attempts",
     "reference_head": "constructor",
@@ -267,15 +832,86 @@
       "omittedPrimeSet",
       "completeCRT_mk",
       "residue_affine_constant"
-    ]
+    ],
+    "unknown": []
   },
   "5d96732ef9732f4c": {
+    "17": {
+      "causal_step": 0,
+      "first_event": "no_success_in_grammar",
+      "first_success_rank": null,
+      "trigger": "rewrite"
+    },
+    "29": {
+      "causal_step": 0,
+      "first_event": "no_success_in_grammar",
+      "first_success_rank": null,
+      "trigger": "rewrite"
+    },
+    "archive": {
+      "bfs/Auto-Baseline": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 0,
+        "loaded": false
+      },
+      "bfs/Flat-4L": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 0,
+        "loaded": false
+      },
+      "bfs/LCGRT-v3B-Loop": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 0,
+        "loaded": false
+      },
+      "bfs/LCGRT-v4-Core": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 0,
+        "loaded": false
+      },
+      "bfs/LCGRT-v4-Full": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 0,
+        "loaded": false
+      },
+      "bfs/LCGRT-v4-Mined": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 0,
+        "loaded": false
+      },
+      "hybrid/LCGRT-v4-Core+NPU": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 0,
+        "loaded": false
+      },
+      "hybrid/LCGRT-v4-Full+NPU": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 0,
+        "loaded": false
+      },
+      "hybrid/NPU-Only-Blind": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 0,
+        "loaded": false
+      }
+    },
     "first_reference_block_sha": "624b6b0e1564603bfdab527cdee9efddf04e6fe3e784f2e76ca44d0a71d33c84",
     "first_reference_screen": "unavailable_tactic",
     "goal": "{f : MvPowerSeries σ k} (h : ∀ m, OrderAtLeast m f) : f = 0",
+    "known_successes": [],
     "missing": [],
     "module": "Desingularization.FunctorialResolution.BigCellCharts.BigCellCharts",
     "name": "Desingularization.FunctorialResolution.BigCellCharts.eq_zero_of_orderAtLeast",
+    "oracle_rank": [],
     "prefix_sha": "779cc3df2a8ffd344660e1e396e19f1dc6d94137507c46769e953bac0c1a27e6",
     "prior": "load_failure",
     "reference_head": "ext",
@@ -301,15 +937,50 @@
       "Finset.sum_nonneg",
       "Polynomial.coeff_natDegree",
       "Polynomial.derivative_add"
-    ]
+    ],
+    "unknown": []
   },
   "6252c5f82e286e11": {
+    "17": {
+      "causal_step": 0,
+      "first_event": "no_success_in_grammar",
+      "first_success_rank": null,
+      "trigger": "rewrite"
+    },
+    "29": {
+      "causal_step": 0,
+      "first_event": "no_success_in_grammar",
+      "first_success_rank": null,
+      "trigger": "rewrite"
+    },
+    "archive": {
+      "hybrid/LCGRT-v4-Core+NPU": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 2,
+        "loaded": true
+      },
+      "hybrid/LCGRT-v4-Full+NPU": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 2,
+        "loaded": true
+      },
+      "hybrid/NPU-Only-Blind": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 1,
+        "loaded": true
+      }
+    },
     "first_reference_block_sha": "7e169d4426d8843da324d8819b7b5b5aaf3a465f82a78ab21473546f73895454",
     "first_reference_screen": "argument_or_composition",
     "goal": "(hL : ringChar L ≠ 2) (a b : L) :\n    |∑ x : L, singlePunctured L a b x| ≤ 1",
+    "known_successes": [],
     "missing": [],
     "module": "TwinGoldFqt.LocalMeans",
     "name": "TwinGoldFqt.single_punctured_abs",
+    "oracle_rank": [],
     "prefix_sha": "29eeafa2aaffedef5f847b1c9ad8b358e2c0826d35500d88fb255ae264ecc26b",
     "prior": "unobserved_attempts",
     "reference_head": "rw",
@@ -335,15 +1006,86 @@
       "derivativeNumerator_injective",
       "zeroNumeratorDerivatives_card",
       "derivative_partition_card"
-    ]
+    ],
+    "unknown": []
   },
   "658151dc14c967f6": {
+    "17": {
+      "causal_step": 0,
+      "first_event": "no_success_in_grammar",
+      "first_success_rank": null,
+      "trigger": "rewrite"
+    },
+    "29": {
+      "causal_step": 0,
+      "first_event": "no_success_in_grammar",
+      "first_success_rank": null,
+      "trigger": "rewrite"
+    },
+    "archive": {
+      "bfs/Auto-Baseline": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 1,
+        "loaded": true
+      },
+      "bfs/Flat-4L": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 3,
+        "loaded": true
+      },
+      "bfs/LCGRT-v3B-Loop": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 3,
+        "loaded": true
+      },
+      "bfs/LCGRT-v4-Core": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 3,
+        "loaded": true
+      },
+      "bfs/LCGRT-v4-Full": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 5,
+        "loaded": true
+      },
+      "bfs/LCGRT-v4-Mined": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 2,
+        "loaded": true
+      },
+      "hybrid/LCGRT-v4-Core+NPU": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 2,
+        "loaded": true
+      },
+      "hybrid/LCGRT-v4-Full+NPU": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 2,
+        "loaded": true
+      },
+      "hybrid/NPU-Only-Blind": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 1,
+        "loaded": true
+      }
+    },
     "first_reference_block_sha": "d3a1a9b2b65d066df82c4be01125c25b8850fb358f7aca630da80d95fb6b0179",
     "first_reference_screen": "unavailable_tactic",
     "goal": "(p : ℕ) [CharP K p]\n    (hfield : FieldSizeHypothesis K p)\n    (Hshort : ExternalProgressionSaving K (1/50))\n    (Hlong : OddSupportComparison K p hfield.1) :\n    TheoremOne K ∧ (∃ c : ℝ, 0 < c ∧ PrimePairAsymptotic K c) ∧\n      (∃ c : ℝ, 0 < c ∧ GoldbachAsymptotic K c)",
+    "known_successes": [],
     "missing": [],
     "module": "TwinGoldFqt.OddSupport",
     "name": "TwinGoldFqt.twin_and_goldbach_of_external_and_support",
+    "oracle_rank": [],
     "prefix_sha": "c7bc14cf055a0955e366a85f8f483c25d1a32cfda8192c33b700a4977d3ca9ce",
     "prior": "unobserved_attempts",
     "reference_head": "exact",
@@ -374,15 +1116,86 @@
       "OddCharacterComparison",
       "LongCharacterComparison",
       "geometry_inputs_of_comparison"
-    ]
+    ],
+    "unknown": []
   },
   "7aca65331db82341": {
+    "17": {
+      "causal_step": 0,
+      "first_event": "no_success_in_grammar",
+      "first_success_rank": null,
+      "trigger": "rewrite"
+    },
+    "29": {
+      "causal_step": 0,
+      "first_event": "no_success_in_grammar",
+      "first_success_rank": null,
+      "trigger": "rewrite"
+    },
+    "archive": {
+      "bfs/Auto-Baseline": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 0,
+        "loaded": false
+      },
+      "bfs/Flat-4L": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 0,
+        "loaded": false
+      },
+      "bfs/LCGRT-v3B-Loop": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 0,
+        "loaded": false
+      },
+      "bfs/LCGRT-v4-Core": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 0,
+        "loaded": false
+      },
+      "bfs/LCGRT-v4-Full": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 0,
+        "loaded": false
+      },
+      "bfs/LCGRT-v4-Mined": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 0,
+        "loaded": false
+      },
+      "hybrid/LCGRT-v4-Core+NPU": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 0,
+        "loaded": false
+      },
+      "hybrid/LCGRT-v4-Full+NPU": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 0,
+        "loaded": false
+      },
+      "hybrid/NPU-Only-Blind": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 0,
+        "loaded": false
+      }
+    },
     "first_reference_block_sha": "abbcfa44728e9353efebb9b1f55e2a2514cda32f779139ccb97ef24a8663282c",
     "first_reference_screen": "unavailable_tactic",
     "goal": "{f : MvPowerSeries σ k} : OrderAtLeast 1 f ↔ constantCoeff f = 0",
+    "known_successes": [],
     "missing": [],
     "module": "Desingularization.FunctorialResolution.BigCellCharts.BigCellCharts",
     "name": "Desingularization.FunctorialResolution.BigCellCharts.orderAtLeast_one_iff",
+    "oracle_rank": [],
     "prefix_sha": "155991d47a70e5e03e342f7d2c882de9f2d59d576dc0fb1fbebf7c12f26c54af",
     "prior": "load_failure",
     "reference_head": "constructor",
@@ -408,15 +1221,86 @@
       "Finset.mem_filter",
       "Finset.mem_range",
       "Finset.sum_nonneg"
-    ]
+    ],
+    "unknown": []
   },
   "7acbde60a2572b66": {
+    "17": {
+      "causal_step": 0,
+      "first_event": "no_success_in_grammar",
+      "first_success_rank": null,
+      "trigger": "rewrite"
+    },
+    "29": {
+      "causal_step": 0,
+      "first_event": "no_success_in_grammar",
+      "first_success_rank": null,
+      "trigger": "rewrite"
+    },
+    "archive": {
+      "bfs/Auto-Baseline": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 2,
+        "loaded": true
+      },
+      "bfs/Flat-4L": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 3,
+        "loaded": true
+      },
+      "bfs/LCGRT-v3B-Loop": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 2,
+        "loaded": true
+      },
+      "bfs/LCGRT-v4-Core": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 2,
+        "loaded": true
+      },
+      "bfs/LCGRT-v4-Full": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 2,
+        "loaded": true
+      },
+      "bfs/LCGRT-v4-Mined": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 2,
+        "loaded": true
+      },
+      "hybrid/LCGRT-v4-Core+NPU": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 2,
+        "loaded": true
+      },
+      "hybrid/LCGRT-v4-Full+NPU": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 2,
+        "loaded": true
+      },
+      "hybrid/NPU-Only-Blind": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 2,
+        "loaded": true
+      }
+    },
     "first_reference_block_sha": "e968d8f176445b160b0cf252dbc4823efbe5141d4b0aa4fb3ea7960d2e8fdc01",
     "first_reference_screen": "unavailable_tactic",
     "goal": "(M e t : ℕ) (x : ℝ) (hx : 0 ≤ x) (he : 0 < e) :\n    binomialTail M t x + x^e * binomialTail M (t-e) x ≤ binomialTail (M+e) t x",
+    "known_successes": [],
     "missing": [],
     "module": "TwinGoldFqt.GateDeletion",
     "name": "TwinGoldFqt.tail_block",
+    "oracle_rank": [],
     "prefix_sha": "31b621efeacc0c177636bbdd38b355838032c15f301854276a63aca5ffa9136f",
     "prior": "unobserved_attempts",
     "reference_head": "induction",
@@ -446,15 +1330,86 @@
       "tailConstant",
       "binomialTilt",
       "pairRootProd_swap"
-    ]
+    ],
+    "unknown": []
   },
   "9e7db32b35f7b307": {
+    "17": {
+      "causal_step": 0,
+      "first_event": "no_success_in_grammar",
+      "first_success_rank": null,
+      "trigger": "rewrite"
+    },
+    "29": {
+      "causal_step": 0,
+      "first_event": "no_success_in_grammar",
+      "first_success_rank": null,
+      "trigger": "rewrite"
+    },
+    "archive": {
+      "bfs/Auto-Baseline": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 1,
+        "loaded": true
+      },
+      "bfs/Flat-4L": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 8,
+        "loaded": true
+      },
+      "bfs/LCGRT-v3B-Loop": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 8,
+        "loaded": true
+      },
+      "bfs/LCGRT-v4-Core": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 1,
+        "loaded": true
+      },
+      "bfs/LCGRT-v4-Full": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 8,
+        "loaded": true
+      },
+      "bfs/LCGRT-v4-Mined": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 2,
+        "loaded": true
+      },
+      "hybrid/LCGRT-v4-Core+NPU": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 1,
+        "loaded": true
+      },
+      "hybrid/LCGRT-v4-Full+NPU": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 2,
+        "loaded": true
+      },
+      "hybrid/NPU-Only-Blind": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 1,
+        "loaded": true
+      }
+    },
     "first_reference_block_sha": "b6fb0122b64cd69484b4f99fa307de14327a25437ce9bcc7ed31ddbfb5d97efc",
     "first_reference_screen": "later_or_alternative_unknown",
     "goal": "(P : Polynomial K) [Fact P.Monic] [Fact (Irreducible P)]\n    (a b : AdjoinRoot P) (e f : ℕ) (x y : Polynomial K) (h : P ∣ x-y) :\n    (oddPair K P a b e f).2 x = (oddPair K P a b e f).2 y",
+    "known_successes": [],
     "missing": [],
     "module": "TwinGoldFqt.OddSupport",
     "name": "TwinGoldFqt.oddPair_congr",
+    "oracle_rank": [],
     "prefix_sha": "ee0cd095fec516019ae684fd1736d0c779c2fc9270bfd66e6bf89e1aa47ce1a4",
     "prior": "unobserved_attempts",
     "reference_head": "unfold",
@@ -480,15 +1435,86 @@
       "geometry_inputs_of_comparison",
       "normLocalCharacter",
       "localAffineScalar"
-    ]
+    ],
+    "unknown": []
   },
   "b18d3e4fe7dfbc7f": {
+    "17": {
+      "causal_step": 0,
+      "first_event": "no_success_in_grammar",
+      "first_success_rank": null,
+      "trigger": "rewrite"
+    },
+    "29": {
+      "causal_step": 0,
+      "first_event": "no_success_in_grammar",
+      "first_success_rank": null,
+      "trigger": "rewrite"
+    },
+    "archive": {
+      "bfs/Auto-Baseline": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 1,
+        "loaded": true
+      },
+      "bfs/Flat-4L": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 7,
+        "loaded": true
+      },
+      "bfs/LCGRT-v3B-Loop": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 8,
+        "loaded": true
+      },
+      "bfs/LCGRT-v4-Core": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 8,
+        "loaded": true
+      },
+      "bfs/LCGRT-v4-Full": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 8,
+        "loaded": true
+      },
+      "bfs/LCGRT-v4-Mined": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 8,
+        "loaded": true
+      },
+      "hybrid/LCGRT-v4-Core+NPU": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 2,
+        "loaded": true
+      },
+      "hybrid/LCGRT-v4-Full+NPU": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 2,
+        "loaded": true
+      },
+      "hybrid/NPU-Only-Blind": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 1,
+        "loaded": true
+      }
+    },
     "first_reference_block_sha": "f255284efb3c9875983037fbaf73b794ec5d3fe01d305d108a113a1cb1f4f5d4",
     "first_reference_screen": "unavailable_tactic",
     "goal": "{m : ℕ} {f : MvPowerSeries σ k} : OrderAtLeast m f ↔ (m : ℕ∞) ≤ f.order",
+    "known_successes": [],
     "missing": [],
     "module": "Desingularization.FunctorialResolution.BigCellCharts.BigCellCharts",
     "name": "Desingularization.FunctorialResolution.BigCellCharts.orderAtLeast_iff_le_order",
+    "oracle_rank": [],
     "prefix_sha": "46ce5e2a4e933a491453733d874d69830a5340be3308e5d00c52ed2e32d00797",
     "prior": "unobserved_attempts",
     "reference_head": "constructor",
@@ -506,15 +1532,92 @@
       "Finset.sum_nonneg",
       "Polynomial.coeff_natDegree",
       "Polynomial.derivative_add"
-    ]
+    ],
+    "unknown": []
   },
   "b655788ed2c76830": {
+    "17": {
+      "causal_step": 0,
+      "first_event": "solved",
+      "first_success_rank": 1,
+      "trigger": "rewrite"
+    },
+    "29": {
+      "causal_step": 0,
+      "first_event": "solved",
+      "first_success_rank": 1,
+      "trigger": "rewrite"
+    },
+    "archive": {
+      "bfs/Auto-Baseline": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 1,
+        "loaded": true
+      },
+      "bfs/Flat-4L": {
+        "branch_history": "successful tactic list only",
+        "certified": true,
+        "expansions": 2,
+        "loaded": true
+      },
+      "bfs/LCGRT-v3B-Loop": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 2,
+        "loaded": true
+      },
+      "bfs/LCGRT-v4-Core": {
+        "branch_history": "successful tactic list only",
+        "certified": true,
+        "expansions": 2,
+        "loaded": true
+      },
+      "bfs/LCGRT-v4-Full": {
+        "branch_history": "successful tactic list only",
+        "certified": true,
+        "expansions": 2,
+        "loaded": true
+      },
+      "bfs/LCGRT-v4-Mined": {
+        "branch_history": "successful tactic list only",
+        "certified": true,
+        "expansions": 2,
+        "loaded": true
+      },
+      "hybrid/LCGRT-v4-Core+NPU": {
+        "branch_history": "successful tactic list only",
+        "certified": true,
+        "expansions": 1,
+        "loaded": true
+      },
+      "hybrid/LCGRT-v4-Full+NPU": {
+        "branch_history": "successful tactic list only",
+        "certified": true,
+        "expansions": 1,
+        "loaded": true
+      },
+      "hybrid/NPU-Only-Blind": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 2,
+        "loaded": true
+      }
+    },
     "first_reference_block_sha": "b4f97f626f3143052a767da1d4118823912381c73243c2ba6359940344ba78b4",
     "first_reference_screen": "unavailable_tactic",
     "goal": ": algebraMap (MvPolynomial (ι ⊕ Unit) k)\n    (Localization.Away (MvPolynomial.X (Sum.inr ()) : MvPolynomial (ι ⊕ Unit) k))\n    (MvPolynomial.X (Sum.inr ()) : MvPolynomial (ι ⊕ Unit) k) * parameterInverse k ι = 1",
+    "known_successes": [
+      "rewrite",
+      "simp"
+    ],
     "missing": [],
     "module": "Desingularization.FunctorialResolution.JetTubes.DilatedCoordinateChange.ChartIsomorphism",
     "name": "Desingularization.FunctorialResolution.JetTubes.DilatedCoordinateChange.parameter_mul_parameterInverse",
+    "oracle_rank": [
+      "rewrite",
+      "simp"
+    ],
     "prefix_sha": "c3ae504ba2879892e8b103ab5030111bca659f5f2697117446b3d9c206f58e88",
     "prior": "certified",
     "reference_head": "exact",
@@ -536,15 +1639,54 @@
       "Finset.sum_mul",
       "Finset.sum_sub_distrib",
       "Finset.sum_nonneg"
-    ]
+    ],
+    "unknown": []
   },
   "cfce0b314a3c9c12": {
+    "17": {
+      "causal_step": 0,
+      "first_event": "root_cutoff",
+      "first_success_rank": 4,
+      "trigger": "rewrite"
+    },
+    "29": {
+      "causal_step": 0,
+      "first_event": "root_cutoff",
+      "first_success_rank": 4,
+      "trigger": "rewrite"
+    },
+    "archive": {
+      "hybrid/LCGRT-v4-Core+NPU": {
+        "branch_history": "successful tactic list only",
+        "certified": true,
+        "expansions": 1,
+        "loaded": true
+      },
+      "hybrid/LCGRT-v4-Full+NPU": {
+        "branch_history": "successful tactic list only",
+        "certified": true,
+        "expansions": 1,
+        "loaded": true
+      },
+      "hybrid/NPU-Only-Blind": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 1,
+        "loaded": true
+      }
+    },
     "first_reference_block_sha": "49e450787966c70df3414f78fe3c01ccbcf888041debfcfc8e9b52d7d39ff527",
     "first_reference_screen": "later_or_alternative_unknown",
     "goal": "(M t : ℕ) (x : ℝ) (hx : 0 ≤ x) :\n    0 ≤ binomialTail M t x",
+    "known_successes": [
+      "positive"
+    ],
     "missing": [],
     "module": "TwinGoldFqt.GateDeletion",
     "name": "TwinGoldFqt.tail_nonnegative",
+    "oracle_rank": [
+      "positive"
+    ],
     "prefix_sha": "c4471118d70b9caab76519f4dc72e49d1a52341e7c8b16150dcceb13931d0075",
     "prior": "certified",
     "reference_head": "unfold",
@@ -566,15 +1708,86 @@
       "tailConstant",
       "weighted_series_tail",
       "quadratic_odd_power"
-    ]
+    ],
+    "unknown": []
   },
   "d362384f52319365": {
+    "17": {
+      "causal_step": 0,
+      "first_event": "no_success_in_grammar",
+      "first_success_rank": null,
+      "trigger": "rewrite"
+    },
+    "29": {
+      "causal_step": 0,
+      "first_event": "no_success_in_grammar",
+      "first_success_rank": null,
+      "trigger": "rewrite"
+    },
+    "archive": {
+      "bfs/Auto-Baseline": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 2,
+        "loaded": true
+      },
+      "bfs/Flat-4L": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 1,
+        "loaded": true
+      },
+      "bfs/LCGRT-v3B-Loop": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 1,
+        "loaded": true
+      },
+      "bfs/LCGRT-v4-Core": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 1,
+        "loaded": true
+      },
+      "bfs/LCGRT-v4-Full": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 1,
+        "loaded": true
+      },
+      "bfs/LCGRT-v4-Mined": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 2,
+        "loaded": true
+      },
+      "hybrid/LCGRT-v4-Core+NPU": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 1,
+        "loaded": true
+      },
+      "hybrid/LCGRT-v4-Full+NPU": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 1,
+        "loaded": true
+      },
+      "hybrid/NPU-Only-Blind": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 2,
+        "loaded": true
+      }
+    },
     "first_reference_block_sha": "fbcb7bd343375885598d1ad21f10eff8c02f5b7558865fce164d3f9e7be4ec8f",
     "first_reference_screen": "unavailable_tactic",
     "goal": "(x : L) : |quadraticChar L x| ≤ 1",
+    "known_successes": [],
     "missing": [],
     "module": "TwinGoldFqt.LocalMeans",
     "name": "TwinGoldFqt.quadratic_abs_le_one",
+    "oracle_rank": [],
     "prefix_sha": "4cbd1193e0f6a19b0791235fb7c36de945c524cdd7d67445977900e26ad95741",
     "prior": "unobserved_attempts",
     "reference_head": "by_cases",
@@ -591,15 +1804,54 @@
       "derivativeNumerator_injective",
       "zeroNumeratorDerivatives_card",
       "derivative_partition_card"
-    ]
+    ],
+    "unknown": []
   },
   "d71a5722fb088348": {
+    "17": {
+      "causal_step": 0,
+      "first_event": "root_cutoff",
+      "first_success_rank": 5,
+      "trigger": "apply"
+    },
+    "29": {
+      "causal_step": 0,
+      "first_event": "root_cutoff",
+      "first_success_rank": 5,
+      "trigger": "rewrite"
+    },
+    "archive": {
+      "hybrid/LCGRT-v4-Core+NPU": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 2,
+        "loaded": true
+      },
+      "hybrid/LCGRT-v4-Full+NPU": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 1,
+        "loaded": true
+      },
+      "hybrid/NPU-Only-Blind": {
+        "branch_history": "successful tactic list only",
+        "certified": true,
+        "expansions": 1,
+        "loaded": true
+      }
+    },
     "first_reference_block_sha": "0c5db473c882fa76d06a8dfe90418f625d58c28d79926de93c3e7b2dca64fa33",
     "first_reference_screen": "argument_or_composition",
     "goal": "(a B W : Polynomial K) :\n    B * (a+B*W).derivative - B.derivative*(a+B*W) =\n      B^2*W.derivative + B*a.derivative-B.derivative*a",
+    "known_successes": [
+      "ring"
+    ],
     "missing": [],
     "module": "TwinGoldFqt.LocalMeans",
     "name": "TwinGoldFqt.linear_family_wronskian",
+    "oracle_rank": [
+      "ring"
+    ],
     "prefix_sha": "d51fcb07797bdad9d82a68f0d58e8fbd6debe5d6e994959d3e6e19aceccfc7ac",
     "prior": "unobserved_attempts",
     "reference_head": "rw",
@@ -628,15 +1880,92 @@
       "derivativeNumerator_injective",
       "derivative_value_degree",
       "derivativeNumerator_degree"
-    ]
+    ],
+    "unknown": []
   },
   "d79e1e7d1fb07132": {
+    "17": {
+      "causal_step": 0,
+      "first_event": "root_cutoff",
+      "first_success_rank": 3,
+      "trigger": "rewrite"
+    },
+    "29": {
+      "causal_step": 0,
+      "first_event": "root_cutoff",
+      "first_success_rank": 3,
+      "trigger": "rewrite"
+    },
+    "archive": {
+      "bfs/Auto-Baseline": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 1,
+        "loaded": true
+      },
+      "bfs/Flat-4L": {
+        "branch_history": "successful tactic list only",
+        "certified": true,
+        "expansions": 2,
+        "loaded": true
+      },
+      "bfs/LCGRT-v3B-Loop": {
+        "branch_history": "successful tactic list only",
+        "certified": true,
+        "expansions": 2,
+        "loaded": true
+      },
+      "bfs/LCGRT-v4-Core": {
+        "branch_history": "successful tactic list only",
+        "certified": true,
+        "expansions": 2,
+        "loaded": true
+      },
+      "bfs/LCGRT-v4-Full": {
+        "branch_history": "successful tactic list only",
+        "certified": true,
+        "expansions": 2,
+        "loaded": true
+      },
+      "bfs/LCGRT-v4-Mined": {
+        "branch_history": "successful tactic list only",
+        "certified": true,
+        "expansions": 2,
+        "loaded": true
+      },
+      "hybrid/LCGRT-v4-Core+NPU": {
+        "branch_history": "successful tactic list only",
+        "certified": true,
+        "expansions": 1,
+        "loaded": true
+      },
+      "hybrid/LCGRT-v4-Full+NPU": {
+        "branch_history": "successful tactic list only",
+        "certified": true,
+        "expansions": 1,
+        "loaded": true
+      },
+      "hybrid/NPU-Only-Blind": {
+        "branch_history": "successful tactic list only",
+        "certified": true,
+        "expansions": 1,
+        "loaded": true
+      }
+    },
     "first_reference_block_sha": "c5c81a1fe81f0e3e8cbff0c5a3b5a1e7a708ae1817d75408f54bf2fe2c4e6f1c",
     "first_reference_screen": "later_or_alternative_unknown",
     "goal": "(P : Polynomial K) :\n    0 ≤ singularDeviation K P",
+    "known_successes": [
+      "positive",
+      "split"
+    ],
     "missing": [],
     "module": "TwinGoldFqt.SingularConvergence",
     "name": "TwinGoldFqt.singularDeviation_nonneg",
+    "oracle_rank": [
+      "positive",
+      "split"
+    ],
     "prefix_sha": "1f0bbd859d34c65f697ba09122b1e0b1f69a25ac1503ad24a888f1aed739e197",
     "prior": "certified",
     "reference_head": "unfold",
@@ -659,15 +1988,54 @@
       "eulerDivisorWeight_prime_product",
       "eulerHCoeff_arithmetic",
       "eulerHWeight_divisor_sum"
-    ]
+    ],
+    "unknown": []
   },
   "dbce98b695758d38": {
+    "17": {
+      "causal_step": 0,
+      "first_event": "root_cutoff",
+      "first_success_rank": 2,
+      "trigger": "rewrite"
+    },
+    "29": {
+      "causal_step": 0,
+      "first_event": "root_cutoff",
+      "first_success_rank": 2,
+      "trigger": "rewrite"
+    },
+    "archive": {
+      "hybrid/LCGRT-v4-Core+NPU": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 2,
+        "loaded": true
+      },
+      "hybrid/LCGRT-v4-Full+NPU": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 2,
+        "loaded": true
+      },
+      "hybrid/NPU-Only-Blind": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 1,
+        "loaded": true
+      }
+    },
     "first_reference_block_sha": "b1583a1e49f6cbbf8fbeb1cb405d06a4dc509c2d2d472f6ceb35b8fa789edb61",
     "first_reference_screen": "later_or_alternative_unknown",
     "goal": "(P Q B u v h r D1 D2 : Polynomial K)\n    [Fact P.Monic] [Fact (Irreducible P)]\n    (p : ℕ) [CharP K p] (hp : p.Prime) :\n    |familyLocalMean K P Q B u v h r D1 D2 p hp| ≤ 1",
+    "known_successes": [
+      "apply"
+    ],
     "missing": [],
     "module": "TwinGoldFqt.ResidueCharacters",
     "name": "TwinGoldFqt.familyLocalMean_abs",
+    "oracle_rank": [
+      "apply"
+    ],
     "prefix_sha": "587ad7903a4c2bf8f640ff28ecbc68b2107aea9078986c445a25b5387f6ca86e",
     "prior": "unobserved_attempts",
     "reference_head": "unfold",
@@ -703,15 +2071,54 @@
       "single_character_sum",
       "odd_even_local_sum",
       "normalized_complete_mean"
-    ]
+    ],
+    "unknown": []
   },
   "e5673d8e269364c6": {
+    "17": {
+      "causal_step": 0,
+      "first_event": "root_cutoff",
+      "first_success_rank": 5,
+      "trigger": "apply"
+    },
+    "29": {
+      "causal_step": 0,
+      "first_event": "root_cutoff",
+      "first_success_rank": 5,
+      "trigger": "rewrite"
+    },
+    "archive": {
+      "hybrid/LCGRT-v4-Core+NPU": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 2,
+        "loaded": true
+      },
+      "hybrid/LCGRT-v4-Full+NPU": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 2,
+        "loaded": true
+      },
+      "hybrid/NPU-Only-Blind": {
+        "branch_history": "not recorded",
+        "certified": false,
+        "expansions": 2,
+        "loaded": true
+      }
+    },
     "first_reference_block_sha": "1e06b42e6aff6299731525fc64053e0e609398cc4ea5b97a9bdf3410fd2bd37f",
     "first_reference_screen": "argument_or_composition",
     "goal": "(Q B u v R a r : Polynomial K) :\n    (Q*R)^2 * derivativeNumerator K (B*R) (v+B*a) r -\n    (B*R)^2 * derivativeNumerator K (Q*R) (u+Q*a) r =\n    R^2 * derivativeOffset K (Q*B*R) (Q*v-B*u)",
+    "known_successes": [
+      "ring"
+    ],
     "missing": [],
     "module": "TwinGoldFqt.GateDeletion",
     "name": "TwinGoldFqt.auxiliary_cross",
+    "oracle_rank": [
+      "ring"
+    ],
     "prefix_sha": "e790ac36343aa93feefddf6ddd5a156cd45af9af473c524c9ddb1db5582a6576",
     "prior": "unobserved_attempts",
     "reference_head": "simp",
@@ -746,6 +2153,7 @@
       "comparison_arrays",
       "canonicalDegreeLabel",
       "longD1"
-    ]
+    ],
+    "unknown": []
   }
 }

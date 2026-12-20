@@ -9,6 +9,7 @@ from decision import receipts
 from finite import search
 from minimal import script
 from receipts import audit as audit_logs
+from bounds import generate
 from decision import charge
 
 def files():
@@ -39,7 +40,9 @@ def verify():
             assert set(data["cases"])==set(graphs["slots"])
             assert len(data["meta"]["loss"])==10
             assert data["meta"].get("sigma1",0)<0.92001
-    for p in sorted(OUT.glob("*.fsi.json")):
+    gates = sorted(OUT.glob("*.fsi.json"))
+    assert len(gates)==64
+    for p in gates:
         s=read(p)
         assert s["registration_sha256"]==digest((OUT/"registration.json").read_bytes())
         assert s["outcomes_sha256"]==digest(p.with_name(p.name.replace(".fsi.json",".jsonl")).read_bytes())
@@ -57,7 +60,12 @@ def verify():
         if r["passed"]:
             assert not parse_axioms(r["log"],"godelProbe")
     observed=receipts()
+    assert len(observed)==22
     if observed:
+        assert generate(observed)==(OUT/"Bounds.lean").read_text(encoding="utf8")
+        log=(OUT/"Bounds.log").read_text(encoding="utf8")
+        for name in ("conflict","lower","covers","upper","coarse"):
+            parse_axioms(log,name)
         for corpus in ("twingold","resolutions"):
             if (OUT/(corpus+".json")).exists():
                 audit_logs(corpus)
@@ -105,7 +113,8 @@ def verify():
                 if r["status"]=="certified":
                     assert digest((OUT/f"Binding-{i}-{a}.lean").read_bytes())==r["sha256"]
                     assert parse_axioms(r["log"],"godelProbe")==r["axioms"]
-    print("verified",len(observed),"complete compiler tables,",len(list(OUT.glob("*.fsi.json"))),"gates")
+    print("verified",len(observed),"six-action rows,",len(search(observed)["incomplete"]),
+          "censored rows,",len(gates),"gates")
 
 
 if __name__ == "__main__":
