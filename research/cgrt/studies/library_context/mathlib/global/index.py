@@ -15,6 +15,14 @@ ARMS = ("ldt", "scaffold")
 METHODS = ("symbolic", *ARMS)
 
 
+def symbolic_scores(arity, *, prefer_result=True):
+    """Rank by agreement count, then result agreement (slot zero), then name."""
+    if not 1 <= arity <= 8:
+        raise ValueError("unsupported theorem arity")
+    return [2 * mask.bit_count() + int(prefer_result and (mask & 1))
+            for mask in range(1 << (arity + 1))]
+
+
 def ordered(names, masks, scores, reverse=False):
     indices = range(len(names)-1, -1, -1) if reverse else range(len(names))
     return sorted(indices, key=lambda i: (-scores[masks[i]], names[i]))
