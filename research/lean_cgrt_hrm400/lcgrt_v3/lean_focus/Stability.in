@@ -1,0 +1,1 @@
+{X : Type*} [MetricSpace X] (f g h : X → X) (a b c : NNReal) (hf : LipschitzWith a f) (hg : LipschitzWith b g) (hh : LipschitzWith c h) (r : a * (b * c) < 1) (x y : X) : dist x y ≤ (dist x ((f ∘ g ∘ h) x) + dist y ((f ∘ g ∘ h) y)) / (1 - (↑(a * (b * c)) : ℝ))

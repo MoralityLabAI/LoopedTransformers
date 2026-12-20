@@ -1,0 +1,1 @@
+{X : Type*} [MetricSpace X] (f g h T : X → X) (a b c : NNReal) (hf : LipschitzWith a f) (hg : LipschitzWith b g) (hh : LipschitzWith c h) (r : a * (b * c) < 1) (x y : X) (hx : Function.IsFixedPt (f ∘ g ∘ h) x) (hy : Function.IsFixedPt T y) (e : ℝ) (δ : ∀ w, dist ((f ∘ g ∘ h) w) (T w) ≤ e) : dist x y ≤ e / (1 - (↑(a * (b * c)) : ℝ))

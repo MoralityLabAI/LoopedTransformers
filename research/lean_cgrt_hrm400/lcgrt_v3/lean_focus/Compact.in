@@ -1,0 +1,1 @@
+{X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] [T2Space Y] (s t : Set X) (f : X → Y) (hs : IsCompact s) (ht : IsCompact t) (hf : Continuous f) : IsClosed (f '' (s ∪ t))
