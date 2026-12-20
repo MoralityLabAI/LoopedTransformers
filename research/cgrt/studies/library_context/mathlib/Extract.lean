@@ -1,0 +1,233 @@
+import Lean.Environment
+import Lean.Util.Path
+import Lean.Data.Json
+import Lean.Util.FoldConsts
+
+/- Fill theorem-head holes in imported Mathlib proof terms, with the original
+   universes and arguments. Only signature summaries and judgments leave Lean. -/
+open Lean
+
+def publicThm (c : ConstantInfo) : Bool :=
+  c.isTheorem && !c.name.isInternal && !isPrivateName c.name
+
+def family (n : Name) : String :=
+  let parts := n.toString.splitOn "."
+  if parts[1]? == some "Data" then parts[2]?.getD "" else parts[1]?.getD ""
+
+def moduleOf (env : Environment) (n : Name) : Name := Id.run do
+  let some i := env.getModuleIdxFor? n | return .anonymous
+  return env.header.moduleNames[i.toNat]!
+
+def theorems (env : Environment) (mod : Name) : Array ConstantInfo := Id.run do
+  let some i := env.getModuleIdx? mod | return #[]
+  return env.header.moduleData[i.toNat]!.constants.filter publicThm
+
+/-- Shallow symbols, deliberately insensitive to universes and local names. -/
+def symbol (e : Expr) : String :=
+  match e.getAppFn with
+  | .const n _ => n.toString
+  | .fvar _ => "$local"
+  | .forallE .. => "$forall"
+  | .lam .. => "$lambda"
+  | .sort .. => "$sort"
+  | .letE .. => "$let"
+  | .lit .. => "$lit"
+  | .proj n i _ => s!"{n}.{i}"
+  | _ => "$other"
+
+def signature (e : Expr) : Array String :=
+  #[symbol e] ++ e.getAppArgs.map symbol
+
+def obligations (c : ConstantInfo) (args : Array Expr) : Array (Array String) := Id.run do
+  let mut ty := c.type
+  let mut slots := #[]
+  for arg in args do
+    ty := ty.consumeMData
+    if !ty.isForall then return #[]
+    slots := slots.push (signature ty.bindingDomain!)
+    ty := ty.bindingBody!.instantiate1 arg
+  return #[signature ty] ++ slots
+
+structure Hole where
+  app : Expr
+  ctx : LocalContext
+  scope : Name
+  bucket : Array ConstantInfo
+  position : Nat
+
+structure Search where
+  env : Environment
+  source : Name
+  scopes : Std.HashSet Name
+  used : Std.HashSet Name
+
+def consider (s : Search) (ctx : LocalContext) (e : Expr) (position : Nat) : Option Hole := do
+  let .const n us := e.getAppFn | none
+  let ar := e.getAppNumArgs
+  guard (ar > 0 && ar ≤ 8 && !s.used.contains n)
+  let scope := moduleOf s.env n
+  guard (s.scopes.contains scope && scope != s.source && family scope == family s.source)
+  let some c := s.env.find? n | none
+  guard (publicThm c && c.type.getForallArity == ar)
+  let bucket := (theorems s.env scope).filter fun other =>
+    other.levelParams.length == us.length && other.type.getForallArity == ar
+  guard (bucket.size ≥ 2 && bucket.size ≤ 32 && bucket.any (·.name == n))
+  guard (!e.getAppArgs.any fun a => a.getUsedConstants.contains n)
+  return ⟨e, ctx, scope, bucket, position⟩
+
+/-- Walk actual lambda and let binders. Skip binder types and partial heads.
+    Bound work on unusually large generated proof terms. -/
+partial def visit (s : Search) (ctx : LocalContext) (e : Expr)
+    (pos : Nat) : Nat × Option Hole := Id.run do
+  if pos ≥ 384 then return (pos, none)
+  let next := pos + 1
+  let fid : FVarId := ⟨.num `holeLocal ctx.numIndices⟩
+  match e with
+  | .lam n ty b bi =>
+    return visit s (ctx.mkLocalDecl fid n ty bi) (b.instantiate1 (.fvar fid)) next
+  | .letE n ty v b nd =>
+    let (i, hit) := visit s ctx v next
+    if hit.isSome then return (i, hit)
+    return visit s (ctx.mkLetDecl fid n ty v nd) (b.instantiate1 (.fvar fid)) i
+  | .app .. =>
+    if let some h := consider s ctx e pos then return (next, some h)
+    let mut i := next
+    for a in e.getAppArgs do
+      let (j, hit) := visit s ctx a i
+      if hit.isSome then return (j, hit)
+      i := j
+    return (i, none)
+  | .proj _ _ b | .mdata _ b => return visit s ctx b next
+  | _ => return (next, none)
+
+def checkedType (env : Environment) (ctx : LocalContext) (e : Expr) : IO Expr :=
+  match Kernel.check env ctx e with
+  | .ok ty => pure ty
+  | .error _ => throw (IO.userError "original application or argument did not type-check")
+
+def verifies (env : Environment) (h : Hole) (target : Expr) (e : Expr) : IO Bool := do
+  match Kernel.check env h.ctx e with
+  | .error (.appTypeMismatch ..) | .error (.funExpected ..) => return false
+  | .error _ => throw (IO.userError "unexpected kernel failure in candidate")
+  | .ok ty =>
+    match Kernel.isDefEq env h.ctx ty target with
+    | .ok ok => return ok
+    | .error _ => throw (IO.userError "kernel failed during definitional equality")
+
+def fits (packet : String) : Bool := decide (packet.utf8ByteSize + 512 ≤ 4096)
+
+theorem bounded (packet : String) (ok : fits packet = true) :
+    packet.utf8ByteSize + 512 ≤ 4096 := of_decide_eq_true ok
+
+structure Plan where
+  caller : String
+  orders : Array (Array String)
+  deriving FromJson
+
+/-- Re-run the kernel on actual applications in proposed order. A plan is only
+    allowed to permute an entire bucket. Never take a verdict from the plan. -/
+def replay (env : Environment) (h : Hole) (target : Expr) (plan : Plan)
+    (offset : Nat) (packets : Array Json) : IO Json := do
+  let keys := h.bucket.map (·.name.toString)
+  let .const _ levels := h.app.getAppFn | throw (IO.userError "missing head")
+  let apps := h.bucket.map fun c => mkAppN (.const c.name levels) h.app.getAppArgs
+  if plan.orders.size != 4 then throw (IO.userError "expected four rankings")
+  let mut results := #[]
+  for step in [:4] do
+    let arm := (step + offset) % 4
+    let names := plan.orders[arm]!
+    if names.qsort (· < ·) != keys.qsort (· < ·) then
+      throw (IO.userError s!"invalid ranking for {plan.caller}")
+    let mut elapsed := 0
+    let mut checks := 0
+    let mut found := false
+    for name in names do
+      let some i := keys.idxOf? name | throw (IO.userError "unknown name")
+      let start ← IO.monoNanosNow
+      let ok ← verifies env h target apps[i]!
+      elapsed := elapsed + ((← IO.monoNanosNow) - start)
+      checks := checks + 1
+      if ok then
+        found := true
+        results := results.push (Json.mkObj [("arm", toJson arm), ("checks", toJson checks),
+          ("check_ns", toJson elapsed), ("packet", packets[i]!)])
+        break
+    if !found then throw (IO.userError "no valid application")
+  return Json.mkObj [("caller", toJson plan.caller), ("results", Json.arr results)]
+
+def record (env : Environment) (caller : Name) (h : Hole)
+    (plan : Option Plan) (offset : Nat) (replaying : Bool) : IO (Option Json) := do
+  let .const original levels := h.app.getAppFn | throw (IO.userError "missing head")
+  let args := h.app.getAppArgs
+  let target ← checkedType env h.ctx h.app
+  let mut facts := #[signature target]
+  for a in args do
+    facts := facts.push (signature (← checkedType env h.ctx a))
+  let query := Json.mkObj [("caller", toJson caller.toString),
+    ("module", toJson (moduleOf env caller).toString), ("scope", toJson h.scope.toString),
+    ("position", toJson h.position), ("universes", toJson levels.length),
+    ("facts", toJson facts)]
+  let mut candidates := #[]
+  let mut packets := #[]
+  for c in h.bucket do
+    let required := obligations c args
+    if required.size != facts.size then throw (IO.userError "invalid telescope")
+    let packet := Json.mkObj [("query", query), ("name", toJson c.name.toString),
+                              ("requires", toJson required)]
+    let rendered := packet.compress
+    if !fits rendered then return none
+    if replaying then
+      packets := packets.push packet
+      continue
+    let app := mkAppN (.const c.name levels) args
+    let start ← IO.monoNanosNow
+    let ok ← verifies env h target app
+    let elapsed := (← IO.monoNanosNow) - start
+    if c.name == original && !ok then throw (IO.userError "witness replay failed")
+    candidates := candidates.push (Json.mkObj [("name", toJson c.name.toString),
+      ("requires", toJson required), ("bytes", toJson rendered.utf8ByteSize),
+      ("valid", toJson ok), ("check_ns", toJson elapsed)])
+  if let some p := plan then return some (← replay env h target p offset packets)
+  if replaying then return some Json.null
+  return some (Json.mkObj [("query", query), ("witness", toJson original.toString),
+                          ("candidates", Json.arr candidates)])
+
+def main (args : List String) : IO Unit := do
+  let manifest :: dest :: rest := args | throw (IO.userError "expected modules.txt and output JSONL")
+  let mut plans : Std.HashMap String Plan := ∅
+  if let [path] := rest then
+    for line in ← IO.FS.lines path do
+      let .ok p := Json.parse line >>= (fromJson? (α := Plan))
+        | throw (IO.userError "invalid ranking")
+      if plans.contains p.caller then throw (IO.userError "duplicate ranking")
+      plans := plans.insert p.caller p
+    if plans.isEmpty then throw (IO.userError "empty ranking file")
+  else if !rest.isEmpty then throw (IO.userError "expected one optional ranking file")
+  initSearchPath (← findSysroot)
+  let mods := (← IO.FS.lines manifest).filterMap fun line =>
+    if line.trimAscii.isEmpty then none else some line.trimAscii.toString.toName
+  let scopes := Std.HashSet.ofArray mods
+  let env ← importModules (mods.map fun n => { module := n, importAll := true }) {} (leakEnv := true)
+  let out ← IO.FS.Handle.mk dest .write
+  let mut used := (∅ : Std.HashSet Name)
+  let mut seen := 0
+  let mut done := 0
+  let mut oversize := 0
+  for mod in mods do
+    let source := (theorems env mod).qsort (fun a b => a.name.toString < b.name.toString)
+    for c in source do
+      let .thmInfo t := c | continue
+      seen := seen + 1
+      let s : Search := ⟨env, mod, scopes, used⟩
+      let (_, some hole) := visit s {} t.value 0 | continue
+      let plan := plans[t.name.toString]?
+      let some row ← record env t.name hole plan done (!plans.isEmpty) | do
+        oversize := oversize + 1
+        continue
+      used := used.insert hole.app.getAppFn.constName!
+      if !plans.isEmpty && plan.isNone then continue
+      out.putStrLn row.compress
+      done := done + 1
+    out.flush
+  if !plans.isEmpty && done != plans.size then throw (IO.userError "incomplete replay")
+  IO.println s!"{mods.size} modules, {seen} public theorems, {done} cases, {oversize} oversized"

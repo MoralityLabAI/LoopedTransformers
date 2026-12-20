@@ -1,5 +1,7 @@
 # Bounded Lean library retrieval
 
+For the real-library extension, see [Mathlib proof application retrieval](mathlib/README.md) and [the kernel replay results](mathlib/RESULTS.md). That benchmark uses Lean 4.35.0. The Nat pilot below retains its separate 4.19.0 pin.
+
 A runnable CPU pilot for retrieving the prerequisites of an order lemma. It builds a SQLite library, labels candidate packets in Lean, trains two types of transformer and replays the selected evidence against the verifier. [Results and limits](RESULTS.md) cover both the [original plan](PLAN.md) and the [exploratory follow-up](FOLLOWUP.md).
 
 **Default to the SQL filter plus Lean.** In this small grammar all required premises can be indexed or checked directly. The trained models demonstrate what happens when we make the dependency structure explicit. Neither outperformed exact lookup.

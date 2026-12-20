@@ -16,16 +16,21 @@ SEED = 4921
 CFG = ModelConfig(width=32, heads=4, fast_steps=4, slow_every=2, slots=2, mlp_ratio=2)
 
 
+def premises_of(p):
+    """The Nat grammar uses three leaves. Mathlib emits one slot per binder plus the result."""
+    return p["obligations"] if "obligations" in p else leaves(p)
+
+
 def lattice(q, p):
     """Meet the outstanding obligations with evidence at successive depths."""
-    open_set = frozenset(range(3))
-    terms = leaves(p)
+    terms = premises_of(p)
+    open_set = frozenset(range(len(terms)))
     trace = []
-    for depth, visible in enumerate(((0,), (1, 2))):
+    for depth, visible in enumerate(((0,), range(1, len(terms)))):
         supported = {i for i in visible if terms[i] in q["facts"]}
-        open_set = open_set.intersection(set(range(3)) - supported)
+        open_set = open_set.difference(supported)
         trace.append([[float(i in open_set), float(i in visible), float(depth)]
-                      for i in range(3)])
+                      for i in range(len(terms))])
     return trace
 
 
@@ -39,9 +44,21 @@ class LatticeRanker(nn.Module):
 
     def forward(self, batch):
         trace = batch["trace"].flatten(0, 1)
+        if "lengths" in batch:
+            # Group by arity so that padding never participates in attention or pooling.
+            lengths = batch["lengths"].flatten()
+            values = trace.new_zeros(len(trace))
+            for length in lengths.unique().tolist():
+                if length:
+                    keep = lengths == length
+                    values[keep] = self.score(trace[keep, :, :length])
+            return values.view_as(batch["lengths"])
+        return self.score(trace).reshape(batch["trace"].shape[:2])
+
+    def score(self, trace):
         x = self.block(self.input(trace[:, 0]))
         x = self.block(x + self.input(trace[:, 1]))
-        return self.out(x.mean(dim=1)).reshape(batch["trace"].shape[:2])
+        return self.out(x.mean(dim=1)).squeeze(-1)
 
 
 class GraphRanker(nn.Module):
@@ -65,7 +82,7 @@ def features(q, packets, arm):
         for role in (("top",) if arm == "scaffold" else ("top", "bridge")):
             c = p[role]
             name = "r" + str(c["key"])
-            premises = leaves(p) if arm == "scaffold" else [c["left"], c["right"]]
+            premises = premises_of(p) if arm == "scaffold" else [c["left"], c["right"]]
             pre = list(map(encode, premises))
             rules.append((name, pre, encode(c["head"])))
             if role == "top":
@@ -90,6 +107,16 @@ def features(q, packets, arm):
 def collate(rows):
     """Pad with self-edges only. Candidate padding never participates in loss."""
     if "trace" in rows[0]:
+        lengths = [r["trace"].shape[2] for r in rows]
+        if min(lengths) != max(lengths):
+            n = max(len(r["trace"]) for r in rows)
+            batch = torch.zeros(len(rows), n, 2, max(lengths), 3)
+            sizes = torch.zeros(len(rows), n, dtype=torch.long)
+            for i, (row, length) in enumerate(zip(rows, lengths)):
+                k = len(row["trace"])
+                batch[i, :k, :, :length] = row["trace"]
+                sizes[i, :k] = length
+            return dict(trace=batch, lengths=sizes)
         return {"trace": nn.utils.rnn.pad_sequence([r["trace"] for r in rows], batch_first=True)}
     n = max(len(r["ttype"]) for r in rows)
     batch = {"main": torch.stack([r["main"] for r in rows]),
