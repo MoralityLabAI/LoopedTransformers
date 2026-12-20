@@ -28,6 +28,17 @@ def ordered(names, masks, scores, reverse=False):
     return sorted(indices, key=lambda i: (-scores[masks[i]], names[i]))
 
 
+def symbolic_lookup(db, query, *, exclude_self=None, prefer_result=True):
+    """Yield all compatible names in priority order. Lean decides applicability."""
+    n = len(query["args"])
+    scores = symbolic_scores(n, prefer_result=prefer_result)
+    rows = db.execute(SELECT, (query["universes"], n))
+    ranked = [(scores[agreement(query, json.loads(template))], name)
+              for name, _, template in rows if name != exclude_self]
+    for _, name in sorted(ranked, key=lambda item: (-item[0], item[1])):
+        yield name
+
+
 def digest_order(names, order):
     return hashlib.sha256(encode([names[k] for k in order]).encode()).hexdigest()
 

@@ -62,6 +62,7 @@ structure Search where
   used : Std.HashSet Name
   -- Replay a frozen proof location without looking up the old module or bucket.
   atPosition : Option Nat := none
+  fresh : Bool := false
 
 def consider (s : Search) (ctx : LocalContext) (e : Expr) (position : Nat) : Option Hole := do
   let .const n us := e.getAppFn | none
@@ -71,6 +72,12 @@ def consider (s : Search) (ctx : LocalContext) (e : Expr) (position : Nat) : Opt
   let ar := e.getAppNumArgs
   guard (ar > 0 && ar ≤ 8 && !s.used.contains n)
   let scope := moduleOf s.env n
+  if s.fresh then
+    guard (scope != s.source && scope.toString.startsWith "Mathlib.")
+    let some c := s.env.find? n | none
+    guard (publicThm c && c.type.getForallArity == ar)
+    guard (!e.getAppArgs.any fun a => a.getUsedConstants.contains n)
+    return ⟨e, ctx, scope, #[], position⟩
   guard (s.scopes.contains scope && scope != s.source && family scope == family s.source)
   let some c := s.env.find? n | none
   guard (publicThm c && c.type.getForallArity == ar)
@@ -231,7 +238,7 @@ def checkGlobal (env : Environment) (cards : Std.HashMap String Name) (p : Globa
   let some caller := cards[p.caller]? | throw (IO.userError s!"missing caller {p.caller}")
   let some (.thmInfo t) := env.find? caller | throw (IO.userError "invalid caller")
   if (moduleOf env caller).toString != p.source then throw (IO.userError "wrong caller module")
-  let s : Search := ⟨env, p.source.toName, ∅, ∅, some p.position⟩
+  let s : Search := ⟨env, p.source.toName, ∅, ∅, some p.position, false⟩
   let (_, some h) := visit s {} t.value 0 | throw (IO.userError "site missing")
   let .const original levels := h.app.getAppFn | throw (IO.userError "invalid head")
   let args := h.app.getAppArgs
@@ -240,10 +247,11 @@ def checkGlobal (env : Environment) (cards : Std.HashMap String Name) (p : Globa
   for a in args do facts := facts.push (signature (← checkedType env h.ctx a))
   let query := Json.mkObj [("facts", toJson facts), ("args", toJson (args.map signature)),
                             ("universes", toJson levels.length)]
-  if p.orders.size != 3 then throw (IO.userError "expected three methods")
+  let count := p.orders.size
+  if count != 3 && count != 4 then throw (IO.userError "expected three or four methods")
   let mut results := #[]
-  for j in [:3] do
-    let arm := (offset + j) % 3
+  for j in [:count] do
+    let arm := (offset + j) % count
     let names := p.orders[arm]!
     if names.back? != some original.toString || (Std.HashSet.ofArray names).size != names.size then
       throw (IO.userError "invalid verification bound")
@@ -275,12 +283,12 @@ def checkGlobal (env : Environment) (cards : Std.HashMap String Name) (p : Globa
     unless solved do throw (IO.userError s!"no admissible solution for {p.caller}")
   return Json.mkObj [("caller", toJson p.caller), ("results", Json.arr results)]
 
-def globalRun (manifest dest file mathlib : String) : IO Unit := do
+def globalRun (manifest dest file mathlib : String) (fresh := false) : IO Unit := do
   initSearchPath (← findSysroot)
   let mut mods : Std.HashSet Name := ∅
   let mut plans := #[]
   for line in ← IO.FS.lines manifest do mods := mods.insert line.trimAscii.toString.toName
-  for line in ← IO.FS.lines file do
+  for line in ← (if fresh then pure #[] else IO.FS.lines file) do
     let .ok p := Json.parse line >>= (fromJson? (α := GlobalPlan))
       | throw (IO.userError "invalid global plan")
     plans := plans.push p
@@ -296,6 +304,23 @@ def globalRun (manifest dest file mathlib : String) : IO Unit := do
   let order := mods.toArray.qsort (fun a b => a.toString < b.toString)
   let env ← importModules (order.map fun n => { module := n, importAll := true }) {}
     (leakEnv := true) (arts := arts)
+  if fresh then
+    let output ← IO.FS.Handle.mk dest .write
+    for mod in order do
+      let search : Search := ⟨env, mod, ∅, ∅, none, true⟩
+      for c in theorems env mod do
+        let .thmInfo t := c | continue
+        let (_, some hole) := visit search {} t.value 0 | continue
+        let .const n us := hole.app.getAppFn | throw (IO.userError "missing head")
+        let mut facts := #[signature (← checkedType env hole.ctx hole.app)]
+        for a in hole.app.getAppArgs do
+          facts := facts.push (signature (← checkedType env hole.ctx a))
+        let site := Json.mkObj [("caller", toJson t.name.toString), ("position", toJson hole.position),
+          ("source", toJson mod.toString), ("universes", toJson us.length), ("facts", toJson facts),
+          ("args", toJson (hole.app.getAppArgs.map signature)), ("label", toJson n.toString)]
+        output.putStrLn site.compress
+      output.flush
+    return
   let mut cards : Std.HashMap String Name := ∅
   for mod in order do
     for c in theorems env mod do cards := cards.insert c.name.toString c.name
@@ -309,6 +334,7 @@ def globalRun (manifest dest file mathlib : String) : IO Unit := do
 def main (args : List String) : IO Unit := do
   let manifest :: dest :: rest := args | throw (IO.userError "expected modules.txt and output JSONL")
   if let ["--global", path, lib] := rest then return ← globalRun manifest dest path lib
+  if let ["--fresh", lib] := rest then return ← globalRun manifest dest "" lib true
   let exportSites := rest == ["--sites"]
   let rest := if exportSites then [] else rest
   let mut plans : Std.HashMap String Plan := ∅
@@ -335,7 +361,7 @@ def main (args : List String) : IO Unit := do
     for c in source do
       let .thmInfo t := c | continue
       seen := seen + 1
-      let s : Search := ⟨env, mod, scopes, used, none⟩
+      let s : Search := ⟨env, mod, scopes, used, none, false⟩
       let (_, some hole) := visit s {} t.value 0 | continue
       let plan := plans[t.name.toString]?
       let some row ← record env t.name hole plan done (!plans.isEmpty) | do
