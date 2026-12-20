@@ -1,0 +1,91 @@
+/-!
+# The smallest space attaining the two-closure bound
+The proof transfers witnesses into open neighborhoods and constructs 18
+pairwise distinct points. No separation axiom is assumed.
+-/
+namespace TwoClosures.Minimum
+
+section Order
+variable {X : Type*} [PartialOrder X] (s : Chain X) (x : X)
+
+theorem law0 (i : Slot) : state s (goa i) x ≤ state s (gob i) x := by
+  rw [← closeda, ← closedb]
+  exact s.raisea _
+
+theorem law1 (i : Slot) : state s (gob i) x ≤ state s i x := by
+  rw [← closedb]
+  exact s.delb _
+
+theorem law2 (i : Slot) : state s i x ≤ state s (goB i) x := by
+  rw [← closedB]
+  exact s.insB _
+
+theorem law3 (i : Slot) : state s (goB i) x ≤ state s (goA i) x := by
+  rw [← closedB, ← closedA]
+  exact s.raiseB _
+
+@MAPS@
+
+@ORDER@
+end Order
+
+variable {Y : Type*} {coarse fine : TopologicalSpace Y} (h : fine ≤ coarse) (u : Set Y)
+
+abbrev region (i : Slot) := state (pair h) i u
+
+def MaximalOrbit : Prop := (Set.range (fun w => run (pair h) w u)).ncard = 126
+
+theorem slots_injective (full : MaximalOrbit h u) : Function.Injective (region h u) := by
+  let f := fun p => value (pair h) p u
+  have sub : Set.range (fun w => run (pair h) w u) ⊆ f '' Set.univ := by
+    rintro _ ⟨w, rfl⟩
+    exact ⟨code w, Set.mem_univ _, (sound (pair h) w u).symm⟩
+  have eq : (f '' Set.univ).ncard = (Set.univ : Set (Bool × Slot)).ncard := by
+    refine le_antisymm (Set.ncard_image_le Set.finite_univ) ?_
+    have bound := Set.ncard_le_ncard sub (Set.finite_univ.image f)
+    unfold MaximalOrbit at full
+    rw [full] at bound
+    simpa [Set.ncard_univ, Fintype.card_prod, slots] using bound
+  have inj : Function.Injective f :=
+    Set.injOn_univ.mp (Set.injOn_of_ncard_image_eq eq Set.finite_univ)
+  intro i j e
+  have p : f (false, i) = f (false, j) := e
+  exact congrArg Prod.snd (inj p)
+
+theorem gap (full : MaximalOrbit h u) (i j : Slot) (d : i ≠ j)
+    (e : region h u i ⊆ region h u j) :
+    ∃ x, x ∈ region h u j ∧ x ∉ region h u i :=
+  Set.not_subset.mp fun rev => d (slots_injective h u full (Set.Subset.antisymm e rev))
+
+theorem away {i j : Slot} {x y : Y} (e : region h u i ⊆ region h u j)
+    (p : x ∈ region h u i) (n : y ∉ region h u j) : x ≠ y := by
+  rintro rfl
+  exact n (e p)
+
+@OPEN@
+
+variable (full : MaximalOrbit h u)
+include full
+
+@WITNESSES@
+
+set_option maxHeartbeats 10000000 in
+set_option maxRecDepth 4096 in
+theorem distinct_points : ∃ xs : List Y, xs.Nodup ∧ xs.length = 18 := by
+@POINTS@
+
+/-- Every finite carrier attaining the bound has at least 18 points. -/
+theorem lower [Fintype Y] : 18 ≤ Fintype.card Y := by
+  obtain ⟨l, nodup, size⟩ := distinct_points h u full
+  rw [← size]
+  exact nodup.length_le_card
+
+omit full in
+theorem attained : ∃ (a b : TopologicalSpace (Fin 18)) (h' : b ≤ a) (v : Set (Fin 18)),
+    MaximalOrbit h' v :=
+  ⟨_, _, Example.nested, Example.decode 123700, Example.sharp⟩
+
+#print axioms lower
+#print axioms attained
+
+end TwoClosures.Minimum

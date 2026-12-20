@@ -1,0 +1,13 @@
+namespace TwoClosures.Minimum
+
+/-- The least number of points allowing one 126-set orbit under two
+comparable closures and complementation is exactly eighteen. -/
+theorem least_size : IsLeast
+    {n : ℕ | ∃ (a b : TopologicalSpace (Fin n)) (h : b ≤ a) (S : Set (Fin n)),
+      (Set.range (fun w => run (pair h) w S)).ncard = 126} 18 := by
+  refine ⟨attained, ?_⟩
+  rintro n ⟨a, b, h, S, hS⟩
+  simpa only [Fintype.card_fin] using lower h S hS
+
+#print axioms least_size
+end TwoClosures.Minimum
