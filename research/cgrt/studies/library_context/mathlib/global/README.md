@@ -1,5 +1,7 @@
 # Mathlib retrieval without a destination module
 
+The symbolic index now prioritizes matching result types when total matches tie. Read the [fresh 600-proof evaluation](heldout/RESULTS.md) and [usage guide](heldout/README.md). The original comparison below keeps its historical count-only control.
+
 [Results](RESULTS.md) · [Ranks for each proof site](ranks.tsv) · [Development design](PLAN.md)
 
 Given the arguments of a theorem application and its expected type, recover a head declaration from the entire pinned Mathlib catalog. The caller's original import graph, candidate module, namespace and family are unavailable to the ranker. The [earlier experiment](../README.md) supplied the correct module. Both experiments use the same 264 real proof sites, so scores are development diagnostics.

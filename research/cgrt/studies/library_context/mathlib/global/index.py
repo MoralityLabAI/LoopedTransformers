@@ -170,4 +170,24 @@ def build(root):
 
 
 if __name__ == "__main__":
-    build(Path(sys.argv[1]))
+    import argparse
+    from itertools import islice
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("root", type=Path)
+    parser.add_argument("--query", type=Path, help="rank a signature query using an existing index")
+    parser.add_argument("--limit", type=int, default=10, help="names to display after ranking")
+    args = parser.parse_args()
+    if args.query is None:
+        build(args.root)
+    else:
+        if args.limit < 1:
+            parser.error("limit must be positive")
+        query = json.loads(args.query.read_text(encoding="utf8"))
+        uri = (args.root/"global.sqlite").resolve().as_uri() + "?mode=ro"
+        db = sqlite3.connect(uri, uri=True)
+        try:
+            names = symbolic_lookup(db, query, exclude_self=query.get("caller"))
+            print(encode({"candidates": list(islice(names, args.limit))}))
+        finally:
+            db.close()
