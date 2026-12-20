@@ -1,5 +1,7 @@
 import unittest
 from types import SimpleNamespace
+from decision import charge
+from bind_probe import pair
 from finite import search, success
 from replay import IDS, classify, context, environment, parse_axioms, programs, render, tasks
 
@@ -10,6 +12,18 @@ def state(goal, yes):
 
 
 class TestBound(unittest.TestCase):
+    def test_binding_support(self):
+        eligible = [t["task_id"] for _,d,t,_ in tasks() if pair(*context(d,t))]
+        self.assertEqual(len(eligible),1)
+
+    def test_accounting(self):
+        rows={"a":{"wall":5,"status":"reject"},"b":{"wall":7,"status":"certified"}}
+        plan=(["a","b"],1)
+        r=charge(plan,rows,2,12)
+        self.assertEqual((r["calls"],r["correct"],r["wall"],r["censored"]),(2,0,12,True))
+        self.assertEqual(charge(plan,rows,2,13)["correct"],1)
+        self.assertEqual(charge(plan,rows,1,13)["correct"],0)
+
     def test_ambiguous(self):
         line = "'P.godelProbe' does not depend on any axioms\n"
         self.assertEqual(parse_axioms(line, "godelProbe"), [])
@@ -68,6 +82,11 @@ class TestBound(unittest.TestCase):
         self.assertIsNone(r["minimum_in_dictionary"])
 
     def test_crash(self):
+        src="import Init\ntheorem godelProbe : False := by\n  rfl"
+        row = SimpleNamespace(returncode=1, stdout="Check.lean:2:32: error: unsolved goals\n")
+        self.assertEqual(classify(row,src)[0],"reject")
+        row.stdout="Check.lean:2:13: error: malformed declaration\n"
+        self.assertEqual(classify(row,src)[0],"unknown")
         for text in ["invalid", "Check.lean:1:1: error: broken prefix",
                      "Check.lean:3:2: error: timeout"]:
             self.assertEqual(classify(SimpleNamespace(returncode=1, stdout=text),

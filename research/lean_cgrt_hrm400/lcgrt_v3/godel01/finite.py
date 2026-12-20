@@ -64,8 +64,9 @@ def search(rows):
                 break
     ws = []
     for i,j in pairs:
-        ws.append(dict(left=i, right=j, phi=obs[i][0],
-                       separating_bits=[f for f in features if obs[i][1][f]!=obs[j][1][f]]))
+        sep = [f for f in features if obs[i][1][f]!=obs[j][1][f]]
+        ws.append(dict(left=i, right=j, phi=obs[i][0], separating_bits=sep,
+                       left_value=obs[i][1][sep[0]] if sep else None))
     result = dict(incomplete=sorted(i for i,r in rows.items() if success(r) is None),
                   empty=sorted(i for i,r in rows.items() if success(r)==frozenset()),
                   successful={i:sorted(a) for i,a in active.items()}, witnesses=ws,
@@ -99,5 +100,15 @@ def formal(result):
                   f"theorem blocked{n} (f : Unit → Fin 6) : ¬ (left{n} (f ()) ∧ right{n} (f ())) :=",
                   f"  disjoint{n} (f ())", f"#print axioms disjoint{n}",
                   f"#print axioms feasible{n}", f"#print axioms blocked{n}", ""]
+        if w["separating_bits"]:
+            a,b = [IDS.index(result["successful"][k][0]) for k in (i,j)]
+            la = str(w["left_value"]).lower()
+            lb = str(not w["left_value"]).lower()
+            lines += [f"-- Bit {w['separating_bits'][0]}, left = {la}, right = {lb}",
+                      f"def choose{n} (v : Bool) : Fin 6 := if v = {la} then {a} else {b}",
+                      f"theorem restore{n} : left{n} (choose{n} {la}) ∧ right{n} (choose{n} {lb}) ∧",
+                      f"    ¬left{n} (choose{n} {lb}) ∧ ¬right{n} (choose{n} {la}) := by",
+                      f"  unfold left{n} right{n} choose{n}", "  decide",
+                      f"#print axioms restore{n}", ""]
     lines += ["end Replay", ""]
     (OUT/"Replay.lean").write_text("\n".join(lines), encoding="utf8", newline="\n")

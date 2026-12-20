@@ -71,7 +71,8 @@ def oracle(corpus, transfer):
     folder = Path(".lake/godel01").resolve()
     os.environ["LEAN_PATH"] = str(folder)+os.pathsep+os.environ.get("LEAN_PATH","")
     os.environ["LEAN_NUM_THREADS"]="2"
-    rev=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip()
+    root=os.environ.get("GODEL_MATHLIB",".")
+    rev=subprocess.check_output(["git","-C",root,"rev-parse","HEAD"],text=True).strip()
     dest=OUT/("oracle-"+corpus+("-transfer" if transfer else "")+".json")
     records=read(dest) if dest.exists() else {}
     for name,d,t,old in tasks():

@@ -8,6 +8,8 @@ from replay import IDS, ALLOWED, tasks, context, environment, programs, render, 
 from decision import receipts
 from finite import search
 from minimal import script
+from receipts import audit as audit_logs
+from decision import charge
 
 def files():
     for f in sorted(HERE.rglob("*")):
@@ -56,6 +58,18 @@ def verify():
             assert not parse_axioms(r["log"],"godelProbe")
     observed=receipts()
     if observed:
+        for corpus in ("twingold","resolutions"):
+            if (OUT/(corpus+".json")).exists():
+                audit_logs(corpus)
+        for seed in (17,29):
+            decisions=read(OUT/f"decisions-{seed}.json")
+            assert set(decisions["cases"])==set(observed)
+            for i,row in observed.items():
+                for a,r in decisions["cases"][i].items():
+                    broad=a=="breadth"
+                    plan=decisions["plans"][i]["soft1" if broad else a]
+                    assert sorted(plan[0])==sorted(IDS)
+                    assert charge(plan,row["attempts"],6 if broad else 1)==r
         for name,d,t,_ in tasks():
             if t["task_id"] not in observed:
                 continue
@@ -73,6 +87,22 @@ def verify():
                     paths=(OUT/"certificates").glob("*/"+t["task_id"]+"-"+a+".lean")
                     assert any(digest(p.read_bytes())==r["sha256"] for p in paths)
         assert json.loads(json.dumps(search(observed)))==read(OUT/"finite.json")
+        log=(OUT/"Replay.log").read_text(encoding="utf8")
+        for i,w in enumerate(read(OUT/"finite.json")["witnesses"]):
+            if w["separating_bits"]:
+                parse_axioms(log,"restore"+str(i))
+            for name in ("disjoint","feasible","blocked"):
+                parse_axioms(log,name+str(i))
+        for p in list(OUT.glob("oracle-*.json")):
+            for r in read(p).values():
+                if r["status"]=="certified":
+                    assert not set(r["axioms"])-ALLOWED and r["exit"]==0
+        for i,records in read(OUT/"binding.json").items():
+            for a,r in records.items():
+                assert digest(r["log"])==r["log_sha256"]
+                if r["status"]=="certified":
+                    assert digest((OUT/f"Binding-{i}-{a}.lean").read_bytes())==r["sha256"]
+                    assert parse_axioms(r["log"],"godelProbe")==r["axioms"]
     print("verified",len(observed),"complete compiler tables,",len(list(OUT.glob("*.fsi.json"))),"gates")
 
 

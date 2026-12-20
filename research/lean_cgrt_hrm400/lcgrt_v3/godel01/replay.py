@@ -113,9 +113,14 @@ def classify(r, src):
             return "certified", parse_axioms(r.stdout, "godelProbe")
         except ValueError:
             return "invalid-certificate", []
-    errors = re.findall(r"^.*?\.lean:(\d+):\d+: error", r.stdout, re.M)
-    start = src.split("theorem godelProbe ")[0].count("\n")+1
-    if r.returncode != 1 or not errors or min(map(int, errors)) <= start or re.search(
+    errors = re.findall(r"^.*?\.lean:(\d+):\d+: error(.*)$", r.stdout, re.M)
+    head, proof = src.split("theorem godelProbe ", 1)
+    by_line = head.count("\n")+1+proof.split(":= by", 1)[0].count("\n")
+    # Lean attaches residual goals to the 'by' token, including on single-line headers.
+    syntax_failure = any(int(n) < by_line or
+                         (int(n)==by_line and msg.strip() != ": unsolved goals")
+                         for n,msg in errors)
+    if r.returncode != 1 or not errors or syntax_failure or re.search(
             "heartbeat|timeout|maximum recursion|stack overflow|out of memory|panic|unknown module",
             r.stdout, re.I):
         return "unknown", []
@@ -172,7 +177,8 @@ def main():
     folder.mkdir(parents=True, exist_ok=True)
     os.environ["LEAN_PATH"] = str(folder) + os.pathsep + os.environ.get("LEAN_PATH", "")
     os.environ["LEAN_NUM_THREADS"] = "2"
-    rev = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+    root = os.environ.get("GODEL_MATHLIB", ".")
+    rev = subprocess.check_output(["git", "-C", root, "rev-parse", "HEAD"], text=True).strip()
     version = subprocess.check_output(["lake", "env", "lean", "--version"], text=True).strip()
     out = OUT / (args.corpus + ("-transfer" if args.transfer else "") + ".json")
     table = read(out) if out.exists() else dict(rev=rev, version=version, cases={})
