@@ -1077,6 +1077,7 @@ def build_live_pantograph_graph(
         "cand_mask": cand_mask,
         "cand_source": cand_src,
         "cand_names": cand_names,
+        "cand_lines": {slot: dec.line for slot, dec in slot_decls.items()},
         "cand_is_def": cand_is_def,
         "node_event": node_evt,
     }

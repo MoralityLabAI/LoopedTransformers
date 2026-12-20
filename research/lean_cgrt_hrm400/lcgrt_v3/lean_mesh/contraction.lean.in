@@ -1,0 +1,7 @@
+import Mathlib
+open scoped NNReal
+
+theorem stabilized_loop_contracts {X : Type*} [MetricSpace X] {a b : ℝ≥0}
+    (adapter core : X → X) (ha : LipschitzWith a adapter)
+    (hc : LipschitzWith b core) (h : b * a < 1) :
+    ContractingWith (b * a) (core ∘ adapter) := by
