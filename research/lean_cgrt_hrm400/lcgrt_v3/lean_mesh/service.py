@@ -10,7 +10,7 @@ from typing import Any
 
 from .context import Problem, SealGuard, problems
 from .models import load_model
-from .policy import advise
+from .policy import SAFE, advise
 
 
 def custom_problem(path):
@@ -24,7 +24,7 @@ def custom_problem(path):
         raise ValueError("Unsupported prefix")
     if re.findall(r"^\s*import\s+([^\n]+)", prefix, re.MULTILINE) != ["Mathlib"]:
         raise ValueError("Only the Mathlib import is supported")
-    hits = list(re.finditer(r"^(?:theorem|lemma)\s+([A-Za-z_][A-Za-z_0-9']*)\s", prefix, re.MULTILINE))
+    hits = list(re.finditer(rf"^(?:theorem|lemma)\s+({SAFE.pattern})\s", prefix, re.MULTILINE))
     if not hits or prefix[hits[-1].start() :].count(":= by") != 1:
         raise ValueError("Expected a final top-level theorem or lemma")
     last = hits[-1]
