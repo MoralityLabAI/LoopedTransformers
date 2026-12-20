@@ -1,0 +1,17 @@
+import Native
+
+open Race.Native
+namespace Demo
+
+theorem combine {X : Type*} [TopologicalSpace X] (A B C D : Set X)
+    (h : A ⊆ closure B) (k : B ⊆ C) (l : closure C ⊆ D) :
+    interior (closure A) ⊆ interior D := by
+  mesh_dump (spaces X) 1
+#print axioms combine
+
+theorem repeated {X : Type*} [SemilatticeSup X] (c : ClosureOperator X) (x y z : X) :
+    c (c x ⊔ (c y ⊔ c z)) = c (x ⊔ (y ⊔ z)) := by
+  mesh_dump (closing c) 1
+#print axioms repeated
+
+end Demo
