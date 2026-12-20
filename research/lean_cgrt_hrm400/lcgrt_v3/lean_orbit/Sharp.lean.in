@@ -1,0 +1,140 @@
+/-! A finite example attaining the bound. The open sets are the upward-closed sets
+for two explicitly checked preorders. Bit vectors make all finite tests decidable. -/
+namespace TwoClosures.Example
+
+abbrev Point := Fin @SIZE@
+abbrev Bits := BitVec @SIZE@
+abbrev Rows := Point → List Point
+
+structure Frame where
+  rows : Rows
+  self : ∀ i, i ∈ rows i
+  step : ∀ i, ∀ j ∈ rows i, ∀ k ∈ rows j, k ∈ rows i
+
+@[instance_reducible] def topology (r : Frame) : TopologicalSpace Point where
+  IsOpen s := ∀ i ∈ s, ∀ j ∈ r.rows i, j ∈ s
+  isOpen_univ := fun _ _ _ _ => Set.mem_univ _
+  isOpen_inter := fun _ _ ha hb i hi j hj => ⟨ha i hi.1 j hj, hb i hi.2 j hj⟩
+  isOpen_sUnion := by
+    intro family hf i hi j hj
+    obtain ⟨u, hu, hiu⟩ := Set.mem_sUnion.mp hi
+    exact Set.mem_sUnion.mpr ⟨u, hu, hf u hu i hiu j hj⟩
+
+theorem closure_iff (r : Frame) (u : Set Point) (i : Point) :
+    i ∈ @closure Point (topology r) u ↔ ∃ j ∈ r.rows i, j ∈ u := by
+  rw [@mem_closure_iff Point (topology r)]
+  constructor
+  · intro h
+    exact h {j | j ∈ r.rows i} (r.step i) (r.self i)
+  · rintro ⟨j, hj, hju⟩ o ho hi
+    exact ⟨j, ho i hi j hj, hju⟩
+
+def decode (x : Bits) : Set Point := {i | x.getLsbD i.val = true}
+
+theorem injective : Function.Injective decode := by
+  intro x y h
+  apply BitVec.eq_of_getLsbD_eq
+  intro i hi
+  have e : x.getLsbD i = true ↔ y.getLsbD i = true :=
+    show (⟨i, hi⟩ : Point) ∈ decode x ↔ (⟨i, hi⟩ : Point) ∈ decode y from by rw [h]
+  cases hx : x.getLsbD i <;> cases hy : y.getLsbD i <;> simp_all
+
+set_option maxHeartbeats 1600000
+
+@FRAMES@
+
+theorem nested : topology fine ≤ topology coarse := by
+  have inc : ∀ i, ∀ j ∈ fine.rows i, j ∈ coarse.rows i := by decide
+  exact fun _ hopen i hi j hj => hopen i hi j (inc i j hj)
+
+def orbit := Set.range (fun w => run (pair nested) w (decode @START@))
+def hit (x : Bits) := decode x ∈ orbit
+
+theorem neg {x y : Bits} (h : hit x)
+    (e : ∀ i : Point, (¬ x.getLsbD i.val = true) ↔ y.getLsbD i.val = true) : hit y := by
+  obtain ⟨w, hw⟩ := h
+  change run (pair nested) w (decode @START@) = decode x at hw
+  refine ⟨.complement :: w, ?_⟩
+  change (run (pair nested) w (decode @START@))ᶜ = decode y
+  rw [hw]
+  exact Set.ext e
+
+theorem apply_closure (r : Frame) (op : Op)
+    (hop : ∀ w x, run (pair nested) (op :: w) x =
+      @closure Point (topology r) (run (pair nested) w x))
+    {x y : Bits} (h : hit x)
+    (e : ∀ i : Point, (∃ j ∈ r.rows i, x.getLsbD j.val = true) ↔ y.getLsbD i.val = true) : hit y := by
+  obtain ⟨w, hw⟩ := h
+  change run (pair nested) w (decode @START@) = decode x at hw
+  refine ⟨op :: w, ?_⟩
+  change run (pair nested) (op :: w) (decode @START@) = decode y
+  rw [hop, hw]
+  exact Set.ext fun i => (closure_iff r (decode x) i).trans (e i)
+
+@HITS@
+
+def values : List Bits := [@VALUES@]
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 8000000 in
+theorem distinct : values.Nodup := by decide
+
+set_option maxRecDepth 4096 in
+theorem reached : ∀ x ∈ values, hit x :=
+  @CONJ@
+
+/-- This explicit finite space and starting set attain the upper bound. -/
+theorem sharp : orbit.ncard = 126 := by
+  have upper : orbit.Finite ∧ orbit.ncard ≤ 126 := orbit_bound nested (decode @START@)
+  have sub : decode '' (values.toFinset : Set Bits) ⊆ orbit := by
+    rintro _ ⟨x, hx, rfl⟩
+    exact reached x (List.mem_toFinset.mp hx)
+  apply le_antisymm upper.2
+  have h := Set.ncard_le_ncard sub upper.1
+  rw [Set.ncard_image_of_injective _ injective, Set.ncard_coe_finset,
+    List.toFinset_card_of_nodup distinct] at h
+  exact h
+
+def testSet (p : Bool × Slot) := value (pair nested) p (decode @START@)
+
+theorem separates : Function.Injective testSet := by
+  have sub : orbit ⊆ testSet '' Set.univ := by
+    rintro _ ⟨w, rfl⟩
+    exact ⟨code w, Set.mem_univ _, (sound (pair nested) w _).symm⟩
+  apply Set.injOn_univ.mp
+  apply Set.injOn_of_ncard_image_eq _ Set.finite_univ
+  apply le_antisymm (Set.ncard_image_le Set.finite_univ)
+  have h := Set.ncard_le_ncard sub (Set.finite_univ.image testSet)
+  rw [sharp] at h
+  simpa [Set.ncard_univ, Fintype.card_prod, slots] using h
+
+theorem one_test (u v : List Op) :
+    run (pair nested) u (decode @START@) = run (pair nested) v (decode @START@) ↔ code u = code v := by
+  rw [sound, sound]
+  exact separates.eq_iff
+
+#print axioms sharp
+end TwoClosures.Example
+
+namespace TwoClosures
+
+/-- Agreement on every comparable pair is decidable by the finite table. -/
+theorem exact_test (u v : List Op) :
+    (∀ (Y : Type) (a b : TopologicalSpace Y) (h : b ≤ a), run (pair h) u = run (pair h) v) ↔
+      code u = code v := by
+  constructor
+  · intro h
+    exact (Example.one_test u v).mp (congrFun (h _ _ _ Example.nested) _)
+  · intro e _ _ _ h
+    exact same_code (pair h) e
+
+example : ∀ (Y : Type) (a b : TopologicalSpace Y) (h : b ≤ a),
+    run (pair h) [.coarse, .fine, .complement, .complement] = run (pair h) [.coarse] :=
+  (exact_test _ _).mpr (by decide)
+
+example : ¬ ∀ (Y : Type) (a b : TopologicalSpace Y) (h : b ≤ a),
+    run (pair h) [.coarse] = run (pair h) [.fine] :=
+  mt (exact_test _ _).mp (by decide)
+
+#print axioms exact_test
+end TwoClosures
