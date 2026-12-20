@@ -1,0 +1,178 @@
+/-! A finite example attaining the bound. The open sets are the upward-closed sets
+for three explicitly checked preorders. Bit vectors make all finite tests decidable. -/
+namespace Triple.Example
+
+abbrev Point := Fin @SIZE@
+abbrev Bits := BitVec @SIZE@
+abbrev Rows := Point → List Point
+
+structure Frame where
+  rows : Rows
+  self : ∀ i, i ∈ rows i
+  step : ∀ i, ∀ j ∈ rows i, ∀ k ∈ rows j, k ∈ rows i
+
+@[instance_reducible] def topology (r : Frame) : TopologicalSpace Point where
+  IsOpen s := ∀ i ∈ s, ∀ j ∈ r.rows i, j ∈ s
+  isOpen_univ := fun _ _ _ _ => Set.mem_univ _
+  isOpen_inter := fun _ _ ha hb i hi j hj => ⟨ha i hi.1 j hj, hb i hi.2 j hj⟩
+  isOpen_sUnion := by
+    intro family hf i hi j hj
+    obtain ⟨u, hu, hiu⟩ := Set.mem_sUnion.mp hi
+    exact Set.mem_sUnion.mpr ⟨u, hu, hf u hu i hiu j hj⟩
+
+theorem closure_iff (r : Frame) (u : Set Point) (i : Point) :
+    i ∈ @closure Point (topology r) u ↔ ∃ j ∈ r.rows i, j ∈ u := by
+  rw [@mem_closure_iff Point (topology r)]
+  constructor
+  · intro h
+    exact h {j | j ∈ r.rows i} (r.step i) (r.self i)
+  · rintro ⟨j, hj, hju⟩ o ho hi
+    exact ⟨j, ho i hi j hj, hju⟩
+
+def decode (x : Bits) : Set Point := {i | x.getLsbD i.val = true}
+
+theorem injective : Function.Injective decode := by
+  intro x y h
+  apply BitVec.eq_of_getLsbD_eq
+  intro i hi
+  have e : x.getLsbD i = true ↔ y.getLsbD i = true :=
+    show (⟨i, hi⟩ : Point) ∈ decode x ↔ (⟨i, hi⟩ : Point) ∈ decode y from by rw [h]
+  cases hx : x.getLsbD i <;> cases hy : y.getLsbD i <;> simp_all
+
+set_option maxHeartbeats 4000000
+
+@FRAMES@
+
+theorem fm : topology fine ≤ topology middle := by
+  have inc : ∀ i, ∀ j ∈ fine.rows i, j ∈ middle.rows i := by decide
+  exact fun _ hopen i hi j hj => hopen i hi j (inc i j hj)
+
+theorem mc : topology middle ≤ topology coarse := by
+  have inc : ∀ i, ∀ j ∈ middle.rows i, j ∈ coarse.rows i := by decide
+  exact fun _ hopen i hi j hj => hopen i hi j (inc i j hj)
+
+/-- These frames use the point itself, the two shared endpoints and adjacent pairs.
+Compute all 35 closure bits at once, after checking the row formula once per frame. -/
+structure Masks where
+  zero : Bits
+  one : Bits
+  prev : Bits
+  next : Bits
+
+def targets (m : Masks) (i : ℕ) : List ℕ :=
+  (if m.zero.getLsbD i then [0] else []) ++
+  (if m.one.getLsbD i then [1] else []) ++
+  (if m.prev.getLsbD i then [i - 1] else []) ++ [i] ++
+  (if m.next.getLsbD i then [1 + i] else [])
+
+def broadcast (m : Bits) (b : Bool) := if b then m else (0 : Bits)
+
+def closeBits (m : Masks) (x : Bits) : Bits :=
+  broadcast m.zero (x.getLsbD 0) ||| broadcast m.one (x.getLsbD 1) |||
+    (m.prev &&& (x <<< 1)) ||| x ||| (m.next &&& (x >>> 1))
+
+theorem broadcast_bit (m : Bits) (b : Bool) (i : ℕ) :
+    (broadcast m b).getLsbD i = (m.getLsbD i && b) := by
+  cases b <;> simp [broadcast]
+
+theorem from_list (r : Frame) (m : Masks)
+    (ok : ∀ i, (r.rows i).map Fin.val = targets m i.val)
+    (start : m.prev.getLsbD 0 = false) (x : Bits) (i : Point) :
+    (∃ j ∈ r.rows i, x.getLsbD j.val = true) ↔
+      (closeBits m x).getLsbD i.val = true := by
+  have L : (∃ j ∈ r.rows i, x.getLsbD j.val = true) ↔
+      ∃ j ∈ targets m i.val, x.getLsbD j = true := by
+    rw [← ok]
+    simp
+  rw [L]
+  have prev : (m.prev.getLsbD i.val && (x <<< 1).getLsbD i.val) =
+      (m.prev.getLsbD i.val && x.getLsbD (i.val - 1)) := by
+    rw [BitVec.getLsbD_shiftLeft]
+    by_cases e : i.val = 0
+    · rw [e, start]
+      rfl
+    · have e' : ¬ i.val < 1 := by omega
+      rw [decide_eq_true i.isLt, decide_eq_false e']
+      rfl
+  simp only [closeBits, BitVec.getLsbD_or, BitVec.getLsbD_and, broadcast_bit,
+    prev, BitVec.getLsbD_ushiftRight]
+  unfold targets
+  cases m.zero.getLsbD i.val <;> cases m.one.getLsbD i.val <;>
+    cases m.prev.getLsbD i.val <;> cases m.next.getLsbD i.val <;>
+    simp [or_assoc]
+
+@MASKS@
+
+def outputs := Set.range (fun w => run (triple fm mc) w (decode @START@))
+def hit (x : Bits) := decode x ∈ outputs
+
+theorem neg {x y : Bits} (h : hit x)
+    (e : ~~~x = y) : hit y := by
+  obtain ⟨w, hw⟩ := h
+  change run (triple fm mc) w (decode @START@) = decode x at hw
+  refine ⟨.complement :: w, ?_⟩
+  change (run (triple fm mc) w (decode @START@))ᶜ = decode y
+  rw [hw]
+  subst y
+  apply Set.ext
+  intro i
+  change (¬ x.getLsbD i.val = true) ↔ (~~~x).getLsbD i.val = true
+  simp [i.isLt]
+
+theorem apply_closure (r : Frame) (op : Op)
+    (hop : ∀ w x, run (triple fm mc) (op :: w) x =
+      @closure Point (topology r) (run (triple fm mc) w x))
+    (m : Masks) (ok : ∀ i, (r.rows i).map Fin.val = targets m i.val)
+    (start : m.prev.getLsbD 0 = false)
+    {x y : Bits} (h : hit x) (e : closeBits m x = y) : hit y := by
+  obtain ⟨w, hw⟩ := h
+  change run (triple fm mc) w (decode @START@) = decode x at hw
+  refine ⟨op :: w, ?_⟩
+  change run (triple fm mc) (op :: w) (decode @START@) = decode y
+  rw [hop, hw]
+  subst y
+  exact Set.ext fun i => (closure_iff r (decode x) i).trans (from_list r m ok start x i)
+
+@HITS@
+
+/-- Disjoint numeric intervals let the kernel count large collections in a balanced tree. -/
+def block (a b n : ℕ) : Prop :=
+  ∃ s : Finset Bits, s.card = n ∧ ∀ x ∈ s, a ≤ x.toNat ∧ x.toNat ≤ b ∧ hit x
+
+theorem leaf {x : Bits} (e : hit x) : block x.toNat x.toNat 1 := by
+  refine ⟨{x}, Finset.card_singleton x, ?_⟩
+  intro y hy
+  obtain rfl := Finset.mem_singleton.mp hy
+  exact ⟨le_rfl, le_rfl, e⟩
+
+theorem merge {a b c d m n : ℕ} (l : block a b m) (r : block c d n)
+    (gap : b < c) (ab : a ≤ b) (cd : c ≤ d) : block a d (m+n) := by
+  obtain ⟨s, hs, es⟩ := l
+  obtain ⟨t, ht, et⟩ := r
+  have sep : Disjoint s t := by
+    apply Finset.disjoint_left.mpr
+    intro x hx hy
+    exact (not_le.mpr gap) ((et x hy).1.trans (es x hx).2.1)
+  refine ⟨s ∪ t, by rw [Finset.card_union_of_disjoint sep, hs, ht], ?_⟩
+  intro x hx
+  rcases Finset.mem_union.mp hx with hx | hx
+  · obtain ⟨lo, hi, h⟩ := es x hx
+    exact ⟨lo, hi.trans (gap.le.trans cd), h⟩
+  · obtain ⟨lo, hi, h⟩ := et x hx
+    exact ⟨ab.trans (gap.le.trans lo), hi, h⟩
+
+@BLOCKS@
+
+theorem sharp : outputs.ncard = 1394 := by
+  have ub : outputs.Finite ∧ outputs.ncard ≤ 1394 := upper fm mc (decode @START@)
+  obtain ⟨s, size, mem⟩ := @ROOT@
+  have sub : decode '' (s : Set Bits) ⊆ outputs := by
+    rintro _ ⟨x, hx, rfl⟩
+    exact (mem x hx).2.2
+  apply le_antisymm ub.2
+  have h := Set.ncard_le_ncard sub ub.1
+  rw [Set.ncard_image_of_injective _ injective, Set.ncard_coe_finset, size] at h
+  exact h
+
+#print axioms sharp
+end Triple.Example

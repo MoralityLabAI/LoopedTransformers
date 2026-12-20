@@ -1,0 +1,14 @@
+namespace Triple
+
+/-- The smallest finite carrier realizing all 1394 images of a single subset
+under complement and three linearly ordered topological closures. -/
+theorem minimum :
+    IsLeast {n : ℕ | ∃ (a b c : TopologicalSpace (Fin n)) (h : c ≤ b) (k : b ≤ a)
+      (u : Set (Fin n)), (orbit h k u).ncard = 1394} 35 := by
+  constructor
+  · exact ⟨_, _, _, Example.fm, Example.mc, Example.decode @START@, Example.sharp⟩
+  · rintro n ⟨a, b, c, h, k, u, e⟩
+    simpa only [Fintype.card_fin] using Minimum.lower h k u e
+
+#print axioms minimum
+end Triple

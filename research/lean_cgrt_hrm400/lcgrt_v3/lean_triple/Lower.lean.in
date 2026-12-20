@@ -1,0 +1,52 @@
+/-!
+# Minimum size for three comparable topologies
+Transport into open neighborhoods forces 35 pairwise distinct points.
+No separation axiom is assumed.
+-/
+namespace Triple.Minimum
+set_option maxHeartbeats 3000000
+section Order
+variable {X : Type*} [PartialOrder X] (s : Chain X) (x : X)
+
+@MAPS@
+
+@ORDER@
+end Order
+
+variable {Y : Type*} {coarse middle fine : TopologicalSpace Y}
+  (h : fine ≤ middle) (k : middle ≤ coarse) (u : Set Y)
+
+abbrev region (i : Slot) := state (triple h k) i u
+
+def MaximalOrbit : Prop := (orbit h k u).ncard = 1394
+
+theorem gap (full : MaximalOrbit h k u) (i j : Slot) (d : i ≠ j)
+    (e : region h k u i ⊆ region h k u j) :
+    ∃ x, x ∈ region h k u j ∧ x ∉ region h k u i :=
+  Set.not_subset.mp fun rev => d (inj h k u full (Set.Subset.antisymm e rev))
+
+theorem away {i j : Slot} {x y : Y} (e : region h k u i ⊆ region h k u j)
+    (p : x ∈ region h k u i) (n : y ∉ region h k u j) : x ≠ y := by
+  rintro rfl
+  exact n (e p)
+
+@OPEN@
+
+variable (full : MaximalOrbit h k u)
+include full
+
+@WITNESSES@
+
+set_option maxHeartbeats 80000000 in
+set_option maxRecDepth 4096 in
+theorem distinct_points : ∃ xs : List Y, xs.Nodup ∧ xs.length = 35 := by
+@POINTS@
+
+/-- Every finite carrier attaining the bound has at least 35 points. -/
+theorem lower [Fintype Y] : 35 ≤ Fintype.card Y := by
+  obtain ⟨l, nodup, size⟩ := distinct_points h k u full
+  rw [← size]
+  exact nodup.length_le_card
+
+#print axioms lower
+end Triple.Minimum

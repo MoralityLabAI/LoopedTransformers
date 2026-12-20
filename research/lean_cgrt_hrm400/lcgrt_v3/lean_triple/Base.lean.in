@@ -1,0 +1,171 @@
+import Mathlib
+
+/- Upper bound for three comparable topologies, in the setting of Banakh et al.
+  The finite table uses monotonicity and the two elementary absorption rules. -/
+namespace Triple
+set_option maxHeartbeats 3000000
+
+structure Chain (X : Type*) [PartialOrder X] where
+  a : X → X
+  b : X → X
+  c : X → X
+  C : X → X
+  B : X → X
+  A : X → X
+  neg : X → X
+  ma : Monotone a
+  ia : ∀ x, a (a x) = a x
+  da : ∀ x, a x ≤ x
+  mb : Monotone b
+  ib : ∀ x, b (b x) = b x
+  db : ∀ x, b x ≤ x
+  mc : Monotone c
+  ic : ∀ x, c (c x) = c x
+  dc : ∀ x, c x ≤ x
+  mC : Monotone C
+  iC : ∀ x, C (C x) = C x
+  dC : ∀ x, x ≤ C x
+  mB : Monotone B
+  iB : ∀ x, B (B x) = B x
+  dB : ∀ x, x ≤ B x
+  mA : Monotone A
+  iA : ∀ x, A (A x) = A x
+  dA : ∀ x, x ≤ A x
+  raisea : ∀ x, a x ≤ b x
+  raiseb : ∀ x, b x ≤ c x
+  raiseC : ∀ x, C x ≤ B x
+  raiseB : ∀ x, B x ≤ A x
+  negA : ∀ x, A (neg x) = neg (a x)
+  negB : ∀ x, B (neg x) = neg (b x)
+  negC : ∀ x, C (neg x) = neg (c x)
+  inv : ∀ x, neg (neg x) = x
+
+variable {X : Type*} [PartialOrder X] (s : Chain X)
+
+inductive Op where
+  | coarse | middle | fine | complement
+
+def run : List Op → X → X
+  | [], x => x
+  | .coarse :: w, x => s.A (run w x)
+  | .middle :: w, x => s.B (run w x)
+  | .fine :: w, x => s.C (run w x)
+  | .complement :: w, x => s.neg (run w x)
+
+variable {Y : Type*} {coarse middle fine : TopologicalSpace Y}
+  (h : fine ≤ middle) (k : middle ≤ coarse)
+
+def triple : Chain (Set Y) where
+  a := @interior Y coarse
+  ma := fun _ _ hu => @interior_mono Y coarse _ _ hu
+  ia := fun u => @interior_interior Y coarse u
+  da := fun u => @interior_subset Y coarse u
+  b := @interior Y middle
+  mb := fun _ _ hu => @interior_mono Y middle _ _ hu
+  ib := fun u => @interior_interior Y middle u
+  db := fun u => @interior_subset Y middle u
+  c := @interior Y fine
+  mc := fun _ _ hu => @interior_mono Y fine _ _ hu
+  ic := fun u => @interior_interior Y fine u
+  dc := fun u => @interior_subset Y fine u
+  C := @closure Y fine
+  mC := fun _ _ hu => @closure_mono Y fine _ _ hu
+  iC := fun u => @closure_closure Y fine u
+  dC := fun u => @subset_closure Y fine u
+  B := @closure Y middle
+  mB := fun _ _ hu => @closure_mono Y middle _ _ hu
+  iB := fun u => @closure_closure Y middle u
+  dB := fun u => @subset_closure Y middle u
+  A := @closure Y coarse
+  mA := fun _ _ hu => @closure_mono Y coarse _ _ hu
+  iA := fun u => @closure_closure Y coarse u
+  dA := fun u => @subset_closure Y coarse u
+  neg := fun u => uᶜ
+  raisea := fun u => @interior_maximal Y middle _ _ (@interior_subset Y coarse u)
+    (k _ (@isOpen_interior Y coarse u))
+  raiseb := fun u => @interior_maximal Y fine _ _ (@interior_subset Y middle u)
+    (h _ (@isOpen_interior Y middle u))
+  raiseC := fun u => @closure_minimal Y fine _ _ (@subset_closure Y middle u)
+    ((@isClosed_closure Y middle u).mono h)
+  raiseB := fun u => @closure_minimal Y middle _ _ (@subset_closure Y coarse u)
+    ((@isClosed_closure Y coarse u).mono k)
+  negA := fun u => @closure_compl Y coarse u
+  negB := fun u => @closure_compl Y middle u
+  negC := fun u => @closure_compl Y fine u
+  inv := fun u => compl_compl u
+
+@REDUCTIONS@
+
+@TABLE@
+
+theorem cover (w : List Op) :
+    ∃ i, (∀ x, run s w x = state s i x) ∨ (∀ x, run s w x = s.neg (state s i x)) := by
+  induction w with
+  | nil => exact ⟨(.r0, .k0), .inl fun _ => rfl⟩
+  | cons op w ih =>
+    obtain ⟨i, hi⟩ := ih
+    cases op with
+    | coarse =>
+      rcases hi with e | e
+      · obtain ⟨j, hj⟩ := closedA s i
+        exact ⟨j, .inl fun x => (congrArg s.A (e x)).trans (hj x)⟩
+      · obtain ⟨j, hj⟩ := closeda s i
+        refine ⟨j, .inr ?_⟩
+        intro x
+        rw [run, e, s.negA, hj]
+    | middle =>
+      rcases hi with e | e
+      · obtain ⟨j, hj⟩ := closedB s i
+        exact ⟨j, .inl fun x => (congrArg s.B (e x)).trans (hj x)⟩
+      · obtain ⟨j, hj⟩ := closedb s i
+        refine ⟨j, .inr ?_⟩
+        intro x
+        rw [run, e, s.negB, hj]
+    | fine =>
+      rcases hi with e | e
+      · obtain ⟨j, hj⟩ := closedC s i
+        exact ⟨j, .inl fun x => (congrArg s.C (e x)).trans (hj x)⟩
+      · obtain ⟨j, hj⟩ := closedc s i
+        refine ⟨j, .inr ?_⟩
+        intro x
+        rw [run, e, s.negC, hj]
+    | complement =>
+      rcases hi with e | e
+      · exact ⟨i, .inr fun x => congrArg s.neg (e x)⟩
+      · exact ⟨i, .inl fun x => (congrArg s.neg (e x)).trans (s.inv _)⟩
+
+def value (x : X) (p : Bool × Slot) := if p.1 then s.neg (state s p.2 x) else state s p.2 x
+
+theorem covered (x : X) : Set.range (fun w => run s w x) ⊆ value s x '' Set.univ := by
+  rintro _ ⟨w, rfl⟩
+  obtain ⟨i, e | e⟩ := cover s w
+  · exact ⟨(false, i), Set.mem_univ _, (e x).symm⟩
+  · exact ⟨(true, i), Set.mem_univ _, (e x).symm⟩
+
+theorem count : (Set.univ : Set (Bool × Slot)).ncard = 1394 := by
+  simp [Slot, Set.ncard_univ, Fintype.card_prod, cardRow, cardCol]
+
+def orbit (u : Set Y) := Set.range fun w => run (triple h k) w u
+
+theorem upper (u : Set Y) : (orbit h k u).Finite ∧ (orbit h k u).ncard ≤ 1394 := by
+  have f := Set.finite_univ.image (value (triple h k) u)
+  have e := covered (triple h k) u
+  exact ⟨f.subset e, (Set.ncard_le_ncard e f).trans
+    ((Set.ncard_image_le Set.finite_univ).trans count.le)⟩
+
+theorem inj (u : Set Y) (full : (orbit h k u).ncard = 1394) :
+    Function.Injective (fun i => state (triple h k) i u) := by
+  let f := value (triple h k) u
+  have eq : (f '' Set.univ).ncard = (Set.univ : Set (Bool × Slot)).ncard := by
+    refine le_antisymm (Set.ncard_image_le Set.finite_univ) ?_
+    rw [count, ← full]
+    exact Set.ncard_le_ncard (covered (triple h k) u) (Set.finite_univ.image f)
+  have hf : Function.Injective f :=
+    Set.injOn_univ.mp (Set.injOn_of_ncard_image_eq eq Set.finite_univ)
+  intro i j e
+  have p : f (false, i) = f (false, j) := e
+  exact congrArg Prod.snd (hf p)
+
+#print axioms upper
+#print axioms inj
+end Triple
