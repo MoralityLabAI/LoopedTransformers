@@ -45,7 +45,8 @@ def finish (goals : List MVarId) : MetaM (List MVarId) := do
 
 /-- Replay from the exact closed target type. Neither this environment nor any
     candidate action has access to the original proof or declaration. -/
-def build (p : Problem) (actions : Array Action) (declName : Name) : MetaM Json := do
+def build (p : Problem) (actions : Array Action) (declName : Name)
+    (dispatch : MVarId → Action → MetaM (List MVarId) := applyOne) : MetaM Json := do
   let env ← getEnv
   if env.contains p.target || (env.getModuleIdx? p.origin).isSome then
     throwError "target must be absent"
@@ -54,7 +55,7 @@ def build (p : Problem) (actions : Array Action) (declName : Name) : MetaM Json 
   let mut gs ← finish [root.mvarId!]
   for a in actions do
     let g::tail := gs | throwError "trailing action"
-    let next ← applyOne g a
+    let next ← dispatch g a
     gs ← finish (next ++ tail)
     if gs.length > 6 then throwError "too many subgoals"
     for x in gs do
