@@ -90,8 +90,10 @@ def request(port, token, method, path, body=None, timeout=90):
 
 
 @contextmanager
-def local_model(server, model, log):
+def local_model(server, model, log, *, gpu_layers=99):
     """Bind a dedicated loopback-only server for this run and release it on exit."""
+    if type(gpu_layers) is not int or not 0 <= gpu_layers <= 999:
+        raise ValueError("Invalid GPU layer count")
     with socket.socket() as s:
         s.bind(("127.0.0.1", 0))
         port = s.getsockname()[1]
@@ -106,7 +108,7 @@ def local_model(server, model, log):
         "-np",
         "1",
         "-ngl",
-        "99",
+        str(gpu_layers),
         "--host",
         "127.0.0.1",
         "--port",

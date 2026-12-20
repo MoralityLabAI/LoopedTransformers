@@ -1,0 +1,40 @@
+import Mathlib
+
+section RouterParent0
+
+lemma dist_le_two_steps {X : Type*} [MetricSpace X] (F : X → X) (x : X) :
+    dist x (F (F x)) ≤ dist x (F x) + dist (F x) (F (F x)) :=
+  dist_triangle _ _ _
+
+lemma fixed_residual_zero {X : Type*} [MetricSpace X] (F : X → X)
+    (x : X) (hx : F x = x) : dist x (F x) = 0 := by
+  rw [hx, dist_self]
+
+lemma residual_error_bound {X : Type*} [MetricSpace X] (F : X → X)
+    (q : ℝ) (x z : X) (hq : q < 1) (hz : F z = z)
+    (h : dist (F x) (F z) ≤ q * dist x z) :
+    dist x z ≤ dist x (F x) / (1 - q) := by
+  rw [hz] at h
+  apply (le_div_iff₀ (sub_pos.mpr hq)).2
+  nlinarith [dist_triangle x (F x) z]
+
+end RouterParent0
+
+lemma two_stage_fixed {X : Type*} (A B : X → X) (z : X)
+    (ha : A z = z) (hb : B z = z) : (B ∘ A) z = z := by
+  simp [ha, hb]
+
+lemma two_stage_dist_le {X : Type*} [MetricSpace X] (A B : X → X)
+    (a b : ℝ) (x z : X) (hb0 : 0 ≤ b)
+    (ha : ∀ u v, dist (A u) (A v) ≤ a * dist u v)
+    (hb : ∀ u v, dist (B u) (B v) ≤ b * dist u v) :
+    dist ((B ∘ A) x) ((B ∘ A) z) ≤ b * a * dist x z := by
+  rw [mul_assoc]
+  exact (hb (A x) (A z)).trans (mul_le_mul_of_nonneg_left (ha x z) hb0)
+
+theorem two_stage_residual_error_bound {X : Type*} [MetricSpace X] (A B : X → X)
+    (a b : ℝ) (x z : X) (hb0 : 0 ≤ b) (hq : b * a < 1)
+    (ha : ∀ u v, dist (A u) (A v) ≤ a * dist u v)
+    (hb : ∀ u v, dist (B u) (B v) ≤ b * dist u v)
+    (hz : (B ∘ A) z = z) :
+    dist x z ≤ dist x ((B ∘ A) x) / (1 - b * a) := by
