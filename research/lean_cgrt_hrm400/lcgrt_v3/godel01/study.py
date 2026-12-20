@@ -67,6 +67,7 @@ def pilot(tag, effects):
                         "--strict", "--report"])
     if r.returncode != 2 or read(dst)["confirmation_authorized"]:
         raise RuntimeError("Expected a non-confirmatory development gate")
+    write(dst, read(dst))  # stable LF encoding across hosts
     print(tag, r.returncode, read(dst)["verdict"], read(dst)["reasons"])
 
 

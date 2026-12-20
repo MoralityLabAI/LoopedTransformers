@@ -1,0 +1,90 @@
+{
+  "arms": {
+    "bit": [
+      {
+        "calls": 1,
+        "seconds": 1.3228965450000487,
+        "solved": true
+      },
+      {
+        "calls": 1,
+        "seconds": 41.016673725000146,
+        "solved": true
+      }
+    ],
+    "breadth": [
+      {
+        "calls": 1,
+        "seconds": 1.3228965450000487,
+        "solved": true
+      },
+      {
+        "calls": 2,
+        "seconds": 42.38791027800016,
+        "solved": true
+      }
+    ],
+    "flipped": [
+      {
+        "calls": 1,
+        "seconds": 5.244496321000042,
+        "solved": false
+      },
+      {
+        "calls": 1,
+        "seconds": 1.371236553000017,
+        "solved": false
+      }
+    ],
+    "masked": [
+      {
+        "calls": 1,
+        "seconds": 1.3228965450000487,
+        "solved": true
+      },
+      {
+        "calls": 1,
+        "seconds": 1.371236553000017,
+        "solved": false
+      }
+    ]
+  },
+  "receipts": [
+    {
+      "action": 0,
+      "exit": 0,
+      "log": "'godelProbe' does not depend on any axioms\n",
+      "passed": true,
+      "seconds": 1.3228965450000487,
+      "sha256": "677e2ebcd2652121231f83df7093617f2485e426b5ac51f742ff239e0aa68ed0",
+      "side": 0
+    },
+    {
+      "action": 1,
+      "exit": 1,
+      "log": "Minimal.lean:4:2: error: Type mismatch\n  h\nhas type\n  P\nbut is expected to have type\n  Q\n'godelProbe' depends on axioms: [sorryAx]\n",
+      "passed": false,
+      "seconds": 5.244496321000042,
+      "sha256": "92f79bf0cda6826dd62c8e6218ca304e444bf70c95b75d041a4f60d9ea1e3677",
+      "side": 0
+    },
+    {
+      "action": 0,
+      "exit": 1,
+      "log": "Minimal.lean:4:2: error: Type mismatch\n  h\nhas type\n  Q\nbut is expected to have type\n  P\n'godelProbe' depends on axioms: [sorryAx]\n",
+      "passed": false,
+      "seconds": 1.371236553000017,
+      "sha256": "50143abb6bf776e77385e24bd02f1421f13e93d48f332b8ec102ab986622c450",
+      "side": 1
+    },
+    {
+      "action": 1,
+      "exit": 0,
+      "log": "'godelProbe' does not depend on any axioms\n",
+      "passed": true,
+      "seconds": 41.016673725000146,
+      "sha256": "2f69d0c80f185c0f22e58bf1c769efe75ea4729024535dd442e67c30710b95b6",
+      "side": 1
+    }
+  ]
+}
