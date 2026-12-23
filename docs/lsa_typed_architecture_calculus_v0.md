@@ -200,3 +200,29 @@ A new architecture will need evidence of meaningful task improvement over matche
 ## FERN architecture addendum (2026-12-15)
 
 [LSA-FERN-01](../research/lsa_fern_01/README.md) instantiates the existing seven-coordinate calculus with fixed first-pass evidence, anchored recurrence, measure-balanced dual-bank attention, explicit clock/observer semantics and separate full-sequence versus incremental-decode resource ledgers. The source audit and mathematical reference checks do not change existing architecture identities or sealed results. See its [agent gauntlet](../research/lsa_fern_01/GAUNTLET.md).
+
+## December 2026 addendum — recurrent-depth reference schedules and execution semantics
+
+**Status:** source-grounded notation addendum, 2026-12-23. This is not an implementation, an experimental result, or an amendment to any frozen registry or canonical architecture hash. The full text of Maarten Grootendorst's [visual guide](https://newsletter.maartengrootendorst.com/p/a-visual-guide-v-looped-transformers) was not available during this audit; architectural facts below are from model providers and their cards.
+
+| Reference | LSA schedule (decoder/text backbone) | Physical blocks | Executed visits | Evidence and availability |
+| --- | --- | ---: | ---: | --- |
+| Inkling 2 Mini | `P6 R12^3 C6` | 24 | 48 | [Model card](https://thinkingmachines.ai/model-card/inkling-2-mini/); open weights, sparse MoE; 26.4B physical parameters. Reported active count includes repeated applications (3.4B for one pass, 5.4B for three). |
+| GLM-5.4 | `P[p] R28^2 C[c]` | p+28+c | p+56+c | [Provider documentation](https://docs.z.ai/guides/llm/glm-5.4) and [announcement](https://z.ai/blog/glm-5.4). 750B-scale reference; shell split not established from the cited disclosure. API available; planned open weights not verified released as of this date. |
+| Qwen3.5-4B, stock text backbone | `P4 A8 B8 M4 C8` (labeling of original visit order, not new modules) | 32 | 32 | [Pinned config](https://huggingface.co/Qwen/Qwen3.5-4B/blob/c7429d5a8ed57f4a9cfdaf1af76a8943eba0ae97/config.json); hybrid attention, not recurrent depth. |
+| Gimme precursor, proposed control | `P4 A8^4 B8^2 M4^2 C8` | 32 | 68 | Proposed flat schedule only; not a qualified checkpoint. |
+| Gimme precursor, proposed nested | `P4 ((A8)^2 B8 M4)^2 C8` | 32 | 68 | Proposed nesting; not a result. See [Bet research note](https://github.com/MoralityLabAI/DataGoblin/blob/a0a78257d4ee41b3e0b8d55114c2f6358c2a6ae8/Bet/NESTED_LSA_BPD_TOURNAMENT.md). |
+
+The two proposed 68-visit words each contain 32 A visits, 16 B visits, 8 M visits, 4 P visits and 8 C visits; their order differs. Matching visit count is not sufficient to establish equal realized FLOPs or memory traffic. Likewise, the 32-block Qwen example is not a parameter-count model of the native Gimme geometry.
+
+### Display annotations, not changes to the seven-coordinate calculus
+
+Write a reference as `w [G=..., K=..., N=...]` where:
+
+- `G` records the visit-indexed residual-update policy, including whether it is identity, shared, separately parameterized, or unknown. It belongs to the existing residual rule rho and parameter incidence, not the existing gradient visibility coordinate g.
+- `K` records the declared state and cache ownership/carry policy, including whether visits use distinct, shared, or hybrid state. It belongs to registers S and carry pi. Cache equivalence must be demonstrated separately from matching the uncached schedule.
+- `N` records normalization placement relative to block visits and loop boundaries, or unknown. It belongs to the typed block maps and residual rule; it is not another physical block unless independently parameterized as such.
+
+GLM-5.4 is a useful example precisely because the provider describes visit-dependent residual gating and a hybrid cache, which a bare word cannot encode. Thus `P[p] R28^2 C[c] [G=visit-dependent, K=hybrid, N=unknown]` is a descriptive reference, not an executable specification or a claim about undisclosed implementation details. Inkling and Qwen should also record unknowns explicitly rather than borrowing GLM's mechanisms.
+
+The M label above denotes an existing block group and a separately logged, read-only diagnostic interface in the proposed precursor; it does not imply a verified causal BPD intervention. Reports must distinguish observer effects from changes to the executed model and preserve independent verified outputs, retention and safety endpoints. Compare matched architecture words using the FSI evidence gate and separately report compute and state costs. No claim of improved capability, global stability, successful weight transport, or safe deployment follows from notation alone.
