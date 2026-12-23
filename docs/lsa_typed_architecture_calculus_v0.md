@@ -226,3 +226,27 @@ Write a reference as `w [G=..., K=..., N=...]` where:
 GLM-5.4 is a useful example precisely because the provider describes visit-dependent residual gating and a hybrid cache, which a bare word cannot encode. Thus `P[p] R28^2 C[c] [G=visit-dependent, K=hybrid, N=unknown]` is a descriptive reference, not an executable specification or a claim about undisclosed implementation details. Inkling and Qwen should also record unknowns explicitly rather than borrowing GLM's mechanisms.
 
 The M label above denotes an existing block group and a separately logged, read-only diagnostic interface in the proposed precursor; it does not imply a verified causal BPD intervention. Reports must distinguish observer effects from changes to the executed model and preserve independent verified outputs, retention and safety endpoints. Compare matched architecture words using the FSI evidence gate and separately report compute and state costs. No claim of improved capability, global stability, successful weight transport, or safe deployment follows from notation alone.
+
+### Dynamical signature: forcing, recurrence and state geometry
+
+The dispatch word is only the projection of a dynamical system onto physical-block identities. For a fixed input descriptor \(u\), let \(z_j\) denote the **full** typed state at a loop boundary, including any carried message, cache or control registers. A general descriptive interface is
+\[
+z_{j+1}=F_j(z_j;u),\qquad z_j\in \mathcal X_j.
+\]
+In addition to the existing G/K/N annotations, write \(\mathsf D=(\mathcal X,U,\mathcal F,J)\), where \(\mathcal X\) identifies the state space or domain, \(U\) the forcing/input policy, \(\mathcal F\) the family of boundary maps, and \(J\) the finite visit horizon or declared stopping policy. This is a descriptive refinement of the existing seven-coordinate calculus, not a new executable schema. Unknown quantities remain unknown.
+
+| Reference | Word | Descriptive dynamical signature | Boundary |
+| --- | --- | --- | --- |
+| [Inkling 2 Mini](https://thinkingmachines.ai/news/inkling-2-mini/) | P6 R12^3 C6 | Finite three-stage unrolled depth graph; each pass receives the fixed prelude output, and later passes receive gated messages from the prior pass. | The pass-to-pass message belongs in the augmented state. A finite unrolling is a DAG even when a recurrence is present; the distinctive feature is anchoring and cross-pass message dependence, not acyclicity alone. |
+| [GLM-5.4](https://docs.z.ai/guides/llm/glm-5.4) | P[p] R28^2 C[c] | Two-stage visit-dependent gated residual evolution on the pretrained backbone, with hybrid cache state. | "Damped/highway-like" is a qualitative description; neither a globally contractive system nor a verified invariant learned manifold follows from learned gates. |
+| [Dory1.0-4B](https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16) | P8 R20^k C8 | Input-anchored latent recurrence with normalized-GPT state, 36 physical decoder blocks and 16+20k executed visits. | In the ideal unit-normalized per-token latent readout, a sphere describes the normalized vector, not the whole machine state. Cache, input and other registers remain distinct. |
+
+The Dory reference makes the *hypersphere* a useful explicit geometric state type. For dimension \(d\), write
+\[
+S^{d-1}=\{h\in\mathbb R^d:\|h\|_2=1\}.
+\]
+For \(m\) separately unit-normalized token vectors, use \((S^{d-1})^m\), not one \(S^{md-1}\), unless the normalization is joint. An idealized normalized recurrent boundary map \(h_{j+1}=N(f_j(h_j;u))\), where \(N(v)=v/\|v\|_2\) for \(v\ne0\), is an illustrative geometric model only; actual floating-point normalization, zero-vector conventions and auxiliary-state semantics must be recorded before claiming exact sphere containment. A common input \(u\) can be incorporated as a carried constant register. The recurrence is autonomous conditional on fixed \(u\) only when the full boundary map (including cache and control) is independent of the visit index.
+
+For observation and validation, distinguish a sphere's chordal distance \(\|h-h'\|_2\) from its geodesic distance \(\arccos(h^\top h')\) for unit vectors, and record the chosen metric, dtype and domain. Norm preservation alone is compatible with incorrect, oscillatory or stationary states. In particular, neither normalization nor a local contraction is evidence of a correct decision. The [TGR-03 reliability study](https://github.com/MoralityLabAI/BPD/blob/1967a17436faded68522d0dfe4719bdf9fc09db7/research/bpd_mature_prereg_01/tgr03_tight_bounds/REPORT_TGR03.md) illustrates why certified numerical bounds and an independent correctness reference are distinct prerequisites. These geometric descriptors are descriptive/diagnostic; they do not establish a causal intervention, performance improvement, or neural correctness theorem.
+
+A later comparison should report the realized schedule and declared state type, measured reliability on fresh benign roots, and the limitations of any assumed geometric model. This addendum makes no changes to the implementation, frozen experiments or promotion criteria.
