@@ -1,0 +1,60 @@
+name: INK-CODA-01 development gym
+on:
+  push:
+    branches: [research/inkling-coda-01-20261212]
+    paths:
+      - 'research_gym/inkling_coda_01/**'
+      - '.github/workflows/inkling-coda-01.yml'
+permissions:
+  contents: read
+jobs:
+  cpu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      matrix:
+        python: ['3.11', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: research_gym/inkling_coda_01
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Verify committed bundle and run tests
+        working-directory: research_gym/inkling_coda_01
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS
+          python -m compileall -q gym.py collect_readouts.py readout_report.py test_gym.py
+          python -m unittest -v test_gym.py
+          python gym.py generate --seed 9121201 --count 64 --split fit --out runs/fit
+          python gym.py generate --seed 9121202 --count 64 --split dev --out runs/dev
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from gym import validate_oracle
+          sets=[]
+          for split in ('fit','dev'):
+              p=Path('runs')/split
+              public=json.loads((p/'public.json').read_text())
+              oracle=json.loads((p/'oracle.json').read_text())
+              validate_oracle(public,oracle)
+              sets.append({r['root_id'] for r in public['roots']})
+          assert not sets[0]&sets[1], 'root structure overlap'
+          print('64 fit + 64 dev root fingerprints disjoint')
+          PY
+      - name: Replay exposed historical archive
+        working-directory: research_gym/inkling_coda_01
+        run: |
+          set -euo pipefail
+          curl -fsSL --max-time 60 --retry 2 'https://raw.githubusercontent.com/MoralityLabAI/BPD/18b225b28ee2f058ab0984e5384680b34538f0c7/LoopedLensChallenge/outputs/swl-hybrid/ablation/paired.jsonl' -o /tmp/coda-archive.jsonl
+          test "$(git hash-object /tmp/coda-archive.jsonl)" = '4450f30cbef8a4bbe0adb0c64934be9219c3b0e6'
+          python gym.py audit-archive --paired /tmp/coda-archive.jsonl --out runs/archive.json
+          python - <<'PY'
+          import json
+          a=json.load(open('runs/archive.json')); b=json.load(open('archive-receipt.json'))
+          for key in ('n_rows','unique_ids','counts','families','hybrid_vs_coda','zero_component_vs_coda','hybrid_vs_zero_component','verdict'):
+              assert a[key]==b[key],key
+          print('72 historical root decisions replayed; zero incremental hybrid gains')
+          PY
