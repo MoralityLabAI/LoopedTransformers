@@ -250,3 +250,40 @@ For \(m\) separately unit-normalized token vectors, use \((S^{d-1})^m\), not one
 For observation and validation, distinguish a sphere's chordal distance \(\|h-h'\|_2\) from its geodesic distance \(\arccos(h^\top h')\) for unit vectors, and record the chosen metric, dtype and domain. Norm preservation alone is compatible with incorrect, oscillatory or stationary states. In particular, neither normalization nor a local contraction is evidence of a correct decision. The [TGR-03 reliability study](https://github.com/MoralityLabAI/BPD/blob/1967a17436faded68522d0dfe4719bdf9fc09db7/research/bpd_mature_prereg_01/tgr03_tight_bounds/REPORT_TGR03.md) illustrates why certified numerical bounds and an independent correctness reference are distinct prerequisites. These geometric descriptors are descriptive/diagnostic; they do not establish a causal intervention, performance improvement, or neural correctness theorem.
 
 A later comparison should report the realized schedule and declared state type, measured reliability on fresh benign roots, and the limitations of any assumed geometric model. This addendum makes no changes to the implementation, frozen experiments or promotion criteria.
+
+
+### Energy-based recurrence (EBR, 2026-12-25)
+
+[Chen, Gladstone, Li, Ji and Du, *Energy-Based Reasoners: Your Recurrent Reasoner Should Be an Energy-Based Model*](https://arxiv.org/html/2611.08977v1) defines a learned scalar energy over latent states conditioned on an input. This is a particular species of recurrent computation, distinguished by the *generator of the recurrent map*, rather than an alternative to repetition itself. See the [authors' project page](https://energy-based-reasoners.github.io/).
+
+Proposed descriptive LSA notation (not a new parser token):
+\[
+P_{\rm init}\bigl(\mathcal G_{E_\theta}\bigr)^{\le J}_{\rm stop}C_{\rm decode},
+\qquad
+\mathcal G_{E_\theta}:z\mapsto z-\alpha\nabla_z E_\theta(z;x).
+\]
+Here \(P_{\rm init}\) is initialization and input preparation, not an assumed parameterized prelude; \(C_{\rm decode}\) is the output readout. The energy operator \(\mathcal G\) is a macro-step, not a physical transformer layer. Count the shared energy-network blocks separately and record the cost of its forward and latent-gradient computations. A repeat of this macro-step is not cost-equivalent to one ordinary forward block visit.
+
+The simple equation describes ideal deterministic Euclidean descent. The actual published EBR updates use normalization, stochastic perturbations, and a manifold projection (paper Algorithm 2):
+\[
+\tilde z_t=N_{\rm RMS}(z_t)+\sigma\xi_t,\qquad
+z_{t+1}=\Pi_{\mathcal M}\bigl(\tilde z_t-\alpha\nabla E_\theta(\tilde z_t;x)\bigr),
+\quad \xi_t\sim\mathcal N(0,I).
+\]
+The latent geometry is spherical according to the paper; do not equate its projection or radius with Dory's normalization without verifying axes and implementation. The full \(\mathsf D\) signature records the latent, fixed input, stochastic state and segment clock; \(\mathcal F\) is the projected stochastic energy-gradient macro-map, and \(J\) includes a declared maximum segment/step budget and the tangent-gradient stopping test at segment boundaries. Multiple initializations produce separate trajectories with learned-energy ranking, not additional physical parameter objects. Training and inference clocks, detachment and auxiliary losses remain separate dimensions. This does not prescribe an implementation or claim parity with a released checkpoint.
+
+| Recurrent family | Generator of the update | Geometric/control distinction |
+| --- | --- | --- |
+| Ordinary shared-depth transformer / TRM | directly learned state map | update field is not required to be a gradient |
+| Dory | normalized, input-anchored recurrent map | normalized latent state; no scalar energy generator implied |
+| EBR | gradient of learned scalar \(E_\theta\), with projection/noise | optimization-induced recurrence, latent stationarity as a learned stopping signal |
+
+For ideal smooth deterministic Euclidean descent, if the gradient is \(L\)-Lipschitz along the update segment and \(0<\alpha<2/L\), the standard descent inequality gives
+\[
+E(z-\alpha\nabla E(z))\le E(z)-\alpha(1-\alpha L/2)\|\nabla E(z)\|^2.
+\]
+The inequality follows from the smoothness upper bound; its hypotheses are not automatically inherited by the stochastic projected update. Even exact descent and a stationary state do not certify a correct decoded answer: e.g. \(E(z)=(z-1)^2\) has minimum at \(1\), while a task may require a readout whose correct state is \(0\). A small tangent gradient is not an independent correctness test. Euclidean gradient geometry is also coordinate-dependent: arbitrary invertible state changes require metric transport to describe the same dynamics.
+
+The authors report 1.8M parameters, 99.4% single-sample and 99.9% five-sample Sudoku-Extreme accuracy, with an inference-FLOP advantage over their comparator. These are reported algorithmic benchmarks, not an independent reproduction, general language-model scaling result, or proof that learned energy verifies correctness. Compare the [BLC-15 conditional constraint and false-consistency study](https://github.com/MoralityLabAI/BPD/blob/31e5f577ef8c9a106d24741989dbd93d6536c25f/mechinterp/bpd/experiments/blc15/VERDICT.md) and keep exact verification distinct from learned ranking. In a future benign comparison, record separate parameter/visit/gradient/trajectory budgets, realized cost and correctness, and the rate of incorrect stationary states on independent roots.
+
+This source-grounded notation addendum leaves the existing seven-coordinate calculus, parser, canonical hashes and frozen experiments unchanged.
