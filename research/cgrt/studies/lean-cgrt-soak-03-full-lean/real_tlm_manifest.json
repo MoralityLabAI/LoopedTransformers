@@ -1,0 +1,205 @@
+{
+  "schema": "lean_cgrt_soak_03.real_tlm.v1",
+  "format": "lcgrt-mathlib-trace-v2",
+  "name": "soak03-real-tlm",
+  "created_unix": 1798792234,
+  "wall_s": 355.49,
+  "split_counts": {
+    "train": 10203,
+    "val": 763
+  },
+  "split_sha256": {
+    "train": "52b89180c654cffd5e4370e5a5b7dbca1ea58812edbe89ffe640f83146c2fe36",
+    "val": "895d7323a13656871c164594d0a29d33e24642e529a964364c521d307b8500a3"
+  },
+  "distinct_corpus_bytes": {
+    "train": 2846961,
+    "val": 200063
+  },
+  "skipped": {
+    "tac_fmt": 2424,
+    "dup": 801,
+    "no_goal": 115,
+    "extract_fail": 1
+  },
+  "top_30_train_tactics": [
+    [
+      "omega",
+      900
+    ],
+    [
+      "grind",
+      489
+    ],
+    [
+      "decide",
+      379
+    ],
+    [
+      "simp",
+      156
+    ],
+    [
+      "intro h_all",
+      154
+    ],
+    [
+      "rfl",
+      127
+    ],
+    [
+      "split",
+      123
+    ],
+    [
+      "(first | split | omega)",
+      78
+    ],
+    [
+      "first | split | omega",
+      78
+    ],
+    [
+      "congr 1",
+      76
+    ],
+    [
+      "constructor",
+      63
+    ],
+    [
+      "ac_rfl",
+      56
+    ],
+    [
+      "dsimp only",
+      55
+    ],
+    [
+      "intro h",
+      52
+    ],
+    [
+      "cases b4",
+      48
+    ],
+    [
+      "exact h",
+      43
+    ],
+    [
+      "exact absurd h_at (by decide)",
+      41
+    ],
+    [
+      "exact hf_goal",
+      36
+    ],
+    [
+      "exact absurd h_eq (by decide)",
+      34
+    ],
+    [
+      "exact hSum _ _ _ _",
+      32
+    ],
+    [
+      "_",
+      30
+    ],
+    [
+      "intro n",
+      27
+    ],
+    [
+      "rcases h3 with rfl | rfl | rfl",
+      27
+    ],
+    [
+      "exact Nat.le_refl _",
+      26
+    ],
+    [
+      "cases b",
+      26
+    ],
+    [
+      "cases b3",
+      24
+    ],
+    [
+      "apply Quotient.sound",
+      23
+    ],
+    [
+      "congr 1 <;> grind",
+      22
+    ],
+    [
+      "simp_all",
+      22
+    ],
+    [
+      "split <;> omega",
+      21
+    ]
+  ],
+  "files_ok": 95,
+  "files_total": 96,
+  "fresh_families_excluded": [
+    "AnytimeBounds.lean",
+    "Basic.lean",
+    "CalibrationCoverage.lean",
+    "DualLDT.lean",
+    "DualLDTActionSynthesis.lean",
+    "DualLDTIntervention.lean",
+    "DualLDTOutcome.lean",
+    "DualLDTPrograms.lean",
+    "DualLDTStateful.lean",
+    "DualLDTTrajectory.lean",
+    "Fixed12Budget.lean",
+    "GrassmannBudget.lean",
+    "PasswiseBudget.lean",
+    "PgBonsai05.lean",
+    "PgBonsai06.lean",
+    "PgBonsai07.lean",
+    "RecoveryThreshold.lean",
+    "RepairComposition.lean",
+    "TangentBudget.lean",
+    "TheySingEvalProofs.lean"
+  ],
+  "source_file_counts": {
+    "inky/train/ok=True": 48,
+    "inky/val/ok=False": 1,
+    "inky/val/ok=True": 6,
+    "soak02_raw/train/ok=True": 34,
+    "soak02_raw/val/ok=True": 7
+  },
+  "steps_by_split_and_pin": {
+    "train/beyond_bayes_ace": 82,
+    "train/bpd_main_theory": 146,
+    "train/compact_alg": 21,
+    "train/compact_main": 2221,
+    "train/compact_pr345_pfaffian": 611,
+    "train/compact_pr346_tight02": 396,
+    "train/evalmath_bpd_cur": 525,
+    "train/evalmath_rh_recurrence": 112,
+    "train/hn_pr219_shor_cert": 876,
+    "train/hn_pr221_chs": 2521,
+    "train/looped_transformers_af": 95,
+    "train/mathcan_core": 489,
+    "train/mathcan_pr366_gln": 176,
+    "train/mathcan_pr367_shtukas": 611,
+    "train/pqsb_core": 47,
+    "train/tgr_pr10_ramanujan": 441,
+    "train/tgr_pr11_schur_kreiss": 833,
+    "val/bpd_main_theory": 58,
+    "val/compact_main": 17,
+    "val/dg_pr393_omega_zeta_lean": 95,
+    "val/evalmath_bpd_cur": 82,
+    "val/looped_transformers_af": 18,
+    "val/mathcan_core": 119,
+    "val/mathcan_pr366_gln": 337,
+    "val/pqsb_core": 37
+  }
+}

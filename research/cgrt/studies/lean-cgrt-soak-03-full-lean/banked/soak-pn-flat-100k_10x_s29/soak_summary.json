@@ -1,0 +1,91 @@
+{
+  "runner": "lcgrt.train",
+  "preset": "soak-pn-flat-100k",
+  "data": "soak02-graph-hard",
+  "seed": 29,
+  "returncode": 0,
+  "wall_s": 389.97,
+  "n_params": 105762,
+  "flops_per_decision_24": 5.456,
+  "exposure": {
+    "distinct_corpus_tokens": 241103,
+    "training_tokens_seen": 1101241,
+    "exposure_per_param": 10.412,
+    "corpus_epochs_equiv": 4.568
+  },
+  "telemetry": {
+    "commit_cap_gib": 5.0,
+    "now_commit_gib": 0.947,
+    "now_resident_gib": 0.27,
+    "peak_commit_gib": 1.303,
+    "processes": 1
+  },
+  "out": "<WORK_ROOT>/runs\\soak02_hard\\soak-pn-flat-100k_10x_s29",
+  "first_metric": {
+    "step": 100,
+    "loss": 0.0667,
+    "policy": 0.0076,
+    "atom": 0.1181,
+    "halt": 0.0,
+    "top1_by_tick": [
+      1.0
+    ],
+    "grad_norm": 2.001,
+    "lr": 0.0009639598553535741,
+    "steps_per_s": 1.395,
+    "tokens_per_s": 1979,
+    "samples_per_s": 44.6,
+    "throttle_s": 0.0,
+    "unix": 1798748732
+  },
+  "last_metric": {
+    "step": 500,
+    "loss": 0.0037,
+    "policy": 0.0,
+    "atom": 0.0073,
+    "halt": 0.0,
+    "top1_by_tick": [
+      1.0
+    ],
+    "grad_norm": 0.114,
+    "lr": 0.00010001049457636478,
+    "steps_per_s": 1.148,
+    "tokens_per_s": 1623,
+    "samples_per_s": 36.7,
+    "throttle_s": 0.0,
+    "unix": 1798749040,
+    "val": {
+      "states": 721,
+      "top1_by_tick": [
+        1.0
+      ],
+      "choice_states": 355,
+      "choice_top1_by_tick": [
+        1.0
+      ],
+      "atom_acc": 0.9956
+    },
+    "hw": {
+      "gpu": {
+        "name": "NVIDIA GeForce RTX 5080 Laptop GPU",
+        "temp_c": 69.62,
+        "mem_total_mib": 16303.0,
+        "mem_used_mib": 11002.0,
+        "mem_free_mib": 5002.0,
+        "util_pct": 24.0,
+        "power_w": 78.85,
+        "power_limit_w": 102.02
+      },
+      "host": {
+        "disk_free_gib": 80.28,
+        "ram_total_gib": 47.12,
+        "ram_avail_gib": 4.88,
+        "cpu_pct": 68.2,
+        "cpu_count": 20,
+        "on_ac": true,
+        "battery_pct": 72,
+        "rss_gib": 0.328
+      }
+    }
+  }
+}

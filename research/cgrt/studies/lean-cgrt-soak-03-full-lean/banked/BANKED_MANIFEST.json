@@ -1,0 +1,58 @@
+{
+  "schema": "lean_cgrt_soak_03.banked_manifest.v1",
+  "source_pr": "https://github.com/MoralityLabAI/LoopedTransformers/pull/515",
+  "source_commit": "4ae41fdca531cf54483dea8d97f31a11efe2c77e",
+  "total_checkpoint_bytes": 8744193,
+  "checkpoints": [
+    {
+      "run": "soak-pn-flat-100k_10x_s17",
+      "suite": "soak02_hard",
+      "file": "banked/soak-pn-flat-100k_10x_s17/latest.pt",
+      "bytes": 1405061,
+      "sha256": "c2c9b5da5507a9f3ba096d7a3ce1c5c772897ad7e7d2080e9e44fbf33f3f12c2",
+      "n_params": 105762,
+      "seed": 17,
+      "role": "Champion single 105,762-param flat+DFS checkpoint (test_family b1=0.9917, b2=1.0, b4=1.0, 120/120 Lean 4.19 certified)"
+    },
+    {
+      "run": "soak-pn-flat-100k_10x_s29",
+      "suite": "soak02_hard",
+      "file": "banked/soak-pn-flat-100k_10x_s29/latest.pt",
+      "bytes": 1405061,
+      "sha256": "aed809c3ea1419f807e0d33b65cc7cf59969bc38b477c245cf8416f61111c44f",
+      "n_params": 105762,
+      "seed": 29,
+      "role": "Confirm seed 29 of 105,762-param flat+DFS (120/120 b4=1.0 all splits)"
+    },
+    {
+      "run": "soak-pn-flat-100k_10x_s43",
+      "suite": "soak02_hard",
+      "file": "banked/soak-pn-flat-100k_10x_s43/latest.pt",
+      "bytes": 1405061,
+      "sha256": "ff52085bf8a9ad66ab3dada2b28f6b4afcb0f19c5dbd659b32b5f2e16844ed37",
+      "n_params": 105762,
+      "seed": 43,
+      "role": "Confirm seed 43 of 105,762-param flat+DFS (120/120 b4=1.0 all splits)"
+    },
+    {
+      "run": "soak-tlm-flat-100k_100x_s17",
+      "suite": "soak02_shared",
+      "file": "banked/soak-tlm-flat-100k_100x_s17/best.pt",
+      "bytes": 432821,
+      "sha256": "be15076b0a1ddc3015bbf8cb9ea4f6bebdb0de411158f781780088d29d3c0f2d",
+      "n_params": 102065,
+      "seed": 17,
+      "role": "Pareto byte-efficiency TacticLM (102,065 params, 99.95x exposure, sealed bpb=3.7775, greedy EM=9/198)"
+    },
+    {
+      "run": "soak-tlm-flat-1m_p5m_s17",
+      "suite": "soak02_shared",
+      "file": "banked/soak-tlm-flat-1m_p5m_s17/best.pt",
+      "bytes": 4096189,
+      "sha256": "cc88760b9e3d970bb674c8480411d633225790fa31784c469c6250e8ac9ea4e2",
+      "n_params": 1016375,
+      "seed": 17,
+      "role": "Best absolute sealed BPB TacticLM (1,016,375 params, best @ step 900, sealed bpb=3.5690, greedy EM=5/198)"
+    }
+  ]
+}

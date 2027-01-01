@@ -1,0 +1,52 @@
+{
+ "identity": {
+  "data": "soak02-graph-hard",
+  "preset": "soak-pn-flat-100k",
+  "fast_steps": null,
+  "slow_every": null,
+  "graph": true,
+  "steps": 500,
+  "batch": 32,
+  "token_budget": 2400,
+  "lr": 0.001,
+  "warmup": 40,
+  "weight_decay": 0.05,
+  "seed": 43,
+  "fail_aug": 0.5,
+  "w_atom": 0.5,
+  "w_halt": 0.2,
+  "width": 32,
+  "layers": 8,
+  "arch": "flat",
+  "heads": 4,
+  "slots": 8
+ },
+ "identity_hash": "cfc4b6af9c9a7004",
+ "model": {
+  "arch": "flat",
+  "width": 32,
+  "heads": 4,
+  "fast_steps": 8,
+  "slow_every": 2,
+  "slots": 8,
+  "layers": 8,
+  "mlp_ratio": 4,
+  "graph": true,
+  "slow": true
+ },
+ "parameters": {
+  "total": 105762,
+  "by_module": {
+   "feat": 416,
+   "ttype": 160,
+   "readout": 3234,
+   "blocks": 101952
+  }
+ },
+ "train_theorems": 600,
+ "train_states": 3503,
+ "val_states": 721,
+ "device": "cpu",
+ "torch": "2.15.0+cpu",
+ "python": "3.12.10"
+}

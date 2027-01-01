@@ -1,0 +1,44 @@
+{
+  "runner": "lcgrt.tactic_lm",
+  "preset": "soak-tlm-flat-100k",
+  "data": "soak03-real-tlm",
+  "seed": 29,
+  "returncode": 0,
+  "wall_s": 661.58,
+  "n_params": 102065,
+  "exposure": {
+    "distinct_corpus_tokens": 2771000,
+    "training_tokens_seen": 10207318,
+    "exposure_per_param": 100.008,
+    "corpus_epochs_equiv": 3.684
+  },
+  "telemetry": {
+    "commit_cap_gib": 5.0,
+    "now_commit_gib": 0.862,
+    "now_resident_gib": 0.242,
+    "peak_commit_gib": 0.954,
+    "processes": 1
+  },
+  "first_metric": {
+    "step": 400,
+    "loss": 2.5815,
+    "grad_norm": 0.576,
+    "lr": 0.0009613167385900945,
+    "steps_per_s": 3.46,
+    "duty": 1.0,
+    "unix": 1798795817
+  },
+  "last_metric": {
+    "step": 2349,
+    "loss": 2.1502,
+    "grad_norm": 1.168,
+    "lr": 0.00010000043903918351,
+    "steps_per_s": 3.572,
+    "duty": 1.0,
+    "unix": 1798796356,
+    "val": {
+      "states": 763,
+      "bits_per_byte": 3.2401
+    }
+  }
+}
