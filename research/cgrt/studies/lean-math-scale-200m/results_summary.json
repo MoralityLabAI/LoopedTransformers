@@ -1,0 +1,1888 @@
+{
+  "schema": "lean_math_scale_01.results_summary.v1",
+  "corpus": {
+    "train_docs": 842653,
+    "train_tokens": 166145882,
+    "train_utf8_bytes": 456411402,
+    "bytes_per_token": 2.7471,
+    "vocab_size": 8192,
+    "decontam_dropped_total": 54,
+    "sources": {
+      "lean4_init_std": {
+        "seen": 541,
+        "kept": 4447,
+        "dup": 13,
+        "decontam": 53,
+        "filtered": 0,
+        "utf8_bytes": 6965411
+      },
+      "mathlib4_src": {
+        "seen": 5500,
+        "kept": 17691,
+        "dup": 5,
+        "decontam": 1,
+        "filtered": 0,
+        "utf8_bytes": 26660072
+      },
+      "herald_proofs": {
+        "seen": 44553,
+        "kept": 44042,
+        "dup": 1,
+        "decontam": 0,
+        "filtered": 4,
+        "utf8_bytes": 13565577
+      },
+      "goedel_workbook": {
+        "seen": 29750,
+        "kept": 29371,
+        "dup": 0,
+        "decontam": 0,
+        "filtered": 14,
+        "utf8_bytes": 34829430
+      },
+      "deepseek_prover_v1": {
+        "seen": 27503,
+        "kept": 27178,
+        "dup": 0,
+        "decontam": 0,
+        "filtered": 0,
+        "utf8_bytes": 8154382
+      },
+      "numinamath_lean": {
+        "seen": 104155,
+        "kept": 28307,
+        "dup": 0,
+        "decontam": 0,
+        "filtered": 75544,
+        "utf8_bytes": 33997694
+      },
+      "stp_lean_0320": {
+        "seen": 1631280,
+        "kept": 291617,
+        "dup": 13230,
+        "decontam": 0,
+        "filtered": 1326433,
+        "utf8_bytes": 169226618
+      },
+      "mathlib_tactics": {
+        "seen": 1202471,
+        "kept": 400000,
+        "dup": 4135,
+        "decontam": 0,
+        "filtered": 796335,
+        "utf8_bytes": 157113647
+      }
+    }
+  },
+  "mathcan_v435_suite": {
+    "total_selected": 112,
+    "selected_by_subset": {
+      "gln_extrap": 30,
+      "gln_shtukas": 30,
+      "hodge": 7,
+      "mathcan_core": 25,
+      "rh_window": 20
+    },
+    "total_available_genuine": 841
+  },
+  "baselines": {
+    "soak03_auto": {
+      "n_verified_solved": 53,
+      "n_total": 105,
+      "by_cohort": {
+        "unseen_family": {
+          "solved": 36,
+          "total": 88
+        },
+        "seen_repo_new_file": {
+          "solved": 17,
+          "total": 17
+        }
+      },
+      "by_family": {
+        "theysing_eval": {
+          "solved": 9,
+          "total": 33
+        },
+        "bpd_nc09": {
+          "solved": 17,
+          "total": 17
+        },
+        "hybrid_cca": {
+          "solved": 19,
+          "total": 47
+        },
+        "spiral_tensor": {
+          "solved": 8,
+          "total": 8
+        }
+      },
+      "mean_lean_calls": 12.62,
+      "wall_s": 273.74,
+      "top_tactic_patterns": [
+        [
+          "decide",
+          28
+        ],
+        [
+          "grind",
+          13
+        ],
+        [
+          "omega",
+          11
+        ],
+        [
+          "constructor ; simp",
+          1
+        ]
+      ]
+    },
+    "soak03_strong_auto": {
+      "n_verified_solved": 53,
+      "n_total": 105,
+      "by_cohort": {
+        "unseen_family": {
+          "solved": 36,
+          "total": 88
+        },
+        "seen_repo_new_file": {
+          "solved": 17,
+          "total": 17
+        }
+      },
+      "by_family": {
+        "theysing_eval": {
+          "solved": 9,
+          "total": 33
+        },
+        "bpd_nc09": {
+          "solved": 17,
+          "total": 17
+        },
+        "hybrid_cca": {
+          "solved": 19,
+          "total": 47
+        },
+        "spiral_tensor": {
+          "solved": 8,
+          "total": 8
+        }
+      },
+      "mean_lean_calls": 12.25,
+      "wall_s": 201.78,
+      "top_tactic_patterns": [
+        [
+          "decide",
+          28
+        ],
+        [
+          "grind",
+          13
+        ],
+        [
+          "omega",
+          11
+        ],
+        [
+          "constructor ; simp",
+          1
+        ]
+      ]
+    },
+    "mathcan_auto": {
+      "n_verified_solved": 25,
+      "n_total": 112,
+      "by_family": {
+        "gln_extrap": {
+          "solved": 1,
+          "total": 30
+        },
+        "gln_shtukas": {
+          "solved": 1,
+          "total": 30
+        },
+        "hodge": {
+          "solved": 1,
+          "total": 7
+        },
+        "mathcan_core": {
+          "solved": 13,
+          "total": 25
+        },
+        "rh_window": {
+          "solved": 9,
+          "total": 20
+        }
+      },
+      "mean_lean_calls": 18.89,
+      "wall_s": 187.12,
+      "top_tactic_patterns": [
+        [
+          "omega",
+          11
+        ],
+        [
+          "decide",
+          11
+        ],
+        [
+          "grind",
+          3
+        ]
+      ]
+    },
+    "mathcan_strong_auto": {
+      "n_verified_solved": 27,
+      "n_total": 112,
+      "by_family": {
+        "gln_extrap": {
+          "solved": 1,
+          "total": 30
+        },
+        "gln_shtukas": {
+          "solved": 1,
+          "total": 30
+        },
+        "hodge": {
+          "solved": 1,
+          "total": 7
+        },
+        "mathcan_core": {
+          "solved": 14,
+          "total": 25
+        },
+        "rh_window": {
+          "solved": 10,
+          "total": 20
+        }
+      },
+      "mean_lean_calls": 17.05,
+      "wall_s": 278.44,
+      "top_tactic_patterns": [
+        [
+          "omega",
+          11
+        ],
+        [
+          "decide",
+          11
+        ],
+        [
+          "grind",
+          3
+        ],
+        [
+          "intros ; rfl",
+          1
+        ],
+        [
+          "intros ; constructor ; omega ; omega ; omega",
+          1
+        ]
+      ]
+    }
+  },
+  "pr516_reference": {
+    "auto_all": "53/105",
+    "auto_unseen": "36/88",
+    "tlm_102k_bpb": 3.2307,
+    "tlm_102k_all": "38.7/105",
+    "tlm_102k_unseen": "24.3/88",
+    "tlm_1m_bpb": 2.6677,
+    "tlm_1m_all": "37/105",
+    "tlm_1m_unseen": "20/88"
+  },
+  "runs": [
+    {
+      "name": "1m_flat",
+      "preset": "1m_flat",
+      "n_params": 1229664,
+      "eff_layers": 4,
+      "is_looped": false,
+      "n_loops": 1,
+      "distinct_corpus_tokens": 166145882,
+      "seen_tokens": 30015488,
+      "eq_epochs": 0.1807,
+      "steps_done": 916,
+      "total_steps": 916,
+      "stop_reason": "completed",
+      "wall_s": 280.0,
+      "mean_tok_per_s": 107197.6,
+      "peak_vram_mb": 1911.7,
+      "best_ckpt_mb": 3.85,
+      "bpb": {
+        "in_dist_tactic": 1.73429,
+        "in_dist_proof": 1.61874,
+        "in_dist_file": 1.74152,
+        "ood_soak03_tlm_val": 2.21182,
+        "ood_twingold_fqt": 2.22088,
+        "ood_mathcan_v435": 2.52875
+      },
+      "soak03_model": {
+        "all": 18,
+        "total": 105,
+        "unseen": 16,
+        "bpd_nc09": 2,
+        "mean_calls": 15.62,
+        "top_patterns": [
+          [
+            "simp_all",
+            15
+          ],
+          [
+            "norm_cast",
+            3
+          ]
+        ],
+        "mismatches": 0,
+        "bad_axioms": 0
+      },
+      "soak03_plus_auto": {
+        "all": 53,
+        "unseen": 36,
+        "mean_calls": 10.74
+      },
+      "mathcan_model": {
+        "all": 3,
+        "total": 112,
+        "by_family": {
+          "gln_extrap": {
+            "solved": 0,
+            "total": 30
+          },
+          "gln_shtukas": {
+            "solved": 0,
+            "total": 30
+          },
+          "hodge": {
+            "solved": 0,
+            "total": 7
+          },
+          "mathcan_core": {
+            "solved": 2,
+            "total": 25
+          },
+          "rh_window": {
+            "solved": 1,
+            "total": 20
+          }
+        },
+        "mean_calls": 20.71,
+        "top_patterns": [
+          [
+            "simp_all",
+            3
+          ]
+        ],
+        "mismatches": 0,
+        "bad_axioms": 0
+      },
+      "mathcan_plus_auto": {
+        "all": 25,
+        "by_family": {
+          "gln_extrap": {
+            "solved": 1,
+            "total": 30
+          },
+          "gln_shtukas": {
+            "solved": 1,
+            "total": 30
+          },
+          "hodge": {
+            "solved": 1,
+            "total": 7
+          },
+          "mathcan_core": {
+            "solved": 13,
+            "total": 25
+          },
+          "rh_window": {
+            "solved": 9,
+            "total": 20
+          }
+        },
+        "mean_calls": 15.11
+      },
+      "whole_proof_soak03_p4": 1,
+      "whole_proof_mathcan_p4": 1
+    },
+    {
+      "name": "1m_loop2",
+      "preset": "1m_loop2",
+      "n_params": 1229856,
+      "eff_layers": 8,
+      "is_looped": true,
+      "n_loops": 2,
+      "distinct_corpus_tokens": 166145882,
+      "seen_tokens": 30015488,
+      "eq_epochs": 0.1807,
+      "steps_done": 916,
+      "total_steps": 916,
+      "stop_reason": "completed",
+      "wall_s": 309.9,
+      "mean_tok_per_s": 96857.7,
+      "peak_vram_mb": 2240.9,
+      "best_ckpt_mb": 3.85,
+      "bpb": {
+        "in_dist_tactic": 1.70219,
+        "in_dist_proof": 1.58898,
+        "in_dist_file": 1.71014,
+        "ood_soak03_tlm_val": 2.12654,
+        "ood_twingold_fqt": 2.19006,
+        "ood_mathcan_v435": 2.46404
+      },
+      "soak03_model": {
+        "all": 12,
+        "total": 105,
+        "unseen": 11,
+        "bpd_nc09": 1,
+        "mean_calls": 14.5,
+        "top_patterns": [
+          [
+            "simp_all",
+            8
+          ],
+          [
+            "simpa",
+            2
+          ],
+          [
+            "simp",
+            1
+          ],
+          [
+            "rfl",
+            1
+          ]
+        ],
+        "mismatches": 0,
+        "bad_axioms": 0
+      },
+      "soak03_plus_auto": {
+        "all": 53,
+        "unseen": 36,
+        "mean_calls": 10.98
+      },
+      "mathcan_model": {
+        "all": 4,
+        "total": 112,
+        "by_family": {
+          "gln_extrap": {
+            "solved": 0,
+            "total": 30
+          },
+          "gln_shtukas": {
+            "solved": 0,
+            "total": 30
+          },
+          "hodge": {
+            "solved": 0,
+            "total": 7
+          },
+          "mathcan_core": {
+            "solved": 3,
+            "total": 25
+          },
+          "rh_window": {
+            "solved": 1,
+            "total": 20
+          }
+        },
+        "mean_calls": 13.99,
+        "top_patterns": [
+          [
+            "simp_all",
+            2
+          ],
+          [
+            "rfl",
+            2
+          ]
+        ],
+        "mismatches": 0,
+        "bad_axioms": 0
+      },
+      "mathcan_plus_auto": {
+        "all": 25,
+        "by_family": {
+          "gln_extrap": {
+            "solved": 1,
+            "total": 30
+          },
+          "gln_shtukas": {
+            "solved": 1,
+            "total": 30
+          },
+          "hodge": {
+            "solved": 1,
+            "total": 7
+          },
+          "mathcan_core": {
+            "solved": 13,
+            "total": 25
+          },
+          "rh_window": {
+            "solved": 9,
+            "total": 20
+          }
+        },
+        "mean_calls": 11.52
+      },
+      "whole_proof_soak03_p4": null,
+      "whole_proof_mathcan_p4": null
+    },
+    {
+      "name": "10m_flat",
+      "preset": "10m_flat",
+      "n_params": 10244160,
+      "eff_layers": 6,
+      "is_looped": false,
+      "n_loops": 1,
+      "distinct_corpus_tokens": 166145882,
+      "seen_tokens": 40009728,
+      "eq_epochs": 0.2408,
+      "steps_done": 1221,
+      "total_steps": 1221,
+      "stop_reason": "completed",
+      "wall_s": 840.5,
+      "mean_tok_per_s": 47603.5,
+      "peak_vram_mb": 611.9,
+      "best_ckpt_mb": 24.55,
+      "bpb": {
+        "in_dist_tactic": 1.25763,
+        "in_dist_proof": 1.17651,
+        "in_dist_file": 1.22619,
+        "ood_soak03_tlm_val": 1.66408,
+        "ood_twingold_fqt": 1.8386,
+        "ood_mathcan_v435": 1.98193
+      },
+      "soak03_model": {
+        "all": 31,
+        "total": 105,
+        "unseen": 17,
+        "bpd_nc09": 14,
+        "mean_calls": 37.83,
+        "top_patterns": [
+          [
+            "rfl",
+            12
+          ],
+          [
+            "grind",
+            11
+          ],
+          [
+            "intro ; rfl",
+            2
+          ],
+          [
+            "intro ; cases ; rfl ; rfl",
+            2
+          ],
+          [
+            "intro ; simp_all",
+            1
+          ],
+          [
+            "intro ; simpa",
+            1
+          ]
+        ],
+        "mismatches": 0,
+        "bad_axioms": 0
+      },
+      "soak03_plus_auto": {
+        "all": 52,
+        "unseen": 35,
+        "mean_calls": 21.45
+      },
+      "mathcan_model": {
+        "all": 13,
+        "total": 112,
+        "by_family": {
+          "gln_extrap": {
+            "solved": 2,
+            "total": 30
+          },
+          "gln_shtukas": {
+            "solved": 0,
+            "total": 30
+          },
+          "hodge": {
+            "solved": 1,
+            "total": 7
+          },
+          "mathcan_core": {
+            "solved": 5,
+            "total": 25
+          },
+          "rh_window": {
+            "solved": 5,
+            "total": 20
+          }
+        },
+        "mean_calls": 40.19,
+        "top_patterns": [
+          [
+            "grind",
+            8
+          ],
+          [
+            "lia",
+            2
+          ],
+          [
+            "intro ; simp",
+            1
+          ],
+          [
+            "norm_cast",
+            1
+          ],
+          [
+            "intro ; simpa",
+            1
+          ]
+        ],
+        "mismatches": 1,
+        "bad_axioms": 0
+      },
+      "mathcan_plus_auto": {
+        "all": 25,
+        "by_family": {
+          "gln_extrap": {
+            "solved": 1,
+            "total": 30
+          },
+          "gln_shtukas": {
+            "solved": 1,
+            "total": 30
+          },
+          "hodge": {
+            "solved": 1,
+            "total": 7
+          },
+          "mathcan_core": {
+            "solved": 13,
+            "total": 25
+          },
+          "rh_window": {
+            "solved": 9,
+            "total": 20
+          }
+        },
+        "mean_calls": 28.43
+      },
+      "whole_proof_soak03_p4": null,
+      "whole_proof_mathcan_p4": null
+    },
+    {
+      "name": "10m_loop2",
+      "preset": "10m_loop2",
+      "n_params": 10244800,
+      "eff_layers": 12,
+      "is_looped": true,
+      "n_loops": 2,
+      "distinct_corpus_tokens": 166145882,
+      "seen_tokens": 29851648,
+      "eq_epochs": 0.1797,
+      "steps_done": 911,
+      "total_steps": 1221,
+      "stop_reason": "wall_time_cap",
+      "wall_s": 1202.8,
+      "mean_tok_per_s": 24818.9,
+      "peak_vram_mb": 640.4,
+      "best_ckpt_mb": 24.55,
+      "bpb": {
+        "in_dist_tactic": 1.31386,
+        "in_dist_proof": 1.20873,
+        "in_dist_file": 1.28272,
+        "ood_soak03_tlm_val": 1.68012,
+        "ood_twingold_fqt": 1.86892,
+        "ood_mathcan_v435": 2.00211
+      },
+      "soak03_model": {
+        "all": 34,
+        "total": 105,
+        "unseen": 18,
+        "bpd_nc09": 16,
+        "mean_calls": 36.23,
+        "top_patterns": [
+          [
+            "rfl",
+            16
+          ],
+          [
+            "grind",
+            11
+          ],
+          [
+            "simp_all",
+            2
+          ],
+          [
+            "intro ; cases",
+            2
+          ],
+          [
+            "intro ; simpa",
+            1
+          ],
+          [
+            "intro ; simp_all",
+            1
+          ]
+        ],
+        "mismatches": 0,
+        "bad_axioms": 0
+      },
+      "soak03_plus_auto": {
+        "all": 52,
+        "unseen": 35,
+        "mean_calls": 20.69
+      },
+      "mathcan_model": {
+        "all": 17,
+        "total": 112,
+        "by_family": {
+          "gln_extrap": {
+            "solved": 2,
+            "total": 30
+          },
+          "gln_shtukas": {
+            "solved": 0,
+            "total": 30
+          },
+          "hodge": {
+            "solved": 1,
+            "total": 7
+          },
+          "mathcan_core": {
+            "solved": 6,
+            "total": 25
+          },
+          "rh_window": {
+            "solved": 8,
+            "total": 20
+          }
+        },
+        "mean_calls": 40.02,
+        "top_patterns": [
+          [
+            "grind",
+            12
+          ],
+          [
+            "rfl",
+            2
+          ],
+          [
+            "intro ; simp",
+            1
+          ],
+          [
+            "norm_cast",
+            1
+          ],
+          [
+            "intro ; simp_all",
+            1
+          ]
+        ],
+        "mismatches": 0,
+        "bad_axioms": 0
+      },
+      "mathcan_plus_auto": {
+        "all": 25,
+        "by_family": {
+          "gln_extrap": {
+            "solved": 1,
+            "total": 30
+          },
+          "gln_shtukas": {
+            "solved": 1,
+            "total": 30
+          },
+          "hodge": {
+            "solved": 1,
+            "total": 7
+          },
+          "mathcan_core": {
+            "solved": 13,
+            "total": 25
+          },
+          "rh_window": {
+            "solved": 9,
+            "total": 20
+          }
+        },
+        "mean_calls": 29.38
+      },
+      "whole_proof_soak03_p4": null,
+      "whole_proof_mathcan_p4": null
+    },
+    {
+      "name": "10m_loop4",
+      "preset": "10m_loop4",
+      "n_params": 10245440,
+      "eff_layers": 24,
+      "is_looped": true,
+      "n_loops": 4,
+      "distinct_corpus_tokens": 166145882,
+      "seen_tokens": 14548992,
+      "eq_epochs": 0.0876,
+      "steps_done": 444,
+      "total_steps": 1221,
+      "stop_reason": "wall_time_cap",
+      "wall_s": 1503.5,
+      "mean_tok_per_s": 9676.9,
+      "peak_vram_mb": 701.0,
+      "best_ckpt_mb": 24.55,
+      "bpb": {
+        "in_dist_tactic": 1.63833,
+        "in_dist_proof": 1.53557,
+        "in_dist_file": 1.65378,
+        "ood_soak03_tlm_val": 2.0477,
+        "ood_twingold_fqt": 2.11994,
+        "ood_mathcan_v435": 2.37356
+      },
+      "soak03_model": {
+        "all": 31,
+        "total": 105,
+        "unseen": 15,
+        "bpd_nc09": 16,
+        "mean_calls": 34.62,
+        "top_patterns": [
+          [
+            "rfl",
+            16
+          ],
+          [
+            "simp_all",
+            8
+          ],
+          [
+            "simp",
+            2
+          ],
+          [
+            "grind",
+            1
+          ],
+          [
+            "simpa",
+            1
+          ],
+          [
+            "intro ; cases ; rfl ; rfl",
+            1
+          ]
+        ],
+        "mismatches": 0,
+        "bad_axioms": 0
+      },
+      "soak03_plus_auto": {
+        "all": 52,
+        "unseen": 35,
+        "mean_calls": 18.21
+      },
+      "mathcan_model": {
+        "all": 5,
+        "total": 112,
+        "by_family": {
+          "gln_extrap": {
+            "solved": 0,
+            "total": 30
+          },
+          "gln_shtukas": {
+            "solved": 0,
+            "total": 30
+          },
+          "hodge": {
+            "solved": 0,
+            "total": 7
+          },
+          "mathcan_core": {
+            "solved": 4,
+            "total": 25
+          },
+          "rh_window": {
+            "solved": 1,
+            "total": 20
+          }
+        },
+        "mean_calls": 31.39,
+        "top_patterns": [
+          [
+            "simp_all",
+            3
+          ],
+          [
+            "rfl",
+            2
+          ]
+        ],
+        "mismatches": 0,
+        "bad_axioms": 0
+      },
+      "mathcan_plus_auto": {
+        "all": 25,
+        "by_family": {
+          "gln_extrap": {
+            "solved": 1,
+            "total": 30
+          },
+          "gln_shtukas": {
+            "solved": 1,
+            "total": 30
+          },
+          "hodge": {
+            "solved": 1,
+            "total": 7
+          },
+          "mathcan_core": {
+            "solved": 13,
+            "total": 25
+          },
+          "rh_window": {
+            "solved": 9,
+            "total": 20
+          }
+        },
+        "mean_calls": 20.34
+      },
+      "whole_proof_soak03_p4": null,
+      "whole_proof_mathcan_p4": null
+    },
+    {
+      "name": "50m_flat",
+      "preset": "50m_flat",
+      "n_params": 50966400,
+      "eff_layers": 9,
+      "is_looped": false,
+      "n_loops": 1,
+      "distinct_corpus_tokens": 166145882,
+      "seen_tokens": 38010880,
+      "eq_epochs": 0.2288,
+      "steps_done": 1160,
+      "total_steps": 1526,
+      "stop_reason": "wall_time_cap",
+      "wall_s": 1803.3,
+      "mean_tok_per_s": 21078.6,
+      "peak_vram_mb": 1117.7,
+      "best_ckpt_mb": 107.23,
+      "bpb": {
+        "in_dist_tactic": 1.06945,
+        "in_dist_proof": 0.99674,
+        "in_dist_file": 0.99553,
+        "ood_soak03_tlm_val": 1.41657,
+        "ood_twingold_fqt": 1.62816,
+        "ood_mathcan_v435": 1.67552
+      },
+      "soak03_model": {
+        "all": 45,
+        "total": 105,
+        "unseen": 28,
+        "bpd_nc09": 17,
+        "mean_calls": 29.34,
+        "top_patterns": [
+          [
+            "decide",
+            16
+          ],
+          [
+            "grind",
+            13
+          ],
+          [
+            "rfl",
+            10
+          ],
+          [
+            "simp",
+            3
+          ],
+          [
+            "simp_all",
+            2
+          ],
+          [
+            "norm_cast",
+            1
+          ]
+        ],
+        "mismatches": 0,
+        "bad_axioms": 0
+      },
+      "soak03_plus_auto": {
+        "all": 52,
+        "unseen": 35,
+        "mean_calls": 19.57
+      },
+      "mathcan_model": {
+        "all": 19,
+        "total": 112,
+        "by_family": {
+          "gln_extrap": {
+            "solved": 2,
+            "total": 30
+          },
+          "gln_shtukas": {
+            "solved": 0,
+            "total": 30
+          },
+          "hodge": {
+            "solved": 0,
+            "total": 7
+          },
+          "mathcan_core": {
+            "solved": 10,
+            "total": 25
+          },
+          "rh_window": {
+            "solved": 7,
+            "total": 20
+          }
+        },
+        "mean_calls": 40.16,
+        "top_patterns": [
+          [
+            "decide",
+            8
+          ],
+          [
+            "grind",
+            7
+          ],
+          [
+            "rfl",
+            2
+          ],
+          [
+            "intro ; simp",
+            1
+          ],
+          [
+            "intro ; simp_all",
+            1
+          ]
+        ],
+        "mismatches": 1,
+        "bad_axioms": 0
+      },
+      "mathcan_plus_auto": {
+        "all": 25,
+        "by_family": {
+          "gln_extrap": {
+            "solved": 1,
+            "total": 30
+          },
+          "gln_shtukas": {
+            "solved": 1,
+            "total": 30
+          },
+          "hodge": {
+            "solved": 1,
+            "total": 7
+          },
+          "mathcan_core": {
+            "solved": 13,
+            "total": 25
+          },
+          "rh_window": {
+            "solved": 9,
+            "total": 20
+          }
+        },
+        "mean_calls": 29.21
+      },
+      "whole_proof_soak03_p4": null,
+      "whole_proof_mathcan_p4": null
+    },
+    {
+      "name": "50m_loop2",
+      "preset": "50m_loop2",
+      "n_params": 50967680,
+      "eff_layers": 18,
+      "is_looped": true,
+      "n_loops": 2,
+      "distinct_corpus_tokens": 166145882,
+      "seen_tokens": 23101440,
+      "eq_epochs": 0.139,
+      "steps_done": 705,
+      "total_steps": 1526,
+      "stop_reason": "wall_time_cap",
+      "wall_s": 2103.1,
+      "mean_tok_per_s": 10984.7,
+      "peak_vram_mb": 1159.5,
+      "best_ckpt_mb": 107.23,
+      "bpb": {
+        "in_dist_tactic": 1.26608,
+        "in_dist_proof": 1.18985,
+        "in_dist_file": 1.24313,
+        "ood_soak03_tlm_val": 1.62844,
+        "ood_twingold_fqt": 1.78373,
+        "ood_mathcan_v435": 1.92817
+      },
+      "soak03_model": {
+        "all": 27,
+        "total": 105,
+        "unseen": 11,
+        "bpd_nc09": 16,
+        "mean_calls": 44.42,
+        "top_patterns": [
+          [
+            "rfl",
+            17
+          ],
+          [
+            "intro ; simp_all",
+            3
+          ],
+          [
+            "simp_all",
+            3
+          ],
+          [
+            "intro ; cases",
+            3
+          ],
+          [
+            "intro ; rfl",
+            1
+          ]
+        ],
+        "mismatches": 0,
+        "bad_axioms": 0
+      },
+      "soak03_plus_auto": {
+        "all": 52,
+        "unseen": 35,
+        "mean_calls": 23.75
+      },
+      "mathcan_model": {
+        "all": 7,
+        "total": 112,
+        "by_family": {
+          "gln_extrap": {
+            "solved": 0,
+            "total": 30
+          },
+          "gln_shtukas": {
+            "solved": 0,
+            "total": 30
+          },
+          "hodge": {
+            "solved": 0,
+            "total": 7
+          },
+          "mathcan_core": {
+            "solved": 7,
+            "total": 25
+          },
+          "rh_window": {
+            "solved": 0,
+            "total": 20
+          }
+        },
+        "mean_calls": 46.79,
+        "top_patterns": [
+          [
+            "norm_cast",
+            2
+          ],
+          [
+            "decide",
+            2
+          ],
+          [
+            "rfl",
+            2
+          ],
+          [
+            "intro ; exact",
+            1
+          ]
+        ],
+        "mismatches": 0,
+        "bad_axioms": 0
+      },
+      "mathcan_plus_auto": {
+        "all": 25,
+        "by_family": {
+          "gln_extrap": {
+            "solved": 1,
+            "total": 30
+          },
+          "gln_shtukas": {
+            "solved": 1,
+            "total": 30
+          },
+          "hodge": {
+            "solved": 1,
+            "total": 7
+          },
+          "mathcan_core": {
+            "solved": 13,
+            "total": 25
+          },
+          "rh_window": {
+            "solved": 9,
+            "total": 20
+          }
+        },
+        "mean_calls": 29.41
+      },
+      "whole_proof_soak03_p4": null,
+      "whole_proof_mathcan_p4": null
+    },
+    {
+      "name": "200m_flat",
+      "preset": "200m_flat",
+      "n_params": 201096192,
+      "eff_layers": 15,
+      "is_looped": false,
+      "n_loops": 1,
+      "distinct_corpus_tokens": 166145882,
+      "seen_tokens": 15794176,
+      "eq_epochs": 0.0951,
+      "steps_done": 482,
+      "total_steps": 1526,
+      "stop_reason": "wall_time_cap",
+      "wall_s": 2409.7,
+      "mean_tok_per_s": 6554.3,
+      "peak_vram_mb": 3676.2,
+      "best_ckpt_mb": 399.58,
+      "bpb": {
+        "in_dist_tactic": 1.33831,
+        "in_dist_proof": 1.25901,
+        "in_dist_file": 1.32249,
+        "ood_soak03_tlm_val": 1.71393,
+        "ood_twingold_fqt": 1.87433,
+        "ood_mathcan_v435": 2.04412
+      },
+      "soak03_model": {
+        "all": 32,
+        "total": 105,
+        "unseen": 16,
+        "bpd_nc09": 16,
+        "mean_calls": 29.28,
+        "top_patterns": [
+          [
+            "rfl",
+            17
+          ],
+          [
+            "simp_all",
+            7
+          ],
+          [
+            "grind",
+            3
+          ],
+          [
+            "simp",
+            2
+          ],
+          [
+            "intro ; simp_all",
+            1
+          ],
+          [
+            "simp ; decide",
+            1
+          ]
+        ],
+        "mismatches": 0,
+        "bad_axioms": 0
+      },
+      "soak03_plus_auto": {
+        "all": 52,
+        "unseen": 35,
+        "mean_calls": 17.06
+      },
+      "mathcan_model": {
+        "all": 10,
+        "total": 112,
+        "by_family": {
+          "gln_extrap": {
+            "solved": 0,
+            "total": 30
+          },
+          "gln_shtukas": {
+            "solved": 0,
+            "total": 30
+          },
+          "hodge": {
+            "solved": 0,
+            "total": 7
+          },
+          "mathcan_core": {
+            "solved": 6,
+            "total": 25
+          },
+          "rh_window": {
+            "solved": 4,
+            "total": 20
+          }
+        },
+        "mean_calls": 29.6,
+        "top_patterns": [
+          [
+            "grind",
+            5
+          ],
+          [
+            "rfl",
+            2
+          ],
+          [
+            "decide",
+            1
+          ],
+          [
+            "lia",
+            1
+          ],
+          [
+            "intro ; simp_all",
+            1
+          ]
+        ],
+        "mismatches": 0,
+        "bad_axioms": 0
+      },
+      "mathcan_plus_auto": {
+        "all": 25,
+        "by_family": {
+          "gln_extrap": {
+            "solved": 1,
+            "total": 30
+          },
+          "gln_shtukas": {
+            "solved": 1,
+            "total": 30
+          },
+          "hodge": {
+            "solved": 1,
+            "total": 7
+          },
+          "mathcan_core": {
+            "solved": 13,
+            "total": 25
+          },
+          "rh_window": {
+            "solved": 9,
+            "total": 20
+          }
+        },
+        "mean_calls": 19.15
+      },
+      "whole_proof_soak03_p4": null,
+      "whole_proof_mathcan_p4": null
+    }
+  ],
+  "paired_bootstrap_ci95": {
+    "1m_flat_vs_auto_soak03_all": {
+      "n": 105,
+      "mean_a": 0.1714,
+      "mean_b": 0.5048,
+      "diff": -0.3333,
+      "ci95": [
+        -0.4286,
+        -0.2476
+      ]
+    },
+    "1m_flat_vs_auto_soak03_unseen": {
+      "n": 88,
+      "mean_a": 0.1818,
+      "mean_b": 0.4091,
+      "diff": -0.2273,
+      "ci95": [
+        -0.3182,
+        -0.1364
+      ]
+    },
+    "1m_flat_vs_auto_mathcan": {
+      "n": 112,
+      "mean_a": 0.0268,
+      "mean_b": 0.2232,
+      "diff": -0.1964,
+      "ci95": [
+        -0.2768,
+        -0.125
+      ]
+    },
+    "1m_flat+auto_vs_auto_soak03": {
+      "n": 105,
+      "mean_a": 0.5048,
+      "mean_b": 0.5048,
+      "diff": 0.0,
+      "ci95": [
+        -0.0286,
+        0.0286
+      ]
+    },
+    "1m_flat+auto_vs_auto_mathcan": {
+      "n": 112,
+      "mean_a": 0.2232,
+      "mean_b": 0.2232,
+      "diff": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "1m_loop2_vs_auto_soak03_all": {
+      "n": 105,
+      "mean_a": 0.1143,
+      "mean_b": 0.5048,
+      "diff": -0.3905,
+      "ci95": [
+        -0.4857,
+        -0.2952
+      ]
+    },
+    "1m_loop2_vs_auto_soak03_unseen": {
+      "n": 88,
+      "mean_a": 0.125,
+      "mean_b": 0.4091,
+      "diff": -0.2841,
+      "ci95": [
+        -0.375,
+        -0.1932
+      ]
+    },
+    "1m_loop2_vs_auto_mathcan": {
+      "n": 112,
+      "mean_a": 0.0357,
+      "mean_b": 0.2232,
+      "diff": -0.1875,
+      "ci95": [
+        -0.2589,
+        -0.1161
+      ]
+    },
+    "1m_loop2+auto_vs_auto_soak03": {
+      "n": 105,
+      "mean_a": 0.5048,
+      "mean_b": 0.5048,
+      "diff": 0.0,
+      "ci95": [
+        -0.0286,
+        0.0286
+      ]
+    },
+    "1m_loop2+auto_vs_auto_mathcan": {
+      "n": 112,
+      "mean_a": 0.2232,
+      "mean_b": 0.2232,
+      "diff": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "10m_flat_vs_auto_soak03_all": {
+      "n": 105,
+      "mean_a": 0.2952,
+      "mean_b": 0.5048,
+      "diff": -0.2095,
+      "ci95": [
+        -0.2952,
+        -0.1333
+      ]
+    },
+    "10m_flat_vs_auto_soak03_unseen": {
+      "n": 88,
+      "mean_a": 0.1932,
+      "mean_b": 0.4091,
+      "diff": -0.2159,
+      "ci95": [
+        -0.3068,
+        -0.125
+      ]
+    },
+    "10m_flat_vs_auto_mathcan": {
+      "n": 112,
+      "mean_a": 0.1161,
+      "mean_b": 0.2232,
+      "diff": -0.1071,
+      "ci95": [
+        -0.1786,
+        -0.0446
+      ]
+    },
+    "10m_flat+auto_vs_auto_soak03": {
+      "n": 105,
+      "mean_a": 0.4952,
+      "mean_b": 0.5048,
+      "diff": -0.0095,
+      "ci95": [
+        -0.0286,
+        0.0
+      ]
+    },
+    "10m_flat+auto_vs_auto_mathcan": {
+      "n": 112,
+      "mean_a": 0.2232,
+      "mean_b": 0.2232,
+      "diff": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "10m_loop2_vs_auto_soak03_all": {
+      "n": 105,
+      "mean_a": 0.3238,
+      "mean_b": 0.5048,
+      "diff": -0.181,
+      "ci95": [
+        -0.2571,
+        -0.1143
+      ]
+    },
+    "10m_loop2_vs_auto_soak03_unseen": {
+      "n": 88,
+      "mean_a": 0.2045,
+      "mean_b": 0.4091,
+      "diff": -0.2045,
+      "ci95": [
+        -0.2955,
+        -0.125
+      ]
+    },
+    "10m_loop2_vs_auto_mathcan": {
+      "n": 112,
+      "mean_a": 0.1518,
+      "mean_b": 0.2232,
+      "diff": -0.0714,
+      "ci95": [
+        -0.125,
+        -0.0179
+      ]
+    },
+    "10m_loop2+auto_vs_auto_soak03": {
+      "n": 105,
+      "mean_a": 0.4952,
+      "mean_b": 0.5048,
+      "diff": -0.0095,
+      "ci95": [
+        -0.0286,
+        0.0
+      ]
+    },
+    "10m_loop2+auto_vs_auto_mathcan": {
+      "n": 112,
+      "mean_a": 0.2232,
+      "mean_b": 0.2232,
+      "diff": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "10m_loop4_vs_auto_soak03_all": {
+      "n": 105,
+      "mean_a": 0.2952,
+      "mean_b": 0.5048,
+      "diff": -0.2095,
+      "ci95": [
+        -0.2857,
+        -0.1333
+      ]
+    },
+    "10m_loop4_vs_auto_soak03_unseen": {
+      "n": 88,
+      "mean_a": 0.1705,
+      "mean_b": 0.4091,
+      "diff": -0.2386,
+      "ci95": [
+        -0.3295,
+        -0.1591
+      ]
+    },
+    "10m_loop4_vs_auto_mathcan": {
+      "n": 112,
+      "mean_a": 0.0446,
+      "mean_b": 0.2232,
+      "diff": -0.1786,
+      "ci95": [
+        -0.25,
+        -0.1071
+      ]
+    },
+    "10m_loop4+auto_vs_auto_soak03": {
+      "n": 105,
+      "mean_a": 0.4952,
+      "mean_b": 0.5048,
+      "diff": -0.0095,
+      "ci95": [
+        -0.0286,
+        0.0
+      ]
+    },
+    "10m_loop4+auto_vs_auto_mathcan": {
+      "n": 112,
+      "mean_a": 0.2232,
+      "mean_b": 0.2232,
+      "diff": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "50m_flat_vs_auto_soak03_all": {
+      "n": 105,
+      "mean_a": 0.4286,
+      "mean_b": 0.5048,
+      "diff": -0.0762,
+      "ci95": [
+        -0.1333,
+        -0.0286
+      ]
+    },
+    "50m_flat_vs_auto_soak03_unseen": {
+      "n": 88,
+      "mean_a": 0.3182,
+      "mean_b": 0.4091,
+      "diff": -0.0909,
+      "ci95": [
+        -0.1477,
+        -0.0341
+      ]
+    },
+    "50m_flat_vs_auto_mathcan": {
+      "n": 112,
+      "mean_a": 0.1696,
+      "mean_b": 0.2232,
+      "diff": -0.0536,
+      "ci95": [
+        -0.1071,
+        -0.0089
+      ]
+    },
+    "50m_flat+auto_vs_auto_soak03": {
+      "n": 105,
+      "mean_a": 0.4952,
+      "mean_b": 0.5048,
+      "diff": -0.0095,
+      "ci95": [
+        -0.0286,
+        0.0
+      ]
+    },
+    "50m_flat+auto_vs_auto_mathcan": {
+      "n": 112,
+      "mean_a": 0.2232,
+      "mean_b": 0.2232,
+      "diff": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "50m_loop2_vs_auto_soak03_all": {
+      "n": 105,
+      "mean_a": 0.2571,
+      "mean_b": 0.5048,
+      "diff": -0.2476,
+      "ci95": [
+        -0.3333,
+        -0.1712
+      ]
+    },
+    "50m_loop2_vs_auto_soak03_unseen": {
+      "n": 88,
+      "mean_a": 0.125,
+      "mean_b": 0.4091,
+      "diff": -0.2841,
+      "ci95": [
+        -0.3864,
+        -0.1932
+      ]
+    },
+    "50m_loop2_vs_auto_mathcan": {
+      "n": 112,
+      "mean_a": 0.0625,
+      "mean_b": 0.2232,
+      "diff": -0.1607,
+      "ci95": [
+        -0.2321,
+        -0.0893
+      ]
+    },
+    "50m_loop2+auto_vs_auto_soak03": {
+      "n": 105,
+      "mean_a": 0.4952,
+      "mean_b": 0.5048,
+      "diff": -0.0095,
+      "ci95": [
+        -0.0286,
+        0.0
+      ]
+    },
+    "50m_loop2+auto_vs_auto_mathcan": {
+      "n": 112,
+      "mean_a": 0.2232,
+      "mean_b": 0.2232,
+      "diff": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "200m_flat_vs_auto_soak03_all": {
+      "n": 105,
+      "mean_a": 0.3048,
+      "mean_b": 0.5048,
+      "diff": -0.2,
+      "ci95": [
+        -0.2762,
+        -0.1238
+      ]
+    },
+    "200m_flat_vs_auto_soak03_unseen": {
+      "n": 88,
+      "mean_a": 0.1818,
+      "mean_b": 0.4091,
+      "diff": -0.2273,
+      "ci95": [
+        -0.3182,
+        -0.1474
+      ]
+    },
+    "200m_flat_vs_auto_mathcan": {
+      "n": 112,
+      "mean_a": 0.0893,
+      "mean_b": 0.2232,
+      "diff": -0.1339,
+      "ci95": [
+        -0.1964,
+        -0.0714
+      ]
+    },
+    "200m_flat+auto_vs_auto_soak03": {
+      "n": 105,
+      "mean_a": 0.4952,
+      "mean_b": 0.5048,
+      "diff": -0.0095,
+      "ci95": [
+        -0.0286,
+        0.0
+      ]
+    },
+    "200m_flat+auto_vs_auto_mathcan": {
+      "n": 112,
+      "mean_a": 0.2232,
+      "mean_b": 0.2232,
+      "diff": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "1m_loop2_vs_1m_flat_soak03_unseen": {
+      "n": 88,
+      "mean_a": 0.125,
+      "mean_b": 0.1818,
+      "diff": -0.0568,
+      "ci95": [
+        -0.1136,
+        -0.0114
+      ]
+    },
+    "1m_loop2_vs_1m_flat_mathcan": {
+      "n": 112,
+      "mean_a": 0.0357,
+      "mean_b": 0.0268,
+      "diff": 0.0089,
+      "ci95": [
+        -0.0179,
+        0.0446
+      ]
+    },
+    "10m_loop2_vs_10m_flat_soak03_unseen": {
+      "n": 88,
+      "mean_a": 0.2045,
+      "mean_b": 0.1932,
+      "diff": 0.0114,
+      "ci95": [
+        -0.0455,
+        0.0682
+      ]
+    },
+    "10m_loop2_vs_10m_flat_mathcan": {
+      "n": 112,
+      "mean_a": 0.1518,
+      "mean_b": 0.1161,
+      "diff": 0.0357,
+      "ci95": [
+        0.0,
+        0.0804
+      ]
+    },
+    "10m_loop4_vs_10m_flat_soak03_unseen": {
+      "n": 88,
+      "mean_a": 0.1705,
+      "mean_b": 0.1932,
+      "diff": -0.0227,
+      "ci95": [
+        -0.1136,
+        0.0682
+      ]
+    },
+    "10m_loop4_vs_10m_flat_mathcan": {
+      "n": 112,
+      "mean_a": 0.0446,
+      "mean_b": 0.1161,
+      "diff": -0.0714,
+      "ci95": [
+        -0.1339,
+        -0.0089
+      ]
+    },
+    "50m_loop2_vs_50m_flat_soak03_unseen": {
+      "n": 88,
+      "mean_a": 0.125,
+      "mean_b": 0.3182,
+      "diff": -0.1932,
+      "ci95": [
+        -0.2955,
+        -0.1023
+      ]
+    },
+    "50m_loop2_vs_50m_flat_mathcan": {
+      "n": 112,
+      "mean_a": 0.0625,
+      "mean_b": 0.1696,
+      "diff": -0.1071,
+      "ci95": [
+        -0.1696,
+        -0.0533
+      ]
+    },
+    "200m_flat_vs_1m_flat_soak03_unseen": {
+      "n": 88,
+      "mean_a": 0.1818,
+      "mean_b": 0.1818,
+      "diff": 0.0,
+      "ci95": [
+        -0.0568,
+        0.0568
+      ]
+    },
+    "200m_flat_vs_1m_flat_mathcan": {
+      "n": 112,
+      "mean_a": 0.0893,
+      "mean_b": 0.0268,
+      "diff": 0.0625,
+      "ci95": [
+        0.0268,
+        0.1161
+      ]
+    }
+  }
+}

@@ -1,0 +1,198 @@
+{
+  "schema": "lean_math_scale_01.corpus.v1",
+  "vocab_size": 8192,
+  "special_tokens": [
+    "<|pad|>",
+    "<|bos|>",
+    "<|eos|>",
+    "<|thm|>",
+    "<|proof|>",
+    "<|goal|>",
+    "<|tactic|>",
+    "<|file|>"
+  ],
+  "tokenizer_path": "<RUN_ROOT>/data\\corpus_v1\\tokenizer.json",
+  "tokenizer_roundtrip_ok": true,
+  "train_docs": 842653,
+  "train_tokens": 166145882,
+  "train_utf8_bytes": 456411402,
+  "bytes_per_token": 2.7471,
+  "val_counts": {
+    "tactic": 2000,
+    "proof": 1500,
+    "file": 241
+  },
+  "val_tokens": 818404,
+  "val_utf8_bytes": 2316427,
+  "decontam_dropped_total": 54,
+  "post_build_overlap_check": 0,
+  "sources": {
+    "lean4_init_std": {
+      "seen": 541,
+      "kept": 4447,
+      "dup": 13,
+      "decontam": 53,
+      "filtered": 0,
+      "utf8_bytes": 6965411
+    },
+    "mathlib4_src": {
+      "seen": 5500,
+      "kept": 17691,
+      "dup": 5,
+      "decontam": 1,
+      "filtered": 0,
+      "utf8_bytes": 26660072
+    },
+    "herald_proofs": {
+      "seen": 44553,
+      "kept": 44042,
+      "dup": 1,
+      "decontam": 0,
+      "filtered": 4,
+      "utf8_bytes": 13565577
+    },
+    "goedel_workbook": {
+      "seen": 29750,
+      "kept": 29371,
+      "dup": 0,
+      "decontam": 0,
+      "filtered": 14,
+      "utf8_bytes": 34829430
+    },
+    "deepseek_prover_v1": {
+      "seen": 27503,
+      "kept": 27178,
+      "dup": 0,
+      "decontam": 0,
+      "filtered": 0,
+      "utf8_bytes": 8154382
+    },
+    "numinamath_lean": {
+      "seen": 104155,
+      "kept": 28307,
+      "dup": 0,
+      "decontam": 0,
+      "filtered": 75544,
+      "utf8_bytes": 33997694
+    },
+    "stp_lean_0320": {
+      "seen": 1631280,
+      "kept": 291617,
+      "dup": 13230,
+      "decontam": 0,
+      "filtered": 1326433,
+      "utf8_bytes": 169226618
+    },
+    "mathlib_tactics": {
+      "seen": 1202471,
+      "kept": 400000,
+      "dup": 4135,
+      "decontam": 0,
+      "filtered": 796335,
+      "utf8_bytes": 157113647
+    }
+  },
+  "top_25_tactic_heads": [
+    [
+      "by",
+      93240
+    ],
+    [
+      "rw",
+      51047
+    ],
+    [
+      "simp",
+      37460
+    ],
+    [
+      "exact",
+      33452
+    ],
+    [
+      "refine",
+      14818
+    ],
+    [
+      "have",
+      13817
+    ],
+    [
+      "simpa",
+      12975
+    ],
+    [
+      "apply",
+      12531
+    ],
+    [
+      "intro",
+      10923
+    ],
+    [
+      "obtain",
+      10705
+    ],
+    [
+      "rfl",
+      7931
+    ],
+    [
+      "rintro",
+      5999
+    ],
+    [
+      "grind",
+      5942
+    ],
+    [
+      "rcases",
+      5664
+    ],
+    [
+      "let",
+      4934
+    ],
+    [
+      "ext",
+      4883
+    ],
+    [
+      "simp_rw",
+      4629
+    ],
+    [
+      "cases",
+      3759
+    ],
+    [
+      "by_cases",
+      3319
+    ],
+    [
+      "congr",
+      2963
+    ],
+    [
+      "rwa",
+      2939
+    ],
+    [
+      "lia",
+      2858
+    ],
+    [
+      "infer_instance",
+      2854
+    ],
+    [
+      "simp_all",
+      2422
+    ],
+    [
+      "dsimp",
+      2370
+    ]
+  ],
+  "wall_s": 379.17
+}
