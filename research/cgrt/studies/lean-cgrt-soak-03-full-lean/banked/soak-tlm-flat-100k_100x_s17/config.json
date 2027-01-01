@@ -1,0 +1,45 @@
+{
+ "identity": {
+  "data": "soak02-shared-tlm",
+  "preset": "soak-tlm-flat-100k",
+  "steps": 2470,
+  "batch": 16,
+  "lr": 0.001,
+  "warmup": 30,
+  "weight_decay": 0.05,
+  "seed": 17,
+  "random_depth": null,
+  "val_split": "val",
+  "model": {
+   "arch": "flat",
+   "width": 30,
+   "heads": 2,
+   "layers": 4,
+   "fast_steps": 8,
+   "slow_every": 2,
+   "slots": 8,
+   "dec_width": 32,
+   "dec_heads": 2,
+   "dec_layers": 1,
+   "mlp_ratio": 4
+  },
+  "split_sha256": {
+   "train": "19791859b5d9cbf1cd20b7a8d6846bf0b910a8248abce7714294d39044712ce6",
+   "val": "5cd3d270731c18aa6ebc29ed404af1495bccb684087e815a5986381e004d457e",
+   "test_family": "c54fe264e54490cba07d62a0c6fe0d03fc9e347b34ebcd6483fd1029b0fb6012"
+  },
+  "val_items": 111,
+  "val_batch": 16
+ },
+ "identity_hash": "a0883512705c44ec",
+ "parameters": {
+  "total": 102065,
+  "encoder": 64110
+ },
+ "train_rows": 1995,
+ "device": "cpu",
+ "precision": "fp32",
+ "gpu_duty": 1.0,
+ "torch": "2.15.0+cpu",
+ "grad_ckpt": false
+}

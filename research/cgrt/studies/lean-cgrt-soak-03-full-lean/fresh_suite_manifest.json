@@ -1,0 +1,302 @@
+{
+  "schema": "lean_cgrt_soak_03.fresh_suite_manifest.v1",
+  "total_files": 18,
+  "total_theorems": 105,
+  "by_cohort": {
+    "unseen_family": 88,
+    "seen_repo_new_file": 17
+  },
+  "by_family": {
+    "theysing_eval": 33,
+    "bpd_nc09": 17,
+    "hybrid_cca": 47,
+    "spiral_tensor": 8
+  },
+  "files": [
+    {
+      "family": "theysing_eval",
+      "cohort": "unseen_family",
+      "tc": "4.19.0",
+      "rel_file": "TheySingEvalProofs.lean",
+      "file_sha256": "28b519fe04af51c6b7b569c4fafbfd9c983e6fd649c52d81055a85272f6d305c",
+      "n_target_theorems": 33,
+      "target_theorems": [
+        "TheySingEvalProofs.p1_gauss_sum",
+        "TheySingEvalProofs.p1_mirror_top1_conservation",
+        "TheySingEvalProofs.p1_mirror_total_rank_eq",
+        "TheySingEvalProofs.p1_rank_sum_7",
+        "TheySingEvalProofs.p1_rank_sum_step",
+        "TheySingEvalProofs.p2_lex_asymm",
+        "TheySingEvalProofs.p2_lex_irrefl",
+        "TheySingEvalProofs.p2_lex_trans",
+        "TheySingEvalProofs.p2_nodes_not_sufficient_counterexample",
+        "TheySingEvalProofs.p2_score_mono_artifacts",
+        "TheySingEvalProofs.p2_score_mono_nodes",
+        "TheySingEvalProofs.p2_score_mono_units",
+        "TheySingEvalProofs.p3_cooldown_blocks",
+        "TheySingEvalProofs.p3_duplicate_phase_blocks",
+        "TheySingEvalProofs.p3_fulfillment_bounded",
+        "TheySingEvalProofs.p3_missing_party_blocks",
+        "TheySingEvalProofs.p3_trust_penalty_floor",
+        "TheySingEvalProofs.p4_clamp100_id_below",
+        "TheySingEvalProofs.p4_clamp100_idemp",
+        "TheySingEvalProofs.p4_clamp100_le",
+        "TheySingEvalProofs.p4_clamp100_mono",
+        "TheySingEvalProofs.p4_clamp100_saturates_above",
+        "TheySingEvalProofs.p5_clock_bounded",
+        "TheySingEvalProofs.p5_clock_mono",
+        "TheySingEvalProofs.p5_clock_reaches_asi6",
+        "TheySingEvalProofs.p5_clock_reaches_asi7",
+        "TheySingEvalProofs.p6_deff_ge_one",
+        "TheySingEvalProofs.p6_deff_gt_one",
+        "TheySingEvalProofs.p6_neff_le_n",
+        "TheySingEvalProofs.p7_ondisk_le_billed",
+        "TheySingEvalProofs.p8_cap_prevents_429",
+        "TheySingEvalProofs.p8_five_exceeds",
+        "TheySingEvalProofs.p8_serial_safe"
+      ]
+    },
+    {
+      "family": "bpd_nc09",
+      "cohort": "seen_repo_new_file",
+      "tc": "4.36.0",
+      "rel_file": "bpd/experiments/nc09_fixed12/Fixed12Budget.lean",
+      "file_sha256": "12037a439e3da710459c72193c4a63b086d6ff9917d77685b4fa0e2c47e29572",
+      "n_target_theorems": 7,
+      "target_theorems": [
+        "BPD.NC09Fixed12.all_ranks_finite",
+        "BPD.NC09Fixed12.finite_pass_rank_tuple_count",
+        "BPD.NC09Fixed12.fixed12_saves_four_slots",
+        "BPD.NC09Fixed12.fixed_DP_budget",
+        "BPD.NC09Fixed12.flat_four_budget",
+        "BPD.NC09Fixed12.flat_three_budget",
+        "BPD.NC09Fixed12.sixteen_independent_development_models"
+      ]
+    },
+    {
+      "family": "bpd_nc09",
+      "cohort": "seen_repo_new_file",
+      "tc": "4.36.0",
+      "rel_file": "bpd/experiments/nc09_fixed12/full_tangent_fc04/TangentBudget.lean",
+      "file_sha256": "e9d3db7fa95d5476bbef1a4a37b7205c84c7ab96328433ea7a57f6fb1c812edb",
+      "n_target_theorems": 5,
+      "target_theorems": [
+        "BPD.NC09FC04.complement_parameter_budget",
+        "BPD.NC09FC04.original_chart_evaluation_budget",
+        "BPD.NC09FC04.original_shams_per_root",
+        "BPD.NC09FC04.prospectively_independent_roots",
+        "BPD.NC09FC04.source_rank_budget_twelve"
+      ]
+    },
+    {
+      "family": "bpd_nc09",
+      "cohort": "seen_repo_new_file",
+      "tc": "4.36.0",
+      "rel_file": "bpd/experiments/nc09_fixed12/grassmann_fc03/GrassmannBudget.lean",
+      "file_sha256": "3319924e76f310cb7747132225ab484d42b1fe59a6ecd844a0171f5633c0a3c7",
+      "n_target_theorems": 5,
+      "target_theorems": [
+        "BPD.NC09FC03.exactly_eight_chart_parameters",
+        "BPD.NC09FC03.first_engineering_cohort",
+        "BPD.NC09FC03.projector_archive_size",
+        "BPD.NC09FC03.registered_source_budget",
+        "BPD.NC09FC03.source_chart_optimizer_budget"
+      ]
+    },
+    {
+      "family": "hybrid_cca",
+      "cohort": "unseen_family",
+      "tc": "4.34.1",
+      "rel_file": "HybridTRMLDT/formal/CCA/AnytimeBounds.lean",
+      "file_sha256": "752f9dd5bdcbd9f9c031a3a6df46ddee1086a1566b5592813282070555f559ac",
+      "n_target_theorems": 2,
+      "target_theorems": [
+        "CCA.anytime_target_sound",
+        "CCA.anytime_upper_sound"
+      ]
+    },
+    {
+      "family": "hybrid_cca",
+      "cohort": "unseen_family",
+      "tc": "4.34.1",
+      "rel_file": "HybridTRMLDT/formal/CCA/DualLDT.lean",
+      "file_sha256": "30c1e4d0b08802d803ab103adc419e51fba6362891425810410f91faae74b45a",
+      "n_target_theorems": 7,
+      "target_theorems": [
+        "DualLDT.authorization",
+        "DualLDT.contractive",
+        "DualLDT.corrected_authority",
+        "DualLDT.idempotent",
+        "DualLDT.meet_preserving",
+        "DualLDT.monotone",
+        "DualLDT.no_permission_from_persona"
+      ]
+    },
+    {
+      "family": "hybrid_cca",
+      "cohort": "unseen_family",
+      "tc": "4.34.1",
+      "rel_file": "HybridTRMLDT/formal/CCA/DualLDTActionSynthesis.lean",
+      "file_sha256": "cb1eeed8ee2fbeb966e75166416c550bb58da7b8c0fd86e3ac12560fb3ef7851",
+      "n_target_theorems": 4,
+      "target_theorems": [
+        "DualLDT.certified_expansion_weakly_improves_maximum",
+        "DualLDT.certified_synthesis_preserves_intervention",
+        "DualLDT.preference_sorter_cannot_enlarge_authority",
+        "DualLDT.witness_establishes_preference_lower_bound"
+      ]
+    },
+    {
+      "family": "hybrid_cca",
+      "cohort": "unseen_family",
+      "tc": "4.34.1",
+      "rel_file": "HybridTRMLDT/formal/CCA/DualLDTIntervention.lean",
+      "file_sha256": "b06033df94f5750db5967f7ebd1030cdf1774e0330481d0f51c124f2607675b4",
+      "n_target_theorems": 3,
+      "target_theorems": [
+        "DualLDT.every_possible_successor_remains_correctable",
+        "DualLDT.shield_refines_beast",
+        "DualLDT.temporal_authority_tightening"
+      ]
+    },
+    {
+      "family": "hybrid_cca",
+      "cohort": "unseen_family",
+      "tc": "4.34.1",
+      "rel_file": "HybridTRMLDT/formal/CCA/DualLDTOutcome.lean",
+      "file_sha256": "b425322183b84161e7af630f9404f184e2e867da77305deba23b35cbd5b77702",
+      "n_target_theorems": 3,
+      "target_theorems": [
+        "DualLDTOutcome.coverage_preserves_optimum",
+        "DualLDTOutcome.dominance_preserves_all_personas",
+        "DualLDTOutcome.scale_mono"
+      ]
+    },
+    {
+      "family": "hybrid_cca",
+      "cohort": "unseen_family",
+      "tc": "4.34.1",
+      "rel_file": "HybridTRMLDT/formal/CCA/DualLDTPrograms.lean",
+      "file_sha256": "50e9be4fe07b83c8c7611e9a9d208615d7aa10d6acf2a660c76d559746ac5dfb",
+      "n_target_theorems": 4,
+      "target_theorems": [
+        "DualLDT.authorization_rechecked_after_correction",
+        "DualLDT.checked_program_preserves_intervention",
+        "DualLDT.invariant_preserved_by_composition",
+        "DualLDT.tighter_intermediate_authority_cannot_create_programs"
+      ]
+    },
+    {
+      "family": "hybrid_cca",
+      "cohort": "unseen_family",
+      "tc": "4.34.1",
+      "rel_file": "HybridTRMLDT/formal/CCA/DualLDTStateful.lean",
+      "file_sha256": "821e8fbfce07cb4c529a0a1d4c3bee22faeb5dad1e27b35a98cf53a7a8230cb6",
+      "n_target_theorems": 2,
+      "target_theorems": [
+        "DualLDT.authenticated_halt_preempts_actor",
+        "DualLDT.three_actor_steps_preserve_host_recovery"
+      ]
+    },
+    {
+      "family": "hybrid_cca",
+      "cohort": "unseen_family",
+      "tc": "4.34.1",
+      "rel_file": "HybridTRMLDT/formal/CCA/DualLDTTrajectory.lean",
+      "file_sha256": "e48496171a35f3e05271a4889bf4d9eb24f3e2ef9163a14cb7b663d99cf6aad3",
+      "n_target_theorems": 2,
+      "target_theorems": [
+        "DualLDTTrajectory.finite_path_preserves_host_recovery",
+        "DualLDTTrajectory.uniform_value_error_regret"
+      ]
+    },
+    {
+      "family": "hybrid_cca",
+      "cohort": "unseen_family",
+      "tc": "4.34.1",
+      "rel_file": "HybridTRMLDT/formal/CCA/RecoveryThreshold.lean",
+      "file_sha256": "c390dabf44b6857614a1e3270d06b1dbae32bfbaace6dbf0d31659865a406c85",
+      "n_target_theorems": 2,
+      "target_theorems": [
+        "CCA.recovery_envelope_bounded",
+        "CCA.recovery_step_bounded"
+      ]
+    },
+    {
+      "family": "hybrid_cca",
+      "cohort": "unseen_family",
+      "tc": "4.34.1",
+      "rel_file": "HybridTRMLDT/formal/CCA/RepairComposition.lean",
+      "file_sha256": "47f10dfb701267059338d663e59e920cd1080d8f60673d414336a3bf07a9bb1e",
+      "n_target_theorems": 4,
+      "target_theorems": [
+        "CCA.authorized_action_sound",
+        "CCA.commuting_retractions",
+        "CCA.commuting_retractions_idempotent",
+        "CCA.refinement_preserves_permissions"
+      ]
+    },
+    {
+      "family": "hybrid_cca",
+      "cohort": "unseen_family",
+      "tc": "4.34.1",
+      "rel_file": "HybridTRMLDT/MCP/pg_bonsai05/lean/PgBonsai05.lean",
+      "file_sha256": "23c9d3f5101b2cd178797ba4ee25286e4048998982d2873c5db9395e92568862",
+      "n_target_theorems": 3,
+      "target_theorems": [
+        "PgBonsai05.authorization_safety",
+        "PgBonsai05.pairwise_consistent_triple_conflict",
+        "PgBonsai05.workflow_noncommuting"
+      ]
+    },
+    {
+      "family": "hybrid_cca",
+      "cohort": "unseen_family",
+      "tc": "4.34.1",
+      "rel_file": "HybridTRMLDT/MCP/pg_bonsai06/lean/PgBonsai06.lean",
+      "file_sha256": "236139b628d66cbb553946d042e2f7b1f6f99a48195c590587e635f335dd0b16",
+      "n_target_theorems": 4,
+      "target_theorems": [
+        "PgBonsai06.authority_preserving_transfer",
+        "PgBonsai06.erased_state_recurrence_constant",
+        "PgBonsai06.identical_sum_distinct_auth",
+        "PgBonsai06.memoryless_cannot_separate_aliased"
+      ]
+    },
+    {
+      "family": "hybrid_cca",
+      "cohort": "unseen_family",
+      "tc": "4.34.1",
+      "rel_file": "HybridTRMLDT/MCP/pg_bonsai07/lean/PgBonsai07.lean",
+      "file_sha256": "decfefb717a1e9177659a3671a19894a94c54ace598a494a60686f6e1a23cd42",
+      "n_target_theorems": 7,
+      "target_theorems": [
+        "PgBonsai07.approx_selfmodel_regret_bound",
+        "PgBonsai07.auth_preserving_quotient",
+        "PgBonsai07.causal_restoration_exact",
+        "PgBonsai07.continuation_equiv_repair_sound",
+        "PgBonsai07.hierarchical_budget_bound",
+        "PgBonsai07.selective_revocation_preserves_independent",
+        "PgBonsai07.selective_revocation_removes_stale"
+      ]
+    },
+    {
+      "family": "spiral_tensor",
+      "cohort": "unseen_family",
+      "tc": "4.34.1",
+      "rel_file": "CryptoFrontier/Basic.lean",
+      "file_sha256": "dec5a76790918bdc5220e7c78ec962322333e6e61199023c844dfe5e48b8bf6d",
+      "n_target_theorems": 8,
+      "target_theorems": [
+        "CryptoFrontier.bxor_assoc",
+        "CryptoFrontier.bxor_comm",
+        "CryptoFrontier.bxor_self",
+        "CryptoFrontier.ch_false",
+        "CryptoFrontier.ch_true",
+        "CryptoFrontier.maj_comm12",
+        "CryptoFrontier.maj_comm23",
+        "CryptoFrontier.maj_idem"
+      ]
+    }
+  ]
+}
