@@ -287,3 +287,52 @@ The inequality follows from the smoothness upper bound; its hypotheses are not a
 The authors report 1.8M parameters, 99.4% single-sample and 99.9% five-sample Sudoku-Extreme accuracy, with an inference-FLOP advantage over their comparator. These are reported algorithmic benchmarks, not an independent reproduction, general language-model scaling result, or proof that learned energy verifies correctness. Compare the [BLC-15 conditional constraint and false-consistency study](https://github.com/MoralityLabAI/BPD/blob/31e5f577ef8c9a106d24741989dbd93d6536c25f/mechinterp/bpd/experiments/blc15/VERDICT.md) and keep exact verification distinct from learned ranking. In a future benign comparison, record separate parameter/visit/gradient/trajectory budgets, realized cost and correctness, and the rate of incorrect stationary states on independent roots.
 
 This source-grounded notation addendum leaves the existing seven-coordinate calculus, parser, canonical hashes and frozen experiments unchanged.
+
+
+## January 2027 addendum — Caterpillar coda/prelude latent tokenizer (LSA-CLT-01)
+
+**Status:** proposed typed architecture and falsifiable evaluation contract (2027-01-01). No implementation, learned-code result, or performance claim. This addendum leaves all existing canonical architecture identities unchanged.
+
+### Nested coda/prelude recurrence
+
+A Caterpillar coda can be an observer of an intermediate recurrent state, or a concrete read/write boundary for a learned latent tokenizer. Distinguish the two in the dispatch word rather than equating reconstruction with semantic or causal fidelity.
+
+Let \(P_0\) initialize the state from the ordinary input; \(R\) be one shared recurrent stack; \(C_\tau\) encode a boundary activation into a bounded, explicitly typed latent-token register; \(P_\tau\) read that register and reintroduce a decoded representation before the next recurrent segment; and \(C_f\) be the ordinary final output coda. Use the descriptive words
+
+\[
+w_{\rm obs}=P_0(R^k C_\tau)^{m-1}R^kC_f,
+\qquad
+w_{\rm fb}=P_0(R^k C_\tau P_\tau)^{m-1}R^kC_f.
+\]
+
+Here \(k\ge1\) is the inner depth clock and \(m\ge2\) is the number of outer macro-segments, not the number of output text tokens. For example, \(k=2,m=3\) gives the expanded feedback schedule \(P_0 R R C_\tau P_\tau R R C_\tau P_\tau R R C_f\). All repeated symbols denote the same physical weights unless an explicit incidence map says otherwise. Independent per-boundary codas or preludes require distinct parameter objects. A final observation can be logged separately without an additional feedback visit.
+
+Let \(h_j\) be the carried residual state at outer boundary \(j\), \(u\) the fixed input/prelude anchor, and \(q_j\) the latent code. A concrete generic interface is
+\[
+\bar h_j=R_\theta^k(h_j;u),\qquad
+q_j=Q_{\mathcal V}(E_\phi(\bar h_j)),\qquad
+h_{j+1}=P_{\tau,\psi}(\bar h_j,q_j;u).
+\]
+The observer-only arm writes \(q_j\) to a logged diagnostic register and has \(h_{j+1}=\bar h_j\); the feedback arm declares the code as a read dependency before the next segment. A residual feedback variant uses \(h_{j+1}=\bar h_j+\lambda D_\psi(q_j)\). A replace-only variant uses \(h_{j+1}=D_\psi(q_j)\) plus any explicitly declared common input; these are not equivalent. The replace-only variant is a true boundary information bottleneck only if no retained residual, cache, skip edge or other state carries the omitted information.
+
+The tokenizer may use a learned codebook of \(V\) discrete symbols with \(\ell\) symbols emitted at each boundary (hard quantization specified at evaluation). A fixed-length binary encoding costs at most \(\ell\lceil\log_2 V\rceil\) bits per boundary; count side information, lengths, and persistent decoder state separately. A continuous BAE bottleneck is not automatically a discrete tokenizer. Do not claim semantic units, compression gains, or text-token reductions from reconstruction alone.
+
+### Seven-coordinate instantiation
+
+| Coordinate | CLT interpretation |
+| --- | --- |
+| \(S\) | Residual \(h\), fixed input \(u\), bounded code \(q\), declared cache and clock registers. |
+| \(\Phi\) | \(P_0,R,C_\tau,P_\tau,C_f\); count shared encoder, codebook, decoder and all independent parameters once. |
+| \(w\) | Nested word above; log realized inner and outer visits independently. |
+| \(\rho\) | Explicit ordinary residual and feedback coefficient, replace/retain mode, normalization. |
+| \(g\) | Explicit inner/outer gradient visibility; for discrete codes distinguish stop-gradient, surrogate gradients and actual inference quantization. |
+| \(\sigma\) | Final task loss; optional intermediate reconstruction and next-boundary decision supervision, all labels independently verified. |
+| \(\pi\) | Explicit carry of codes, residual and cache; reset episode state, no cross-root carry or unlogged side channel. |
+
+The full augmented state includes the quantized register, residual, cache, input and control clock. For a tied fixed-horizon macro-word with stack depths \(p_0,r,c_\tau,p_\tau,c_f\), unique physical layers are \(p_0+r+c_\tau+p_\tau+c_f\) if these modules are disjoint. Executed layer visits are \(p_0+mkr+(m-1)(c_\tau+p_\tau)+c_f\); the observer schedule omits the feedback prelude visits. Count codebook lookup, quantization and decoding separately when they are not ordinary layers. A longer inner or outer clock need not increase stored parameters, but does increase computation and potentially cache use. Record applied parameters, actual FLOPs, memory traffic, code bytes, wall latency and gradient-visible visits; do not infer compute from physical layer count alone.
+
+### Evaluation: from diagnostic coda to causal feedback
+
+Start with a competent frozen looped model and compare (a) no inserted coda, (b) observer-only BAE/BiBAE, (c) fixed-budget latent feedback, (d) dense continuous feedback of matched parameter/compute budget, (e) matched-rate PCA/SAE codecs and (f) shuffled-code/zero-code sham. Keep native input and final verification identical. Separate state reconstruction, live continuation distribution distortion, counterfactual binding, and verified held-out correctness. Compare readout against simple margin or linear controls before attributing semantics to learned codes. In the feedback arm, evaluate live intervention and matched shams; ensure all codes and carry are inspectable. Record sampler/trainer parity across both clocks including hard quantization and actual cache/gradient policy. Use independent task roots, competence gates, development-only calibration with fixed held-out endpoints, and FSI-01 clustered inference. Do not open any previous sealed split.
+
+Promote the observer only for independently replicated improvement in behavioral preservation over its strongest matched codec baseline. Report feedback as a distinct mechanism: an interpretable code, a faithful reconstruction, and a useful controlled intervention are three different outcomes. A continuous comparator winning, null or adverse effect of code interventions, or a shortcut through the residual bypass is a valid negative result. The hypotheses concern compact, observable latent-state transfer, not unverified biological analogy or a claim about undisclosed frontier model internals.
