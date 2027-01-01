@@ -1,0 +1,31 @@
+{
+  "schema": "lean_math_scale_01.reverify_audit.v1",
+  "theorem": "MathCan.RHRankOneEigenline.other_place_included",
+  "root_cause": "Source line 89 is a term proof (`:= h`); original header extractor scanned past line 89 looking for `:= by` and merged line 96 (`three_exceptional_places`) into the standalone check file. Fixed in eval_lean_scale.py.",
+  "reverified_standalone": {
+    "10m_flat": {
+      "tactics": [
+        "intro w w w",
+        "simpa"
+      ],
+      "form": "forall_equivalent",
+      "verified": true,
+      "axioms": [],
+      "adjusted_mathcan_score": "14/112"
+    },
+    "50m_flat": {
+      "tactics": [
+        "intro w\u2080 w\u2081 w\u2082",
+        "exact w\u2082"
+      ],
+      "form": "forall_equivalent",
+      "verified": true,
+      "axioms": [],
+      "adjusted_mathcan_score": "20/112"
+    }
+  },
+  "auto_solved": false,
+  "strong_auto_solved": false,
+  "genuine_mismatches_after_fix": 0,
+  "non_standard_axioms_count": 0
+}
