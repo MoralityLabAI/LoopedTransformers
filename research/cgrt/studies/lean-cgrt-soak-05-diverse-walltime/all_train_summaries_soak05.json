@@ -1,0 +1,594 @@
+{
+  "schema": "lean_cgrt_soak_05.train_summaries.v1",
+  "n_runs": 12,
+  "runs": [
+    {
+      "name": "s05_base_loop_10m_s17",
+      "preset": "soak04-tlm-loop-100k-flop",
+      "arch": "loop",
+      "fast_steps": 2,
+      "data": "soak04-base-v43x",
+      "seed": 17,
+      "steps": 1140,
+      "batch": 32,
+      "lr": 0.001,
+      "returncode": 0,
+      "wall_s": 1561.2,
+      "n_params": 101495,
+      "fwd_mflops_per_ex": 60.75,
+      "est_train_gflops_total": 6648.29,
+      "distinct_enc_tokens": 2268047,
+      "distinct_dec_tokens": 233750,
+      "distinct_total_tokens": 2501797,
+      "enc_tokens_seen": 9062251,
+      "dec_supervised_tokens_seen": 933976,
+      "total_tokens_seen": 9996227,
+      "tok_per_s": 6402.9,
+      "exposure_per_param": 98.49,
+      "corpus_epochs_equiv": 3.996,
+      "best_val": {
+        "step": 1140,
+        "states": 368,
+        "bits_per_byte": 3.1862
+      },
+      "last_metric": {
+        "step": 1140,
+        "loss": 2.2384,
+        "grad_norm": 0.78,
+        "lr": 0.00010000189332446042,
+        "steps_per_s": 0.725,
+        "duty": 1.0,
+        "unix": 1798867030,
+        "val": {
+          "states": 368,
+          "bits_per_byte": 3.1862
+        }
+      },
+      "best_ckpt_sha256": "2018cc408c1226dc6e3c6f6e6ced740254dc680221e9691dddb2243863656951",
+      "telemetry": {
+        "peak_commit_gib": 0.983,
+        "now_commit_gib": 0.862,
+        "cap_gib": 5.0
+      }
+    },
+    {
+      "name": "s05_base_loop_30m_s17",
+      "preset": "soak04-tlm-loop-100k-flop",
+      "arch": "loop",
+      "fast_steps": 2,
+      "data": "soak04-base-v43x",
+      "seed": 17,
+      "steps": 3421,
+      "batch": 32,
+      "lr": 0.001,
+      "returncode": 0,
+      "wall_s": 3964.97,
+      "n_params": 101495,
+      "fwd_mflops_per_ex": 60.75,
+      "est_train_gflops_total": 19950.71,
+      "distinct_enc_tokens": 2268047,
+      "distinct_dec_tokens": 233750,
+      "distinct_total_tokens": 2501797,
+      "enc_tokens_seen": 27194703,
+      "dec_supervised_tokens_seen": 2802747,
+      "total_tokens_seen": 29997450,
+      "tok_per_s": 7565.6,
+      "exposure_per_param": 295.556,
+      "corpus_epochs_equiv": 11.99,
+      "best_val": {
+        "step": 3420,
+        "states": 368,
+        "bits_per_byte": 2.859
+      },
+      "last_metric": {
+        "step": 3421,
+        "loss": 1.8352,
+        "grad_norm": 1.342,
+        "lr": 0.00010000021024007741,
+        "steps_per_s": 1.056,
+        "duty": 1.0,
+        "unix": 1798870997,
+        "val": {
+          "states": 368,
+          "bits_per_byte": 2.8591
+        }
+      },
+      "best_ckpt_sha256": "a20bb1c3ebe29a37793c0ccf72c24e98726f3c59c25009846d5f483ef29ef178",
+      "telemetry": {
+        "peak_commit_gib": 0.983,
+        "now_commit_gib": 0.86,
+        "cap_gib": 5.0
+      }
+    },
+    {
+      "name": "s05_divinit_flat_10m_s17",
+      "preset": "soak04-tlm-flat-100k",
+      "arch": "flat",
+      "fast_steps": 4,
+      "data": "soak05-diverse-init",
+      "seed": 17,
+      "steps": 1134,
+      "batch": 32,
+      "lr": 0.001,
+      "returncode": 0,
+      "wall_s": 1598.33,
+      "n_params": 102065,
+      "fwd_mflops_per_ex": 57.06,
+      "est_train_gflops_total": 6211.99,
+      "distinct_enc_tokens": 6347656,
+      "distinct_dec_tokens": 437529,
+      "distinct_total_tokens": 6785185,
+      "enc_tokens_seen": 9355200,
+      "dec_supervised_tokens_seen": 644832,
+      "total_tokens_seen": 10000032,
+      "tok_per_s": 6256.6,
+      "exposure_per_param": 97.977,
+      "corpus_epochs_equiv": 1.474,
+      "best_val": {
+        "step": 1134,
+        "states": 384,
+        "bits_per_byte": 2.821
+      },
+      "last_metric": {
+        "step": 1134,
+        "loss": 1.9587,
+        "grad_norm": 0.796,
+        "lr": 0.00010000191092848586,
+        "steps_per_s": 0.906,
+        "duty": 1.0,
+        "unix": 1798871148,
+        "val": {
+          "states": 384,
+          "bits_per_byte": 2.821
+        }
+      },
+      "best_ckpt_sha256": "1b2f5cc8173b265a5b945bfeb41b329c0191948df02f1cdd168a4b21e7a28529",
+      "telemetry": {
+        "peak_commit_gib": 1.051,
+        "now_commit_gib": 0.889,
+        "cap_gib": 5.0
+      }
+    },
+    {
+      "name": "s05_divinit_flat_30m_s17",
+      "preset": "soak04-tlm-flat-100k",
+      "arch": "flat",
+      "fast_steps": 4,
+      "data": "soak05-diverse-init",
+      "seed": 17,
+      "steps": 3402,
+      "batch": 32,
+      "lr": 0.001,
+      "returncode": 0,
+      "wall_s": 3568.15,
+      "n_params": 102065,
+      "fwd_mflops_per_ex": 57.06,
+      "est_train_gflops_total": 18635.96,
+      "distinct_enc_tokens": 6347656,
+      "distinct_dec_tokens": 437529,
+      "distinct_total_tokens": 6785185,
+      "enc_tokens_seen": 28065601,
+      "dec_supervised_tokens_seen": 1934496,
+      "total_tokens_seen": 30000097,
+      "tok_per_s": 8407.8,
+      "exposure_per_param": 293.931,
+      "corpus_epochs_equiv": 4.421,
+      "best_val": {
+        "step": 3402,
+        "states": 384,
+        "bits_per_byte": 2.4655
+      },
+      "last_metric": {
+        "step": 3402,
+        "loss": 1.7716,
+        "grad_norm": 1.4,
+        "lr": 0.00010000021258838131,
+        "steps_per_s": 0.804,
+        "duty": 1.0,
+        "unix": 1798874717,
+        "val": {
+          "states": 384,
+          "bits_per_byte": 2.4655
+        }
+      },
+      "best_ckpt_sha256": "e6341ca53c5131ff9758b7ded6960ed4ff3392fc8d3db4980d3cd8b6e3b9b308",
+      "telemetry": {
+        "peak_commit_gib": 1.052,
+        "now_commit_gib": 0.89,
+        "cap_gib": 5.0
+      }
+    },
+    {
+      "name": "s05_divinit_loop_10m_s17",
+      "preset": "soak04-tlm-loop-100k-flop",
+      "arch": "loop",
+      "fast_steps": 2,
+      "data": "soak05-diverse-init",
+      "seed": 17,
+      "steps": 1134,
+      "batch": 32,
+      "lr": 0.001,
+      "returncode": 0,
+      "wall_s": 1527.61,
+      "n_params": 101495,
+      "fwd_mflops_per_ex": 60.75,
+      "est_train_gflops_total": 6613.3,
+      "distinct_enc_tokens": 6347656,
+      "distinct_dec_tokens": 437529,
+      "distinct_total_tokens": 6785185,
+      "enc_tokens_seen": 9355200,
+      "dec_supervised_tokens_seen": 644832,
+      "total_tokens_seen": 10000032,
+      "tok_per_s": 6546.2,
+      "exposure_per_param": 98.527,
+      "corpus_epochs_equiv": 1.474,
+      "best_val": {
+        "step": 1134,
+        "states": 384,
+        "bits_per_byte": 2.8918
+      },
+      "last_metric": {
+        "step": 1134,
+        "loss": 2.0654,
+        "grad_norm": 0.778,
+        "lr": 0.00010000191092848586,
+        "steps_per_s": 0.713,
+        "duty": 1.0,
+        "unix": 1798866979,
+        "val": {
+          "states": 384,
+          "bits_per_byte": 2.8918
+        }
+      },
+      "best_ckpt_sha256": "398c33fb41ac54b6b2cede2ea3cafdc8b53ee49c1182d735b4f4b65ba0eed8fe",
+      "telemetry": {
+        "peak_commit_gib": 0.995,
+        "now_commit_gib": 0.865,
+        "cap_gib": 5.0
+      }
+    },
+    {
+      "name": "s05_divinit_loop_10m_s29",
+      "preset": "soak04-tlm-loop-100k-flop",
+      "arch": "loop",
+      "fast_steps": 2,
+      "data": "soak05-diverse-init",
+      "seed": 29,
+      "steps": 1134,
+      "batch": 32,
+      "lr": 0.001,
+      "returncode": 0,
+      "wall_s": 1527.25,
+      "n_params": 101495,
+      "fwd_mflops_per_ex": 60.75,
+      "est_train_gflops_total": 6613.3,
+      "distinct_enc_tokens": 6347656,
+      "distinct_dec_tokens": 437529,
+      "distinct_total_tokens": 6785185,
+      "enc_tokens_seen": 9355200,
+      "dec_supervised_tokens_seen": 644832,
+      "total_tokens_seen": 10000032,
+      "tok_per_s": 6547.7,
+      "exposure_per_param": 98.527,
+      "corpus_epochs_equiv": 1.474,
+      "best_val": {
+        "step": 1134,
+        "states": 384,
+        "bits_per_byte": 2.8387
+      },
+      "last_metric": {
+        "step": 1134,
+        "loss": 2.2465,
+        "grad_norm": 0.809,
+        "lr": 0.00010000191092848586,
+        "steps_per_s": 0.761,
+        "duty": 1.0,
+        "unix": 1798866981,
+        "val": {
+          "states": 384,
+          "bits_per_byte": 2.8387
+        }
+      },
+      "best_ckpt_sha256": "895b569876741d094703beb06378702762d5ec1c1fffe7741e55667d3cbd804b",
+      "telemetry": {
+        "peak_commit_gib": 0.997,
+        "now_commit_gib": 0.865,
+        "cap_gib": 5.0
+      }
+    },
+    {
+      "name": "s05_divinit_loop_10m_s43",
+      "preset": "soak04-tlm-loop-100k-flop",
+      "arch": "loop",
+      "fast_steps": 2,
+      "data": "soak05-diverse-init",
+      "seed": 43,
+      "steps": 1134,
+      "batch": 32,
+      "lr": 0.001,
+      "returncode": 0,
+      "wall_s": 1367.08,
+      "n_params": 101495,
+      "fwd_mflops_per_ex": 60.75,
+      "est_train_gflops_total": 6613.3,
+      "distinct_enc_tokens": 6347656,
+      "distinct_dec_tokens": 437529,
+      "distinct_total_tokens": 6785185,
+      "enc_tokens_seen": 9355200,
+      "dec_supervised_tokens_seen": 644832,
+      "total_tokens_seen": 10000032,
+      "tok_per_s": 7314.9,
+      "exposure_per_param": 98.527,
+      "corpus_epochs_equiv": 1.474,
+      "best_val": {
+        "step": 1134,
+        "states": 384,
+        "bits_per_byte": 2.8759
+      },
+      "last_metric": {
+        "step": 1134,
+        "loss": 2.0559,
+        "grad_norm": 0.906,
+        "lr": 0.00010000191092848586,
+        "steps_per_s": 0.446,
+        "duty": 1.0,
+        "unix": 1798867513,
+        "val": {
+          "states": 384,
+          "bits_per_byte": 2.8759
+        }
+      },
+      "best_ckpt_sha256": "602eca48d6ee247396f455cbf5bfe3abc6283e2cdec4ecc82c09fab61962a92e",
+      "telemetry": {
+        "peak_commit_gib": 0.997,
+        "now_commit_gib": 0.865,
+        "cap_gib": 5.0
+      }
+    },
+    {
+      "name": "s05_divinit_loop_30m_s17",
+      "preset": "soak04-tlm-loop-100k-flop",
+      "arch": "loop",
+      "fast_steps": 2,
+      "data": "soak05-diverse-init",
+      "seed": 17,
+      "steps": 3402,
+      "batch": 32,
+      "lr": 0.001,
+      "returncode": 0,
+      "wall_s": 3954.18,
+      "n_params": 101495,
+      "fwd_mflops_per_ex": 60.75,
+      "est_train_gflops_total": 19839.9,
+      "distinct_enc_tokens": 6347656,
+      "distinct_dec_tokens": 437529,
+      "distinct_total_tokens": 6785185,
+      "enc_tokens_seen": 28065601,
+      "dec_supervised_tokens_seen": 1934496,
+      "total_tokens_seen": 30000097,
+      "tok_per_s": 7586.9,
+      "exposure_per_param": 295.582,
+      "corpus_epochs_equiv": 4.421,
+      "best_val": {
+        "step": 3402,
+        "states": 384,
+        "bits_per_byte": 2.4931
+      },
+      "last_metric": {
+        "step": 3402,
+        "loss": 1.7612,
+        "grad_norm": 1.293,
+        "lr": 0.00010000021258838131,
+        "steps_per_s": 0.944,
+        "duty": 1.0,
+        "unix": 1798870934,
+        "val": {
+          "states": 384,
+          "bits_per_byte": 2.4931
+        }
+      },
+      "best_ckpt_sha256": "4b81166564bf659b89e72520900bbe3c54c5e4db02259d042ddc6b5eb4dcc057",
+      "telemetry": {
+        "peak_commit_gib": 0.997,
+        "now_commit_gib": 0.887,
+        "cap_gib": 5.0
+      }
+    },
+    {
+      "name": "s05_divinit_loop_30m_s29",
+      "preset": "soak04-tlm-loop-100k-flop",
+      "arch": "loop",
+      "fast_steps": 2,
+      "data": "soak05-diverse-init",
+      "seed": 29,
+      "steps": 3402,
+      "batch": 32,
+      "lr": 0.001,
+      "returncode": 0,
+      "wall_s": 3953.11,
+      "n_params": 101495,
+      "fwd_mflops_per_ex": 60.75,
+      "est_train_gflops_total": 19839.9,
+      "distinct_enc_tokens": 6347656,
+      "distinct_dec_tokens": 437529,
+      "distinct_total_tokens": 6785185,
+      "enc_tokens_seen": 28065601,
+      "dec_supervised_tokens_seen": 1934496,
+      "total_tokens_seen": 30000097,
+      "tok_per_s": 7589.0,
+      "exposure_per_param": 295.582,
+      "corpus_epochs_equiv": 4.421,
+      "best_val": {
+        "step": 3402,
+        "states": 384,
+        "bits_per_byte": 2.4537
+      },
+      "last_metric": {
+        "step": 3402,
+        "loss": 1.5103,
+        "grad_norm": 1.1,
+        "lr": 0.00010000021258838131,
+        "steps_per_s": 0.92,
+        "duty": 1.0,
+        "unix": 1798870936,
+        "val": {
+          "states": 384,
+          "bits_per_byte": 2.4537
+        }
+      },
+      "best_ckpt_sha256": "45eb9d084ce5117dc2dc823ee02771683928da14e34546f2eb56115f687e2708",
+      "telemetry": {
+        "peak_commit_gib": 0.997,
+        "now_commit_gib": 0.865,
+        "cap_gib": 5.0
+      }
+    },
+    {
+      "name": "s05_divinit_loop_30m_s43",
+      "preset": "soak04-tlm-loop-100k-flop",
+      "arch": "loop",
+      "fast_steps": 2,
+      "data": "soak05-diverse-init",
+      "seed": 43,
+      "steps": 3402,
+      "batch": 32,
+      "lr": 0.001,
+      "returncode": 0,
+      "wall_s": 3662.68,
+      "n_params": 101495,
+      "fwd_mflops_per_ex": 60.75,
+      "est_train_gflops_total": 19839.9,
+      "distinct_enc_tokens": 6347656,
+      "distinct_dec_tokens": 437529,
+      "distinct_total_tokens": 6785185,
+      "enc_tokens_seen": 28065601,
+      "dec_supervised_tokens_seen": 1934496,
+      "total_tokens_seen": 30000097,
+      "tok_per_s": 8190.7,
+      "exposure_per_param": 295.582,
+      "corpus_epochs_equiv": 4.421,
+      "best_val": {
+        "step": 3402,
+        "states": 384,
+        "bits_per_byte": 2.4565
+      },
+      "last_metric": {
+        "step": 3402,
+        "loss": 1.6576,
+        "grad_norm": 1.369,
+        "lr": 0.00010000021258838131,
+        "steps_per_s": 1.36,
+        "duty": 1.0,
+        "unix": 1798871181,
+        "val": {
+          "states": 384,
+          "bits_per_byte": 2.4565
+        }
+      },
+      "best_ckpt_sha256": "e431aed47d2a888156d8a7a6ebce7f3b08853347d017e4cc556c7d0252e92e6d",
+      "telemetry": {
+        "peak_commit_gib": 0.998,
+        "now_commit_gib": 0.897,
+        "cap_gib": 5.0
+      }
+    },
+    {
+      "name": "s05_divraw_loop_10m_s17",
+      "preset": "soak04-tlm-loop-100k-flop",
+      "arch": "loop",
+      "fast_steps": 2,
+      "data": "soak05-diverse-raw",
+      "seed": 17,
+      "steps": 1047,
+      "batch": 32,
+      "lr": 0.001,
+      "returncode": 0,
+      "wall_s": 793.57,
+      "n_params": 101495,
+      "fwd_mflops_per_ex": 60.75,
+      "est_train_gflops_total": 6105.93,
+      "distinct_enc_tokens": 10435360,
+      "distinct_dec_tokens": 1335772,
+      "distinct_total_tokens": 11771132,
+      "enc_tokens_seen": 8866338,
+      "dec_supervised_tokens_seen": 1134930,
+      "total_tokens_seen": 10001268,
+      "tok_per_s": 12602.9,
+      "exposure_per_param": 98.54,
+      "corpus_epochs_equiv": 0.85,
+      "best_val": {
+        "step": 1047,
+        "states": 384,
+        "bits_per_byte": 3.5074
+      },
+      "last_metric": {
+        "step": 1047,
+        "loss": 2.3224,
+        "grad_norm": 0.523,
+        "lr": 0.00010000224303340362,
+        "steps_per_s": 1.593,
+        "duty": 1.0,
+        "unix": 1798871792,
+        "val": {
+          "states": 384,
+          "bits_per_byte": 3.5074
+        }
+      },
+      "best_ckpt_sha256": "5e1eb7e98c58af461da71921c45a80ee314474d3d216f251a1491f9d8f066271",
+      "telemetry": {
+        "peak_commit_gib": 1.012,
+        "now_commit_gib": 0.874,
+        "cap_gib": 5.0
+      }
+    },
+    {
+      "name": "s05_divraw_loop_30m_s17",
+      "preset": "soak04-tlm-loop-100k-flop",
+      "arch": "loop",
+      "fast_steps": 2,
+      "data": "soak05-diverse-raw",
+      "seed": 17,
+      "steps": 3141,
+      "batch": 32,
+      "lr": 0.001,
+      "returncode": 0,
+      "wall_s": 4073.48,
+      "n_params": 101495,
+      "fwd_mflops_per_ex": 60.75,
+      "est_train_gflops_total": 18317.8,
+      "distinct_enc_tokens": 10435360,
+      "distinct_dec_tokens": 1335772,
+      "distinct_total_tokens": 11771132,
+      "enc_tokens_seen": 26599014,
+      "dec_supervised_tokens_seen": 3404791,
+      "total_tokens_seen": 30003805,
+      "tok_per_s": 7365.6,
+      "exposure_per_param": 295.619,
+      "corpus_epochs_equiv": 2.549,
+      "best_val": {
+        "step": 3141,
+        "states": 384,
+        "bits_per_byte": 3.1836
+      },
+      "last_metric": {
+        "step": 3141,
+        "loss": 2.1635,
+        "grad_norm": 0.882,
+        "lr": 0.00010000024939318742,
+        "steps_per_s": 0.997,
+        "duty": 1.0,
+        "unix": 1798869550,
+        "val": {
+          "states": 384,
+          "bits_per_byte": 3.1836
+        }
+      },
+      "best_ckpt_sha256": "39d70d1ced735923b9863ae31650b929a9b97c37ff0c4cfd5795791c59468d4b",
+      "telemetry": {
+        "peak_commit_gib": 1.009,
+        "now_commit_gib": 0.873,
+        "cap_gib": 5.0
+      }
+    }
+  ]
+}

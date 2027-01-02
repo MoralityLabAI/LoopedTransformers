@@ -1,0 +1,289 @@
+{
+  "schema": "lean_cgrt_soak_05.dataset_audit.v1",
+  "soak05_diverse_raw": {
+    "schema": "lean_cgrt_soak_05.dataset.v1",
+    "name": "soak05-diverse-raw",
+    "split_counts": {
+      "train": 39433,
+      "val": 1590
+    },
+    "unique_goals": {
+      "train": 38744,
+      "val": 1577
+    },
+    "unique_decls": {
+      "train": 18798,
+      "val": 1000
+    },
+    "unique_tactic_heads": {
+      "train": 190,
+      "val": 54
+    },
+    "enc_distinct_tokens": {
+      "train": 10435360,
+      "val": 386998
+    },
+    "dec_supervised_tokens": {
+      "train": 1335772,
+      "val": 52137
+    },
+    "total_distinct_tokens": {
+      "train": 11771132,
+      "val": 439135
+    },
+    "split_sha256": {
+      "train": "218c2898948d5eb640820e0b4d8942ab005ca421e8442a71dcd8f475fc04f6af",
+      "val": "6d1a5c6f967946205f77b18c85ace00c918c5b34dec509cc492c7a092cdb0eb8"
+    },
+    "by_repo_train": {
+      "beyond_bayes_ace": 82,
+      "compact_main": 2221,
+      "compact_pr345_pfaffian": 611,
+      "compact_pr346_tight02": 396,
+      "hn_pr219_shor_cert": 876,
+      "hn_pr221_chs": 2521,
+      "looped_transformers_af": 95,
+      "tgr_pr10_ramanujan": 441,
+      "tgr_pr11_schur_kreiss": 833,
+      "evalmath_rh_recurrence": 112,
+      "evalmath_bpd_cur": 525,
+      "compact_alg": 21,
+      "mathcan_core": 349,
+      "pqsb_core": 47,
+      "evalmath1990_derived": 303,
+      "unlucky_mathlib_traced": 10000,
+      "leandojo_b4": 10000,
+      "mathlib_tactics": 10000
+    },
+    "top_20_train_heads": [
+      [
+        "rw",
+        7320
+      ],
+      [
+        "simp",
+        5182
+      ],
+      [
+        "exact",
+        4639
+      ],
+      [
+        "have",
+        2491
+      ],
+      [
+        "refine",
+        1672
+      ],
+      [
+        "intro",
+        1639
+      ],
+      [
+        "apply",
+        1532
+      ],
+      [
+        "simp_all",
+        1433
+      ],
+      [
+        "simpa",
+        1107
+      ],
+      [
+        "rcases",
+        976
+      ],
+      [
+        "obtain",
+        891
+      ],
+      [
+        "omega",
+        832
+      ],
+      [
+        "ext",
+        756
+      ],
+      [
+        "cases",
+        694
+      ],
+      [
+        "rintro",
+        684
+      ],
+      [
+        "dsimp",
+        624
+      ],
+      [
+        "simp_rw",
+        543
+      ],
+      [
+        "grind",
+        541
+      ],
+      [
+        "rfl",
+        510
+      ],
+      [
+        "by_cases",
+        502
+      ]
+    ],
+    "curation": "multi_source_raw_union"
+  },
+  "soak05_diverse_init": {
+    "schema": "lean_cgrt_soak_05.dataset.v1",
+    "name": "soak05-diverse-init",
+    "split_counts": {
+      "train": 24622,
+      "val": 1289
+    },
+    "unique_goals": {
+      "train": 24177,
+      "val": 1272
+    },
+    "unique_decls": {
+      "train": 11348,
+      "val": 740
+    },
+    "unique_tactic_heads": {
+      "train": 177,
+      "val": 47
+    },
+    "enc_distinct_tokens": {
+      "train": 6347656,
+      "val": 333279
+    },
+    "dec_supervised_tokens": {
+      "train": 437529,
+      "val": 20339
+    },
+    "total_distinct_tokens": {
+      "train": 6785185,
+      "val": 353618
+    },
+    "split_sha256": {
+      "train": "4b35b19710c86c5163dfe55c866f08a6fb5123a1c6cff6b8f4f942d3e7e777b1",
+      "val": "4ae5d4142bb310060bcb19b6b6150de19d098b438fd7309e62190116487bdeeb"
+    },
+    "by_repo_train": {
+      "beyond_bayes_ace": 82,
+      "compact_main": 2221,
+      "compact_pr345_pfaffian": 611,
+      "compact_pr346_tight02": 396,
+      "hn_pr219_shor_cert": 876,
+      "hn_pr221_chs": 2521,
+      "looped_transformers_af": 95,
+      "tgr_pr10_ramanujan": 441,
+      "tgr_pr11_schur_kreiss": 833,
+      "evalmath_rh_recurrence": 112,
+      "evalmath_bpd_cur": 525,
+      "compact_alg": 21,
+      "mathcan_core": 349,
+      "pqsb_core": 47,
+      "evalmath1990_derived": 303,
+      "leandojo_b4": 4135,
+      "unlucky_mathlib_traced": 5621,
+      "mathlib_tactics": 5433
+    },
+    "top_20_train_heads": [
+      [
+        "rw",
+        2378
+      ],
+      [
+        "simp",
+        2041
+      ],
+      [
+        "exact",
+        2035
+      ],
+      [
+        "intro",
+        1549
+      ],
+      [
+        "dsimp",
+        1438
+      ],
+      [
+        "have",
+        1314
+      ],
+      [
+        "omega",
+        1274
+      ],
+      [
+        "rfl",
+        1116
+      ],
+      [
+        "by_cases",
+        936
+      ],
+      [
+        "constructor",
+        886
+      ],
+      [
+        "unfold",
+        773
+      ],
+      [
+        "simp_all",
+        754
+      ],
+      [
+        "ext",
+        690
+      ],
+      [
+        "decide",
+        627
+      ],
+      [
+        "apply",
+        622
+      ],
+      [
+        "rintro",
+        586
+      ],
+      [
+        "cases",
+        568
+      ],
+      [
+        "grind",
+        548
+      ],
+      [
+        "rcases",
+        430
+      ],
+      [
+        "simpa",
+        317
+      ]
+    ],
+    "curation": "init_transferable_head_balanced",
+    "ext_transferable_pool_train": 33717,
+    "ext_selected_train": 16000,
+    "max_per_head": 1200
+  },
+  "stream_counts": {
+    "unlucky": 23825,
+    "leandojo": 19148,
+    "mathlib_local": 35185
+  }
+}
