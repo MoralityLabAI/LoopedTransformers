@@ -1,0 +1,5912 @@
+{
+  "schema": "lean_cgrt_soak_02.results_summary.v1",
+  "modelfree_soak02_graph_hard": {
+    "val/exact_symbolic": {
+      "summary": {
+        "n": 120,
+        "b1": 0.0083,
+        "b2": 0.0917,
+        "b4": 0.6167,
+        "unbounded_certified": 1.0,
+        "table_goals_mean": 24.97,
+        "mean_expansions_solved": 24.97,
+        "mean_shortest_len": 6.01,
+        "wall_s": 0.018,
+        "model_gflops": 0.0,
+        "certificate": {
+          "submitted": 0,
+          "passed": 0,
+          "source_sha256": null,
+          "lean_version": null
+        }
+      },
+      "seconds": null,
+      "lean_calls": 0,
+      "mean_table_goals": null,
+      "mean_shortest": null
+    },
+    "val/bfs": {
+      "summary": {
+        "n": 120,
+        "b1": 0.0083,
+        "b2": 0.1083,
+        "b4": 0.525,
+        "mean_expansions_solved": 14.1
+      },
+      "seconds": 27.66,
+      "lean_calls": 3060,
+      "certified": 63
+    },
+    "val/random_dfs": {
+      "summary": {
+        "n": 120,
+        "b1": 0.2917,
+        "b2": 0.65,
+        "b4": 0.9583,
+        "mean_expansions_solved": 11.14
+      },
+      "seconds": 18.59,
+      "lean_calls": 1637,
+      "certified": 115
+    },
+    "test_mirror_id/exact_symbolic": {
+      "summary": {
+        "n": 120,
+        "b1": 0.0,
+        "b2": 0.0,
+        "b4": 0.2333,
+        "unbounded_certified": 1.0,
+        "table_goals_mean": 48.66,
+        "mean_expansions_solved": 48.66,
+        "mean_shortest_len": 8.47,
+        "wall_s": 0.046,
+        "model_gflops": 0.0,
+        "certificate": {
+          "submitted": 0,
+          "passed": 0,
+          "source_sha256": null,
+          "lean_version": null
+        }
+      },
+      "seconds": null,
+      "lean_calls": 0,
+      "mean_table_goals": null,
+      "mean_shortest": null
+    },
+    "test_mirror_id/bfs": {
+      "summary": {
+        "n": 120,
+        "b1": 0.0,
+        "b2": 0.0,
+        "b4": 0.0,
+        "mean_expansions_solved": 0.0
+      },
+      "seconds": 79.3,
+      "lean_calls": 4766,
+      "certified": 0
+    },
+    "test_mirror_id/random_dfs": {
+      "summary": {
+        "n": 120,
+        "b1": 0.1333,
+        "b2": 0.425,
+        "b4": 0.9417,
+        "mean_expansions_solved": 19.24
+      },
+      "seconds": 28.32,
+      "lean_calls": 2670,
+      "certified": 113
+    },
+    "test_family/exact_symbolic": {
+      "summary": {
+        "n": 120,
+        "b1": 0.0,
+        "b2": 0.0083,
+        "b4": 0.5417,
+        "unbounded_certified": 1.0,
+        "table_goals_mean": 36.25,
+        "mean_expansions_solved": 36.25,
+        "mean_shortest_len": 7.89,
+        "wall_s": 0.027,
+        "model_gflops": 0.0,
+        "certificate": {
+          "submitted": 0,
+          "passed": 0,
+          "source_sha256": null,
+          "lean_version": null
+        }
+      },
+      "seconds": null,
+      "lean_calls": 0,
+      "mean_table_goals": null,
+      "mean_shortest": null
+    },
+    "test_family/bfs": {
+      "summary": {
+        "n": 120,
+        "b1": 0.0,
+        "b2": 0.0083,
+        "b4": 0.3,
+        "mean_expansions_solved": 20.83
+      },
+      "seconds": 28.68,
+      "lean_calls": 4298,
+      "certified": 36
+    },
+    "test_family/random_dfs": {
+      "summary": {
+        "n": 120,
+        "b1": 0.1833,
+        "b2": 0.5667,
+        "b4": 0.975,
+        "mean_expansions_solved": 15.6
+      },
+      "seconds": 15.53,
+      "lean_calls": 2157,
+      "certified": 117
+    },
+    "test_mirror_deep/exact_symbolic": {
+      "summary": {
+        "n": 120,
+        "b1": 0.0,
+        "b2": 0.0,
+        "b4": 0.1167,
+        "unbounded_certified": 1.0,
+        "table_goals_mean": 53.03,
+        "mean_expansions_solved": 53.03,
+        "mean_shortest_len": 8.09,
+        "wall_s": 0.066,
+        "model_gflops": 0.0,
+        "certificate": {
+          "submitted": 0,
+          "passed": 0,
+          "source_sha256": null,
+          "lean_version": null
+        }
+      },
+      "seconds": null,
+      "lean_calls": 0,
+      "mean_table_goals": null,
+      "mean_shortest": null
+    },
+    "test_mirror_deep/bfs": {
+      "summary": {
+        "n": 120,
+        "b1": 0.0,
+        "b2": 0.0,
+        "b4": 0.0,
+        "mean_expansions_solved": 0.0
+      },
+      "seconds": 44.03,
+      "lean_calls": 4586,
+      "certified": 0
+    },
+    "test_mirror_deep/random_dfs": {
+      "summary": {
+        "n": 120,
+        "b1": 0.0667,
+        "b2": 0.25,
+        "b4": 0.8583,
+        "mean_expansions_solved": 21.51
+      },
+      "seconds": 26.96,
+      "lean_calls": 3012,
+      "certified": 103
+    }
+  },
+  "proofnet_100k_training": [
+    {
+      "runner": "lcgrt.train",
+      "preset": "soak-pn-flat-100k",
+      "data": "soak02-graph-hard",
+      "seed": 17,
+      "returncode": 0,
+      "wall_s": 325.31,
+      "n_params": 105762,
+      "flops_per_decision_24": 5.456,
+      "exposure": {
+        "distinct_corpus_tokens": 241103,
+        "training_tokens_seen": 1101241,
+        "exposure_per_param": 10.412,
+        "corpus_epochs_equiv": 4.568
+      },
+      "telemetry": {
+        "commit_cap_gib": 5.0,
+        "now_commit_gib": 0.961,
+        "now_resident_gib": 0.285,
+        "peak_commit_gib": 1.324,
+        "processes": 1
+      },
+      "out": "<WORK_ROOT>/runs/soak02_hard/soak-pn-flat-100k_10x_s17",
+      "first_metric": {
+        "step": 100,
+        "loss": 0.3972,
+        "policy": 0.2502,
+        "atom": 0.2939,
+        "halt": 0.0,
+        "top1_by_tick": [
+          0.9
+        ],
+        "grad_norm": 0.904,
+        "lr": 0.0009639598553535741,
+        "steps_per_s": 1.689,
+        "tokens_per_s": 2380,
+        "samples_per_s": 54.0,
+        "throttle_s": 0.0,
+        "unix": 1798742387
+      },
+      "last_metric": {
+        "step": 500,
+        "loss": 0.0175,
+        "policy": 0.0,
+        "atom": 0.035,
+        "halt": 0.0,
+        "top1_by_tick": [
+          1.0
+        ],
+        "grad_norm": 2.345,
+        "lr": 0.00010001049457636478,
+        "steps_per_s": 1.942,
+        "tokens_per_s": 2772,
+        "samples_per_s": 62.2,
+        "throttle_s": 0.0,
+        "unix": 1798742645,
+        "val": {
+          "states": 721,
+          "top1_by_tick": [
+            1.0
+          ],
+          "choice_states": 355,
+          "choice_top1_by_tick": [
+            1.0
+          ],
+          "atom_acc": 0.9719
+        },
+        "hw": {
+          "gpu": {
+            "name": "NVIDIA GeForce RTX 5080 Laptop GPU",
+            "temp_c": 71.25,
+            "mem_total_mib": 16303.0,
+            "mem_used_mib": 7426.0,
+            "mem_free_mib": 8578.0,
+            "util_pct": 19.0,
+            "power_w": 81.21,
+            "power_limit_w": 100.06
+          },
+          "host": {
+            "disk_free_gib": 80.95,
+            "ram_total_gib": 47.12,
+            "ram_avail_gib": 8.76,
+            "cpu_pct": 69.8,
+            "cpu_count": 20,
+            "on_ac": true,
+            "battery_pct": 72,
+            "rss_gib": 0.378
+          }
+        }
+      }
+    },
+    {
+      "runner": "lcgrt.train",
+      "preset": "soak-pn-flat-100k",
+      "data": "soak02-graph-hard",
+      "seed": 29,
+      "returncode": 0,
+      "wall_s": 389.97,
+      "n_params": 105762,
+      "flops_per_decision_24": 5.456,
+      "exposure": {
+        "distinct_corpus_tokens": 241103,
+        "training_tokens_seen": 1101241,
+        "exposure_per_param": 10.412,
+        "corpus_epochs_equiv": 4.568
+      },
+      "telemetry": {
+        "commit_cap_gib": 5.0,
+        "now_commit_gib": 0.947,
+        "now_resident_gib": 0.27,
+        "peak_commit_gib": 1.303,
+        "processes": 1
+      },
+      "out": "<WORK_ROOT>/runs/soak02_hard/soak-pn-flat-100k_10x_s29",
+      "first_metric": {
+        "step": 100,
+        "loss": 0.0667,
+        "policy": 0.0076,
+        "atom": 0.1181,
+        "halt": 0.0,
+        "top1_by_tick": [
+          1.0
+        ],
+        "grad_norm": 2.001,
+        "lr": 0.0009639598553535741,
+        "steps_per_s": 1.395,
+        "tokens_per_s": 1979,
+        "samples_per_s": 44.6,
+        "throttle_s": 0.0,
+        "unix": 1798748732
+      },
+      "last_metric": {
+        "step": 500,
+        "loss": 0.0037,
+        "policy": 0.0,
+        "atom": 0.0073,
+        "halt": 0.0,
+        "top1_by_tick": [
+          1.0
+        ],
+        "grad_norm": 0.114,
+        "lr": 0.00010001049457636478,
+        "steps_per_s": 1.148,
+        "tokens_per_s": 1623,
+        "samples_per_s": 36.7,
+        "throttle_s": 0.0,
+        "unix": 1798749040,
+        "val": {
+          "states": 721,
+          "top1_by_tick": [
+            1.0
+          ],
+          "choice_states": 355,
+          "choice_top1_by_tick": [
+            1.0
+          ],
+          "atom_acc": 0.9956
+        },
+        "hw": {
+          "gpu": {
+            "name": "NVIDIA GeForce RTX 5080 Laptop GPU",
+            "temp_c": 69.62,
+            "mem_total_mib": 16303.0,
+            "mem_used_mib": 11002.0,
+            "mem_free_mib": 5002.0,
+            "util_pct": 24.0,
+            "power_w": 78.85,
+            "power_limit_w": 102.02
+          },
+          "host": {
+            "disk_free_gib": 80.28,
+            "ram_total_gib": 47.12,
+            "ram_avail_gib": 4.88,
+            "cpu_pct": 68.2,
+            "cpu_count": 20,
+            "on_ac": true,
+            "battery_pct": 72,
+            "rss_gib": 0.328
+          }
+        }
+      }
+    },
+    {
+      "runner": "lcgrt.train",
+      "preset": "soak-pn-flat-100k",
+      "data": "soak02-graph-hard",
+      "seed": 43,
+      "returncode": 0,
+      "wall_s": 347.73,
+      "n_params": 105762,
+      "flops_per_decision_24": 5.456,
+      "exposure": {
+        "distinct_corpus_tokens": 241103,
+        "training_tokens_seen": 1101241,
+        "exposure_per_param": 10.412,
+        "corpus_epochs_equiv": 4.568
+      },
+      "telemetry": {
+        "commit_cap_gib": 5.0,
+        "now_commit_gib": 0.934,
+        "now_resident_gib": 0.264,
+        "peak_commit_gib": 1.304,
+        "processes": 1
+      },
+      "out": "<WORK_ROOT>/runs/soak02_hard/soak-pn-flat-100k_10x_s43",
+      "first_metric": {
+        "step": 100,
+        "loss": 0.1541,
+        "policy": 0.0159,
+        "atom": 0.2763,
+        "halt": 0.0,
+        "top1_by_tick": [
+          1.0
+        ],
+        "grad_norm": 0.483,
+        "lr": 0.0009639598553535741,
+        "steps_per_s": 1.469,
+        "tokens_per_s": 2056,
+        "samples_per_s": 47.0,
+        "throttle_s": 0.0,
+        "unix": 1798755688
+      },
+      "last_metric": {
+        "step": 500,
+        "loss": 0.0012,
+        "policy": 0.0,
+        "atom": 0.0024,
+        "halt": 0.0,
+        "top1_by_tick": [
+          1.0
+        ],
+        "grad_norm": 0.037,
+        "lr": 0.00010001049457636478,
+        "steps_per_s": 1.415,
+        "tokens_per_s": 2020,
+        "samples_per_s": 45.3,
+        "throttle_s": 0.0,
+        "unix": 1798755958,
+        "val": {
+          "states": 721,
+          "top1_by_tick": [
+            1.0
+          ],
+          "choice_states": 355,
+          "choice_top1_by_tick": [
+            1.0
+          ],
+          "atom_acc": 0.9964
+        },
+        "hw": {
+          "gpu": {
+            "name": "NVIDIA GeForce RTX 5080 Laptop GPU",
+            "temp_c": 62.84,
+            "mem_total_mib": 16303.0,
+            "mem_used_mib": 5858.0,
+            "mem_free_mib": 10146.0,
+            "util_pct": 15.0,
+            "power_w": 75.87,
+            "power_limit_w": 110.0
+          },
+          "host": {
+            "disk_free_gib": 80.15,
+            "ram_total_gib": 47.12,
+            "ram_avail_gib": 6.83,
+            "cpu_pct": 65.9,
+            "cpu_count": 20,
+            "on_ac": true,
+            "battery_pct": 72,
+            "rss_gib": 0.332
+          }
+        }
+      }
+    },
+    {
+      "runner": "lcgrt.train",
+      "preset": "soak-pn-loop-100k",
+      "data": "soak02-graph-hard",
+      "seed": 17,
+      "returncode": 0,
+      "wall_s": 332.21,
+      "n_params": 98922,
+      "flops_per_decision_24": 48.497,
+      "exposure": {
+        "distinct_corpus_tokens": 241103,
+        "training_tokens_seen": 1101241,
+        "exposure_per_param": 11.132,
+        "corpus_epochs_equiv": 4.568
+      },
+      "telemetry": {
+        "commit_cap_gib": 5.0,
+        "now_commit_gib": 0.932,
+        "now_resident_gib": 0.256,
+        "peak_commit_gib": 1.413,
+        "processes": 1
+      },
+      "out": "<WORK_ROOT>/runs/soak02_hard/soak-pn-loop-100k_10x_s17",
+      "first_metric": {
+        "step": 100,
+        "loss": 0.2734,
+        "policy": 0.1926,
+        "atom": 0.1616,
+        "halt": 0.0,
+        "top1_by_tick": [
+          0.9,
+          0.95,
+          1.0,
+          1.0
+        ],
+        "grad_norm": 4.631,
+        "lr": 0.0009639598553535741,
+        "steps_per_s": 1.63,
+        "tokens_per_s": 2297,
+        "samples_per_s": 52.1,
+        "throttle_s": 0.0,
+        "unix": 1798742718
+      },
+      "last_metric": {
+        "step": 500,
+        "loss": 0.0496,
+        "policy": 0.0007,
+        "atom": 0.0978,
+        "halt": 0.0,
+        "top1_by_tick": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "grad_norm": 1.384,
+        "lr": 0.00010001049457636478,
+        "steps_per_s": 1.606,
+        "tokens_per_s": 2293,
+        "samples_per_s": 51.4,
+        "throttle_s": 0.0,
+        "unix": 1798742981,
+        "val": {
+          "states": 721,
+          "top1_by_tick": [
+            0.9626,
+            0.9972,
+            1.0,
+            1.0
+          ],
+          "choice_states": 355,
+          "choice_top1_by_tick": [
+            0.9239,
+            0.9944,
+            1.0,
+            1.0
+          ],
+          "atom_acc": 0.9944
+        },
+        "hw": {
+          "gpu": {
+            "name": "NVIDIA GeForce RTX 5080 Laptop GPU",
+            "temp_c": 68.19,
+            "mem_total_mib": 16303.0,
+            "mem_used_mib": 7426.0,
+            "mem_free_mib": 8578.0,
+            "util_pct": 23.0,
+            "power_w": 80.28,
+            "power_limit_w": 103.34
+          },
+          "host": {
+            "disk_free_gib": 80.85,
+            "ram_total_gib": 47.12,
+            "ram_avail_gib": 6.34,
+            "cpu_pct": 69.8,
+            "cpu_count": 20,
+            "on_ac": true,
+            "battery_pct": 72,
+            "rss_gib": 0.37
+          }
+        }
+      }
+    },
+    {
+      "runner": "lcgrt.train",
+      "preset": "soak-pn-loop-100k",
+      "data": "soak02-graph-hard",
+      "seed": 29,
+      "returncode": 0,
+      "wall_s": 507.61,
+      "n_params": 98922,
+      "flops_per_decision_24": 48.497,
+      "exposure": {
+        "distinct_corpus_tokens": 241103,
+        "training_tokens_seen": 1101241,
+        "exposure_per_param": 11.132,
+        "corpus_epochs_equiv": 4.568
+      },
+      "telemetry": {
+        "commit_cap_gib": 5.0,
+        "now_commit_gib": 0.936,
+        "now_resident_gib": 0.261,
+        "peak_commit_gib": 1.399,
+        "processes": 1
+      },
+      "out": "<WORK_ROOT>/runs/soak02_hard/soak-pn-loop-100k_10x_s29",
+      "first_metric": {
+        "step": 100,
+        "loss": 0.0955,
+        "policy": 0.0121,
+        "atom": 0.1668,
+        "halt": 0.0,
+        "top1_by_tick": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "grad_norm": 2.035,
+        "lr": 0.0009639598553535741,
+        "steps_per_s": 0.991,
+        "tokens_per_s": 1407,
+        "samples_per_s": 31.7,
+        "throttle_s": 0.0,
+        "unix": 1798749899
+      },
+      "last_metric": {
+        "step": 500,
+        "loss": 0.0699,
+        "policy": 0.0277,
+        "atom": 0.0844,
+        "halt": 0.0,
+        "top1_by_tick": [
+          0.95,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "grad_norm": 0.692,
+        "lr": 0.00010001049457636478,
+        "steps_per_s": 1.161,
+        "tokens_per_s": 1642,
+        "samples_per_s": 37.2,
+        "throttle_s": 0.0,
+        "unix": 1798750298,
+        "val": {
+          "states": 721,
+          "top1_by_tick": [
+            0.9626,
+            0.9986,
+            1.0,
+            1.0
+          ],
+          "choice_states": 355,
+          "choice_top1_by_tick": [
+            0.9239,
+            0.9972,
+            1.0,
+            1.0
+          ],
+          "atom_acc": 0.9933
+        },
+        "hw": {
+          "gpu": {
+            "name": "NVIDIA GeForce RTX 5080 Laptop GPU",
+            "temp_c": 58.69,
+            "mem_total_mib": 16303.0,
+            "mem_used_mib": 0.0,
+            "mem_free_mib": 16003.0,
+            "util_pct": 0.0,
+            "power_w": 22.0,
+            "power_limit_w": 102.7
+          },
+          "host": {
+            "disk_free_gib": 80.21,
+            "ram_total_gib": 47.12,
+            "ram_avail_gib": 7.62,
+            "cpu_pct": 69.0,
+            "cpu_count": 20,
+            "on_ac": true,
+            "battery_pct": 72,
+            "rss_gib": 0.327
+          }
+        }
+      }
+    },
+    {
+      "runner": "lcgrt.train",
+      "preset": "soak-pn-loop-100k",
+      "data": "soak02-graph-hard",
+      "seed": 43,
+      "returncode": 0,
+      "wall_s": 411.65,
+      "n_params": 98922,
+      "flops_per_decision_24": 48.497,
+      "exposure": {
+        "distinct_corpus_tokens": 241103,
+        "training_tokens_seen": 1101241,
+        "exposure_per_param": 11.132,
+        "corpus_epochs_equiv": 4.568
+      },
+      "telemetry": {
+        "commit_cap_gib": 5.0,
+        "now_commit_gib": 0.923,
+        "now_resident_gib": 0.254,
+        "peak_commit_gib": 1.403,
+        "processes": 1
+      },
+      "out": "<WORK_ROOT>/runs/soak02_hard/soak-pn-loop-100k_10x_s43",
+      "first_metric": {
+        "step": 100,
+        "loss": 0.0986,
+        "policy": 0.0214,
+        "atom": 0.1545,
+        "halt": 0.0,
+        "top1_by_tick": [
+          0.9091,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "grad_norm": 3.032,
+        "lr": 0.0009639598553535741,
+        "steps_per_s": 1.311,
+        "tokens_per_s": 1835,
+        "samples_per_s": 42.0,
+        "throttle_s": 0.0,
+        "unix": 1798756676
+      },
+      "last_metric": {
+        "step": 500,
+        "loss": 0.0902,
+        "policy": 0.0443,
+        "atom": 0.0918,
+        "halt": 0.0,
+        "top1_by_tick": [
+          0.8421,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "grad_norm": 0.395,
+        "lr": 0.00010001049457636478,
+        "steps_per_s": 1.249,
+        "tokens_per_s": 1782,
+        "samples_per_s": 40.0,
+        "throttle_s": 0.0,
+        "unix": 1798757002,
+        "val": {
+          "states": 721,
+          "top1_by_tick": [
+            0.957,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "choice_states": 355,
+          "choice_top1_by_tick": [
+            0.9127,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "atom_acc": 0.9999
+        },
+        "hw": {
+          "gpu": {
+            "name": "NVIDIA GeForce RTX 5080 Laptop GPU",
+            "temp_c": 63.72,
+            "mem_total_mib": 16303.0,
+            "mem_used_mib": 5870.0,
+            "mem_free_mib": 10134.0,
+            "util_pct": 22.0,
+            "power_w": 75.69,
+            "power_limit_w": 108.24
+          },
+          "host": {
+            "disk_free_gib": 80.12,
+            "ram_total_gib": 47.12,
+            "ram_avail_gib": 7.41,
+            "cpu_pct": 66.6,
+            "cpu_count": 20,
+            "on_ac": true,
+            "battery_pct": 72,
+            "rss_gib": 0.322
+          }
+        }
+      }
+    },
+    {
+      "runner": "lcgrt.train",
+      "preset": "soak-pn-hrm-100k",
+      "data": "soak02-graph-hard",
+      "seed": 17,
+      "returncode": 0,
+      "wall_s": 319.82,
+      "n_params": 98115,
+      "flops_per_decision_24": 20.993,
+      "exposure": {
+        "distinct_corpus_tokens": 241103,
+        "training_tokens_seen": 1101241,
+        "exposure_per_param": 11.224,
+        "corpus_epochs_equiv": 4.568
+      },
+      "telemetry": {
+        "commit_cap_gib": 5.0,
+        "now_commit_gib": 0.948,
+        "now_resident_gib": 0.269,
+        "peak_commit_gib": 1.362,
+        "processes": 1
+      },
+      "out": "<WORK_ROOT>/runs/soak02_hard/soak-pn-hrm-100k_10x_s17",
+      "first_metric": {
+        "step": 100,
+        "loss": 0.3414,
+        "policy": 0.1544,
+        "atom": 0.2675,
+        "halt": 0.2663,
+        "top1_by_tick": [
+          0.9,
+          0.9,
+          0.95,
+          1.0
+        ],
+        "grad_norm": 1.682,
+        "lr": 0.0009639598553535741,
+        "steps_per_s": 1.352,
+        "tokens_per_s": 1905,
+        "samples_per_s": 43.3,
+        "throttle_s": 0.0,
+        "unix": 1798743068
+      },
+      "last_metric": {
+        "step": 500,
+        "loss": 0.0472,
+        "policy": 0.0007,
+        "atom": 0.091,
+        "halt": 0.0049,
+        "top1_by_tick": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "grad_norm": 0.613,
+        "lr": 0.00010001049457636478,
+        "steps_per_s": 1.567,
+        "tokens_per_s": 2237,
+        "samples_per_s": 50.2,
+        "throttle_s": 0.0,
+        "unix": 1798743306,
+        "val": {
+          "states": 721,
+          "top1_by_tick": [
+            0.9612,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "choice_states": 355,
+          "choice_top1_by_tick": [
+            0.9211,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "atom_acc": 0.9957
+        },
+        "hw": {
+          "gpu": {
+            "name": "NVIDIA GeForce RTX 5080 Laptop GPU",
+            "temp_c": 68.41,
+            "mem_total_mib": 16303.0,
+            "mem_used_mib": 7426.0,
+            "mem_free_mib": 8578.0,
+            "util_pct": 20.0,
+            "power_w": 82.2,
+            "power_limit_w": 100.27
+          },
+          "host": {
+            "disk_free_gib": 80.78,
+            "ram_total_gib": 47.12,
+            "ram_avail_gib": 5.04,
+            "cpu_pct": 69.3,
+            "cpu_count": 20,
+            "on_ac": true,
+            "battery_pct": 72,
+            "rss_gib": 0.37
+          }
+        }
+      }
+    },
+    {
+      "runner": "lcgrt.train",
+      "preset": "soak-pn-hrm-100k",
+      "data": "soak02-graph-hard",
+      "seed": 29,
+      "returncode": 0,
+      "wall_s": 744.09,
+      "n_params": 98115,
+      "flops_per_decision_24": 20.993,
+      "exposure": {
+        "distinct_corpus_tokens": 241103,
+        "training_tokens_seen": 1101241,
+        "exposure_per_param": 11.224,
+        "corpus_epochs_equiv": 4.568
+      },
+      "telemetry": {
+        "commit_cap_gib": 5.0,
+        "now_commit_gib": 0.941,
+        "now_resident_gib": 0.262,
+        "peak_commit_gib": 1.367,
+        "processes": 1
+      },
+      "out": "<WORK_ROOT>/runs/soak02_hard/soak-pn-hrm-100k_10x_s29",
+      "first_metric": {
+        "step": 100,
+        "loss": 0.1245,
+        "policy": 0.0348,
+        "atom": 0.1714,
+        "halt": 0.0203,
+        "top1_by_tick": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "grad_norm": 2.225,
+        "lr": 0.0009639598553535741,
+        "steps_per_s": 0.434,
+        "tokens_per_s": 615,
+        "samples_per_s": 13.9,
+        "throttle_s": 0.0,
+        "unix": 1798753059
+      },
+      "last_metric": {
+        "step": 500,
+        "loss": 0.0768,
+        "policy": 0.0286,
+        "atom": 0.0755,
+        "halt": 0.0522,
+        "top1_by_tick": [
+          0.95,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "grad_norm": 0.692,
+        "lr": 0.00010001049457636478,
+        "steps_per_s": 0.957,
+        "tokens_per_s": 1352,
+        "samples_per_s": 30.6,
+        "throttle_s": 0.0,
+        "unix": 1798753560,
+        "val": {
+          "states": 721,
+          "top1_by_tick": [
+            0.9598,
+            0.9986,
+            1.0,
+            1.0
+          ],
+          "choice_states": 355,
+          "choice_top1_by_tick": [
+            0.9183,
+            0.9972,
+            1.0,
+            1.0
+          ],
+          "atom_acc": 0.9985
+        },
+        "hw": {
+          "gpu": {
+            "name": "NVIDIA GeForce RTX 5080 Laptop GPU",
+            "temp_c": 65.25,
+            "mem_total_mib": 16303.0,
+            "mem_used_mib": 5868.0,
+            "mem_free_mib": 10136.0,
+            "util_pct": 15.0,
+            "power_w": 71.88,
+            "power_limit_w": 106.41
+          },
+          "host": {
+            "disk_free_gib": 80.18,
+            "ram_total_gib": 47.12,
+            "ram_avail_gib": 3.54,
+            "cpu_pct": 68.8,
+            "cpu_count": 20,
+            "on_ac": true,
+            "battery_pct": 72,
+            "rss_gib": 0.338
+          }
+        }
+      }
+    },
+    {
+      "runner": "lcgrt.train",
+      "preset": "soak-pn-hrm-100k",
+      "data": "soak02-graph-hard",
+      "seed": 43,
+      "returncode": 0,
+      "wall_s": 497.12,
+      "n_params": 98115,
+      "flops_per_decision_24": 20.993,
+      "exposure": {
+        "distinct_corpus_tokens": 241103,
+        "training_tokens_seen": 1101241,
+        "exposure_per_param": 11.224,
+        "corpus_epochs_equiv": 4.568
+      },
+      "telemetry": {
+        "commit_cap_gib": 5.0,
+        "now_commit_gib": 0.938,
+        "now_resident_gib": 0.266,
+        "peak_commit_gib": 1.375,
+        "processes": 1
+      },
+      "out": "<WORK_ROOT>/runs/soak02_hard/soak-pn-hrm-100k_10x_s43",
+      "first_metric": {
+        "step": 100,
+        "loss": 0.1608,
+        "policy": 0.0267,
+        "atom": 0.2246,
+        "halt": 0.109,
+        "top1_by_tick": [
+          0.9091,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "grad_norm": 0.765,
+        "lr": 0.0009639598553535741,
+        "steps_per_s": 1.171,
+        "tokens_per_s": 1638,
+        "samples_per_s": 37.5,
+        "throttle_s": 0.0,
+        "unix": 1798758580
+      },
+      "last_metric": {
+        "step": 500,
+        "loss": 0.1261,
+        "policy": 0.0511,
+        "atom": 0.0857,
+        "halt": 0.1607,
+        "top1_by_tick": [
+          0.8421,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "grad_norm": 0.574,
+        "lr": 0.00010001049457636478,
+        "steps_per_s": 0.954,
+        "tokens_per_s": 1361,
+        "samples_per_s": 30.5,
+        "throttle_s": 0.0,
+        "unix": 1798758979,
+        "val": {
+          "states": 721,
+          "top1_by_tick": [
+            0.957,
+            0.9986,
+            1.0,
+            1.0
+          ],
+          "choice_states": 355,
+          "choice_top1_by_tick": [
+            0.9127,
+            0.9972,
+            1.0,
+            1.0
+          ],
+          "atom_acc": 0.9998
+        },
+        "hw": {
+          "gpu": {
+            "name": "NVIDIA GeForce RTX 5080 Laptop GPU",
+            "temp_c": 64.16,
+            "mem_total_mib": 16303.0,
+            "mem_used_mib": 5866.0,
+            "mem_free_mib": 10138.0,
+            "util_pct": 19.0,
+            "power_w": 83.38,
+            "power_limit_w": 110.0
+          },
+          "host": {
+            "disk_free_gib": 80.08,
+            "ram_total_gib": 47.12,
+            "ram_avail_gib": 4.75,
+            "cpu_pct": 65.5,
+            "cpu_count": 20,
+            "on_ac": true,
+            "battery_pct": 72,
+            "rss_gib": 0.326
+          }
+        }
+      }
+    },
+    {
+      "runner": "lcgrt.train",
+      "preset": "soak-pn-loop-100k",
+      "data": "soak02-graph-hard",
+      "seed": 17,
+      "returncode": 0,
+      "wall_s": 317.34,
+      "n_params": 98922,
+      "flops_per_decision_24": 48.497,
+      "exposure": {
+        "distinct_corpus_tokens": 241103,
+        "training_tokens_seen": 1101241,
+        "exposure_per_param": 11.132,
+        "corpus_epochs_equiv": 4.568
+      },
+      "telemetry": {
+        "commit_cap_gib": 5.0,
+        "now_commit_gib": 0.933,
+        "now_resident_gib": 0.257,
+        "peak_commit_gib": 1.48,
+        "processes": 1
+      },
+      "out": "<WORK_ROOT>/runs/soak02_hard/soak-pn-loop-100k_10x_rd_s17",
+      "first_metric": {
+        "step": 100,
+        "loss": 0.263,
+        "policy": 0.1453,
+        "atom": 0.2353,
+        "halt": 0.0,
+        "top1_by_tick": [
+          0.9,
+          0.95,
+          0.95,
+          1.0,
+          1.0
+        ],
+        "grad_norm": 3.799,
+        "lr": 0.0009639598553535741,
+        "steps_per_s": 1.558,
+        "tokens_per_s": 2196,
+        "samples_per_s": 49.9,
+        "throttle_s": 0.0,
+        "unix": 1798761041
+      },
+      "last_metric": {
+        "step": 500,
+        "loss": 0.0335,
+        "policy": 0.0001,
+        "atom": 0.0667,
+        "halt": 0.0,
+        "top1_by_tick": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "grad_norm": 0.683,
+        "lr": 0.00010001049457636478,
+        "steps_per_s": 1.671,
+        "tokens_per_s": 2384,
+        "samples_per_s": 53.5,
+        "throttle_s": 0.0,
+        "unix": 1798761282,
+        "val": {
+          "states": 721,
+          "top1_by_tick": [
+            0.9667,
+            0.9972,
+            1.0,
+            1.0
+          ],
+          "choice_states": 355,
+          "choice_top1_by_tick": [
+            0.9324,
+            0.9944,
+            1.0,
+            1.0
+          ],
+          "atom_acc": 0.9886
+        },
+        "hw": {
+          "gpu": {
+            "name": "NVIDIA GeForce RTX 5080 Laptop GPU",
+            "temp_c": 47.53,
+            "mem_total_mib": 16303.0,
+            "mem_used_mib": 0.0,
+            "mem_free_mib": 16003.0,
+            "util_pct": 0.0,
+            "power_w": 24.03,
+            "power_limit_w": 110.0
+          },
+          "host": {
+            "disk_free_gib": 80.05,
+            "ram_total_gib": 47.12,
+            "ram_avail_gib": 5.4,
+            "cpu_pct": 67.1,
+            "cpu_count": 20,
+            "on_ac": true,
+            "battery_pct": 72,
+            "rss_gib": 0.347
+          }
+        }
+      }
+    }
+  ],
+  "proofnet_branch_fits_train_only": {
+    "soak-pn-flat-100k_10x_s17": {
+      "rows": 2421,
+      "positives": 1545,
+      "fit_theorems": 96,
+      "check_theorems": 24,
+      "check_auc_learned": 0.9996,
+      "check_auc_prior_score": 0.9996,
+      "check_auc_mean_logp_only": 0.9996,
+      "contexts": [
+        [
+          null,
+          false
+        ],
+        [
+          null,
+          true
+        ]
+      ]
+    },
+    "soak-pn-flat-100k_10x_s29": {
+      "rows": 2724,
+      "positives": 1759,
+      "fit_theorems": 96,
+      "check_theorems": 24,
+      "check_auc_learned": 1.0,
+      "check_auc_prior_score": 1.0,
+      "check_auc_mean_logp_only": 1.0,
+      "contexts": [
+        [
+          null,
+          false
+        ],
+        [
+          null,
+          true
+        ]
+      ]
+    },
+    "soak-pn-flat-100k_10x_s43": {
+      "rows": 2956,
+      "positives": 1920,
+      "fit_theorems": 96,
+      "check_theorems": 24,
+      "check_auc_learned": 1.0,
+      "check_auc_prior_score": 1.0,
+      "check_auc_mean_logp_only": 1.0,
+      "contexts": [
+        [
+          null,
+          false
+        ],
+        [
+          null,
+          true
+        ]
+      ]
+    },
+    "soak-pn-loop-100k_10x_s17": {
+      "rows": 3098,
+      "positives": 2015,
+      "fit_theorems": 96,
+      "check_theorems": 24,
+      "check_auc_learned": 1.0,
+      "check_auc_prior_score": 1.0,
+      "check_auc_mean_logp_only": 1.0,
+      "contexts": [
+        [
+          8,
+          false
+        ],
+        [
+          16,
+          false
+        ],
+        [
+          8,
+          true
+        ]
+      ]
+    },
+    "soak-pn-loop-100k_10x_s29": {
+      "rows": 2879,
+      "positives": 1874,
+      "fit_theorems": 96,
+      "check_theorems": 24,
+      "check_auc_learned": 0.9999,
+      "check_auc_prior_score": 0.9999,
+      "check_auc_mean_logp_only": 0.9999,
+      "contexts": [
+        [
+          8,
+          false
+        ],
+        [
+          16,
+          false
+        ],
+        [
+          8,
+          true
+        ]
+      ]
+    },
+    "soak-pn-loop-100k_10x_s43": {
+      "rows": 2894,
+      "positives": 1908,
+      "fit_theorems": 96,
+      "check_theorems": 24,
+      "check_auc_learned": 0.9998,
+      "check_auc_prior_score": 0.9998,
+      "check_auc_mean_logp_only": 0.9998,
+      "contexts": [
+        [
+          8,
+          false
+        ],
+        [
+          16,
+          false
+        ],
+        [
+          8,
+          true
+        ]
+      ]
+    },
+    "soak-pn-hrm-100k_10x_s17": {
+      "rows": 2864,
+      "positives": 1860,
+      "fit_theorems": 96,
+      "check_theorems": 24,
+      "check_auc_learned": 0.9999,
+      "check_auc_prior_score": 0.9999,
+      "check_auc_mean_logp_only": 0.9999,
+      "contexts": [
+        [
+          8,
+          false
+        ],
+        [
+          16,
+          false
+        ],
+        [
+          8,
+          true
+        ]
+      ]
+    },
+    "soak-pn-hrm-100k_10x_s29": {
+      "rows": 3006,
+      "positives": 1964,
+      "fit_theorems": 96,
+      "check_theorems": 24,
+      "check_auc_learned": 0.9999,
+      "check_auc_prior_score": 0.9999,
+      "check_auc_mean_logp_only": 0.9999,
+      "contexts": [
+        [
+          8,
+          false
+        ],
+        [
+          16,
+          false
+        ],
+        [
+          8,
+          true
+        ]
+      ]
+    },
+    "soak-pn-hrm-100k_10x_s43": {
+      "rows": 2791,
+      "positives": 1814,
+      "fit_theorems": 96,
+      "check_theorems": 24,
+      "check_auc_learned": 1.0,
+      "check_auc_prior_score": 1.0,
+      "check_auc_mean_logp_only": 1.0,
+      "contexts": [
+        [
+          8,
+          false
+        ],
+        [
+          16,
+          false
+        ],
+        [
+          8,
+          true
+        ]
+      ]
+    },
+    "soak-pn-loop-100k_10x_rd_s17": {
+      "rows": 2693,
+      "positives": 1744,
+      "fit_theorems": 96,
+      "check_theorems": 24,
+      "check_auc_learned": 0.9998,
+      "check_auc_prior_score": 0.9998,
+      "check_auc_mean_logp_only": 0.9998,
+      "contexts": [
+        [
+          8,
+          false
+        ],
+        [
+          16,
+          false
+        ],
+        [
+          8,
+          true
+        ]
+      ]
+    }
+  },
+  "proofnet_100k_stage2_agg": {
+    "flat/test_mirror_id/best": {
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "b1_mean": 0.3778,
+      "b1_sd": 0.241,
+      "b2_mean": 0.6944,
+      "b2_sd": 0.141,
+      "b4_mean": 0.8972,
+      "b4_sd": 0.0336,
+      "mean_expansions_solved": 13.79,
+      "mean_gflops": 80.8,
+      "mean_lean_calls": 2399.7,
+      "mean_seconds": 37.97,
+      "mean_certified": 107.7
+    },
+    "flat/test_mirror_id/dfs": {
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "b1_mean": 0.9972,
+      "b1_sd": 0.0048,
+      "b2_mean": 0.9972,
+      "b2_sd": 0.0048,
+      "b4_mean": 1.0,
+      "b4_sd": 0.0,
+      "mean_expansions_solved": 8.5,
+      "mean_gflops": 38.18,
+      "mean_lean_calls": 1260.3,
+      "mean_seconds": 20.93,
+      "mean_certified": 120.0
+    },
+    "flat/test_mirror_id/cgrt": {
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "b1_mean": 0.3194,
+      "b1_sd": 0.2667,
+      "b2_mean": 0.6389,
+      "b2_sd": 0.1595,
+      "b4_mean": 0.8667,
+      "b4_sd": 0.0417,
+      "mean_expansions_solved": 14.54,
+      "mean_gflops": 178.74,
+      "mean_lean_calls": 2613.3,
+      "mean_seconds": 58.63,
+      "mean_certified": 104.0
+    },
+    "flat/test_mirror_id/cgrt_shuf": {
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "b1_mean": 0.0389,
+      "b1_sd": 0.0096,
+      "b2_mean": 0.1361,
+      "b2_sd": 0.0127,
+      "b4_mean": 0.575,
+      "b4_sd": 0.0289,
+      "mean_expansions_solved": 23.08,
+      "mean_gflops": 206.28,
+      "mean_lean_calls": 3864.3,
+      "mean_seconds": 64.55,
+      "mean_certified": 69.0
+    },
+    "flat/test_family/best": {
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "b1_mean": 0.3,
+      "b1_sd": 0.174,
+      "b2_mean": 0.6028,
+      "b2_sd": 0.1292,
+      "b4_mean": 0.8722,
+      "b4_sd": 0.0241,
+      "mean_expansions_solved": 13.69,
+      "mean_gflops": 70.38,
+      "mean_lean_calls": 2562.7,
+      "mean_seconds": 36.71,
+      "mean_certified": 104.7
+    },
+    "flat/test_family/dfs": {
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "b1_mean": 0.9167,
+      "b1_sd": 0.0961,
+      "b2_mean": 0.9972,
+      "b2_sd": 0.0048,
+      "b4_mean": 1.0,
+      "b4_sd": 0.0,
+      "mean_expansions_solved": 8.31,
+      "mean_gflops": 28.28,
+      "mean_lean_calls": 1237.7,
+      "mean_seconds": 16.58,
+      "mean_certified": 120.0
+    },
+    "flat/test_family/cgrt": {
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "b1_mean": 0.2694,
+      "b1_sd": 0.1655,
+      "b2_mean": 0.525,
+      "b2_sd": 0.1261,
+      "b4_mean": 0.8472,
+      "b4_sd": 0.0174,
+      "mean_expansions_solved": 14.29,
+      "mean_gflops": 149.64,
+      "mean_lean_calls": 2726.7,
+      "mean_seconds": 52.63,
+      "mean_certified": 101.7
+    },
+    "flat/test_family/cgrt_shuf": {
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "b1_mean": 0.0694,
+      "b1_sd": 0.0337,
+      "b2_mean": 0.2472,
+      "b2_sd": 0.0315,
+      "b4_mean": 0.8028,
+      "b4_sd": 0.0292,
+      "mean_expansions_solved": 20.46,
+      "mean_gflops": 157.4,
+      "mean_lean_calls": 3345.3,
+      "mean_seconds": 55.46,
+      "mean_certified": 96.3
+    },
+    "flat/test_mirror_deep/best": {
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "b1_mean": 0.3833,
+      "b1_sd": 0.2484,
+      "b2_mean": 0.7111,
+      "b2_sd": 0.1192,
+      "b4_mean": 0.9306,
+      "b4_sd": 0.0096,
+      "mean_expansions_solved": 13.12,
+      "mean_gflops": 85.3,
+      "mean_lean_calls": 2185.3,
+      "mean_seconds": 36.03,
+      "mean_certified": 111.7
+    },
+    "flat/test_mirror_deep/dfs": {
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "b1_mean": 1.0,
+      "b1_sd": 0.0,
+      "b2_mean": 1.0,
+      "b2_sd": 0.0,
+      "b4_mean": 1.0,
+      "b4_sd": 0.0,
+      "mean_expansions_solved": 8.09,
+      "mean_gflops": 41.89,
+      "mean_lean_calls": 1211.0,
+      "mean_seconds": 20.91,
+      "mean_certified": 120.0
+    },
+    "flat/test_mirror_deep/cgrt": {
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "b1_mean": 0.325,
+      "b1_sd": 0.2567,
+      "b2_mean": 0.6472,
+      "b2_sd": 0.1515,
+      "b4_mean": 0.9167,
+      "b4_sd": 0.0301,
+      "mean_expansions_solved": 14.41,
+      "mean_gflops": 188.86,
+      "mean_lean_calls": 2382.0,
+      "mean_seconds": 56.0,
+      "mean_certified": 110.0
+    },
+    "flat/test_mirror_deep/cgrt_shuf": {
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "b1_mean": 0.0556,
+      "b1_sd": 0.0316,
+      "b2_mean": 0.1944,
+      "b2_sd": 0.0193,
+      "b4_mean": 0.5472,
+      "b4_sd": 0.0268,
+      "mean_expansions_solved": 21.89,
+      "mean_gflops": 248.53,
+      "mean_lean_calls": 3711.3,
+      "mean_seconds": 72.86,
+      "mean_certified": 65.7
+    },
+    "loop/test_mirror_id/best": {
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "b1_mean": 0.3639,
+      "b1_sd": 0.1528,
+      "b2_mean": 0.6722,
+      "b2_sd": 0.077,
+      "b4_mean": 0.8806,
+      "b4_sd": 0.0268,
+      "mean_expansions_solved": 13.81,
+      "mean_gflops": 513.65,
+      "mean_lean_calls": 2481.3,
+      "mean_seconds": 37.66,
+      "mean_certified": 105.7
+    },
+    "loop/test_mirror_id/dfs": {
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "b1_mean": 1.0,
+      "b1_sd": 0.0,
+      "b2_mean": 1.0,
+      "b2_sd": 0.0,
+      "b4_mean": 1.0,
+      "b4_sd": 0.0,
+      "mean_expansions_solved": 8.47,
+      "mean_gflops": 233.54,
+      "mean_lean_calls": 1256.0,
+      "mean_seconds": 19.71,
+      "mean_certified": 120.0
+    },
+    "loop/test_mirror_id/cgrt": {
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "b1_mean": 0.1472,
+      "b1_sd": 0.021,
+      "b2_mean": 0.5667,
+      "b2_sd": 0.0795,
+      "b4_mean": 0.8528,
+      "b4_sd": 0.0411,
+      "mean_expansions_solved": 15.64,
+      "mean_gflops": 2351.48,
+      "mean_lean_calls": 2783.7,
+      "mean_seconds": 100.53,
+      "mean_certified": 102.3
+    },
+    "loop/test_mirror_id/cgrt_shuf": {
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "b1_mean": 0.0278,
+      "b1_sd": 0.0048,
+      "b2_mean": 0.1778,
+      "b2_sd": 0.0255,
+      "b4_mean": 0.6361,
+      "b4_sd": 0.0788,
+      "mean_expansions_solved": 23.42,
+      "mean_gflops": 2506.83,
+      "mean_lean_calls": 3787.3,
+      "mean_seconds": 109.55,
+      "mean_certified": 76.3
+    },
+    "loop/test_family/best": {
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "b1_mean": 0.175,
+      "b1_sd": 0.0333,
+      "b2_mean": 0.5,
+      "b2_sd": 0.0584,
+      "b4_mean": 0.85,
+      "b4_sd": 0.0083,
+      "mean_expansions_solved": 15.17,
+      "mean_gflops": 483.31,
+      "mean_lean_calls": 2805.7,
+      "mean_seconds": 39.66,
+      "mean_certified": 102.0
+    },
+    "loop/test_family/dfs": {
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "b1_mean": 0.9389,
+      "b1_sd": 0.0427,
+      "b2_mean": 1.0,
+      "b2_sd": 0.0,
+      "b4_mean": 1.0,
+      "b4_sd": 0.0,
+      "mean_expansions_solved": 8.22,
+      "mean_gflops": 178.6,
+      "mean_lean_calls": 1226.3,
+      "mean_seconds": 16.63,
+      "mean_certified": 120.0
+    },
+    "loop/test_family/cgrt": {
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "b1_mean": 0.1361,
+      "b1_sd": 0.0411,
+      "b2_mean": 0.4389,
+      "b2_sd": 0.0966,
+      "b4_mean": 0.8472,
+      "b4_sd": 0.0315,
+      "mean_expansions_solved": 16.47,
+      "mean_gflops": 2027.56,
+      "mean_lean_calls": 2942.3,
+      "mean_seconds": 92.98,
+      "mean_certified": 101.7
+    },
+    "loop/test_family/cgrt_shuf": {
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "b1_mean": 0.0361,
+      "b1_sd": 0.0048,
+      "b2_mean": 0.225,
+      "b2_sd": 0.0441,
+      "b4_mean": 0.7972,
+      "b4_sd": 0.0502,
+      "mean_expansions_solved": 20.53,
+      "mean_gflops": 2018.77,
+      "mean_lean_calls": 3345.0,
+      "mean_seconds": 94.56,
+      "mean_certified": 95.7
+    },
+    "loop/test_mirror_deep/best": {
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "b1_mean": 0.3611,
+      "b1_sd": 0.2,
+      "b2_mean": 0.6917,
+      "b2_sd": 0.0804,
+      "b4_mean": 0.9306,
+      "b4_sd": 0.0127,
+      "mean_expansions_solved": 14.24,
+      "mean_gflops": 534.78,
+      "mean_lean_calls": 2293.0,
+      "mean_seconds": 35.13,
+      "mean_certified": 111.7
+    },
+    "loop/test_mirror_deep/dfs": {
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "b1_mean": 1.0,
+      "b1_sd": 0.0,
+      "b2_mean": 1.0,
+      "b2_sd": 0.0,
+      "b4_mean": 1.0,
+      "b4_sd": 0.0,
+      "mean_expansions_solved": 8.09,
+      "mean_gflops": 250.44,
+      "mean_lean_calls": 1211.0,
+      "mean_seconds": 20.18,
+      "mean_certified": 120.0
+    },
+    "loop/test_mirror_deep/cgrt": {
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "b1_mean": 0.1361,
+      "b1_sd": 0.0209,
+      "b2_mean": 0.5639,
+      "b2_sd": 0.0774,
+      "b4_mean": 0.8944,
+      "b4_sd": 0.0127,
+      "mean_expansions_solved": 15.95,
+      "mean_gflops": 2509.24,
+      "mean_lean_calls": 2631.3,
+      "mean_seconds": 100.5,
+      "mean_certified": 107.3
+    },
+    "loop/test_mirror_deep/cgrt_shuf": {
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "b1_mean": 0.0111,
+      "b1_sd": 0.0048,
+      "b2_mean": 0.1722,
+      "b2_sd": 0.0174,
+      "b4_mean": 0.575,
+      "b4_sd": 0.0433,
+      "mean_expansions_solved": 22.51,
+      "mean_gflops": 2972.21,
+      "mean_lean_calls": 3704.3,
+      "mean_seconds": 118.47,
+      "mean_certified": 69.0
+    },
+    "loop_T16/test_mirror_id/best": {
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "b1_mean": 0.1528,
+      "b1_sd": 0.0481,
+      "b2_mean": 0.4472,
+      "b2_sd": 0.0127,
+      "b4_mean": 0.75,
+      "b4_sd": 0.0289,
+      "mean_gflops": 1359.21,
+      "mean_lean_calls": 3157.7,
+      "mean_seconds": 110.67,
+      "mean_certified": 90.0
+    },
+    "loop_T16/test_family/best": {
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "b1_mean": 0.1028,
+      "b1_sd": 0.0336,
+      "b2_mean": 0.3445,
+      "b2_sd": 0.0411,
+      "b4_mean": 0.7195,
+      "b4_sd": 0.0255,
+      "mean_gflops": 1102.27,
+      "mean_lean_calls": 3252.7,
+      "mean_seconds": 88.35,
+      "mean_certified": 86.3
+    },
+    "loop_T16/test_mirror_deep/best": {
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "b1_mean": 0.1306,
+      "b1_sd": 0.0536,
+      "b2_mean": 0.4472,
+      "b2_sd": 0.0509,
+      "b4_mean": 0.8194,
+      "b4_sd": 0.0268,
+      "mean_gflops": 1395.86,
+      "mean_lean_calls": 2903.0,
+      "mean_seconds": 107.84,
+      "mean_certified": 98.3
+    },
+    "loop_T32/test_mirror_id/best": {
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "b1_mean": 0.1278,
+      "b1_sd": 0.0509,
+      "b2_mean": 0.4222,
+      "b2_sd": 0.0411,
+      "b4_mean": 0.7028,
+      "b4_sd": 0.0268,
+      "mean_gflops": 2847.15,
+      "mean_lean_calls": 3289.3,
+      "mean_seconds": 133.63,
+      "mean_certified": 84.3
+    },
+    "loop_T32/test_family/best": {
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "b1_mean": 0.0834,
+      "b1_sd": 0.0382,
+      "b2_mean": 0.3083,
+      "b2_sd": 0.0583,
+      "b4_mean": 0.6972,
+      "b4_sd": 0.0174,
+      "mean_gflops": 2244.59,
+      "mean_lean_calls": 3312.3,
+      "mean_seconds": 105.87,
+      "mean_certified": 83.7
+    },
+    "loop_T32/test_mirror_deep/best": {
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "b1_mean": 0.0472,
+      "b1_sd": 0.0255,
+      "b2_mean": 0.1722,
+      "b2_sd": 0.0801,
+      "b4_mean": 0.4972,
+      "b4_sd": 0.1005,
+      "mean_gflops": 3608.15,
+      "mean_lean_calls": 3813.7,
+      "mean_seconds": 144.59,
+      "mean_certified": 59.7
+    },
+    "hrm/test_mirror_id/best": {
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "b1_mean": 0.5389,
+      "b1_sd": 0.0867,
+      "b2_mean": 0.7917,
+      "b2_sd": 0.0334,
+      "b4_mean": 0.9,
+      "b4_sd": 0.0221,
+      "mean_expansions_solved": 12.28,
+      "mean_gflops": 207.51,
+      "mean_lean_calls": 2221.0,
+      "mean_seconds": 35.65,
+      "mean_certified": 108.0
+    },
+    "hrm/test_mirror_id/dfs": {
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "b1_mean": 1.0,
+      "b1_sd": 0.0,
+      "b2_mean": 1.0,
+      "b2_sd": 0.0,
+      "b4_mean": 1.0,
+      "b4_sd": 0.0,
+      "mean_expansions_solved": 8.47,
+      "mean_gflops": 107.68,
+      "mean_lean_calls": 1256.0,
+      "mean_seconds": 20.92,
+      "mean_certified": 120.0
+    },
+    "hrm/test_mirror_id/cgrt": {
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "b1_mean": 0.1389,
+      "b1_sd": 0.0096,
+      "b2_mean": 0.5306,
+      "b2_sd": 0.0316,
+      "b4_mean": 0.8194,
+      "b4_sd": 0.0127,
+      "mean_expansions_solved": 15.74,
+      "mean_gflops": 1154.49,
+      "mean_lean_calls": 2927.3,
+      "mean_seconds": 113.19,
+      "mean_certified": 98.3
+    },
+    "hrm/test_mirror_id/cgrt_shuf": {
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "b1_mean": 0.0305,
+      "b1_sd": 0.0048,
+      "b2_mean": 0.1583,
+      "b2_sd": 0.03,
+      "b4_mean": 0.6195,
+      "b4_sd": 0.0255,
+      "mean_expansions_solved": 23.55,
+      "mean_gflops": 1173.96,
+      "mean_lean_calls": 3858.7,
+      "mean_seconds": 118.08,
+      "mean_certified": 74.3
+    },
+    "hrm/test_family/best": {
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "b1_mean": 0.2528,
+      "b1_sd": 0.0509,
+      "b2_mean": 0.5917,
+      "b2_sd": 0.0878,
+      "b4_mean": 0.8639,
+      "b4_sd": 0.0048,
+      "mean_expansions_solved": 14.01,
+      "mean_gflops": 203.68,
+      "mean_lean_calls": 2627.7,
+      "mean_seconds": 35.81,
+      "mean_certified": 103.7
+    },
+    "hrm/test_family/dfs": {
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "b1_mean": 0.9528,
+      "b1_sd": 0.0048,
+      "b2_mean": 1.0,
+      "b2_sd": 0.0,
+      "b4_mean": 1.0,
+      "b4_sd": 0.0,
+      "mean_expansions_solved": 8.14,
+      "mean_gflops": 81.63,
+      "mean_lean_calls": 1217.0,
+      "mean_seconds": 15.81,
+      "mean_certified": 120.0
+    },
+    "hrm/test_family/cgrt": {
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "b1_mean": 0.1111,
+      "b1_sd": 0.0173,
+      "b2_mean": 0.3472,
+      "b2_sd": 0.0096,
+      "b4_mean": 0.8222,
+      "b4_sd": 0.0096,
+      "mean_expansions_solved": 16.97,
+      "mean_gflops": 962.87,
+      "mean_lean_calls": 3078.7,
+      "mean_seconds": 111.86,
+      "mean_certified": 98.7
+    },
+    "hrm/test_family/cgrt_shuf": {
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "b1_mean": 0.0472,
+      "b1_sd": 0.0048,
+      "b2_mean": 0.2167,
+      "b2_sd": 0.0,
+      "b4_mean": 0.7611,
+      "b4_sd": 0.0048,
+      "mean_expansions_solved": 20.09,
+      "mean_gflops": 953.05,
+      "mean_lean_calls": 3455.7,
+      "mean_seconds": 106.23,
+      "mean_certified": 91.3
+    },
+    "hrm/test_mirror_deep/best": {
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "b1_mean": 0.6028,
+      "b1_sd": 0.0679,
+      "b2_mean": 0.8139,
+      "b2_sd": 0.0555,
+      "b4_mean": 0.9361,
+      "b4_sd": 0.0096,
+      "mean_expansions_solved": 11.12,
+      "mean_gflops": 205.52,
+      "mean_lean_calls": 1952.3,
+      "mean_seconds": 29.11,
+      "mean_certified": 112.3
+    },
+    "hrm/test_mirror_deep/dfs": {
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "b1_mean": 1.0,
+      "b1_sd": 0.0,
+      "b2_mean": 1.0,
+      "b2_sd": 0.0,
+      "b4_mean": 1.0,
+      "b4_sd": 0.0,
+      "mean_expansions_solved": 8.09,
+      "mean_gflops": 116.2,
+      "mean_lean_calls": 1211.0,
+      "mean_seconds": 17.39,
+      "mean_certified": 120.0
+    },
+    "hrm/test_mirror_deep/cgrt": {
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "b1_mean": 0.1528,
+      "b1_sd": 0.0292,
+      "b2_mean": 0.6,
+      "b2_sd": 0.0804,
+      "b4_mean": 0.9111,
+      "b4_sd": 0.0241,
+      "mean_expansions_solved": 15.93,
+      "mean_gflops": 1139.56,
+      "mean_lean_calls": 2574.3,
+      "mean_seconds": 102.94,
+      "mean_certified": 109.3
+    },
+    "hrm/test_mirror_deep/cgrt_shuf": {
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "b1_mean": 0.0278,
+      "b1_sd": 0.0096,
+      "b2_mean": 0.1805,
+      "b2_sd": 0.0255,
+      "b4_mean": 0.5611,
+      "b4_sd": 0.0209,
+      "mean_expansions_solved": 21.58,
+      "mean_gflops": 1378.79,
+      "mean_lean_calls": 3716.7,
+      "mean_seconds": 123.08,
+      "mean_certified": 67.3
+    },
+    "hrm_T16/test_mirror_id/best": {
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "b1_mean": 0.1028,
+      "b1_sd": 0.0192,
+      "b2_mean": 0.3944,
+      "b2_sd": 0.0268,
+      "b4_mean": 0.6889,
+      "b4_sd": 0.0173,
+      "mean_gflops": 668.53,
+      "mean_lean_calls": 3338.7,
+      "mean_seconds": 69.23,
+      "mean_certified": 82.7
+    },
+    "hrm_T16/test_family/best": {
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "b1_mean": 0.0861,
+      "b1_sd": 0.0096,
+      "b2_mean": 0.275,
+      "b2_sd": 0.0083,
+      "b4_mean": 0.6917,
+      "b4_sd": 0.0084,
+      "mean_gflops": 523.21,
+      "mean_lean_calls": 3352.7,
+      "mean_seconds": 64.76,
+      "mean_certified": 83.0
+    },
+    "hrm_T16/test_mirror_deep/best": {
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "b1_mean": 0.0861,
+      "b1_sd": 0.0048,
+      "b2_mean": 0.375,
+      "b2_sd": 0.025,
+      "b4_mean": 0.7861,
+      "b4_sd": 0.0192,
+      "mean_gflops": 691.37,
+      "mean_lean_calls": 3075.0,
+      "mean_seconds": 71.86,
+      "mean_certified": 94.3
+    },
+    "hrm_T32/test_mirror_id/best": {
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "b1_mean": 0.1111,
+      "b1_sd": 0.0293,
+      "b2_mean": 0.3778,
+      "b2_sd": 0.0174,
+      "b4_mean": 0.675,
+      "b4_sd": 0.0144,
+      "mean_gflops": 1353.15,
+      "mean_lean_calls": 3374.0,
+      "mean_seconds": 229.31,
+      "mean_certified": 81.0
+    },
+    "hrm_T32/test_family/best": {
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "b1_mean": 0.075,
+      "b1_sd": 0.0083,
+      "b2_mean": 0.2639,
+      "b2_sd": 0.0048,
+      "b4_mean": 0.6861,
+      "b4_sd": 0.0096,
+      "mean_gflops": 1056.24,
+      "mean_lean_calls": 3389.0,
+      "mean_seconds": 173.78,
+      "mean_certified": 82.3
+    },
+    "hrm_T32/test_mirror_deep/best": {
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "b1_mean": 0.0611,
+      "b1_sd": 0.0241,
+      "b2_mean": 0.2305,
+      "b2_sd": 0.0631,
+      "b4_mean": 0.675,
+      "b4_sd": 0.0546,
+      "mean_gflops": 1549.86,
+      "mean_lean_calls": 3503.7,
+      "mean_seconds": 187.0,
+      "mean_certified": 81.0
+    }
+  },
+  "proofnet_100k_paired_bootstrap_ci95": {
+    "test_mirror_id/b1/flat_cgrt_vs_best": {
+      "n_theorems": 120,
+      "mean_a": 0.3194,
+      "mean_b": 0.3778,
+      "diff": -0.0583,
+      "ci95": [
+        -0.0861,
+        -0.0333
+      ]
+    },
+    "test_mirror_id/b1/flat_cgrt_vs_shuf": {
+      "n_theorems": 120,
+      "mean_a": 0.3194,
+      "mean_b": 0.0389,
+      "diff": 0.2806,
+      "ci95": [
+        0.2194,
+        0.3417
+      ]
+    },
+    "test_mirror_id/b1/flat_dfs_vs_best": {
+      "n_theorems": 120,
+      "mean_a": 0.9972,
+      "mean_b": 0.3778,
+      "diff": 0.6194,
+      "ci95": [
+        0.5528,
+        0.6833
+      ]
+    },
+    "test_mirror_id/b1/flat_dfs_vs_exact_sym": {
+      "n_theorems": 120,
+      "mean_a": 0.9972,
+      "mean_b": 0.0,
+      "diff": 0.9972,
+      "ci95": [
+        0.9917,
+        1.0
+      ]
+    },
+    "test_mirror_id/b1/loop_cgrt_vs_best": {
+      "n_theorems": 120,
+      "mean_a": 0.1472,
+      "mean_b": 0.3639,
+      "diff": -0.2167,
+      "ci95": [
+        -0.2722,
+        -0.1639
+      ]
+    },
+    "test_mirror_id/b1/loop_cgrt_vs_shuf": {
+      "n_theorems": 120,
+      "mean_a": 0.1472,
+      "mean_b": 0.0278,
+      "diff": 0.1194,
+      "ci95": [
+        0.0611,
+        0.1778
+      ]
+    },
+    "test_mirror_id/b1/loop_dfs_vs_best": {
+      "n_theorems": 120,
+      "mean_a": 1.0,
+      "mean_b": 0.3639,
+      "diff": 0.6361,
+      "ci95": [
+        0.5639,
+        0.7083
+      ]
+    },
+    "test_mirror_id/b1/loop_dfs_vs_exact_sym": {
+      "n_theorems": 120,
+      "mean_a": 1.0,
+      "mean_b": 0.0,
+      "diff": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "test_mirror_id/b1/hrm_cgrt_vs_best": {
+      "n_theorems": 120,
+      "mean_a": 0.1389,
+      "mean_b": 0.5389,
+      "diff": -0.4,
+      "ci95": [
+        -0.4806,
+        -0.325
+      ]
+    },
+    "test_mirror_id/b1/hrm_cgrt_vs_shuf": {
+      "n_theorems": 120,
+      "mean_a": 0.1389,
+      "mean_b": 0.0306,
+      "diff": 0.1083,
+      "ci95": [
+        0.0499,
+        0.1694
+      ]
+    },
+    "test_mirror_id/b1/hrm_dfs_vs_best": {
+      "n_theorems": 120,
+      "mean_a": 1.0,
+      "mean_b": 0.5389,
+      "diff": 0.4611,
+      "ci95": [
+        0.3806,
+        0.5473
+      ]
+    },
+    "test_mirror_id/b1/hrm_dfs_vs_exact_sym": {
+      "n_theorems": 120,
+      "mean_a": 1.0,
+      "mean_b": 0.0,
+      "diff": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "test_mirror_id/b1/loop_vs_flat_best": {
+      "n_theorems": 120,
+      "mean_a": 0.3639,
+      "mean_b": 0.3778,
+      "diff": -0.0139,
+      "ci95": [
+        -0.0556,
+        0.0278
+      ]
+    },
+    "test_mirror_id/b1/loop_vs_flat_dfs": {
+      "n_theorems": 120,
+      "mean_a": 1.0,
+      "mean_b": 0.9972,
+      "diff": 0.0028,
+      "ci95": [
+        0.0,
+        0.0083
+      ]
+    },
+    "test_mirror_id/b1/loop_T16_vs_T8_best": {
+      "n_theorems": 120,
+      "mean_a": 0.1528,
+      "mean_b": 0.3639,
+      "diff": -0.2111,
+      "ci95": [
+        -0.275,
+        -0.1527
+      ]
+    },
+    "test_mirror_id/b1/loop_T32_vs_T8_best": {
+      "n_theorems": 120,
+      "mean_a": 0.1278,
+      "mean_b": 0.3639,
+      "diff": -0.2361,
+      "ci95": [
+        -0.3028,
+        -0.1722
+      ]
+    },
+    "test_mirror_id/b1/hrm_vs_flat_best": {
+      "n_theorems": 120,
+      "mean_a": 0.5389,
+      "mean_b": 0.3778,
+      "diff": 0.1611,
+      "ci95": [
+        0.1111,
+        0.2111
+      ]
+    },
+    "test_mirror_id/b1/hrm_vs_flat_dfs": {
+      "n_theorems": 120,
+      "mean_a": 1.0,
+      "mean_b": 0.9972,
+      "diff": 0.0028,
+      "ci95": [
+        0.0,
+        0.0083
+      ]
+    },
+    "test_mirror_id/b1/hrm_T16_vs_T8_best": {
+      "n_theorems": 120,
+      "mean_a": 0.1028,
+      "mean_b": 0.5389,
+      "diff": -0.4361,
+      "ci95": [
+        -0.5111,
+        -0.3583
+      ]
+    },
+    "test_mirror_id/b1/hrm_T32_vs_T8_best": {
+      "n_theorems": 120,
+      "mean_a": 0.1111,
+      "mean_b": 0.5389,
+      "diff": -0.4278,
+      "ci95": [
+        -0.5028,
+        -0.35
+      ]
+    },
+    "test_mirror_id/b2/flat_cgrt_vs_best": {
+      "n_theorems": 120,
+      "mean_a": 0.6389,
+      "mean_b": 0.6944,
+      "diff": -0.0556,
+      "ci95": [
+        -0.0833,
+        -0.0333
+      ]
+    },
+    "test_mirror_id/b2/flat_cgrt_vs_shuf": {
+      "n_theorems": 120,
+      "mean_a": 0.6389,
+      "mean_b": 0.1361,
+      "diff": 0.5028,
+      "ci95": [
+        0.4138,
+        0.5861
+      ]
+    },
+    "test_mirror_id/b2/flat_dfs_vs_best": {
+      "n_theorems": 120,
+      "mean_a": 0.9972,
+      "mean_b": 0.6944,
+      "diff": 0.3028,
+      "ci95": [
+        0.2333,
+        0.375
+      ]
+    },
+    "test_mirror_id/b2/flat_dfs_vs_exact_sym": {
+      "n_theorems": 120,
+      "mean_a": 0.9972,
+      "mean_b": 0.0,
+      "diff": 0.9972,
+      "ci95": [
+        0.9917,
+        1.0
+      ]
+    },
+    "test_mirror_id/b2/loop_cgrt_vs_best": {
+      "n_theorems": 120,
+      "mean_a": 0.5667,
+      "mean_b": 0.6722,
+      "diff": -0.1056,
+      "ci95": [
+        -0.15,
+        -0.0611
+      ]
+    },
+    "test_mirror_id/b2/loop_cgrt_vs_shuf": {
+      "n_theorems": 120,
+      "mean_a": 0.5667,
+      "mean_b": 0.1778,
+      "diff": 0.3889,
+      "ci95": [
+        0.2972,
+        0.4834
+      ]
+    },
+    "test_mirror_id/b2/loop_dfs_vs_best": {
+      "n_theorems": 120,
+      "mean_a": 1.0,
+      "mean_b": 0.6722,
+      "diff": 0.3278,
+      "ci95": [
+        0.2528,
+        0.4111
+      ]
+    },
+    "test_mirror_id/b2/loop_dfs_vs_exact_sym": {
+      "n_theorems": 120,
+      "mean_a": 1.0,
+      "mean_b": 0.0,
+      "diff": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "test_mirror_id/b2/hrm_cgrt_vs_best": {
+      "n_theorems": 120,
+      "mean_a": 0.5306,
+      "mean_b": 0.7917,
+      "diff": -0.2611,
+      "ci95": [
+        -0.3278,
+        -0.1972
+      ]
+    },
+    "test_mirror_id/b2/hrm_cgrt_vs_shuf": {
+      "n_theorems": 120,
+      "mean_a": 0.5306,
+      "mean_b": 0.1583,
+      "diff": 0.3722,
+      "ci95": [
+        0.2667,
+        0.4695
+      ]
+    },
+    "test_mirror_id/b2/hrm_dfs_vs_best": {
+      "n_theorems": 120,
+      "mean_a": 1.0,
+      "mean_b": 0.7917,
+      "diff": 0.2083,
+      "ci95": [
+        0.1417,
+        0.2778
+      ]
+    },
+    "test_mirror_id/b2/hrm_dfs_vs_exact_sym": {
+      "n_theorems": 120,
+      "mean_a": 1.0,
+      "mean_b": 0.0,
+      "diff": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "test_mirror_id/b2/loop_vs_flat_best": {
+      "n_theorems": 120,
+      "mean_a": 0.6722,
+      "mean_b": 0.6944,
+      "diff": -0.0222,
+      "ci95": [
+        -0.0583,
+        0.0111
+      ]
+    },
+    "test_mirror_id/b2/loop_vs_flat_dfs": {
+      "n_theorems": 120,
+      "mean_a": 1.0,
+      "mean_b": 0.9972,
+      "diff": 0.0028,
+      "ci95": [
+        0.0,
+        0.0083
+      ]
+    },
+    "test_mirror_id/b2/loop_T16_vs_T8_best": {
+      "n_theorems": 120,
+      "mean_a": 0.4472,
+      "mean_b": 0.6722,
+      "diff": -0.225,
+      "ci95": [
+        -0.2972,
+        -0.1528
+      ]
+    },
+    "test_mirror_id/b2/loop_T32_vs_T8_best": {
+      "n_theorems": 120,
+      "mean_a": 0.4222,
+      "mean_b": 0.6722,
+      "diff": -0.25,
+      "ci95": [
+        -0.3251,
+        -0.1722
+      ]
+    },
+    "test_mirror_id/b2/hrm_vs_flat_best": {
+      "n_theorems": 120,
+      "mean_a": 0.7917,
+      "mean_b": 0.6944,
+      "diff": 0.0972,
+      "ci95": [
+        0.0639,
+        0.1361
+      ]
+    },
+    "test_mirror_id/b2/hrm_vs_flat_dfs": {
+      "n_theorems": 120,
+      "mean_a": 1.0,
+      "mean_b": 0.9972,
+      "diff": 0.0028,
+      "ci95": [
+        0.0,
+        0.0083
+      ]
+    },
+    "test_mirror_id/b2/hrm_T16_vs_T8_best": {
+      "n_theorems": 120,
+      "mean_a": 0.3944,
+      "mean_b": 0.7917,
+      "diff": -0.3972,
+      "ci95": [
+        -0.4778,
+        -0.3167
+      ]
+    },
+    "test_mirror_id/b2/hrm_T32_vs_T8_best": {
+      "n_theorems": 120,
+      "mean_a": 0.3778,
+      "mean_b": 0.7917,
+      "diff": -0.4139,
+      "ci95": [
+        -0.4944,
+        -0.3333
+      ]
+    },
+    "test_mirror_id/b4/flat_cgrt_vs_best": {
+      "n_theorems": 120,
+      "mean_a": 0.8667,
+      "mean_b": 0.8972,
+      "diff": -0.0306,
+      "ci95": [
+        -0.05,
+        -0.0111
+      ]
+    },
+    "test_mirror_id/b4/flat_cgrt_vs_shuf": {
+      "n_theorems": 120,
+      "mean_a": 0.8667,
+      "mean_b": 0.575,
+      "diff": 0.2917,
+      "ci95": [
+        0.2111,
+        0.3667
+      ]
+    },
+    "test_mirror_id/b4/flat_dfs_vs_best": {
+      "n_theorems": 120,
+      "mean_a": 1.0,
+      "mean_b": 0.8972,
+      "diff": 0.1028,
+      "ci95": [
+        0.0556,
+        0.1528
+      ]
+    },
+    "test_mirror_id/b4/flat_dfs_vs_exact_sym": {
+      "n_theorems": 120,
+      "mean_a": 1.0,
+      "mean_b": 0.2333,
+      "diff": 0.7667,
+      "ci95": [
+        0.6917,
+        0.8417
+      ]
+    },
+    "test_mirror_id/b4/loop_cgrt_vs_best": {
+      "n_theorems": 120,
+      "mean_a": 0.8528,
+      "mean_b": 0.8806,
+      "diff": -0.0278,
+      "ci95": [
+        -0.0528,
+        -0.0056
+      ]
+    },
+    "test_mirror_id/b4/loop_cgrt_vs_shuf": {
+      "n_theorems": 120,
+      "mean_a": 0.8528,
+      "mean_b": 0.6361,
+      "diff": 0.2167,
+      "ci95": [
+        0.1361,
+        0.3
+      ]
+    },
+    "test_mirror_id/b4/loop_dfs_vs_best": {
+      "n_theorems": 120,
+      "mean_a": 1.0,
+      "mean_b": 0.8806,
+      "diff": 0.1194,
+      "ci95": [
+        0.0639,
+        0.175
+      ]
+    },
+    "test_mirror_id/b4/loop_dfs_vs_exact_sym": {
+      "n_theorems": 120,
+      "mean_a": 1.0,
+      "mean_b": 0.2333,
+      "diff": 0.7667,
+      "ci95": [
+        0.6917,
+        0.8417
+      ]
+    },
+    "test_mirror_id/b4/hrm_cgrt_vs_best": {
+      "n_theorems": 120,
+      "mean_a": 0.8194,
+      "mean_b": 0.9,
+      "diff": -0.0806,
+      "ci95": [
+        -0.1222,
+        -0.0417
+      ]
+    },
+    "test_mirror_id/b4/hrm_cgrt_vs_shuf": {
+      "n_theorems": 120,
+      "mean_a": 0.8194,
+      "mean_b": 0.6194,
+      "diff": 0.2,
+      "ci95": [
+        0.1167,
+        0.2861
+      ]
+    },
+    "test_mirror_id/b4/hrm_dfs_vs_best": {
+      "n_theorems": 120,
+      "mean_a": 1.0,
+      "mean_b": 0.9,
+      "diff": 0.1,
+      "ci95": [
+        0.05,
+        0.1528
+      ]
+    },
+    "test_mirror_id/b4/hrm_dfs_vs_exact_sym": {
+      "n_theorems": 120,
+      "mean_a": 1.0,
+      "mean_b": 0.2333,
+      "diff": 0.7667,
+      "ci95": [
+        0.6917,
+        0.8417
+      ]
+    },
+    "test_mirror_id/b4/loop_vs_flat_best": {
+      "n_theorems": 120,
+      "mean_a": 0.8806,
+      "mean_b": 0.8972,
+      "diff": -0.0167,
+      "ci95": [
+        -0.0306,
+        -0.0028
+      ]
+    },
+    "test_mirror_id/b4/loop_vs_flat_dfs": {
+      "n_theorems": 120,
+      "mean_a": 1.0,
+      "mean_b": 1.0,
+      "diff": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "test_mirror_id/b4/loop_T16_vs_T8_best": {
+      "n_theorems": 120,
+      "mean_a": 0.75,
+      "mean_b": 0.8806,
+      "diff": -0.1306,
+      "ci95": [
+        -0.1889,
+        -0.0778
+      ]
+    },
+    "test_mirror_id/b4/loop_T32_vs_T8_best": {
+      "n_theorems": 120,
+      "mean_a": 0.7028,
+      "mean_b": 0.8806,
+      "diff": -0.1778,
+      "ci95": [
+        -0.2472,
+        -0.1111
+      ]
+    },
+    "test_mirror_id/b4/hrm_vs_flat_best": {
+      "n_theorems": 120,
+      "mean_a": 0.9,
+      "mean_b": 0.8972,
+      "diff": 0.0028,
+      "ci95": [
+        -0.0139,
+        0.0222
+      ]
+    },
+    "test_mirror_id/b4/hrm_vs_flat_dfs": {
+      "n_theorems": 120,
+      "mean_a": 1.0,
+      "mean_b": 1.0,
+      "diff": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "test_mirror_id/b4/hrm_T16_vs_T8_best": {
+      "n_theorems": 120,
+      "mean_a": 0.6889,
+      "mean_b": 0.9,
+      "diff": -0.2111,
+      "ci95": [
+        -0.2833,
+        -0.1444
+      ]
+    },
+    "test_mirror_id/b4/hrm_T32_vs_T8_best": {
+      "n_theorems": 120,
+      "mean_a": 0.675,
+      "mean_b": 0.9,
+      "diff": -0.225,
+      "ci95": [
+        -0.2972,
+        -0.1556
+      ]
+    },
+    "test_family/b1/flat_cgrt_vs_best": {
+      "n_theorems": 120,
+      "mean_a": 0.2694,
+      "mean_b": 0.3,
+      "diff": -0.0306,
+      "ci95": [
+        -0.05,
+        -0.0139
+      ]
+    },
+    "test_family/b1/flat_cgrt_vs_shuf": {
+      "n_theorems": 120,
+      "mean_a": 0.2694,
+      "mean_b": 0.0694,
+      "diff": 0.2,
+      "ci95": [
+        0.1444,
+        0.2611
+      ]
+    },
+    "test_family/b1/flat_dfs_vs_best": {
+      "n_theorems": 120,
+      "mean_a": 0.9167,
+      "mean_b": 0.3,
+      "diff": 0.6167,
+      "ci95": [
+        0.5472,
+        0.6861
+      ]
+    },
+    "test_family/b1/flat_dfs_vs_exact_sym": {
+      "n_theorems": 120,
+      "mean_a": 0.9167,
+      "mean_b": 0.0,
+      "diff": 0.9167,
+      "ci95": [
+        0.8833,
+        0.9472
+      ]
+    },
+    "test_family/b1/loop_cgrt_vs_best": {
+      "n_theorems": 120,
+      "mean_a": 0.1361,
+      "mean_b": 0.175,
+      "diff": -0.0389,
+      "ci95": [
+        -0.0722,
+        -0.011
+      ]
+    },
+    "test_family/b1/loop_cgrt_vs_shuf": {
+      "n_theorems": 120,
+      "mean_a": 0.1361,
+      "mean_b": 0.0361,
+      "diff": 0.1,
+      "ci95": [
+        0.0472,
+        0.1556
+      ]
+    },
+    "test_family/b1/loop_dfs_vs_best": {
+      "n_theorems": 120,
+      "mean_a": 0.9389,
+      "mean_b": 0.175,
+      "diff": 0.7639,
+      "ci95": [
+        0.6944,
+        0.825
+      ]
+    },
+    "test_family/b1/loop_dfs_vs_exact_sym": {
+      "n_theorems": 120,
+      "mean_a": 0.9389,
+      "mean_b": 0.0,
+      "diff": 0.9389,
+      "ci95": [
+        0.9,
+        0.9722
+      ]
+    },
+    "test_family/b1/hrm_cgrt_vs_best": {
+      "n_theorems": 120,
+      "mean_a": 0.1111,
+      "mean_b": 0.2528,
+      "diff": -0.1417,
+      "ci95": [
+        -0.1917,
+        -0.0917
+      ]
+    },
+    "test_family/b1/hrm_cgrt_vs_shuf": {
+      "n_theorems": 120,
+      "mean_a": 0.1111,
+      "mean_b": 0.0472,
+      "diff": 0.0639,
+      "ci95": [
+        0.0083,
+        0.1222
+      ]
+    },
+    "test_family/b1/hrm_dfs_vs_best": {
+      "n_theorems": 120,
+      "mean_a": 0.9528,
+      "mean_b": 0.2528,
+      "diff": 0.7,
+      "ci95": [
+        0.6249,
+        0.775
+      ]
+    },
+    "test_family/b1/hrm_dfs_vs_exact_sym": {
+      "n_theorems": 120,
+      "mean_a": 0.9528,
+      "mean_b": 0.0,
+      "diff": 0.9528,
+      "ci95": [
+        0.9167,
+        0.9833
+      ]
+    },
+    "test_family/b1/loop_vs_flat_best": {
+      "n_theorems": 120,
+      "mean_a": 0.175,
+      "mean_b": 0.3,
+      "diff": -0.125,
+      "ci95": [
+        -0.1611,
+        -0.0917
+      ]
+    },
+    "test_family/b1/loop_vs_flat_dfs": {
+      "n_theorems": 120,
+      "mean_a": 0.9389,
+      "mean_b": 0.9167,
+      "diff": 0.0222,
+      "ci95": [
+        -0.0139,
+        0.0556
+      ]
+    },
+    "test_family/b1/loop_T16_vs_T8_best": {
+      "n_theorems": 120,
+      "mean_a": 0.1028,
+      "mean_b": 0.175,
+      "diff": -0.0722,
+      "ci95": [
+        -0.1194,
+        -0.0222
+      ]
+    },
+    "test_family/b1/loop_T32_vs_T8_best": {
+      "n_theorems": 120,
+      "mean_a": 0.0833,
+      "mean_b": 0.175,
+      "diff": -0.0917,
+      "ci95": [
+        -0.1417,
+        -0.0444
+      ]
+    },
+    "test_family/b1/hrm_vs_flat_best": {
+      "n_theorems": 120,
+      "mean_a": 0.2528,
+      "mean_b": 0.3,
+      "diff": -0.0472,
+      "ci95": [
+        -0.0861,
+        -0.0111
+      ]
+    },
+    "test_family/b1/hrm_vs_flat_dfs": {
+      "n_theorems": 120,
+      "mean_a": 0.9528,
+      "mean_b": 0.9167,
+      "diff": 0.0361,
+      "ci95": [
+        0.0055,
+        0.0694
+      ]
+    },
+    "test_family/b1/hrm_T16_vs_T8_best": {
+      "n_theorems": 120,
+      "mean_a": 0.0861,
+      "mean_b": 0.2528,
+      "diff": -0.1667,
+      "ci95": [
+        -0.2306,
+        -0.1056
+      ]
+    },
+    "test_family/b1/hrm_T32_vs_T8_best": {
+      "n_theorems": 120,
+      "mean_a": 0.075,
+      "mean_b": 0.2528,
+      "diff": -0.1778,
+      "ci95": [
+        -0.2417,
+        -0.1167
+      ]
+    },
+    "test_family/b2/flat_cgrt_vs_best": {
+      "n_theorems": 120,
+      "mean_a": 0.525,
+      "mean_b": 0.6028,
+      "diff": -0.0778,
+      "ci95": [
+        -0.1083,
+        -0.05
+      ]
+    },
+    "test_family/b2/flat_cgrt_vs_shuf": {
+      "n_theorems": 120,
+      "mean_a": 0.525,
+      "mean_b": 0.2472,
+      "diff": 0.2778,
+      "ci95": [
+        0.1917,
+        0.3639
+      ]
+    },
+    "test_family/b2/flat_dfs_vs_best": {
+      "n_theorems": 120,
+      "mean_a": 0.9972,
+      "mean_b": 0.6028,
+      "diff": 0.3944,
+      "ci95": [
+        0.3167,
+        0.4694
+      ]
+    },
+    "test_family/b2/flat_dfs_vs_exact_sym": {
+      "n_theorems": 120,
+      "mean_a": 0.9972,
+      "mean_b": 0.0083,
+      "diff": 0.9889,
+      "ci95": [
+        0.9694,
+        1.0
+      ]
+    },
+    "test_family/b2/loop_cgrt_vs_best": {
+      "n_theorems": 120,
+      "mean_a": 0.4389,
+      "mean_b": 0.5,
+      "diff": -0.0611,
+      "ci95": [
+        -0.1028,
+        -0.0222
+      ]
+    },
+    "test_family/b2/loop_cgrt_vs_shuf": {
+      "n_theorems": 120,
+      "mean_a": 0.4389,
+      "mean_b": 0.225,
+      "diff": 0.2139,
+      "ci95": [
+        0.1278,
+        0.3028
+      ]
+    },
+    "test_family/b2/loop_dfs_vs_best": {
+      "n_theorems": 120,
+      "mean_a": 1.0,
+      "mean_b": 0.5,
+      "diff": 0.5,
+      "ci95": [
+        0.4167,
+        0.5833
+      ]
+    },
+    "test_family/b2/loop_dfs_vs_exact_sym": {
+      "n_theorems": 120,
+      "mean_a": 1.0,
+      "mean_b": 0.0083,
+      "diff": 0.9917,
+      "ci95": [
+        0.975,
+        1.0
+      ]
+    },
+    "test_family/b2/hrm_cgrt_vs_best": {
+      "n_theorems": 120,
+      "mean_a": 0.3472,
+      "mean_b": 0.5917,
+      "diff": -0.2444,
+      "ci95": [
+        -0.3056,
+        -0.1806
+      ]
+    },
+    "test_family/b2/hrm_cgrt_vs_shuf": {
+      "n_theorems": 120,
+      "mean_a": 0.3472,
+      "mean_b": 0.2167,
+      "diff": 0.1306,
+      "ci95": [
+        0.036,
+        0.2251
+      ]
+    },
+    "test_family/b2/hrm_dfs_vs_best": {
+      "n_theorems": 120,
+      "mean_a": 1.0,
+      "mean_b": 0.5917,
+      "diff": 0.4083,
+      "ci95": [
+        0.3306,
+        0.4861
+      ]
+    },
+    "test_family/b2/hrm_dfs_vs_exact_sym": {
+      "n_theorems": 120,
+      "mean_a": 1.0,
+      "mean_b": 0.0083,
+      "diff": 0.9917,
+      "ci95": [
+        0.975,
+        1.0
+      ]
+    },
+    "test_family/b2/loop_vs_flat_best": {
+      "n_theorems": 120,
+      "mean_a": 0.5,
+      "mean_b": 0.6028,
+      "diff": -0.1028,
+      "ci95": [
+        -0.1472,
+        -0.0611
+      ]
+    },
+    "test_family/b2/loop_vs_flat_dfs": {
+      "n_theorems": 120,
+      "mean_a": 1.0,
+      "mean_b": 0.9972,
+      "diff": 0.0028,
+      "ci95": [
+        0.0,
+        0.0083
+      ]
+    },
+    "test_family/b2/loop_T16_vs_T8_best": {
+      "n_theorems": 120,
+      "mean_a": 0.3444,
+      "mean_b": 0.5,
+      "diff": -0.1556,
+      "ci95": [
+        -0.2222,
+        -0.0889
+      ]
+    },
+    "test_family/b2/loop_T32_vs_T8_best": {
+      "n_theorems": 120,
+      "mean_a": 0.3083,
+      "mean_b": 0.5,
+      "diff": -0.1917,
+      "ci95": [
+        -0.2639,
+        -0.125
+      ]
+    },
+    "test_family/b2/hrm_vs_flat_best": {
+      "n_theorems": 120,
+      "mean_a": 0.5917,
+      "mean_b": 0.6028,
+      "diff": -0.0111,
+      "ci95": [
+        -0.0584,
+        0.0389
+      ]
+    },
+    "test_family/b2/hrm_vs_flat_dfs": {
+      "n_theorems": 120,
+      "mean_a": 1.0,
+      "mean_b": 0.9972,
+      "diff": 0.0028,
+      "ci95": [
+        0.0,
+        0.0083
+      ]
+    },
+    "test_family/b2/hrm_T16_vs_T8_best": {
+      "n_theorems": 120,
+      "mean_a": 0.275,
+      "mean_b": 0.5917,
+      "diff": -0.3167,
+      "ci95": [
+        -0.3945,
+        -0.2388
+      ]
+    },
+    "test_family/b2/hrm_T32_vs_T8_best": {
+      "n_theorems": 120,
+      "mean_a": 0.2639,
+      "mean_b": 0.5917,
+      "diff": -0.3278,
+      "ci95": [
+        -0.4083,
+        -0.25
+      ]
+    },
+    "test_family/b4/flat_cgrt_vs_best": {
+      "n_theorems": 120,
+      "mean_a": 0.8472,
+      "mean_b": 0.8722,
+      "diff": -0.025,
+      "ci95": [
+        -0.05,
+        -0.0028
+      ]
+    },
+    "test_family/b4/flat_cgrt_vs_shuf": {
+      "n_theorems": 120,
+      "mean_a": 0.8472,
+      "mean_b": 0.8028,
+      "diff": 0.0444,
+      "ci95": [
+        -0.0139,
+        0.1083
+      ]
+    },
+    "test_family/b4/flat_dfs_vs_best": {
+      "n_theorems": 120,
+      "mean_a": 1.0,
+      "mean_b": 0.8722,
+      "diff": 0.1278,
+      "ci95": [
+        0.0722,
+        0.1889
+      ]
+    },
+    "test_family/b4/flat_dfs_vs_exact_sym": {
+      "n_theorems": 120,
+      "mean_a": 1.0,
+      "mean_b": 0.5417,
+      "diff": 0.4583,
+      "ci95": [
+        0.375,
+        0.5417
+      ]
+    },
+    "test_family/b4/loop_cgrt_vs_best": {
+      "n_theorems": 120,
+      "mean_a": 0.8472,
+      "mean_b": 0.85,
+      "diff": -0.0028,
+      "ci95": [
+        -0.0194,
+        0.0139
+      ]
+    },
+    "test_family/b4/loop_cgrt_vs_shuf": {
+      "n_theorems": 120,
+      "mean_a": 0.8472,
+      "mean_b": 0.7972,
+      "diff": 0.05,
+      "ci95": [
+        -0.0056,
+        0.1083
+      ]
+    },
+    "test_family/b4/loop_dfs_vs_best": {
+      "n_theorems": 120,
+      "mean_a": 1.0,
+      "mean_b": 0.85,
+      "diff": 0.15,
+      "ci95": [
+        0.0917,
+        0.2139
+      ]
+    },
+    "test_family/b4/loop_dfs_vs_exact_sym": {
+      "n_theorems": 120,
+      "mean_a": 1.0,
+      "mean_b": 0.5417,
+      "diff": 0.4583,
+      "ci95": [
+        0.375,
+        0.5417
+      ]
+    },
+    "test_family/b4/hrm_cgrt_vs_best": {
+      "n_theorems": 120,
+      "mean_a": 0.8222,
+      "mean_b": 0.8639,
+      "diff": -0.0417,
+      "ci95": [
+        -0.075,
+        -0.0111
+      ]
+    },
+    "test_family/b4/hrm_cgrt_vs_shuf": {
+      "n_theorems": 120,
+      "mean_a": 0.8222,
+      "mean_b": 0.7611,
+      "diff": 0.0611,
+      "ci95": [
+        0.0028,
+        0.1223
+      ]
+    },
+    "test_family/b4/hrm_dfs_vs_best": {
+      "n_theorems": 120,
+      "mean_a": 1.0,
+      "mean_b": 0.8639,
+      "diff": 0.1361,
+      "ci95": [
+        0.0806,
+        0.1973
+      ]
+    },
+    "test_family/b4/hrm_dfs_vs_exact_sym": {
+      "n_theorems": 120,
+      "mean_a": 1.0,
+      "mean_b": 0.5417,
+      "diff": 0.4583,
+      "ci95": [
+        0.375,
+        0.5417
+      ]
+    },
+    "test_family/b4/loop_vs_flat_best": {
+      "n_theorems": 120,
+      "mean_a": 0.85,
+      "mean_b": 0.8722,
+      "diff": -0.0222,
+      "ci95": [
+        -0.0417,
+        -0.0056
+      ]
+    },
+    "test_family/b4/loop_vs_flat_dfs": {
+      "n_theorems": 120,
+      "mean_a": 1.0,
+      "mean_b": 1.0,
+      "diff": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "test_family/b4/loop_T16_vs_T8_best": {
+      "n_theorems": 120,
+      "mean_a": 0.7194,
+      "mean_b": 0.85,
+      "diff": -0.1306,
+      "ci95": [
+        -0.1889,
+        -0.0778
+      ]
+    },
+    "test_family/b4/loop_T32_vs_T8_best": {
+      "n_theorems": 120,
+      "mean_a": 0.6972,
+      "mean_b": 0.85,
+      "diff": -0.1528,
+      "ci95": [
+        -0.2194,
+        -0.0917
+      ]
+    },
+    "test_family/b4/hrm_vs_flat_best": {
+      "n_theorems": 120,
+      "mean_a": 0.8639,
+      "mean_b": 0.8722,
+      "diff": -0.0083,
+      "ci95": [
+        -0.0333,
+        0.014
+      ]
+    },
+    "test_family/b4/hrm_vs_flat_dfs": {
+      "n_theorems": 120,
+      "mean_a": 1.0,
+      "mean_b": 1.0,
+      "diff": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "test_family/b4/hrm_T16_vs_T8_best": {
+      "n_theorems": 120,
+      "mean_a": 0.6917,
+      "mean_b": 0.8639,
+      "diff": -0.1722,
+      "ci95": [
+        -0.2444,
+        -0.1055
+      ]
+    },
+    "test_family/b4/hrm_T32_vs_T8_best": {
+      "n_theorems": 120,
+      "mean_a": 0.6861,
+      "mean_b": 0.8639,
+      "diff": -0.1778,
+      "ci95": [
+        -0.25,
+        -0.1083
+      ]
+    },
+    "test_mirror_deep/b1/flat_cgrt_vs_best": {
+      "n_theorems": 120,
+      "mean_a": 0.325,
+      "mean_b": 0.3833,
+      "diff": -0.0583,
+      "ci95": [
+        -0.0833,
+        -0.0361
+      ]
+    },
+    "test_mirror_deep/b1/flat_cgrt_vs_shuf": {
+      "n_theorems": 120,
+      "mean_a": 0.325,
+      "mean_b": 0.0556,
+      "diff": 0.2694,
+      "ci95": [
+        0.2083,
+        0.3361
+      ]
+    },
+    "test_mirror_deep/b1/flat_dfs_vs_best": {
+      "n_theorems": 120,
+      "mean_a": 1.0,
+      "mean_b": 0.3833,
+      "diff": 0.6167,
+      "ci95": [
+        0.5528,
+        0.6806
+      ]
+    },
+    "test_mirror_deep/b1/flat_dfs_vs_exact_sym": {
+      "n_theorems": 120,
+      "mean_a": 1.0,
+      "mean_b": 0.0,
+      "diff": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "test_mirror_deep/b1/loop_cgrt_vs_best": {
+      "n_theorems": 120,
+      "mean_a": 0.1361,
+      "mean_b": 0.3611,
+      "diff": -0.225,
+      "ci95": [
+        -0.2778,
+        -0.175
+      ]
+    },
+    "test_mirror_deep/b1/loop_cgrt_vs_shuf": {
+      "n_theorems": 120,
+      "mean_a": 0.1361,
+      "mean_b": 0.0111,
+      "diff": 0.125,
+      "ci95": [
+        0.0694,
+        0.1889
+      ]
+    },
+    "test_mirror_deep/b1/loop_dfs_vs_best": {
+      "n_theorems": 120,
+      "mean_a": 1.0,
+      "mean_b": 0.3611,
+      "diff": 0.6389,
+      "ci95": [
+        0.5722,
+        0.7028
+      ]
+    },
+    "test_mirror_deep/b1/loop_dfs_vs_exact_sym": {
+      "n_theorems": 120,
+      "mean_a": 1.0,
+      "mean_b": 0.0,
+      "diff": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "test_mirror_deep/b1/hrm_cgrt_vs_best": {
+      "n_theorems": 120,
+      "mean_a": 0.1528,
+      "mean_b": 0.6028,
+      "diff": -0.45,
+      "ci95": [
+        -0.5306,
+        -0.3694
+      ]
+    },
+    "test_mirror_deep/b1/hrm_cgrt_vs_shuf": {
+      "n_theorems": 120,
+      "mean_a": 0.1528,
+      "mean_b": 0.0278,
+      "diff": 0.125,
+      "ci95": [
+        0.0583,
+        0.1944
+      ]
+    },
+    "test_mirror_deep/b1/hrm_dfs_vs_best": {
+      "n_theorems": 120,
+      "mean_a": 1.0,
+      "mean_b": 0.6028,
+      "diff": 0.3972,
+      "ci95": [
+        0.3139,
+        0.4806
+      ]
+    },
+    "test_mirror_deep/b1/hrm_dfs_vs_exact_sym": {
+      "n_theorems": 120,
+      "mean_a": 1.0,
+      "mean_b": 0.0,
+      "diff": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "test_mirror_deep/b1/loop_vs_flat_best": {
+      "n_theorems": 120,
+      "mean_a": 0.3611,
+      "mean_b": 0.3833,
+      "diff": -0.0222,
+      "ci95": [
+        -0.0611,
+        0.0194
+      ]
+    },
+    "test_mirror_deep/b1/loop_vs_flat_dfs": {
+      "n_theorems": 120,
+      "mean_a": 1.0,
+      "mean_b": 1.0,
+      "diff": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "test_mirror_deep/b1/loop_T16_vs_T8_best": {
+      "n_theorems": 120,
+      "mean_a": 0.1306,
+      "mean_b": 0.3611,
+      "diff": -0.2306,
+      "ci95": [
+        -0.2861,
+        -0.1778
+      ]
+    },
+    "test_mirror_deep/b1/loop_T32_vs_T8_best": {
+      "n_theorems": 120,
+      "mean_a": 0.0472,
+      "mean_b": 0.3611,
+      "diff": -0.3139,
+      "ci95": [
+        -0.3806,
+        -0.2555
+      ]
+    },
+    "test_mirror_deep/b1/hrm_vs_flat_best": {
+      "n_theorems": 120,
+      "mean_a": 0.6028,
+      "mean_b": 0.3833,
+      "diff": 0.2194,
+      "ci95": [
+        0.1722,
+        0.2695
+      ]
+    },
+    "test_mirror_deep/b1/hrm_vs_flat_dfs": {
+      "n_theorems": 120,
+      "mean_a": 1.0,
+      "mean_b": 1.0,
+      "diff": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "test_mirror_deep/b1/hrm_T16_vs_T8_best": {
+      "n_theorems": 120,
+      "mean_a": 0.0861,
+      "mean_b": 0.6028,
+      "diff": -0.5167,
+      "ci95": [
+        -0.6028,
+        -0.4306
+      ]
+    },
+    "test_mirror_deep/b1/hrm_T32_vs_T8_best": {
+      "n_theorems": 120,
+      "mean_a": 0.0611,
+      "mean_b": 0.6028,
+      "diff": -0.5417,
+      "ci95": [
+        -0.625,
+        -0.4583
+      ]
+    },
+    "test_mirror_deep/b2/flat_cgrt_vs_best": {
+      "n_theorems": 120,
+      "mean_a": 0.6472,
+      "mean_b": 0.7111,
+      "diff": -0.0639,
+      "ci95": [
+        -0.0944,
+        -0.0333
+      ]
+    },
+    "test_mirror_deep/b2/flat_cgrt_vs_shuf": {
+      "n_theorems": 120,
+      "mean_a": 0.6472,
+      "mean_b": 0.1944,
+      "diff": 0.4528,
+      "ci95": [
+        0.3722,
+        0.5389
+      ]
+    },
+    "test_mirror_deep/b2/flat_dfs_vs_best": {
+      "n_theorems": 120,
+      "mean_a": 1.0,
+      "mean_b": 0.7111,
+      "diff": 0.2889,
+      "ci95": [
+        0.2222,
+        0.3583
+      ]
+    },
+    "test_mirror_deep/b2/flat_dfs_vs_exact_sym": {
+      "n_theorems": 120,
+      "mean_a": 1.0,
+      "mean_b": 0.0,
+      "diff": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "test_mirror_deep/b2/loop_cgrt_vs_best": {
+      "n_theorems": 120,
+      "mean_a": 0.5639,
+      "mean_b": 0.6917,
+      "diff": -0.1278,
+      "ci95": [
+        -0.1722,
+        -0.0861
+      ]
+    },
+    "test_mirror_deep/b2/loop_cgrt_vs_shuf": {
+      "n_theorems": 120,
+      "mean_a": 0.5639,
+      "mean_b": 0.1722,
+      "diff": 0.3917,
+      "ci95": [
+        0.3028,
+        0.4833
+      ]
+    },
+    "test_mirror_deep/b2/loop_dfs_vs_best": {
+      "n_theorems": 120,
+      "mean_a": 1.0,
+      "mean_b": 0.6917,
+      "diff": 0.3083,
+      "ci95": [
+        0.2361,
+        0.3806
+      ]
+    },
+    "test_mirror_deep/b2/loop_dfs_vs_exact_sym": {
+      "n_theorems": 120,
+      "mean_a": 1.0,
+      "mean_b": 0.0,
+      "diff": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "test_mirror_deep/b2/hrm_cgrt_vs_best": {
+      "n_theorems": 120,
+      "mean_a": 0.6,
+      "mean_b": 0.8139,
+      "diff": -0.2139,
+      "ci95": [
+        -0.275,
+        -0.1583
+      ]
+    },
+    "test_mirror_deep/b2/hrm_cgrt_vs_shuf": {
+      "n_theorems": 120,
+      "mean_a": 0.6,
+      "mean_b": 0.1806,
+      "diff": 0.4194,
+      "ci95": [
+        0.3278,
+        0.5084
+      ]
+    },
+    "test_mirror_deep/b2/hrm_dfs_vs_best": {
+      "n_theorems": 120,
+      "mean_a": 1.0,
+      "mean_b": 0.8139,
+      "diff": 0.1861,
+      "ci95": [
+        0.125,
+        0.2528
+      ]
+    },
+    "test_mirror_deep/b2/hrm_dfs_vs_exact_sym": {
+      "n_theorems": 120,
+      "mean_a": 1.0,
+      "mean_b": 0.0,
+      "diff": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "test_mirror_deep/b2/loop_vs_flat_best": {
+      "n_theorems": 120,
+      "mean_a": 0.6917,
+      "mean_b": 0.7111,
+      "diff": -0.0194,
+      "ci95": [
+        -0.05,
+        0.0111
+      ]
+    },
+    "test_mirror_deep/b2/loop_vs_flat_dfs": {
+      "n_theorems": 120,
+      "mean_a": 1.0,
+      "mean_b": 1.0,
+      "diff": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "test_mirror_deep/b2/loop_T16_vs_T8_best": {
+      "n_theorems": 120,
+      "mean_a": 0.4472,
+      "mean_b": 0.6917,
+      "diff": -0.2444,
+      "ci95": [
+        -0.3056,
+        -0.1806
+      ]
+    },
+    "test_mirror_deep/b2/loop_T32_vs_T8_best": {
+      "n_theorems": 120,
+      "mean_a": 0.1722,
+      "mean_b": 0.6917,
+      "diff": -0.5194,
+      "ci95": [
+        -0.5972,
+        -0.4444
+      ]
+    },
+    "test_mirror_deep/b2/hrm_vs_flat_best": {
+      "n_theorems": 120,
+      "mean_a": 0.8139,
+      "mean_b": 0.7111,
+      "diff": 0.1028,
+      "ci95": [
+        0.0667,
+        0.1417
+      ]
+    },
+    "test_mirror_deep/b2/hrm_vs_flat_dfs": {
+      "n_theorems": 120,
+      "mean_a": 1.0,
+      "mean_b": 1.0,
+      "diff": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "test_mirror_deep/b2/hrm_T16_vs_T8_best": {
+      "n_theorems": 120,
+      "mean_a": 0.375,
+      "mean_b": 0.8139,
+      "diff": -0.4389,
+      "ci95": [
+        -0.5222,
+        -0.3556
+      ]
+    },
+    "test_mirror_deep/b2/hrm_T32_vs_T8_best": {
+      "n_theorems": 120,
+      "mean_a": 0.2306,
+      "mean_b": 0.8139,
+      "diff": -0.5833,
+      "ci95": [
+        -0.6583,
+        -0.5083
+      ]
+    },
+    "test_mirror_deep/b4/flat_cgrt_vs_best": {
+      "n_theorems": 120,
+      "mean_a": 0.9167,
+      "mean_b": 0.9306,
+      "diff": -0.0139,
+      "ci95": [
+        -0.0278,
+        -0.0028
+      ]
+    },
+    "test_mirror_deep/b4/flat_cgrt_vs_shuf": {
+      "n_theorems": 120,
+      "mean_a": 0.9167,
+      "mean_b": 0.5472,
+      "diff": 0.3694,
+      "ci95": [
+        0.2861,
+        0.4556
+      ]
+    },
+    "test_mirror_deep/b4/flat_dfs_vs_best": {
+      "n_theorems": 120,
+      "mean_a": 1.0,
+      "mean_b": 0.9306,
+      "diff": 0.0694,
+      "ci95": [
+        0.0306,
+        0.1167
+      ]
+    },
+    "test_mirror_deep/b4/flat_dfs_vs_exact_sym": {
+      "n_theorems": 120,
+      "mean_a": 1.0,
+      "mean_b": 0.1167,
+      "diff": 0.8833,
+      "ci95": [
+        0.825,
+        0.9417
+      ]
+    },
+    "test_mirror_deep/b4/loop_cgrt_vs_best": {
+      "n_theorems": 120,
+      "mean_a": 0.8944,
+      "mean_b": 0.9306,
+      "diff": -0.0361,
+      "ci95": [
+        -0.0667,
+        -0.0111
+      ]
+    },
+    "test_mirror_deep/b4/loop_cgrt_vs_shuf": {
+      "n_theorems": 120,
+      "mean_a": 0.8944,
+      "mean_b": 0.575,
+      "diff": 0.3194,
+      "ci95": [
+        0.2194,
+        0.4194
+      ]
+    },
+    "test_mirror_deep/b4/loop_dfs_vs_best": {
+      "n_theorems": 120,
+      "mean_a": 1.0,
+      "mean_b": 0.9306,
+      "diff": 0.0694,
+      "ci95": [
+        0.0306,
+        0.1139
+      ]
+    },
+    "test_mirror_deep/b4/loop_dfs_vs_exact_sym": {
+      "n_theorems": 120,
+      "mean_a": 1.0,
+      "mean_b": 0.1167,
+      "diff": 0.8833,
+      "ci95": [
+        0.825,
+        0.9417
+      ]
+    },
+    "test_mirror_deep/b4/hrm_cgrt_vs_best": {
+      "n_theorems": 120,
+      "mean_a": 0.9111,
+      "mean_b": 0.9361,
+      "diff": -0.025,
+      "ci95": [
+        -0.0444,
+        -0.0083
+      ]
+    },
+    "test_mirror_deep/b4/hrm_cgrt_vs_shuf": {
+      "n_theorems": 120,
+      "mean_a": 0.9111,
+      "mean_b": 0.5611,
+      "diff": 0.35,
+      "ci95": [
+        0.2639,
+        0.4389
+      ]
+    },
+    "test_mirror_deep/b4/hrm_dfs_vs_best": {
+      "n_theorems": 120,
+      "mean_a": 1.0,
+      "mean_b": 0.9361,
+      "diff": 0.0639,
+      "ci95": [
+        0.025,
+        0.1111
+      ]
+    },
+    "test_mirror_deep/b4/hrm_dfs_vs_exact_sym": {
+      "n_theorems": 120,
+      "mean_a": 1.0,
+      "mean_b": 0.1167,
+      "diff": 0.8833,
+      "ci95": [
+        0.825,
+        0.9417
+      ]
+    },
+    "test_mirror_deep/b4/loop_vs_flat_best": {
+      "n_theorems": 120,
+      "mean_a": 0.9306,
+      "mean_b": 0.9306,
+      "diff": -0.0,
+      "ci95": [
+        -0.0111,
+        0.0111
+      ]
+    },
+    "test_mirror_deep/b4/loop_vs_flat_dfs": {
+      "n_theorems": 120,
+      "mean_a": 1.0,
+      "mean_b": 1.0,
+      "diff": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "test_mirror_deep/b4/loop_T16_vs_T8_best": {
+      "n_theorems": 120,
+      "mean_a": 0.8194,
+      "mean_b": 0.9306,
+      "diff": -0.1111,
+      "ci95": [
+        -0.1611,
+        -0.0639
+      ]
+    },
+    "test_mirror_deep/b4/loop_T32_vs_T8_best": {
+      "n_theorems": 120,
+      "mean_a": 0.4972,
+      "mean_b": 0.9306,
+      "diff": -0.4333,
+      "ci95": [
+        -0.5139,
+        -0.3556
+      ]
+    },
+    "test_mirror_deep/b4/hrm_vs_flat_best": {
+      "n_theorems": 120,
+      "mean_a": 0.9361,
+      "mean_b": 0.9306,
+      "diff": 0.0056,
+      "ci95": [
+        -0.0056,
+        0.0167
+      ]
+    },
+    "test_mirror_deep/b4/hrm_vs_flat_dfs": {
+      "n_theorems": 120,
+      "mean_a": 1.0,
+      "mean_b": 1.0,
+      "diff": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "test_mirror_deep/b4/hrm_T16_vs_T8_best": {
+      "n_theorems": 120,
+      "mean_a": 0.7861,
+      "mean_b": 0.9361,
+      "diff": -0.15,
+      "ci95": [
+        -0.2083,
+        -0.0917
+      ]
+    },
+    "test_mirror_deep/b4/hrm_T32_vs_T8_best": {
+      "n_theorems": 120,
+      "mean_a": 0.675,
+      "mean_b": 0.9361,
+      "diff": -0.2611,
+      "ci95": [
+        -0.3278,
+        -0.1917
+      ]
+    }
+  },
+  "proofnet_loop_rd_control": {
+    "loop_rd_T8/test_mirror_id/best": {
+      "n": 120,
+      "b1": 0.6,
+      "b2": 0.8167,
+      "b4": 0.9167,
+      "mean_expansions_solved": 12.32,
+      "gflops": 432.3016,
+      "lean_calls": 2143,
+      "seconds": 24.54,
+      "certified": 110
+    },
+    "loop_rd_T8/test_mirror_id/dfs": {
+      "n": 120,
+      "b1": 1.0,
+      "b2": 1.0,
+      "b4": 1.0,
+      "mean_expansions_solved": 8.47,
+      "gflops": 233.5397,
+      "lean_calls": 1256,
+      "seconds": 14.17,
+      "certified": 120
+    },
+    "loop_rd_T8/test_mirror_id/cgrt": {
+      "n": 120,
+      "b1": 0.1667,
+      "b2": 0.55,
+      "b4": 0.8417,
+      "mean_expansions_solved": 15.85,
+      "gflops": 2431.8574,
+      "lean_calls": 2853,
+      "seconds": 91.24,
+      "certified": 101
+    },
+    "loop_rd_T8/test_mirror_id/cgrt_shuf": {
+      "n": 120,
+      "b1": 0.0333,
+      "b2": 0.15,
+      "b4": 0.6083,
+      "mean_expansions_solved": 23.23,
+      "gflops": 2514.3713,
+      "lean_calls": 3848,
+      "seconds": 96.12,
+      "certified": 73
+    },
+    "loop_rd_T16/test_mirror_id/best": {
+      "n": 120,
+      "b1": 0.2083,
+      "b2": 0.4583,
+      "b4": 0.7417,
+      "mean_expansions_solved": 16.48,
+      "gflops": 1354.105,
+      "lean_calls": 3143,
+      "seconds": 54.12,
+      "certified": 89
+    },
+    "loop_rd_T32/test_mirror_id/best": {
+      "n": 120,
+      "b1": 0.2,
+      "b2": 0.4583,
+      "b4": 0.7417,
+      "mean_expansions_solved": 16.79,
+      "gflops": 2734.7338,
+      "lean_calls": 3170,
+      "seconds": 88.05,
+      "certified": 89
+    },
+    "loop_rd_T8/test_family/best": {
+      "n": 120,
+      "b1": 0.2333,
+      "b2": 0.6417,
+      "b4": 0.875,
+      "mean_expansions_solved": 14.01,
+      "gflops": 436.8405,
+      "lean_calls": 2571,
+      "seconds": 26.8,
+      "certified": 105
+    },
+    "loop_rd_T8/test_family/dfs": {
+      "n": 120,
+      "b1": 0.9417,
+      "b2": 1.0,
+      "b4": 1.0,
+      "mean_expansions_solved": 8.13,
+      "gflops": 178.6341,
+      "lean_calls": 1216,
+      "seconds": 13.29,
+      "certified": 120
+    },
+    "loop_rd_T8/test_family/cgrt": {
+      "n": 120,
+      "b1": 0.1333,
+      "b2": 0.4,
+      "b4": 0.825,
+      "mean_expansions_solved": 16.44,
+      "gflops": 2065.3099,
+      "lean_calls": 3012,
+      "seconds": 90.42,
+      "certified": 99
+    },
+    "loop_rd_T8/test_family/cgrt_shuf": {
+      "n": 120,
+      "b1": 0.05,
+      "b2": 0.2167,
+      "b4": 0.7583,
+      "mean_expansions_solved": 19.93,
+      "gflops": 2042.2435,
+      "lean_calls": 3434,
+      "seconds": 90.26,
+      "certified": 91
+    },
+    "loop_rd_T16/test_family/best": {
+      "n": 120,
+      "b1": 0.1333,
+      "b2": 0.4083,
+      "b4": 0.725,
+      "mean_expansions_solved": 16.41,
+      "gflops": 1078.3461,
+      "lean_calls": 3172,
+      "seconds": 44.79,
+      "certified": 87
+    },
+    "loop_rd_T32/test_family/best": {
+      "n": 120,
+      "b1": 0.1333,
+      "b2": 0.4083,
+      "b4": 0.725,
+      "mean_expansions_solved": 16.52,
+      "gflops": 2161.6895,
+      "lean_calls": 3181,
+      "seconds": 76.31,
+      "certified": 87
+    },
+    "loop_rd_T8/test_mirror_deep/best": {
+      "n": 120,
+      "b1": 0.6167,
+      "b2": 0.825,
+      "b4": 0.95,
+      "mean_expansions_solved": 11.7,
+      "gflops": 435.3974,
+      "lean_calls": 1922,
+      "seconds": 22.74,
+      "certified": 114
+    },
+    "loop_rd_T8/test_mirror_deep/dfs": {
+      "n": 120,
+      "b1": 1.0,
+      "b2": 1.0,
+      "b4": 1.0,
+      "mean_expansions_solved": 8.09,
+      "gflops": 250.4416,
+      "lean_calls": 1211,
+      "seconds": 16.31,
+      "certified": 120
+    },
+    "loop_rd_T8/test_mirror_deep/cgrt": {
+      "n": 120,
+      "b1": 0.1583,
+      "b2": 0.5833,
+      "b4": 0.925,
+      "mean_expansions_solved": 16.29,
+      "gflops": 2446.449,
+      "lean_calls": 2564,
+      "seconds": 86.85,
+      "certified": 111
+    },
+    "loop_rd_T8/test_mirror_deep/cgrt_shuf": {
+      "n": 120,
+      "b1": 0.025,
+      "b2": 0.175,
+      "b4": 0.6,
+      "mean_expansions_solved": 23.58,
+      "gflops": 2972.6374,
+      "lean_calls": 3746,
+      "seconds": 103.75,
+      "certified": 72
+    },
+    "loop_rd_T16/test_mirror_deep/best": {
+      "n": 120,
+      "b1": 0.2,
+      "b2": 0.5083,
+      "b4": 0.825,
+      "mean_expansions_solved": 15.85,
+      "gflops": 1317.794,
+      "lean_calls": 2741,
+      "seconds": 46.05,
+      "certified": 99
+    },
+    "loop_rd_T32/test_mirror_deep/best": {
+      "n": 120,
+      "b1": 0.0583,
+      "b2": 0.1833,
+      "b4": 0.5,
+      "mean_expansions_solved": 20.35,
+      "gflops": 3653.9082,
+      "lean_calls": 3869,
+      "seconds": 107.18,
+      "certified": 60
+    }
+  },
+  "proofnet_loop_rd_ci95": {
+    "test_mirror_id/b1/loop_rd_T16_vs_T8_best": {
+      "n_theorems": 120,
+      "mean_a": 0.2083,
+      "mean_b": 0.6,
+      "diff": -0.3917,
+      "ci95": [
+        -0.4833,
+        -0.3083
+      ]
+    },
+    "test_mirror_id/b2/loop_rd_T16_vs_T8_best": {
+      "n_theorems": 120,
+      "mean_a": 0.4583,
+      "mean_b": 0.8167,
+      "diff": -0.3583,
+      "ci95": [
+        -0.4417,
+        -0.275
+      ]
+    },
+    "test_mirror_id/b4/loop_rd_T16_vs_T8_best": {
+      "n_theorems": 120,
+      "mean_a": 0.7417,
+      "mean_b": 0.9167,
+      "diff": -0.175,
+      "ci95": [
+        -0.25,
+        -0.1083
+      ]
+    },
+    "test_mirror_id/b1/loop_rd_T32_vs_T8_best": {
+      "n_theorems": 120,
+      "mean_a": 0.2,
+      "mean_b": 0.6,
+      "diff": -0.4,
+      "ci95": [
+        -0.4917,
+        -0.3167
+      ]
+    },
+    "test_mirror_id/b2/loop_rd_T32_vs_T8_best": {
+      "n_theorems": 120,
+      "mean_a": 0.4583,
+      "mean_b": 0.8167,
+      "diff": -0.3583,
+      "ci95": [
+        -0.4417,
+        -0.275
+      ]
+    },
+    "test_mirror_id/b4/loop_rd_T32_vs_T8_best": {
+      "n_theorems": 120,
+      "mean_a": 0.7417,
+      "mean_b": 0.9167,
+      "diff": -0.175,
+      "ci95": [
+        -0.25,
+        -0.1083
+      ]
+    },
+    "test_family/b1/loop_rd_T16_vs_T8_best": {
+      "n_theorems": 120,
+      "mean_a": 0.1333,
+      "mean_b": 0.2333,
+      "diff": -0.1,
+      "ci95": [
+        -0.1833,
+        -0.0167
+      ]
+    },
+    "test_family/b2/loop_rd_T16_vs_T8_best": {
+      "n_theorems": 120,
+      "mean_a": 0.4083,
+      "mean_b": 0.6417,
+      "diff": -0.2333,
+      "ci95": [
+        -0.325,
+        -0.1417
+      ]
+    },
+    "test_family/b4/loop_rd_T16_vs_T8_best": {
+      "n_theorems": 120,
+      "mean_a": 0.725,
+      "mean_b": 0.875,
+      "diff": -0.15,
+      "ci95": [
+        -0.2167,
+        -0.0833
+      ]
+    },
+    "test_family/b1/loop_rd_T32_vs_T8_best": {
+      "n_theorems": 120,
+      "mean_a": 0.1333,
+      "mean_b": 0.2333,
+      "diff": -0.1,
+      "ci95": [
+        -0.1833,
+        -0.0167
+      ]
+    },
+    "test_family/b2/loop_rd_T32_vs_T8_best": {
+      "n_theorems": 120,
+      "mean_a": 0.4083,
+      "mean_b": 0.6417,
+      "diff": -0.2333,
+      "ci95": [
+        -0.325,
+        -0.1417
+      ]
+    },
+    "test_family/b4/loop_rd_T32_vs_T8_best": {
+      "n_theorems": 120,
+      "mean_a": 0.725,
+      "mean_b": 0.875,
+      "diff": -0.15,
+      "ci95": [
+        -0.2167,
+        -0.0833
+      ]
+    },
+    "test_mirror_deep/b1/loop_rd_T16_vs_T8_best": {
+      "n_theorems": 120,
+      "mean_a": 0.2,
+      "mean_b": 0.6167,
+      "diff": -0.4167,
+      "ci95": [
+        -0.5,
+        -0.3333
+      ]
+    },
+    "test_mirror_deep/b2/loop_rd_T16_vs_T8_best": {
+      "n_theorems": 120,
+      "mean_a": 0.5083,
+      "mean_b": 0.825,
+      "diff": -0.3167,
+      "ci95": [
+        -0.4,
+        -0.225
+      ]
+    },
+    "test_mirror_deep/b4/loop_rd_T16_vs_T8_best": {
+      "n_theorems": 120,
+      "mean_a": 0.825,
+      "mean_b": 0.95,
+      "diff": -0.125,
+      "ci95": [
+        -0.1833,
+        -0.0667
+      ]
+    },
+    "test_mirror_deep/b1/loop_rd_T32_vs_T8_best": {
+      "n_theorems": 120,
+      "mean_a": 0.0583,
+      "mean_b": 0.6167,
+      "diff": -0.5583,
+      "ci95": [
+        -0.6417,
+        -0.475
+      ]
+    },
+    "test_mirror_deep/b2/loop_rd_T32_vs_T8_best": {
+      "n_theorems": 120,
+      "mean_a": 0.1833,
+      "mean_b": 0.825,
+      "diff": -0.6417,
+      "ci95": [
+        -0.725,
+        -0.55
+      ]
+    },
+    "test_mirror_deep/b4/loop_rd_T32_vs_T8_best": {
+      "n_theorems": 120,
+      "mean_a": 0.5,
+      "mean_b": 0.95,
+      "diff": -0.45,
+      "ci95": [
+        -0.5417,
+        -0.3667
+      ]
+    }
+  },
+  "shared_corpus_stage1_runs": [
+    {
+      "runner": "ppt_gym.core",
+      "preset": "soak-ppt-a-100k",
+      "data": "soak02-shared-ppt",
+      "seed": 17,
+      "wall_s": 392.2,
+      "n_params": 103611,
+      "exposure": {
+        "distinct_corpus_tokens": 843343,
+        "training_tokens_seen": 2029096,
+        "exposure_per_param": 19.584,
+        "corpus_epochs_equiv": 2.406
+      },
+      "telemetry": {
+        "commit_cap_gib": 5.0,
+        "now_commit_gib": 0.3,
+        "now_resident_gib": 0.241,
+        "peak_commit_gib": 0.319,
+        "processes": 1
+      },
+      "out": "<WORK_ROOT>/runs/soak02_shared/soak-ppt-a-100k_s17",
+      "val_curve": [
+        {
+          "step": 1,
+          "loss": 2.2262,
+          "top1": 0.1802,
+          "auroc": 0.5075,
+          "n": 111
+        },
+        {
+          "step": 150,
+          "loss": 1.9229,
+          "top1": 0.3153,
+          "auroc": 0.6333,
+          "n": 111
+        },
+        {
+          "step": 300,
+          "loss": 1.9139,
+          "top1": 0.3964,
+          "auroc": 0.6777,
+          "n": 111
+        }
+      ]
+    },
+    {
+      "runner": "ppt_gym.core",
+      "preset": "soak-ppt-a-100k",
+      "data": "soak02-shared-ppt",
+      "seed": 29,
+      "wall_s": 1031.08,
+      "n_params": 103611,
+      "exposure": {
+        "distinct_corpus_tokens": 843343,
+        "training_tokens_seen": 2029096,
+        "exposure_per_param": 19.584,
+        "corpus_epochs_equiv": 2.406
+      },
+      "telemetry": {
+        "commit_cap_gib": 5.0,
+        "now_commit_gib": 0.865,
+        "now_resident_gib": 0.243,
+        "peak_commit_gib": 0.884,
+        "processes": 1
+      },
+      "out": "<WORK_ROOT>/runs/soak02_shared/soak-ppt-a-100k_s29",
+      "val_curve": [
+        {
+          "step": 1,
+          "loss": 2.4065,
+          "top1": 0.2613,
+          "auroc": 0.5565,
+          "n": 111
+        },
+        {
+          "step": 150,
+          "loss": 2.0034,
+          "top1": 0.3514,
+          "auroc": 0.6212,
+          "n": 111
+        },
+        {
+          "step": 300,
+          "loss": 1.9327,
+          "top1": 0.3964,
+          "auroc": 0.6458,
+          "n": 111
+        }
+      ]
+    },
+    {
+      "runner": "ppt_gym.core",
+      "preset": "soak-ppt-a-100k",
+      "data": "soak02-shared-ppt",
+      "seed": 43,
+      "wall_s": 579.89,
+      "n_params": 103611,
+      "exposure": {
+        "distinct_corpus_tokens": 843343,
+        "training_tokens_seen": 2029096,
+        "exposure_per_param": 19.584,
+        "corpus_epochs_equiv": 2.406
+      },
+      "telemetry": {
+        "commit_cap_gib": 5.0,
+        "now_commit_gib": 0.864,
+        "now_resident_gib": 0.243,
+        "peak_commit_gib": 0.885,
+        "processes": 1
+      },
+      "out": "<WORK_ROOT>/runs/soak02_shared/soak-ppt-a-100k_s43",
+      "val_curve": [
+        {
+          "step": 1,
+          "loss": 2.5148,
+          "top1": 0.1532,
+          "auroc": 0.468,
+          "n": 111
+        },
+        {
+          "step": 150,
+          "loss": 1.8931,
+          "top1": 0.4144,
+          "auroc": 0.659,
+          "n": 111
+        },
+        {
+          "step": 300,
+          "loss": 1.9297,
+          "top1": 0.4234,
+          "auroc": 0.6665,
+          "n": 111
+        }
+      ]
+    },
+    {
+      "runner": "ppt_gym.core",
+      "preset": "soak-ppt-b-100k",
+      "data": "soak02-shared-ppt",
+      "seed": 17,
+      "wall_s": 693.73,
+      "n_params": 103315,
+      "exposure": {
+        "distinct_corpus_tokens": 843343,
+        "training_tokens_seen": 2029096,
+        "exposure_per_param": 19.64,
+        "corpus_epochs_equiv": 2.406
+      },
+      "telemetry": {
+        "commit_cap_gib": 5.0,
+        "now_commit_gib": 0.297,
+        "now_resident_gib": 0.241,
+        "peak_commit_gib": 0.321,
+        "processes": 1
+      },
+      "out": "<WORK_ROOT>/runs/soak02_shared/soak-ppt-b-100k_s17",
+      "val_curve": [
+        {
+          "step": 1,
+          "loss": 2.4136,
+          "top1": 0.2162,
+          "auroc": 0.4625,
+          "n": 111
+        },
+        {
+          "step": 150,
+          "loss": 2.0998,
+          "top1": 0.2613,
+          "auroc": 0.5636,
+          "n": 111
+        },
+        {
+          "step": 300,
+          "loss": 2.1403,
+          "top1": 0.2883,
+          "auroc": 0.5679,
+          "n": 111
+        }
+      ]
+    },
+    {
+      "runner": "lcgrt.tactic_lm",
+      "preset": "soak-tlm-flat-100k",
+      "data": "soak02-shared-tlm",
+      "seed": 17,
+      "returncode": 0,
+      "wall_s": 1555.47,
+      "n_params": 102065,
+      "exposure": {
+        "distinct_corpus_tokens": 514994,
+        "training_tokens_seen": 10201786,
+        "exposure_per_param": 99.954,
+        "corpus_epochs_equiv": 19.81
+      },
+      "telemetry": {
+        "commit_cap_gib": 5.0,
+        "now_commit_gib": 0.859,
+        "now_resident_gib": 0.239,
+        "peak_commit_gib": 0.975,
+        "processes": 1
+      },
+      "out": "<WORK_ROOT>/runs/soak02_shared/soak-tlm-flat-100k_100x_s17",
+      "first_metric": {
+        "step": 100,
+        "loss": 3.5752,
+        "grad_norm": 0.4,
+        "lr": 0.000998225340117015,
+        "steps_per_s": 1.957,
+        "duty": 1.0,
+        "unix": 1798748786
+      },
+      "last_metric": {
+        "step": 2470,
+        "loss": 1.9991,
+        "grad_norm": 1.136,
+        "lr": 0.00010000037299460556,
+        "steps_per_s": 2.285,
+        "duty": 1.0,
+        "unix": 1798750286,
+        "val": {
+          "states": 111,
+          "bits_per_byte": 3.8458
+        }
+      },
+      "val_curve": [
+        {
+          "step": 2470,
+          "states": 111,
+          "bits_per_byte": 3.8458
+        }
+      ]
+    },
+    {
+      "runner": "lcgrt.tactic_lm",
+      "preset": "soak-tlm-flat-100k",
+      "data": "soak02-shared-tlm",
+      "seed": 17,
+      "returncode": 0,
+      "wall_s": 272.73,
+      "n_params": 102065,
+      "exposure": {
+        "distinct_corpus_tokens": 514994,
+        "training_tokens_seen": 1652111,
+        "exposure_per_param": 16.187,
+        "corpus_epochs_equiv": 3.208
+      },
+      "telemetry": {
+        "commit_cap_gib": 5.0,
+        "now_commit_gib": 0.292,
+        "now_resident_gib": 0.236,
+        "peak_commit_gib": 0.387,
+        "processes": 1
+      },
+      "out": "<WORK_ROOT>/runs/soak02_shared/soak-tlm-flat-100k_s17",
+      "first_metric": {
+        "step": 50,
+        "loss": 4.3836,
+        "grad_norm": 0.829,
+        "lr": 0.0009941568920607282,
+        "steps_per_s": 2.618,
+        "duty": 1.0,
+        "unix": 1798739288
+      },
+      "last_metric": {
+        "step": 400,
+        "loss": 2.7181,
+        "grad_norm": 0.469,
+        "lr": 0.00010001622094703439,
+        "steps_per_s": 1.287,
+        "duty": 1.0,
+        "unix": 1798739537,
+        "val": {
+          "states": 111,
+          "bits_per_byte": 4.3738
+        }
+      },
+      "val_curve": [
+        {
+          "step": 200,
+          "states": 111,
+          "bits_per_byte": 4.5963
+        },
+        {
+          "step": 400,
+          "states": 111,
+          "bits_per_byte": 4.3738
+        }
+      ]
+    },
+    {
+      "runner": "lcgrt.tactic_lm",
+      "preset": "soak-tlm-flat-1m",
+      "data": "soak02-shared-tlm",
+      "seed": 17,
+      "returncode": 0,
+      "wall_s": 277.73,
+      "n_params": 1016375,
+      "exposure": {
+        "distinct_corpus_tokens": 514994,
+        "training_tokens_seen": 1032569,
+        "exposure_per_param": 1.016,
+        "corpus_epochs_equiv": 2.005
+      },
+      "telemetry": {
+        "commit_cap_gib": 5.0,
+        "now_commit_gib": 0.877,
+        "now_resident_gib": 0.256,
+        "peak_commit_gib": 1.1,
+        "processes": 1
+      },
+      "out": "<WORK_ROOT>/runs/soak02_shared/soak-tlm-flat-1m_p1m_s17",
+      "first_metric": {
+        "step": 50,
+        "loss": 3.471,
+        "grad_norm": 0.878,
+        "lr": 0.0004874846833034332,
+        "steps_per_s": 0.803,
+        "duty": 1.0,
+        "unix": 1798742487
+      },
+      "last_metric": {
+        "step": 250,
+        "loss": 2.2878,
+        "grad_norm": 0.817,
+        "lr": 5.002193209790655e-05,
+        "steps_per_s": 1.057,
+        "duty": 1.0,
+        "unix": 1798742698,
+        "val": {
+          "states": 111,
+          "bits_per_byte": 3.9911
+        }
+      },
+      "val_curve": [
+        {
+          "step": 250,
+          "states": 111,
+          "bits_per_byte": 3.9911
+        }
+      ]
+    },
+    {
+      "runner": "lcgrt.tactic_lm",
+      "preset": "soak-tlm-flat-1m",
+      "data": "soak02-shared-tlm",
+      "seed": 17,
+      "returncode": 0,
+      "wall_s": 635.64,
+      "n_params": 1016375,
+      "exposure": {
+        "distinct_corpus_tokens": 514994,
+        "training_tokens_seen": 2478167,
+        "exposure_per_param": 2.438,
+        "corpus_epochs_equiv": 4.812
+      },
+      "telemetry": {
+        "commit_cap_gib": 5.0,
+        "now_commit_gib": 0.878,
+        "now_resident_gib": 0.257,
+        "peak_commit_gib": 1.101,
+        "processes": 1
+      },
+      "out": "<WORK_ROOT>/runs/soak02_shared/soak-tlm-flat-1m_p2.5m_s17",
+      "first_metric": {
+        "step": 100,
+        "loss": 2.7812,
+        "grad_norm": 0.669,
+        "lr": 0.0004839246586601841,
+        "steps_per_s": 1.233,
+        "duty": 1.0,
+        "unix": 1798745049
+      },
+      "last_metric": {
+        "step": 600,
+        "loss": 1.8562,
+        "grad_norm": 0.854,
+        "lr": 5.0003417444396374e-05,
+        "steps_per_s": 0.791,
+        "duty": 1.0,
+        "unix": 1798745599,
+        "val": {
+          "states": 111,
+          "bits_per_byte": 3.7097
+        }
+      },
+      "val_curve": [
+        {
+          "step": 200,
+          "states": 111,
+          "bits_per_byte": 3.9309
+        },
+        {
+          "step": 400,
+          "states": 111,
+          "bits_per_byte": 3.7987
+        },
+        {
+          "step": 600,
+          "states": 111,
+          "bits_per_byte": 3.7097
+        }
+      ]
+    },
+    {
+      "runner": "lcgrt.tactic_lm",
+      "preset": "soak-tlm-flat-1m",
+      "data": "soak02-shared-tlm",
+      "seed": 29,
+      "returncode": 0,
+      "wall_s": 774.37,
+      "n_params": 1016375,
+      "exposure": {
+        "distinct_corpus_tokens": 514994,
+        "training_tokens_seen": 2478167,
+        "exposure_per_param": 2.438,
+        "corpus_epochs_equiv": 4.812
+      },
+      "telemetry": {
+        "commit_cap_gib": 5.0,
+        "now_commit_gib": 0.878,
+        "now_resident_gib": 0.257,
+        "peak_commit_gib": 1.101,
+        "processes": 1
+      },
+      "out": "<WORK_ROOT>/runs/soak02_shared/soak-tlm-flat-1m_p2.5m_s29",
+      "first_metric": {
+        "step": 100,
+        "loss": 2.6607,
+        "grad_norm": 0.791,
+        "lr": 0.0004839246586601841,
+        "steps_per_s": 1.176,
+        "duty": 1.0,
+        "unix": 1798745788
+      },
+      "last_metric": {
+        "step": 600,
+        "loss": 1.8218,
+        "grad_norm": 0.983,
+        "lr": 5.0003417444396374e-05,
+        "steps_per_s": 0.728,
+        "duty": 1.0,
+        "unix": 1798746472,
+        "val": {
+          "states": 111,
+          "bits_per_byte": 3.7499
+        }
+      },
+      "val_curve": [
+        {
+          "step": 200,
+          "states": 111,
+          "bits_per_byte": 4.0017
+        },
+        {
+          "step": 400,
+          "states": 111,
+          "bits_per_byte": 3.7826
+        },
+        {
+          "step": 600,
+          "states": 111,
+          "bits_per_byte": 3.7499
+        }
+      ]
+    },
+    {
+      "runner": "lcgrt.tactic_lm",
+      "preset": "soak-tlm-flat-1m",
+      "data": "soak02-shared-tlm",
+      "seed": 43,
+      "returncode": 0,
+      "wall_s": 553.46,
+      "n_params": 1016375,
+      "exposure": {
+        "distinct_corpus_tokens": 514994,
+        "training_tokens_seen": 2478167,
+        "exposure_per_param": 2.438,
+        "corpus_epochs_equiv": 4.812
+      },
+      "telemetry": {
+        "commit_cap_gib": 5.0,
+        "now_commit_gib": 0.877,
+        "now_resident_gib": 0.256,
+        "peak_commit_gib": 1.1,
+        "processes": 1
+      },
+      "out": "<WORK_ROOT>/runs/soak02_shared/soak-tlm-flat-1m_p2.5m_s43",
+      "first_metric": {
+        "step": 100,
+        "loss": 2.5189,
+        "grad_norm": 0.714,
+        "lr": 0.0004839246586601841,
+        "steps_per_s": 1.294,
+        "duty": 1.0,
+        "unix": 1798746559
+      },
+      "last_metric": {
+        "step": 600,
+        "loss": 1.8892,
+        "grad_norm": 1.008,
+        "lr": 5.0003417444396374e-05,
+        "steps_per_s": 1.066,
+        "duty": 1.0,
+        "unix": 1798747030,
+        "val": {
+          "states": 111,
+          "bits_per_byte": 3.7812
+        }
+      },
+      "val_curve": [
+        {
+          "step": 200,
+          "states": 111,
+          "bits_per_byte": 4.0006
+        },
+        {
+          "step": 400,
+          "states": 111,
+          "bits_per_byte": 3.8231
+        },
+        {
+          "step": 600,
+          "states": 111,
+          "bits_per_byte": 3.7812
+        }
+      ]
+    },
+    {
+      "runner": "lcgrt.tactic_lm",
+      "preset": "soak-tlm-flat-1m",
+      "data": "soak02-shared-tlm",
+      "seed": 17,
+      "returncode": 0,
+      "wall_s": 1690.59,
+      "n_params": 1016375,
+      "exposure": {
+        "distinct_corpus_tokens": 514994,
+        "training_tokens_seen": 4956333,
+        "exposure_per_param": 4.876,
+        "corpus_epochs_equiv": 9.624
+      },
+      "telemetry": {
+        "commit_cap_gib": 5.0,
+        "now_commit_gib": 0.877,
+        "now_resident_gib": 0.256,
+        "peak_commit_gib": 1.101,
+        "processes": 1
+      },
+      "out": "<WORK_ROOT>/runs/soak02_shared/soak-tlm-flat-1m_p5m_s17",
+      "first_metric": {
+        "step": 100,
+        "loss": 2.778,
+        "grad_norm": 0.67,
+        "lr": 0.0004961493321204723,
+        "steps_per_s": 0.971,
+        "duty": 1.0,
+        "unix": 1798747142
+      },
+      "last_metric": {
+        "step": 1200,
+        "loss": 0.9782,
+        "grad_norm": 1.465,
+        "lr": 5.000081111098548e-05,
+        "steps_per_s": 0.935,
+        "duty": 1.0,
+        "unix": 1798748725,
+        "val": {
+          "states": 111,
+          "bits_per_byte": 3.6858
+        }
+      },
+      "val_curve": [
+        {
+          "step": 300,
+          "states": 111,
+          "bits_per_byte": 3.7909
+        },
+        {
+          "step": 600,
+          "states": 111,
+          "bits_per_byte": 3.7162
+        },
+        {
+          "step": 900,
+          "states": 111,
+          "bits_per_byte": 3.6604
+        },
+        {
+          "step": 1200,
+          "states": 111,
+          "bits_per_byte": 3.6858
+        }
+      ]
+    },
+    {
+      "runner": "lcgrt.tactic_lm",
+      "preset": "soak-tlm-flat-5m",
+      "data": "soak02-shared-tlm",
+      "seed": 17,
+      "returncode": 0,
+      "wall_s": 612.1,
+      "n_params": 4977607,
+      "exposure": {
+        "distinct_corpus_tokens": 514994,
+        "training_tokens_seen": 1032569,
+        "exposure_per_param": 0.207,
+        "corpus_epochs_equiv": 2.005
+      },
+      "telemetry": {
+        "commit_cap_gib": 5.0,
+        "now_commit_gib": 0.961,
+        "now_resident_gib": 0.323,
+        "peak_commit_gib": 1.544,
+        "processes": 1
+      },
+      "out": "<WORK_ROOT>/runs/soak02_shared/soak-tlm-flat-5m_p1m_s17",
+      "first_metric": {
+        "step": 50,
+        "loss": 3.1559,
+        "grad_norm": 1.091,
+        "lr": 0.0002924908099820599,
+        "steps_per_s": 0.427,
+        "duty": 1.0,
+        "unix": 1798744469
+      },
+      "last_metric": {
+        "step": 250,
+        "loss": 2.1206,
+        "grad_norm": 1.021,
+        "lr": 3.0013159258743927e-05,
+        "steps_per_s": 0.404,
+        "duty": 1.0,
+        "unix": 1798744955,
+        "val": {
+          "states": 111,
+          "bits_per_byte": 3.886
+        }
+      },
+      "val_curve": [
+        {
+          "step": 250,
+          "states": 111,
+          "bits_per_byte": 3.886
+        }
+      ]
+    },
+    {
+      "runner": "lcgrt.tactic_lm",
+      "preset": "soak-tlm-flat-5m",
+      "data": "soak02-shared-tlm",
+      "seed": 17,
+      "returncode": 0,
+      "wall_s": 375.74,
+      "n_params": 4977607,
+      "exposure": {
+        "distinct_corpus_tokens": 514994,
+        "training_tokens_seen": 413028,
+        "exposure_per_param": 0.083,
+        "corpus_epochs_equiv": 0.802
+      },
+      "telemetry": {
+        "commit_cap_gib": 5.0,
+        "now_commit_gib": 0.96,
+        "now_resident_gib": 0.325,
+        "peak_commit_gib": 1.558,
+        "processes": 1
+      },
+      "out": "<WORK_ROOT>/runs/soak02_shared/soak-tlm-flat-5m_p410k_s17",
+      "first_metric": {
+        "step": 25,
+        "loss": 3.6434,
+        "grad_norm": 1.376,
+        "lr": 0.00029259981680171063,
+        "steps_per_s": 0.276,
+        "duty": 1.0,
+        "unix": 1798744050
+      },
+      "last_metric": {
+        "step": 100,
+        "loss": 2.7579,
+        "grad_norm": 0.869,
+        "lr": 3.0092196880691908e-05,
+        "steps_per_s": 0.465,
+        "duty": 1.0,
+        "unix": 1798744326,
+        "val": {
+          "states": 111,
+          "bits_per_byte": 4.2767
+        }
+      },
+      "val_curve": [
+        {
+          "step": 50,
+          "states": 111,
+          "bits_per_byte": 4.5203
+        },
+        {
+          "step": 100,
+          "states": 111,
+          "bits_per_byte": 4.2767
+        }
+      ]
+    },
+    {
+      "runner": "lcgrt.tactic_lm",
+      "preset": "soak-tlm-hrm-100k",
+      "data": "soak02-shared-tlm",
+      "seed": 17,
+      "returncode": 0,
+      "wall_s": 801.5,
+      "n_params": 98569,
+      "exposure": {
+        "distinct_corpus_tokens": 514994,
+        "training_tokens_seen": 1652111,
+        "exposure_per_param": 16.761,
+        "corpus_epochs_equiv": 3.208
+      },
+      "telemetry": {
+        "commit_cap_gib": 5.0,
+        "now_commit_gib": 0.298,
+        "now_resident_gib": 0.239,
+        "peak_commit_gib": 0.512,
+        "processes": 1
+      },
+      "out": "<WORK_ROOT>/runs/soak02_shared/soak-tlm-hrm-100k_s17",
+      "first_metric": {
+        "step": 50,
+        "loss": 4.2925,
+        "grad_norm": 0.653,
+        "lr": 0.0009941568920607282,
+        "steps_per_s": 0.632,
+        "duty": 1.0,
+        "unix": 1798739937
+      },
+      "last_metric": {
+        "step": 400,
+        "loss": 2.717,
+        "grad_norm": 0.487,
+        "lr": 0.00010001622094703439,
+        "steps_per_s": 0.292,
+        "duty": 1.0,
+        "unix": 1798740646,
+        "val": {
+          "states": 111,
+          "bits_per_byte": 4.3746
+        }
+      },
+      "val_curve": [
+        {
+          "step": 200,
+          "states": 111,
+          "bits_per_byte": 4.5982
+        },
+        {
+          "step": 400,
+          "states": 111,
+          "bits_per_byte": 4.3746
+        }
+      ]
+    },
+    {
+      "runner": "lcgrt.tactic_lm",
+      "preset": "soak-tlm-hrm-1m",
+      "data": "soak02-shared-tlm",
+      "seed": 17,
+      "returncode": 0,
+      "wall_s": 587.37,
+      "n_params": 1011087,
+      "exposure": {
+        "distinct_corpus_tokens": 514994,
+        "training_tokens_seen": 1032569,
+        "exposure_per_param": 1.021,
+        "corpus_epochs_equiv": 2.005
+      },
+      "telemetry": {
+        "commit_cap_gib": 5.0,
+        "now_commit_gib": 0.878,
+        "now_resident_gib": 0.255,
+        "peak_commit_gib": 1.412,
+        "processes": 1
+      },
+      "out": "<WORK_ROOT>/runs/soak02_shared/soak-tlm-hrm-1m_p1m_s17",
+      "first_metric": {
+        "step": 50,
+        "loss": 3.4369,
+        "grad_norm": 0.784,
+        "lr": 0.0004874846833034332,
+        "steps_per_s": 0.301,
+        "duty": 1.0,
+        "unix": 1798743534
+      },
+      "last_metric": {
+        "step": 250,
+        "loss": 2.2925,
+        "grad_norm": 0.897,
+        "lr": 5.002193209790655e-05,
+        "steps_per_s": 0.497,
+        "duty": 1.0,
+        "unix": 1798743948,
+        "val": {
+          "states": 111,
+          "bits_per_byte": 4.0473
+        }
+      },
+      "val_curve": [
+        {
+          "step": 250,
+          "states": 111,
+          "bits_per_byte": 4.0473
+        }
+      ]
+    },
+    {
+      "runner": "lcgrt.tactic_lm",
+      "preset": "soak-tlm-loop-100k",
+      "data": "soak02-shared-tlm",
+      "seed": 17,
+      "returncode": 0,
+      "wall_s": 300.61,
+      "n_params": 101495,
+      "exposure": {
+        "distinct_corpus_tokens": 514994,
+        "training_tokens_seen": 1652111,
+        "exposure_per_param": 16.278,
+        "corpus_epochs_equiv": 3.208
+      },
+      "telemetry": {
+        "commit_cap_gib": 5.0,
+        "now_commit_gib": 0.324,
+        "now_resident_gib": 0.24,
+        "peak_commit_gib": 0.541,
+        "processes": 1
+      },
+      "out": "<WORK_ROOT>/runs/soak02_shared/soak-tlm-loop-100k_s17",
+      "first_metric": {
+        "step": 50,
+        "loss": 4.224,
+        "grad_norm": 0.62,
+        "lr": 0.0009941568920607282,
+        "steps_per_s": 1.518,
+        "duty": 1.0,
+        "unix": 1798739582
+      },
+      "last_metric": {
+        "step": 400,
+        "loss": 2.8089,
+        "grad_norm": 0.499,
+        "lr": 0.00010001622094703439,
+        "steps_per_s": 1.615,
+        "duty": 1.0,
+        "unix": 1798739846,
+        "val": {
+          "states": 111,
+          "bits_per_byte": 4.3824
+        }
+      },
+      "val_curve": [
+        {
+          "step": 200,
+          "states": 111,
+          "bits_per_byte": 4.6202
+        },
+        {
+          "step": 400,
+          "states": 111,
+          "bits_per_byte": 4.3824
+        }
+      ]
+    },
+    {
+      "runner": "lcgrt.tactic_lm",
+      "preset": "soak-tlm-loop-1m",
+      "data": "soak02-shared-tlm",
+      "seed": 17,
+      "returncode": 0,
+      "wall_s": 657.26,
+      "n_params": 1005107,
+      "exposure": {
+        "distinct_corpus_tokens": 514994,
+        "training_tokens_seen": 1032569,
+        "exposure_per_param": 1.027,
+        "corpus_epochs_equiv": 2.005
+      },
+      "telemetry": {
+        "commit_cap_gib": 5.0,
+        "now_commit_gib": 0.905,
+        "now_resident_gib": 0.259,
+        "peak_commit_gib": 1.485,
+        "processes": 1
+      },
+      "out": "<WORK_ROOT>/runs/soak02_shared/soak-tlm-loop-1m_p1m_s17",
+      "first_metric": {
+        "step": 50,
+        "loss": 3.5586,
+        "grad_norm": 0.88,
+        "lr": 0.0004874846833034332,
+        "steps_per_s": 0.367,
+        "duty": 1.0,
+        "unix": 1798742843
+      },
+      "last_metric": {
+        "step": 250,
+        "loss": 2.2958,
+        "grad_norm": 0.803,
+        "lr": 5.002193209790655e-05,
+        "steps_per_s": 0.424,
+        "duty": 1.0,
+        "unix": 1798743357,
+        "val": {
+          "states": 111,
+          "bits_per_byte": 4.0431
+        }
+      },
+      "val_curve": [
+        {
+          "step": 250,
+          "states": 111,
+          "bits_per_byte": 4.0431
+        }
+      ]
+    }
+  ],
+  "stage1_sealed_eval": {
+    "split": "test_family",
+    "tlm": [
+      {
+        "runner": "lcgrt.tactic_lm",
+        "run": "soak-tlm-flat-100k_s17",
+        "checkpoint": "best",
+        "checkpoint_sha256": "0b2a730dd447ad735c113bda9583f2958e29fdb39e9181d4b054bbffa8ab665b",
+        "step": 400,
+        "preset": "soak-tlm-flat-100k",
+        "arch": "flat",
+        "fast_steps": 8,
+        "n_params": 102065,
+        "split": "test_family",
+        "n_states": 198,
+        "n_theorems": 134,
+        "bits_per_byte": 4.3409,
+        "token_acc": 0.2318,
+        "teacher_forced_exact": 0.0,
+        "greedy_exact": 0.0
+      },
+      {
+        "runner": "lcgrt.tactic_lm",
+        "run": "soak-tlm-loop-100k_s17",
+        "checkpoint": "best",
+        "checkpoint_sha256": "5c74d24d7034731e94404ddf18c8d6794e2e8a9cc8fc64f228c32f57996aaf46",
+        "step": 400,
+        "preset": "soak-tlm-loop-100k",
+        "arch": "loop",
+        "fast_steps": 8,
+        "n_params": 101495,
+        "split": "test_family",
+        "n_states": 198,
+        "n_theorems": 134,
+        "bits_per_byte": 4.3896,
+        "token_acc": 0.2442,
+        "teacher_forced_exact": 0.0,
+        "greedy_exact": 0.0
+      },
+      {
+        "runner": "lcgrt.tactic_lm",
+        "run": "soak-tlm-hrm-100k_s17",
+        "checkpoint": "best",
+        "checkpoint_sha256": "57e223339f82a4ba168ad9826828292bd8eebeeb91ce225df21d734bf2d241c5",
+        "step": 400,
+        "preset": "soak-tlm-hrm-100k",
+        "arch": "hrm",
+        "fast_steps": 8,
+        "n_params": 98569,
+        "split": "test_family",
+        "n_states": 198,
+        "n_theorems": 134,
+        "bits_per_byte": 4.3535,
+        "token_acc": 0.2325,
+        "teacher_forced_exact": 0.0,
+        "greedy_exact": 0.0
+      },
+      {
+        "runner": "lcgrt.tactic_lm",
+        "run": "soak-tlm-flat-100k_100x_s17",
+        "checkpoint": "best",
+        "checkpoint_sha256": "be15076b0a1ddc3015bbf8cb9ea4f6bebdb0de411158f781780088d29d3c0f2d",
+        "step": 2470,
+        "preset": "soak-tlm-flat-100k",
+        "arch": "flat",
+        "fast_steps": 8,
+        "n_params": 102065,
+        "split": "test_family",
+        "n_states": 198,
+        "n_theorems": 134,
+        "bits_per_byte": 3.7775,
+        "token_acc": 0.3284,
+        "teacher_forced_exact": 0.0455,
+        "greedy_exact": 0.0455
+      },
+      {
+        "runner": "lcgrt.tactic_lm",
+        "run": "soak-tlm-flat-1m_p1m_s17",
+        "checkpoint": "best",
+        "checkpoint_sha256": "65e4e1530ead55f82b9d9e8280ade48438fb7910878485c2f4c5644ac9965c51",
+        "step": 250,
+        "preset": "soak-tlm-flat-1m",
+        "arch": "flat",
+        "fast_steps": 8,
+        "n_params": 1016375,
+        "split": "test_family",
+        "n_states": 198,
+        "n_theorems": 134,
+        "bits_per_byte": 3.9645,
+        "token_acc": 0.2904,
+        "teacher_forced_exact": 0.0,
+        "greedy_exact": 0.0
+      },
+      {
+        "runner": "lcgrt.tactic_lm",
+        "run": "soak-tlm-loop-1m_p1m_s17",
+        "checkpoint": "best",
+        "checkpoint_sha256": "1f131442686e49a45085da32285cfa2fbb4192a89d1f527e5bead339e8568356",
+        "step": 250,
+        "preset": "soak-tlm-loop-1m",
+        "arch": "loop",
+        "fast_steps": 8,
+        "n_params": 1005107,
+        "split": "test_family",
+        "n_states": 198,
+        "n_theorems": 134,
+        "bits_per_byte": 3.9684,
+        "token_acc": 0.3031,
+        "teacher_forced_exact": 0.0,
+        "greedy_exact": 0.0
+      },
+      {
+        "runner": "lcgrt.tactic_lm",
+        "run": "soak-tlm-hrm-1m_p1m_s17",
+        "checkpoint": "best",
+        "checkpoint_sha256": "75523b63481be5815d743aff741b8a995a8f13ba4331d6a4da6b3e16fc5c388b",
+        "step": 250,
+        "preset": "soak-tlm-hrm-1m",
+        "arch": "hrm",
+        "fast_steps": 8,
+        "n_params": 1011087,
+        "split": "test_family",
+        "n_states": 198,
+        "n_theorems": 134,
+        "bits_per_byte": 3.966,
+        "token_acc": 0.2902,
+        "teacher_forced_exact": 0.0,
+        "greedy_exact": 0.0
+      },
+      {
+        "runner": "lcgrt.tactic_lm",
+        "run": "soak-tlm-flat-1m_p2.5m_s17",
+        "checkpoint": "best",
+        "checkpoint_sha256": "d007d8f7249c470dd5cc9dadd4d88ad3789d40b982d3bf664dc31078f71fa3be",
+        "step": 600,
+        "preset": "soak-tlm-flat-1m",
+        "arch": "flat",
+        "fast_steps": 8,
+        "n_params": 1016375,
+        "split": "test_family",
+        "n_states": 198,
+        "n_theorems": 134,
+        "bits_per_byte": 3.6713,
+        "token_acc": 0.3272,
+        "teacher_forced_exact": 0.0,
+        "greedy_exact": 0.0
+      },
+      {
+        "runner": "lcgrt.tactic_lm",
+        "run": "soak-tlm-flat-1m_p2.5m_s29",
+        "checkpoint": "best",
+        "checkpoint_sha256": "cccaf7b8b87202adabdc8b7b0949c2881415331469b2de1129065e1e43428322",
+        "step": 600,
+        "preset": "soak-tlm-flat-1m",
+        "arch": "flat",
+        "fast_steps": 8,
+        "n_params": 1016375,
+        "split": "test_family",
+        "n_states": 198,
+        "n_theorems": 134,
+        "bits_per_byte": 3.6646,
+        "token_acc": 0.3352,
+        "teacher_forced_exact": 0.0,
+        "greedy_exact": 0.0
+      },
+      {
+        "runner": "lcgrt.tactic_lm",
+        "run": "soak-tlm-flat-1m_p2.5m_s43",
+        "checkpoint": "best",
+        "checkpoint_sha256": "2483cee1918d45142ca3fce2bc8ff271125223fa9238bddd405bd2d25ea2cc4b",
+        "step": 600,
+        "preset": "soak-tlm-flat-1m",
+        "arch": "flat",
+        "fast_steps": 8,
+        "n_params": 1016375,
+        "split": "test_family",
+        "n_states": 198,
+        "n_theorems": 134,
+        "bits_per_byte": 3.7006,
+        "token_acc": 0.3264,
+        "teacher_forced_exact": 0.0,
+        "greedy_exact": 0.0
+      },
+      {
+        "runner": "lcgrt.tactic_lm",
+        "run": "soak-tlm-flat-1m_p5m_s17",
+        "checkpoint": "best",
+        "checkpoint_sha256": "cc88760b9e3d970bb674c8480411d633225790fa31784c469c6250e8ac9ea4e2",
+        "step": 900,
+        "preset": "soak-tlm-flat-1m",
+        "arch": "flat",
+        "fast_steps": 8,
+        "n_params": 1016375,
+        "split": "test_family",
+        "n_states": 198,
+        "n_theorems": 134,
+        "bits_per_byte": 3.569,
+        "token_acc": 0.3482,
+        "teacher_forced_exact": 0.0253,
+        "greedy_exact": 0.0253
+      },
+      {
+        "runner": "lcgrt.tactic_lm",
+        "run": "soak-tlm-flat-5m_p410k_s17",
+        "checkpoint": "best",
+        "checkpoint_sha256": "ff3bbeb7fc931fbb29067bf321aad499456418007d3e61d49f3a9e680e8e44a1",
+        "step": 100,
+        "preset": "soak-tlm-flat-5m",
+        "arch": "flat",
+        "fast_steps": 8,
+        "n_params": 4977607,
+        "split": "test_family",
+        "n_states": 198,
+        "n_theorems": 134,
+        "bits_per_byte": 4.2624,
+        "token_acc": 0.2566,
+        "teacher_forced_exact": 0.0,
+        "greedy_exact": 0.0
+      },
+      {
+        "runner": "lcgrt.tactic_lm",
+        "run": "soak-tlm-flat-5m_p1m_s17",
+        "checkpoint": "best",
+        "checkpoint_sha256": "01b6c643a1631fa4a49977da59159f9d596ff5de87b5cfb36993f98b9b6c01c9",
+        "step": 250,
+        "preset": "soak-tlm-flat-5m",
+        "arch": "flat",
+        "fast_steps": 8,
+        "n_params": 4977607,
+        "split": "test_family",
+        "n_states": 198,
+        "n_theorems": 134,
+        "bits_per_byte": 3.8113,
+        "token_acc": 0.3129,
+        "teacher_forced_exact": 0.0,
+        "greedy_exact": 0.0
+      }
+    ],
+    "ppt": [
+      {
+        "runner": "ppt_gym.core",
+        "run": "soak-ppt-a-100k_s17",
+        "checkpoint": "latest",
+        "checkpoint_sha256": "16faec8aade0bed862299cd70dcd1b60fbfe4edf7880b88bc9448d428718e115",
+        "step": 300,
+        "preset": "soak-ppt-a-100k",
+        "n_params": 103611,
+        "split": "test_family",
+        "n_states": 198,
+        "n_theorems": 134,
+        "loss": 1.9431,
+        "top1": 0.3939,
+        "auroc": 0.6697,
+        "neg_logit_lt0_rate": 0.7361
+      },
+      {
+        "runner": "ppt_gym.core",
+        "run": "soak-ppt-a-100k_s29",
+        "checkpoint": "latest",
+        "checkpoint_sha256": "643f512c01afbd49d336918bfaa7b7d8a98d707c6e1286b83d0d6e2dd8924fa7",
+        "step": 300,
+        "preset": "soak-ppt-a-100k",
+        "n_params": 103611,
+        "split": "test_family",
+        "n_states": 198,
+        "n_theorems": 134,
+        "loss": 1.874,
+        "top1": 0.4394,
+        "auroc": 0.6952,
+        "neg_logit_lt0_rate": 0.6136
+      },
+      {
+        "runner": "ppt_gym.core",
+        "run": "soak-ppt-a-100k_s43",
+        "checkpoint": "latest",
+        "checkpoint_sha256": "16f280b2609974d62155486d09abc14d14cce26ddb66d721b860db97cdb001d2",
+        "step": 300,
+        "preset": "soak-ppt-a-100k",
+        "n_params": 103611,
+        "split": "test_family",
+        "n_states": 198,
+        "n_theorems": 134,
+        "loss": 2.0701,
+        "top1": 0.399,
+        "auroc": 0.6613,
+        "neg_logit_lt0_rate": 0.6667
+      },
+      {
+        "runner": "ppt_gym.core",
+        "run": "soak-ppt-b-100k_s17",
+        "checkpoint": "latest",
+        "checkpoint_sha256": "aee6d9bd7f9648f05de3d71d556e4fb6f5941c7852f2a7342d93566104866779",
+        "step": 300,
+        "preset": "soak-ppt-b-100k",
+        "n_params": 103315,
+        "split": "test_family",
+        "n_states": 198,
+        "n_theorems": 134,
+        "loss": 2.0697,
+        "top1": 0.3889,
+        "auroc": 0.5905,
+        "neg_logit_lt0_rate": 0.8194
+      }
+    ]
+  },
+  "stage1_sealed_multiseed": {
+    "tlm_flat_1m_p2.5m": {
+      "n_seeds": 3,
+      "bpb_mean": 3.6788,
+      "bpb_sd": 0.0191,
+      "tok_acc_mean": 0.3296,
+      "greedy_exact_mean": 0.0
+    },
+    "ppt_a_100k": {
+      "n_seeds": 3,
+      "loss_mean": 1.9624,
+      "loss_sd": 0.0995,
+      "top1_mean": 0.4108,
+      "top1_sd": 0.0249,
+      "auroc_mean": 0.6754,
+      "auroc_sd": 0.0177
+    }
+  },
+  "stage1_sealed_paired_bootstrap_ci95": {
+    "tlm_bpb/soak-tlm-loop-1m_p1m_s17_minus_soak-tlm-flat-1m_p1m_s17": {
+      "n_theorems": 134,
+      "mean_a": 3.2981,
+      "mean_b": 3.2686,
+      "diff": 0.0295,
+      "ci95": [
+        0.0069,
+        0.0531
+      ]
+    },
+    "tlm_em/soak-tlm-loop-1m_p1m_s17_minus_soak-tlm-flat-1m_p1m_s17": {
+      "n_theorems": 134,
+      "mean_a": 0.0,
+      "mean_b": 0.0,
+      "diff": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "tlm_bpb/soak-tlm-hrm-1m_p1m_s17_minus_soak-tlm-flat-1m_p1m_s17": {
+      "n_theorems": 134,
+      "mean_a": 3.2642,
+      "mean_b": 3.2686,
+      "diff": -0.0044,
+      "ci95": [
+        -0.0275,
+        0.0182
+      ]
+    },
+    "tlm_em/soak-tlm-hrm-1m_p1m_s17_minus_soak-tlm-flat-1m_p1m_s17": {
+      "n_theorems": 134,
+      "mean_a": 0.0,
+      "mean_b": 0.0,
+      "diff": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "tlm_bpb/soak-tlm-flat-5m_p1m_s17_minus_soak-tlm-flat-1m_p1m_s17": {
+      "n_theorems": 134,
+      "mean_a": 3.0244,
+      "mean_b": 3.2686,
+      "diff": -0.2442,
+      "ci95": [
+        -0.2906,
+        -0.1967
+      ]
+    },
+    "tlm_em/soak-tlm-flat-5m_p1m_s17_minus_soak-tlm-flat-1m_p1m_s17": {
+      "n_theorems": 134,
+      "mean_a": 0.0,
+      "mean_b": 0.0,
+      "diff": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "tlm_bpb/soak-tlm-flat-1m_p2.5m_s17_minus_soak-tlm-flat-1m_p1m_s17": {
+      "n_theorems": 134,
+      "mean_a": 2.7273,
+      "mean_b": 3.2686,
+      "diff": -0.5413,
+      "ci95": [
+        -0.6126,
+        -0.4748
+      ]
+    },
+    "tlm_em/soak-tlm-flat-1m_p2.5m_s17_minus_soak-tlm-flat-1m_p1m_s17": {
+      "n_theorems": 134,
+      "mean_a": 0.0,
+      "mean_b": 0.0,
+      "diff": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "tlm_bpb/soak-tlm-flat-1m_p2.5m_s17_minus_soak-tlm-flat-5m_p1m_s17": {
+      "n_theorems": 134,
+      "mean_a": 2.7273,
+      "mean_b": 3.0244,
+      "diff": -0.2971,
+      "ci95": [
+        -0.3747,
+        -0.2296
+      ]
+    },
+    "tlm_em/soak-tlm-flat-1m_p2.5m_s17_minus_soak-tlm-flat-5m_p1m_s17": {
+      "n_theorems": 134,
+      "mean_a": 0.0,
+      "mean_b": 0.0,
+      "diff": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "tlm_bpb/soak-tlm-loop-100k_s17_minus_soak-tlm-flat-100k_s17": {
+      "n_theorems": 134,
+      "mean_a": 4.0483,
+      "mean_b": 3.9513,
+      "diff": 0.097,
+      "ci95": [
+        0.0666,
+        0.1289
+      ]
+    },
+    "tlm_em/soak-tlm-loop-100k_s17_minus_soak-tlm-flat-100k_s17": {
+      "n_theorems": 134,
+      "mean_a": 0.0,
+      "mean_b": 0.0,
+      "diff": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "tlm_bpb/soak-tlm-hrm-100k_s17_minus_soak-tlm-flat-100k_s17": {
+      "n_theorems": 134,
+      "mean_a": 4.0329,
+      "mean_b": 3.9513,
+      "diff": 0.0817,
+      "ci95": [
+        0.0492,
+        0.1146
+      ]
+    },
+    "tlm_em/soak-tlm-hrm-100k_s17_minus_soak-tlm-flat-100k_s17": {
+      "n_theorems": 134,
+      "mean_a": 0.0,
+      "mean_b": 0.0,
+      "diff": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "tlm_bpb/soak-tlm-flat-100k_100x_s17_minus_soak-tlm-flat-100k_s17": {
+      "n_theorems": 134,
+      "mean_a": 2.8225,
+      "mean_b": 3.9513,
+      "diff": -1.1287,
+      "ci95": [
+        -1.2817,
+        -0.9817
+      ]
+    },
+    "tlm_em/soak-tlm-flat-100k_100x_s17_minus_soak-tlm-flat-100k_s17": {
+      "n_theorems": 134,
+      "mean_a": 0.0672,
+      "mean_b": 0.0,
+      "diff": 0.0672,
+      "ci95": [
+        0.0299,
+        0.1119
+      ]
+    },
+    "tlm_bpb/soak-tlm-flat-1m_p5m_s17_minus_soak-tlm-flat-1m_p2.5m_s17": {
+      "n_theorems": 134,
+      "mean_a": 2.5829,
+      "mean_b": 2.7273,
+      "diff": -0.1444,
+      "ci95": [
+        -0.1807,
+        -0.107
+      ]
+    },
+    "tlm_em/soak-tlm-flat-1m_p5m_s17_minus_soak-tlm-flat-1m_p2.5m_s17": {
+      "n_theorems": 134,
+      "mean_a": 0.0373,
+      "mean_b": 0.0,
+      "diff": 0.0373,
+      "ci95": [
+        0.0075,
+        0.0746
+      ]
+    },
+    "ppt_top1/a_minus_b_s17": {
+      "n_theorems": 134,
+      "mean_a": 0.4081,
+      "mean_b": 0.4132,
+      "diff": -0.0051,
+      "ci95": [
+        -0.0803,
+        0.0677
+      ]
+    },
+    "ppt_loss/a_minus_b_s17": {
+      "n_theorems": 134,
+      "mean_a": 1.9317,
+      "mean_b": 2.0257,
+      "diff": -0.094,
+      "ci95": [
+        -0.2359,
+        0.0532
+      ]
+    },
+    "ppt_top1/a_3seed_mean_minus_b_s17": {
+      "n_theorems": 134,
+      "mean_a": 0.4233,
+      "mean_b": 0.4132,
+      "diff": 0.0101,
+      "ci95": [
+        -0.0533,
+        0.0684
+      ]
+    }
+  }
+}
