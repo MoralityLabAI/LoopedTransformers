@@ -287,3 +287,34 @@ The inequality follows from the smoothness upper bound; its hypotheses are not a
 The authors report 1.8M parameters, 99.4% single-sample and 99.9% five-sample Sudoku-Extreme accuracy, with an inference-FLOP advantage over their comparator. These are reported algorithmic benchmarks, not an independent reproduction, general language-model scaling result, or proof that learned energy verifies correctness. Compare the [BLC-15 conditional constraint and false-consistency study](https://github.com/MoralityLabAI/BPD/blob/31e5f577ef8c9a106d24741989dbd93d6536c25f/mechinterp/bpd/experiments/blc15/VERDICT.md) and keep exact verification distinct from learned ranking. In a future benign comparison, record separate parameter/visit/gradient/trajectory budgets, realized cost and correctness, and the rate of incorrect stationary states on independent roots.
 
 This source-grounded notation addendum leaves the existing seven-coordinate calculus, parser, canonical hashes and frozen experiments unchanged.
+
+
+## January 2027 empirical addendum — typed loop scheduling vs raw depth (BPD #492, 2027-01-02)
+
+[BD-EXIT-02 (BPD #492)](https://github.com/MoralityLabAI/BPD/pull/492) ([report](https://github.com/MoralityLabAI/BPD/blob/087f60056fbf044fcdb908278f5a6c4672224926/research/bd-exit-02/REPORT.md), [verdict](https://github.com/MoralityLabAI/BPD/blob/087f60056fbf044fcdb908278f5a6c4672224926/research/bd-exit-02/VERDICT.md), [preregistration `def2391c`](https://github.com/MoralityLabAI/BPD/blob/def2391ce51bd4107db38e936db33b616cd340ce/research/bd-exit-02/PREREGISTRATION.md)) provides a controlled empirical positive for **typed loop scheduling** over raw visit count on competent frozen 30M looped checkpoints ([`051b3bac`](https://huggingface.co/AlephFunk/qwen-gimme-02-30m-checkpoints/tree/051b3bacec69efaff875b9889216bba679101d5b), BF16, zero extra training, `sealed_reads = 0`). It reconciles [#487](https://github.com/MoralityLabAI/BPD/tree/8641085c3c850d8402c48dc44a5883b71abe843e14a7/research/bd_exit_01) and [#488](https://github.com/MoralityLabAI/BPD/tree/185f80c21aeda5d7dd7707b38324577a873ed820/research/bd-exit-01-native) on a shared 6-family balanced held-out cohort (120 fresh disjoint roots, \(n = 240\) matched counterfactual plays across three native Gimme JSON families and three binary false-convergence traps). Verbatim `#487` and `#488` runners agree to \(\max|\Delta\text{logit}| \le 2.48 \times 10^{-5}\) on full-depth parity checks and achieve `24/24` exact `+0.00 pp` held-out accuracy and effective-visit parity, ruling out runner numerics as the source of divergence.
+
+### Banked architectural positive: typed stage structure dominates raw depth
+
+Let the physical 4-layer stages be \(P_4, A_4, B_4, M_4\) and readout coda \(C_8\), with 44-visit baselines \(w_{\rm Q1} = P_4 A_4^4 B_4^2 M_4^2 C_8\) (`83.3%`) and \(w_{\rm Q2} = P_4 (A_4^2 B_4 M_4)^2 C_8\) (`82.9%`). Comparing **typed schedules** (reducing stage repetitions while preserving the full \(A \to B \to M \to C\) pipeline) against **native-prefix truncation** (exiting directly from a prefix of \(w\) into \(C_8\)) at identical visit counts (`r487`, \(n = 240\)):
+
+| Arm | Visits | Typed schedule \(w_{\rm typed}\) | Typed Acc | Prefix schedule \(w_{\rm prefix}\) | Prefix Acc | Typed \(-\) Prefix |
+| --- | ---: | --- | ---: | --- | ---: | ---: |
+| `30m_q1_ord` | 28 | \(P_4 A_4^2 B_4 M_4 C_8\) | `50.0%` | \(P_4 A_4^4 C_8\) | `37.5%` | **`+12.50 pp`** |
+| `30m_q1_ord` | 32 | \(P_4 A_4^3 B_4 M_4 C_8\) | `63.7%` | \(P_4 A_4^4 B_4 C_8\) | `47.5%` | **`+16.25 pp`** |
+| `30m_q1_ord` | 36 | \(P_4 A_4^4 B_4 M_4 C_8\) | `74.2%` | \(P_4 A_4^4 B_4^2 C_8\) | `50.4%` | **`+23.75 pp`** |
+| `30m_q2_ord` | 28 | \(P_4 A_4^2 B_4 M_4 C_8\) | `77.1%` | \(P_4 A_4^2 B_4 M_4 C_8\) | `77.1%` | `+0.00 pp` |
+| `30m_q2_ord` | 36 | \(P_4 (A_4 B_4 M_4)^2 C_8\) | `69.6%` | \(P_4 A_4^2 B_4 M_4 A_4^2 C_8\) | `45.8%` | **`+23.75 pp`** |
+| `30m_q2_ord` | 40 | \(P_4 A_4^2 B_4 M_4 A_4 B_4 M_4 C_8\) | `75.8%` | — | — | — |
+
+Two architectural conclusions are banked into LSA:
+
+1. **Typed loop scheduling matters more than raw depth.** At identical 36 visits (and identical analytic FLOPs), preserving the typed \(A \to B \to M \to C\) sequence outperforms prefix truncation into \(C_8\) by **`+23.75 pp` on both `30m_q1_ord` and `30m_q2_ord`**. Truncating before a required stage (`M_4` or `B_4`) collapses recall and overwrite families even when total visit count is matched.
+2. **Compute depth is not a monotonic measure of effective reasoning.** On `30m_q2_ord`, 28 typed visits completing one balanced cycle (\(P_4 A_4^2 B_4 M_4 C_8\), `77.1%`) outperform both 36 typed visits (\(P_4 (A_4 B_4 M_4)^2 C_8\), `69.6%`, `-7.50 pp`) and 40 typed visits (`75.8%`, `-1.25 pp`). Raw visit count \(|w|\) cannot be treated as a monotone proxy for reasoning quality; schedule word structure and trained stage-transition interfaces must be specified explicitly in the LSA record.
+
+### Retirement of online JVP early exit and deployment baseline
+
+- **Online JVP early exit is retired as an inference-time operation.** When all online costs are charged (prefix-cache capture, stage recomputation, probe passes, candidate readout and host transfers), online JVP (`jvp_flux_6` and `margin_sel_jvp`) turns nominal FLOP reductions into net warm wall-clock slowdowns across all 8 `(arm, runner, schedule)` cells: `-18.1%` to `-71.9%` wall vs `44v` at `ni_2pp` on `r487` (batched 6-dir centered FD), and `-209.6%` to `-654.9%` on `r488` (eager 3-dir `forward_ad`). Across `r487`, `jvp_flux_6` trails `tuned_margin` by `-23.0` to `-64.8 pp` wall, and `margin_sel_jvp` still trails by `-4.2` to `-28.1 pp` wall.
+- **Offline teacher retention only.** On `30m_q1_ord` `typed`, `jvp_flux_6` shows a genuine accuracy signal over `tuned_margin` (`+7.08 pp` at `ni_2pp`: `83.3%` vs `76.2%`; `+6.67 pp` at `save_12v`: `71.2%` vs `64.6%`). Retain JVP exclusively as an **offline teacher** to supervise a cheap learned stopping head (zero online JVP probes), then test that head against margin-only at matched wall time on fresh disjoint roots.
+- **Deployment baseline (`KEEP_FULL_44V`).** No truncated or adaptive controller in `#492` cleared the promotion gate (\(\ge 20\%\) warm wall-clock savings, \(\le 2\text{ pp}\) accuracy loss, paired 95% root-cluster bootstrap CI lower bound \(\ge -2.0\text{ pp}\), worst-family regression \(\ge -5.0\text{ pp}\), and non-trivial early-exit rate in \([5\%, 95\%]\)). Full 44-visit execution remains the deployment baseline until a controller clears that gate on fresh roots.
+
+This empirical addendum leaves the existing seven-coordinate calculus, parser, canonical hashes and frozen experiments unchanged.
