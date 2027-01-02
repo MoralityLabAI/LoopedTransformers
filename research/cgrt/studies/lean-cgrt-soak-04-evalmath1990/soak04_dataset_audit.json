@@ -1,0 +1,303 @@
+{
+  "schema": "lean_cgrt_soak_04.dataset_audit.v1",
+  "soak04_base_v43x": {
+    "schema": "lean_cgrt_soak_04.dataset.v1",
+    "name": "soak04-base-v43x",
+    "split_counts": {
+      "train": 9130,
+      "val": 368
+    },
+    "enc_distinct_tokens": {
+      "train": 2268047,
+      "val": 83652
+    },
+    "dec_supervised_tokens": {
+      "train": 233750,
+      "val": 7907
+    },
+    "total_distinct_tokens": {
+      "train": 2501797,
+      "val": 91559
+    },
+    "split_sha256": {
+      "train": "eed6163f7efe6e7f22fba0c628a5e5ab7e69352ee5a93a2d43d9aeb8bacc9a07",
+      "val": "422001f3ab1a58e4e185861987192ade54dc59dcfec33bb7af14608561a167ac"
+    },
+    "top_15_train_tactics": [
+      [
+        "rw",
+        1184
+      ],
+      [
+        "have",
+        1180
+      ],
+      [
+        "exact",
+        1042
+      ],
+      [
+        "simp",
+        770
+      ],
+      [
+        "omega",
+        722
+      ],
+      [
+        "intro",
+        622
+      ],
+      [
+        "grind",
+        489
+      ],
+      [
+        "decide",
+        330
+      ],
+      [
+        "cases",
+        325
+      ],
+      [
+        "rcases",
+        266
+      ],
+      [
+        "dsimp",
+        266
+      ],
+      [
+        "unfold",
+        264
+      ],
+      [
+        "apply",
+        134
+      ],
+      [
+        "refine",
+        130
+      ],
+      [
+        "rfl",
+        112
+      ]
+    ],
+    "excluded_419_rows_kept_separate": {
+      "train": 146,
+      "val": 58
+    },
+    "dropped_mathcan_v435_overlap_rows": {
+      "train": 927,
+      "val": 337
+    },
+    "n_excluded_holdout_basenames": 67
+  },
+  "soak04_ingested_em1990": {
+    "schema": "lean_cgrt_soak_04.dataset.v1",
+    "name": "soak04-ingested-em1990",
+    "split_counts": {
+      "train": 9433,
+      "val": 390
+    },
+    "enc_distinct_tokens": {
+      "train": 2292912,
+      "val": 85280
+    },
+    "dec_supervised_tokens": {
+      "train": 237194,
+      "val": 8160
+    },
+    "total_distinct_tokens": {
+      "train": 2530106,
+      "val": 93440
+    },
+    "split_sha256": {
+      "train": "8526cb4a8dcbc35f8b197dfef4fb090f928aafc36d7f5f396372ddbe79b4a1d6",
+      "val": "450ff770cd6e35d2d5aa7210edef509683fe826f1969e660ce8bd20a3092bf98"
+    },
+    "top_15_train_tactics": [
+      [
+        "rw",
+        1184
+      ],
+      [
+        "have",
+        1180
+      ],
+      [
+        "exact",
+        1042
+      ],
+      [
+        "simp",
+        847
+      ],
+      [
+        "omega",
+        737
+      ],
+      [
+        "intro",
+        622
+      ],
+      [
+        "grind",
+        489
+      ],
+      [
+        "unfold",
+        336
+      ],
+      [
+        "decide",
+        330
+      ],
+      [
+        "cases",
+        325
+      ],
+      [
+        "rcases",
+        266
+      ],
+      [
+        "dsimp",
+        266
+      ],
+      [
+        "apply",
+        134
+      ],
+      [
+        "refine",
+        130
+      ],
+      [
+        "rfl",
+        112
+      ]
+    ],
+    "em1990_steps_added": {
+      "train": 303,
+      "val": 22
+    },
+    "excluded_419_rows_kept_separate": {
+      "train": 146,
+      "val": 58
+    },
+    "dropped_mathcan_v435_overlap_rows": {
+      "train": 927,
+      "val": 337
+    }
+  },
+  "soak04_em1990_mathlib": {
+    "schema": "lean_cgrt_soak_04.dataset.v1",
+    "name": "soak04-em1990-mathlib",
+    "split_counts": {
+      "train": 29433,
+      "val": 1723
+    },
+    "enc_distinct_tokens": {
+      "train": 7564738,
+      "val": 419018
+    },
+    "dec_supervised_tokens": {
+      "train": 955659,
+      "val": 57205
+    },
+    "total_distinct_tokens": {
+      "train": 8520397,
+      "val": 476223
+    },
+    "split_sha256": {
+      "train": "e3708ea0c65d7a91d63e99fb96acffc1e08f37332300ffc6f9556dfa98947a8d",
+      "val": "798beeedfc7b311756966f1b1f01d35d2c6c7d7d4bba400f8c5eb95947b3a844"
+    },
+    "top_15_train_tactics": [
+      [
+        "rw",
+        4361
+      ],
+      [
+        "simp",
+        3335
+      ],
+      [
+        "exact",
+        2682
+      ],
+      [
+        "have",
+        1877
+      ],
+      [
+        "simp_all",
+        1356
+      ],
+      [
+        "intro",
+        1211
+      ],
+      [
+        "refine",
+        948
+      ],
+      [
+        "apply",
+        778
+      ],
+      [
+        "simpa",
+        756
+      ],
+      [
+        "omega",
+        737
+      ],
+      [
+        "rcases",
+        603
+      ],
+      [
+        "grind",
+        588
+      ],
+      [
+        "obtain",
+        558
+      ],
+      [
+        "cases",
+        501
+      ],
+      [
+        "dsimp",
+        444
+      ]
+    ],
+    "em1990_steps_added": {
+      "train": 303,
+      "val": 22
+    },
+    "mathlib_steps_added": {
+      "val": 1333,
+      "train": 20000
+    },
+    "mathlib_val_families": [
+      "Mathlib.Algebra",
+      "Mathlib.FieldTheory",
+      "Mathlib.RingTheory"
+    ],
+    "excluded_419_rows_kept_separate": {
+      "train": 146,
+      "val": 58
+    },
+    "dropped_mathcan_v435_overlap_rows": {
+      "train": 927,
+      "val": 337
+    }
+  }
+}
